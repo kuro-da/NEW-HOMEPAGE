@@ -1,0 +1,224 @@
+// opening splash (once per session, skippable)
+(()=>{
+  const s=document.getElementById('splash');if(!s)return;
+  let seen=false;try{seen=sessionStorage.getItem('mb-splash')}catch(e){}
+  if(seen){s.remove();return}
+  document.body.style.overflow='hidden';
+  const end=()=>{s.classList.add('out');document.body.style.overflow='';try{sessionStorage.setItem('mb-splash','1')}catch(e){}setTimeout(()=>s.remove(),1000)};
+  setTimeout(end,2200);s.addEventListener('click',end);
+})();
+
+const nav=document.getElementById('nav');
+document.getElementById('menu')?.addEventListener('click',()=>nav.classList.toggle('open'));
+nav?.addEventListener('click',e=>{if(e.target.tagName==='A')nav.classList.remove('open')});
+
+// hero slider
+(()=>{
+  const sl=document.querySelector('.slider');if(!sl)return;
+  const slides=[...sl.querySelectorAll('.slide')],dots=[...document.querySelectorAll('.dots button')];
+  let i=0,t;
+  const go=n=>{i=(n+slides.length)%slides.length;slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+    dots.forEach((d,k)=>{d.classList.remove('on');void d.offsetWidth;d.classList.toggle('on',k===i)});
+    document.getElementById('cap').textContent=slides[i].dataset.label;
+    clearTimeout(t);t=setTimeout(()=>go(i+1),6000)};
+  dots.forEach((d,k)=>d.addEventListener('click',()=>go(k)));
+  document.querySelector('.prev').onclick=()=>go(i-1);document.querySelector('.next').onclick=()=>go(i+1);
+  go(0);
+})();
+
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('[data-to]').forEach(n=>{
+    const to=+n.dataset.to;let t0;
+    const f=t=>{t0??=t;const p=Math.min((t-t0)/1200,1);
+      n.firstChild.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};
+    requestAnimationFrame(f);
+  });
+  io.unobserve(e.target);
+}),{threshold:.1});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+
+// news filter
+const tabs=document.querySelector('.tabs');
+tabs?.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.ncard').forEach(a=>{a.hidden=b.dataset.f!=='ALL'&&a.dataset.c!==b.dataset.f});
+});
+
+// contact form: opens mail client (no backend yet)
+document.getElementById('contact-form')?.addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=new FormData(e.target);
+  const body=`お名前: ${f.get('name')}\n会社名: ${f.get('company')}\nTEL: ${f.get('tel')}\n\n${f.get('msg')}`;
+  location.href=`mailto:kuroda@media-b.com?subject=${encodeURIComponent('【HPお問い合わせ】'+f.get('kind'))}&body=${encodeURIComponent(body)}`;
+});
+
+// ENTRE 1000: contribution calculator (illustrative)
+(()=>{
+  const n=document.getElementById('r-n'),m=document.getElementById('r-m');if(!n||!m)return;
+  const yen=v=>{const oku=Math.floor(v/1e8),man=Math.round((v%1e8)/1e4);
+    return (oku?oku.toLocaleString()+'億':'')+(man?(oku?'':'')+man.toLocaleString()+'万':'')+'円'};
+  const up=()=>{const c=+n.value,per=+m.value,mon=c*per*1e4;
+    document.getElementById('o-n').textContent=c.toLocaleString();
+    document.getElementById('o-m').textContent=per;
+    document.getElementById('o-r').textContent=yen(mon);
+    document.getElementById('o-y').textContent='年間 '+yen(mon*12)};
+  n.addEventListener('input',up);m.addEventListener('input',up);up();
+})();
+
+// ENTRE 1000: hero sequencing, phrase-safe line breaks, photo parallax / colour-return
+(()=>{
+  const hero=document.querySelector('.e-hero');if(!hero)return;
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // 1) hero text: one character at a time ("\n" becomes a line break)
+  let n=0;
+  hero.querySelectorAll('[data-chars]').forEach(el=>{
+    const to=el.dataset.to||'.8',t=el.textContent;el.setAttribute('aria-label',t.replace(/\n/g,''));el.textContent='';
+    for(const ch of t){
+      if(ch==='\n'){el.appendChild(document.createElement('br'));continue}
+      const s=document.createElement('span');s.className='c';s.setAttribute('aria-hidden','true');
+      s.style.setProperty('--i',n++);s.style.setProperty('--to',to);s.textContent=ch===' '?' ':ch;el.appendChild(s)}
+  });
+
+  // 2) heartbeat is pure CSS (see .zap / .big1000 in e1000.css)
+
+  // 2b) the photo wall is a puzzle board: pieces fly in from the front and snap into their slots, then new pieces keep arriving
+  (()=>{
+    const wall=document.getElementById('wall');if(!wall)return;
+    // [file, background-size, background-position]  (crops of the same photos give many different "faces")
+    const S=[
+      ['p-2325.jpg','cover','50% 22%'],['p-2378.jpg','cover','50% 20%'],['p-it1.jpg','cover','50% 25%'],['p-it2.jpg','cover','50% 22%'],['p-kuroda.jpg','cover','50% 25%'],
+      ['p-2316.jpg','cover','35% 40%'],['p-2323.jpg','cover','50% 40%'],['p-2367.jpg','cover','40% 35%'],['p-2368.jpg','cover','60% 35%'],
+      ['p-two.webp','cover','28% 40%'],['p-two.webp','cover','78% 40%'],['p-job.png','cover','50% 50%'],
+      ['p-job.png','290%','8% 64%'],['p-job.png','290%','24% 64%'],['p-job.png','290%','40% 62%'],['p-job.png','290%','56% 60%'],['p-job.png','290%','72% 62%'],['p-job.png','290%','90% 64%'],
+      ['p-job.png','290%','18% 40%'],['p-job.png','290%','50% 38%'],['p-job.png','290%','82% 40%'],
+      ['p-6910.jpg','cover','50% 35%'],['p-6910.jpg','260%','50% 30%'],
+      ['p-2325.jpg','230%','50% 18%'],['p-2378.jpg','230%','50% 15%'],['p-it1.jpg','250%','50% 16%'],['p-it2.jpg','250%','50% 14%'],['p-kuroda.jpg','210%','50% 16%'],
+      ['p-2316.jpg','210%','30% 25%'],['p-2367.jpg','230%','35% 28%'],['p-2368.jpg','210%','65% 28%'],['p-two.webp','240%','20% 30%'],['p-two.webp','240%','82% 30%'],
+      ['n-1006.jpg','210%','22% 42%'],['n-0828.jpg','240%','50% 30%'],['p-job.png','290%','34% 40%'],['p-job.png','290%','66% 40%'],['p-job.png','290%','12% 40%']
+    ];
+    let seed=20260508;const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
+    const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+    shuffle(S);
+    const SLOTS=48,wide=new Set([3,11,19,27,35]),tall=new Set([6,15,24,33]);
+    let next=0;const used=new Array(SLOTS).fill(-1);
+    const look=()=>{ // 4 looks, black-and-white the most common: mono 46% / dim 24% / slightly bright 18% / bright 12%
+      const r=rnd();
+      if(r<.46){const b=.5+rnd()*.25;return{b,b2:b+(rnd()<.5?.14:-.12),g:1,g2:1}}            // モノクロ
+      if(r<.70){const b=.22+rnd()*.14;return{b,b2:b+.2,g:.5,g2:.3}}                          // うす暗い
+      if(r<.88){const b=.6+rnd()*.16;return{b,b2:Math.min(.92,b+.12),g:.15,g2:0}}            // 少し明るい
+      const b=.86+rnd()*.14;return{b,b2:b-.18,g:0,g2:0}};                                    // 明るい
+    const face=(slot,idx)=>{ // build a piece for slot with source #idx
+      const [f,size,pos]=S[idx%S.length],l=look();
+      const p=document.createElement('div');p.className='p';
+      p.style.backgroundImage=`url(assets/${f})`;p.style.backgroundSize=size;p.style.backgroundPosition=pos;
+      p.style.setProperty('--b',l.b.toFixed(2));p.style.setProperty('--b2',l.b2.toFixed(2));p.style.setProperty('--g',l.g);p.style.setProperty('--g2',l.g2);
+      p.style.setProperty('--sp',(4+rnd()*5).toFixed(1)+'s');
+      slot.appendChild(p);return p};
+    const slots=[];
+    for(let i=0;i<SLOTS;i++){
+      const t=document.createElement('div');t.className='t'+(wide.has(i)?' w2':'')+(tall.has(i)?' h2':'');
+      t.dataset.n=String(i+1).padStart(3,'0');wall.appendChild(t);slots.push(t)}
+    const place=(slot,i)=>{ // a piece flies in from the front and clicks into the slot
+      const idx=next++;used[i]=idx;const p=face(slot,idx);
+      requestAnimationFrame(()=>{p.classList.add('in');slot.classList.add('hit');setTimeout(()=>slot.classList.remove('hit'),1500)})};
+    const swap=()=>{ // an old piece leaves toward the viewer, a new one arrives and clicks in
+      const i=Math.floor(rnd()*SLOTS),slot=slots[i],old=slot.querySelector('.p:last-child');
+      if(old){old.classList.remove('in');old.classList.add('out');setTimeout(()=>old.remove(),800)}
+      setTimeout(()=>place(slot,i),420)};
+
+    let started=false,loop=null;
+    const go=()=>{
+      if(hero.classList.contains('go'))return;hero.classList.add('go');clearTimeout(timer);
+      if(reduce){slots.forEach((s,i)=>{const p=face(s,next++);p.classList.add('in','still')});return}
+      const order=shuffle([...Array(SLOTS).keys()]);
+      order.forEach((i,k)=>setTimeout(()=>place(slots[i],i),500+k*85+rnd()*60));
+      setTimeout(()=>{loop=setInterval(swap,1500)},500+SLOTS*85+1800);
+      started=true};
+    const timer=setTimeout(go,15000);       // title + 1000 surface slowly first (~11 s), then the puzzle starts
+    if(reduce){go();return}
+    hero.addEventListener('click',go);
+    addEventListener('wheel',go,{once:true,passive:true});addEventListener('touchstart',go,{once:true,passive:true});
+    document.addEventListener('visibilitychange',()=>{if(!started)return;if(document.hidden){clearInterval(loop);loop=null}else if(!loop)loop=setInterval(swap,1500)});
+
+    // scrolling = flying through the photos into the page
+    const fly=()=>{const p=Math.min(1,Math.max(0,scrollY/(hero.offsetHeight*.85)));hero.style.setProperty('--fp',p.toFixed(3))};
+    addEventListener('scroll',fly,{passive:true});fly();
+  })();
+
+  // 3) phrase-safe wrapping (fallback for browsers without word-break:auto-phrase)
+  if('Segmenter' in Intl){
+    const seg=new Intl.Segmenter('ja',{granularity:'word'});
+    const tail=/^([ぁ-ん]{1,3}|[、。，．」』）！？…ー]+)$/,open=/[「『（]$/;
+    const targets=document.querySelectorAll('body.e .ch h2, body.e .ch p, body.e .txt span, body.e .quote b, body.e .quote p, body.e .pillars h3');
+    targets.forEach(el=>{
+      const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[];
+      while(walker.nextNode())nodes.push(walker.currentNode);
+      nodes.forEach(tn=>{
+        if(!tn.nodeValue.trim())return;
+        const parts=[];
+        for(const {segment} of seg.segment(tn.nodeValue)){
+          const last=parts[parts.length-1];
+          if(parts.length&&(tail.test(segment)||open.test(last)||/^(この|その|あの|どの|全|各)$/.test(last)||(/[数一二三四五六七八九十0-9]$/.test(last)&&/^[千万億百円社人期年]/.test(segment))))parts[parts.length-1]+=segment;else parts.push(segment)}
+        const frag=document.createDocumentFragment();
+        parts.forEach(p=>{const s=document.createElement('span');s.className='nw';s.textContent=p;frag.appendChild(s)});
+        tn.replaceWith(frag)});
+    });
+  }
+
+  // 4) photographs: slow parallax; the "1000 friends" photo returns to colour as it reaches the centre
+  if(reduce)return;
+  const phs=[...document.querySelectorAll('.ch.ph')];
+  const onScroll=()=>{
+    const vh=innerHeight;
+    phs.forEach(s=>{
+      const r=s.getBoundingClientRect();if(r.bottom<-300||r.top>vh+300)return;
+      const p=(vh/2-(r.top+r.height/2))/(vh/2+r.height/2); // -1 .. 1
+      s.style.setProperty('--py',(p*-70).toFixed(1)+'px');
+      if(s.classList.contains('reveal')){const k=Math.max(0,1-Math.abs(p)*1.3);
+        s.style.setProperty('--b',(.32+.4*k).toFixed(2));s.style.setProperty('--g',(.95-.85*k).toFixed(2))}
+    });
+  };
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+})();
+
+// phrase-safe wrapping for long Japanese paragraphs (.phr) on any page
+(()=>{
+  if(!('Segmenter' in Intl))return;
+  const els=document.querySelectorAll('.phr');if(!els.length)return;
+  const seg=new Intl.Segmenter('ja',{granularity:'word'});
+  const tail=/^([ぁ-ん]{1,3}|[、。，．」』）！？…ー】]+)$/,open=/[「『（【]$/;
+  els.forEach(el=>{
+    const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+    nodes.forEach(tn=>{
+      if(!tn.nodeValue.trim())return;
+      const parts=[];
+      for(const {segment} of seg.segment(tn.nodeValue)){const last=parts[parts.length-1];
+        if(parts.length&&(tail.test(segment)||open.test(last)||/^(この|その|あの|どの|全|各)$/.test(last)||(/[数一二三四五六七八九十0-9]$/.test(last)&&/^[千万億百円社人期年]/.test(segment))))parts[parts.length-1]+=segment;else parts.push(segment)}
+      const frag=document.createDocumentFragment();
+      parts.forEach(p=>{const s=document.createElement('span');s.className='nw';s.textContent=p;frag.appendChild(s)});
+      tn.replaceWith(frag)});
+  });
+})();
+
+// value tabs (brand vision)
+(()=>{
+  const tabs=document.querySelector('.vt');if(!tabs)return;
+  tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    tabs.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
+    document.querySelectorAll('.vp').forEach(p=>p.classList.toggle('on',p.dataset.i===b.dataset.i))});
+})();
+
+// lock-up: set the English heading's size so it is exactly as wide as the 1000 (katakana is justified to the same width in CSS)
+(()=>{
+  const z=document.querySelector('.lock .big1000 .zap'),t=document.querySelector('.lock .e-title .ttl');if(!z||!t)return;
+  const fit=()=>{const W=z.offsetWidth;if(!W)return;
+    t.style.fontSize='100px';const w=t.offsetWidth;if(w)t.style.fontSize=(100*W/w).toFixed(2)+'px'};
+  fit();addEventListener('resize',fit);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  addEventListener('load',fit);
+})();
