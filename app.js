@@ -9,8 +9,9 @@
 })();
 
 const nav=document.getElementById('nav');
-document.getElementById('menu')?.addEventListener('click',()=>nav.classList.toggle('open'));
-nav?.addEventListener('click',e=>{if(e.target.tagName==='A')nav.classList.remove('open')});
+const menuBtn=document.getElementById('menu');
+menuBtn?.addEventListener('click',()=>{const o=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o)});
+nav?.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');menuBtn?.setAttribute('aria-expanded','false')}});
 
 // hero slider
 (()=>{
@@ -48,12 +49,45 @@ tabs?.addEventListener('click',e=>{
   document.querySelectorAll('.ncard').forEach(a=>{a.hidden=b.dataset.f!=='ALL'&&a.dataset.c!==b.dataset.f});
 });
 
-// contact form: opens mail client (no backend yet)
-document.getElementById('contact-form')?.addEventListener('submit',e=>{
-  e.preventDefault();
-  const f=new FormData(e.target);
-  const body=`お名前: ${f.get('name')}\n会社名: ${f.get('company')}\nTEL: ${f.get('tel')}\n\n${f.get('msg')}`;
-  location.href=`mailto:kuroda@media-b.com?subject=${encodeURIComponent('【HPお問い合わせ】'+f.get('kind'))}&body=${encodeURIComponent(body)}`;
+// measurement events (GTM / GA4 read window.dataLayer once a container is added to the pages)
+const dl=(event,p={})=>{(window.dataLayer=window.dataLayer||[]).push({event,...p})};
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a');if(!a)return;
+  const h=a.getAttribute('href')||'';
+  if(h.startsWith('tel:'))dl('tel_click');
+  else if(/^(contact|entry)\.html/.test(h))dl('cta_click',{href:h,text:a.textContent.trim()});
+});
+if(/thanks\.html$/.test(location.pathname))dl('thanks_view',{form:new URLSearchParams(location.search).get('t')||''});
+
+// contact / entry forms: POST to send.php (mails info@media-b.com), then thanks.html
+document.querySelectorAll('form[data-form]').forEach(f=>{
+  const type=f.dataset.form,st=f.querySelector('.fs'),btn=f.querySelector('button[type=submit]');
+  const q=new URLSearchParams(location.search);
+  f.querySelectorAll('select[name]').forEach(s=>{const v=q.get(s.name);if(v&&[...s.options].some(o=>o.value===v))s.value=v});
+  if(f.elements.ts)f.elements.ts.value=Date.now();
+  let started=false;
+  f.addEventListener('input',()=>{if(!started){started=true;dl('form_start',{form:type})}});
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(!f.reportValidity())return;
+    btn.disabled=true;st.className='fs';st.textContent='送信しています…';
+    try{
+      const r=await fetch('send.php',{method:'POST',body:new FormData(f)});
+      const j=await r.json();
+      if(!r.ok||!j.ok)throw new Error('send failed');
+      dl('form_submit',{form:type,kind:f.elements.kind?.value||'',topic:f.elements.topic?.value||''});
+      location.href='thanks.html?t='+type;
+    }catch(_){
+      // never lose a lead silently: offer the phone number and a ready-made e-mail
+      const lines=[...f.elements].filter(x=>x.name&&!['website','ts','agree'].includes(x.name)&&x.value).map(x=>`${x.dataset.l||x.name}: ${x.value}`);
+      const a=document.createElement('a');
+      a.href='mailto:info@media-b.com?subject='+encodeURIComponent(type==='entry'?'【HPエントリー】':'【HPお問い合わせ】')+'&body='+encodeURIComponent(lines.join('\n'));
+      a.textContent='メールソフトで送る';
+      st.className='fs err';st.textContent='送信できませんでした。お手数ですが、お電話（055-268-2960）または ';
+      st.append(a,' からご連絡ください。');
+      btn.disabled=false;
+    }
+  });
 });
 
 // ENTRE 1000: contribution calculator (illustrative)

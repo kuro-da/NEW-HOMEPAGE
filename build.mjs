@@ -19,13 +19,37 @@ const NAV = [
   ['company.html', '会社概要', []],
 ];
 
-const head = (title, desc, css = '', cls = '') => `<!doctype html>
+const SITE = 'https://www.media-b.com/';
+const SNS = {
+  Facebook: 'https://www.facebook.com/profile.php?id=100063789033779',
+  X: 'https://twitter.com/mb_RENECS',
+  Instagram: 'https://www.instagram.com/mediabrain_/',
+  YouTube: 'https://www.youtube.com/channel/UCflxncX5TEt5ttzU-7Cg0mg/videos',
+};
+const PRIVACY = 'https://www.media-b.com/privacy_policy/';
+const ORG = JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'Organization', name: '株式会社メディアブレイン', alternateName: 'mediaBRAIN',
+  url: SITE, logo: `${SITE}assets/logo.png`, telephone: '+81-55-268-2960',
+  address: { '@type': 'PostalAddress', postalCode: '400-0046', addressRegion: '山梨県', addressLocality: '甲府市', streetAddress: '下石田2-14-8', addressCountry: 'JP' },
+  founder: { '@type': 'Person', name: '黒田 啓彰' }, foundingDate: '2008-05-12', sameAs: Object.values(SNS),
+});
+const sitemap = []; // filled by page(); written at the end
+// per-service call to action: [button text, contact.html ?kind=]
+const CTA = {
+  sales: ['資料・無料デモを申し込む', 'trial'], energy: ['無料で導入効果を試算する', 'trial'], web: ['HP無料診断を申し込む', 'trial'],
+  people: ['簡易対策リストを請求する', 'docs'], office: ['現状の見える化・お見積り', 'quote'], ict: ['無料の環境診断を受ける', 'trial'], place: ['現地確認・ご提案を依頼する', 'consult'],
+};
+
+const head = (title, desc, css = '', cls = '', file = '', noindex = false) => `<!doctype html>
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title}</title><meta name="description" content="${desc}">
+<title>${title}</title><meta name="description" content="${desc}">${noindex ? '<meta name="robots" content="noindex,nofollow">' : `
+<link rel="canonical" href="${file === 'index.html' ? SITE : SITE + file}">`}
+<meta property="og:type" content="website"><meta property="og:site_name" content="株式会社メディアブレイン"><meta property="og:locale" content="ja_JP"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${file === 'index.html' ? SITE : SITE + file}"><meta name="twitter:card" content="summary">${file === 'index.html' || file === 'company.html' ? `
+<script type="application/ld+json">${ORG}</script>` : ''}
 <link rel="icon" href="${A('icon-mb.png')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Anton&family=Cinzel:wght@700;900&family=Zen+Antique&family=Alfa+Slab+One&family=Poppins:wght@700;800&family=Zen+Kaku+Gothic+New:wght@700;900&family=Noto+Serif+JP:wght@900&family=Montserrat:wght@600;700&family=Shippori+Mincho+B1:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=${css ? 'Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Anton&family=Cinzel:wght@700;900&family=Zen+Antique&family=Alfa+Slab+One&family=Poppins:wght@700;800&family=Zen+Kaku+Gothic+New:wght@700;900&family=Noto+Serif+JP:wght@900&family=Montserrat:wght@600;700&family=Shippori+Mincho+B1:wght@700;800' : 'Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Montserrat:wght@600;700&family=Shippori+Mincho+B1:wght@700;800'}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">${css}</head><body${cls}>`;
 
 const splash = `<div id="splash" aria-hidden="true"><div class="in"><img class="l" src="${A('logo.png')}" alt=""><div class="bar"><i></i></div><div class="tg">GRIT FOR THE CUSTOMER</div></div></div>`;
@@ -33,7 +57,7 @@ const splash = `<div id="splash" aria-hidden="true"><div class="in"><img class="
 const header = (cur) => `<header><div class="wrap bar">
 <a href="index.html" class="logo" aria-label="株式会社メディアブレイン"><img src="${A('logo.png')}" alt="mediaBRAIN Grit For The Customer"></a>
 <nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur ? ' class="on"' : ''}>${t}</a>${sub.length ? `<div class="sub">${sub.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>` : ''}</li>`).join('')}</ul></nav>
-<div class="hr"><a class="tel h" href="tel:${TEL}">${TEL}</a><a class="btn s" href="contact.html">お問い合わせ</a><button class="menu" id="menu" aria-label="メニュー">MENU</button></div></div></header><main>`;
+<div class="hr"><a class="tel h" href="tel:${TEL}">${TEL}</a><a class="btn s" href="contact.html">お問い合わせ</a><button class="menu" id="menu" aria-label="メニュー" aria-controls="nav" aria-expanded="false">MENU</button></div></div></header><main>`;
 
 const cta = `<section class="cta-band"><div class="wrap">
 <small class="rv">CONTACT</small><h2 class="rv">その挑戦、一緒に楽しみましょう。</h2>
@@ -44,11 +68,11 @@ const cta = `<section class="cta-band"><div class="wrap">
 const footer = `</main><footer><div class="wrap">
 <div class="cols"><div><a href="index.html" class="logo"><img src="${A('logo.png')}" alt="mediaBRAIN"></a>
 <p>株式会社メディアブレイン<br>〒400-0046 山梨県甲府市下石田2-14-8<br>TEL ${TEL}</p>
-<div class="sns"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="X">X</a><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="YouTube">yt</a></div></div>
+<div class="sns">${[['Facebook', 'f'], ['X', 'X'], ['Instagram', 'ig'], ['YouTube', 'yt']].map(([n, s]) => `<a href="${SNS[n]}" target="_blank" rel="noopener" aria-label="${n}">${s}</a>`).join('')}</div></div>
 <div><h4>ABOUT</h4><ul><li><a href="e1000.html">アントレプレナーシップ1000</a></li><li><a href="vision.html">ビジョン</a></li><li><a href="company.html">会社概要</a></li><li><a href="recruit.html">採用情報</a></li></ul></div>
 <div><h4>BUSINESS</h4><ul><li><a href="partner.html">ビジネスパートナー</a></li><li><a href="business.html#am">エリアマーケティング</a></li><li><a href="business.html#it">デジタルソリューション</a></li><li><a href="business.html#food">飲食事業部</a></li></ul></div>
 <div><h4>SERVICE</h4><ul><li><a href="service.html">取扱商品・サービス</a></li><li><a href="works.html">導入実績</a></li></ul></div>
-<div><h4>INFORMATION</h4><ul><li><a href="news.html">お知らせ</a></li><li><a href="contact.html">お問い合わせ</a></li></ul></div></div>
+<div><h4>INFORMATION</h4><ul><li><a href="news.html">お知らせ</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="${PRIVACY}">個人情報の取扱いについて</a></li></ul></div></div>
 <div class="copy"><span>© Media Brain Inc. All rights reserved.</span><span>幸福の好循環スパイラル</span></div></div></footer>
 <script src="app.js"></script></body></html>`;
 
@@ -57,8 +81,10 @@ const phero = (en, ja, lead) => `<div class="phero" data-en="${en}"><div class="
 
 const sh = (en, ja, more) => `<div class="sh rv"><h2>${en}<small>${ja}</small></h2>${more ? `<a class="more" href="${more}">VIEW ALL</a>` : ''}</div>`;
 
-const page = (file, title, desc, body, { noCta = false, splashOn = false, css = '', cls = '' } = {}) =>
-  writeFileSync(join(OUT, file), head(`${title} | 株式会社メディアブレイン`, desc, css, cls) + (splashOn ? splash : '') + header(file) + body + (noCta ? '' : cta) + footer);
+const page = (file, title, desc, body, { noCta = false, splashOn = false, css = '', cls = '', noindex = false } = {}) => {
+  if (!noindex) sitemap.push(file);
+  writeFileSync(join(OUT, file), head(`${title} | 株式会社メディアブレイン`, desc, css, cls, file, noindex) + (splashOn ? splash : '') + header(file) + body + (noCta ? '' : cta) + footer);
+};
 
 // ---------- data (from current media-b.com) ----------
 const news = [
@@ -212,7 +238,7 @@ page('vision.html', 'ビジョン｜経営理念・心得・ブランドビジ�
 <p class="sp-f rv">わたしたちの本気で感動を創り出し 幸せが、また次の幸せへ<br><b>それが MB Spirit！！！</b></p>
 </div></div></section>`);
 
-page('business.html', '事業案内', 'ビジネスパートナー、エリアマーケティング、デジタルソリューション、飲食事業部。', phero('Business', '事業案内', 'モノを売る会社ではなく、お客様のコトを起こす会社として。4つの事業で、挑戦する人と地域を支えます。') + `
+page('business.html', '事業案内｜OA機器卸・ICT・飲食', 'メディアブレインの4事業を紹介。OA機器卸売（ビジネスパートナー）、エリアマーケティング（直販）、デジタルソリューション（ICT）、飲食事業部。', phero('Business', '事業案内', 'モノを売る会社ではなく、お客様のコトを起こす会社として。4つの事業で、挑戦する人と地域を支えます。') + `
 <section><div class="wrap">${tiles}</div></section>
 ${biz.map(([en, ja, p, , img], i) => `<section${i % 2 ? '' : ' class="soft"'} id="${['bp', 'am', 'it', 'food'][i]}"><div class="wrap split"><div class="im rv"><img src="${A(img)}" alt="${ja}" loading="lazy" style="aspect-ratio:1;max-height:520px"></div><div class="rv"><div class="en-l" style="font-family:var(--en);color:var(--red);font-weight:700;letter-spacing:.24em;font-size:12px">${en}</div><h2 style="font-size:clamp(24px,3vw,38px);font-weight:900;margin:8px 0 16px">${ja}</h2><p class="lead">${p}</p></div></div></section>`).join('')}`);
 
@@ -272,7 +298,7 @@ const kotos = [
     first: '現地確認とご提案', tags: ['デジタルサイネージ', 'ビッグパッド', 'オフィス家具', '空気清浄機'], img: 's-signage.jpg' },
 ];
 
-page('service.html', 'サービス｜お客様のコトから選ぶ', '商品ではなく、お客様の「こうなりたい」を実現するコトを。営業・電気代・HP・人材・OA・ICT・場づくり。', phero('Service', 'お客様の「こうなりたい」から、つくる。', '私たちは「モノ」を売る会社ではありません。営業が育つ、固定費が減る、問い合わせが来る、人が辞めない。そんな「コト」を実現する会社です。商品は、そのための手段にすぎません。') + `
+page('service.html', 'サービス一覧｜営業支援AI・節電・HP・OA・ICT', 'GROWTH PLUS+（営業にAI）、節電、売れるHP、カスハラ対策、複合機・OA、ICTセキュリティなど、お客様の課題から選べる山梨のサービス。', phero('Service', 'お客様の「こうなりたい」から、つくる。', '私たちは「モノ」を売る会社ではありません。営業が育つ、固定費が減る、問い合わせが来る、人が辞めない。そんな「コト」を実現する会社です。商品は、そのための手段にすぎません。') + `
 <section style="padding-block:56px 0"><div class="wrap">
 <div class="sh rv"><h2>Find<small>お困りごとから探す</small></h2></div>
 <div class="qchips rv">${kotos.map((k) => `<a href="#k-${k.id}"><b>${k.n}</b>${k.short}</a>`).join('')}</div></div></section>
@@ -289,7 +315,7 @@ ${k.formula ? `<div class="fml"><span>${k.formula[0]}</span><i>＝</i><span clas
 ${k.proof ? `<p class="proof">${k.proof}</p>` : ''}${k.feature ? gpBlock : ''}</div>
 <div class="kz-f rv"><div class="first"><small>最初の一歩</small><b>${k.first}</b></div>
 <div class="chips">${k.tags.map((t) => `<span>${t}</span>`).join('')}</div>
-<a class="btn" href="contact.html">このコトを相談する →</a></div>
+<a class="btn" href="contact.html?kind=${(CTA[k.id] || [])[1] || 'consult'}&amp;topic=${k.id}">${(CTA[k.id] || [])[0] || 'このコトを相談する'} →</a></div>
 </div></div></section>`).join('\n')}
 
 <section class="band"><div class="wrap">
@@ -304,7 +330,7 @@ ${sh('Means', 'コトを支える、モノ・サービス一覧')}
 <p class="lead rv" style="margin:-16px 0 32px">お客様のコトを実現するための「手段」として、取り扱う商品・サービスの一覧です。</p>
 <div class="grid4">${services.map(([h, p, c, img]) => card(h, p, [c], img)).join('')}</div></div></section>`);
 
-page('works.html', '導入実績', '導入実績・ケーススタディ。お客さまとのパートナーシップの結晶。', phero('Case Study', '導入実績（コトの実績）', 'お客さまとともに、パートナーシップの精神をもって取り組んだ事例をご紹介します。') + `
+page('works.html', '導入実績｜山梨の企業・店舗の事例', 'OA機器、ICT、ホームページ、サイネージなどの導入事例。導入いただいた山梨の企業・店舗の取り組みを紹介します。', phero('Case Study', '導入実績（コトの実績）', 'お客さまとともに、パートナーシップの精神をもって取り組んだ事例をご紹介します。') + `
 <section><div class="wrap"><div class="grid3">${works.map(([h, p, c, img]) => card(h, p, c, img)).join('')}</div></div></section>`);
 
 page('partner.html', 'ビジネスパートナー', 'ご販売店様向けOA機器卸売（ビジネスパートナー部門）。', phero('Business Partner', 'ビジネスパートナー', 'ご販売店様・グループ各社とともに、豊かな市場を創造します。') + `
@@ -312,7 +338,7 @@ page('partner.html', 'ビジネスパートナー', 'ご販売店様向けOA機�
 <p class="lead">オフィスサプライ品を幅広く取り揃え、独自の販売管理システムを構築。山梨県南アルプス市に物流センターを設け、全国のご販売店様へ発送を行っています。</p></div></div></section>
 <section class="soft"><div class="wrap">${sh('Group', 'グループ会社')}<div class="grid3"><a href="#" class="card rv"><div class="im"><img src="${A('c-medicos.jpg')}" alt="" loading="lazy"></div><h3>株式会社メディコス</h3><p>フットサルなどスポーツ事業を展開するグループ会社。</p></a></div></div></section>`);
 
-page('company.html', '会社概要', '株式会社メディアブレインの会社概要。山梨県甲府市。', phero('Company', '会社概要', '') + vtrioSec + `
+page('company.html', '会社概要', '山梨県甲府市下石田に本社を置く株式会社メディアブレインの会社概要。代表者、創立2008年、事業内容、2025健康優良法人認定、グループ会社を掲載。', phero('Company', '会社概要', '') + vtrioSec + `
 <section><div class="wrap"><dl class="co rv">
 <dt>会社名</dt><dd>株式会社メディアブレイン（mediaBRAIN）</dd>
 <dt>所在地</dt><dd>〒400-0046 山梨県甲府市下石田2-14-8</dd>
@@ -329,18 +355,45 @@ page('news.html', 'お知らせ', 'お知らせ・プレスリリース・メデ
 <section><div class="wrap"><div class="tabs">${['ALL', 'お知らせ', 'プレスリリース', 'メディア掲載'].map((t, i) => `<button data-f="${t}"${i ? '' : ' class="on"'}>${t}</button>`).join('')}</div>
 <div class="ncards">${news.map(ncard).join('')}</div></div></section>`);
 
-page('recruit.html', '採用情報', 'インターン・リクルート。ズバ抜けて働きがいのある職場で一緒に挑戦しませんか。', phero('Recruit', '採用情報', 'ズバ抜けて働きがいのある職場で、一緒に挑戦しませんか。') + `
-<section><div class="wrap split"><div class="im rv"><img src="${A('n-story.webp')}" alt="MB STORY" loading="lazy"></div><div class="rv"><div class="sh"><h2>MB STORY<small>デジタル社内報</small></h2></div><p class="lead">毎月発行のデジタル社内報で、社内の様子や社員をご紹介しています。（募集要項・インターン情報をここに追加してください）</p><a class="btn" style="margin-top:28px" href="contact.html">採用について問い合わせる →</a></div></div></section>`);
+page('recruit.html', '採用情報｜山梨・甲府で働く', 'メディアブレインの採用情報。「ズバ抜けて働きがいのある職場」で、1000社1000人の志の創出に一緒に挑戦しませんか。', phero('Recruit', '採用情報', 'ズバ抜けて働きがいのある職場で、一緒に挑戦しませんか。') + `
+<section><div class="wrap split"><div class="im rv"><img src="${A('n-story.webp')}" alt="MB STORY" loading="lazy"></div><div class="rv"><div class="sh"><h2>MB STORY<small>デジタル社内報</small></h2></div><p class="lead">毎月発行のデジタル社内報で、社内の様子や社員をご紹介しています。</p><div class="gp-cta" style="margin-top:28px"><a class="btn" href="entry.html">気軽にエントリー →</a><a class="btn line" href="contact.html?kind=other">採用について問い合わせる</a></div></div></div></section>`);
 
-page('contact.html', 'お問い合わせ', 'メディアブレインへのお問い合わせ。', phero('Contact', 'お問い合わせ', 'OA機器・ICT・ホームページ・採用など、お気軽にご相談ください。') + `
+// ---------- entry / contact forms (posted to send.php, which mails info@media-b.com) ----------
+const consent = `<label class="agree"><input type="checkbox" name="agree" value="1" required><span><a href="${PRIVACY}" target="_blank" rel="noopener">個人情報の取扱いについて</a>に同意します<small>必須</small></span></label>`;
+const hp = `<div class="hp" aria-hidden="true"><label>website<input name="website" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="ts" value="">`;
+const opt = (list) => list.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+
+page('entry.html', 'エントリー｜採用', 'メディアブレインへのエントリーはこちら。新卒・中途・インターン、まずは話を聞いてみたい方もお気軽にどうぞ。', phero('Entry', 'エントリー', 'まずは気軽に、お話ししませんか。応募前の質問・見学のご希望も歓迎です。') + `
+<section><div class="wrap"><p>お電話でのご相談　<a class="tel" href="tel:${TEL}">${TEL}</a></p>
+<form data-form="entry" novalidate>
+<label>ご希望の区分<small>必須</small><select name="kind" required><option value="">選択してください</option>${opt([['new', '新卒'], ['mid', '中途'], ['intern', 'インターン'], ['talk', 'まずは話を聞いてみたい']])}</select></label>
+<label>お名前<small>必須</small><input name="name" data-l="お名前" autocomplete="name" required></label>
+<label>フリガナ<input name="kana" data-l="フリガナ"></label>
+<label>メールアドレス<small>必須</small><input name="email" data-l="メール" type="email" autocomplete="email" required></label>
+<label>電話番号<input name="tel" data-l="電話" type="tel" autocomplete="tel"></label>
+<label>現在の状況<select name="status" data-l="現在の状況"><option value="">選択してください</option>${opt([['student', '在学中'], ['working', '在職中'], ['off', '離職中'], ['other', 'その他']])}</select></label>
+<label>ひとこと・ご質問<textarea name="msg" data-l="ひとこと"></textarea></label>
+${consent}${hp}
+<button class="btn" type="submit" style="justify-self:start">エントリーする →</button><p class="fs" role="status" aria-live="polite"></p></form></div></section>`, { noCta: true });
+
+page('contact.html', 'お問い合わせ｜OA機器・ICT・HPのご相談', 'OA機器・複合機、ICT、ホームページ、採用のご相談はこちら。電話 055-268-2960。山梨県甲府市のメディアブレイン。', phero('Contact', 'お問い合わせ', 'OA機器・ICT・ホームページ・採用など、お気軽にご相談ください。') + `
 <section><div class="wrap"><p>お電話でのお問い合わせ　<a class="tel" href="tel:${TEL}">${TEL}</a></p>
-<form id="contact-form">
-<label>お問い合わせ種別<select name="kind"><option>サービスについて</option><option>導入のご相談</option><option>ご販売店様（卸）</option><option>採用・インターン</option><option>その他</option></select></label>
-<label>お名前<small>必須</small><input name="name" required></label>
-<label>会社名<input name="company"></label>
-<label>電話番号<input name="tel" type="tel"></label>
-<label>お問い合わせ内容<small>必須</small><textarea name="msg" required></textarea></label>
-<button class="btn" type="submit" style="justify-self:start">メールで送信する →</button></form></div></section>`, { noCta: true });
+<p class="note">受付時間 月～金 9:30～18:00。土日祝日・年末年始・夏期休暇中は、翌営業日以降の対応となります。内容によっては、メール以外の方法でご回答する場合があります。法人のお客様向けのフォームです（個人のお客様への直接販売は行っておりません）。</p>
+<form data-form="contact" novalidate>
+<label>お問い合わせ種別<small>必須</small><select name="kind" required><option value="">選択してください</option>${opt([['docs', '資料請求'], ['trial', '無料診断・無料試算・無料デモの申し込み'], ['quote', 'お見積り依頼'], ['consult', '導入のご相談'], ['partner', 'ご販売店様（卸）のご相談'], ['other', 'その他']])}</select></label>
+<label>ご関心のあるコト<select name="topic" data-l="関心分野"><option value="">選択してください</option>${opt([['sales', '営業が育ち、売上が伸びる（GROWTH PLUS+・AIテレアポ）'], ['energy', '電気代を減らしたい（節電・アイグリーズ）'], ['web', '問い合わせ・応募が来るHP'], ['people', 'カスハラ対策'], ['office', '複合機・プリンター・OA機器'], ['ict', 'ビジネスフォン・PC・セキュリティ'], ['place', 'デジタルサイネージ・ビッグパッド・オフィス家具'], ['other', 'その他']])}</select></label>
+<label>会社名<small>必須</small><input name="company" data-l="会社名" autocomplete="organization" required></label>
+<label>ご担当者名<small>必須</small><input name="name" data-l="お名前" autocomplete="name" required></label>
+<label>メールアドレス<small>必須</small><input name="email" data-l="メール" type="email" autocomplete="email" required></label>
+<label>電話番号<input name="tel" data-l="電話" type="tel" autocomplete="tel"></label>
+<label>お問い合わせ内容<textarea name="msg" data-l="内容"></textarea></label>
+${consent}${hp}
+<button class="btn" type="submit" style="justify-self:start">送信する →</button><p class="fs" role="status" aria-live="polite"></p></form></div></section>`, { noCta: true });
+
+page('thanks.html', '送信ありがとうございました', 'フォームの送信が完了しました。', phero('Thanks', '送信ありがとうございました', '') + `
+<section><div class="wrap"><p class="lead" style="max-width:720px">内容を受け付けました。担当者より、営業日にあわせてご連絡いたします。土日祝日・年末年始・夏期休暇中は、翌営業日以降のご連絡となります。お急ぎの場合は、お電話ください。</p>
+<p style="margin-top:20px"><a class="tel" href="tel:${TEL}">${TEL}</a></p>
+<p style="margin-top:32px"><a class="btn" href="index.html">トップページへ戻る</a></p></div></section>`, { noCta: true, noindex: true });
 
 // ---------- ENTREPRENEURSHIP 1000 (manifesto; text from 「私たちが本気でやろうとしていることは」) ----------
 const ln = (...t) => t.map((x) => `<span class="rv">${x}</span>`).join('');
@@ -433,8 +486,8 @@ ${ln('「この街をこうしたい」「こんな未来を残したい」そ�
 <p class="rv" style="margin-top:20px;color:#9d9da6;font-size:13px">メディアブレインのミッション ― 「1000社1000人の志の創出を、応援で溢れる地域づくりを実現し、共感と調和を通じて、歓喜と感動に満ちた未来を共に形創る」（<a href="vision.html#brand" style="border-bottom:1px solid #666">ブランドビジョン</a>）</p>
 <div class="rv" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:36px"><a class="btn" href="contact.html">1000のうちの一人になる →</a><a class="btn line-w" href="vision.html">経営理念を見る</a></div></div></section>`, { css: '<link rel="stylesheet" href="e1000.css">', cls: ' class="e"', noCta: true });
 
-page('index.html', 'コトを起こす会社｜ENTREPRENEURSHIP 1000', '山梨のOA・ICT総合商社メディアブレイン。モノを売る会社から、コトを起こす会社へ。1000社。1000人のアントレプレナー。', `
-<div class="slider">
+page('index.html', '山梨のOA機器・ICT総合商社（甲府市）', '山梨県甲府市のOA機器・複合機・ICT・Web制作の総合商社。2008年創立。「モノを売る会社から、コトを起こす会社へ」。ENTREPRENEURSHIP 1000 に挑戦中。', `
+<h1 class="sr">山梨のOA・ICT総合商社 メディアブレイン ― モノを売る会社から、コトを起こす会社へ</h1><div class="slider">
 <div class="slides">
 <a class="slide on" href="vision.html" data-label="メディアブレイングループは、地域・企業様と互いに手を取り合い、持続可能な社会を目指します。"><picture><source media="(max-width:760px)" srcset="${A('hero-sp.webp')}"><img src="${A('hero1.png')}" alt="メディアブレイングループは、地域・企業様と互いに手を取り合い持続可能な社会を目指します。"></picture></a>
 <a class="slide gp-s" href="service.html#k-sales" data-label="GROWTH PLUS+ ― 営業にAIを実装する仕組みで、企業の成長発展と社員のしあわせが両立する社会を実現する"><div class="wrap gp-in"><div class="gp-in-t"><img class="gl" src="${A('gp-logo-horizontal.png')}" alt="GROWTH PLUS+ AI MANAGEMENT PARTNER"><span class="gp-pill">「日本でいちばん大切にしたい会社」がつくった。</span><b class="t">営業にAIを実装する仕組みで<br>企業の成長発展と社員の<em>しあわせ</em>が<br>両立する社会を実現する</b><span class="en">GROW PEOPLE. GROW BUSINESS.</span><span class="go">サービスの詳細はこちら →</span></div><img class="ph" src="${A('gp-photo-hero.png')}" alt=""></div></a>
@@ -495,3 +548,11 @@ ${sh('Service', 'お客様のコトから選ぶ', 'service.html')}
 <a class="btn white" href="recruit.html">インターン・リクルート →</a></div></section>`, { splashOn: true });
 
 console.log('built');
+
+// ---------- sitemap.xml (every indexable page; lab.html and thanks.html are excluded) ----------
+const today = new Date().toISOString().slice(0, 10);
+writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemap.map((f) => `<url><loc>${f === 'index.html' ? SITE : SITE + f}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+</urlset>
+`);

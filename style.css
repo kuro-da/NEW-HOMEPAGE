@@ -1,5 +1,5 @@
 :root{
-  --red:#db1d16; --deep:#7f0d09; --ink:#1a1a1a; --mute:#767676; --line:#e5e5e5;
+  --red:#db1d16; --deep:#7f0d09; --ink:#1a1a1a; --mute:#666; --line:#e5e5e5;
   --bg:#fff; --soft:#f6f5f4; --pink:#fdecea;
   --en:"Space Grotesk",sans-serif; --jp:"Noto Sans JP",sans-serif;
   --hd:72px;
@@ -510,3 +510,20 @@ nav>ul>li:first-child>a::before{content:"";display:inline-block;width:7px;height
 .sp-l li::before{content:"";position:absolute;left:0;top:.9em;width:12px;height:2px;background:var(--red)}
 .sp-f{margin-top:36px;font-weight:700;font-size:clamp(14px,1.6vw,20px);line-height:2;color:var(--ink)}
 .sp-f b{display:block;font-size:clamp(24px,4vw,48px);color:var(--red);margin-top:4px}
+
+/* ---------- phase 1: accessibility & temporary guards ---------- */
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.menu{min-height:44px}
+.sub a{min-height:40px}
+/* links without a destination yet: not clickable (re-enable by giving them a real href) */
+a[href="#"]{pointer-events:none;cursor:default}
+/* ---------- forms ---------- */
+.note{font-size:13px;color:var(--mute);max-width:720px;margin-top:12px;line-height:1.9}
+.agree{display:flex;align-items:flex-start;gap:10px;font-weight:500}
+.agree input{width:auto;margin-top:.45em;flex:none}
+.agree a{text-decoration:underline}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fs{min-height:1.6em;font-size:14px;font-weight:700}
+.fs.err{color:var(--red)}
+.fs a{text-decoration:underline}
