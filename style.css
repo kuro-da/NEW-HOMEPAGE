@@ -620,3 +620,27 @@ a.bz-of:hover h3{color:var(--red)}
 .wk-figs figure{margin:0}.wk-figs img{aspect-ratio:3/2;object-fit:cover}
 @media (max-width:900px){.bz-nums{grid-template-columns:repeat(2,1fr)}.store{grid-template-columns:1fr;gap:20px}.store.rev .im{order:0}.bz-wide{aspect-ratio:16/9}}
 @media (max-width:560px){.wk-figs{grid-template-columns:1fr}}
+/* product detail pages (products/<slug>.html) */
+.chips a{font-size:11px;font-weight:700;padding:1px 10px;border:1px solid var(--red);color:var(--red);transition:.2s}
+.chips a:hover{background:var(--red);color:#fff}
+.pd-im{background:var(--soft)}.pd-im img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pd-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.pd-for{border:1px solid var(--line);background:#fff;padding:26px 28px}
+.pd-for h3{font-size:16px;font-weight:900;margin-bottom:14px}
+.pd-mk{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pd-mk span{font-family:var(--en);font-weight:700;font-size:14px;letter-spacing:.04em;padding:8px 16px;border:1px solid var(--line);background:#fff}
+.pd-models{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:20px}
+.pd-models div{background:#fff;border:1px solid var(--line);padding:16px;text-align:center}
+.pd-models img{width:100%;aspect-ratio:300/163;object-fit:contain}
+.pd-models b{display:block;font-family:var(--en);font-size:15px;margin-top:10px}
+.pd-models span{font-size:12.5px;color:var(--mute)}
+.pd-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:28px}
+.pd-figs figure{margin:0;background:#fff;border:1px solid var(--line)}
+.pd-figs img{width:100%;height:auto}
+.pd-figs figcaption{font-size:12.5px;color:var(--mute);padding:10px 14px}
+.pd-tbl{width:100%;max-width:640px;border-collapse:collapse;margin-top:20px;background:#fff;font-size:14px}
+.pd-tbl th,.pd-tbl td{border:1px solid var(--line);padding:10px 14px;text-align:center}
+.pd-tbl thead th{background:var(--ink);color:#fff}
+.pd-tbl tbody th{background:var(--soft);font-weight:700}
+.pd-lk{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font-size:13.5px;font-weight:700}
+.pd-lk a{color:var(--red);text-decoration:underline}

@@ -64,7 +64,7 @@ const splash = `<div id="splash" aria-hidden="true"><div class="in"><img class="
 
 const header = (cur) => `<header><div class="wrap bar">
 <a href="index.html" class="logo" aria-label="株式会社メディアブレイン"><img src="${A('logo.png')}" alt="mediaBRAIN Grit For The Customer"></a>
-<nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'works.html' && cur.startsWith('works/')) ? ' class="on"' : ''}>${t}</a>${sub.length ? `<div class="sub">${sub.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>` : ''}</li>`).join('')}</ul></nav>
+<nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'works.html' && cur.startsWith('works/')) || (h === 'service.html' && cur.startsWith('products/')) ? ' class="on"' : ''}>${t}</a>${sub.length ? `<div class="sub">${sub.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>` : ''}</li>`).join('')}</ul></nav>
 <div class="hr"><a class="tel h" href="tel:${TEL}">${TEL}</a><a class="btn s" href="contact.html">お問い合わせ</a><button class="menu" id="menu" aria-label="メニュー" aria-controls="nav" aria-expanded="false">MENU</button></div></div></header><main>`;
 
 const cta = `<section class="cta-band"><div class="wrap">
@@ -585,7 +585,7 @@ Instagram
 T3works合同会社
 株式会社メディコス
 ### お申込み・お問い合わせはこちら↓↓↓
-[申し込む・問い合わせる](https://docs.google.com/forms/d/e/1FAIpQLSdgmmM67hZQi6a5nFDlwQapn7OozSWk5XvCBX_hNMIzsbvCCQ/viewform)
+(このイベントは終了しました)
 ※予定定員に達し次第受付終了となります。
 ` },
   { slug: "2025-08-newsletter", date: "2025-08-12", cat: "お知らせ", title: "【 社内報 】2025年6,7月発行！", thumb: "2025-08-newsletter-2.webp", src: "https://www.media-b.com/uncategorized/【-社内報-】2025年6-7月発行！/", body: `
@@ -679,22 +679,25 @@ const nrel = (p) => {
 };
 
 
+// 取扱商品の一覧（service.html の「Means」と business-am.html のチップ）。5番目はリンク先（商品の詳細ページ products/<slug>.html。下の products を参照）。
 const services = [
-  ['ホームページ・DTPデザイン制作', '専門チームがWebデザイン、ホームページ、ECサイトを制作します。', 'Web', 's-web.jpg'],
-  ['複合機（SHARP）', '最新機種から中古まで。カラー・モノクロ両対応でご提案します。', 'OA', 's-copy.jpg'],
-  ['Gプリ | GiftPrinter', '本体・保守・トナーなどのプリンターコストをまとめて最適化。', 'OA', 's-gprint.jpg'],
-  ['レーザープリンター', 'CANON・EPSONなど各メーカーを、業務に合わせてご提案。', 'OA', 's-laser.jpg'],
-  ['トナー・インクカートリッジ', '純正・汎用・リサイクル品から、ご要望に合わせて選べます。', 'OA', 's-toner.jpg'],
-  ['コピー機・プリンター修理', '不具合・故障時の修理とメンテナンスに対応します。', 'OA', 's-repair.jpg'],
-  ['OA機器レンタル', '会議やイベントにも。必要な期間だけレンタルできます。', 'OA', 's-rental.jpg'],
-  ['パソコン・その他機器', '毎日使うパソコンを、用途と予算に合わせてご提案。', 'ICT', 's-pc.jpg'],
-  ['ビジネスフォン', '移転・増設・入替まで。通話環境をトータルで整えます。', 'ICT', 'biz-bp.webp'],
-  ['オフィス家具', 'デスク・イス・書庫まで、移転や老朽化の入替をサポート。', 'Office', 's-furniture.jpg'],
-  ['オフィスセキュリティ', '複雑化するサイバー攻撃に、統合的なセキュリティで備えます。', 'ICT', 's-security.jpg'],
-  ['デジタルサイネージ', '店頭・施設の映像表示で、集客と情報発信を支援します。', 'Digital', 's-signage.jpg'],
-  ['ビッグパッド', 'ペーパーレス会議や遠隔会議に。プレゼンの説得力を高めます。', 'Digital', 's-bigpad.jpg'],
-  ['空気清浄機', 'SHARP プラズマクラスター搭載の業務用空気清浄機。', 'Office', 's-air.jpg'],
+  ['ホームページ・DTPデザイン制作', '専門チームがWebデザイン、ホームページ、ECサイトを制作します。', 'Web', 's-web.jpg', 'web.html'],
+  ['複合機（SHARP）', '最新機種から中古まで。カラー・モノクロ両対応でご提案します。', 'OA', 's-copy.jpg', 'products/copy.html'],
+  ['Gプリ | GiftPrinter', '本体・保守・トナーなどのプリンターコストをまとめて最適化。', 'OA', 's-gprint.jpg', 'products/gift-printer.html'],
+  ['レーザープリンター', 'CANON・EPSONなど各メーカーを、業務に合わせてご提案。', 'OA', 's-laser.jpg', 'products/laser-printer.html'],
+  ['トナー・インクカートリッジ', '純正・汎用・リサイクル品から、ご要望に合わせて選べます。', 'OA', 's-toner.jpg', 'products/toner-ink.html'],
+  ['コピー機・プリンター修理', '不具合・故障時の修理とメンテナンスに対応します。', 'OA', 's-repair.jpg', 'products/maintenance.html'],
+  ['OA機器レンタル', '会議やイベントにも。必要な期間だけレンタルできます。', 'OA', 's-rental.jpg', 'products/oa-rental.html'],
+  ['パソコン・その他機器', '毎日使うパソコンを、用途と予算に合わせてご提案。', 'ICT', 's-pc.jpg', 'products/pc.html'],
+  ['ビジネスフォン', '移転・増設・入替まで。通話環境をトータルで整えます。', 'ICT', 'products/phone-hero.jpg', 'products/business-phone.html'],
+  ['オフィス家具', 'デスク・イス・書庫まで、移転や老朽化の入替をサポート。', 'Office', 's-furniture.jpg', 'products/office-furniture.html'],
+  ['オフィスセキュリティ', '複雑化するサイバー攻撃に、統合的なセキュリティで備えます。', 'ICT', 's-security.jpg', 'products/security.html'],
+  ['デジタルサイネージ', '店頭・施設の映像表示で、集客と情報発信を支援します。', 'Digital', 's-signage.jpg', 'products/digital-signage.html'],
+  ['ビッグパッド', 'ペーパーレス会議や遠隔会議に。プレゼンの説得力を高めます。', 'Digital', 's-bigpad.jpg', 'products/bigpad.html'],
+  ['空気清浄機', 'SHARP プラズマクラスター搭載の業務用空気清浄機。', 'Office', 's-air.jpg', 'products/air-cleaner.html'],
 ];
+// service.html の各「コト」のタグ → 商品の詳細ページ
+const TAG_PD = { '複合機': 'copy', 'Gプリ': 'gift-printer', 'トナー・インク': 'toner-ink', '修理・保守': 'maintenance', 'OAレンタル': 'oa-rental', 'ビジネスフォン': 'business-phone', 'パソコン': 'pc', 'セキュリティ': 'security', 'デジタルサイネージ': 'digital-signage', 'ビッグパッド': 'bigpad', 'オフィス家具': 'office-furniture', '空気清浄機': 'air-cleaner' };
 // 導入実績は下の cases（works/<slug>.html を生成）にまとめた。旧 works 配列の11件はすべて cases に移行済み。
 // ---------- 導入実績（works/<slug>.html）。本文は現行 media-b.com の /case/caseNN/ と事例記事の原文（取材当時の内容） ----------
 // 事例の追加方法: cases に1件足して `node build.mjs`。画像は assets/works/ に置く（500KB超は '-1200.jpg' の縮小版があれば自動でそちらを使う）。
@@ -770,7 +773,7 @@ const cases = [
 ];
 const wcard = (c) => `<a href="works/${c.slug}.html" class="card rv"><div class="im"><img src="${WK(c.imgs[0])}" alt="${esc(c.name)}" loading="lazy"></div><h3>${esc(c.name)}</h3><p>${esc(c.summary)}</p><div class="chips">${c.chips.map((x) => `<span>${x}</span>`).join('')}</div></a>`;
 
-const card = (h, p, chips, img) => `<a href="#" class="card rv"><div class="im"><img src="${A(img)}" alt="${h}" loading="lazy"></div><h3>${h}</h3><p>${p}</p><div class="chips">${chips.map((c) => `<span>${c}</span>`).join('')}</div></a>`;
+const card = (h, p, chips, img, href = '#') => `<a href="${href}" class="card rv"><div class="im"><img src="${A(img)}" alt="${h}" loading="lazy"></div><h3>${h}</h3><p>${p}</p><div class="chips">${chips.map((c) => `<span>${c}</span>`).join('')}</div></a>`;
 
 const biz = [
   ['BUSINESS PARTNER', 'OA機器卸売販売事業', 'オフィスサプライ品を幅広く取り揃え、独自の販売管理システムを構築。南アルプス市の物流センターから全国へ発送します。', 'business-bp.html', 'biz-bp.webp', '全国の販売店様の「売れる」を、支える。'],
@@ -956,7 +959,7 @@ ${b.wide ? `<div class="bz-wide rv"><img src="${BZ(b.wide)}" alt="" ></div>` : '
 <div class="gp-cta" style="margin-top:28px"><a class="btn" href="contact.html?kind=${b.cta[1]}&amp;topic=${b.cta[2]}">${b.cta[0]} →</a>${b.id === 'food' ? '<a class="btn line" href="#stores">店舗を見る</a>' : ''}</div></div></div></section>
 ${b.nums ? `<section class="band"><div class="wrap"><div class="bz-nums">${b.nums.map(([v, u, l]) => `<div class="rv"><b>${v}<small>${u}</small></b><span>${l}</span></div>`).join('')}</div></div></section>` : ''}
 ${b.offers ? `<section class="soft"><div class="wrap">${sh('What we do', '提供内容')}<div class="bz-offers">${b.offers.map(offer).join('')}</div>
-${b.items ? `<div class="chips rv" style="margin-top:32px">${services.map((s) => `<span>${s[0]}</span>`).join('')}</div>` : ''}</div></section>` : ''}
+${b.items ? `<div class="chips rv" style="margin-top:32px">${services.map((s) => `<a href="${s[4]}">${s[0]}</a>`).join('')}</div>` : ''}</div></section>` : ''}
 <section${b.offers ? '' : ' class="soft"'}><div class="wrap">${sh(...(b.strengthsTitle || ['Strength', '私たちの強み']))}
 <div class="bz-st">${b.strengths.map(([h, p, img], i) => `<div class="rv">${img ? `<img src="${BZ(img)}" alt="" loading="lazy">` : ''}<b>${String(i + 1).padStart(2, '0')}</b><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>
 ${b.team ? `<div class="bz-team rv"><img src="${BZ(b.team)}" alt="${b.short}のメンバー" loading="lazy"></div>` : ''}</div></section>
@@ -1042,7 +1045,7 @@ ${k.img ? `<div class="kz-im rv"><img src="${A(k.img)}" alt="" loading="lazy"></
 ${k.formula ? `<div class="fml"><span>${k.formula[0]}</span><i>＝</i><span class="hl">${k.formula[1]}</span><i>×</i><span class="hl">${k.formula[2]}</span><i>×</i><span>${k.formula[3]}</span><small>AIテレアポで「数」を、GROWTH PLUS+で「率」を。両輪で売上は跳ねます。</small></div>` : ''}
 ${k.proof ? `<p class="proof">${k.proof}</p>` : ''}${k.feature ? gpBlock : ''}</div>
 <div class="kz-f rv"><div class="first"><small>最初の一歩</small><b>${k.first}</b></div>
-<div class="chips">${k.tags.map((t) => `<span>${t}</span>`).join('')}</div>
+<div class="chips">${k.tags.map((t) => (TAG_PD[t] ? `<a href="products/${TAG_PD[t]}.html">${t}</a>` : `<span>${t}</span>`)).join('')}</div>
 <a class="btn" href="contact.html?kind=${(CTA[k.id] || [])[1] || 'consult'}&amp;topic=${k.id}">${(CTA[k.id] || [])[0] || 'このコトを相談する'} →</a>${k.page ? `<a class="btn line" href="${k.page[0]}">${k.page[1]} →</a>` : ''}</div>
 </div></div></section>`).join('\n')}
 
@@ -1053,10 +1056,10 @@ ${sh('How we work', '進め方')}
 <div class="rv"><b>02</b><h4>決める</h4><p>「どうなりたいか」から逆算して、必要な手段だけをご提案します。</p></div>
 <div class="rv"><b>03</b><h4>やり切る</h4><p>導入して終わりにしません。「実行支援」と「現場関与」で、成果が出るまで伴走します。</p></div></div></div></section>
 
-<section><div class="wrap">
+<section id="means"><div class="wrap">
 ${sh('Means', 'コトを支える、モノ・サービス一覧')}
 <p class="lead rv" style="margin:-16px 0 32px">お客様のコトを実現するための「手段」として、取り扱う商品・サービスの一覧です。</p>
-<div class="grid4">${services.map(([h, p, c, img]) => card(h, p, [c], img)).join('')}</div></div></section>`);
+<div class="grid4">${services.map(([h, p, c, img, href]) => card(h, p, [c], img, href)).join('')}</div></div></section>`);
 
 page('works.html', '導入実績｜山梨の企業・店舗の事例', 'OA機器、ICT、ホームページ、サイネージなどの導入事例。導入いただいた山梨の企業・店舗の取り組みを紹介します。', phero('Case Study', '導入実績（コトの実績）', 'お客さまとともに、パートナーシップの精神をもって取り組んだ事例をご紹介します。') + `
 <section><div class="wrap"><div class="grid3">${cases.map(wcard).join('')}</div>
@@ -1088,6 +1091,181 @@ ${c.note ? `<p class="note">${c.note}</p>` : ''}<p class="note">掲載してい�
 <nav class="pnav" aria-label="前後の事例">${nb[0] ? `<a href="works/${nb[0].slug}.html">← ${esc(nb[0].name)}</a>` : '<span></span>'}<a href="works.html">一覧へ</a>${nb[1] ? `<a href="works/${nb[1].slug}.html">${esc(nb[1].name)} →</a>` : '<span></span>'}</nav>
 <script type="application/ld+json">${ld}</script></div></section>
 ${others.length ? `<section class="soft"><div class="wrap">${sh('More Cases', 'ほかの導入実績', 'works.html')}<div class="grid3">${others.map(wcard).join('')}</div></div></section>` : ''}`);
+});
+
+// ---------- products/<slug>.html（取扱商品の詳細） ----------
+// 内容の根拠: 現行 media-b.com の /service/<商品>/（2026年9月更新）。写真も同ページのもの（assets/products/。500KB超は '-1200.jpg' の縮小版を自動で使う）。
+// ルール: 価格は載せない（すべて「お見積り」）。現行ページに根拠のない数字・実績は書かない。不足は todo（【要確認】の枠）へ。
+//   koto: service.html の該当セクション（office / ict / place）   cases: 関連する導入実績の slug   news: 関連するお知らせの slug
+//   cta: [ボタンの文言, contact.html の kind]（1つ目が主ボタン）   links: メーカーの公式ページなど（外部リンク）
+const PD = (f) => { const r = f.replace(/\.[a-z0-9]+$/i, '-1200.jpg'); return `assets/products/${existsSync(join(OUT, 'assets/products', r)) ? r : f}`; };
+const PD_WIN = { oc: '株式会社メディアブレイン OCチーム', am: '株式会社メディアブレイン エリアマーケティンググループ' };
+const KOTO_LINK = { office: ['service.html#k-office', 'OA・複合機', '毎日の業務を止めずに回し、ムダを減らす'], ict: ['service.html#k-ict', 'ICT・セキュリティ', 'ICTを安心して使える状態に'], place: ['service.html#k-place', '場づくり', '人が集まり、伝わる「場」をつくる'] };
+const products = [
+  { slug: 'copy', name: '複合機（SHARP）', en: 'Multifunction Machine', src: 'https://www.media-b.com/service/copy/', img: 'copy-hero.jpg', koto: 'office', win: 'oc',
+    catch: '最新機種から中古機まで。カラー・モノクロの両方から、用途に合わせてご提案します。',
+    lead: ['メディアブレインでは、SHARP の複合機を取り扱っています。最新の機種から中古の複合機まで、カラー機・モノクロ機の両方をご用意しています。', 'お使いになる用途に合わせて、機種と契約方式をご提案します。'],
+    features: [['選べる契約方式', '一括買取、リース契約、短期・長期のレンタル契約など。ご事情に合わせた方式で導入できます。'], ['新品も中古も', '最新機種から中古機まで取り扱っているので、ご予算や使い方に合わせて選べます。'], ['自社のメンテナンスチーム', '自社のメンテナンス担当が、万が一のトラブルにも早めに対応します（対応時間は平日 9:30〜18:00）。']],
+    forWho: ['複合機の入れ替えや、新規の導入を考えている', '買取・リース・レンタルを比べて決めたい', '故障したときに、すぐ相談できる会社に任せたい'],
+    figs: [['maintenance-team.jpg', '自社のメンテナンス担当が対応します']], links: [['https://jp.sharp/business/print/', 'SHARP 複合機の製品一覧（シャープ公式サイト）']],
+    related: ['gift-printer', 'toner-ink', 'maintenance'], news: ['2025-09-solution-fair-2025'],
+    cta: [['お見積りを依頼する', 'quote'], ['カタログ・資料を請求する', 'docs']],
+    todo: ['現行ページにあった SHARP 複合機のカタログ（PDF、2023年6月掲載）は移していません。資料請求で最新のカタログをお送りする形にしました。', '取り扱い機種・中古機の在庫など、具体的なラインナップは現行ページに記載がないため載せていません。'] },
+
+  { slug: 'gift-printer', name: 'Gプリ | GiftPrinter', en: 'Gift Printer', src: 'https://www.media-b.com/service/gift_printer/', img: 'gprint-hero.jpg', koto: 'office', win: 'am',
+    catch: 'プリンターの本体・保守・消耗品のコストを、まとめて見直すサービスです。',
+    lead: ['プリンターには、本体の費用、保守の料金、用紙やトナーなど、導入時と使い続けるための費用がかかります。', 'Gプリは、販売店様向けの卸売事業で得たスケールメリットと、複数のマシンメーカーから認定を受けたエンジニアのメンテナンス力を活かしたサービスです。お客様のニーズに合わせて、プリンターの本体と保守の料金をいただかない形にすることで、オフィスのコストを大きく下げられるようにしました（導入には一部条件があります）。'],
+    features: [['複合機との併用で、経費を抑える', 'プリンター本体と導入の費用がかからない形で導入できます。トナーなどの消耗品も OA の総合商社ならではの価格でご提供できるので、毎月の出力コストも下げられます。'], ['保守費用がかからず、アフターケアも', '紙詰まりや印字不良など、導入後のトラブルにもすぐ対応します。メンテナンスは無料なので、出力量の多い会社様にも安心してお使いいただけます。'], ['ニーズに合わせて機種を選べる', '国内メーカーの A4 モノクロ機から A3 カラー機、A4 カラー複合機まで。業務内容に合わせて、オフィスにぴったりの機種をご提案します。']],
+    forWho: ['プリンターの本体・保守・トナーの費用をまとめて見直したい', '印刷枚数が多く、保守の費用が気になっている', '複合機と使い分けて、ムダな経費を減らしたい'],
+    figs: [['gprint-compare.png', '従来型とGプリのコストの比較（用紙代・トナー代は従来どおり）'], ['gprint-4.png', 'A4カラー機・A3カラー機・A4カラー複合機から選べます']], links: [['https://g-pri.com/', 'Gプリ | GiftPrinter 公式サイト']],
+    related: ['copy', 'toner-ink', 'laser-printer'], news: [],
+    cta: [['導入のお見積りを依頼する', 'quote'], ['Gプリの資料を請求する', 'docs']],
+    note: 'すでにご購入済みの製品についてのお問い合わせは、お電話でサポート窓口までお願いします。',
+    todo: ['「本体費用・導入費用・保守費用がかからない」は現行ページの記載です。現在の提供条件（「導入には一部条件があります」の中身）と、この表現で載せてよいかをご確認ください。', '現行ページにある「プリンター消耗品の月間販売本数20万本以上」は、最新の数字か確認できないため載せていません。載せる場合は最新の数字をお知らせください。'] },
+
+  { slug: 'laser-printer', name: 'レーザープリンター', en: 'Laser Printer', src: 'https://www.media-b.com/service/laser_printer/', img: 'laser-hero.jpg', koto: 'office', win: 'oc',
+    catch: 'Canon・EPSON など各メーカーのレーザープリンターを、業務に合わせてご提案します。',
+    lead: ['メディアブレインでは、Canon や EPSON など、各メーカーのレーザープリンターを取り扱っています。', '業務に合わせたプリンティングの仕組みをご提案しますので、ご要望があればお気軽にご相談ください。'],
+    features: [['各メーカーから選べる', 'Canon・EPSON をはじめ、複数のメーカーから業務に合う機種を選べます。'], ['業務に合わせたご提案', '印刷する量や用紙、カラーの要否など、使い方をうかがってから機種をご提案します。'], ['消耗品・保守までまとめて', 'トナーの手配や修理・メンテナンスも、同じ窓口でご相談いただけます。']],
+    makers: ['Canon', 'EPSON'],
+    forWho: ['今のプリンターが古くなり、入れ替えを考えている', '業務に合う機種がどれか分からない', 'プリンターと消耗品の窓口をひとつにしたい'],
+    links: [['https://canon.jp/business/solution/business-printer/satera', 'Canon Satera（サテラ）の製品一覧（キヤノン公式サイト）']],
+    related: ['gift-printer', 'toner-ink', 'maintenance'], news: [],
+    cta: [['お見積りを依頼する', 'quote'], ['カタログ・資料を請求する', 'docs']],
+    todo: ['現行ページにあった Canon Satera のカタログ（PDF、2023年6月掲載）は移していません。資料請求で最新のカタログをお送りする形にしました。', '「消耗品・保守までまとめて」は、トナー・修理の各ページの内容をもとにした書き方です。レーザープリンターでも同じ対応でよいかご確認ください。'] },
+
+  { slug: 'toner-ink', name: 'トナー・インクカートリッジ', en: 'Toner / Ink Cartridge', src: 'https://www.media-b.com/service/toner_ink_cartridge/', img: 'toner-hero.jpg', koto: 'office', win: 'oc',
+    catch: '純正品・汎用品・リサイクル品から、ご要望と使い方に合わせてご提案します。',
+    lead: ['トナー・インクカートリッジには、メーカーの純正品、汎用品、リサイクルメーカーが製造しているリサイクル品があります。', 'お客様のご要望・使い方に合わせて、合ったトナー・インクをご提案します。'],
+    features: [['3つの種類から選べる', '純正品・汎用品・リサイクル品から、コストと安心感のバランスで選べます。'], ['主要メーカーに対応', 'SHARP・Canon・EPSON・RICOH・Brother など、主なメーカーの製品を取り扱っています。'], ['販売後のアフターサービス', 'リサイクル品は不具合が多いという印象があるかもしれません。自社のメンテナンス担当による、プリンターの無料清掃や不具合への対応の体制を整えています（山梨県内のみ）。']],
+    makers: ['SHARP', 'Canon', 'EPSON', 'FUJIFILM', 'NEC', 'OKI', 'RICOH', 'Brother', 'KYOCERA'],
+    table: { head: ['', '純正品', '汎用品', 'リサイクル品'], rows: [['コスト', '定価並', '価格安', '最安'], ['不具合', '少', '中', '多']] },
+    forWho: ['トナー・インクのコストを下げたい', '純正品とリサイクル品のどちらがいいか迷っている', 'リサイクル品を使いたいが、不具合が心配'],
+    related: ['maintenance', 'gift-printer', 'laser-printer'], news: ['2025-12-delivery-delay'],
+    cta: [['トナー・インクのお見積りを依頼する', 'quote'], ['価格表を請求する', 'docs']],
+    todo: ['現行ページの「価格表配信申し込み・見積もり依頼」フォームは、新サイトのお問い合わせフォーム（資料請求・お見積り依頼）に置きかえました。価格表の配信方法（メール・FAXなど）をご確認ください。'] },
+
+  { slug: 'maintenance', name: 'コピー機・プリンター修理・メンテナンス', en: 'Repair & Maintenance', src: 'https://www.media-b.com/service/maintenance/', img: 'maintenance-team.jpg', koto: 'office', win: 'oc',
+    catch: 'コピー機・プリンターの不具合は、メディアブレインのメンテナンス担当にご相談ください。',
+    lead: ['仕事にコピー機・プリンターは欠かせません。不調が起きると、業務に大きな影響が出ます。', 'メーカーや保守会社に連絡しても対応に時間がかかったり、思ったより費用がかかったりした経験はありませんか。突然のトラブルのときは、一度メディアブレインにご相談ください。できる限り即日で、修理にうかがいます。'],
+    features: [['できる限り即日で対応', '自社のメンテナンス担当が、できる限りその日のうちに修理にうかがいます。保守の契約も承っています。'], ['清掃で不具合を防ぐ', '複合機やプリンターの不具合は、こまめなメンテナンスで防げる場合があります。リサイクルトナーなどを使う場合は特に、清掃の有無で不具合の起きやすさが変わります。弊社で導入いただいた複合機の清掃も行っています。'], ['山梨県内で対応', '対応地域は山梨県内です。都留市・大月市・富士吉田市など一部の地域では、当日の対応が難しい場合があります。その際は日程を調整してご案内します。']],
+    forWho: ['コピー機・プリンターが急に動かなくなった', '修理の依頼先や保守の契約を見直したい', '紙詰まりや印字のかすれが続いている'],
+    info: [['対応時間', '平日 9:30〜18:00'], ['対応地域', '山梨県内（都留市・大月市・富士吉田市など一部の地域は、日程を調整してご案内します）']],
+    links: [['https://www.youtube.com/watch?v=HLTWEM394Z8', '動画「ドラム」の故障について（YouTube）']],
+    related: ['copy', 'toner-ink', 'gift-printer'], news: [],
+    cta: [['修理・保守を依頼する（お見積り）', 'quote'], ['保守契約の資料を請求する', 'docs']],
+    todo: ['現行ページの「格安料金にて」は、価格を載せない方針に合わせて外しました。', '保守契約の内容（対象機種・メニュー）は、現行ページに記載がないため載せていません。'] },
+
+  { slug: 'oa-rental', name: 'OA機器レンタル', en: 'OA Equipment Rental', src: 'https://www.media-b.com/service/oa_rental/', img: 'rental-hero.jpg', koto: 'office', win: 'oc',
+    catch: '会議やイベントにも。必要な期間だけ、OA機器をレンタルできます。',
+    lead: ['OA機器のレンタルを行っています。', 'レンタルのコピー機は、社内会議をはじめ、各種イベントなどでも幅広く使われています。そのほかの OA 機器のレンタルも承っていますので、お気軽にご相談ください。'],
+    features: [['複合機・プリンター', '印刷物や FAX を多く扱う事務所では欠かせない機器です。決まった期間だけ使いたい方は、ぜひご検討ください。'], ['ビッグパッド', 'プレゼン資料や会議室での資料の共有、オンライン会議などに使われています。パソコンとつないで画面を共有するなど、幅広く使えます。まずは一度、試してみることをおすすめしています。'], ['そのほかの OA 機器も', 'ここにない機器のレンタルも承っています。用途と期間をお知らせください。']],
+    forWho: ['イベントや繁忙期など、決まった期間だけ機器を使いたい', '購入の前に、ビッグパッドを一度試してみたい', '仮事務所・移転のあいだの機器を用意したい'],
+    related: ['copy', 'bigpad', 'maintenance'], news: [],
+    cta: [['レンタルのお見積りを依頼する', 'quote'], ['資料を請求する', 'docs']],
+    todo: ['レンタルの期間・料金・対象機種の一覧は、現行ページに記載がないため載せていません（料金は掲載しない方針）。', '現行ページの「弊社導入実績はコチラ」（複合機カテゴリ）に当たる事例が、新サイトの導入実績にはまだありません。'] },
+
+  { slug: 'pc', name: 'パソコン・その他機器', en: 'PC & Devices', src: 'https://www.media-b.com/service/pc_otherequipment/', img: 'pc-hero.jpg', koto: 'ict', win: 'oc',
+    catch: '毎日使うパソコンを、使う環境・用途・ご予算に合わせてご提案します。',
+    lead: ['パソコンは、ほとんど毎日使うものです。どのパソコンを買えばいいか、そもそもどんなパソコンがあるのか、買ったあとの設定は自分でできるか。考えることはたくさんあります。', 'メディアブレインでは、お客様の環境や使い方、ご予算に合わせたパソコンをご提供しています。'],
+    features: [['環境・用途・予算に合わせて', '使う場所や仕事の内容、ご予算をうかがってから、合うパソコンをご提案します。'], ['パソコンの困りごとに対応', 'パソコンが遅い、起動しない、ネットにつながらない。そんなご相談にも対応しています。'], ['毎月の特価表をご案内', '月に1度、取り扱いパソコンの特価表をご案内しています。ご希望の方はお申し込みください。']],
+    forWho: ['どのパソコンを選べばいいか分からない', '希望のスペックやご予算が決まっていて、合う機種を探している', 'パソコンが遅い・起動しない・ネットにつながらない'],
+    related: ['security', 'business-phone', 'oa-rental'], cases: ['shirane-nas'], news: [],
+    cta: [['パソコンの特価表を請求する', 'docs'], ['お見積りを依頼する', 'quote']],
+    todo: ['「その他機器」に含まれる商品（周辺機器・ネットワーク機器など）の具体的な一覧は、現行ページに記載がないため載せていません。', '関連する導入実績として、シラネ精工様の「COCORO NAS」の事例を出しています。パソコン・その他機器の事例として扱ってよいかご確認ください。'] },
+
+  { slug: 'business-phone', name: 'ビジネスフォン', en: 'Business Phone', src: 'https://www.media-b.com/service/business-phone/', img: 'phone-hero.jpg', koto: 'ict', win: 'oc',
+    catch: '毎日の電話を、使いやすく。業務に合ったビジネスフォンをご提案します。',
+    lead: ['仕事に電話は欠かせません。だからこそ、ちょっとした不具合や使いにくさがストレスになり、仕事の効率にも影響します。', '使いやすく、コストの見直しも期待できるビジネスフォンで、会社の毎日の業務を支えます。'],
+    features: [['使いやすさを見直す', '今の電話で不便に感じていることをうかがい、業務に合う機種と使い方をご提案します。'], ['コストの見直しも', '機器の入れ替えにあわせて、電話まわりのコストも一緒に見直せます。'], ['同じ窓口で相談できる', '複合機・パソコン・ネットワークなど、オフィスの機器をまとめて相談できます。']],
+    forWho: ['電話機が古く、不具合や使いにくさが気になる', '移転や増設にあわせて、電話を入れ替えたい', '電話まわりのコストを見直したい'],
+    links: [['https://www.nyc.co.jp/products/nyc-x/', '取り扱い機種の例: NYC-X（ナカヨ公式サイト）']],
+    related: ['pc', 'security', 'office-furniture'], news: ['2025-09-solution-fair-2025'],
+    cta: [['お見積りを依頼する', 'quote'], ['カタログ・資料を請求する', 'docs']],
+    todo: ['現行ページにあった NYC-X のカタログ（PDF、2023年6月掲載）は移していません。資料請求で最新のカタログをお送りする形にしました。', '取り扱いメーカー・機種は、現行ページのリンク先（ナカヨ NYC-X）しか記載がありません。ほかの取り扱いがあればお知らせください。', '特長の「同じ窓口で相談できる」は、サービス案内全体の内容をもとにした書き方です。'] },
+
+  { slug: 'office-furniture', name: 'オフィス家具', en: 'Office Furniture', src: 'https://www.media-b.com/service/office-furniture/', img: 'furniture-hero.jpg', koto: 'place', win: 'oc',
+    catch: 'デスク・イス・書庫・戸棚まで。移転や入れ替えのときは、ご相談ください。',
+    lead: ['事務所の移転や家具の老朽化などで、オフィスの家具が必要になったときも、メディアブレインにご相談ください。', 'デスクやイス、書庫や戸棚まで、コストを抑えてご提供できます。いらなくなった家具の引き取りも行っています。お見積りは無料ですので、まずはお気軽にご相談ください。'],
+    features: [['デスク・イスから書庫まで', 'オフィスで使う家具を、まとめてご用意できます。'], ['いらなくなった家具の引き取り', '入れ替えで不要になった家具は、お引き取りします。'], ['お見積りは無料', 'レイアウトや数量をうかがって、お見積りをお出しします。']],
+    makers: ['アイリスチトセ'],
+    forWho: ['事務所の移転・レイアウト変更を控えている', 'デスクやイスが古くなってきた', '不要になった家具の処分に困っている'],
+    links: [['https://www.irischitose.co.jp/', 'アイリスチトセ 公式サイト']],
+    related: ['business-phone', 'air-cleaner', 'digital-signage'], news: [],
+    cta: [['無料のお見積りを依頼する', 'quote'], ['カタログを請求する', 'docs']],
+    todo: ['取り扱いメーカーは、現行ページのリンク先（アイリスチトセ）のみ記載しています。ほかのメーカーの取り扱いがあればお知らせください。', '家具の引き取りの条件（費用・対象）は、現行ページに記載がないため載せていません。'] },
+
+  { slug: 'security', name: 'オフィスセキュリティ', en: 'Office Security', src: 'https://www.media-b.com/service/security/', img: 'security-hero.jpg', koto: 'ict', win: 'oc',
+    catch: '複雑になるサイバー攻撃に、統合的なセキュリティ対策で備えます。',
+    lead: ['企業をねらったサイバー攻撃は、日々複雑に、巧妙になっています。', 'ネットワークを守るには、いくつもの脅威に対して、まとめてセキュリティ対策を行うことが必要です。メディアブレインでは、統合脅威管理（UTM）の機器を取り扱っています。'],
+    features: [['まとめて守る', 'ひとつの機器で、複数の脅威への対策をまとめて行えます。'], ['今の環境に合わせて', '今のネットワーク環境をうかがってから、合う対策をご提案します。'], ['同じ窓口で相談できる', 'パソコン・ビジネスフォン・複合機など、オフィスの機器とあわせてご相談いただけます。']],
+    makers: ['SHARP（UTM）'],
+    forWho: ['サイバー攻撃やウイルスへの対策が心配', 'セキュリティを何から始めればいいか分からない', 'パソコンやネットワークの入れ替えにあわせて見直したい'],
+    links: [['https://smj.jp.sharp/bs/utm/', 'SHARP UTM（シャープ公式サイト）']],
+    related: ['pc', 'business-phone', 'copy'], news: [],
+    cta: [['お見積りを依頼する', 'quote'], ['カタログ・資料を請求する', 'docs']],
+    todo: ['現行ページにあった UTM のカタログ（PDF、2023年6月掲載）は移していません。資料請求で最新のカタログをお送りする形にしました。', '特長の2つ目・3つ目は、現行ページの説明とサービス案内全体の内容をもとにした書き方です。導入後の保守・運用サポートの有無は記載がないため書いていません。'] },
+
+  { slug: 'digital-signage', name: 'デジタルサイネージ', en: 'Digital Signage', src: 'https://www.media-b.com/service/digital_signage/', img: 'signage-hero.jpg', koto: 'place', win: 'oc',
+    catch: '店頭・施設・社内で、伝えたい情報を映像で届けます。',
+    lead: ['デジタルサイネージは、屋外や店頭などに設置した液晶ディスプレイなどの映像表示装置で、近くにいる人や通りがかった人に、案内や広告を表示して伝えるものです。', '紙のポスターやロールスクリーンの看板に比べて目にとまりやすく、広告の効果が期待できます。広告や販促だけでなく、施設の案内板や、学校・会社・地域でのコミュニケーションにも使えます。'],
+    features: [['目にとまりやすい', '動きのある映像で、紙のポスターより情報が目にとまりやすくなります。'], ['広告・販促に', '店頭での商品のご案内や、キャンペーンの告知に使えます。'], ['案内板・社内の情報共有に', '施設の案内板や、学校・会社・地域でのお知らせにも使えます。']],
+    forWho: ['店頭や受付で、伝えたいことが伝わっていない', '紙のポスターの貼り替えに手間がかかっている', '施設の案内や社内のお知らせを分かりやすくしたい'],
+    related: ['bigpad', 'office-furniture', 'air-cleaner'], cases: ['iris-ryuo'], news: ['2025-09-solution-fair-2025'],
+    cta: [['現地確認・お見積りを依頼する', 'quote'], ['カタログ・資料を請求する', 'docs']],
+    todo: ['現行ページにあった SHARP ディスプレイのカタログ（PDF、2023年6月掲載）は移していません。資料請求で最新のカタログをお送りする形にしました。', '取り扱いメーカー・機種と、映像コンテンツの制作・運用の対応範囲は、現行ページに記載がないため載せていません（事業案内 ICT のページには「映像コンテンツの開発、運用」の記載があります）。'] },
+
+  { slug: 'bigpad', name: 'ビッグパッド', en: 'BIG PAD', src: 'https://www.media-b.com/service/big_pad/', img: 'bigpad-hero.jpg', koto: 'place', win: 'oc',
+    catch: 'プレゼン、ペーパーレス会議、遠隔会議に。大人数で使えるタッチディスプレイです。',
+    lead: ['BIG PAD（ビッグパッド）は、大人数での打ち合わせや共同作業を助けるタッチディスプレイです。', '説得力のあるプレゼンテーション、タブレット端末と連携したペーパーレス会議、離れた拠点を結んだテレビ会議、教育機関でのアクティブラーニングなどに使われています。'],
+    features: [['プレゼンテーションに', '大きな画面で資料を見せながら、分かりやすく説明できます。'], ['ペーパーレス会議に', 'タブレット端末と連携して、紙の資料を減らせます。'], ['遠隔会議・教育に', '離れた拠点とのテレビ会議や、教育機関でのアクティブラーニングにも使えます。']],
+    makers: ['SHARP'],
+    forWho: ['会議の資料づくり・印刷に時間がかかっている', '離れた拠点との打ち合わせを増やしたい', '購入の前に、一度試してみたい（レンタルもあります）'],
+    related: ['oa-rental', 'digital-signage', 'copy'], cases: ['shirane-bigpad'], news: ['2025-09-solution-fair-2025'],
+    cta: [['お見積り・デモを依頼する', 'quote'], ['カタログ・資料を請求する', 'docs']],
+    todo: ['現行ページにあった BIG PAD のカタログ（PDF、2023年6月掲載）は移していません。資料請求で最新のカタログをお送りする形にしました。', '「デモ」の受付ができるかをご確認ください（OA機器レンタルのページに「まずは1度使用してみることをお勧め」とあるため入れています）。'] },
+
+  { slug: 'air-cleaner', name: '空気清浄機', en: 'Air Cleaner', src: 'https://www.media-b.com/service/air_cleaner/', img: 'air-hero.jpg', koto: 'place', win: 'oc',
+    catch: 'SHARP プラズマクラスター搭載の業務用空気清浄機を取り扱っています。',
+    lead: ['メディアブレインでは、SHARP のプラズマクラスターを搭載した業務用の空気清浄機を取り扱っています。', '事務所や店舗、待合室など、広さや使い方に合わせて機種をご提案します。下の機種のほかにも、取り扱いできる商品があります。'],
+    features: [['広さに合わせて選べる', '適用床面積の目安が異なる機種から、お部屋の広さに合わせて選べます。'], ['業務用のラインナップ', 'SHARP の業務用プラズマクラスターのラインナップから、ご要望に合う機種をご提案します。'], ['導入のご相談から', '設置する場所や使い方をうかがってから、台数と機種をご提案します。']],
+    makers: ['SHARP'],
+    models: [['air-fu-m1400.jpg', 'FU-M1400-W', '適用床面積の目安 〜107㎡（65畳）'], ['air-ki-m850s.jpg', 'KI-M850S-S', '適用床面積の目安 〜63㎡（38畳）'], ['air-ki-m851.jpg', 'KI-M851-S', '適用床面積の目安 〜63㎡（38畳）'], ['air-fu-m1000.jpg', 'FU-M1000-W', '適用床面積の目安 〜66㎡（40畳）']],
+    forWho: ['事務所・店舗・待合室の空気環境を整えたい', '窓を開けての換気だけでは、冷暖房の効きが気になる', '広さに合う業務用の機種を知りたい'],
+    links: [['https://jp.sharp/business/pci/lineup/index.html', 'SHARP 業務用プラズマクラスターのラインナップ（シャープ公式サイト）']],
+    related: ['office-furniture', 'digital-signage', 'bigpad'], cases: ['tsukada'], news: ['2025-09-solution-fair-2025'],
+    cta: [['お見積りを依頼する', 'quote'], ['カタログ・資料を請求する', 'docs']],
+    todo: ['掲載している4機種と適用床面積は、現行ページ（2022年4月掲載の画像・表記）のものです。現在も取り扱っている機種かをご確認ください。', '空気清浄機の効果（ウイルス・菌・においなど）は、メーカーの表現に関わるため書いていません。載せる場合は、メーカーの表記どおりに引用します。'] },
+];
+const PDN = Object.fromEntries(products.map((p) => [p.slug, p]));
+products.forEach((p) => {
+  const rel = (p.cases || []).map((s) => cases.find((c) => c.slug === s)).filter(Boolean);
+  const nw = (p.news || []).map((s) => newsList.find((n) => n.slug === s)).filter(Boolean);
+  const kl = KOTO_LINK[p.koto];
+  const btns = (cls = '') => p.cta.map(([t, k], i) => `<a class="btn${i ? ' line' : ''}${cls}" href="contact.html?kind=${k}&amp;topic=${p.koto}">${t} →</a>`).join('');
+  const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ホーム', SITE], ['サービス', SITE + 'service.html'], [p.name, `${SITE}products/${p.slug}.html`]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
+  page(`products/${p.slug}.html`, `${p.name}｜取扱商品・サービス`, esc(`${p.name}。${p.catch} 山梨県甲府市のメディアブレイン。お見積り・資料請求はお気軽に。`), `<div class="phero" data-en="${p.en}"><div class="wrap">
+<div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / <a href="service.html#means">取扱商品</a> / ${esc(p.name)}</div><div class="en-l">${p.en.toUpperCase()}</div><h1>${esc(p.name)}</h1><p class="lead" style="margin-top:16px">${p.catch}</p></div></div>
+<section><div class="wrap split"><div class="im pd-im rv"><img src="${PD(p.img)}" alt="${esc(p.name)}"></div><div class="rv">${sh('About', '商品・サービスについて')}${p.lead.map((t) => `<p class="bz-p">${t}</p>`).join('')}
+<div class="pd-cta">${btns()}</div></div></div></section>
+<section class="soft"><div class="wrap">${sh('Feature', '特長')}
+<div class="bz-st">${p.features.map(([h, t], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${h}</h3><p>${t}</p></div>`).join('')}</div>
+${p.figs ? `<div class="pd-figs">${p.figs.map(([f, c]) => `<figure class="rv"><img src="${PD(f)}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('')}</div>` : ''}</div></section>
+${p.makers || p.models || p.table || p.links ? `<section><div class="wrap">${sh('Lineup', '取り扱いメーカー・ラインナップ')}
+${p.makers ? `<h3 class="bz-h rv">${p.slug === 'toner-ink' ? '主な取り扱いメーカー' : '取り扱いメーカー'}</h3><div class="pd-mk rv">${p.makers.map((m) => `<span>${m}</span>`).join('')}</div>` : ''}
+${p.models ? `<h3 class="bz-h rv" style="margin-top:36px">取り扱い機種の例</h3><div class="pd-models rv">${p.models.map(([f, n, s]) => `<div><img src="${PD(f)}" alt="${n}" loading="lazy"><b>${n}</b><span>${s}</span></div>`).join('')}</div>` : ''}
+${p.table ? `<h3 class="bz-h rv" style="margin-top:36px">トナー・インクの種類</h3><table class="pd-tbl rv"><thead><tr>${p.table.head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${p.table.rows.map((r) => `<tr><th>${r[0]}</th>${r.slice(1).map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>` : ''}
+${p.links ? `<div class="pd-lk rv">${p.links.map(([u, t]) => `<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('')}</div>` : ''}
+<p class="note rv">価格は、台数・機種・ご契約の方式によって変わるため、掲載していません。お見積りをご依頼ください。</p></div></section>` : ''}
+<section${p.makers || p.models || p.table || p.links ? ' class="soft"' : ''}><div class="wrap split" style="align-items:start"><div class="pd-for rv"><h3>こんな方に</h3><ul class="pain">${p.forWho.map((t) => `<li>${t}</li>`).join('')}</ul></div>
+<div class="rv">${sh('Contact', 'お問い合わせ窓口')}<dl class="co"><dt>窓口</dt><dd>${PD_WIN[p.win]}</dd><dt>電話</dt><dd><a href="tel:${TEL}">${TEL}</a>（FAX 055-268-2961）</dd><dt>受付時間</dt><dd>月〜金 9:30〜18:00</dd>${(p.info || []).map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>${p.note ? `<p class="note">${p.note}</p>` : ''}</div></div></section>
+${rel.length ? `<section><div class="wrap">${sh('Case Study', '関連する導入実績', 'works.html')}<div class="grid3">${rel.map(wcard).join('')}</div></div></section>` : ''}
+<section class="soft"><div class="wrap">${sh('Related', '関連するサービス・商品', 'service.html')}
+<div class="grid4"><a href="${kl[0]}" class="bz-link rv"><b>${kl[1]}</b><span>${kl[2]}</span><i>VIEW</i></a>${p.related.map((s) => PDN[s]).filter(Boolean).map((r) => `<a href="products/${r.slug}.html" class="bz-link rv"><b>${esc(r.name)}</b><span>${r.catch}</span><i>VIEW</i></a>`).join('')}</div></div></section>
+${nw.length ? `<section><div class="wrap">${sh('News', '関連するお知らせ', 'news.html')}<div class="ncards">${nw.map(ncard).join('')}</div></div></section>` : ''}
+${todoBox(p.todo || [])}
+<section><div class="wrap"><div class="post-cta" style="max-width:none"><p>${esc(p.name)}のお見積り・資料請求は、お問い合わせフォームまたはお電話（${TEL}）でどうぞ。</p>${btns()}<a class="btn line" href="service.html#means">取扱商品の一覧へ</a></div>
+<script type="application/ld+json">${ld}</script></div></section>`);
 });
 
 // ご販売店様向けの窓口ページ。事業の説明は business-bp.html にまとめ、ここはお取引の流れと窓口の案内に絞る。
