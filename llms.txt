@@ -25,7 +25,7 @@
 - [トップ](https://www.media-b.com/)
 - [ENTREPRENEURSHIP 1000](https://www.media-b.com/e1000.html): 1000社1000人のアントレプレナーを目指す取り組み
 - [ビジョン（経営理念・心得・ブランドビジョン）](https://www.media-b.com/vision.html)
-- [事業案内](https://www.media-b.com/business.html)
+- [事業案内](https://www.media-b.com/business.html): [OA機器卸売（ビジネスパートナー）](https://www.media-b.com/business-bp.html) / [OA機器・IT直販（エリアマーケティング）](https://www.media-b.com/business-am.html) / [ICTソリューション（デジタルソリューション）](https://www.media-b.com/business-it.html) / [飲食事業部](https://www.media-b.com/business-food.html)
 - [サービス](https://www.media-b.com/service.html)
 - [導入実績](https://www.media-b.com/works.html)
 - [採用情報](https://www.media-b.com/recruit.html) / [採用サイト（募集職種・エントリーフォーム）](https://mb-recruit.com/)
