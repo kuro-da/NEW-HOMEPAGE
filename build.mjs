@@ -910,13 +910,13 @@ const bizPages = [
   { id: 'am', file: 'business-am.html', en: 'Area Marketing', short: 'エリアマーケティング', ja: 'OA機器・IT直販事業<br>（エリアマーケティング）', title: 'エリアマーケティング｜山梨のOA機器・IT直販', desc: '山梨県を中心に、複合機・OA機器・Gプリ・ホームページ制作などを直接ご提案するエリアマーケティングチーム。「売る」のではなく「お客様の役に立つ」を一番に。',
     img: 'biz-am.webp', team: 'am-team.jpg', catch: 'お客様の「役に立つ」を、形にする。',
     lead: ['メディアブレインの業績の多くを担っているのが、営業グループのエリアマーケティングチームです。主な仕事は、お客様が今必要としている商品やサービスを把握し、的確に提案していくこと。「売る」のではなく「お客様の役に立つ」ことを一番に考えて行動しています。', '山梨県を中心に、様々な業種の会社様にご提案しています。複合機の販売・修理、オフィス機器をはじめ、Webサイト・ECサイトの制作やDTPのデザイン制作、マーケティングなど、多岐にわたってお客様のお役に立てるよう活動しています。'],
-    offers: [['OA機器', 'レーザープリンターやビジネスフォンなど、会社のオフィスに欠かせないものはなんでも取り扱っています。その中から、お客様に合ったものをご提案します。', 'am-oa.jpg', 'service.html#k-office'], ['Gプリ（GiftPrinter）', '本体費用と導入費用が無料で、初期費用0円で導入できる「Gプリ」。複数のマシンメーカーから認定を受けたエンジニアが在籍しているため、トラブルにも迅速に対応できます。用途に合わせて、オフィスにぴったりの機種をご提案します。', 'am-gprint.jpg', 'service.html#k-office'], ['ホームページ・DTPデザイン', '専門のチームが、Webデザインやホームページ・ECサイト等を制作しています。テンプレートではなく、お客様のイメージに合わせて1から制作。ヒアリングを重ね、ご要望を形にします。', 'am-web.jpg', 'web.html']],
+    offers: [['OA機器', 'レーザープリンターやビジネスフォンなど、会社のオフィスに欠かせないものはなんでも取り扱っています。その中から、お客様に合ったものをご提案します。', 'am-oa.jpg', 'service.html#k-office'], ['Gプリ（GiftPrinter）', '本体費用と導入費用が無料で、初期費用0円で導入できる「Gプリ」（導入には一部条件があります）。複数のマシンメーカーから認定を受けたエンジニアが在籍しているため、トラブルにも迅速に対応できます。用途に合わせて、オフィスにぴったりの機種をご提案します。', 'am-gprint.jpg', 'service.html#k-office'], ['ホームページ・DTPデザイン', '専門のチームが、Webデザインやホームページ・ECサイト等を制作しています。テンプレートではなく、お客様のイメージに合わせて1から制作。ヒアリングを重ね、ご要望を形にします。', 'am-web.jpg', 'web.html']],
     items: true,
     strengths: [['幅広い提案力', 'コピー機・パソコンなどのオフィス商品から、ホームページ制作・広告制作まで、お客様の目的に合った商材をご提案します。お客様の日常がよりよいものになるよう、お客様の目線に立つことを忘れずに取り組んでいます。', 'am-s1.png'], ['お客様対応力', '迅速で丁寧な対応を心がけています。営業（AM）チームだけでなく、業務・IT・修理など社内の様々なチームが協力して問題を解決します。同じ問題が起きないよう、会社全体で共有して事前の対策もしています。', 'am-s2.webp'], ['問題解決力', 'お客様との会話から問題を見つけ、チームで共有し、解決案をつくってご提案し、実際に解決する。段階を踏みながら、チーム全員で迅速な問題解決に取り組みます。', 'am-s3.webp']],
     services: [['service.html#k-office', 'OA・複合機', '複合機・プリンター・トナー・保守修理・レンタル'], ['service.html#k-energy', '節電', '電気代を減らす（アイグリーズ）'], ['service.html#k-ict', 'ICT・セキュリティ', 'ビジネスフォン・パソコン・UTM'], ['service.html#k-place', '場づくり', 'サイネージ・ビッグパッド・オフィス家具'], ['web.html', '売れるHP', '問い合わせ・応募が来るホームページ']],
     news: (p) => ['2025-09-solution-fair-2025', '2025-06-sannichi-ice-slurry'].includes(p.slug),
     cta: ['導入のご相談・お見積りを依頼する', 'consult', 'office'],
-    todo: ['Gプリの「初期費用0円」は現行サイトの記載です。現在の提供条件と、掲載してよい表現かをご確認ください。', 'チーム写真は2021年ごろの撮影です。差し替えの要否をご確認ください。'] },
+    todo: ['チーム写真は2021年ごろの撮影です。差し替えの要否をご確認ください。'] },
 
   { id: 'it', file: 'business-it.html', en: 'Digital Solution', short: 'デジタルソリューション', ja: 'ICTソリューション・ベンダー事業<br>（デジタルソリューション）', title: 'デジタルソリューション｜IT・Web・DTP・ICTの伴走支援', desc: 'ITをフル活用し、お客様の問題解決を「実行支援」「現場関与」で伴走。ホームページ・EC制作、ITツール導入、SFA・CRM・MA、AI活用、デジタルサイネージ、印刷・デザインまで。',
     img: 'biz-it.webp', team: 'it-team.jpg', catch: 'お客様の課題を、実行まで伴走する。',
@@ -1112,16 +1112,17 @@ const products = [
     cta: [['お見積りを依頼する', 'quote'], ['カタログ・資料を請求する', 'docs']],
     todo: ['現行ページにあった SHARP 複合機のカタログ（PDF、2023年6月掲載）は移していません。資料請求で最新のカタログをお送りする形にしました。', '取り扱い機種・中古機の在庫など、具体的なラインナップは現行ページに記載がないため載せていません。'] },
 
-  { slug: 'gift-printer', name: 'Gプリ | GiftPrinter', en: 'Gift Printer', src: 'https://www.media-b.com/service/gift_printer/', img: 'gprint-hero.jpg', koto: 'office', win: 'am',
-    catch: 'プリンターの本体・保守・消耗品のコストを、まとめて見直すサービスです。',
-    lead: ['プリンターには、本体の費用、保守の料金、用紙やトナーなど、導入時と使い続けるための費用がかかります。', 'Gプリは、販売店様向けの卸売事業で得たスケールメリットと、複数のマシンメーカーから認定を受けたエンジニアのメンテナンス力を活かしたサービスです。お客様のニーズに合わせて、プリンターの本体と保守の料金をいただかない形にすることで、オフィスのコストを大きく下げられるようにしました（導入には一部条件があります）。'],
-    features: [['複合機との併用で、経費を抑える', 'プリンター本体と導入の費用がかからない形で導入できます。トナーなどの消耗品も OA の総合商社ならではの価格でご提供できるので、毎月の出力コストも下げられます。'], ['保守費用がかからず、アフターケアも', '紙詰まりや印字不良など、導入後のトラブルにもすぐ対応します。メンテナンスは無料なので、出力量の多い会社様にも安心してお使いいただけます。'], ['ニーズに合わせて機種を選べる', '国内メーカーの A4 モノクロ機から A3 カラー機、A4 カラー複合機まで。業務内容に合わせて、オフィスにぴったりの機種をご提案します。']],
-    forWho: ['プリンターの本体・保守・トナーの費用をまとめて見直したい', '印刷枚数が多く、保守の費用が気になっている', '複合機と使い分けて、ムダな経費を減らしたい'],
-    figs: [['gprint-compare.png', '従来型とGプリのコストの比較（用紙代・トナー代は従来どおり）'], ['gprint-4.png', 'A4カラー機・A3カラー機・A4カラー複合機から選べます']], links: [['https://g-pri.com/', 'Gプリ | GiftPrinter 公式サイト']],
+  { slug: 'gift-printer', name: 'Gプリ | GiftPrinter', en: 'Gift Printer', src: 'https://g-pri.com/', img: 'gprint-hero.jpg', koto: 'office', win: 'am',
+    // 内容の根拠: Gプリ公式サイト https://g-pri.com/（トップ・サービスの特長・製品情報・サポート、2026年10月確認）。公式にない条件・数字は書かない。料金は載せない（お見積り）。
+    catch: 'プリンターの本体費用・保守費用がかからない、プリンターのサービスです（導入には一部条件があります）。',
+    lead: ['プリンターには、本体の費用、保守の料金、用紙やトナーなど、導入時と使い続けるための費用がかかります。', 'Gプリ（ジープリ）は、費用の負担が大きいプリンター本体と保守の費用を0円にしたサービスです。販売店様向けの卸売事業で得たスケールメリットと、複数のマシンメーカーから認定を受けたエンジニアのメンテナンス力を活かしています。', '導入には一部条件があります。詳しくはお問い合わせください。担当者からご案内します。サービスの内容は <a href="https://g-pri.com/" target="_blank" rel="noopener">Gプリ公式サイト ↗</a> でもご覧いただけます。'],
+    features: [['本体費用0円で導入できる', 'プリンター本体と導入の費用が無料なので、初期費用0円で導入できます。トナーなどの消耗品も OA の総合商社ならではの価格でご提供するので、毎月の出力コストを下げられます。複合機と併用すれば、ムダな経費を抑えられます。'], ['保守費用がかからない', '紙詰まりや印字不良など、導入後のトラブルにもすぐ対応します。メンテナンスは無料なので、出力量の多い会社様にも安心してお使いいただけます。'], ['寿命を迎えたら新しい本体に', 'メンテナンスで問題が解決できない場合や、プリンターが寿命を迎えたときは、新しい本体をお持ちします。業務への影響を小さく抑えられます。'], ['ニーズに合わせて機種を選べる', '国内メーカーの A4 モノクロ機から A3 カラー機、A4 カラー複合機まで、5機種をご用意しています。業務に合わせて、オフィスに合う機種をご提案します。']],
+    forWho: ['プリンターの本体・保守の費用を見直したい', '印刷枚数が多く、保守の費用が気になっている', '複合機と使い分けて、ムダな経費を減らしたい'],
+    figs: [['gprint-compare.png', '従来型とGプリのコスト構成のイメージ。Gプリでは本体代・設置費・保守代がかからず、用紙代とトナー代のみになります（導入には一部条件があります）'], ['gprint-4.png', 'A4カラー機・A3カラー機・A4カラー複合機などから選べます']], links: [['https://g-pri.com/', 'Gプリ | GiftPrinter 公式サイト']],
     related: ['copy', 'toner-ink', 'laser-printer'], news: [],
     cta: [['導入のお見積りを依頼する', 'quote'], ['Gプリの資料を請求する', 'docs']],
     note: 'すでにご購入済みの製品についてのお問い合わせは、お電話でサポート窓口までお願いします。',
-    todo: ['「本体費用・導入費用・保守費用がかからない」は現行ページの記載です。現在の提供条件（「導入には一部条件があります」の中身）と、この表現で載せてよいかをご確認ください。', '現行ページにある「プリンター消耗品の月間販売本数20万本以上」は、最新の数字か確認できないため載せていません。載せる場合は最新の数字をお知らせください。'] },
+    todo: ['「導入には一部条件があります」の具体的な内容は、Gプリ公式サイトにも記載がないため書いていません。条件を載せる場合は内容をお知らせください。', 'Gプリ公式サイトの窓口は「ソリューショングループ（ジープリ担当窓口）・月〜金 9:00〜18:00」です。このページは事業案内に合わせて「エリアマーケティンググループ・9:30〜18:00」のままにしています。どちらに合わせるかご確認ください。'] },
 
   { slug: 'laser-printer', name: 'レーザープリンター', en: 'Laser Printer', src: 'https://www.media-b.com/service/laser_printer/', img: 'laser-hero.jpg', koto: 'office', win: 'oc',
     catch: 'Canon・EPSON など各メーカーのレーザープリンターを、業務に合わせてご提案します。',
@@ -1217,25 +1218,33 @@ const products = [
 
   { slug: 'bigpad', name: 'ビッグパッド', en: 'BIG PAD', src: 'https://www.media-b.com/service/big_pad/', img: 'bigpad-hero.jpg', koto: 'place', win: 'oc',
     catch: 'プレゼン、ペーパーレス会議、遠隔会議に。大人数で使えるタッチディスプレイです。',
-    lead: ['BIG PAD（ビッグパッド）は、大人数での打ち合わせや共同作業を助けるタッチディスプレイです。', '説得力のあるプレゼンテーション、タブレット端末と連携したペーパーレス会議、離れた拠点を結んだテレビ会議、教育機関でのアクティブラーニングなどに使われています。'],
+    flag: 'デモ受付中',
+    lead: ['BIG PAD（ビッグパッド）は、大人数での打ち合わせや共同作業を助けるタッチディスプレイです。', '説得力のあるプレゼンテーション、タブレット端末と連携したペーパーレス会議、離れた拠点を結んだテレビ会議、教育機関でのアクティブラーニングなどに使われています。', '<strong>ただいまデモを受け付けています。</strong>導入の前に、実際の使い心地をお試しください。'],
     features: [['プレゼンテーションに', '大きな画面で資料を見せながら、分かりやすく説明できます。'], ['ペーパーレス会議に', 'タブレット端末と連携して、紙の資料を減らせます。'], ['遠隔会議・教育に', '離れた拠点とのテレビ会議や、教育機関でのアクティブラーニングにも使えます。']],
     makers: ['SHARP'],
-    forWho: ['会議の資料づくり・印刷に時間がかかっている', '離れた拠点との打ち合わせを増やしたい', '購入の前に、一度試してみたい（レンタルもあります）'],
+    forWho: ['会議の資料づくり・印刷に時間がかかっている', '離れた拠点との打ち合わせを増やしたい', '購入の前に、一度試してみたい（デモ受付中です。レンタルもあります）'],
     related: ['oa-rental', 'digital-signage', 'copy'], cases: ['shirane-bigpad'], news: ['2025-09-solution-fair-2025'],
-    cta: [['お見積り・デモを依頼する', 'quote'], ['カタログ・資料を請求する', 'docs']],
-    todo: ['現行ページにあった BIG PAD のカタログ（PDF、2023年6月掲載）は移していません。資料請求で最新のカタログをお送りする形にしました。', '「デモ」の受付ができるかをご確認ください（OA機器レンタルのページに「まずは1度使用してみることをお勧め」とあるため入れています）。'] },
+    cta: [['デモを申し込む', 'trial'], ['お見積りを依頼する', 'quote'], ['カタログ・資料を請求する', 'docs']],
+    todo: ['現行ページにあった BIG PAD のカタログ（PDF、2023年6月掲載）は移していません。資料請求で最新のカタログをお送りする形にしました。'] },
 
   { slug: 'air-cleaner', name: '空気清浄機', en: 'Air Cleaner', src: 'https://www.media-b.com/service/air_cleaner/', img: 'air-hero.jpg', koto: 'place', win: 'oc',
-    catch: 'SHARP プラズマクラスター搭載の業務用空気清浄機を取り扱っています。',
-    lead: ['メディアブレインでは、SHARP のプラズマクラスターを搭載した業務用の空気清浄機を取り扱っています。', '事務所や店舗、待合室など、広さや使い方に合わせて機種をご提案します。下の機種のほかにも、取り扱いできる商品があります。'],
-    features: [['広さに合わせて選べる', '適用床面積の目安が異なる機種から、お部屋の広さに合わせて選べます。'], ['業務用のラインナップ', 'SHARP の業務用プラズマクラスターのラインナップから、ご要望に合う機種をご提案します。'], ['導入のご相談から', '設置する場所や使い方をうかがってから、台数と機種をご提案します。']],
+    // 機種一覧の根拠: SHARP 法人向けプラズマクラスター（https://jp.sharp/business/pci/ ・ラインアップ、2026年10月確認）。機種名・適用床面積・特長は SHARP 公式の記載どおり。SHARP の画像は使わない。
+    catch: 'SHARP の法人向けプラズマクラスター空気清浄機を、最新のラインナップからご提案します。',
+    lead: ['メディアブレインでは、SHARP の法人向けプラズマクラスター空気清浄機を販売しています。', '事務所や店舗、待合室など、広さや使い方に合わせて機種をご提案します。下の機種のほか、SHARP の除電器や、空調ダクト収納型のイオン発生ユニットもご相談いただけます。'],
+    features: [['広さに合わせて選べる', '空気清浄の適用床面積の目安が 〜38㎡ から 〜200㎡ まで。お部屋の広さに合う機種を選べます。'], ['加湿タイプ・水道直結型も', '加湿機能つきの機種や、水道直結で給水の手間を減らせる機種もあります。'], ['導入のご相談から', '設置する場所や使い方をうかがってから、台数と機種をご提案します。']],
     makers: ['SHARP'],
-    models: [['air-fu-m1400.jpg', 'FU-M1400-W', '適用床面積の目安 〜107㎡（65畳）'], ['air-ki-m850s.jpg', 'KI-M850S-S', '適用床面積の目安 〜63㎡（38畳）'], ['air-ki-m851.jpg', 'KI-M851-S', '適用床面積の目安 〜63㎡（38畳）'], ['air-fu-m1000.jpg', 'FU-M1000-W', '適用床面積の目安 〜66㎡（40畳）']],
+    modelsTitle: '取り扱い機種（SHARP 法人向けプラズマクラスター空気清浄機）',
+    models: [[null, 'KI-M1800', '水道直結型 加湿空気清浄機', '空気清浄適用床面積の目安 〜200m²（121畳）', '大容量の加湿と空気清浄を1台で。自動給排水で、お手入れの手間を減らせます。', 'https://jp.sharp/business/pci/products/kim1800/'],
+      [null, 'FU-M1400', '床置き型 空気清浄機', '空気清浄適用床面積の目安 〜107m²（65畳）', 'HEPAフィルターを搭載。広い空間にプラズマクラスターを放出します。陰圧環境にも設置できます。', 'https://jp.sharp/business/pci/products/fum1400/fum1400.html'],
+      [null, 'FU-M1200', '床置き型 空気清浄機', '空気清浄適用床面積の目安 〜87m²（53畳）', '広い空間を清浄する大風量と、コンパクトなサイズを両立したモデルです。', 'https://jp.sharp/business/pci/products/fum1200/'],
+      [null, 'KI-M851', '床置き型 加湿空気清浄機', '空気清浄適用床面積の目安 〜63m²（38畳）', 'プラズマクラスター25000を搭載。両面パネルのデザインで、置く場所を選びにくい機種です。', 'https://jp.sharp/business/pci/products/kim851/'],
+      [null, 'KC-M511', '床置き型 加湿空気清浄機', '空気清浄適用床面積の目安 〜38m²（23畳）', 'スリムで省スペースなスタンダードモデル。壁に寄せて設置できます。', 'https://jp.sharp/business/pci/products/kcm511/']],
+    modelsNote: '機種名・適用床面積は SHARP 公式サイトの記載です（2026年10月時点）。適用床面積は目安で、測定の条件は各機種のページ（シャープ公式サイト）をご確認ください。',
     forWho: ['事務所・店舗・待合室の空気環境を整えたい', '窓を開けての換気だけでは、冷暖房の効きが気になる', '広さに合う業務用の機種を知りたい'],
-    links: [['https://jp.sharp/business/pci/lineup/index.html', 'SHARP 業務用プラズマクラスターのラインナップ（シャープ公式サイト）']],
+    links: [['https://jp.sharp/business/pci/lineup/', 'SHARP 法人向けプラズマクラスター機器の全製品一覧（シャープ公式サイト）'], ['https://jp.sharp/business/pci/', 'SHARP 法人向け空気清浄機（シャープ公式サイト）']],
     related: ['office-furniture', 'digital-signage', 'bigpad'], cases: ['tsukada'], news: ['2025-09-solution-fair-2025'],
     cta: [['お見積りを依頼する', 'quote'], ['カタログ・資料を請求する', 'docs']],
-    todo: ['掲載している4機種と適用床面積は、現行ページ（2022年4月掲載の画像・表記）のものです。現在も取り扱っている機種かをご確認ください。', '空気清浄機の効果（ウイルス・菌・においなど）は、メーカーの表現に関わるため書いていません。載せる場合は、メーカーの表記どおりに引用します。'] },
+    todo: ['空気清浄機の効果（ウイルス・菌・においなど）は、メーカーの表現に関わるため書いていません。載せる場合は、メーカーの表記どおりに引用します。', 'FU-M1400 は、SHARP 公式の製品一覧で「在庫僅少」と表示されています。掲載を続けるかご確認ください。'] },
 ];
 const PDN = Object.fromEntries(products.map((p) => [p.slug, p]));
 products.forEach((p) => {
@@ -1245,7 +1254,7 @@ products.forEach((p) => {
   const btns = (cls = '') => p.cta.map(([t, k], i) => `<a class="btn${i ? ' line' : ''}${cls}" href="contact.html?kind=${k}&amp;topic=${p.koto}">${t} →</a>`).join('');
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ホーム', SITE], ['サービス', SITE + 'service.html'], [p.name, `${SITE}products/${p.slug}.html`]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
   page(`products/${p.slug}.html`, `${p.name}｜取扱商品・サービス`, esc(`${p.name}。${p.catch} 山梨県甲府市のメディアブレイン。お見積り・資料請求はお気軽に。`), `<div class="phero" data-en="${p.en}"><div class="wrap">
-<div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / <a href="service.html#means">取扱商品</a> / ${esc(p.name)}</div><div class="en-l">${p.en.toUpperCase()}</div><h1>${esc(p.name)}</h1><p class="lead" style="margin-top:16px">${p.catch}</p></div></div>
+<div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / <a href="service.html#means">取扱商品</a> / ${esc(p.name)}</div><div class="en-l">${p.en.toUpperCase()}</div><h1>${esc(p.name)}</h1>${p.flag ? `<p class="pd-flag">${p.flag}</p>` : ''}<p class="lead" style="margin-top:16px">${p.catch}</p></div></div>
 <section><div class="wrap split"><div class="im pd-im rv"><img src="${PD(p.img)}" alt="${esc(p.name)}"></div><div class="rv">${sh('About', '商品・サービスについて')}${p.lead.map((t) => `<p class="bz-p">${t}</p>`).join('')}
 <div class="pd-cta">${btns()}</div></div></div></section>
 <section class="soft"><div class="wrap">${sh('Feature', '特長')}
@@ -1253,7 +1262,7 @@ products.forEach((p) => {
 ${p.figs ? `<div class="pd-figs">${p.figs.map(([f, c]) => `<figure class="rv"><img src="${PD(f)}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('')}</div>` : ''}</div></section>
 ${p.makers || p.models || p.table || p.links ? `<section><div class="wrap">${sh('Lineup', '取り扱いメーカー・ラインナップ')}
 ${p.makers ? `<h3 class="bz-h rv">${p.slug === 'toner-ink' ? '主な取り扱いメーカー' : '取り扱いメーカー'}</h3><div class="pd-mk rv">${p.makers.map((m) => `<span>${m}</span>`).join('')}</div>` : ''}
-${p.models ? `<h3 class="bz-h rv" style="margin-top:36px">取り扱い機種の例</h3><div class="pd-models rv">${p.models.map(([f, n, s]) => `<div><img src="${PD(f)}" alt="${n}" loading="lazy"><b>${n}</b><span>${s}</span></div>`).join('')}</div>` : ''}
+${p.models ? `<h3 class="bz-h rv" style="margin-top:36px">${p.modelsTitle || '取り扱い機種の例'}</h3><div class="pd-models rv">${p.models.map(([f, n, s, d, t, u]) => `<${u ? `a href="${u}" target="_blank" rel="noopener"` : 'div'}>${f ? `<img src="${PD(f)}" alt="${n}" loading="lazy">` : ''}${d ? `<i>${s}</i>` : ''}<b>${n}</b><span>${d || s}</span>${t ? `<p>${t}</p>` : ''}${u ? '<em>SHARP 公式サイトで見る ↗</em>' : ''}</${u ? 'a' : 'div'}>`).join('')}</div>${p.modelsNote ? `<p class="note rv">${p.modelsNote}</p>` : ''}` : ''}
 ${p.table ? `<h3 class="bz-h rv" style="margin-top:36px">トナー・インクの種類</h3><table class="pd-tbl rv"><thead><tr>${p.table.head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${p.table.rows.map((r) => `<tr><th>${r[0]}</th>${r.slice(1).map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>` : ''}
 ${p.links ? `<div class="pd-lk rv">${p.links.map(([u, t]) => `<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('')}</div>` : ''}
 <p class="note rv">価格は、台数・機種・ご契約の方式によって変わるため、掲載していません。お見積りをご依頼ください。</p></div></section>` : ''}
