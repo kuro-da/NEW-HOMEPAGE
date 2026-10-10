@@ -548,6 +548,11 @@ a[href="#"]{pointer-events:none;cursor:default}
 .post figure img{width:100%;height:auto}
 .post a{color:var(--red);text-decoration:underline}
 .post ul{list-style:disc;padding-left:1.4em}
+.post .tbl{overflow-x:auto}
+.post table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.7}
+.post td{border:1px solid var(--line);padding:10px 12px;vertical-align:top}
+.post td:first-child:nth-last-child(2){background:var(--soft);font-weight:700;white-space:nowrap}
+.ncard.nw h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .post-cta{max-width:760px;margin:56px auto 0;padding:24px;border:1px solid var(--red);background:var(--pink);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .post-cta p{flex:1 1 100%;font-weight:700}
 .pnav{display:flex;justify-content:space-between;gap:16px;max-width:760px;margin:40px auto 0;padding-top:24px;border-top:1px solid var(--line);font-size:13px}
