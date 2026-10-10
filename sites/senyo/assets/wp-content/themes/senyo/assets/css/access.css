@@ -1,0 +1,50 @@
+
+
+/* ---------- ACCESS / STORE INFO PAGE ---------- */
+.store{background:var(--paper);color:var(--ink);padding:120px 48px 140px}
+.store-grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.05fr 1fr;gap:80px;align-items:start}
+.store h2{font-family:var(--serif-jp);font-weight:500;font-size:34px;letter-spacing:.1em;margin:8px 0 36px;color:var(--ink)}
+.store address{font-style:normal}
+
+.info-table{font-family:var(--serif-jp-body);width:100%;border-collapse:collapse;margin-bottom:32px}
+.info-table tr{border-bottom:1px solid var(--line)}
+.info-table tr:first-child{border-top:1px solid var(--line)}
+.info-table th{font-weight:500;font-size:12px;letter-spacing:.22em;color:var(--ink-mute);text-align:left;padding:18px 22px 18px 0;vertical-align:top;width:120px;font-family:var(--serif-jp-body)}
+.info-table td{font-size:15px;line-height:1.9;color:var(--ink);padding:18px 0;letter-spacing:.04em}
+.info-table td b{font-weight:600;color:var(--ink)}
+.info-table .em-red{color:var(--red);font-weight:600}
+
+.info-tel{display:flex;flex-direction:column;gap:14px;padding:24px 28px;background:var(--paper-warm);border-left:3px solid var(--red);margin-bottom:40px}
+.info-tel .tel-row{display:flex;align-items:baseline;gap:14px;font-family:var(--serif-jp-body);flex-wrap:wrap}
+.info-tel .tel-label{font-size:12px;letter-spacing:.18em;color:var(--ink-mute);width:90px;flex-shrink:0}
+.info-tel .tel-num{font-family:var(--serif-en);font-size:27px;font-weight:400;color:var(--ink);letter-spacing:.04em;text-decoration:none;white-space:nowrap}
+.info-tel .tel-num:hover{color:var(--red)}
+.info-tel .tel-hours{font-size:12.5px;color:var(--ink-mute);letter-spacing:.04em;line-height:1.75}
+
+.info-access h3{font-family:var(--serif-jp);font-weight:500;font-size:18px;letter-spacing:.15em;margin:30px 0 16px;color:var(--ink);display:flex;align-items:center;gap:14px}
+.info-access h3:first-child{margin-top:0}
+.info-access h3::before{content:"";width:24px;height:1px;background:var(--red)}
+.info-access ul{margin:0 0 22px;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+.info-access li{font-family:var(--serif-jp-body);font-size:14.5px;line-height:1.9;color:var(--ink-soft);letter-spacing:.04em;padding-left:16px;position:relative}
+.info-access li::before{content:"";position:absolute;left:0;top:.8em;width:8px;height:1px;background:var(--red)}
+.info-access li.sub{color:var(--ink-mute);font-size:13px}
+.info-access li.sub::before{background:var(--ink-mute)}
+.info-access .park{display:inline-block;font-family:var(--serif-jp-body);font-size:14px;letter-spacing:.1em;color:var(--ink);background:var(--cream);padding:10px 18px;border:1px solid var(--line-strong);margin-top:6px}
+.info-access .park b{color:var(--red);font-family:var(--serif-en);font-weight:500;font-size:15px;margin:0 4px}
+
+.store-visuals{display:flex;flex-direction:column;gap:24px;position:sticky;top:96px}
+.store-photo{position:relative;aspect-ratio:4/3;border:1px solid var(--line);overflow:hidden;background:repeating-linear-gradient(135deg,#241a12 0 14px,#2c2017 14px 28px)}
+.store-photo .senyo-img{position:absolute;inset:0;width:100%;height:100%;display:block;--slot-bg:#16110b}
+.store-photo .frame-num{position:absolute;bottom:14px;right:14px;font-family:var(--serif-en);font-size:12px;letter-spacing:.25em;color:#a89878;z-index:2;background:rgba(12,9,7,.55);padding:4px 10px}
+.store-map{aspect-ratio:16/12;background:repeating-linear-gradient(135deg,#d9cbb0 0 12px,#e3d6bb 12px 24px);border:1px solid var(--line);position:relative}
+.store-map .ph{position:absolute;top:14px;left:14px;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#7a6a4e;background:rgba(250,245,234,.9);padding:5px 10px;border:1px solid var(--line);letter-spacing:.05em}
+.store-map .pin{position:absolute;top:48%;left:52%;width:22px;height:22px;background:var(--red);border-radius:50% 50% 50% 0;transform:translate(-50%,-100%) rotate(-45deg);box-shadow:0 4px 12px rgba(193,53,36,.4)}
+.store-map .pin::after{content:"";position:absolute;inset:5px;background:#fff8eb;border-radius:50%}
+.store-map .maplink{position:absolute;bottom:14px;right:14px;z-index:2;font-family:var(--serif-jp-body);font-size:12.5px;letter-spacing:.06em;color:#fff8eb;background:var(--red);padding:9px 16px;text-decoration:none}
+.store-map .maplink:hover{background:var(--red-deep)}
+
+@media (max-width:900px){
+  .store{padding:80px 22px 90px}
+  .store-grid{grid-template-columns:1fr;gap:48px}
+  .store-visuals{position:static}
+}

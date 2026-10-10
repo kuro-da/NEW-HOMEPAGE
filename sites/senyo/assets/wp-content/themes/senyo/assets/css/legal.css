@@ -1,0 +1,36 @@
+
+
+/* ---- LEGAL PAGE ---- */
+.legal{background:var(--noir);padding:80px 48px 120px}
+.legal-wrap{max-width:880px;margin:0 auto}
+.legal-tabs{display:flex;gap:8px;margin-bottom:56px;border-bottom:1px solid rgba(231,210,170,.16);flex-wrap:wrap}
+.legal-tab{font-family:var(--serif-jp);font-weight:500;font-size:16px;letter-spacing:.06em;color:#a89878;text-decoration:none;padding:14px 22px;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s}
+.legal-tab:hover{color:#f6ecd5}
+.legal-tab.active{color:#f6ecd5;border-bottom-color:var(--red)}
+
+.legal-section{margin-bottom:80px;scroll-margin-top:90px}
+.legal-section > .head{margin-bottom:36px}
+.legal-section .eyebrow-rule{margin-bottom:16px}
+.legal-section h2{font-family:var(--serif-jp);font-weight:500;font-size:clamp(24px,3vw,32px);letter-spacing:.1em;color:#f6ecd5;margin:0}
+.legal-section .upd{font-family:var(--serif-en);font-size:13px;letter-spacing:.1em;color:#7d6f56;margin-top:12px;display:block}
+
+.legal-body h3{font-family:var(--serif-jp);font-weight:500;font-size:18px;letter-spacing:.08em;color:#f6ecd5;margin:36px 0 14px;padding-left:16px;position:relative}
+.legal-body h3::before{content:"";position:absolute;left:0;top:.45em;width:6px;height:6px;background:var(--red)}
+.legal-body p{font-family:var(--serif-jp-body);font-size:15.5px;line-height:2.1;color:#c4b495;margin:0 0 16px;text-wrap:pretty}
+.legal-body ul{margin:0 0 16px;padding-left:20px}
+.legal-body li{font-family:var(--serif-jp-body);font-size:15.5px;line-height:2;color:#c4b495;margin-bottom:6px}
+.legal-body .dummy{color:#7d6f56;font-size:12px;letter-spacing:.06em}
+
+/* 特商法 table */
+.spec-table{width:100%;border-collapse:collapse;font-family:var(--serif-jp-body)}
+.spec-table tr{border-bottom:1px solid rgba(231,210,170,.14)}
+.spec-table tr:first-child{border-top:1px solid rgba(231,210,170,.14)}
+.spec-table th{text-align:left;vertical-align:top;width:200px;padding:18px 24px 18px 0;font-size:14px;font-weight:500;letter-spacing:.08em;color:#a89878}
+.spec-table td{padding:18px 0;font-size:15.5px;line-height:1.9;color:#e7d5b0;letter-spacing:.03em}
+.spec-table td a{color:var(--gold-soft);text-decoration:none}
+
+@media (max-width:780px){
+  .legal{padding:56px 22px 90px}
+  .spec-table th{width:120px;padding-right:14px;font-size:13px}
+  .spec-table td{font-size:14.5px}
+}
