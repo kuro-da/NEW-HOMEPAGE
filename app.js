@@ -55,7 +55,7 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('a');if(!a)return;
   const h=a.getAttribute('href')||'';
   if(h.startsWith('tel:'))dl('tel_click');
-  else if(/^(contact|entry)\.html/.test(h))dl('cta_click',{href:h,text:a.textContent.trim()});
+  else if(/^(\.\.\/)*(contact|entry)\.html/.test(h))dl('cta_click',{href:h,text:a.textContent.trim()});
 });
 if(/thanks\.html$/.test(location.pathname))dl('thanks_view',{form:new URLSearchParams(location.search).get('t')||''});
 

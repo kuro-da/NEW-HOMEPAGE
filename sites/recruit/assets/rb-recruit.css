@@ -1,0 +1,102 @@
+/* フェーズB 追加スタイル（採用サイトのテイスト: 赤 #D7261B・明朝見出し・写真の帯 を維持） */
+:root { --rb-red: #D7261B; --rb-ink: #222; --rb-soft: #faf6f5; --rb-line: #e6dcda; }
+
+.mv_box h1 {
+  position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); margin: 0;
+  color: #fff; font-size: clamp(1.5rem, 0.5rem + 4.5vw, 4rem); font-weight: 400; text-align: center; width: 92%;
+  text-shadow: 1px 1px 10px #696969, -1px 1px 10px #696969, 1px -1px 10px #696969, -1px -1px 10px #696969;
+}
+.mv_box h1 small { display: block; font-size: .38em; letter-spacing: .2em; margin-bottom: .6em; }
+.job_recruit .mv_box.rb-mv-short { height: 62vh; min-height: 360px; background-position: center; }
+
+.rb-sec { max-width: 1100px; margin: 0 auto; padding: 72px 20px; }
+.rb-sec.soft { max-width: none; background: var(--rb-soft); }
+.rb-sec.soft > .rb-in { max-width: 1060px; margin: 0 auto; }
+.rb-title { text-align: center; margin: 0 0 40px; }
+.rb-title .jp { display: block; font-size: 28px; font-weight: 600; letter-spacing: .08em; }
+.rb-title .en { display: block; color: var(--rb-red); font-size: 13px; letter-spacing: .25em; margin-top: 6px; font-family: Georgia, serif; }
+.rb-lead { text-align: center; line-height: 2; max-width: 760px; margin: 0 auto 40px; }
+
+/* 職種カード */
+.rb-jobs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.rb-job { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--rb-line); border-radius: 6px; overflow: hidden; color: var(--rb-ink); text-decoration: none; transition: transform .3s, box-shadow .3s; }
+.rb-job:hover, .rb-job:focus { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,.12); text-decoration: none; color: var(--rb-ink); }
+.rb-job .im { aspect-ratio: 16 / 9; overflow: hidden; background: #eee; }
+.rb-job .im img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rb-job .bd { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.rb-job .no { color: var(--rb-red); font-size: 12px; letter-spacing: .2em; font-family: Georgia, serif; }
+.rb-job h3 { font-size: 21px; margin: 0; line-height: 1.5; }
+.rb-job h3 small { display: block; font-size: 13px; color: #666; margin-top: 2px; }
+.rb-job p { font-size: 15px; line-height: 1.8; margin: 0; }
+.rb-job .more { margin-top: auto; align-self: flex-start; color: var(--rb-red); font-weight: 600; border-bottom: 1px solid var(--rb-red); padding-bottom: 2px; font-size: 15px; }
+.rb-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.rb-chips span { font-size: 12px; border: 1px solid var(--rb-red); color: var(--rb-red); border-radius: 999px; padding: 2px 10px; }
+
+/* 要確認の枠 */
+.rb-tbc { display: inline-block; border: 2px dashed #e08a00; background: #fff8e6; color: #8a4b00; font-weight: 700; font-size: 13px; padding: 1px 8px; border-radius: 4px; margin: 0 4px 2px 0; font-family: sans-serif; }
+.rb-tbc-box { border: 2px dashed #e08a00; background: #fff8e6; color: #5a3a00; padding: 14px 18px; border-radius: 6px; font-size: 15px; line-height: 1.8; text-align: left; }
+.rb-note { font-size: 14px; color: #555; text-align: left; margin-top: 14px; line-height: 1.8; }
+
+/* 募集要項のリード */
+.rb-joblead { max-width: 1000px; margin: 60px auto 0; padding: 0 20px; text-align: center; }
+.rb-joblead p { line-height: 2; font-size: 17px; }
+#job_offer .content_width h2.rb-h2 { margin-top: 40px; }
+
+/* 応募ボタン */
+.rb-apply { text-align: center; margin: 40px 0 0; }
+.rb-btn { display: inline-block; background: var(--rb-red); color: #fff !important; text-decoration: none !important; padding: 18px 48px; border-radius: 100px; font-size: 17px; letter-spacing: .08em; transition: transform .3s, box-shadow .3s; }
+.rb-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 10px rgba(0,0,0,.2); }
+.rb-btn.line { background: #fff; color: var(--rb-red) !important; border: 2px solid var(--rb-red); }
+.rb-btns { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+
+/* 選考フロー */
+.rb-flow { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: step; }
+.rb-flow li { position: relative; background: #fff; border-top: 4px solid var(--rb-red); padding: 22px 18px; border-radius: 0 0 6px 6px; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+.rb-flow li::before { counter-increment: step; content: "STEP " counter(step); color: var(--rb-red); font-size: 12px; letter-spacing: .2em; font-family: Georgia, serif; }
+.rb-flow h3 { font-size: 19px; margin: 8px 0 10px; }
+.rb-flow p { font-size: 14px; line-height: 1.8; margin: 0; }
+
+/* FAQ */
+.rb-faq { max-width: 860px; margin: 0 auto; }
+.rb-faq details { background: #fff; border: 1px solid var(--rb-line); border-radius: 6px; margin-bottom: 12px; }
+.rb-faq summary { cursor: pointer; padding: 18px 48px 18px 20px; font-weight: 600; position: relative; list-style: none; font-size: 16px; line-height: 1.6; }
+.rb-faq summary::-webkit-details-marker { display: none; }
+.rb-faq summary::before { content: "Q"; color: var(--rb-red); margin-right: 10px; font-family: Georgia, serif; }
+.rb-faq summary::after { content: "+"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); color: var(--rb-red); font-size: 22px; }
+.rb-faq details[open] summary::after { content: "−"; }
+.rb-faq .a { padding: 0 20px 18px 44px; font-size: 15px; line-height: 1.9; }
+
+/* 写真の帯 */
+.rb-photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.rb-photos img { width: 100%; height: 220px; object-fit: cover; display: block; }
+
+/* 他の職種 */
+.rb-others { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.rb-others a { display: block; border: 1px solid var(--rb-line); background: #fff; padding: 16px 18px; border-radius: 6px; color: var(--rb-ink); text-decoration: none; }
+.rb-others a:hover { border-color: var(--rb-red); color: var(--rb-red); }
+
+/* 社内報・インターン */
+.rb-split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.rb-card { background: #fff; border: 1px solid var(--rb-line); border-radius: 6px; padding: 26px; }
+.rb-card h3 { font-size: 20px; margin: 0 0 10px; }
+.rb-card p { font-size: 15px; line-height: 1.9; }
+
+/* スマホ: 画面下の応募ボタン */
+.rb-apply-bar { display: none; }
+@media (max-width: 768px) {
+  .rb-apply-bar { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 9999; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); box-shadow: 0 -2px 10px rgba(0,0,0,.12); }
+  .rb-apply-bar a { display: block; text-align: center; background: var(--rb-red); color: #fff; text-decoration: none; padding: 14px; border-radius: 100px; font-size: 16px; letter-spacing: .08em; }
+  body.rb-has-bar { padding-bottom: 84px; }
+  .rb-jobs, .rb-split { grid-template-columns: 1fr; }
+  .rb-flow { grid-template-columns: 1fr 1fr; }
+  .rb-others { grid-template-columns: 1fr; }
+  .rb-photos { grid-template-columns: 1fr 1fr; }
+  .rb-photos img { height: 140px; }
+  .rb-sec { padding: 52px 16px; }
+  #job_offer table th, #job_offer table td { display: block; width: 100%; }
+}
+@media (max-width: 420px) { .rb-flow { grid-template-columns: 1fr; } }
+
+/* 採用サイト内のフォームへの案内（会社概要ページ） */
+.rb-entry-cta { text-align: center; padding: 64px 20px; background: var(--rb-soft); }
+.rb-entry-cta h2 { margin: 0 0 14px; }

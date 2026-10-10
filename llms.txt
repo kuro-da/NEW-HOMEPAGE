@@ -28,6 +28,6 @@
 - [事業案内](https://www.media-b.com/business.html)
 - [サービス](https://www.media-b.com/service.html)
 - [導入実績](https://www.media-b.com/works.html)
-- [採用情報](https://www.media-b.com/recruit.html) / [エントリー](https://www.media-b.com/entry.html)
+- [採用情報](https://www.media-b.com/recruit.html) / [採用サイト（募集職種・エントリーフォーム）](https://mb-recruit.com/)
 - [会社概要](https://www.media-b.com/company.html)
 - [お知らせ](https://www.media-b.com/news.html)

@@ -1,7 +1,7 @@
 // Static page generator: `node build.mjs` writes *.html next to this file.
 // Layout frame follows hakuhodo.co.jp (opening → hero slider → News cards → Pick up → Business tiles → sitemap footer);
 // brand, copy and photos come from the current media-b.com (saved under ./assets).
-import { writeFileSync } from 'node:fs';
+import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const OUT = dirname(fileURLToPath(import.meta.url));
@@ -12,7 +12,7 @@ const NAV = [
   ['e1000.html', 'ENTRE 1000', []],
   ['vision.html', 'ビジョン', [['vision.html#philosophy', '経営理念'], ['vision.html#kokoroe', 'メディアブレインの心得'], ['vision.html#brand', 'ブランドビジョン'], ['company.html', '会社概要']]],
   ['business.html', '事業案内', [['partner.html', 'ビジネスパートナー（OA卸）'], ['business.html#am', 'エリアマーケティング（直販）'], ['business.html#it', 'デジタルソリューション（ICT）'], ['business.html#food', '飲食事業部']]],
-  ['service.html', 'サービス', [['service.html#k-sales', 'GROWTH PLUS+（営業にAIを）'], ['service.html#k-energy', '節電・アイグリーズ'], ['service.html#k-web', '売れるHP'], ['service.html#k-people', 'カスハラ対策'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-ict', 'ICT・セキュリティ'], ['service.html#k-place', '場づくり']]],
+  ['service.html', 'サービス', [['service.html#k-sales', 'GROWTH PLUS+（営業にAIを）'], ['service.html#k-energy', '節電・アイグリーズ'], ['web.html', '売れるHP（ホームページ制作）'], ['service.html#k-people', 'カスハラ対策'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-ict', 'ICT・セキュリティ'], ['service.html#k-place', '場づくり']]],
   ['works.html', '導入実績', []],
   ['news.html', 'お知らせ', []],
   ['recruit.html', '採用情報', []],
@@ -20,6 +20,14 @@ const NAV = [
 ];
 
 const SITE = 'https://www.media-b.com/';
+// 採用サイト（mb-recruit.com）へのリンクの起点。プレビューではこの PC 内のコピー（sites/recruit/）を使う。
+// 本番では 'https://mb-recruit.com/' に置き換える（ここ一か所で切り替え）。
+// ※本番の mb-recruit.com 側で job_offer.html / job-*.html と同じパスで公開されることが前提。パスが変わる場合は RECRUIT_PAGES も直す。
+const RECRUIT_BASE = 'sites/recruit/';
+const RECRUIT_PAGES = { list: 'job_offer.html', entry: 'job_offer.html#entry', dealer: 'job-dealer-sales.html', consulting: 'job-office-consulting.html', ai: 'job-ai.html', support: 'job-sales-support.html' };
+const RU = (k) => RECRUIT_BASE + RECRUIT_PAGES[k];
+// 社内報（mb-recruit.com/newsletter/）。プレビューでは sites/newsletter/、本番では RECRUIT_BASE + 'newsletter/'。
+const NEWSLETTER = RECRUIT_BASE.startsWith('http') ? RECRUIT_BASE + 'newsletter/' : 'sites/newsletter/';
 const SNS = {
   Facebook: 'https://www.facebook.com/profile.php?id=100063789033779',
   X: 'https://twitter.com/mb_RENECS',
@@ -71,8 +79,8 @@ const footer = `</main><footer><div class="wrap">
 <div class="sns">${[['Facebook', 'f'], ['X', 'X'], ['Instagram', 'ig'], ['YouTube', 'yt']].map(([n, s]) => `<a href="${SNS[n]}" target="_blank" rel="noopener" aria-label="${n}">${s}</a>`).join('')}</div></div>
 <div><h4>ABOUT</h4><ul><li><a href="e1000.html">アントレプレナーシップ1000</a></li><li><a href="vision.html">ビジョン</a></li><li><a href="company.html">会社概要</a></li><li><a href="recruit.html">採用情報</a></li></ul></div>
 <div><h4>BUSINESS</h4><ul><li><a href="partner.html">ビジネスパートナー</a></li><li><a href="business.html#am">エリアマーケティング</a></li><li><a href="business.html#it">デジタルソリューション</a></li><li><a href="business.html#food">飲食事業部</a></li></ul></div>
-<div><h4>SERVICE</h4><ul><li><a href="service.html">取扱商品・サービス</a></li><li><a href="works.html">導入実績</a></li></ul></div>
-<div><h4>INFORMATION</h4><ul><li><a href="news.html">お知らせ</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="${PRIVACY}">個人情報の取扱いについて</a></li></ul></div></div>
+<div><h4>SERVICE</h4><ul><li><a href="service.html">取扱商品・サービス</a></li><li><a href="web.html">売れるHP（ホームページ制作）</a></li><li><a href="works.html">導入実績</a></li></ul></div>
+<div><h4>INFORMATION</h4><ul><li><a href="news.html">お知らせ</a></li><li><a href="blog.html">ブログ</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="${PRIVACY}">個人情報の取扱いについて</a></li></ul></div></div>
 <div class="copy"><span>© Media Brain Inc. All rights reserved.</span><span>幸福の好循環スパイラル</span></div></div></footer>
 <script src="app.js"></script></body></html>`;
 
@@ -83,7 +91,14 @@ const sh = (en, ja, more) => `<div class="sh rv"><h2>${en}<small>${ja}</small></
 
 const page = (file, title, desc, body, { noCta = false, splashOn = false, css = '', cls = '', noindex = false } = {}) => {
   if (!noindex) sitemap.push(file);
-  writeFileSync(join(OUT, file), head(`${title} | 株式会社メディアブレイン`, desc, css, cls, file, noindex) + (splashOn ? splash : '') + header(file) + body + (noCta ? '' : cta) + footer);
+  let html = head(`${title} | 株式会社メディアブレイン`, desc, css, cls, file, noindex) + (splashOn ? splash : '') + header(file) + body + (noCta ? '' : cta) + footer;
+  // pages in a subfolder (e.g. blog/<slug>.html): prefix relative links with ../
+  const up = '../'.repeat(file.split('/').length - 1);
+  if (up) {
+    html = html.replace(/((?:href|src)=")(?![a-z][a-z0-9+.-]*:|#|\/|\.\.\/)/g, `$1${up}`).replace(/url\((?!['"]?(?:[a-z]+:|\/))/g, `url(${up}`);
+    mkdirSync(join(OUT, dirname(file)), { recursive: true });
+  }
+  writeFileSync(join(OUT, file), html);
 };
 
 // ---------- data (from current media-b.com) ----------
@@ -279,7 +294,7 @@ const kotos = [
   { n: '03', id: 'web', en: 'INQUIRY & HIRING', short: '問い合わせが来ない', koto: '見た目で終わらない。<br>問い合わせと応募が来るHPに。',
     pain: ['ホームページが3年以上前のまま', '採用に苦戦している（求職者は必ずHPを見ます）', '紹介頼みで、新しいお客様が増えない'],
     how: 'デザインではなく、「月◯件の問い合わせ・応募」を目的に設計し直すホームページ制作・運用。どこで離脱されているかを見える化し、スマホ対応から採用導線まで整えます。',
-    first: 'HP無料診断レポート（集客・採用・スマホ対応の3観点）を48時間以内に', tags: ['売れるHP', 'ホームページ・DTP制作'], img: 's-web.jpg' },
+    first: 'HP無料診断レポート（集客・採用・スマホ対応の3観点）を48時間以内に', tags: ['売れるHP', 'ホームページ・DTP制作'], img: 's-web.jpg', page: ['web.html', '制作実績と進め方を見る'] },
   { n: '04', id: 'people', en: 'PEOPLE FIRST', short: '従業員が疲弊している', koto: '働く人を守り、<br>辞めない職場にする。',
     pain: ['窓口・電話対応で、従業員が疲弊している', 'カスハラにどう対応するか、決まっていない', '対応の記録が残っていない'],
     how: 'カスタマーハラスメント対策の「方針づくり」「対応フロー」「記録の仕組み」をパッケージで整備。現場が迷わず、守られていると感じられる状態をつくります。',
@@ -315,7 +330,7 @@ ${k.formula ? `<div class="fml"><span>${k.formula[0]}</span><i>＝</i><span clas
 ${k.proof ? `<p class="proof">${k.proof}</p>` : ''}${k.feature ? gpBlock : ''}</div>
 <div class="kz-f rv"><div class="first"><small>最初の一歩</small><b>${k.first}</b></div>
 <div class="chips">${k.tags.map((t) => `<span>${t}</span>`).join('')}</div>
-<a class="btn" href="contact.html?kind=${(CTA[k.id] || [])[1] || 'consult'}&amp;topic=${k.id}">${(CTA[k.id] || [])[0] || 'このコトを相談する'} →</a></div>
+<a class="btn" href="contact.html?kind=${(CTA[k.id] || [])[1] || 'consult'}&amp;topic=${k.id}">${(CTA[k.id] || [])[0] || 'このコトを相談する'} →</a>${k.page ? `<a class="btn line" href="${k.page[0]}">${k.page[1]} →</a>` : ''}</div>
 </div></div></section>`).join('\n')}
 
 <section class="band"><div class="wrap">
@@ -356,7 +371,23 @@ page('news.html', 'お知らせ', 'お知らせ・プレスリリース・メデ
 <div class="ncards">${news.map(ncard).join('')}</div></div></section>`);
 
 page('recruit.html', '採用情報｜山梨・甲府で働く', 'メディアブレインの採用情報。「ズバ抜けて働きがいのある職場」で、1000社1000人の志の創出に一緒に挑戦しませんか。', phero('Recruit', '採用情報', 'ズバ抜けて働きがいのある職場で、一緒に挑戦しませんか。') + `
-<section><div class="wrap split"><div class="im rv"><img src="${A('n-story.webp')}" alt="MB STORY" loading="lazy"></div><div class="rv"><div class="sh"><h2>MB STORY<small>デジタル社内報</small></h2></div><p class="lead">毎月発行のデジタル社内報で、社内の様子や社員をご紹介しています。</p><div class="gp-cta" style="margin-top:28px"><a class="btn" href="entry.html">気軽にエントリー →</a><a class="btn line" href="contact.html?kind=other">採用について問い合わせる</a></div></div></div></section>`);
+<section><div class="wrap">${sh('Why MB', 'メディアブレインで働く魅力')}
+<div class="grid4">${[
+  ['休みを取りやすい', '完全週休2日制（土・日）と祝日に加え、5連休制度・バースデー休暇があります。週休3日制も試験導入中です（使う場合の年間休日は152日）。'],
+  ['転勤なし・甲府で働く', '勤務地は山梨県甲府市の本社です。転勤・出向はありません。'],
+  ['未経験から始められる', '各種研修と資格取得の補助があり、営業が初めての方も先輩から学びながら成長できます。'],
+  ['健康優良法人 2025', '社員が長く元気に働けるよう、健康づくりに取り組んでいます。インフルエンザワクチン接種の補助もあります。'],
+].map(([h, p]) => `<div class="rv"><h3 style="font-size:17px;font-weight:900;margin:0 0 8px;border-top:3px solid var(--red);padding-top:14px">${h}</h3><p style="font-size:14px;line-height:1.9;color:var(--mute)">${p}</p></div>`).join('')}</div></div></section>
+<section class="soft" id="jobs"><div class="wrap">${sh('Open Positions', '募集中の職種', RU('list'))}
+<div class="grid4">${[
+  ['dealer', '内勤営業（ディーラー営業）', '全国のOA機器販売店へ、消耗品やSHARP製品、IT商材を提案する内勤の法人営業です。', ['正社員', '未経験歓迎'], 'biz-bp.webp'],
+  ['consulting', 'オフィスコンサルティング', '仕事内容・待遇は、採用サイトの募集要項でご覧いただけます。', ['募集中'], 'biz-am.webp'],
+  ['ai', 'AI開発', '仕事内容・待遇は、採用サイトの募集要項でご覧いただけます。', ['募集中'], 'biz-it.webp'],
+  ['support', 'セールスサポート', '受注・発注、見積書の作成、営業アシスタントで営業チームを支える仕事です。', ['募集中'], 'team.jpg'],
+].map(([k, h, p, chips, img]) => `<a href="${RU(k)}" class="card rv"><div class="im"><img src="${A(img)}" alt="${h}" loading="lazy"></div><h3>${h}</h3><p>${p}</p><div class="chips">${chips.map((c) => `<span>${c}</span>`).join('')}</div></a>`).join('')}</div>
+<div class="gp-cta" style="margin-top:40px"><a class="btn" href="${RU('entry')}">気軽にエントリー →</a><a class="btn line" href="${RU('list')}">採用サイトで詳しく見る</a></div>
+<p class="note" style="margin-top:14px;font-size:12.5px;color:var(--mute)">応募は採用サイトのエントリーフォームで受け付けています。職種が決まっていない方は「まずは話を聞いてみたい」を選んでください。</p></div></section>
+<section><div class="wrap split"><div class="im rv"><img src="${A('n-story.webp')}" alt="MB STORY" loading="lazy"></div><div class="rv"><div class="sh"><h2>MB STORY<small>デジタル社内報</small></h2></div><p class="lead">毎月発行のデジタル社内報で、社内の様子や社員をご紹介しています。</p><div class="gp-cta" style="margin-top:28px"><a class="btn" href="${NEWSLETTER}">社内報を読む →</a><a class="btn line" href="contact.html?kind=other">採用について問い合わせる</a></div></div></div></section>`);
 
 // ---------- entry / contact forms (posted to send.php, which mails info@media-b.com) ----------
 const consent = `<label class="agree"><input type="checkbox" name="agree" value="1" required><span><a href="${PRIVACY}" target="_blank" rel="noopener">個人情報の取扱いについて</a>に同意します<small>必須</small></span></label>`;
@@ -374,7 +405,7 @@ page('entry.html', 'エントリー｜採用', 'メディアブレインへの�
 <label>現在の状況<select name="status" data-l="現在の状況"><option value="">選択してください</option>${opt([['student', '在学中'], ['working', '在職中'], ['off', '離職中'], ['other', 'その他']])}</select></label>
 <label>ひとこと・ご質問<textarea name="msg" data-l="ひとこと"></textarea></label>
 ${consent}${hp}
-<button class="btn" type="submit" style="justify-self:start">エントリーする →</button><p class="fs" role="status" aria-live="polite"></p></form></div></section>`, { noCta: true });
+<button class="btn" type="submit" style="justify-self:start">エントリーする →</button><p class="fs" role="status" aria-live="polite"></p></form></div></section>`, { noCta: true, noindex: true }); // 応募は採用サイトのフォームに一本化。entry.html は残すがリンクを外し、noindex・サイトマップ対象外
 
 page('contact.html', 'お問い合わせ｜OA機器・ICT・HPのご相談', 'OA機器・複合機、ICT、ホームページ、採用のご相談はこちら。電話 055-268-2960。山梨県甲府市のメディアブレイン。', phero('Contact', 'お問い合わせ', 'OA機器・ICT・ホームページ・採用など、お気軽にご相談ください。') + `
 <section><div class="wrap"><p>お電話でのお問い合わせ　<a class="tel" href="tel:${TEL}">${TEL}</a></p>
@@ -546,6 +577,347 @@ ${sh('Service', 'お客様のコトから選ぶ', 'service.html')}
 <section class="recruit"><img src="${A('team.jpg')}" alt="" loading="lazy"><div class="wrap">
 <small>RECRUIT / INTERNSHIP</small><h2>ズバ抜けて働きがいのある職場で、<br>一緒に挑戦しませんか。</h2>
 <a class="btn white" href="recruit.html">インターン・リクルート →</a></div></section>`, { splashOn: true });
+
+// ---------- Blog (moved from mb-concierge.com; new posts will be written by AI and checked by a person) ----------
+// 記事の追加方法（AI・人 共通）: 下の blog 配列に1件足して `node build.mjs`。並び順は date の新しい順に自動でそろう。
+//   slug  : 英小文字・数字・ハイフン（URL は blog/<slug>.html）    date : 公開日 'YYYY-MM-DD'
+//   cat   : カテゴリ名（一覧のタブになる）                          title: 記事タイトル
+//   desc  : 検索結果用の要約（省略すると本文の最初の段落を使う）     thumb: 一覧と記事上部の画像。assets/blog/ に置いたファイル名（省略可）
+//   draft : true の記事は生成しない（一覧・サイトマップにも出ない）。人が内容を確認してから false にして公開する。
+//   body  : 1行＝1段落。'## ' 見出し / '### ' 小見出し / '- ' 箇条書き / '![画像の説明](ファイル名)' 画像 / **太字** / [文字](URL) リンク
+//   書き方のルール: 現代の自然な日本語で。古めかしい・大げさな言い回しは使わない。料金・社内の数字・個人情報・お客様の非公開情報は書かない。
+const blog = [
+  { slug: "figma-jamboard", date: "2024-11-15", cat: "お役立ち情報", title: "Figma Jamboard ～概要と使用例～", thumb: "figma-jamboard-0.jpg", draft: true, src: 'mb-concierge', body: `
+## Figma Jamboard（ジャムボード）とは
+![](figma-jamboard-0.jpg)
+## ずばり、何ができる？
+![](figma-jamboard-1.jpg)
+## どのデバイスでもアクセルできる！
+![](figma-jamboard-2.jpg)
+## 使用例①　書類の訂正
+![](figma-jamboard-3.jpg)
+## 使用例②　付箋として使用
+![](figma-jamboard-4.jpg)
+## 使用例-2.5　付箋内容は共有できる
+![](figma-jamboard-5.jpg)
+## 使用例-3　目標管理（リーダー格向け）
+![](figma-jamboard-6.jpg)
+## 余談 リアクション、スタンプ、コメント機能
+![](figma-jamboard-7.jpg)
+` },
+  { slug: "free-pdf-tools", date: "2024-10-30", cat: "便利なツール", title: "無料で使えるPDF編集ツールを紹介", thumb: "free-pdf-tools-0.jpg", draft: false, src: 'mb-concierge', body: `
+## PDFをデータとして活用したいときありませんか？
+PDF同士で文字の違いを検出したり、文字データとして読み込んでコピぺしたいなどなど
+PDFが活用されているからこそもっと活用できるようになるとストレスなくPDFを使えます！
+## PDF24Tools
+[PDF24 Tools: 無料で使いやすいオンラインPDFツール](https://tools.pdf24.org/ja/)
+ダウンロード不要ですぐに使える便利なツールです
+有名なところではIlovePDF、adobe acrobatなどありますがこのツールは回数制限や費用が掛からず
+みなさんのちょっとした楽を提供してくれます。
+## PDF比較
+![](free-pdf-tools-1.png)
+![](free-pdf-tools-2.jpg)
+## PDFからWordへ
+![](free-pdf-tools-3.jpg)
+![](free-pdf-tools-4.png)
+![](free-pdf-tools-5.png)
+![](free-pdf-tools-6.png)
+## PDFをOCR
+![](free-pdf-tools-7.png)
+![](free-pdf-tools-8.jpg)
+![](free-pdf-tools-9.png)
+![](free-pdf-tools-10.jpg)
+![](free-pdf-tools-11.png)
+` },
+  { slug: "pc-trouble", date: "2021-08-20", cat: "WEB制作", title: "知識だけではわからない。PCの不具合対応について", thumb: "pc-trouble-0.jpg", draft: false, src: 'mb-concierge', body: `
+## PCの不具合ってどうやって直していますか？
+![エラー](pc-trouble-1.jpg)
+みなさんはパソコンを使っていて困ったことはありますか？
+私は多々あります。ネットワークにつながらなかったり、動作がとても遅くなったり、時にはフリーズしたり・・・
+そんなときにどうやって直しますか？まずは再起動ですかね。
+それで直らなかったときにどうしていますか？
+## ネットで検索
+いまはみなさんネットで直し方を調べますよね？
+調べてみると知らない単語や画面がいっぱい出てくる・・・
+同じことしたけど表示画面とサイトの画面が違ったり、どうしていいかわからなくなります。
+## 経験値が必要！
+度の設定が怪しいのか、過去どうやって直ったのか、ネットの記事と照らしてどうか
+症状を見極めて修正にたどり着くには多くの経験が必要です！
+部品交換して初期化されて修理ではユーザは困ります。
+そのためにも個人、もしくは業者にて修理や修復などは経験を積んでいきましょう。
+専門家に依頼するのも手ですが、できれば自分で直せるようにまずは症状を確認して調べてみまょう
+簡単な設定等は知っておいて損はないです。快適なＰＣライフを目指しましょう！
+` },
+  { slug: "robo-pat-license", date: "2021-07-20", cat: "お知らせ", title: "【ご報告】Robo-Pat製品の資格を取得しました！", thumb: "robo-pat-license-1.png", draft: false, src: 'mb-concierge', body: `
+### RPA製品のRobo-Patの資格を取得しました！
+![](robo-pat-license-1.png)
+ロボパットマスター認定の研修をうけ、弊社担当2名が取得いたしました！
+内容としてはそうやったら業務が効率化できるか、どういう考えで行うべきなのかなどの思考と
+実際に自動化するにあたっての組立の方法などを理解しているという資格になります！
+みなさんのお困りごとにより対応できるように日々行動をしています！
+` },
+  { slug: "netshop-and-store", date: "2021-07-01", cat: "お役立ち情報", title: "ネットショップと量販店について", thumb: "netshop-and-store-0.jpg", draft: true, src: 'mb-concierge', body: `
+## 量販店とネットショップ
+![](netshop-and-store-1.jpg)
+実店舗はネットショップより優れるところは、商品を自分の手で確認したり、試しに使ってみたりすることでしょう。他方、ネットショップでは、場所や時間に制限されずにショッピングすることでしょう。
+ネットショップの優れたところはそれ以外にもあります。それは関連商品をキーワードで検索できることです。欲しい商品はもう決まったり、商品の名前はもう知っていたりするなど、事前に商品の情報がわかるなら特に困ったりはしません。ただ、ぼんやり商品の特徴や名前を覚える場合は非常に困ります。パソコンやスマホなど新しいテクノロジーを探したいときには特にそうでしょう。
+それと関連する、筆者が困ったエピソードをシェアしたいと思います。
+## 家電量販店に行って困ったこと
+![](netshop-and-store-2.jpg)
+そのとき感じた筆者はある日、スピーカーの接触不良によって、家電量販店で1階のパソコン関連コーナーで両端が3.5mmのコードを探しに行きました。見つからないので店員さんに聞いてみたら3階のオーディオコーナーにあるそうです。
+ことは「なぜスピーカーにも使われるもの（3.5mmのコード）なのに、パソコンコーナーにはないのか」ということです。
+それは多分、日本は3C製品という概念がないからです。パソコンもスマホも家電も別々のコーナーになっています。自然に、店で商品をコーナーごとに並ぶのが普通です。
+## 3C製品とは？
+![](netshop-and-store-3.jpg)
+3C製品とは主に海外（台湾など中華圏）で多用されるコンピュータ（Computer）、通信（Communication、現在はスマートフォンを含む携帯電話などを主に指す）、家電（Consumer Electronics）の3つの機器に対する総称です。
+そのような言葉が流行ったおかげで、中華圏は3C製品の周辺器材（イヤホン、ブルートゥーススピーカーなど）が一緒に並ぶことが多いです。パソコン、家電、スマホ、それらを別々にするのではなく、3C製品というコーナーでまとまっています。
+筆者にとって、実店舗は3C製品の概念を使って、関連する商品を一緒に並ぶほうが、非常にありがたいことです。ただ、それだけでは足りないような気がします。
+今の時代では、商品の並び方で勝負するのが難しいです。もちろんそれも重要ですが、それ以外の戦略も考えなければなりません。そこで、検索コーナーの設置をおすすめします。
+## まとめ
+![](netshop-and-store-4.jpg)
+検索コーナーは一回設置するだけで終わりになります。機械なら疲れることもないし、他の機械とシフト制にする必要がありません。
+また、コロナのなか、お客様を案内して商品を説明するとき、スタッフにとっても、お客様にとっても、やはり不安を感じるでしょう。両者の不安を取り除くために、検索コーナーを設置する必要があると感じます。
+ネットショッピングが主流の現在、ECサイトの設立と実店舗での活動の両方を駆使して
+お客様に利用してもらうべきだと思います。ITとアナログの組み合わせを意識すべきです。
+弊社ではECサイトの構築とその活用方法等もご相談に対応しておりますのでぜひご相談ください！
+` },
+  { slug: "it-barrier", date: "2021-06-29", cat: "地方共創", title: "ITの壁", thumb: "it-barrier-0.jpg", draft: false, src: 'mb-concierge', body: `
+## ITって難しそう
+![エラー](it-barrier-1.jpg)
+みなさまはIT業界のイメージはどんなものでしょうか？
+私が社会人になるときのイメージはこれからずっと使われる業界程度にしか思いませんでした。
+社会人になり痛感していることはITを使えない人はずっと現状を維持しようとすることです。
+理由は皆さん一緒で「わからないから」これでした。
+## 何が難しいと思われるのか？
+![](it-barrier-2.jpg)
+IT技術は難しい。それは確かに思います。ですが、コードを書いて生活している人や開発をしているひとなどほんとに一部の人ですよね？
+一般の方であればパソコンが遅い、印刷ができない、ネットにつながらない、OFFICE使って仕事などが身近だと思います。
+そういったものはインターネットの検索をすれば、基本誰かが解決方法の記事を書いてくれています。
+ITを嫌う人方はネット検索を行わない人だと私は思っています。
+### まとめ
+私の意見としてはまず困ったらネットで検索するという習慣がないかたはITの進化に取り残されていってしまいます
+情報をいち早く集めて対処していく力があれば専門的な開発のコードであっても学習できていくと思います。
+もしみなさまの周りに困ったら人に聞くしか行動がとれないひとがいればネット検索を一度してもらうように勧めてみてください！
+もちろん、人に聞くのが悪いというわけではないですし、人から聞くことでわかることももちろん多くあります！
+両方使えるべきことだと思っています。
+` },
+  { slug: "future-of-internet", date: "2021-06-15", cat: "お役立ち情報", title: "これからのインターネットについて", thumb: "future-of-internet-0.jpg", draft: true, src: 'mb-concierge', body: `
+### 本日の記事はインターンで来ている大学生の書いた記事になります。
+## 最新の通信技術！SpaceXのスターリンク！
+![論理的思考](future-of-internet-1.jpg)
+### SpaceXとはそもそも何か？
+スペースX（SpaceX）とは、スペース・エクスプロレーション・テクノロジーズ（英: Space Exploration Technologies Corp.）です。
+Elon Musk（イーロン・マスク）が率いる宇宙開発企業です。
+### スターリンク（Starlink）とは何か？
+1000を超える小型衛星を軌道に送り出して、衛星コンステレーションを形成して地上にインターネットアクセスを提供する衛星インターネットサービスです。
+今はすでに100／20Mbps以上の速度を実現しているそうです。もしこれからより多くの衛星を打ち上げれば、より速いスピードを期待できます
+## いつから使えるの？
+![スマホ・男性](future-of-internet-2.jpg)
+今はまだベータテストしていますが、今年の夏は衛星コンステレーションが完成予定です。
+実現までにはまだまだかかるみたいです。
+### まとめ
+インターネットは無線に発展したとしても、人はよりいいものを探そうとしています。スターリンクはその最先端のテクノロジーと言っても良いでしょう。
+今後もさまざまな技術が発展していくでしょう！
+` },
+  { slug: "website-update", date: "2021-06-10", cat: "ホームページ", title: "ホームページの更新ができない方へ", thumb: "website-update-0.jpg", draft: false, src: 'mb-concierge', body: `
+## ホームページの更新をしたいが何を書いていいのかわからない
+![ITツール](website-update-1.jpg)
+みなさまはホームページの更新内容に詰まったことはありませんか？
+毎日投稿している方はとくにネタに困るかと思います。
+そんなときは周りのHPの投稿を参考にしましょう！
+もちろんそのままコピーなどしてはいけません。どんな書き方、内容を普段載せているかなどを参考にして
+自分に置き換えて考えてみてください！
+迷ったときは一人で考えすぎないようにしましょう！
+## そもそも更新は必要なの？
+![](website-update-2.jpg)
+ホームページの更新は必ずしましょう！
+ホームページは生き物だと思ってください。お世話しないと動かなくなってしまいます。
+動いていないホームページの情報はユーザーに不信感を与えるのと、検索上位に上がらないデメリットがあります。
+### まとめ
+ホームページは生き物です。みんなで大切に世話をしてあげてください。
+つくって終わっているホームページは意味がありません。
+いまからでもホームページの更新を定期的に続けてください！
+` },
+  { slug: "programming-education", date: "2021-06-08", cat: "地方共創", title: "プログラミングの義務教育化について", thumb: "programming-education-0.jpg", draft: false, src: 'mb-concierge', body: `
+## プログラミングの義務教育はどんな効果がある？
+![プログラミング](programming-education-1.jpg)
+2020年からプログラミング教育が小学校で必修化されましたね。
+この目的はなんでしょうか？全員がITエンジニアになれるように必修にしたのでしょうか？
+今回の必修化の目的は大きく分けて二つだと思います。
+### ・コンピュータを積極的に使う力を習得する
+### ・論理的思考を手に入れるため
+上記の２つになると思います。コンピュータの使い方はイメージができると思います。現在も業務等で多くの人が使用していますね。
+論理的思考はなぜ必要なのか？そもそもどういうものなのでしょうか？
+## 論理的思考の必要性
+![論理的思考](programming-education-2.jpg)
+論理的思考とはそもそも何なのか？
+簡単にまとめると「順序を考えて物事を解決に向かって行動していく思考」です。
+プログラムを作る際には、完成イメージに向かって必要なコマンドやコードを組み合わせて完成させていきます。
+その完成までのプロセスを組み立てて実行するのが論理的思考です。これはプログラム以外にも活用されています。
+プログラミング必修化はこの論理的思考の獲得が目的だと私は考えています。
+### まとめ
+論理的思考は問題解決にとても有効な考え方です。
+これからの子供たちがこの思考を持ってくれるとまた社会は大きく変わっていくと思います。
+最近だとプログラミングをしていくゲームが人気が出てきています。
+あたらしく発売もされていますね。より、子供たちの周りにプログラミングが身近な存在となっています。
+これからのITの進化についていくためにも私たちも勉強していかなければいけませんね。
+` },
+  { slug: "digital-book", date: "2021-06-02", cat: "WEB制作", title: "デジタルブックは作れる！", thumb: "digital-book-0.jpg", draft: false, src: 'mb-concierge', body: `
+今回の記事はメディアブレインにインターンで来てくれている大学生が書いています！
+## ファイル１つでできます！
+![デジタルブック](digital-book-1.jpg)
+ホームページ等にパンフや紹介冊子をデジタルブックで公開していることが今は多いです。
+「デジタルブックはどこで作れるの？時間がかかりそう・・・」と思う人がいるかもしれませんが、あまり時間はかかりません！
+## もととなる掲載データがもっとも重要
+制作会社の指定のファイルで作成する大元の掲載データがなければ元も子もありません。
+できれば一緒に掲載データも考えてくれる制作会社だとスムーズに掲載できますね。
+フリーソフトも公開されていますが使い方がわからなかったり、修正等に対応していなかったりがあります。
+せっかく作るのならばプロと一緒に納得のいくものを作ってください！
+いっそデザインを含めて業者さんに依頼することも一考してみる価値はあります
+フリーソフトや無料公開のソフトでも作成はデータの取り込みをするだけなので皆様がプログラムを
+変更や修正をすることはありません。一度試してみてもいいと思います。
+## まとめ
+電子書籍の作成は難しいそうに見えますが、実は制作方法を決めればそれに沿ったものを準備すればいいことです。
+あたらしい技術はどんどん活用していきましょう！
+` },
+];
+const posts = blog.filter((p) => !p.draft).sort((a, b) => b.date.localeCompare(a.date));
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const BA = (f) => (/^(https?:|\/)/.test(f) || f.includes('/') ? f : `assets/blog/${f}`);
+const inl = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => `<a href="${u}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`);
+const md = (body) => {
+  const out = []; let ul = [];
+  const flush = () => { if (ul.length) out.push(`<ul>${ul.join('')}</ul>`); ul = []; };
+  for (const l of body.split('\n').map((x) => x.trim()).filter(Boolean)) {
+    const im = l.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+    if (l.startsWith('- ')) { ul.push(`<li>${inl(l.slice(2))}</li>`); continue; }
+    flush();
+    if (im) out.push(`<figure><img src="${BA(im[2])}" alt="${esc(im[1])}" loading="lazy"></figure>`);
+    else if (l.startsWith('### ')) out.push(`<h3>${inl(l.slice(4))}</h3>`);
+    else if (l.startsWith('## ')) out.push(`<h2>${inl(l.slice(3))}</h2>`);
+    else out.push(`<p>${inl(l)}</p>`);
+  }
+  flush(); return out.join('\n');
+};
+const plain = (p) => (p.desc || (p.body.split('\n').find((l) => l.trim() && !/^(#|!\[|- )/.test(l.trim())) || p.title)).replace(/\*\*|\[|\]\([^)]*\)/g, '').slice(0, 110);
+const bcard = (p) => `<a href="blog/${p.slug}.html" class="ncard rv" data-c="${esc(p.cat)}"><div class="im">${p.thumb ? `<img src="${BA(p.thumb)}" alt="" loading="lazy">` : `<img class="logo-ph" src="${A('logo.png')}" alt="" loading="lazy">`}</div><div class="meta"><time>${p.date.replace(/-/g, '.').slice(2)}</time><span class="ct">${esc(p.cat)}</span></div><h3>${esc(p.title)}</h3></a>`;
+
+// ---------- 売れるHP (web.html): MBコンシェル (mb-concierge.com) merged into the corporate site. No prices on this page. ----------
+const WEB_CTA = 'contact.html?kind=trial&amp;topic=web';
+// [name, industry, kind, image in assets/works-web/] — from the MBコンシェル works list (all: direction, design, copy, WordPress/EC, responsive)
+const webWorks = [
+  ['なとり巻き爪矯正院 様', '医療・ヘルスケア', 'コーポレートサイト', 'natori.jpg'],
+  ['アイリス調剤薬局 様', '調剤薬局', 'コーポレートサイト', 'iris.jpg'],
+  ['こうの内科クリニック 様', 'クリニック', 'コーポレートサイト', 'kohno.jpg'],
+  ['FORTIS 様', '流通・小売業', 'コーポレートサイト', 'fortis.jpg'],
+  ['平賀建設有限会社 様', '建設業', 'コーポレートサイト', 'hiraga.jpg'],
+  ['さおり皮ふ科クリニック 様', 'クリニック', 'ECサイト（オンラインショップ）', 'saori.jpg'],
+  ['東京福幸株式会社 様', '不動産・建設業', 'コーポレートサイト', 'tokyofukko.jpg'],
+  ['昭和総合警備保障株式会社 様', '警備業', 'コーポレートサイト', 'showa.jpg'],
+  ['相川プレス工業 様', '製造業', 'コーポレートサイト', 'aikawa.jpg'],
+  ['JAフルーツ山梨 様', '農産物の直販', 'ECサイト', 'jafruits.jpg'],
+  ['すみれ韮崎保育園 様', '保育園', '園のサイト', 'sumire.jpg'],
+  ['道の駅甲斐大和 様', '道の駅・観光', '施設サイト', 'michinoeki.jpg'],
+];
+const dtpWorks = [
+  ['株式会社HIRO ever ぴぃす薬局 様', 'チラシ', 'A4サイズ・両面カラー', 'dtp-peace.jpg'],
+  ['研SO-KEN 様', 'パンフレット', '12ページ中綴じ・仕上がりA4', 'dtp-soken.jpg'],
+  ['東京福幸 様', 'パンフレット', '仕上がりA4・2つ折り', 'dtp-tokyofukko.jpg'],
+  ['東甲府医院 様', 'パンフレット', '展開A4・3つ折り', 'dtp-higashikofu.jpg'],
+  ['柔道整復師会 様', 'ポスター', 'A3サイズ', 'dtp-judo.jpg'],
+  ['フードバンク 様', '懸垂幕', '1,200mm×3,600mm', 'dtp-foodbank.jpg'],
+];
+const moreWorks = ['永井庭園', 'M.A.C.Orchard', 'SAZARE', '社会福祉法人和告福祉会', '株式会社アレン', '有薗整体院', '若彦神経リハビリセンター', '株式会社KFKファクトリー', 'Conne', '上野石材店', 'リハビリ道', '山梨生コンクリート', '合同会社Aoi', '協同組合山梨県柔道整復師会', '有限会社衣川ウレタン', '社会福祉法人さかき会', '美容室Pure', 'ワンライフ', '三吹生コン株式会社', '中部食品株式会社', '有限会社タチカワ', '有限会社シラネ精工', 'Sweet mom', '公益社団法人山梨県柔道整復師会', 'ときわ台接骨院', '長野県クラブユースサッカー連盟', 'はりきゅう整骨院マハロハ', '株式会社KO-NO', 'あすなろ工房', 'のりもの工房ツカダ', 'サン・グローバル総合研究所', 'フードバンク山梨', 'Uスポーツクラブ', '株式会社寺田ニット', 'エアフォルク'];
+const W = (f) => `assets/works-web/${f}`;
+const webFaq = [
+  ['料金はいくらですか？', 'ページ数や機能、公開後の更新をどこまでお任せいただくかによって変わるため、ご要望に合わせてお見積りします。まずは無料診断・ご相談で、目的とご予算をお聞かせください。'],
+  ['どれくらいの期間でできますか？', 'ページ数や原稿・写真の準備状況によって変わります。ヒアリングの際に、公開までのスケジュールをご提案します。'],
+  ['原稿や写真が用意できていなくても大丈夫ですか？', '大丈夫です。ヒアリングをもとに、原稿づくりからお手伝いします。写真の用意の仕方もご相談ください。'],
+  ['公開後の更新は、自分たちでできますか？', 'WordPress で制作するので、お知らせやブログはご自身で更新できます。更新をまとめて任せたい場合も、ご相談ください。'],
+  ['スマホで見やすいサイトになりますか？', 'はい。パソコン・スマホ・タブレットのどれで見ても読みやすい、レスポンシブデザインで制作します。'],
+  ['今のホームページを活かしてリニューアルできますか？', 'できます。今のサイトの良いところは残し、問い合わせや応募につながりにくい部分から見直します。'],
+  ['名刺やチラシだけの依頼もできますか？', 'はい。名刺・封筒・チラシ・パンフレットなど、印刷物だけのご依頼も承ります。'],
+];
+
+page('web.html', '売れるHP｜山梨のホームページ制作・DTP・IT相談', '問い合わせと応募が来るホームページを、山梨のメディアブレインが制作・運用。名刺・封筒・チラシなどのDTP、パソコンや業務効率化のIT相談まで。HP無料診断を受付中。', `<div class="phero" data-en="Web"><div class="wrap">
+<div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / 売れるHP</div><div class="en-l">WEBSITE THAT WORKS ／ 売れるHP</div><h1>問い合わせと応募が来る、<br>ホームページを。</h1>
+<p class="lead" style="margin-top:16px">見た目を整えるだけで終わらせません。「月に何件の問い合わせ・応募がほしいか」から逆算して設計し、公開後の運用まで一緒に進めます。山梨の企業・店舗・医療福祉施設などのホームページを手がけてきました。</p></div></div>` + `
+<section style="padding-block:40px 0"><div class="wrap"><div class="gp-cta rv" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center"><a class="btn" href="${WEB_CTA}">HP無料診断を申し込む →</a><a class="btn line" href="#works">制作実績を見る</a><span class="note" style="margin:0">集客・採用・スマホ対応の3つの観点で、今のHPを無料で診断します。</span></div></div></section>
+
+<section class="kz" id="pain"><div class="wrap kz-g">
+<div class="kz-n rv"><b>01</b><span>PROBLEM</span></div>
+<div class="kz-b"><h2 class="rv">こんなお悩みは<br>ありませんか。</h2>
+<div class="kz-c"><div class="rv"><ul class="pain">${['ホームページはあるのに、問い合わせがほとんど来ない', '何年も更新しておらず、情報が古いままになっている', 'スマホで見ると文字が小さく、読みにくい', '求人を出しても応募が少ない（求職者は必ずHPを見ています）', '更新したいけれど、何を書けばいいか・どう直せばいいかがわからない', '名刺・チラシ・HPのデザインがバラバラで、会社の印象がそろわない'].map((p) => `<li>${p}</li>`).join('')}</ul></div>
+<div class="kz-im rv"><img src="${A('s-web.jpg')}" alt="" loading="lazy"></div></div>
+<p class="how rv">ホームページは、お客様や求職者が最初に会社を知る場所です。だからこそ「つくって終わり」にせず、問い合わせ・応募という結果につながるまで、一緒に育てていきます。</p></div></div></section>
+
+<section class="soft" id="what"><div class="wrap">
+${sh('What we do', '私たちがつくるコト')}
+<div class="grid3">
+<div class="card rv"><div class="im"><img src="${W('natori.jpg')}" alt="ホームページ制作の例" loading="lazy"></div><h3>ホームページ制作・運用</h3><p>目的と目標（問い合わせ・応募の件数）を最初に決め、構成・原稿・デザイン・WordPress での構築・スマホ対応までまとめて担当します。公開後はアクセス解析をもとに、改善の提案と更新のお手伝いを続けます。</p><div class="chips"><span>企業サイト</span><span>採用ページ</span><span>ECサイト</span><span>アクセス解析</span></div></div>
+<div class="card rv"><div class="im"><img src="${W('card.png')}" alt="名刺デザインの例" loading="lazy" style="object-fit:contain;background:#fff"></div><h3>DTP（名刺・封筒・チラシ）</h3><p>名刺・封筒・チラシ・パンフレット・ポスターまで。HPと同じトーンでそろえると、どこで会社に触れても同じ印象が伝わります。封筒は長3・長3窓付き・角2など、用途に合わせてご提案します。</p><div class="chips"><span>名刺</span><span>封筒</span><span>チラシ</span><span>パンフレット</span></div></div>
+<div class="card rv"><div class="im"><img src="${A('s-pc.jpg')}" alt="" loading="lazy"></div><h3>IT相談</h3><p>パソコンの不調、ネットワーク、AIを使った業務の効率化など、HP以外のITの困りごとも相談できます。OA機器・ICTを扱うメディアブレインなので、社内のIT環境までまとめて見られます。</p><div class="chips"><span>パソコン</span><span>ネットワーク</span><span>RPA</span><span>業務効率化</span></div></div>
+</div></div></section>
+
+<section class="band"><div class="wrap">
+${sh('Why us', '「売れるHP」の3つの約束')}
+<div class="quad" style="grid-template-columns:repeat(3,1fr)">
+<div class="rv"><b>01</b><h4>件数から逆算する</h4><p>デザインの好みより先に、「月に何件の問い合わせ・応募がほしいか」を決めます。そのために必要なページと導線を設計します。</p></div>
+<div class="rv"><b>02</b><h4>会って、話を聞く</h4><p>担当者が直接お会いして、事業の強みやお客様のことを伺います。原稿づくりもお手伝いするので、文章が苦手でも大丈夫です。</p></div>
+<div class="rv"><b>03</b><h4>公開してからが本番</h4><p>アクセス解析で、どのページが読まれ、どこで離れているかを確認。数字をもとに改善を続けます。</p></div></div></div></section>
+
+<section id="works"><div class="wrap">
+${sh('Works', '制作実績')}
+<p class="lead rv" style="margin:-16px 0 32px">山梨を中心に、業種を問わず制作しています。どのサイトも、企画・デザイン・原稿づくりから、構築・スマホ対応までを担当しました。</p>
+<div class="grid4">${webWorks.map(([h, ind, kind, img]) => `<div class="card rv"><div class="im"><img src="${W(img)}" alt="${h} のホームページ" loading="lazy"></div><h3>${h}</h3><p>${kind}の制作（ディレクション・デザイン・原稿・${/EC/.test(kind) ? 'ネットショップ構築' : 'WordPress 構築'}・スマホ対応）</p><div class="chips"><span>${ind}</span></div></div>`).join('')}</div>
+<h3 class="rv" style="font-size:18px;font-weight:900;margin:64px 0 24px">チラシ・パンフレットなど（DTP）</h3>
+<div class="grid3">${dtpWorks.map(([h, kind, spec, img]) => `<div class="card rv"><div class="im"><img src="${W(img)}" alt="${h} の${kind}" loading="lazy" style="object-fit:contain;background:var(--soft)"></div><h3>${h}</h3><p>${kind}（${spec}）</p><div class="chips"><span>${kind}</span></div></div>`).join('')}</div>
+<div class="rv" style="margin-top:56px;border-top:1px solid var(--line);padding-top:24px"><h4 style="font-size:13px;font-weight:700;color:var(--red);letter-spacing:.14em;margin-bottom:12px">このほかの制作実績（一部・敬称略）</h4><p style="font-size:13px;color:var(--mute);line-height:2">${moreWorks.join('／')}</p></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+${sh('Process', '進め方')}
+<div class="quad" style="grid-template-columns:repeat(5,1fr)">
+<div class="rv"><b>01</b><h4>無料診断・ご相談</h4><p>今のHPを、集客・採用・スマホ対応の3つの観点で診断します。HPがない場合も、ご相談からどうぞ。</p></div>
+<div class="rv"><b>02</b><h4>ヒアリング</h4><p>目的、ほしい問い合わせ・応募の件数、ご予算、スケジュールを伺い、構成とお見積りをご提案します。</p></div>
+<div class="rv"><b>03</b><h4>制作</h4><p>確認を取りながら、原稿・デザイン・構築を進めます。途中の画面を見ながら一緒に決めていきます。</p></div>
+<div class="rv"><b>04</b><h4>公開</h4><p>デザインや文章に間違いがないことを確かめてから公開します。</p></div>
+<div class="rv"><b>05</b><h4>運用・改善</h4><p>アクセス解析で効果を確かめ、更新と改善の提案を続けます。</p></div></div></div></section>
+
+<section class="soft" id="faq"><div class="wrap">
+${sh('FAQ', 'よくあるご質問')}
+<div class="faq">${webFaq.map(([q, a]) => `<details class="rv"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>
+
+<section><div class="wrap">
+${sh('Blog', 'お役立ちブログ', 'blog.html')}
+<div class="ncards">${posts.slice(0, 4).map(bcard).join('')}</div></div></section>
+
+<section class="cta-band"><div class="wrap">
+<small class="rv">FREE CHECK</small><h2 class="rv">まずは、今のHPを<br>無料で診断します。</h2>
+<p class="rv">集客・採用・スマホ対応の3つの観点で、改善のポイントをレポートでお返しします。HPをこれからつくる方のご相談も歓迎です。</p>
+<a class="btn white rv" href="${WEB_CTA}">HP無料診断を申し込む →</a>
+<a class="tel rv" href="tel:${TEL}">TEL ${TEL}</a></div></section>`, { noCta: true });
+
+// ---------- blog.html + blog/<slug>.html ----------
+const cats = [...new Set(posts.map((p) => p.cat))];
+page('blog.html', 'ブログ｜ホームページ・ITのお役立ち情報', 'ホームページの運用、ITツール、パソコンの困りごとなど、山梨の中小企業に役立つ情報をメディアブレインがお届けします。', phero('Blog', 'ブログ', 'ホームページの運用やITツールなど、仕事に役立つ情報をお届けします。') + `
+<section><div class="wrap"><div class="tabs">${['ALL', ...cats].map((t, i) => `<button data-f="${esc(t)}"${i ? '' : ' class="on"'}>${esc(t)}</button>`).join('')}</div>
+<div class="ncards">${posts.map(bcard).join('')}</div></div></section>`);
+
+posts.forEach((p, i) => {
+  const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, datePublished: p.date, url: `${SITE}blog/${p.slug}.html`, author: { '@type': 'Organization', name: '株式会社メディアブレイン' }, publisher: { '@type': 'Organization', name: '株式会社メディアブレイン' } });
+  const nb = [posts[i + 1], posts[i - 1]];
+  page(`blog/${p.slug}.html`, `${p.title}｜ブログ`, esc(plain(p)), `<div class="phero" data-en="Blog"><div class="wrap">
+<div class="crumb"><a href="index.html">HOME</a> / <a href="blog.html">ブログ</a></div><div class="en-l">BLOG</div><h1 style="font-size:clamp(24px,3.4vw,40px)">${esc(p.title)}</h1>
+<p class="bmeta"><time datetime="${p.date}">${p.date.replace(/-/g, '.')}</time><span>${esc(p.cat)}</span></p></div></div>
+<section><div class="wrap"><article class="post">
+${p.thumb && !p.body.includes(`(${p.thumb})`) ? `<figure><img src="${BA(p.thumb)}" alt="" loading="lazy"></figure>` : ''}
+${md(p.body)}
+</article>
+<div class="post-cta"><p>ホームページの集客・採用・スマホ対応が気になったら、無料診断をご利用ください。</p><a class="btn" href="${WEB_CTA}">HP無料診断を申し込む →</a><a class="btn line" href="web.html">売れるHPについて</a></div>
+<nav class="pnav" aria-label="前後の記事">${nb[0] ? `<a href="blog/${nb[0].slug}.html">← ${esc(nb[0].title)}</a>` : '<span></span>'}<a href="blog.html">一覧へ</a>${nb[1] ? `<a href="blog/${nb[1].slug}.html">${esc(nb[1].title)} →</a>` : '<span></span>'}</nav>
+<script type="application/ld+json">${ld}</script></div></section>`);
+});
 
 console.log('built');
 
