@@ -1,7 +1,7 @@
 // Static page generator: `node build.mjs` writes *.html next to this file.
 // Layout frame follows hakuhodo.co.jp (opening → hero slider → News cards → Pick up → Business tiles → sitemap footer);
 // brand, copy and photos come from the current media-b.com (saved under ./assets).
-import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { newsPosts } from './data/news.mjs';
@@ -1166,55 +1166,103 @@ page('newsletter-service.html', '社内報制作｜企画から撮影・デザ�
 <div class="grid4">${[['story/index.html', 'MB STORY（Web版）', '社内報の記事をWebで読めるオウンドメディア'], [NEWSLETTER, 'MB STORY（デジタルブック）', '紙面のまま、ページをめくって読む'], ['branding.html', 'なぜインナーから始めるのか', 'インナーとアウターのブランディング'], ['inner-branding.html', 'インナーブランディング', '理念づくりから実装支援まで']].map(([h, b, p]) => `<a href="${h}" class="bz-link rv"><b>${b}</b><span>${p}</span><i>VIEW</i></a>`).join('')}</div></div></section>
 <section><div class="wrap"><div class="post-cta" style="max-width:none"><p>まずは、つくりたい社内報のイメージをお聞かせください。MB STORYを見本にご説明します（お電話 ${TEL}）。</p><a class="btn" href="contact.html?kind=consult&amp;topic=newsletter">社内報づくりを相談する →</a><a class="btn line" href="story/index.html">MB STORYを読む</a></div></div></section>`);
 
-// ---------- story/（オウンドメディア「MB STORY」。社内報のWeb版＋人道＋コラム。2026-10-12 黒田さん指示。社内報データは data/newsletter.mjs） ----------
+// ---------- story/（オウンドメディア「MB STORY」。コーポレートの共通ヘッダー・フッターを使わない単独メディア。2026-10-12 黒田さん指示） ----------
+// 社内報データは data/newsletter.mjs。写真は紙面から切り抜いた assets/story/crop/<号>-p<ページ>-<連番>.jpg（記事の page と対応）。
 {
   const SA = (f) => `assets/story/${f}`;
   const pimg = (id, n) => SA(`${id}-p${n}.jpg`);
   const cimg = (id) => (existsSync(join(OUT, 'assets/story', `${id}-cover.jpg`)) ? SA(`${id}-cover.jpg`) : pimg(id, 1));
   const idate = (id) => `${id.slice(0, 4)}-${id.slice(4, 6)}-01`;
+  const CROP = existsSync(join(OUT, 'assets/story/crop')) ? readdirSync(join(OUT, 'assets/story/crop')).filter((f) => /\.(jpg|webp)$/.test(f)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })) : [];
+  const crops = (id, p) => CROP.filter((f) => f.startsWith(`${id}-p${p}-`)).map((f) => SA(`crop/${f}`));
+  const issueCrops = (id) => CROP.filter((f) => f.startsWith(`${id}-`)).map((f) => SA(`crop/${f}`));
   // 本文がほとんど判読できない記事は載せない
   const issues = nlIssues.map((is) => ({ ...is, articles: is.articles.filter((a) => !(a.body.includes('【判読不可】') && a.body.length < 400)) })).sort((a, b) => b.id.localeCompare(a.id));
-  const nlArts = issues.flatMap((is) => is.articles.map((a) => ({ ...a, issue: is, date: idate(is.id) })));
-  const feed = [
-    ...nlArts.map((a) => ({ g: '社内報', date: a.date, title: a.title, sub: `${a.issue.label}｜${a.cat}`, href: `story/${a.slug}.html`, img: pimg(a.issue.id, a.page || 1), lead: a.lead })),
-    ...jindo.filter((p) => !p.draft).map((p) => ({ g: '人道', date: p.date, title: p.title, sub: `人道｜${p.cat}`, href: `jindo/${p.slug}.html`, img: '', lead: plain(p) })),
-    ...blog.filter((p) => !p.draft).map((p) => ({ g: 'コラム', date: p.date, title: p.title, sub: `コラム｜${p.cat}`, href: `blog/${p.slug}.html`, img: p.thumb ? BA(p.thumb) : '', lead: plain(p) })),
-  ].sort((a, b) => b.date.localeCompare(a.date));
-  const scard = (x) => `<a href="${x.href}" class="st-card rv" data-c="${x.g}"><div class="im${x.img ? '' : ' tx'}">${x.img ? `<img src="${x.img}" alt="" loading="lazy">` : `<span>${x.g === '人道' ? '人道' : 'MB'}</span>`}</div><small>${esc(x.sub)}</small><h3>${esc(x.title)}</h3><p>${esc(x.lead || '')}</p></a>`;
-  const shead = (inner) => `<div class="st-hero"><div class="wrap">${inner}</div></div>`;
+  const nlArts = issues.flatMap((is) => is.articles.map((a) => {
+    const ph = crops(is.id, a.page || 1);
+    return { ...a, issue: is, date: idate(is.id), eye: ph[0] || crops(is.id, 1)[0] || issueCrops(is.id)[0] || cimg(is.id), photos: ph.slice(1) };
+  }));
+  const CAT_EN = { 'レポート': ['report', 'REPORT'], 'イベント': ['event', 'EVENT'], '社員紹介': ['people', 'PEOPLE'], '取り組み紹介': ['project', 'PROJECT'], 'お知らせ': ['news', 'NEWS'], 'グループ会社紹介': ['group', 'GROUP'], '商品紹介': ['products', 'PRODUCTS'], '代表メッセージ': ['message', 'MESSAGE'], 'セミナー': ['seminar', 'SEMINAR'], '福利厚生': ['welfare', 'WELFARE'], '受賞報告': ['award', 'AWARD'], '特集': ['feature', 'FEATURE'] };
+  const cats = [...new Set(nlArts.map((a) => a.cat))].map((c) => ({ name: c, slug: (CAT_EN[c] || ['other'])[0], en: (CAT_EN[c] || ['', 'STORY'])[1], arts: nlArts.filter((a) => a.cat === c) })).sort((a, b) => b.arts.length - a.arts.length);
+  const catOf = (c) => cats.find((x) => x.name === c);
   const latest = issues[0];
-  page('story/index.html', 'MB STORY｜メディアブレインのオウンドメディア', '社員の声、代表の考え、日々の取り組み。社内報「MB STORY」のWeb版と、代表のブログ「人道」、仕事に役立つコラムをまとめたメディアブレインのオウンドメディア。', shead(`<div class="crumb"><a href="index.html">HOME</a> / MB STORY</div><p class="st-logo">MB STORY</p><h1>人を大切にする会社の、<br>毎日の物語。</h1><p class="st-lead">社員の声、代表の考え、日々の取り組み。メディアブレインの社内報を、Webで読めるようにしました。社内に向けて書いた言葉を、そのまま社外にもお届けします。</p>`) + `
-<section><div class="wrap st-latest">
-<a class="st-cover rv" href="story/issue-${latest.id}.html"><img src="${cimg(latest.id)}" alt="MB STORY ${latest.label} 表紙" loading="lazy"></a>
-<div class="rv"><div class="en-l">LATEST ISSUE ／ 最新号</div><h2>${latest.label}${latest.theme ? `<span>${esc(latest.theme)}</span>` : ''}</h2>
-<ul class="st-toc">${latest.articles.map((a) => `<li><a href="story/${a.slug}.html"><small>${esc(a.cat)}</small>${esc(a.title)}</a></li>`).join('')}</ul>
-<a class="btn line" href="story/issue-${latest.id}.html">この号を読む →</a></div></div></section>
-<section class="soft"><div class="wrap">${sh('Stories', '記事一覧')}
-<div class="tabs">${['ALL', '社内報', '人道', 'コラム'].map((t, i) => `<button data-f="${t}"${i ? '' : ' class="on"'}>${t}</button>`).join('')}</div>
-<div class="st-grid">${feed.map(scard).join('')}</div></div></section>
-<section><div class="wrap">${sh('Back Numbers', 'バックナンバー')}
-<div class="st-back">${issues.map((is) => `<a class="rv" href="story/issue-${is.id}.html"><img src="${cimg(is.id)}" alt="MB STORY ${is.label} 表紙" loading="lazy"><b>${is.label}</b></a>`).join('')}</div>
-<p class="rv" style="margin-top:24px"><a class="btn line" href="${NEWSLETTER}">デジタルブック（紙面）で読む</a></p></div></section>
-<section class="soft"><div class="wrap"><div class="post-cta" style="max-width:none"><p>この社内報は、メディアブレインが自社でつくっています。御社の社内報づくりもお手伝いします。</p><a class="btn" href="newsletter-service.html">社内報制作サービスを見る →</a><a class="btn line" href="recruit.html">メディアブレインで働く</a></div></div></section>`, { cls: 'st' });
+
+  // 単独メディアの枠（ヘッダー・フッター）。コーポレートサイトへのリンクは控えめに残す
+  const sxHead = (cur) => `<div class="sx-hd"><div class="sx-in">
+<a class="sx-logo" href="story/index.html" aria-label="MB STORY トップ"><b>MB</b><span>STORY</span></a>
+<nav class="sx-nav" aria-label="MB STORY"><a href="story/index.html"${cur === 'top' ? ' class="on"' : ''}>TOP</a>${cats.slice(0, 5).map((c) => `<a href="story/category-${c.slug}.html"${cur === c.slug ? ' class="on"' : ''}>${esc(c.name)}</a>`).join('')}<a href="story/index.html#backnumber"${cur === 'back' ? ' class="on"' : ''}>バックナンバー</a></nav>
+<a class="sx-corp" href="index.html">メディアブレイン公式サイト ↗</a></div></div>`;
+  const sxFoot = `<div class="sx-svc"><div class="sx-in"><p>この社内報は、メディアブレインが自社でつくっています。御社の社内報づくりもお手伝いします。</p><a href="newsletter-service.html">社内報制作サービスを見る →</a><a href="recruit.html">メディアブレインで働く →</a></div></div>
+<div class="sx-ft"><div class="sx-in">
+<div><a class="sx-logo" href="story/index.html"><b>MB</b><span>STORY</span></a><p>あなたとつくる、いまとミライ。<br>株式会社メディアブレインの社内報「MB STORY」のWeb版です。</p></div>
+<div><h4>CATEGORY</h4><ul>${cats.map((c) => `<li><a href="story/category-${c.slug}.html">${esc(c.name)}</a></li>`).join('')}</ul></div>
+<div><h4>BACK NUMBER</h4><ul>${issues.map((is) => `<li><a href="story/issue-${is.id}.html">${is.label}</a></li>`).join('')}</ul></div>
+<div><h4>LINKS</h4><ul><li><a href="${NEWSLETTER}">デジタルブック（紙面）で読む</a></li><li><a href="jindo.html">代表のブログ「人道」</a></li><li><a href="blog.html">ブログ</a></li><li><a href="index.html">メディアブレイン公式サイト</a></li><li><a href="${PRIVACY}">個人情報の取扱いについて</a></li></ul></div>
+</div><p class="sx-copy">© Media Brain Inc. MB STORY</p></div>`;
+  const spage = (file, title, desc, cur, body) => {
+    sitemap.push(file);
+    let html = head(`${title}`, desc, '', ' class="sx"', file) + sxHead(cur) + `<div class="sx-main">${body}</div>` + sxFoot + '</body></html>';
+    html = html.replace(/((?:href|src)=")(?![a-z][a-z0-9+.-]*:|#|\/|\.\.\/)/g, '$1../').replace(/url\((?!['"]?(?:[a-z]+:|\/))/g, 'url(../');
+    mkdirSync(join(OUT, 'story'), { recursive: true });
+    writeFileSync(join(OUT, file), html);
+  };
+  const card = (a, big) => `<a class="sx-card${big ? ' big' : ''}" href="story/${a.slug}.html"><div class="im"><img src="${a.eye}" alt="" loading="lazy"></div><div class="tx"><small><b>${esc(a.cat)}</b>${a.issue.label}</small><h3>${esc(a.title)}</h3>${a.lead ? `<p>${esc(a.lead)}</p>` : ''}</div></a>`;
+  const sec = (en, ja, inner, id) => `<section class="sx-sec"${id ? ` id="${id}"` : ''}><div class="sx-in"><h2 class="sx-h"><span>${en}</span>${ja}</h2>${inner}</div></section>`;
+
+  // ---- トップ ----
+  const heroPh = issues.flatMap((is) => [1, 2, 3, 4, 5, 6].map((p) => crops(is.id, p)[0]).filter(Boolean)).slice(0, 48);
+  const mixed = heroPh.map((s, i) => heroPh[(i * 17) % heroPh.length]).filter((s, i, arr) => arr.indexOf(s) === i).slice(0, 32);
+  const titles = nlArts.slice(0, 16).map((a) => `<a href="story/${a.slug}.html"><b>${esc(a.cat)}</b>${esc(a.title)}</a>`).join('');
+  spage('story/index.html', 'MB STORY｜メディアブレインの社内報Web版', '社員の声、代表の考え、日々の取り組み。株式会社メディアブレインの社内報「MB STORY」を、写真と記事で読めるWebメディアにしました。', 'top', `
+<div class="sx-fv"><div class="sx-fv-grid" aria-hidden="true">${mixed.map((s, i) => `<i style="animation-delay:${(i % 8) * 0.12}s"><img src="${s}" alt=""></i>`).join('')}</div>
+<div class="sx-fv-c"><p class="sx-fv-en">IN-HOUSE NEWSLETTER OF MEDIA BRAIN</p><h1 class="sx-fv-logo"><b>MB</b><span>STORY</span></h1><p class="sx-fv-catch">人を大切にする会社の、<br>毎日の物語。</p><p class="sx-fv-lead">社員の声、代表の考え、日々の取り組み。メディアブレインの社内報を、Webで読めるようにしました。</p><a class="sx-btn" href="story/issue-${latest.id}.html">最新号 ${latest.label} を読む</a></div></div>
+<div class="sx-mq" aria-label="最新の記事"><div class="sx-mq-t">${titles}${titles.replace(/<a /g, '<a tabindex="-1" aria-hidden="true" ')}</div></div>
+${sec('CATEGORY', 'カテゴリから読む', `<div class="sx-cats">${cats.map((c) => `<a href="story/category-${c.slug}.html"><img src="${c.arts[0].eye}" alt="" loading="lazy"><span><small>${c.en}</small><b>${esc(c.name)}</b><em>${c.arts.length}本</em></span></a>`).join('')}</div>`)}
+${sec('LATEST', '最新の記事', `<div class="sx-grid">${nlArts.slice(0, 13).map((a, i) => card(a, i === 0)).join('')}</div>`)}
+${sec('BACK NUMBER', 'バックナンバー', `<div class="sx-back">${issues.map((is) => `<a href="story/issue-${is.id}.html"><img src="${cimg(is.id)}" alt="MB STORY ${is.label} 表紙" loading="lazy"><b>${is.label}</b>${is.theme ? `<small>${esc(is.theme)}</small>` : ''}</a>`).join('')}</div><p class="sx-more"><a href="${NEWSLETTER}">デジタルブック（紙面）で読む →</a></p>`, 'backnumber')}`);
+
+  // ---- カテゴリ ----
+  cats.forEach((c) => spage(`story/category-${c.slug}.html`, `${c.name}｜MB STORY`, esc(`メディアブレインの社内報「MB STORY」の「${c.name}」の記事一覧。`), c.slug, `
+<div class="sx-ph"><div class="sx-in"><p class="sx-crumb"><a href="story/index.html">MB STORY</a> / ${esc(c.name)}</p><p class="sx-ph-en">${c.en}</p><h1>${esc(c.name)}</h1><p>${c.arts.length}本の記事</p></div></div>
+<section class="sx-sec"><div class="sx-in"><div class="sx-grid">${c.arts.map((a) => card(a)).join('')}</div>
+<div class="sx-chips">${cats.map((x) => `<a href="story/category-${x.slug}.html"${x === c ? ' class="on"' : ''}>${esc(x.name)}</a>`).join('')}</div></div></section>`));
+
+  // ---- 号ごとのページ ----
   issues.forEach((is, i) => {
     const pages = is.pages || [1, 2, 3, 4, 5, 6].filter((n) => existsSync(join(OUT, 'assets/story', `${is.id}-p${n}.jpg`)));
-    page(`story/issue-${is.id}.html`, `MB STORY ${is.label}｜社内報`, esc(`メディアブレインの社内報「MB STORY」${is.label}。${is.articles.map((a) => a.title).join('／')}`).slice(0, 120), shead(`<div class="crumb"><a href="index.html">HOME</a> / <a href="story/index.html">MB STORY</a> / ${is.label}</div><p class="st-logo">MB STORY</p><h1>${is.label}</h1>${is.theme ? `<p class="st-lead">${esc(is.theme)}</p>` : ''}`) + `
-<section><div class="wrap st-latest"><div class="st-cover rv"><img src="${cimg(is.id)}" alt="${is.label} 表紙" loading="lazy"></div>
-<div class="rv"><div class="en-l">CONTENTS ／ この号の記事</div><ul class="st-toc">${is.articles.map((a) => `<li><a href="story/${a.slug}.html"><small>${esc(a.cat)}</small>${esc(a.title)}<span>${esc(a.lead || '')}</span></a></li>`).join('')}</ul></div></div></section>
-<section class="soft"><div class="wrap">${sh('Pages', '紙面で読む')}<div class="st-pages">${pages.map((n) => `<a href="${pimg(is.id, n)}" target="_blank" rel="noopener" class="rv"><img src="${pimg(is.id, n)}" alt="${is.label} ${n}ページ" loading="lazy"><small>P.${n}</small></a>`).join('')}</div></div></section>
-<section><div class="wrap"><nav class="pnav" aria-label="前後の号">${issues[i + 1] ? `<a href="story/issue-${issues[i + 1].id}.html">← ${issues[i + 1].label}</a>` : '<span></span>'}<a href="story/index.html">MB STORY トップへ</a>${issues[i - 1] ? `<a href="story/issue-${issues[i - 1].id}.html">${issues[i - 1].label} →</a>` : '<span></span>'}</nav></div></section>`, { cls: 'st' });
+    const arts = nlArts.filter((a) => a.issue.id === is.id);
+    spage(`story/issue-${is.id}.html`, `${is.label}｜MB STORY`, esc(`メディアブレインの社内報「MB STORY」${is.label}。${is.articles.map((a) => a.title).join('／')}`).slice(0, 120), 'back', `
+<div class="sx-ph sx-ph-issue"><div class="sx-in"><img src="${cimg(is.id)}" alt="${is.label} 表紙"><div><p class="sx-crumb"><a href="story/index.html">MB STORY</a> / ${is.label}</p><p class="sx-ph-en">BACK NUMBER</p><h1>${is.label}</h1>${is.theme ? `<p>${esc(is.theme)}</p>` : ''}</div></div></div>
+<section class="sx-sec"><div class="sx-in"><h2 class="sx-h"><span>CONTENTS</span>この号の記事</h2><div class="sx-grid">${arts.map((a) => card(a)).join('')}</div></div></section>
+<section class="sx-sec sx-soft"><div class="sx-in"><h2 class="sx-h"><span>PAGES</span>紙面で読む</h2><div class="sx-pages">${pages.map((n) => `<a href="${pimg(is.id, n)}" target="_blank" rel="noopener"><img src="${pimg(is.id, n)}" alt="${is.label} ${n}ページ" loading="lazy"><small>P.${n}</small></a>`).join('')}</div>
+<nav class="sx-pnav" aria-label="前後の号">${issues[i + 1] ? `<a href="story/issue-${issues[i + 1].id}.html">← ${issues[i + 1].label}</a>` : '<span></span>'}<a href="story/index.html">MB STORY トップへ</a>${issues[i - 1] ? `<a href="story/issue-${issues[i - 1].id}.html">${issues[i - 1].label} →</a>` : '<span></span>'}</nav></div></section>`);
   });
+
+  // ---- 記事 ----（写真＋本文。紙面の写真を本文の段落の間に入れる）
   nlArts.forEach((a) => {
-    const sib = a.issue.articles;
-    const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, datePublished: a.date, url: `${SITE}story/${a.slug}.html`, isPartOf: { '@type': 'PublicationIssue', name: `MB STORY ${a.issue.label}` }, publisher: { '@type': 'Organization', name: '株式会社メディアブレイン' } });
-    page(`story/${a.slug}.html`, `${a.title}｜MB STORY ${a.issue.label}`, esc(a.lead || a.title), shead(`<div class="crumb"><a href="index.html">HOME</a> / <a href="story/index.html">MB STORY</a> / <a href="story/issue-${a.issue.id}.html">${a.issue.label}</a></div><p class="st-logo">MB STORY</p><p class="st-cat">${a.issue.label}｜${esc(a.cat)}</p><h1 class="st-title">${esc(a.title)}</h1>${a.lead ? `<p class="st-lead">${esc(a.lead)}</p>` : ''}`) + `
-<section><div class="wrap st-art"><article class="post">
-${md(a.body)}
-</article>
-<aside class="st-side"><a href="${pimg(a.issue.id, a.page || 1)}" target="_blank" rel="noopener"><img src="${pimg(a.issue.id, a.page || 1)}" alt="${a.issue.label} 紙面" loading="lazy"></a><small>紙面で読む（${a.issue.label} P.${a.page || 1}）</small>
-<b>この号の記事</b><ul>${sib.map((s) => `<li>${s.slug === a.slug ? `<span>${esc(s.title)}</span>` : `<a href="story/${s.slug}.html">${esc(s.title)}</a>`}</li>`).join('')}</ul></aside></div>
-<div class="wrap"><div class="post-cta"><p>この社内報は、メディアブレインが自社でつくっています。御社の社内報づくりもお手伝いします。</p><a class="btn" href="newsletter-service.html">社内報制作サービスを見る →</a><a class="btn line" href="story/index.html">MB STORY トップへ</a></div></div>
-<script type="application/ld+json">${ld}</script></section>`, { cls: 'st' });
+    const blocks = md(a.body).split('\n');
+    const ph = a.photos.slice(0, 6);
+    const step = Math.max(2, Math.floor(blocks.length / (ph.length + 1)));
+    const out = []; let k = 0;
+    let n = 0;
+    blocks.forEach((b, j) => { out.push(b); n++; if (k < ph.length && n >= step && /^<(p|ul|div)/.test(b) && j < blocks.length - 1) { n = 0; out.push(`<figure class="sx-fig"><img src="${ph[k++]}" alt="${esc(a.title)}の写真" loading="lazy"></figure>`); } });
+    while (k < ph.length) out.push(`<figure class="sx-fig"><img src="${ph[k++]}" alt="${esc(a.title)}の写真" loading="lazy"></figure>`);
+    const sib = nlArts.filter((s) => s.issue.id === a.issue.id && s.slug !== a.slug);
+    const same = catOf(a.cat).arts.filter((s) => s.slug !== a.slug && s.issue.id !== a.issue.id).slice(0, 3);
+    const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, datePublished: a.date, image: SITE + a.eye, url: `${SITE}story/${a.slug}.html`, isPartOf: { '@type': 'PublicationIssue', name: `MB STORY ${a.issue.label}` }, publisher: { '@type': 'Organization', name: '株式会社メディアブレイン' } });
+    spage(`story/${a.slug}.html`, `${a.title}｜MB STORY`, esc(a.lead || a.title), catOf(a.cat).slug, `
+<article class="sx-art"><div class="sx-art-hd"><div class="sx-in">
+<p class="sx-crumb"><a href="story/index.html">MB STORY</a> / <a href="story/category-${catOf(a.cat).slug}.html">${esc(a.cat)}</a></p>
+<p class="sx-art-meta"><a href="story/category-${catOf(a.cat).slug}.html">${esc(a.cat)}</a><a href="story/issue-${a.issue.id}.html">${a.issue.label}</a></p>
+<h1>${esc(a.title)}</h1>${a.lead ? `<p class="sx-art-lead">${esc(a.lead)}</p>` : ''}</div>
+<figure class="sx-eye"><img src="${a.eye}" alt="${esc(a.title)}"></figure></div>
+<div class="sx-in"><div class="post sx-body">
+${out.join('\n')}
+</div>
+<p class="sx-src">出典：MB STORY ${a.issue.label} P.${a.page || 1}（<a href="${pimg(a.issue.id, a.page || 1)}" target="_blank" rel="noopener">紙面で読む</a>）</p></div></article>
+${sib.length ? sec('IN THIS ISSUE', `${a.issue.label}の記事`, `<div class="sx-grid">${sib.map((s) => card(s)).join('')}</div>`) : ''}
+${same.length ? sec('MORE', `ほかの「${esc(a.cat)}」の記事`, `<div class="sx-grid">${same.map((s) => card(s)).join('')}</div>`) : ''}
+<script type="application/ld+json">${ld}</script>`);
   });
 }
 
