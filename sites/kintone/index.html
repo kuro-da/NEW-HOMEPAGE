@@ -12,7 +12,9 @@
     <!--[if lt IE 9]>
 	<script src="assets/wp-content/themes/habakiri/js/html5shiv.min.js"></script>
 	<![endif]-->
-    <title>kintone &#8211; 株式会社メディアブレイン</title>
+    <title>kintone導入支援｜専門家と一緒に進める支援型導入｜株式会社メディアブレイン</title>
+<meta name="description" content="はじめてのkintone導入も、専門家と一緒に進める支援型導入なら安心です。業務がkintoneでできるかの判断・相談から(無料相談60分〜90分)。株式会社メディアブレイン(山梨県)。">
+
 <meta name="robots" content="noindex,nofollow" />
 <link rel='dns-prefetch' href='//cdn.datatables.net' />
 <link rel='dns-prefetch' href='//cdnjs.cloudflare.com' />
@@ -556,7 +558,16 @@ body.page-id-123 #footer {
             </div>
         </div>
     </section>
-    <section class="nayami">
+    <!-- phaseB:start -->
+<section class="pb-kt-cta" aria-label="無料相談のご案内">
+  <p class="pb-kt-cta__lead">まずは、業務がkintoneでできるかの判断・相談から</p>
+  <div class="pb-kt-cta__btns">
+    <a class="pb-kt-btn pb-kt-btn--main" href="#soudan">無料相談を申し込む<small>60分〜90分</small></a>
+    <a class="pb-kt-btn pb-kt-btn--sub" href="tel:0552682960">電話で相談する<small>055-268-2960</small></a>
+  </div>
+</section>
+<!-- phaseB:end -->
+<section class="nayami">
         <div class="container">
             <h2>こんなお困りごと、ありませんか？</h2>
             <div class="box-3col"><img decoding="async"
@@ -694,7 +705,7 @@ body.page-id-123 #footer {
     <section class="soudan">
         <div class="container">
             <div class="box-2col"><img decoding="async" src="assets/wp-content/uploads/2025/05/soudan-01.png" alt="" />
-                <div class="kintoen_form">
+                <div class="kintoen_form" id="soudan">
 
                     <div id="satori__creative_container" class="copy-form-disabled" style="border:2px dashed #d71618;background:#fff;padding:32px 20px;text-align:center;color:#d71618;font-weight:bold;line-height:1.8;">お問い合わせフォーム（SATORI埋め込み）<br>確認用コピーのため送信できません</div>
 
@@ -730,7 +741,7 @@ body.page-id-123 #footer {
 				<div class="footer-widget-area">
 			<div class="container">
 				<div class="row">
-					<div id="nav_menu-2" class="col-md-4 widget footer-widget widget_nav_menu"><h2 class="footer-widget__title">CONTENS</h2>
+					<div id="nav_menu-2" class="col-md-4 widget footer-widget widget_nav_menu"><h2 class="footer-widget__title">CONTENTS</h2>
 <div class="menu-footer_menu-container"><ul id="menu-footer_menu" class="menu"><li id="menu-item-2124" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2124"><a href="https://www.media-b.com/company/">経営理念</a></li>
 <li id="menu-item-2123" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2123"><a href="https://www.media-b.com/news/">お知らせ一覧</a></li>
 <li id="menu-item-4760" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-4760"><a href="https://media-b.com/works/">事業案内</a></li>
@@ -986,5 +997,36 @@ var wpcf7cf_global_settings = {"ajaxurl":"https://www.media-b.com/wp-admin/admin
 }
 </style>
 <!-- Shortcodes Ultimate custom CSS - end -->
+<!-- phaseB:float -->
+<div class="pb-float" aria-label="お問い合わせ">
+  <a class="pb-main" href="#soudan">無料相談を申し込む</a>
+  <a class="pb-tel" href="tel:0552682960">電話する</a>
+</div>
+<style>
+.pb-kt-cta{background:#fff5f4;border-top:3px solid #d71618;padding:28px 16px 32px;text-align:center}
+.pb-kt-cta__lead{margin:0 0 16px;font-size:clamp(16px,2.4vw,20px);font-weight:700;color:#333;line-height:1.6}
+.pb-kt-cta__btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.pb-kt-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:260px;min-height:60px;padding:10px 24px;border-radius:8px;font-weight:700;font-size:17px;line-height:1.35;text-decoration:none!important;transition:filter .2s}
+.pb-kt-btn small{font-size:12px;font-weight:500;opacity:.9}
+.pb-kt-btn--main{background:#d71618;color:#fff!important;box-shadow:0 4px 0 #a50f12}
+.pb-kt-btn--sub{background:#fff;color:#d71618!important;border:2px solid #d71618}
+.pb-kt-btn:hover{filter:brightness(1.08)}
+#soudan{scroll-margin-top:90px}
+@media (max-width:600px){.pb-kt-btn{min-width:0;width:100%}}
+
+.pb-float{position:fixed;right:20px;bottom:20px;z-index:10000;display:flex;gap:8px;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s;font-family:inherit}
+.pb-float.is-show{opacity:1;transform:none;pointer-events:auto}
+.pb-float a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px;line-height:1.3;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.pb-float .pb-main{background:#d71618;color:#fff}
+.pb-float .pb-tel{background:#fff;color:#d71618;border:2px solid #d71618}
+.pb-float a:hover,.pb-float a:focus-visible{filter:brightness(1.08);text-decoration:none}
+@media (max-width:768px){
+ .pb-float{left:0;right:0;bottom:0;gap:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);box-shadow:0 -2px 12px rgba(0,0,0,.12)}
+ .pb-float a{flex:1;min-height:48px;padding:0 10px;font-size:14px;box-shadow:none;border-radius:8px}
+ .pb-float .pb-tel{flex:0 0 34%;margin-left:8px}
+ body{padding-bottom:72px}
+}
+</style>
+<script>(function(){var b=document.querySelector('.pb-float');if(!b)return;var t=document.querySelector('#soudan');var nearForm=false;function u(){var y=window.scrollY||0;b.classList.toggle('is-show',y>480&&!nearForm);}if(t&&'IntersectionObserver'in window){new IntersectionObserver(function(e){nearForm=e[0].isIntersecting;u();},{rootMargin:'0px 0px -20% 0px'}).observe(t);}window.addEventListener('scroll',u,{passive:true});u();})();</script>
 </body>
 </html>

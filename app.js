@@ -13,6 +13,14 @@ const menuBtn=document.getElementById('menu');
 menuBtn?.addEventListener('click',()=>{const o=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o)});
 nav?.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');menuBtn?.setAttribute('aria-expanded','false')}});
 
+// header: scrolled state (shadow, mobile dock) + reading progress line
+(()=>{
+  const h=document.querySelector('header');if(!h)return;let tk=false;
+  const f=()=>{tk=false;const y=scrollY,m=document.documentElement.scrollHeight-innerHeight;
+    document.body.classList.toggle('sc',y>40);h.style.setProperty('--sp',m>0?Math.min(1,y/m).toFixed(4):'0')};
+  addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(f)}},{passive:true});addEventListener('resize',f);f();
+})();
+
 // hero slider
 (()=>{
   const sl=document.querySelector('.slider');if(!sl)return;

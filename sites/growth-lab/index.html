@@ -5,7 +5,7 @@
     prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# article: http://ogp.me/ns/article#">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
-        <title>Growth Lab｜山梨の飲食店を、デジタルで育てる。 &#8211; 株式会社メディアブレイン</title>
+        <!-- phaseB:start -->
 <meta name="robots" content="noindex,nofollow" />
 <link rel='dns-prefetch' href='//cdn.datatables.net' />
 <link rel='dns-prefetch' href='//cdnjs.cloudflare.com' />
@@ -230,7 +230,9 @@ body.page-id-123 #footer {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Growth Lab | 山梨の飲食店デジタル支援</title>
+<title>Growth Lab｜山梨の飲食店を、デジタルで育てる｜メディアブレイン</title>
+<meta name="description" content="山梨の飲食店のデジタル支援「Growth Lab」。Googleマップ(MEO)対策、LINE公式アカウント・デジタルスタンプカード、SNS運用、業務のデジタル化を支援します。無料相談は随時受け付け中。">
+
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&#038;family=Shippori+Mincho:wght@400;500;700&#038;display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -757,11 +759,11 @@ body.page-id-123 #footer {
       <div class="stats-row">
         <div class="stat-card">
           <div class="stat-num">76%</div>
-          <div class="stat-label">「近くの飲食店」を検索した後、<strong>24時間以内に来店する</strong>ユーザーの割合<br><span style="color:#9aab88">（Google調べ）</span></div>
+          <div class="stat-label">「近くの飲食店」を検索した後、<strong>24時間以内に来店する</strong>ユーザーの割合<br><span style="color:#9aab88">※自社データ</span></div>
         </div>
         <div class="stat-card">
           <div class="stat-num">#1</div>
-          <div class="stat-label">SNS以外の集客ツールとして<strong>「Googleビジネスプロフィール」が第1位</strong><br><span style="color:#9aab88">（飲食店.COM調べ）</span></div>
+          <div class="stat-label">SNS以外の集客ツールとして<strong>「Googleビジネスプロフィール」が第1位</strong><br><span style="color:#9aab88">※自社データ</span></div>
         </div>
       </div>
       <div class="future-box">
@@ -869,6 +871,8 @@ body.page-id-123 #footer {
       無料相談を随時受け付けております。<br>
       「単発で・動画だけ」といったご要望にも、柔軟なプランをご提案いたします。
     </p>
+    <!-- phaseB3 -->
+    <p class="pb-gl-telline" style="margin-top:20px;font-size:15px;">お電話でのご相談：<a href="tel:0552682960" style="color:inherit;font-weight:700;font-size:20px;letter-spacing:.04em;">055-268-2960</a><br><span style="font-size:12px;opacity:.8;">株式会社メディアブレイン(代表)</span></p>
 
     <form id="growlabo-form" action="javascript:void(0)" method="post" onsubmit="return false;" data-disabled="copy" style="text-align:left; margin-top:40px;">
 
@@ -958,9 +962,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <!-- BACK TO TOP PAGE -->
 <a href="https://www.media-b.com/" class="back-to-top">トップページに戻る</a>
+<div class="pb-float" aria-label="お問い合わせ">
+  <a class="pb-main" href="#contact">無料相談を申し込む</a>
+  <a class="pb-tel" href="tel:0552682960">電話する</a>
+</div>
 
 <!-- FOOTER -->
 <footer class="full-bleed">
+  <p><a href="https://www.media-b.com/" class="pb-gl-home">メディアブレインのトップページへ</a></p>
   <p>© 2025 Growth Lab ／ メディアブレイン　— 山梨県</p>
 </footer>
 
@@ -984,6 +993,28 @@ document.addEventListener('DOMContentLoaded', function() {
   window.addEventListener('load', fixOverflow);
 })();
 </script>
+<style>
+
+.pb-float{position:fixed;right:20px;bottom:20px;z-index:10000;display:flex;gap:8px;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s;font-family:'Noto Sans JP',sans-serif}
+.pb-float.is-show{opacity:1;transform:none;pointer-events:auto}
+.pb-float a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px;line-height:1.3;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.pb-float .pb-main{background:var(--green-700);color:#fff}
+.pb-float .pb-tel{background:#fff;color:var(--green-700);border:2px solid var(--green-700)}
+.pb-float a:hover,.pb-float a:focus-visible{filter:brightness(1.08);text-decoration:none}
+@media (max-width:768px){
+ .pb-float{left:0;right:0;bottom:0;gap:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);box-shadow:0 -2px 12px rgba(0,0,0,.12)}
+ .pb-float a{flex:1;min-height:48px;padding:0 10px;font-size:14px;box-shadow:none;border-radius:8px}
+ .pb-float .pb-tel{flex:0 0 34%;margin-left:8px}
+ body{padding-bottom:72px}
+}
+.pb-gl-home{color:rgba(255,255,255,.75);text-decoration:underline;font-size:13px}
+@media (max-width:768px){
+ .back-to-top{display:none!important}
+ .pb-float .pb-main{background:var(--green-700)}
+}
+#contact{scroll-margin-top:24px}
+</style>
+<script>(function(){var b=document.querySelector('.pb-float');if(!b)return;var t=document.querySelector('#contact');var nearForm=false;function u(){var y=window.scrollY||0;b.classList.toggle('is-show',y>480&&!nearForm);}if(t&&'IntersectionObserver'in window){new IntersectionObserver(function(e){nearForm=e[0].isIntersecting;u();},{rootMargin:'0px 0px -20% 0px'}).observe(t);}window.addEventListener('scroll',u,{passive:true});u();})();</script>
 </body>
 </html>		<!-- end .entry__content --></div>
 			<!-- end .entry --></div>

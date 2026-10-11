@@ -353,6 +353,25 @@ wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
 			} );
 		} );
 		</script>
-		</body>
+		<!-- phaseB:float -->
+<div class="pb-float" aria-label="お問い合わせ">
+  <a class="pb-main" href="#entry">応募フォームへ進む</a>
+</div>
+<style>
+.pb-float{position:fixed;right:20px;bottom:20px;z-index:10000;display:flex;gap:8px;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s;font-family:inherit}
+.pb-float.is-show{opacity:1;transform:none;pointer-events:auto}
+.pb-float a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px;line-height:1.3;text-decoration:none!important;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.pb-float .pb-main{background:#D7261B;color:#fff!important}
+.pb-float .pb-sub{background:#fff;color:#D7261B!important;border:2px solid #D7261B}
+.pb-float a:hover,.pb-float a:focus-visible{filter:brightness(1.08)}
+@media (max-width:768px){
+ .pb-float{display:flex;left:0;right:0;bottom:0;gap:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);box-shadow:0 -2px 12px rgba(0,0,0,.12)}
+ .pb-float a{flex:1;min-height:48px;padding:0 10px;font-size:14px;box-shadow:none;border-radius:8px}
+ .pb-float .pb-sub{flex:0 0 38%;margin-left:8px}
+ body{padding-bottom:72px}
+}
+#entry{scroll-margin-top:90px}</style>
+<script>(function(){var b=document.querySelector('.pb-float');if(!b)return;var t=document.querySelector('#entry');var near=false;function u(){b.classList.toggle('is-show',(window.scrollY||0)>480&&!near);}if(t&&'IntersectionObserver'in window){new IntersectionObserver(function(e){near=e[0].isIntersecting;u();},{rootMargin:'0px 0px -20% 0px'}).observe(t);}window.addEventListener('scroll',u,{passive:true});u();})();</script>
+</body>
 
 </html>
