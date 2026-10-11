@@ -897,3 +897,4 @@ main form :is(select,input,textarea){max-width:100%}
   .bk-aw,.bk-do{grid-template-columns:1fr 1fr}.bk-ph{grid-template-columns:1fr}
   .bk-pain,.bk-learn,.bk-who{grid-template-columns:1fr}.bk-au img{width:220px}
 }
+.ib-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;list-style:none;padding:0}@media (max-width:900px){.ib-steps{grid-template-columns:1fr 1fr}}@media (max-width:520px){.ib-steps{grid-template-columns:1fr}}

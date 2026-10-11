@@ -463,7 +463,7 @@ const kotos = [
     first: '現地確認とご提案', tags: ['デジタルサイネージ', 'ビッグパッド', 'オフィス家具', '空気清浄機'], img: 's-signage.jpg' },
   { n: '08', id: 'brand', en: 'INNER BRANDING', short: '理念が浸透しない', koto: '理念を、社員が<br>自分の言葉で語れる会社に。',
     pain: ['経営理念はあるが、社員が覚えていない', '会社の考え方が、現場の行動につながっていない', '社員が会社に誇りを持てていない'],
-    how: '理念・心得の言語化、ブランドビジョンのビジュアル化、社内報や社内掲示での発信、研修まで。メディアブレインが自社で取り組んできたインナーブランディングを、お客様の会社に合わせて一緒につくります。',
+    how: '理念づくり、仕組みづくり、組織づくり、実装支援、社内報の導入まで。社内で育てたブランドを、社外へ（インナーからアウターへ）。メディアブレインが自社で取り組んできたインナーブランディングを、お客様の会社に合わせて一緒につくります。',
     first: 'まずは現状のご相談', tags: ['インナーブランディング', '社内報', '人財育成'], img: 'bv-illustrat_vision.webp', page: ['inner-branding.html', 'インナーブランディングを詳しく見る'] },
 ];
 
@@ -1057,12 +1057,12 @@ ${md(p.body)}
   });
 }
 
-// ---------- consulting.html（代表・黒田によるコンサルティング。2026-10-11 黒田さん談: これまで5社ほど指導） ----------
+// ---------- consulting.html（代表・黒田によるコンサルティング。2026-10-11 黒田さん談: 中小企業のコンサルティングを多数。料金・社数は載せない） ----------
 page('consulting.html', '代表によるコンサルティング｜経営・組織づくり', 'メディアブレイン代表・黒田啓彰が、経営の立て直し、人を大切にする職場づくり、営業組織、インナーブランディングを直接ご支援します。', phero('Consulting', '代表・黒田が、直接関わります。', '倒産寸前からの立て直しと、働きがいのある職場づくり。自社で実践してきたことをもとに、経営と組織づくりをご支援します。') + `
 <section><div class="wrap bk-au"><div class="rv"><img src="${A('book-author.webp')}" alt="代表取締役社長 黒田啓彰" loading="lazy" width="900" height="1020"></div><div class="rv">${sh('Profile', 'コンサルタント')}
 <b>黒田 啓彰</b><small>株式会社メディアブレイン 代表取締役社長</small>
 <p>経営の失敗で倒産の危機に直面したのち、「人を大切にする経営」へと舵を切り、会社を立て直す。2025年3月、「日本でいちばん大切にしたい会社」大賞 審査員特別賞を受賞。著書に『「人生」も「会社」も一度ぜんぶ失ったからズバ抜けて働きがいのある職場を作ってみた』（ダイヤモンド社）。</p>
-<p>これまでに5社ほどの企業で、経営と組織づくりのコンサルティング指導に携わってきました。</p>
+<p>これまでに、多くの中小企業で経営と組織づくりのコンサルティングを手がけてきました。</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><a class="btn line" href="book.html">著書を見る</a><a class="btn line" href="jindo.html">人道（代表のブログ）</a></div></div></div></section>
 <section class="soft"><div class="wrap">${sh('Themes', 'ご支援できること')}
 <div class="grid3">${[['経営の立て直し', '業績や信頼が揺らいだとき、何から手をつけるか。自らの経験をもとに、立て直しの順番を一緒に考えます。', 'solutions/management.html'], ['人を大切にする職場づくり', '制度だけでは職場は変わりません。文化と環境をどう変えるかを、現場に合わせて考えます。', 'solutions/hiring.html'], ['営業組織づくり', '個人技に頼らず、営業が育つ組織へ。GROWTH PLUS+ などのツールも組み合わせます。', 'solutions/sales-team.html'], ['インナーブランディング', '理念・心得を言葉にし、社員が自分の言葉で語れる会社にします。', 'inner-branding.html'], ['採用と定着', '応募が来る採用ページと、辞めない職場づくりを両輪で進めます。', 'solutions/hiring.html'], ['経営者の相談相手として', '経営者は孤立しがちです。判断に迷ったときの相談相手としてもご活用ください。', 'contact.html?kind=consult&amp;topic=consulting']].map(([b, p, h]) => `<a href="${h}" class="bz-link rv"><b>${b}</b><span>${p}</span><i>VIEW</i></a>`).join('')}</div></div></section>
@@ -1071,21 +1071,20 @@ page('consulting.html', '代表によるコンサルティング｜経営・組�
 <div class="rv"><b>01</b><h4>お話を聞く</h4><p>経営と組織の今の状態を、黒田が直接お聞きします。</p></div>
 <div class="rv"><b>02</b><h4>方針を決める</h4><p>何から手をつけるか、どうなりたいかを一緒に決めます。</p></div>
 <div class="rv"><b>03</b><h4>伴走する</h4><p>決めたことが現場で動くまで、継続して関わります。</p></div></div></div></section>
-${todoBox(['指導先企業の社名・事例の掲載可否', 'コンサルティングの期間・形式（訪問・オンライン）・対象地域', '料金の掲載方針（掲載しない場合は「お問い合わせください」のまま）'])}
 <section><div class="wrap"><div class="post-cta" style="max-width:none"><p>まずは現状をお聞かせください。ご相談の内容は外部に出しません。</p><a class="btn" href="contact.html?kind=consult&amp;topic=consulting">コンサルティングを相談する →</a><a class="btn line" href="solutions.html">課題から探す</a></div></div></section>`);
 
 // ---------- inner-branding.html（インナーブランディング。2026-10-11 黒田さん指示でサービスに追加。自社の取り組みを根拠にする） ----------
-page('inner-branding.html', 'インナーブランディング｜理念を社員の言葉に', '経営理念・心得の言語化、ブランドビジョンのビジュアル化、社内報、研修まで。メディアブレインが自社で取り組んできたインナーブランディングをご支援します。', phero('Inner Branding', '理念を、社員が自分の言葉で語れる会社に。', '社外に伝わるブランドは、社内からつくられます。メディアブレインが自社で取り組んできたインナーブランディングを、お客様の会社に合わせて一緒につくります。') + `
+page('inner-branding.html', 'インナーブランディング｜理念を社員の言葉に', '理念づくりから仕組みづくり、組織づくり、実装支援、社内報の導入まで。インナーからアウターへ広がるブランドづくりを、メディアブレインのチームがご支援します。', phero('Inner Branding', '理念を、社員が自分の言葉で語れる会社に。', '社外に伝わるブランドは、社内からつくられます。メディアブレインが自社で取り組んできたインナーブランディングを、お客様の会社に合わせて一緒につくります。') + `
 <section class="kz"><div class="wrap kz-g"><div class="kz-n rv"><b>IB</b><span>INNER BRANDING</span></div><div class="kz-b">
 <div class="kz-c"><div class="rv"><h4>こんなお悩みはありませんか</h4><ul class="pain"><li>経営理念はあるが、社員が覚えていない</li><li>会社の考え方が、現場の行動につながっていない</li><li>社員が会社に誇りを持てていない</li><li>採用ページで、会社らしさを伝えられていない</li></ul></div>
 <div class="kz-im rv"><img src="${A('bv-illustrat_vision.webp')}" alt="" loading="lazy"></div></div>
 <div class="rv"><h4>私たちの考え方</h4><p class="how">理念は、額に飾るだけでは伝わりません。言葉にし、目に見える形にし、毎日の仕事の中で何度も触れることで、少しずつ社員の言葉になっていきます。</p></div></div></div></section>
-<section class="soft"><div class="wrap">${sh('What we do', 'ご支援の内容')}
-<div class="grid3">${[['理念・心得の言語化', '経営者の想いをお聞きし、社員が覚えやすく、行動に移しやすい言葉にまとめます。'], ['ブランドビジョンのビジュアル化', '考え方をイラストやデザインで表し、ひと目で伝わる形にします。'], ['社内報・社内での発信', '社内報や社内掲示、デジタルサイネージで、理念に触れる機会をつくります。'], ['研修・ワークショップ', '理念を自分の仕事に置き換えて考える場をつくります。'], ['採用ページへの展開', '社内で育てた言葉を、採用ページや会社案内にも生かします。'], ['続ける仕組み', '一度つくって終わりにせず、定着するまで伴走します。']].map(([b, p]) => `<div class="bz-link rv"><b>${b}</b><span>${p}</span></div>`).join('')}</div></div></section>
+<section class="soft"><div class="wrap">${sh('Process', '理念づくりから、インナーからアウターへ')}
+<ol class="ib-steps">${[['理念づくり', '経営者の想いをお聞きし、社員が覚えやすく、行動に移しやすい理念・心得の言葉にまとめます。'], ['仕組みづくり', '理念が評価・会議・日々の仕事の判断に生きるように、社内の仕組みに落とし込みます。'], ['組織づくり', '理念を共有できるチームと、役割・関係づくりを進めます。'], ['実装支援', '決めたことが現場で動くまで、研修やワークショップを交えて伴走します。'], ['社内報の導入', '社内報で社員の声と取り組みを発信し、理念に触れる機会を続けてつくります。'], ['インナーからアウターへ', '社内で育てた言葉と姿を、採用ページ・ホームページ・会社案内へ広げ、社外に伝わるブランドにします。']].map(([b, p], i) => `<li class="bz-link rv"><small style="font-family:var(--en);font-size:11px;letter-spacing:.2em;color:var(--red)">STEP ${String(i + 1).padStart(2, '0')}</small><b>${b}</b><span>${p}</span></li>`).join('')}</ol>
+<p class="rv" style="margin-top:24px">代表・黒田だけでなく、メディアブレインのインナーブランディングを担ってきたメンバーがチームでご支援します。</p></div></section>
 <section><div class="wrap">${sh('Our Practice', 'メディアブレインでの取り組み')}
 <p class="lead rv" style="margin:-16px 0 32px">メディアブレインでは、経営理念・8つの心得・ブランドビジョンを言葉とイラストで表し、社内報で社員の声を発信しています。</p>
 <div class="grid4">${[['vision.html', '経営理念・心得・ブランドビジョン', '言葉とイラストで表した、私たちの考え方'], [NEWSLETTER, '社内報', '社員の声と日々の取り組み'], ['book.html', '代表の著書', '人を大切にする経営と職場づくり'], ['sites/pcs/index.html', 'COMMUNIA', '人と組織の可能性をひらく人財育成']].map(([h, b, p]) => `<a href="${h}" class="bz-link rv"><b>${b}</b><span>${p}</span><i>VIEW</i></a>`).join('')}</div></div></section>
-${todoBox(['ご支援の範囲・体制（デザイン・社内報制作を社内で行うか）', '料金・期間の掲載方針'])}
 <section><div class="wrap"><div class="post-cta" style="max-width:none"><p>まずは会社の今の状態をお聞かせください（お電話 ${TEL}）。</p><a class="btn" href="contact.html?kind=consult&amp;topic=brand">インナーブランディングを相談する →</a><a class="btn line" href="consulting.html">代表によるコンサルティング</a></div></div></section>`);
 
 // ---------- jindo.html + jindo/<slug>.html（人道: 代表・黒田の考え方。データは data/jindo.mjs） ----------
