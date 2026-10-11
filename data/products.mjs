@@ -142,5 +142,5 @@ export const products = [
     links: [['https://jp.sharp/business/pci/lineup/', 'SHARP 法人向けプラズマクラスター機器の全製品一覧（シャープ公式サイト）'], ['https://jp.sharp/business/pci/', 'SHARP 法人向け空気清浄機（シャープ公式サイト）']],
     related: ['office-furniture', 'digital-signage', 'bigpad'], cases: ['tsukada'], news: ['2025-09-solution-fair-2025'],
     cta: [['お見積りを依頼する', 'quote'], ['カタログ・資料を請求する', 'docs']],
-    todo: ['空気清浄機の効果（ウイルス・菌・においなど）は、メーカーの表現に関わるため書いていません。載せる場合は、メーカーの表記どおりに引用します。', 'FU-M1400 は、SHARP 公式の製品一覧で「在庫僅少」と表示されています。掲載を続けるかご確認ください。'] },
+    todo: ['空気清浄機の効果（ウイルス・菌・においなど）は、メーカーの表現に関わるため書いていません。載せる場合は、メーカーの表記どおりに引用します。'] },
 ];
