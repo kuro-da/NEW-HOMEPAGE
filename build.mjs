@@ -18,7 +18,7 @@ const NAV = [
   ['e1000.html', 'ENTRE 1000', []],
   ['vision.html', 'ビジョン', [['vision.html#philosophy', '経営理念'], ['vision.html#kokoroe', 'メディアブレインの心得'], ['vision.html#brand', 'ブランドビジョン'], ['company.html', '会社概要'], ['jindo.html', '人道（代表のブログ）']]],
   ['business.html', '事業案内', [['business-bp.html', 'ビジネスパートナー（OA卸）'], ['business-am.html', 'エリアマーケティング（直販）'], ['business-it.html', 'デジタルソリューション（ICT）'], ['business-food.html', '飲食事業部'], ['partner.html', 'ご販売店様へ（お取引のご案内）']]],
-  ['service.html', 'サービス', [['solutions.html', '課題から探す（課題解決）'], ['inner-branding.html', 'インナーブランディング'], ['consulting.html', '代表によるコンサルティング'], ['service.html#k-sales', 'GROWTH PLUS+（営業にAIを）'], ['service.html#k-energy', '節電・アイグリーズ'], ['web.html', '売れるHP（ホームページ制作）'], ['service.html#k-people', 'カスハラ対策'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-ict', 'ICT・セキュリティ'], ['service.html#k-place', '場づくり']]],
+  ['service.html', 'サービス', [['solutions.html', '課題から探す（課題解決）'], ['branding.html', 'ブランディング（インナー・アウター）'], ['service.html#k-newsletter', '社内報制作'], ['consulting.html', '代表によるコンサルティング'], ['service.html#k-sales', 'GROWTH PLUS+（営業にAIを）'], ['service.html#k-energy', '節電・アイグリーズ'], ['web.html', '売れるHP（ホームページ制作）'], ['service.html#k-people', 'カスハラ対策'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-ict', 'ICT・セキュリティ'], ['service.html#k-place', '場づくり']]],
   ['works.html', '導入実績', []],
   ['news.html', 'お知らせ', []],
   ['jindo.html', '人道', []],
@@ -63,7 +63,7 @@ const sitemap = []; // filled by page(); written at the end
 // per-service call to action: [button text, contact.html ?kind=]
 const CTA = {
   sales: ['資料・無料デモを申し込む', 'trial'], energy: ['無料で導入効果を試算する', 'trial'], web: ['HP無料診断を申し込む', 'trial'],
-  people: ['簡易対策リストを請求する', 'docs'], brand: ['インナーブランディングを相談する', 'consult'], office: ['現状の見える化・お見積り', 'quote'], ict: ['無料の環境診断を受ける', 'trial'], place: ['現地確認・ご提案を依頼する', 'consult'],
+  people: ['簡易対策リストを請求する', 'docs'], brand: ['インナーブランディングを相談する', 'consult'], outer: ['アウターブランディングを相談する', 'consult'], newsletter: ['社内報づくりを相談する', 'consult'], office: ['現状の見える化・お見積り', 'quote'], ict: ['無料の環境診断を受ける', 'trial'], place: ['現地確認・ご提案を依頼する', 'consult'],
 };
 
 // OGP image per page (vision.html included: approved 2026-10-11)
@@ -86,7 +86,7 @@ const splash = `<div id="splash" aria-hidden="true"><div class="in"><img class="
 
 const header = (cur) => `<header><div class="wrap bar">
 <a href="index.html" class="logo" aria-label="株式会社メディアブレイン"><img src="${A('logo.png')}" alt="mediaBRAIN Grit For The Customer"></a>
-<nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'works.html' && cur.startsWith('works/')) || (h === 'service.html' && /^(products\/|solutions|inner-branding|consulting)/.test(cur)) || (h === 'jindo.html' && cur.startsWith('jindo/')) ? ' class="on"' : ''}>${t}</a>${sub.length ? `<div class="sub">${sub.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>` : ''}</li>`).join('')}</ul></nav>
+<nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'works.html' && cur.startsWith('works/')) || (h === 'service.html' && /^(products\/|solutions|inner-branding|branding|consulting)/.test(cur)) || (h === 'jindo.html' && cur.startsWith('jindo/')) ? ' class="on"' : ''}>${t}</a>${sub.length ? `<div class="sub">${sub.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>` : ''}</li>`).join('')}</ul></nav>
 <div class="hr"><a class="tel h" href="tel:${TEL}">${TEL}</a><a class="btn s line hd-rec" href="recruit.html">採用情報</a><a class="btn s" href="contact.html">お問い合わせ</a><button class="menu" id="menu" aria-label="メニュー" aria-controls="nav" aria-expanded="false">MENU</button></div></div></header><main>`;
 
 const cta = `<section class="cta-band"><div class="wrap">
@@ -101,7 +101,7 @@ const footer = `</main><footer><div class="wrap">
 <div class="sns">${[['Facebook', 'f'], ['X', 'X'], ['Instagram', 'ig'], ['YouTube', 'yt']].map(([n, s]) => `<a href="${SNS[n]}" target="_blank" rel="noopener" aria-label="${n}">${s}</a>`).join('')}</div></div>
 <div><h4>ABOUT</h4><ul><li><a href="e1000.html">アントレプレナーシップ1000</a></li><li><a href="vision.html">ビジョン</a></li><li><a href="jindo.html">人道（代表のブログ）</a></li><li><a href="company.html">会社概要</a></li><li><a href="recruit.html">採用情報</a></li></ul></div>
 <div><h4>BUSINESS</h4><ul><li><a href="business-bp.html">ビジネスパートナー</a></li><li><a href="business-am.html">エリアマーケティング</a></li><li><a href="business-it.html">デジタルソリューション</a></li><li><a href="business-food.html">飲食事業部</a></li><li><a href="partner.html">ご販売店様へ</a></li></ul></div>
-<div><h4>SERVICE</h4><ul><li><a href="service.html">取扱商品・サービス</a></li><li><a href="solutions.html">課題から探す</a></li><li><a href="inner-branding.html">インナーブランディング</a></li><li><a href="consulting.html">代表によるコンサルティング</a></li><li><a href="web.html">売れるHP（ホームページ制作）</a></li><li><a href="works.html">導入実績</a></li></ul></div>
+<div><h4>SERVICE</h4><ul><li><a href="service.html">取扱商品・サービス</a></li><li><a href="solutions.html">課題から探す</a></li><li><a href="branding.html">ブランディング（インナー・アウター）</a></li><li><a href="inner-branding.html">インナーブランディング</a></li><li><a href="consulting.html">代表によるコンサルティング</a></li><li><a href="web.html">売れるHP（ホームページ制作）</a></li><li><a href="works.html">導入実績</a></li></ul></div>
 <div><h4>INFORMATION</h4><ul><li><a href="news.html">お知らせ</a></li><li><a href="blog.html">ブログ</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="${PRIVACY}">個人情報の取扱いについて</a></li></ul></div></div>
 <div class="copy"><span>© Media Brain Inc. All rights reserved.</span><span>幸福の好循環スパイラル</span></div></div></footer>
 <nav class="dock" aria-label="お問い合わせ・採用"><a href="tel:${TEL}"><small>TEL</small>電話</a><a href="recruit.html"><small>RECRUIT</small>採用情報</a><a class="on" href="contact.html"><small>CONTACT</small>お問い合わせ</a></nav>
@@ -474,7 +474,17 @@ const kotos = [
     pain: ['経営理念はあるが、社員が覚えていない', '会社の考え方が、現場の行動につながっていない', '社員が会社に誇りを持てていない', '若手が数年で辞めてしまう。理由が分からない', '社長の想いが、管理職で止まっている'],
     trend: ['「働く意味」で、会社が選ばれる時代に', '若い世代は、給与や条件だけでなく「その会社で働く意味」で会社を選びます。人を資本としてとらえる「人的資本経営」への関心も高まり、理念を社員と共有できているかどうかが、採用・定着・業績の差になって表れています。'], 
     how: '理念づくり、仕組みづくり、組織づくり、実装支援、社内報の導入まで。社内で育てたブランドを、社外へ（インナーからアウターへ）。メディアブレインが自社で取り組んできたインナーブランディングを、お客様の会社に合わせて一緒につくります。',
-    first: 'まずは現状のご相談', tags: ['インナーブランディング', '社内報', '人財育成'], img: 'bv-illustrat_vision.webp', page: ['inner-branding.html', 'インナーブランディングを詳しく見る'] },
+    first: 'まずは現状のご相談', tags: ['インナーブランディング', '社内報', '人財育成'], img: 'bv-illustrat_vision.webp', page: ['inner-branding.html', 'インナーブランディングを詳しく見る'], page2: ['branding.html', 'なぜインナーから始めるのか'] },
+  { n: '09', id: 'outer', en: 'OUTER BRANDING', short: '会社の魅力が伝わらない', koto: '会社らしさを、<br>お客様と求職者に伝わる形に。',
+    pain: ['いい会社なのに、外から見ると他社と違いが分からない', 'ロゴや会社案内、ホームページの印象がバラバラ', '採用ページに、働く人の姿や会社の考え方が出ていない', '何を発信すればいいのか、言葉が決まっていない'],
+    trend: ['「どんな会社か」で選ばれる時代に', '商品やサービスの差が小さくなるなかで、お客様も求職者も「どんな考え方の会社か」を見て選ぶようになっています。SNSや口コミ、AI検索で会社の情報が広く比べられる今、見た目だけ整えても、中身と合っていなければすぐに伝わってしまいます。'],
+    how: 'インナーブランディングで社内に育てた理念と言葉をもとに、ロゴ・CI、ホームページ・採用サイト、会社案内・パンフレット、デジタルサイネージのコンテンツまで、社外に伝わる形をそろえます。デザインと印刷、Web制作を社内で手がけるので、媒体ごとに印象がぶれません。',
+    first: 'まずは現状のご相談（今お使いの会社案内・ホームページを拝見します）', tags: ['ロゴ・CI', 'ホームページ・DTP制作', '会社案内・パンフレット', 'デジタルサイネージ'], img: 'works-web/dtp-soken.jpg', page: ['branding.html', 'インナーとアウターの違いを見る'] },
+  { n: '10', id: 'newsletter', en: 'NEWSLETTER', short: '社内の情報が届かない', koto: '社員の声が届き合う、<br>社内報をつくる。',
+    pain: ['拠点や部署が分かれ、ほかの部署が何をしているか分からない', '社長の考えが、社員に届いているか分からない', '社内報をつくりたいが、手が回らない・続かない', '頑張っている社員を、きちんと紹介できていない'],
+    trend: ['社内報は「読まれる」から「つながる」へ', 'テレワークや拠点の分散で、社員同士が顔を合わせる機会は減りました。社内報は、会社の考え方を伝え、社員同士をつなぐ手段として見直されています。スマホで読めるデジタル社内報なら、紙より手軽に続けられます。'],
+    how: 'メディアブレインは、自社でデジタル社内報「MB STORY」を毎月発行しています。その経験をもとに、企画・原稿・デザインから、紙またはデジタル（Web）での発行まで、続けられる社内報づくりをお手伝いします。理念を伝え、社員の声を届けるインナーブランディングの柱になります。',
+    first: 'まずは現状のご相談（MB STORYを見本にご説明します）', tags: ['社内報', 'デジタル社内報', 'インナーブランディング'], img: 'news/2025-08-newsletter-2.webp', page: [NEWSLETTER, '見本：MB STORYを見る'] },
 ];
 
 page('service.html', 'サービス一覧｜営業支援AI・節電・HP・OA・ICT', 'GROWTH PLUS+（営業にAI）、節電、売れるHP、カスハラ対策、複合機・OA、ICTセキュリティなど、お客様の課題から選べる山梨のサービス。', phero('Service', 'お客様の「こうなりたい」から、つくる。', '私たちは「モノ」を売る会社ではありません。営業が育つ、固定費が減る、問い合わせが来る、人が辞めない。そんな「コト」を実現する会社です。商品は、そのための手段にすぎません。') + `
@@ -496,7 +506,7 @@ ${k.formula ? `<div class="fml"><span>${k.formula[0]}</span><i>＝</i><span clas
 ${k.proof ? `<p class="proof">${k.proof}</p>` : ''}${k.feature ? gpBlock : ''}</div>
 <div class="kz-f rv"><div class="first"><small>最初の一歩</small><b>${k.first}</b></div>
 <div class="chips">${k.tags.map((t) => (TAG_PD[t] ? `<a href="products/${TAG_PD[t]}.html">${t}</a>` : `<span>${t}</span>`)).join('')}</div>
-<a class="btn" href="contact.html?kind=${(CTA[k.id] || [])[1] || 'consult'}&amp;topic=${k.id}">${(CTA[k.id] || [])[0] || 'このコトを相談する'} →</a>${k.page ? `<a class="btn line" href="${k.page[0]}">${k.page[1]} →</a>` : ''}</div>
+<a class="btn" href="contact.html?kind=${(CTA[k.id] || [])[1] || 'consult'}&amp;topic=${k.id}">${(CTA[k.id] || [])[0] || 'このコトを相談する'} →</a>${k.page ? `<a class="btn line" href="${k.page[0]}">${k.page[1]} →</a>` : ''}${k.page2 ? `<a class="btn line" href="${k.page2[0]}">${k.page2[1]} →</a>` : ''}</div>
 </div></div></section>`).join('\n')}
 
 <section class="band"><div class="wrap">
@@ -720,7 +730,7 @@ page('contact.html', 'お問い合わせ｜OA機器・ICT・HPのご相談', 'OA
 <p class="note">受付時間 月～金 9:30～18:00。土日祝日・年末年始・夏期休暇中は、翌営業日以降の対応となります。内容によっては、メール以外の方法でご回答する場合があります。法人のお客様向けのフォームです（個人のお客様への直接販売は行っておりません）。</p>
 <form data-form="contact" novalidate>
 <label>お問い合わせ種別<small>必須</small><select name="kind" required><option value="">選択してください</option>${opt([['docs', '資料請求'], ['trial', '無料診断・無料試算・無料デモの申し込み'], ['quote', 'お見積り依頼'], ['consult', '導入のご相談'], ['partner', 'ご販売店様（卸）のご相談'], ['other', 'その他']])}</select></label>
-<label>ご関心のあるコト<select name="topic" data-l="関心分野"><option value="">選択してください</option>${opt([['sales', '営業が育ち、売上が伸びる（GROWTH PLUS+・AIテレアポ）'], ['energy', '電気代を減らしたい（節電・アイグリーズ）'], ['web', '問い合わせ・応募が来るHP'], ['people', 'カスハラ対策'], ['office', '複合機・プリンター・OA機器'], ['ict', 'ビジネスフォン・PC・セキュリティ'], ['place', 'デジタルサイネージ・ビッグパッド・オフィス家具'], ['brand', 'インナーブランディング'], ['consulting', '経営・組織づくり（代表によるコンサルティング）'], ['food', '飲食事業（キッチンカー・店舗）'], ['other', 'その他']])}</select></label>
+<label>ご関心のあるコト<select name="topic" data-l="関心分野"><option value="">選択してください</option>${opt([['sales', '営業が育ち、売上が伸びる（GROWTH PLUS+・AIテレアポ）'], ['energy', '電気代を減らしたい（節電・アイグリーズ）'], ['web', '問い合わせ・応募が来るHP'], ['people', 'カスハラ対策'], ['office', '複合機・プリンター・OA機器'], ['ict', 'ビジネスフォン・PC・セキュリティ'], ['place', 'デジタルサイネージ・ビッグパッド・オフィス家具'], ['brand', 'インナーブランディング'], ['outer', 'アウターブランディング（ロゴ・会社案内・HP）'], ['newsletter', '社内報制作'], ['consulting', '経営・組織づくり（代表によるコンサルティング）'], ['food', '飲食事業（キッチンカー・店舗）'], ['other', 'その他']])}</select></label>
 <label>会社名<small>必須</small><input name="company" data-l="会社名" autocomplete="organization" required></label>
 <label>ご担当者名<small>必須</small><input name="name" data-l="お名前" autocomplete="name" required></label>
 <label>メールアドレス<small>必須</small><input name="email" data-l="メール" type="email" autocomplete="email" required></label>
@@ -1090,6 +1100,7 @@ page('inner-branding.html', 'インナーブランディング｜理念を社員
 <div class="kz-c"><div class="rv"><h4>こんなお悩みはありませんか</h4><ul class="pain"><li>経営理念はあるが、社員が覚えていない</li><li>会社の考え方が、現場の行動につながっていない</li><li>社員が会社に誇りを持てていない</li><li>採用ページで、会社らしさを伝えられていない</li></ul></div>
 <div class="kz-im rv"><img src="${A('bv-illustrat_vision.webp')}" alt="" loading="lazy"></div></div>
 <div class="rv"><h4>私たちの考え方</h4><p class="how">理念は、額に飾るだけでは伝わりません。言葉にし、目に見える形にし、毎日の仕事の中で何度も触れることで、少しずつ社員の言葉になっていきます。</p></div></div></div></section>
+<section style="padding-top:0"><div class="wrap"><a class="bz-link rv" href="branding.html" style="display:block"><b>インナーとアウターの違い、なぜインナーから始めるのか</b><span>2つのブランディングの違いと、社内から始めたほうがブランドが強くなる理由を詳しくご説明しています。</span><i>VIEW</i></a></div></section>
 <section class="soft"><div class="wrap">${sh('Process', '理念づくりから、インナーからアウターへ')}
 <ol class="ib-steps">${[['理念づくり', '経営者の想いをお聞きし、社員が覚えやすく、行動に移しやすい理念・心得の言葉にまとめます。'], ['仕組みづくり', '理念が評価・会議・日々の仕事の判断に生きるように、社内の仕組みに落とし込みます。'], ['組織づくり', '理念を共有できるチームと、役割・関係づくりを進めます。'], ['実装支援', '決めたことが現場で動くまで、研修やワークショップを交えて伴走します。'], ['社内報の導入', '社内報で社員の声と取り組みを発信し、理念に触れる機会を続けてつくります。'], ['インナーからアウターへ', '社内で育てた言葉と姿を、採用ページ・ホームページ・会社案内へ広げ、社外に伝わるブランドにします。']].map(([b, p], i) => `<li class="bz-link rv"><small style="font-family:var(--en);font-size:11px;letter-spacing:.2em;color:var(--red)">STEP ${String(i + 1).padStart(2, '0')}</small><b>${b}</b><span>${p}</span></li>`).join('')}</ol>
 <p class="rv" style="margin-top:24px">代表・黒田だけでなく、メディアブレインのインナーブランディングを担ってきたメンバーがチームでご支援します。</p></div></section>
@@ -1097,6 +1108,31 @@ page('inner-branding.html', 'インナーブランディング｜理念を社員
 <p class="lead rv" style="margin:-16px 0 32px">メディアブレインでは、経営理念・8つの心得・ブランドビジョンを言葉とイラストで表し、社内報で社員の声を発信しています。</p>
 <div class="grid4">${[['vision.html', '経営理念・心得・ブランドビジョン', '言葉とイラストで表した、私たちの考え方'], [NEWSLETTER, '社内報', '社員の声と日々の取り組み'], ['book.html', '代表の著書', '人を大切にする経営と職場づくり'], ['sites/pcs/index.html', 'COMMUNIA', '人と組織の可能性をひらく人財育成']].map(([h, b, p]) => `<a href="${h}" class="bz-link rv"><b>${b}</b><span>${p}</span><i>VIEW</i></a>`).join('')}</div></div></section>
 <section><div class="wrap"><div class="post-cta" style="max-width:none"><p>まずは会社の今の状態をお聞かせください（お電話 ${TEL}）。</p><a class="btn" href="contact.html?kind=consult&amp;topic=brand">インナーブランディングを相談する →</a><a class="btn line" href="consulting.html">代表によるコンサルティング</a></div></div></section>`);
+
+// ---------- branding.html（インナーとアウターの違い・インナーから始める理由。2026-10-12 黒田さん指示） ----------
+page('branding.html', 'インナーブランディングとアウターブランディング｜なぜインナーから始めるのか', 'インナーブランディングとアウターブランディングの違いと、社内（インナー）から始めるとブランドが強くなる理由。理念づくりから社内報、ロゴ・会社案内・ホームページまで、メディアブレインがご支援します。', phero('Branding', 'ブランドは、社内から育つ。', '会社の魅力を社外に伝える「アウターブランディング」。その前に、社員が会社の考え方を自分の言葉で語れる「インナーブランディング」から。メディアブレインが自社で実践してきた順番です。') + `
+<section><div class="wrap">${sh('Difference', 'インナーとアウター、2つのブランディング')}
+<div class="br-vs">
+<div class="rv"><small>INNER BRANDING</small><h3>インナーブランディング</h3><p class="br-who">伝える相手：社員</p><p>会社の理念や大切にしていることを、社員が理解し、共感し、毎日の行動で表せる状態をつくる取り組みです。</p><ul class="pain"><li>理念・心得・ビジョンの言葉づくり</li><li>評価や会議など、社内の仕組みへの落とし込み</li><li>研修・ワークショップ</li><li>社内報で、社員の声と取り組みを届け続ける</li></ul><a class="btn line" href="inner-branding.html">インナーブランディングを見る →</a></div>
+<div class="rv"><small>OUTER BRANDING</small><h3>アウターブランディング</h3><p class="br-who">伝える相手：お客様・求職者・地域</p><p>「どんな会社か」を社外に正しく伝え、選ばれる理由をつくる取り組みです。見た目だけでなく、言葉と姿勢をそろえて発信します。</p><ul class="pain"><li>ロゴ・CI、会社案内・パンフレット</li><li>ホームページ・採用サイト</li><li>デジタルサイネージ・店頭の見せ方</li><li>発信する言葉づくり</li></ul><a class="btn line" href="service.html#k-outer">アウターブランディングを見る →</a></div>
+</div></div></section>
+
+<section class="band"><div class="wrap">
+${sh('Why Inner First', 'なぜ、インナーから始めるのか')}
+<div class="quad br-why">
+${[['お客様が会うのは、広告ではなく社員だから', 'どれだけ素敵なホームページや会社案内をつくっても、お客様が実際に接するのは社員です。社員の言葉や対応が発信と違えば、信頼はかえって下がります。社外に伝える前に、社内でそろえることが先です。'],
+['社員が語る言葉が、いちばん伝わるから', '会社の魅力を一番よく知っているのは、毎日現場で働く社員です。社員が自分の言葉で会社を語れるようになると、営業や採用の場面で自然に魅力が伝わります。外から借りてきた言葉は、長くは続きません。'],
+['採用で「入ってからのギャップ」を防げるから', '社外向けの見せ方だけを整えると、入社後に「思っていた会社と違う」というギャップが生まれ、早期の退職につながります。社内の実態と発信がそろっていれば、考え方に共感した人が集まり、長く働いてくれます。'],
+['お金をかけ続けなくても、続くから', '広告や見た目の刷新は、効果が出ている間だけのものになりがちです。社内に根づいた考え方や文化は、まねされにくく、時間とともに強くなります。インナーから育てたブランドは、会社の財産になります。']].map(([b, p], i) => `<div class="rv"><b>0${i + 1}</b><h4>${b}</h4><p>${p}</p></div>`).join('')}
+</div></div></section>
+
+<section><div class="wrap">${sh('Flow', 'インナーから、アウターへ')}
+<ol class="ib-steps">${[['想いを言葉にする', '経営者の想いをお聞きし、理念・心得・ビジョンの言葉にまとめます。'], ['社内に根づかせる', '仕組み・研修・社内報で、言葉が毎日の仕事に生きる状態をつくります。'], ['社員の姿を集める', '社内報などを通して、理念が行動になっている社員の姿や言葉を集めます。'], ['社外に伝える', '集めた言葉と姿をもとに、ロゴ・会社案内・ホームページ・採用サイトをつくります。'], ['選ばれ、続く', '共感したお客様と仲間が集まり、その声がまた社内の誇りになります。']].map(([b, p], i) => `<li class="bz-link rv"><small style="font-family:var(--en);font-size:11px;letter-spacing:.2em;color:var(--red)">STEP ${String(i + 1).padStart(2, '0')}</small><b>${b}</b><span>${p}</span></li>`).join('')}</ol></div></section>
+
+<section class="soft"><div class="wrap">${sh('Our Practice', 'メディアブレインが、自社でやってきたこと')}
+<p class="lead rv" style="margin:-16px 0 32px">メディアブレインは、経営理念・8つの心得・ブランドビジョンを言葉とイラストで表し、毎月のデジタル社内報「MB STORY」で社員の声を発信してきました。その順番と経験を、お客様の会社に合わせてお届けします。</p>
+<div class="grid4">${[['inner-branding.html', 'インナーブランディング', '理念づくりから実装支援まで'], ['service.html#k-outer', 'アウターブランディング', 'ロゴ・会社案内・HP・採用サイト'], ['service.html#k-newsletter', '社内報制作', '企画・原稿・デザイン・発行'], ['vision.html', 'メディアブレインの理念', '言葉とイラストで表した考え方']].map(([h, b, p]) => `<a href="${h}" class="bz-link rv"><b>${b}</b><span>${p}</span><i>VIEW</i></a>`).join('')}</div></div></section>
+<section><div class="wrap"><div class="post-cta" style="max-width:none"><p>どこから始めればよいか分からない、という段階からご相談いただけます（お電話 ${TEL}）。</p><a class="btn" href="contact.html?kind=consult&amp;topic=brand">ブランディングを相談する →</a><a class="btn line" href="contact.html?kind=consult&amp;topic=newsletter">社内報づくりを相談する</a></div></div></section>`);
 
 // ---------- jindo.html + jindo/<slug>.html（人道: 代表・黒田の考え方。データは data/jindo.mjs） ----------
 {

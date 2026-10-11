@@ -938,3 +938,10 @@ main form :is(select,input,textarea){max-width:100%}
 .jd-item:hover h3{color:var(--red)}
 @media (max-width:760px){.jd-list{grid-template-columns:1fr}}
 .post{overflow-wrap:anywhere}
+.br-vs{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.br-vs>div{display:grid;gap:14px;align-content:start;justify-items:start;padding:clamp(24px,3vw,40px);border:1px solid var(--line);border-top:4px solid var(--red);background:#fff}
+.br-vs small{font-family:var(--en);font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--red)}
+.br-vs h3{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(22px,2.6vw,32px)}
+.br-vs .br-who{font-weight:700}.br-vs p{line-height:1.9}
+.quad.br-why{grid-template-columns:repeat(2,1fr)}.br-why h4{font-size:17px}.br-why p{font-size:14px;line-height:1.9}
+@media (max-width:760px){.br-vs,.quad.br-why{grid-template-columns:1fr}}
