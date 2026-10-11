@@ -54,7 +54,7 @@ const tabs=document.querySelector('.tabs');
 tabs?.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
-  document.querySelectorAll('.ncard').forEach(a=>{a.hidden=b.dataset.f!=='ALL'&&a.dataset.c!==b.dataset.f});
+  document.querySelectorAll('.ncard,.bz-link[data-c]').forEach(a=>{a.hidden=b.dataset.f!=='ALL'&&a.dataset.c!==b.dataset.f});
 });
 
 // measurement events (GTM / GA4 read window.dataLayer once a container is added to the pages)

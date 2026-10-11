@@ -8,15 +8,17 @@ import { newsPosts } from './data/news.mjs';
 import { cases } from './data/works.mjs';
 import { products } from './data/products.mjs';
 import { blog } from './data/blog.mjs';
+import { solutions } from './data/solutions.mjs';
+import { jindo } from './data/jindo.mjs';
 const OUT = dirname(fileURLToPath(import.meta.url));
 const TEL = '055-268-2960';
 const A = (f) => `assets/${f}`;
 
 const NAV = [
   ['e1000.html', 'ENTRE 1000', []],
-  ['vision.html', 'ビジョン', [['vision.html#philosophy', '経営理念'], ['vision.html#kokoroe', 'メディアブレインの心得'], ['vision.html#brand', 'ブランドビジョン'], ['company.html', '会社概要']]],
+  ['vision.html', 'ビジョン', [['vision.html#philosophy', '経営理念'], ['vision.html#kokoroe', 'メディアブレインの心得'], ['vision.html#brand', 'ブランドビジョン'], ['company.html', '会社概要'], ['jindo.html', '人道（代表のブログ）']]],
   ['business.html', '事業案内', [['business-bp.html', 'ビジネスパートナー（OA卸）'], ['business-am.html', 'エリアマーケティング（直販）'], ['business-it.html', 'デジタルソリューション（ICT）'], ['business-food.html', '飲食事業部'], ['partner.html', 'ご販売店様へ（お取引のご案内）']]],
-  ['service.html', 'サービス', [['service.html#k-sales', 'GROWTH PLUS+（営業にAIを）'], ['service.html#k-energy', '節電・アイグリーズ'], ['web.html', '売れるHP（ホームページ制作）'], ['service.html#k-people', 'カスハラ対策'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-ict', 'ICT・セキュリティ'], ['service.html#k-place', '場づくり']]],
+  ['service.html', 'サービス', [['solutions.html', '課題から探す（課題解決）'], ['inner-branding.html', 'インナーブランディング'], ['consulting.html', '代表によるコンサルティング'], ['service.html#k-sales', 'GROWTH PLUS+（営業にAIを）'], ['service.html#k-energy', '節電・アイグリーズ'], ['web.html', '売れるHP（ホームページ制作）'], ['service.html#k-people', 'カスハラ対策'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-ict', 'ICT・セキュリティ'], ['service.html#k-place', '場づくり']]],
   ['works.html', '導入実績', []],
   ['news.html', 'お知らせ', []],
   ['recruit.html', '採用情報', []],
@@ -47,7 +49,7 @@ const ORG = JSON.stringify({
 });
 const WEBSITE = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: '株式会社メディアブレイン', alternateName: 'mediaBRAIN', url: SITE, inLanguage: 'ja' });
 const decEnt = (t) => t.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
-const PARENT = [[/^works\//, ['導入実績', 'works.html']], [/^blog\//, ['ブログ', 'blog.html']], [/^news\//, ['お知らせ', 'news.html']], [/^business-/, ['事業案内', 'business.html']]];
+const PARENT = [[/^works\//, ['導入実績', 'works.html']], [/^blog\//, ['ブログ', 'blog.html']], [/^news\//, ['お知らせ', 'news.html']], [/^business-/, ['事業案内', 'business.html']], [/^solutions\//, ['課題から探す', 'solutions.html']], [/^jindo\//,['人道', 'jindo.html']]];
 const crumbLd = (file, title) => {
   if (file === 'index.html' || file.startsWith('products/')) return '';
   const name = decEnt(title.split(' | 株式会社メディアブレイン')[0].split('｜')[0]);
@@ -61,7 +63,7 @@ const sitemap = []; // filled by page(); written at the end
 // per-service call to action: [button text, contact.html ?kind=]
 const CTA = {
   sales: ['資料・無料デモを申し込む', 'trial'], energy: ['無料で導入効果を試算する', 'trial'], web: ['HP無料診断を申し込む', 'trial'],
-  people: ['簡易対策リストを請求する', 'docs'], office: ['現状の見える化・お見積り', 'quote'], ict: ['無料の環境診断を受ける', 'trial'], place: ['現地確認・ご提案を依頼する', 'consult'],
+  people: ['簡易対策リストを請求する', 'docs'], brand: ['インナーブランディングを相談する', 'consult'], office: ['現状の見える化・お見積り', 'quote'], ict: ['無料の環境診断を受ける', 'trial'], place: ['現地確認・ご提案を依頼する', 'consult'],
 };
 
 // OGP image per page (vision.html included: approved 2026-10-11)
@@ -84,7 +86,7 @@ const splash = `<div id="splash" aria-hidden="true"><div class="in"><img class="
 
 const header = (cur) => `<header><div class="wrap bar">
 <a href="index.html" class="logo" aria-label="株式会社メディアブレイン"><img src="${A('logo.png')}" alt="mediaBRAIN Grit For The Customer"></a>
-<nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'works.html' && cur.startsWith('works/')) || (h === 'service.html' && cur.startsWith('products/')) ? ' class="on"' : ''}>${t}</a>${sub.length ? `<div class="sub">${sub.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>` : ''}</li>`).join('')}</ul></nav>
+<nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'works.html' && cur.startsWith('works/')) || (h === 'service.html' && /^(products\/|solutions|inner-branding|consulting)/.test(cur)) || (h === 'vision.html' && cur.startsWith('jindo')) ? ' class="on"' : ''}>${t}</a>${sub.length ? `<div class="sub">${sub.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>` : ''}</li>`).join('')}</ul></nav>
 <div class="hr"><a class="tel h" href="tel:${TEL}">${TEL}</a><a class="btn s line hd-rec" href="recruit.html">採用情報</a><a class="btn s" href="contact.html">お問い合わせ</a><button class="menu" id="menu" aria-label="メニュー" aria-controls="nav" aria-expanded="false">MENU</button></div></div></header><main>`;
 
 const cta = `<section class="cta-band"><div class="wrap">
@@ -97,9 +99,9 @@ const footer = `</main><footer><div class="wrap">
 <div class="cols"><div><a href="index.html" class="logo"><img src="${A('logo.png')}" alt="mediaBRAIN"></a>
 <p>株式会社メディアブレイン<br>〒400-0046 山梨県甲府市下石田2-14-8<br>TEL ${TEL}</p>
 <div class="sns">${[['Facebook', 'f'], ['X', 'X'], ['Instagram', 'ig'], ['YouTube', 'yt']].map(([n, s]) => `<a href="${SNS[n]}" target="_blank" rel="noopener" aria-label="${n}">${s}</a>`).join('')}</div></div>
-<div><h4>ABOUT</h4><ul><li><a href="e1000.html">アントレプレナーシップ1000</a></li><li><a href="vision.html">ビジョン</a></li><li><a href="company.html">会社概要</a></li><li><a href="recruit.html">採用情報</a></li></ul></div>
+<div><h4>ABOUT</h4><ul><li><a href="e1000.html">アントレプレナーシップ1000</a></li><li><a href="vision.html">ビジョン</a></li><li><a href="jindo.html">人道（代表のブログ）</a></li><li><a href="company.html">会社概要</a></li><li><a href="recruit.html">採用情報</a></li></ul></div>
 <div><h4>BUSINESS</h4><ul><li><a href="business-bp.html">ビジネスパートナー</a></li><li><a href="business-am.html">エリアマーケティング</a></li><li><a href="business-it.html">デジタルソリューション</a></li><li><a href="business-food.html">飲食事業部</a></li><li><a href="partner.html">ご販売店様へ</a></li></ul></div>
-<div><h4>SERVICE</h4><ul><li><a href="service.html">取扱商品・サービス</a></li><li><a href="web.html">売れるHP（ホームページ制作）</a></li><li><a href="works.html">導入実績</a></li></ul></div>
+<div><h4>SERVICE</h4><ul><li><a href="service.html">取扱商品・サービス</a></li><li><a href="solutions.html">課題から探す</a></li><li><a href="inner-branding.html">インナーブランディング</a></li><li><a href="consulting.html">代表によるコンサルティング</a></li><li><a href="web.html">売れるHP（ホームページ制作）</a></li><li><a href="works.html">導入実績</a></li></ul></div>
 <div><h4>INFORMATION</h4><ul><li><a href="news.html">お知らせ</a></li><li><a href="blog.html">ブログ</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="${PRIVACY}">個人情報の取扱いについて</a></li></ul></div></div>
 <div class="copy"><span>© Media Brain Inc. All rights reserved.</span><span>幸福の好循環スパイラル</span></div></div></footer>
 <nav class="dock" aria-label="お問い合わせ・採用"><a href="tel:${TEL}"><small>TEL</small>電話</a><a href="recruit.html"><small>RECRUIT</small>採用情報</a><a class="on" href="contact.html"><small>CONTACT</small>お問い合わせ</a></nav>
@@ -459,12 +461,17 @@ const kotos = [
     pain: ['店頭・受付で、伝えたいことが伝わらない', '会議が長く、資料ばかり増える', '移転やレイアウト変更を控えている'],
     how: 'デジタルサイネージ、ビッグパッド、オフィス家具、業務用空気清浄機（プラズマクラスター）。お客様にも社員にも、「居たくなる場」へ。',
     first: '現地確認とご提案', tags: ['デジタルサイネージ', 'ビッグパッド', 'オフィス家具', '空気清浄機'], img: 's-signage.jpg' },
+  { n: '08', id: 'brand', en: 'INNER BRANDING', short: '理念が浸透しない', koto: '理念を、社員が<br>自分の言葉で語れる会社に。',
+    pain: ['経営理念はあるが、社員が覚えていない', '会社の考え方が、現場の行動につながっていない', '社員が会社に誇りを持てていない'],
+    how: '理念・心得の言語化、ブランドビジョンのビジュアル化、社内報や社内掲示での発信、研修まで。メディアブレインが自社で取り組んできたインナーブランディングを、お客様の会社に合わせて一緒につくります。',
+    first: 'まずは現状のご相談', tags: ['インナーブランディング', '社内報', '人財育成'], img: 'bv-illustrat_vision.webp', page: ['inner-branding.html', 'インナーブランディングを詳しく見る'] },
 ];
 
 page('service.html', 'サービス一覧｜営業支援AI・節電・HP・OA・ICT', 'GROWTH PLUS+（営業にAI）、節電、売れるHP、カスハラ対策、複合機・OA、ICTセキュリティなど、お客様の課題から選べる山梨のサービス。', phero('Service', 'お客様の「こうなりたい」から、つくる。', '私たちは「モノ」を売る会社ではありません。営業が育つ、固定費が減る、問い合わせが来る、人が辞めない。そんな「コト」を実現する会社です。商品は、そのための手段にすぎません。') + `
 <section style="padding-block:56px 0"><div class="wrap">
 <div class="sh rv"><h2>Find<small>お困りごとから探す</small></h2></div>
-<div class="qchips rv">${kotos.map((k) => `<a href="#k-${k.id}"><b>${k.n}</b>${k.short}</a>`).join('')}</div></div></section>
+<div class="qchips rv">${kotos.map((k) => `<a href="#k-${k.id}"><b>${k.n}</b>${k.short}</a>`).join('')}</div>
+<p class="rv" style="margin-top:20px"><a class="btn line" href="solutions.html">もっと詳しく、課題から探す（${solutions.length}の課題）→</a></p></div></section>
 
 ${kotos.map((k, i) => `<section class="kz${i % 2 ? ' soft' : ''}" id="k-${k.id}"><div class="wrap kz-g">
 <div class="kz-n rv"><b>${k.n}</b><span>${k.en}</span></div>
@@ -702,7 +709,7 @@ page('contact.html', 'お問い合わせ｜OA機器・ICT・HPのご相談', 'OA
 <p class="note">受付時間 月～金 9:30～18:00。土日祝日・年末年始・夏期休暇中は、翌営業日以降の対応となります。内容によっては、メール以外の方法でご回答する場合があります。法人のお客様向けのフォームです（個人のお客様への直接販売は行っておりません）。</p>
 <form data-form="contact" novalidate>
 <label>お問い合わせ種別<small>必須</small><select name="kind" required><option value="">選択してください</option>${opt([['docs', '資料請求'], ['trial', '無料診断・無料試算・無料デモの申し込み'], ['quote', 'お見積り依頼'], ['consult', '導入のご相談'], ['partner', 'ご販売店様（卸）のご相談'], ['other', 'その他']])}</select></label>
-<label>ご関心のあるコト<select name="topic" data-l="関心分野"><option value="">選択してください</option>${opt([['sales', '営業が育ち、売上が伸びる（GROWTH PLUS+・AIテレアポ）'], ['energy', '電気代を減らしたい（節電・アイグリーズ）'], ['web', '問い合わせ・応募が来るHP'], ['people', 'カスハラ対策'], ['office', '複合機・プリンター・OA機器'], ['ict', 'ビジネスフォン・PC・セキュリティ'], ['place', 'デジタルサイネージ・ビッグパッド・オフィス家具'], ['food', '飲食事業（キッチンカー・店舗）'], ['other', 'その他']])}</select></label>
+<label>ご関心のあるコト<select name="topic" data-l="関心分野"><option value="">選択してください</option>${opt([['sales', '営業が育ち、売上が伸びる（GROWTH PLUS+・AIテレアポ）'], ['energy', '電気代を減らしたい（節電・アイグリーズ）'], ['web', '問い合わせ・応募が来るHP'], ['people', 'カスハラ対策'], ['office', '複合機・プリンター・OA機器'], ['ict', 'ビジネスフォン・PC・セキュリティ'], ['place', 'デジタルサイネージ・ビッグパッド・オフィス家具'], ['brand', 'インナーブランディング'], ['consulting', '経営・組織づくり（代表によるコンサルティング）'], ['food', '飲食事業（キッチンカー・店舗）'], ['other', 'その他']])}</select></label>
 <label>会社名<small>必須</small><input name="company" data-l="会社名" autocomplete="organization" required></label>
 <label>ご担当者名<small>必須</small><input name="name" data-l="お名前" autocomplete="name" required></label>
 <label>メールアドレス<small>必須</small><input name="email" data-l="メール" type="email" autocomplete="email" required></label>
@@ -1020,6 +1027,89 @@ ${md(p.body)}
 <nav class="pnav" aria-label="前後の記事">${nb[0] ? `<a href="blog/${nb[0].slug}.html">← ${esc(nb[0].title)}</a>` : '<span></span>'}<a href="blog.html">一覧へ</a>${nb[1] ? `<a href="blog/${nb[1].slug}.html">${esc(nb[1].title)} →</a>` : '<span></span>'}</nav>
 <script type="application/ld+json">${ld}</script></div></section>`);
 });
+
+// ---------- solutions.html + solutions/<slug>.html（企業の課題 × 商品・サービス。データは data/solutions.mjs） ----------
+{
+  const SOL_CATS = [...new Set(solutions.map((s) => s.cat))];
+  const solCard = (s) => `<a href="solutions/${s.slug}.html" class="bz-link rv" data-c="${esc(s.cat)}"><small style="font-family:var(--en);font-size:11px;letter-spacing:.2em;color:var(--red)">${s.n} ／ ${esc(s.cat)}</small><b>${esc(s.title)}</b><span>${esc(s.lead)}</span><i>VIEW</i></a>`;
+  page('solutions.html', '課題から探す｜企業のお困りごとと解決策', 'コスト削減、業務効率、セキュリティ、集客、採用、営業組織、インナーブランディング、経営の立て直しまで。企業の課題ごとに、メディアブレインの解決策をまとめました。', phero('Solutions', '課題から探す', 'OA・ICT・ホームページ・人と組織づくりまで。お困りごとから、解決の進め方と使える手段をご紹介します。') + `
+<section><div class="wrap"><div class="tabs">${['ALL', ...SOL_CATS].map((t, i) => `<button data-f="${esc(t)}"${i ? '' : ' class="on"'}>${esc(t)}</button>`).join('')}</div>
+<div class="grid3">${solutions.map(solCard).join('')}</div>
+<p class="rv" style="margin-top:40px">当てはまる課題がない場合も、お気軽にご相談ください。<a href="consulting.html">代表・黒田によるコンサルティング</a>もお受けしています。</p></div></section>`);
+
+  solutions.forEach((s, i) => {
+    const means = [...s.means.map((m) => PDN[m]).filter(Boolean).map((r) => [`products/${r.slug}.html`, r.name, r.catch]), ...(s.extra || [])];
+    const nb = [solutions[i - 1], solutions[i + 1]];
+    const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: s.title, description: s.lead, url: `${SITE}solutions/${s.slug}.html`, author: { '@type': 'Organization', name: '株式会社メディアブレイン', url: SITE }, publisher: { '@type': 'Organization', name: '株式会社メディアブレイン' } });
+    page(`solutions/${s.slug}.html`, `${s.title}｜課題から探す`, esc(s.lead), `<div class="phero" data-en="Solutions"><div class="wrap">
+<div class="crumb"><a href="index.html">HOME</a> / <a href="solutions.html">課題から探す</a></div><div class="en-l">${s.n} ${s.en}</div><h1 style="font-size:clamp(24px,3.4vw,42px)">${esc(s.title)}</h1><p>${esc(s.lead)}</p></div></div>
+<section class="kz"><div class="wrap kz-g"><div class="kz-n rv"><b>${s.n}</b><span>${s.en}</span></div><div class="kz-b">
+<div class="rv"><h4>こんなお悩みはありませんか</h4><ul class="pain">${s.pain.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>
+<div class="rv"><h4>なぜ起きるのか</h4><p class="how">${esc(s.cause)}</p></div>
+<div class="rv"><h4>解決の進め方</h4><ol class="flow">${s.steps.map(([b, p], j) => `<li><b>${String(j + 1).padStart(2, '0')}</b><span>${esc(b)}<small style="display:block;font-weight:400;margin-top:4px">${esc(p)}</small></span></li>`).join('')}</ol></div>
+<div class="kz-f rv"><div class="first"><small>最初の一歩</small><b>${esc(s.first)}</b></div><a class="btn" href="contact.html?kind=${s.kind}&amp;topic=${s.topic}">この課題を相談する →</a></div>
+</div></div></section>
+<section class="soft"><div class="wrap">${sh('Means', '解決に使える商品・サービス', 'service.html#means')}
+<div class="grid4">${means.map(([h, n, p]) => `<a href="${h}" class="bz-link rv"><b>${esc(n)}</b><span>${esc(p)}</span><i>VIEW</i></a>`).join('')}</div></div></section>
+<section><div class="wrap"><div class="post-cta" style="max-width:none"><p>課題がいくつも重なっている場合は、まとめてご相談ください。OA・ICT・ホームページ・人と組織づくりまで、窓口ひとつでお受けします（お電話 ${TEL}）。</p><a class="btn" href="contact.html?kind=${s.kind}&amp;topic=${s.topic}">お問い合わせ →</a><a class="btn line" href="consulting.html">代表によるコンサルティング</a></div>
+<nav class="pnav" aria-label="前後の課題">${nb[0] ? `<a href="solutions/${nb[0].slug}.html">← ${esc(nb[0].title)}</a>` : '<span></span>'}<a href="solutions.html">一覧へ</a>${nb[1] ? `<a href="solutions/${nb[1].slug}.html">${esc(nb[1].title)} →</a>` : '<span></span>'}</nav>
+<script type="application/ld+json">${ld}</script></div></section>`);
+  });
+}
+
+// ---------- consulting.html（代表・黒田によるコンサルティング。2026-10-11 黒田さん談: これまで5社ほど指導） ----------
+page('consulting.html', '代表によるコンサルティング｜経営・組織づくり', 'メディアブレイン代表・黒田啓彰が、経営の立て直し、人を大切にする職場づくり、営業組織、インナーブランディングを直接ご支援します。', phero('Consulting', '代表・黒田が、直接関わります。', '倒産寸前からの立て直しと、働きがいのある職場づくり。自社で実践してきたことをもとに、経営と組織づくりをご支援します。') + `
+<section><div class="wrap bk-au"><div class="rv"><img src="${A('book-author.webp')}" alt="代表取締役社長 黒田啓彰" loading="lazy" width="900" height="1020"></div><div class="rv">${sh('Profile', 'コンサルタント')}
+<b>黒田 啓彰</b><small>株式会社メディアブレイン 代表取締役社長</small>
+<p>経営の失敗で倒産の危機に直面したのち、「人を大切にする経営」へと舵を切り、会社を立て直す。2025年3月、「日本でいちばん大切にしたい会社」大賞 審査員特別賞を受賞。著書に『「人生」も「会社」も一度ぜんぶ失ったからズバ抜けて働きがいのある職場を作ってみた』（ダイヤモンド社）。</p>
+<p>これまでに5社ほどの企業で、経営と組織づくりのコンサルティング指導に携わってきました。</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><a class="btn line" href="book.html">著書を見る</a><a class="btn line" href="jindo.html">人道（代表のブログ）</a></div></div></div></section>
+<section class="soft"><div class="wrap">${sh('Themes', 'ご支援できること')}
+<div class="grid3">${[['経営の立て直し', '業績や信頼が揺らいだとき、何から手をつけるか。自らの経験をもとに、立て直しの順番を一緒に考えます。', 'solutions/management.html'], ['人を大切にする職場づくり', '制度だけでは職場は変わりません。文化と環境をどう変えるかを、現場に合わせて考えます。', 'solutions/hiring.html'], ['営業組織づくり', '個人技に頼らず、営業が育つ組織へ。GROWTH PLUS+ などのツールも組み合わせます。', 'solutions/sales-team.html'], ['インナーブランディング', '理念・心得を言葉にし、社員が自分の言葉で語れる会社にします。', 'inner-branding.html'], ['採用と定着', '応募が来る採用ページと、辞めない職場づくりを両輪で進めます。', 'solutions/hiring.html'], ['経営者の相談相手として', '経営者は孤立しがちです。判断に迷ったときの相談相手としてもご活用ください。', 'contact.html?kind=consult&amp;topic=consulting']].map(([b, p, h]) => `<a href="${h}" class="bz-link rv"><b>${b}</b><span>${p}</span><i>VIEW</i></a>`).join('')}</div></div></section>
+<section><div class="wrap">${sh('Flow', '進め方')}
+<div class="quad" style="grid-template-columns:repeat(3,1fr)">
+<div class="rv"><b>01</b><h4>お話を聞く</h4><p>経営と組織の今の状態を、黒田が直接お聞きします。</p></div>
+<div class="rv"><b>02</b><h4>方針を決める</h4><p>何から手をつけるか、どうなりたいかを一緒に決めます。</p></div>
+<div class="rv"><b>03</b><h4>伴走する</h4><p>決めたことが現場で動くまで、継続して関わります。</p></div></div></div></section>
+${todoBox(['指導先企業の社名・事例の掲載可否', 'コンサルティングの期間・形式（訪問・オンライン）・対象地域', '料金の掲載方針（掲載しない場合は「お問い合わせください」のまま）'])}
+<section><div class="wrap"><div class="post-cta" style="max-width:none"><p>まずは現状をお聞かせください。ご相談の内容は外部に出しません。</p><a class="btn" href="contact.html?kind=consult&amp;topic=consulting">コンサルティングを相談する →</a><a class="btn line" href="solutions.html">課題から探す</a></div></div></section>`);
+
+// ---------- inner-branding.html（インナーブランディング。2026-10-11 黒田さん指示でサービスに追加。自社の取り組みを根拠にする） ----------
+page('inner-branding.html', 'インナーブランディング｜理念を社員の言葉に', '経営理念・心得の言語化、ブランドビジョンのビジュアル化、社内報、研修まで。メディアブレインが自社で取り組んできたインナーブランディングをご支援します。', phero('Inner Branding', '理念を、社員が自分の言葉で語れる会社に。', '社外に伝わるブランドは、社内からつくられます。メディアブレインが自社で取り組んできたインナーブランディングを、お客様の会社に合わせて一緒につくります。') + `
+<section class="kz"><div class="wrap kz-g"><div class="kz-n rv"><b>IB</b><span>INNER BRANDING</span></div><div class="kz-b">
+<div class="kz-c"><div class="rv"><h4>こんなお悩みはありませんか</h4><ul class="pain"><li>経営理念はあるが、社員が覚えていない</li><li>会社の考え方が、現場の行動につながっていない</li><li>社員が会社に誇りを持てていない</li><li>採用ページで、会社らしさを伝えられていない</li></ul></div>
+<div class="kz-im rv"><img src="${A('bv-illustrat_vision.webp')}" alt="" loading="lazy"></div></div>
+<div class="rv"><h4>私たちの考え方</h4><p class="how">理念は、額に飾るだけでは伝わりません。言葉にし、目に見える形にし、毎日の仕事の中で何度も触れることで、少しずつ社員の言葉になっていきます。</p></div></div></div></section>
+<section class="soft"><div class="wrap">${sh('What we do', 'ご支援の内容')}
+<div class="grid3">${[['理念・心得の言語化', '経営者の想いをお聞きし、社員が覚えやすく、行動に移しやすい言葉にまとめます。'], ['ブランドビジョンのビジュアル化', '考え方をイラストやデザインで表し、ひと目で伝わる形にします。'], ['社内報・社内での発信', '社内報や社内掲示、デジタルサイネージで、理念に触れる機会をつくります。'], ['研修・ワークショップ', '理念を自分の仕事に置き換えて考える場をつくります。'], ['採用ページへの展開', '社内で育てた言葉を、採用ページや会社案内にも生かします。'], ['続ける仕組み', '一度つくって終わりにせず、定着するまで伴走します。']].map(([b, p]) => `<div class="bz-link rv"><b>${b}</b><span>${p}</span></div>`).join('')}</div></div></section>
+<section><div class="wrap">${sh('Our Practice', 'メディアブレインでの取り組み')}
+<p class="lead rv" style="margin:-16px 0 32px">メディアブレインでは、経営理念・8つの心得・ブランドビジョンを言葉とイラストで表し、社内報で社員の声を発信しています。</p>
+<div class="grid4">${[['vision.html', '経営理念・心得・ブランドビジョン', '言葉とイラストで表した、私たちの考え方'], [NEWSLETTER, '社内報', '社員の声と日々の取り組み'], ['book.html', '代表の著書', '人を大切にする経営と職場づくり'], ['sites/pcs/index.html', 'COMMUNIA', '人と組織の可能性をひらく人財育成']].map(([h, b, p]) => `<a href="${h}" class="bz-link rv"><b>${b}</b><span>${p}</span><i>VIEW</i></a>`).join('')}</div></div></section>
+${todoBox(['ご支援の範囲・体制（デザイン・社内報制作を社内で行うか）', '料金・期間の掲載方針'])}
+<section><div class="wrap"><div class="post-cta" style="max-width:none"><p>まずは会社の今の状態をお聞かせください（お電話 ${TEL}）。</p><a class="btn" href="contact.html?kind=consult&amp;topic=brand">インナーブランディングを相談する →</a><a class="btn line" href="consulting.html">代表によるコンサルティング</a></div></div></section>`);
+
+// ---------- jindo.html + jindo/<slug>.html（人道: 代表・黒田の考え方。データは data/jindo.mjs） ----------
+{
+  const jp = jindo.filter((p) => !p.draft).sort((a, b) => b.date.localeCompare(a.date));
+  const jcard = (p) => `<a href="jindo/${p.slug}.html" class="ncard rv" data-c="${esc(p.cat)}"><div class="im"><img class="logo-ph" src="${A('logo.png')}" alt="" loading="lazy"></div><div class="meta"><time datetime="${p.date}">${p.date.replace(/-/g, '.').slice(2)}</time><span class="ct">${esc(p.cat)}</span></div><h3>${esc(p.title)}</h3></a>`;
+  page('jindo.html', '人道｜代表・黒田啓彰の考え方', 'メディアブレイン代表・黒田啓彰が、経営や働き方、人との向き合い方について綴るブログ「人道」。', phero('Jindo', '人道', '代表・黒田啓彰が、経営や働き方、人との向き合い方について日々考えていることを綴ります。') + `
+<section><div class="wrap"><div class="ncards">${jp.map(jcard).join('')}</div>
+<p class="rv" style="margin-top:40px"><a class="btn line" href="book.html">代表の著書を見る</a> <a class="btn line" href="consulting.html">代表によるコンサルティング</a></p></div></section>`);
+  jp.forEach((p, i) => {
+    const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, datePublished: p.date, url: `${SITE}jindo/${p.slug}.html`, author: { '@type': 'Person', name: '黒田 啓彰', jobTitle: '代表取締役社長' }, publisher: { '@type': 'Organization', name: '株式会社メディアブレイン' } });
+    const nb = [jp[i + 1], jp[i - 1]];
+    page(`jindo/${p.slug}.html`, `${p.title}｜人道`, esc(plain(p)), `<div class="phero" data-en="Jindo"><div class="wrap">
+<div class="crumb"><a href="index.html">HOME</a> / <a href="jindo.html">人道</a></div><div class="en-l">JINDO</div><h1 style="font-size:clamp(24px,3.4vw,40px)">${esc(p.title)}</h1>
+<p class="bmeta"><time datetime="${p.date}">${p.date.replace(/-/g, '.')}</time><span>${esc(p.cat)}</span><span>黒田 啓彰</span></p></div></div>
+${p.review ? todoBox(['この記事は書籍・経営理念の既存の文言をもとにした下書きです。黒田さんの確認後に公開します。']) : ''}
+<section><div class="wrap"><article class="post">
+${md(p.body)}
+</article>
+<div class="post-cta"><p>経営や組織づくりのご相談は、代表・黒田が直接お受けしています。</p><a class="btn" href="consulting.html">代表によるコンサルティング →</a><a class="btn line" href="book.html">著書を見る</a></div>
+<nav class="pnav" aria-label="前後の記事">${nb[0] ? `<a href="jindo/${nb[0].slug}.html">← ${esc(nb[0].title)}</a>` : '<span></span>'}<a href="jindo.html">一覧へ</a>${nb[1] ? `<a href="jindo/${nb[1].slug}.html">${esc(nb[1].title)} →</a>` : '<span></span>'}</nav>
+<script type="application/ld+json">${ld}</script></div></section>`);
+  });
+}
 
 // ---------- news/<slug>.html ----------
 newsList.forEach((p, i) => {
