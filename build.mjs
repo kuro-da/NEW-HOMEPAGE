@@ -743,9 +743,14 @@ ${ln('「この街をこうしたい」「こんな未来を残したい」そ�
 <div class="rv" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:36px"><a class="btn" href="contact.html">1000のうちの一人になる →</a><a class="btn line-w" href="vision.html">経営理念を見る</a></div></div></section>`, { css: '<link rel="stylesheet" href="e1000.css">', cls: ' class="e"', noCta: true });
 
 page('index.html', '山梨のOA機器・ICT総合商社（甲府市）', '山梨県甲府市のOA機器・複合機・ICT・Web制作の総合商社。2008年創立。「モノを売る会社から、コトを起こす会社へ」。ENTREPRENEURSHIP 1000 に挑戦中。', `
-<h1 class="sr">山梨のOA・ICT総合商社 メディアブレイン ― モノを売る会社から、コトを起こす会社へ</h1><div class="slider">
+<p class="sr">山梨のOA・ICT総合商社 メディアブレイン ― モノを売る会社から、コトを起こす会社へ</p><div class="slider">
 <div class="slides">
-<a class="slide on" href="vision.html" data-label="メディアブレイングループは、地域・企業様と互いに手を取り合い、持続可能な社会を目指します。"><picture><source media="(max-width:760px)" srcset="${A('hero-sp.webp')}"><img src="${A('hero1.png')}" alt="メディアブレイングループは、地域・企業様と互いに手を取り合い持続可能な社会を目指します。"></picture></a>
+<div class="slide hero1 on" data-label="“こうなりたい”を、起こす会社。"><picture><source media="(max-width:760px)" srcset="${A('hero-sp-clean.webp')}"><img src="${A('hero1-clean.webp')}" alt=""></picture>
+<div class="h1-in"><h1 class="h1-c">“こうなりたい”を、<br class="h1-br">起こす会社。</h1>
+<div class="h1-s"><p class="h1-sub">会社の「こうなりたい」も、<br class="h1-br">働く人の「こうなりたい」も。</p><p class="h1-alt">オルタナティブカンパニー</p></div>
+<img class="h1-logo" src="${A('logo.png')}" alt="メディアブレイン" width="320" height="55">
+<div class="h1-b"><a class="btn white" href="contact.html">お問い合わせ</a><a class="btn line-w" href="recruit.html">採用情報</a></div></div></div>
+<script>(()=>{const h=document.querySelector('.hero1');let s=0,p=0;try{s=localStorage.getItem('mb-hero');p=sessionStorage.getItem('mb-splash')}catch(e){}if(!h||s||matchMedia('(prefers-reduced-motion: reduce)').matches)return;try{localStorage.setItem('mb-hero','1')}catch(e){}const d=document.getElementById('splash')&&!p?2700:150;h.classList.add('pre');h.dataset.hold=d+10300;setTimeout(()=>h.classList.add('play'),d)})()</script>
 <a class="slide gp-s" href="service.html#k-sales" data-label="GROWTH PLUS+ ― 営業にAIを実装する仕組みで、企業の成長発展と社員のしあわせが両立する社会を実現する"><div class="wrap gp-in"><div class="gp-in-t"><img class="gl" src="${A('gp-logo-horizontal.png')}" alt="GROWTH PLUS+ AI MANAGEMENT PARTNER"><span class="gp-pill">「日本でいちばん大切にしたい会社」がつくった。</span><b class="t">営業にAIを実装する仕組みで<br>企業の成長発展と社員の<em>しあわせ</em>が<br>両立する社会を実現する</b><span class="en">GROW PEOPLE. GROW BUSINESS.</span><span class="go">サービスの詳細はこちら →</span></div><img class="ph" src="${A('gp-photo-hero.png')}" alt=""></div></a>
 <a class="slide" href="sites/book/index.html" data-label="『「人生」も「会社」も一度ぜんぶ失ったからズバ抜けて働きがいのある職場を作ってみた』発売"><img src="${A('hero2.webp')}" alt="書籍のご案内"></a>
 <a class="slide dark" href="company.html" data-label="仲間と共に、同じ方向へ。"><img src="${A('team-1200.jpg')}" alt="仲間と共に、同じ方向へ"><div class="cap"><span>OUR TEAM</span><b>仲間と共に、同じ方向へ。</b></div></a>

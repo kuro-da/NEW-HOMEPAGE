@@ -26,13 +26,13 @@ nav?.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remov
   const sl=document.querySelector('.slider');if(!sl)return;
   const slides=[...sl.querySelectorAll('.slide')],dots=[...document.querySelectorAll('.dots button')];
   let i=0,t;
-  const go=n=>{i=(n+slides.length)%slides.length;slides.forEach((s,k)=>s.classList.toggle('on',k===i));
-    dots.forEach((d,k)=>{d.classList.remove('on');void d.offsetWidth;d.classList.toggle('on',k===i)});
+  const go=(n,ms)=>{i=(n+slides.length)%slides.length;slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+    dots.forEach((d,k)=>{d.classList.remove('on');void d.offsetWidth;d.classList.toggle('on',k===i);d.style.setProperty('--dur',(ms||6000)+'ms')});
     document.getElementById('cap').textContent=slides[i].dataset.label;
-    clearTimeout(t);t=setTimeout(()=>go(i+1),6000)};
+    clearTimeout(t);t=setTimeout(()=>go(i+1),ms||6000)};
   dots.forEach((d,k)=>d.addEventListener('click',()=>go(k)));
   document.querySelector('.prev').onclick=()=>go(i-1);document.querySelector('.next').onclick=()=>go(i+1);
-  go(0);
+  go(0,slides[0].classList.contains('hero1')?+(slides[0].dataset.hold||9000):0);
 })();
 
 // reveal + counters
