@@ -214,7 +214,7 @@ const tail = (barHtml) => `${barHtml}\n${preselect}\n${footerPart}`;
 
 // --- 職種一覧（job_offer.html） ---
 const listBody = `<div class="job_recruit" id="job_offer">
-<div class="mv_box rb-mv-short" style="background-image:url(${IMG('opt/mv_jobinfo_6.jpg')})"><h1><small>RECRUITMENT</small>採用情報</h1></div>
+<div class="mv_box rb-mv-short" style="background-image:url(${IMG('opt/mv_job-offer.jpg')})"><h1><small>RECRUITMENT</small>採用情報</h1></div>
 
 <section class="rb-sec" id="jobs">
 <h2 class="rb-title"><span class="jp">募集中の職種</span><span class="en">OPEN POSITIONS</span></h2>
@@ -257,7 +257,7 @@ for (const j of JOBS) {
   const others = JOBS.filter((o) => o !== j);
   const applyHref = `job_offer.html?job=${j.slug}#entry`;
   const body = `<div class="job_recruit" id="job_offer">
-<div class="mv_box rb-mv-short" style="background-image:url(${IMG('opt/mv_jobinfo_6.jpg')})"><h1><small>JOB DESCRIPTION</small>${j.short}${j.sub ? `<br><small style="letter-spacing:.05em;margin:.6em 0 0">${j.sub}</small>` : ''}</h1></div>
+<div class="mv_box rb-mv-short" style="background-image:url(${IMG(`opt/mv_job-${j.slug}.jpg`)})"><h1><small>JOB DESCRIPTION</small>${j.short}${j.sub ? `<br><small style="letter-spacing:.05em;margin:.6em 0 0">${j.sub}</small>` : ''}</h1></div>
 <div class="rb-joblead"><p>${j.lead}</p></div>
 <section><div class="content_width">
 <h2 class="rb-h2">募集要項</h2>
