@@ -779,35 +779,44 @@ body:not(.e) :is(.card,.tile,.ncard).rv.in .im::after,body:not(.e) .im.rv.in::af
 .split>*,main form>*,main form label>*{min-width:0}
 main form :is(select,input,textarea){max-width:100%}
 @media (max-width:760px){main .btn{white-space:normal;text-align:center;justify-content:center}}
-/* ---------- top hero slide 1: new catch (animation only when .pre.play is set by inline script) ---------- */
+/* ---------- top hero slide 1: new catch (final state = default; animation only when .pre.play is set by inline script) ---------- */
 .slide.hero1{background:#e61f18}
 .slide.hero1::after{display:none}
-.hero1 .h1-in{position:absolute;left:25%;right:24.5%;top:22%;bottom:10%;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;gap:clamp(8px,1.1vw,18px)}
+.hero1 .h1-in,.hero1 .h1-mid{position:absolute;left:25%;right:24.5%;top:20%;bottom:8%;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff}
+.hero1 .h1-in{gap:clamp(6px,.9vw,16px)}
 .hero1 .h1-c{font-size:clamp(24px,3.05vw,56px);font-weight:900;line-height:1.35;letter-spacing:.02em;white-space:nowrap}
 .hero1 .h1-br{display:none}
-.hero1 .h1-s{display:grid;place-items:center}
-.hero1 .h1-s>p{grid-area:1/1}
-.hero1 .h1-sub{font-size:clamp(12px,1.3vw,23px);font-weight:700;line-height:1.6;opacity:0;visibility:hidden}
-.hero1 .h1-alt{font-size:clamp(14px,1.55vw,28px);font-weight:900;letter-spacing:.24em;line-height:1.4;padding-left:.24em}
-.slide.hero1 img.h1-logo{width:auto;height:clamp(22px,2.5vw,44px);object-fit:contain;transform:none;transition:none;filter:brightness(0) invert(1)}
+.hero1 .h1-sub{font-size:clamp(12px,1.3vw,23px);font-weight:700;line-height:1.6}
+.hero1 .h1-alt{font-size:clamp(14px,1.55vw,28px);font-weight:900;letter-spacing:.24em;line-height:1.4;padding-left:.24em;margin-top:clamp(2px,.5vw,8px)}
+.slide.hero1 img.h1-logo,.slide.hero1 .h1-mid img{width:auto;height:clamp(22px,2.5vw,44px);object-fit:contain;transform:none;transition:none;filter:brightness(0) invert(1)}
 .hero1 .h1-b{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:clamp(2px,.6vw,10px)}
 .hero1 .h1-b .btn{padding:clamp(10px,.9vw,15px) clamp(20px,2vw,32px);font-size:clamp(12px,1vw,15px)}
-.hero1.pre :is(.h1-c,.h1-alt,.h1-logo,.h1-b){opacity:0}
-.hero1.play .h1-c{animation:h1in .9s .1s cubic-bezier(.2,.7,.2,1) both}
-.hero1.play .h1-sub{animation:h1sub 2.3s 1.1s ease both}
-.hero1.play .h1-alt{animation:h1in .7s 3.4s ease both}
-.hero1.play .h1-logo{animation:h1in .7s 4.1s ease both}
-.hero1.play .h1-b{animation:h1in .6s 4.7s ease both}
-@keyframes h1in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes h1sub{0%{opacity:0;visibility:visible;transform:translateY(10px)}26%{opacity:1;transform:none}78%{opacity:1}99%{opacity:0;visibility:visible}100%{opacity:0;visibility:hidden}}
-@media (prefers-reduced-motion:reduce){.hero1 :is(.h1-c,.h1-alt,.h1-logo,.h1-b){opacity:1!important;animation:none!important}.hero1 .h1-sub{animation:none!important}}
+.hero1 .h1-mid{display:none;gap:clamp(12px,1.6vw,26px);pointer-events:none}
+.hero1 .h1-mid b{font-size:clamp(22px,2.9vw,52px);font-weight:900;letter-spacing:.22em;padding-left:.22em;line-height:1.3;white-space:nowrap}
+.slide.hero1 .h1-mid img{height:clamp(32px,3.6vw,64px)}
+.hero1.pre .h1-mid{display:flex;opacity:0;visibility:hidden}
+.hero1.pre :is(.h1-c,.h1-sub,.h1-alt,.h1-logo,.h1-b){opacity:0}
+/* timeline: catch 0.1s / sub 0.9s / both out 2.4s / centre 2.9-5.0s / all 5.0s / buttons 5.6s (end ~6.2s) */
+.hero1.play .h1-c{animation:h1c 5.7s .1s ease both}
+.hero1.play .h1-sub{animation:h1s 4.9s .8s ease both}
+.hero1.play .h1-mid{animation:h1m 2.2s 2.8s ease both}
+.hero1.play :is(.h1-alt,.h1-logo){animation:h1in .7s 5.1s ease both}
+.hero1.play .h1-b{animation:h1in .6s 5.6s ease both}
+@keyframes h1in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes h1c{0%{opacity:0;transform:translateY(14px)}14%{opacity:1;transform:none}40%{opacity:1}49%{opacity:0}88%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+@keyframes h1s{0%{opacity:0;transform:translateY(10px)}13%{opacity:1;transform:none}33%{opacity:1}43%{opacity:0}86%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+@keyframes h1m{0%{opacity:0;visibility:visible;transform:scale(.96)}25%{opacity:1;transform:none}80%{opacity:1}99%{opacity:0;visibility:visible}100%{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.hero1 :is(.h1-c,.h1-sub,.h1-alt,.h1-logo,.h1-b){opacity:1!important;animation:none!important}.hero1 .h1-mid{display:none!important}}
 @media (max-width:760px){
-  .hero1 .h1-in{left:16px;right:16px;top:24%;bottom:auto;justify-content:flex-start;gap:8px}
-  .hero1 .h1-c{font-size:min(7.6vw,34px);line-height:1.32;letter-spacing:0}
+  .hero1 .h1-in{left:16px;right:16px;top:23.5%;bottom:auto;justify-content:flex-start;gap:6px}
+  .hero1 .h1-mid{left:16px;right:16px;top:24%;bottom:38%}
+  .hero1 .h1-c{font-size:min(7.4vw,34px);line-height:1.3;letter-spacing:0}
   .hero1 .h1-br{display:inline}
-  .hero1 .h1-sub{font-size:min(3.6vw,16px);line-height:1.55}
-  .hero1 .h1-alt{font-size:min(4.4vw,19px);letter-spacing:.18em;padding-left:.18em}
-  .slide.hero1 img.h1-logo{height:min(6.2vw,28px)}
-  .hero1 .h1-b{gap:10px;margin-top:6px}
+  .hero1 .h1-sub{font-size:min(3.5vw,16px);line-height:1.5}
+  .hero1 .h1-alt{font-size:min(4.2vw,19px);letter-spacing:.18em;padding-left:.18em}
+  .slide.hero1 img.h1-logo{height:min(5.8vw,26px)}
+  .hero1 .h1-mid b{font-size:min(5.6vw,26px);letter-spacing:.12em;padding-left:.12em}
+  .slide.hero1 .h1-mid img{height:min(9vw,40px)}
+  .hero1 .h1-b{gap:10px;margin-top:4px}
   .hero1 .h1-b .btn{padding:10px 20px;font-size:13px}
 }
