@@ -64,9 +64,9 @@ const CTA = {
   people: ['簡易対策リストを請求する', 'docs'], office: ['現状の見える化・お見積り', 'quote'], ict: ['無料の環境診断を受ける', 'trial'], place: ['現地確認・ご提案を依頼する', 'consult'],
 };
 
-// OGP image per page (vision.html is left unchanged: needs approval)
+// OGP image per page (vision.html included: approved 2026-10-11)
 const ogKind = (f) => /^(recruit|entry)\.html$/.test(f) ? 'recruit' : /^(service|web)\.html$|^products\//.test(f) ? 'service' : /^works/.test(f) ? 'works' : /^(news|blog)/.test(f) ? 'news' : f === 'e1000.html' ? 'e1000' : 'default';
-const ogImg = (f) => f === 'vision.html' ? '<meta name="twitter:card" content="summary">' : `<meta property="og:image" content="${SITE}assets/og/og-${ogKind(f)}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">`;
+const ogImg = (f) => `<meta property="og:image" content="${SITE}assets/og/og-${ogKind(f)}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">`;
 
 const head = (title, desc, css = '', cls = '', file = '', noindex = false) => `<!doctype html>
 <html lang="ja"><head>
