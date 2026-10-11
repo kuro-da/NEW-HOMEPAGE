@@ -1158,7 +1158,7 @@ page('newsletter-service.html', '社内報制作｜企画から撮影・デザ�
 <section><div class="wrap">${sh('Photography', '写真撮影について')}
 <div class="nl-photo rv">
 <div><small>INCLUDED</small><b>撮影は毎号1回まで無料</b><span>拘束2時間まで</span></div>
-<div><small>OPTION</small><b>追加の撮影は1回10,000円</b><span>オプション</span></div>
+<div><small>OPTION</small><b>追加の撮影は1回10,000円(税別)</b><span>オプション</span></div>
 <div><small>FREE</small><b>写真をご提供いただく場合</b><span>追加料金はかかりません</span></div>
 </div></div></section>
 
