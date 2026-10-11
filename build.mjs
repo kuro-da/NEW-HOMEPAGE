@@ -10,6 +10,7 @@ import { products } from './data/products.mjs';
 import { blog } from './data/blog.mjs';
 import { solutions } from './data/solutions.mjs';
 import { jindo, JINDO_CATCH } from './data/jindo.mjs';
+import { nlIssues } from './data/newsletter.mjs';
 const OUT = dirname(fileURLToPath(import.meta.url));
 const TEL = '055-268-2960';
 const A = (f) => `assets/${f}`;
@@ -18,9 +19,9 @@ const NAV = [
   ['e1000.html', 'ENTRE 1000', []],
   ['vision.html', 'ビジョン', [['vision.html#philosophy', '経営理念'], ['vision.html#kokoroe', 'メディアブレインの心得'], ['vision.html#brand', 'ブランドビジョン'], ['company.html', '会社概要'], ['jindo.html', '人道（代表のブログ）']]],
   ['business.html', '事業案内', [['business-bp.html', 'ビジネスパートナー（OA卸）'], ['business-am.html', 'エリアマーケティング（直販）'], ['business-it.html', 'デジタルソリューション（ICT）'], ['business-food.html', '飲食事業部'], ['partner.html', 'ご販売店様へ（お取引のご案内）']]],
-  ['service.html', 'サービス', [['solutions.html', '課題から探す（課題解決）'], ['branding.html', 'ブランディング（インナー・アウター）'], ['service.html#k-newsletter', '社内報制作'], ['consulting.html', '代表によるコンサルティング'], ['service.html#k-sales', 'GROWTH PLUS+（営業にAIを）'], ['service.html#k-energy', '節電・アイグリーズ'], ['web.html', '売れるHP（ホームページ制作）'], ['service.html#k-people', 'カスハラ対策'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-ict', 'ICT・セキュリティ'], ['service.html#k-place', '場づくり']]],
+  ['service.html', 'サービス', [['solutions.html', '課題から探す（課題解決）'], ['branding.html', 'ブランディング（インナー・アウター）'], ['newsletter-service.html', '社内報制作'], ['consulting.html', '代表によるコンサルティング'], ['service.html#k-sales', 'GROWTH PLUS+（営業にAIを）'], ['service.html#k-energy', '節電・アイグリーズ'], ['web.html', '売れるHP（ホームページ制作）'], ['service.html#k-people', 'カスハラ対策'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-ict', 'ICT・セキュリティ'], ['service.html#k-place', '場づくり']]],
   ['works.html', '導入実績', []],
-  ['news.html', 'お知らせ', []],
+  ['news.html', 'お知らせ', [['news.html', 'お知らせ'], ['story/index.html', 'MB STORY（社内報・オウンドメディア）'], ['blog.html', 'ブログ']]],
   ['jindo.html', '人道', []],
   ['recruit.html', '採用情報', []],
 ];
@@ -86,7 +87,7 @@ const splash = `<div id="splash" aria-hidden="true"><div class="in"><img class="
 
 const header = (cur) => `<header><div class="wrap bar">
 <a href="index.html" class="logo" aria-label="株式会社メディアブレイン"><img src="${A('logo.png')}" alt="mediaBRAIN Grit For The Customer"></a>
-<nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'works.html' && cur.startsWith('works/')) || (h === 'service.html' && /^(products\/|solutions|inner-branding|branding|consulting)/.test(cur)) || (h === 'jindo.html' && cur.startsWith('jindo/')) ? ' class="on"' : ''}>${t}</a>${sub.length ? `<div class="sub">${sub.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>` : ''}</li>`).join('')}</ul></nav>
+<nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'works.html' && cur.startsWith('works/')) || (h === 'service.html' && /^(products\/|solutions|inner-branding|branding|consulting)/.test(cur)) || (h === 'jindo.html' && cur.startsWith('jindo/')) || (h === 'news.html' && cur.startsWith('story/')) ? ' class="on"' : ''}>${t}</a>${sub.length ? `<div class="sub">${sub.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>` : ''}</li>`).join('')}</ul></nav>
 <div class="hr"><a class="tel h" href="tel:${TEL}">${TEL}</a><a class="btn s line hd-rec" href="recruit.html">採用情報</a><a class="btn s" href="contact.html">お問い合わせ</a><button class="menu" id="menu" aria-label="メニュー" aria-controls="nav" aria-expanded="false">MENU</button></div></div></header><main>`;
 
 const cta = `<section class="cta-band"><div class="wrap">
@@ -101,8 +102,8 @@ const footer = `</main><footer><div class="wrap">
 <div class="sns">${[['Facebook', 'f'], ['X', 'X'], ['Instagram', 'ig'], ['YouTube', 'yt']].map(([n, s]) => `<a href="${SNS[n]}" target="_blank" rel="noopener" aria-label="${n}">${s}</a>`).join('')}</div></div>
 <div><h4>ABOUT</h4><ul><li><a href="e1000.html">アントレプレナーシップ1000</a></li><li><a href="vision.html">ビジョン</a></li><li><a href="jindo.html">人道（代表のブログ）</a></li><li><a href="company.html">会社概要</a></li><li><a href="recruit.html">採用情報</a></li></ul></div>
 <div><h4>BUSINESS</h4><ul><li><a href="business-bp.html">ビジネスパートナー</a></li><li><a href="business-am.html">エリアマーケティング</a></li><li><a href="business-it.html">デジタルソリューション</a></li><li><a href="business-food.html">飲食事業部</a></li><li><a href="partner.html">ご販売店様へ</a></li></ul></div>
-<div><h4>SERVICE</h4><ul><li><a href="service.html">取扱商品・サービス</a></li><li><a href="solutions.html">課題から探す</a></li><li><a href="branding.html">ブランディング（インナー・アウター）</a></li><li><a href="inner-branding.html">インナーブランディング</a></li><li><a href="consulting.html">代表によるコンサルティング</a></li><li><a href="web.html">売れるHP（ホームページ制作）</a></li><li><a href="works.html">導入実績</a></li></ul></div>
-<div><h4>INFORMATION</h4><ul><li><a href="news.html">お知らせ</a></li><li><a href="blog.html">ブログ</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="${PRIVACY}">個人情報の取扱いについて</a></li></ul></div></div>
+<div><h4>SERVICE</h4><ul><li><a href="service.html">取扱商品・サービス</a></li><li><a href="solutions.html">課題から探す</a></li><li><a href="branding.html">ブランディング（インナー・アウター）</a></li><li><a href="newsletter-service.html">社内報制作</a></li><li><a href="inner-branding.html">インナーブランディング</a></li><li><a href="consulting.html">代表によるコンサルティング</a></li><li><a href="web.html">売れるHP（ホームページ制作）</a></li><li><a href="works.html">導入実績</a></li></ul></div>
+<div><h4>INFORMATION</h4><ul><li><a href="news.html">お知らせ</a></li><li><a href="story/index.html">MB STORY（社内報）</a></li><li><a href="blog.html">ブログ</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="${PRIVACY}">個人情報の取扱いについて</a></li></ul></div></div>
 <div class="copy"><span>© Media Brain Inc. All rights reserved.</span><span>幸福の好循環スパイラル</span></div></div></footer>
 <nav class="dock" aria-label="お問い合わせ・採用"><a href="tel:${TEL}"><small>TEL</small>電話</a><a href="recruit.html"><small>RECRUIT</small>採用情報</a><a class="on" href="contact.html"><small>CONTACT</small>お問い合わせ</a></nav>
 <script src="app.js"></script></body></html>`;
@@ -484,7 +485,7 @@ const kotos = [
     pain: ['拠点や部署が分かれ、ほかの部署が何をしているか分からない', '社長の考えが、社員に届いているか分からない', '社内報をつくりたいが、手が回らない・続かない', '頑張っている社員を、きちんと紹介できていない'],
     trend: ['社内報は「読まれる」から「つながる」へ', 'テレワークや拠点の分散で、社員同士が顔を合わせる機会は減りました。社内報は、会社の考え方を伝え、社員同士をつなぐ手段として見直されています。スマホで読めるデジタル社内報なら、紙より手軽に続けられます。'],
     how: 'メディアブレインは、自社でデジタル社内報「MB STORY」を毎月発行しています。その経験をもとに、企画・原稿・デザインから印刷、デジタル（Web）での発行まで、続けられる社内報づくりをお手伝いします。理念を伝え、社員の声を届けるインナーブランディングの柱になります。',
-    first: 'まずは現状のご相談（MB STORYを見本にご説明します）', tags: ['社内報', 'デジタル社内報', 'インナーブランディング'], img: 'news/2025-08-newsletter-2.webp', page: [NEWSLETTER, '見本：MB STORYを見る'] },
+    first: 'まずは現状のご相談（MB STORYを見本にご説明します）', tags: ['社内報', 'デジタル社内報', 'インナーブランディング'], img: 'news/2025-08-newsletter-2.webp', page: ['newsletter-service.html', '社内報制作を詳しく見る'], page2: ['story/index.html', '見本：MB STORYを読む'] },
 ];
 
 page('service.html', 'サービス一覧｜営業支援AI・節電・HP・OA・ICT', 'GROWTH PLUS+（営業にAI）、節電、売れるHP、カスハラ対策、複合機・OA、ICTセキュリティなど、お客様の課題から選べる山梨のサービス。', phero('Service', 'お客様の「こうなりたい」から、つくる。', '私たちは「モノ」を売る会社ではありません。営業が育つ、固定費が減る、問い合わせが来る、人が辞めない。そんな「コト」を実現する会社です。商品は、そのための手段にすぎません。') + `
@@ -1133,6 +1134,89 @@ ${[['お客様が会うのは、広告ではなく社員だから', 'どれだ�
 <p class="lead rv" style="margin:-16px 0 32px">メディアブレインは、経営理念・8つの心得・ブランドビジョンを言葉とイラストで表し、毎月のデジタル社内報「MB STORY」で社員の声を発信してきました。その順番と経験を、お客様の会社に合わせてお届けします。</p>
 <div class="grid4">${[['inner-branding.html', 'インナーブランディング', '理念づくりから実装支援まで'], ['service.html#k-outer', 'アウターブランディング', 'ロゴ・会社案内・HP・動画・イベント'], ['service.html#k-newsletter', '社内報制作', '企画・原稿・デザイン・印刷・Web発行'], ['vision.html', 'メディアブレインの理念', '言葉とイラストで表した考え方']].map(([h, b, p]) => `<a href="${h}" class="bz-link rv"><b>${b}</b><span>${p}</span><i>VIEW</i></a>`).join('')}</div></div></section>
 <section><div class="wrap"><div class="post-cta" style="max-width:none"><p>どこから始めればよいか分からない、という段階からご相談いただけます（お電話 ${TEL}）。</p><a class="btn" href="contact.html?kind=consult&amp;topic=brand">ブランディングを相談する →</a><a class="btn line" href="contact.html?kind=consult&amp;topic=newsletter">社内報づくりを相談する</a></div></div></section>`);
+
+// ---------- newsletter-service.html（社内報制作サービス。2026-10-12 黒田さん指示。撮影の条件・料金は黒田さん提示のとおり） ----------
+page('newsletter-service.html', '社内報制作｜企画から撮影・デザイン・印刷・Web化まで', '毎月デジタル社内報「MB STORY」を発行するメディアブレインが、御社の社内報を企画から撮影・原稿・デザイン・印刷・Web化まで一緒につくります。準備期間2か月、撮影は1回まで無料（拘束2時間）。', `<div class="phero" data-en="Newsletter"><div class="wrap"><div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / 社内報制作</div><div class="en-l">IN-HOUSE NEWSLETTER</div><h1>社員の声が届き合う、<br>社内報をつくる。</h1><p class="lead">自社で毎月、社内報「MB STORY」を発行している私たちが、御社の社内報を企画から一緒につくります。紙でも、Webでも。</p></div></div>
+<section><div class="wrap split"><div class="im rv"><img src="${A('news/2025-08-newsletter-2.webp')}" alt="メディアブレインの社内報 MB STORY" loading="lazy"></div><div class="rv">
+<h4 class="nl-h4">こんなお悩みはありませんか</h4><ul class="pain">${['社内報をつくりたいが、専任の担当者がいない', '始めても、ネタ切れで続かない', 'つくっても、社員に読まれているか分からない', '紙とWeb、どちらがいいのか決められない', '社長の想いや、頑張っている社員の姿を届けたい'].map((t) => `<li>${t}</li>`).join('')}</ul></div></div></section>
+
+<section class="band"><div class="wrap">${sh('Why Media Brain', 'メディアブレインの社内報づくり')}
+<div class="quad" style="grid-template-columns:repeat(3,1fr)">${[['自社で毎月、発行しているから', '社内報「MB STORY」を自社で発行し続けています。ネタの集め方、取材の段取り、続けるための仕組みまで、実際にやってきたことをお伝えします。'], ['企画から印刷・Webまで、社内で', '企画・原稿・撮影・デザイン・印刷・Web化まで、社内のチームが一貫して手がけます。紙とWebで、印象がぶれません。'], ['インナーブランディングの柱として', '社内報を「読みもの」で終わらせず、理念を伝え、社員同士をつなぐ仕組みとして設計します。採用や社外への発信にもつなげられます。']].map(([b, p], i) => `<div class="rv"><b>0${i + 1}</b><h4>${b}</h4><p>${p}</p></div>`).join('')}</div></div></section>
+
+<section><div class="wrap">${sh('Paper & Web', '紙でも、Webでも')}
+<div class="br-vs">
+<div class="rv"><small>PAPER</small><h3>紙の社内報</h3><p>手に取ってじっくり読める、紙ならではのよさがあります。パソコンを使わない職場の方やご家族にも届き、手元に残ります。デザインから印刷まで承ります。</p></div>
+<div class="rv"><small>WEB</small><h3>Web社内報・デジタルブック</h3><p>スマホでいつでも読め、発行の手間と費用を抑えられます。どの記事が読まれているかが分かり、次の号の企画に生かせます。社外に公開して、採用や会社の発信に使うこともできます。</p></div>
+</div></div></section>
+
+<section class="soft"><div class="wrap">${sh('Flow', '進め方')}
+<h3 class="nl-ph rv"><span>準備期間</span>約2か月</h3>
+<ol class="ib-steps">${[['テーマ・方向性の設定', '社内報で何を伝えたいのか、誰に読んでほしいのかをお聞きし、社内報のテーマと方向性を決めます。'], ['記事の基本フレームづくり', '代表メッセージ、社員紹介、部署紹介など、毎号の定番コーナーと記事の型を一緒に考えます。'], ['年間スケジュールの確認', '会社の行事や季節の話題をふまえ、1年分の発行スケジュールと各号の特集の候補を決めます。']].map(([b, p], i) => `<li class="bz-link rv"><small style="font-family:var(--en);font-size:11px;letter-spacing:.2em;color:var(--red)">STEP ${String(i + 1).padStart(2, '0')}</small><b>${b}</b><span>${p}</span></li>`).join('')}</ol>
+<h3 class="nl-ph rv" style="margin-top:48px"><span>発行開始後</span>毎月</h3>
+<ol class="ib-steps">${[['毎月のフレームワークで制作', '決めたフレームに沿って、取材・撮影・原稿・デザインを進めます。'], ['発行（印刷・Web）', '紙・Web・デジタルブックなど、ご希望の形で発行します。'], ['来月号のすり合わせ', '毎月、次の号の内容と取材先・撮影の予定をすり合わせます。続けるうちに、社内から自然にネタが集まるようになります。']].map(([b, p], i) => `<li class="bz-link rv"><small style="font-family:var(--en);font-size:11px;letter-spacing:.2em;color:var(--red)">STEP ${String(i + 4).padStart(2, '0')}</small><b>${b}</b><span>${p}</span></li>`).join('')}</ol></div></section>
+
+<section><div class="wrap">${sh('Photography', '写真撮影について')}
+<div class="nl-photo rv">
+<div><small>INCLUDED</small><b>撮影のご依頼は1回まで無料</b><span>拘束2時間まで</span></div>
+<div><small>OPTION</small><b>追加の撮影は1回10,000円</b><span>オプション</span></div>
+<div><small>FREE</small><b>写真をご提供いただく場合</b><span>追加料金はかかりません</span></div>
+</div></div></section>
+
+<section class="soft"><div class="wrap">${sh('Example', '見本：メディアブレインの社内報')}
+<div class="grid4">${[['story/index.html', 'MB STORY（Web版）', '社内報の記事をWebで読めるオウンドメディア'], [NEWSLETTER, 'MB STORY（デジタルブック）', '紙面のまま、ページをめくって読む'], ['branding.html', 'なぜインナーから始めるのか', 'インナーとアウターのブランディング'], ['inner-branding.html', 'インナーブランディング', '理念づくりから実装支援まで']].map(([h, b, p]) => `<a href="${h}" class="bz-link rv"><b>${b}</b><span>${p}</span><i>VIEW</i></a>`).join('')}</div></div></section>
+<section><div class="wrap"><div class="post-cta" style="max-width:none"><p>まずは、つくりたい社内報のイメージをお聞かせください。MB STORYを見本にご説明します（お電話 ${TEL}）。</p><a class="btn" href="contact.html?kind=consult&amp;topic=newsletter">社内報づくりを相談する →</a><a class="btn line" href="story/index.html">MB STORYを読む</a></div></div></section>`);
+
+// ---------- story/（オウンドメディア「MB STORY」。社内報のWeb版＋人道＋コラム。2026-10-12 黒田さん指示。社内報データは data/newsletter.mjs） ----------
+{
+  const SA = (f) => `assets/story/${f}`;
+  const pimg = (id, n) => SA(`${id}-p${n}.jpg`);
+  const cimg = (id) => (existsSync(join(OUT, 'assets/story', `${id}-cover.jpg`)) ? SA(`${id}-cover.jpg`) : pimg(id, 1));
+  const idate = (id) => `${id.slice(0, 4)}-${id.slice(4, 6)}-01`;
+  // 本文がほとんど判読できない記事は載せない
+  const issues = nlIssues.map((is) => ({ ...is, articles: is.articles.filter((a) => !(a.body.includes('【判読不可】') && a.body.length < 400)) })).sort((a, b) => b.id.localeCompare(a.id));
+  const nlArts = issues.flatMap((is) => is.articles.map((a) => ({ ...a, issue: is, date: idate(is.id) })));
+  const feed = [
+    ...nlArts.map((a) => ({ g: '社内報', date: a.date, title: a.title, sub: `${a.issue.label}｜${a.cat}`, href: `story/${a.slug}.html`, img: pimg(a.issue.id, a.page || 1), lead: a.lead })),
+    ...jindo.filter((p) => !p.draft).map((p) => ({ g: '人道', date: p.date, title: p.title, sub: `人道｜${p.cat}`, href: `jindo/${p.slug}.html`, img: '', lead: plain(p) })),
+    ...blog.filter((p) => !p.draft).map((p) => ({ g: 'コラム', date: p.date, title: p.title, sub: `コラム｜${p.cat}`, href: `blog/${p.slug}.html`, img: p.thumb ? BA(p.thumb) : '', lead: plain(p) })),
+  ].sort((a, b) => b.date.localeCompare(a.date));
+  const scard = (x) => `<a href="${x.href}" class="st-card rv" data-c="${x.g}"><div class="im${x.img ? '' : ' tx'}">${x.img ? `<img src="${x.img}" alt="" loading="lazy">` : `<span>${x.g === '人道' ? '人道' : 'MB'}</span>`}</div><small>${esc(x.sub)}</small><h3>${esc(x.title)}</h3><p>${esc(x.lead || '')}</p></a>`;
+  const shead = (inner) => `<div class="st-hero"><div class="wrap">${inner}</div></div>`;
+  const latest = issues[0];
+  page('story/index.html', 'MB STORY｜メディアブレインのオウンドメディア', '社員の声、代表の考え、日々の取り組み。社内報「MB STORY」のWeb版と、代表のブログ「人道」、仕事に役立つコラムをまとめたメディアブレインのオウンドメディア。', shead(`<div class="crumb"><a href="index.html">HOME</a> / MB STORY</div><p class="st-logo">MB STORY</p><h1>人を大切にする会社の、<br>毎日の物語。</h1><p class="st-lead">社員の声、代表の考え、日々の取り組み。メディアブレインの社内報を、Webで読めるようにしました。社内に向けて書いた言葉を、そのまま社外にもお届けします。</p>`) + `
+<section><div class="wrap st-latest">
+<a class="st-cover rv" href="story/issue-${latest.id}.html"><img src="${cimg(latest.id)}" alt="MB STORY ${latest.label} 表紙" loading="lazy"></a>
+<div class="rv"><div class="en-l">LATEST ISSUE ／ 最新号</div><h2>${latest.label}${latest.theme ? `<span>${esc(latest.theme)}</span>` : ''}</h2>
+<ul class="st-toc">${latest.articles.map((a) => `<li><a href="story/${a.slug}.html"><small>${esc(a.cat)}</small>${esc(a.title)}</a></li>`).join('')}</ul>
+<a class="btn line" href="story/issue-${latest.id}.html">この号を読む →</a></div></div></section>
+<section class="soft"><div class="wrap">${sh('Stories', '記事一覧')}
+<div class="tabs">${['ALL', '社内報', '人道', 'コラム'].map((t, i) => `<button data-f="${t}"${i ? '' : ' class="on"'}>${t}</button>`).join('')}</div>
+<div class="st-grid">${feed.map(scard).join('')}</div></div></section>
+<section><div class="wrap">${sh('Back Numbers', 'バックナンバー')}
+<div class="st-back">${issues.map((is) => `<a class="rv" href="story/issue-${is.id}.html"><img src="${cimg(is.id)}" alt="MB STORY ${is.label} 表紙" loading="lazy"><b>${is.label}</b></a>`).join('')}</div>
+<p class="rv" style="margin-top:24px"><a class="btn line" href="${NEWSLETTER}">デジタルブック（紙面）で読む</a></p></div></section>
+<section class="soft"><div class="wrap"><div class="post-cta" style="max-width:none"><p>この社内報は、メディアブレインが自社でつくっています。御社の社内報づくりもお手伝いします。</p><a class="btn" href="newsletter-service.html">社内報制作サービスを見る →</a><a class="btn line" href="recruit.html">メディアブレインで働く</a></div></div></section>`, { cls: 'st' });
+  issues.forEach((is, i) => {
+    const pages = is.pages || [1, 2, 3, 4, 5, 6].filter((n) => existsSync(join(OUT, 'assets/story', `${is.id}-p${n}.jpg`)));
+    page(`story/issue-${is.id}.html`, `MB STORY ${is.label}｜社内報`, esc(`メディアブレインの社内報「MB STORY」${is.label}。${is.articles.map((a) => a.title).join('／')}`).slice(0, 120), shead(`<div class="crumb"><a href="index.html">HOME</a> / <a href="story/index.html">MB STORY</a> / ${is.label}</div><p class="st-logo">MB STORY</p><h1>${is.label}</h1>${is.theme ? `<p class="st-lead">${esc(is.theme)}</p>` : ''}`) + `
+<section><div class="wrap st-latest"><div class="st-cover rv"><img src="${cimg(is.id)}" alt="${is.label} 表紙" loading="lazy"></div>
+<div class="rv"><div class="en-l">CONTENTS ／ この号の記事</div><ul class="st-toc">${is.articles.map((a) => `<li><a href="story/${a.slug}.html"><small>${esc(a.cat)}</small>${esc(a.title)}<span>${esc(a.lead || '')}</span></a></li>`).join('')}</ul></div></div></section>
+<section class="soft"><div class="wrap">${sh('Pages', '紙面で読む')}<div class="st-pages">${pages.map((n) => `<a href="${pimg(is.id, n)}" target="_blank" rel="noopener" class="rv"><img src="${pimg(is.id, n)}" alt="${is.label} ${n}ページ" loading="lazy"><small>P.${n}</small></a>`).join('')}</div></div></section>
+<section><div class="wrap"><nav class="pnav" aria-label="前後の号">${issues[i + 1] ? `<a href="story/issue-${issues[i + 1].id}.html">← ${issues[i + 1].label}</a>` : '<span></span>'}<a href="story/index.html">MB STORY トップへ</a>${issues[i - 1] ? `<a href="story/issue-${issues[i - 1].id}.html">${issues[i - 1].label} →</a>` : '<span></span>'}</nav></div></section>`, { cls: 'st' });
+  });
+  nlArts.forEach((a) => {
+    const sib = a.issue.articles;
+    const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, datePublished: a.date, url: `${SITE}story/${a.slug}.html`, isPartOf: { '@type': 'PublicationIssue', name: `MB STORY ${a.issue.label}` }, publisher: { '@type': 'Organization', name: '株式会社メディアブレイン' } });
+    page(`story/${a.slug}.html`, `${a.title}｜MB STORY ${a.issue.label}`, esc(a.lead || a.title), shead(`<div class="crumb"><a href="index.html">HOME</a> / <a href="story/index.html">MB STORY</a> / <a href="story/issue-${a.issue.id}.html">${a.issue.label}</a></div><p class="st-logo">MB STORY</p><p class="st-cat">${a.issue.label}｜${esc(a.cat)}</p><h1 class="st-title">${esc(a.title)}</h1>${a.lead ? `<p class="st-lead">${esc(a.lead)}</p>` : ''}`) + `
+<section><div class="wrap st-art"><article class="post">
+${md(a.body)}
+</article>
+<aside class="st-side"><a href="${pimg(a.issue.id, a.page || 1)}" target="_blank" rel="noopener"><img src="${pimg(a.issue.id, a.page || 1)}" alt="${a.issue.label} 紙面" loading="lazy"></a><small>紙面で読む（${a.issue.label} P.${a.page || 1}）</small>
+<b>この号の記事</b><ul>${sib.map((s) => `<li>${s.slug === a.slug ? `<span>${esc(s.title)}</span>` : `<a href="story/${s.slug}.html">${esc(s.title)}</a>`}</li>`).join('')}</ul></aside></div>
+<div class="wrap"><div class="post-cta"><p>この社内報は、メディアブレインが自社でつくっています。御社の社内報づくりもお手伝いします。</p><a class="btn" href="newsletter-service.html">社内報制作サービスを見る →</a><a class="btn line" href="story/index.html">MB STORY トップへ</a></div></div>
+<script type="application/ld+json">${ld}</script></section>`, { cls: 'st' });
+  });
+}
 
 // ---------- jindo.html + jindo/<slug>.html（人道: 代表・黒田の考え方。データは data/jindo.mjs） ----------
 {
