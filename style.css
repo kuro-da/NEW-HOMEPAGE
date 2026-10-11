@@ -185,6 +185,7 @@ dl.co dt{font-weight:700;font-size:13px}
 .phero .en-l{font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.24em;color:var(--red)}
 .crumb{font-size:11px;color:var(--mute);margin-bottom:20px;letter-spacing:.06em}
 .crumb a:hover{color:var(--red)}
+@media (max-width:767px){.crumb a{display:inline-block;padding:12px 0;margin:-12px 0}.agree a{display:inline-block;padding:12px 0;margin:-12px 0}}
 .banner img{width:100%}
 
 /* ---------- form ---------- */
