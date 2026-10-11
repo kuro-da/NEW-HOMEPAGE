@@ -1135,13 +1135,31 @@ ${[['お客様が会うのは、広告ではなく社員だから', 'どれだ�
 <div class="grid4">${[['inner-branding.html', 'インナーブランディング', '理念づくりから実装支援まで'], ['service.html#k-outer', 'アウターブランディング', 'ロゴ・会社案内・HP・動画・イベント'], ['service.html#k-newsletter', '社内報制作', '企画・原稿・デザイン・印刷・Web発行'], ['vision.html', 'メディアブレインの理念', '言葉とイラストで表した考え方']].map(([h, b, p]) => `<a href="${h}" class="bz-link rv"><b>${b}</b><span>${p}</span><i>VIEW</i></a>`).join('')}</div></div></section>
 <section><div class="wrap"><div class="post-cta" style="max-width:none"><p>どこから始めればよいか分からない、という段階からご相談いただけます（お電話 ${TEL}）。</p><a class="btn" href="contact.html?kind=consult&amp;topic=brand">ブランディングを相談する →</a><a class="btn line" href="contact.html?kind=consult&amp;topic=newsletter">社内報づくりを相談する</a></div></div></section>`);
 
-// ---------- newsletter-service.html（社内報制作サービス。2026-10-12 黒田さん指示。撮影の条件・料金は黒田さん提示のとおり） ----------
-page('newsletter-service.html', '社内報制作｜企画から撮影・デザイン・印刷・Web化まで', '毎月デジタル社内報「MB STORY」を発行するメディアブレインが、御社の社内報を企画から撮影・原稿・デザイン・印刷・Web化まで一緒につくります。準備期間2か月、撮影は毎号1回まで無料（拘束2時間）。', `<div class="phero" data-en="Newsletter"><div class="wrap"><div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / 社内報制作</div><div class="en-l">IN-HOUSE NEWSLETTER</div><h1>社員の声が届き合う、<br>社内報をつくる。</h1><p class="lead">自社で毎月、社内報「MB STORY」を発行している私たちが、御社の社内報を企画から一緒につくります。紙でも、Webでも。</p></div></div>
+// ---------- newsletter-service.html（社内報制作サービス。2026-10-12 黒田さん指示。LIG のメディアサイト制作ページの構成を参考に作り直し。撮影の条件・料金は黒田さん提示のとおり。それ以外の金額はお見積り） ----------
+{
+const nsStep = (list, start) => `<ol class="ns-steps">${list.map(([b, p], i) => `<li class="rv"><i>${String(i + start).padStart(2, '0')}</i><div><b>${b}</b><span>${p}</span></div></li>`).join('')}</ol>`;
+const nsTelop = ['IN-HOUSE NEWSLETTER', 'PLANNING', 'INTERVIEW', 'PHOTOGRAPHY', 'WRITING', 'DESIGN', 'PRINT', 'WEB', 'DIGITAL BOOK'].map((t) => `<span>${t}</span>`).join('');
+page('newsletter-service.html', '社内報制作｜企画から撮影・デザイン・印刷・Web化まで', '毎月デジタル社内報「MB STORY」を発行するメディアブレインが、御社の社内報を企画から取材・撮影・原稿・デザイン・印刷・Web化まで一緒につくります。準備期間約2か月、撮影は毎号1回まで無料（拘束2時間まで）。', `<section class="ns-fv"><div class="ns-fv-bg" aria-hidden="true">${['202608-p1', '202606-p1', '202605-p1', '202604-p1', '202603-p1'].map((f) => `<img src="${A(`story/${f}.jpg`)}" alt="">`).join('')}</div>
+<div class="wrap"><div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / 社内報制作</div>
+<div class="ns-fv-in"><div class="en-l">IN-HOUSE NEWSLETTER</div><h1>社員の声が届き合う、<br>社内報をつくる。</h1>
+<p class="ns-sub">企画・取材・撮影・デザイン・印刷・Web化まで、まとめてお任せください。</p>
+<p class="ns-lead">自社で毎月、社内報「MB STORY」を発行している私たちが、御社の社内報を企画から一緒につくります。紙でも、Webでも。</p>
+<div class="ns-btns"><a class="btn" href="contact.html?kind=consult&amp;topic=newsletter">まずは相談する →</a><a class="btn line" href="story/index.html">MB STORYを読む</a></div></div></div></section>
+
 <section><div class="wrap split"><div class="im rv"><img src="${A('news/2025-08-newsletter-2.webp')}" alt="メディアブレインの社内報 MB STORY" loading="lazy"></div><div class="rv">
 <h4 class="nl-h4">こんなお悩みはありませんか</h4><ul class="pain">${['社内報をつくりたいが、専任の担当者がいない', '始めても、ネタ切れで続かない', 'つくっても、社員に読まれているか分からない', '紙とWeb、どちらがいいのか決められない', '社長の想いや、頑張っている社員の姿を届けたい'].map((t) => `<li>${t}</li>`).join('')}</ul></div></div></section>
 
-<section class="band"><div class="wrap">${sh('Why Media Brain', 'メディアブレインの社内報づくり')}
-<div class="quad" style="grid-template-columns:repeat(3,1fr)">${[['自社で毎月、発行しているから', '社内報「MB STORY」を自社で発行し続けています。ネタの集め方、取材の段取り、続けるための仕組みまで、実際にやってきたことをお伝えします。'], ['企画から印刷・Webまで、社内で', '企画・原稿・撮影・デザイン・印刷・Web化まで、社内のチームが一貫して手がけます。紙とWebで、印象がぶれません。'], ['インナーブランディングの柱として', '社内報を「読みもの」で終わらせず、理念を伝え、社員同士をつなぐ仕組みとして設計します。採用や社外への発信にもつなげられます。']].map(([b, p], i) => `<div class="rv"><b>0${i + 1}</b><h4>${b}</h4><p>${p}</p></div>`).join('')}</div></div></section>
+<section class="soft"><div class="wrap">${sh('Works', '制作事例：メディアブレインの社内報')}
+<p class="ns-note rv">私たちが自社で毎月発行している社内報「MB STORY」です。紙の社内報を、Webで読めるオウンドメディアとデジタルブックでも公開しています。</p>
+<div class="ns-works">
+<a class="ns-card rv" href="story/index.html"><div class="ns-shot"><div class="ns-bar"><i></i><i></i><i></i><span>MB STORY</span></div><div class="ns-web">${['202608-p1-1', '202608-p2-1', '202608-p3-1', '202608-p4-1', '202608-p2-2', '202608-p5-1'].map((f) => `<img src="${A(`story/crop/${f}.jpg`)}" alt="" loading="lazy">`).join('')}</div></div><small>WEB</small><b>MB STORY（Web版）</b><span>社内報の記事を、スマホやパソコンで読めるオウンドメディアにしました。</span><em>サイトを見る →</em></a>
+<a class="ns-card rv" href="${NEWSLETTER}"><div class="ns-shot"><div class="ns-bar"><i></i><i></i><i></i><span>DIGITAL BOOK</span></div><div class="ns-book"><img src="${A('story/202608-p1.jpg')}" alt="" loading="lazy"><img src="${A('story/202608-p2.jpg')}" alt="" loading="lazy"></div></div><small>DIGITAL BOOK</small><b>MB STORY（デジタルブック）</b><span>紙面のまま、ページをめくって読めます。</span><em>デジタルブックを見る →</em></a>
+</div></div></section>
+
+<section><div class="wrap">${sh('Strength', 'メディアブレインの社内報づくり 3つの強み')}
+<div class="ns-str">${[['自社で毎月、発行しているから', '社内報「MB STORY」を自社で発行し続けています。ネタの集め方、取材の段取り、続けるための仕組みまで、実際にやってきたことをお伝えします。'], ['企画から印刷・Webまで、社内で', '企画・取材・撮影・原稿・デザイン・印刷・Web化まで、社内のチームが一貫して手がけます。紙とWebで、印象がぶれません。'], ['インナーブランディングの柱として', '社内報を「読みもの」で終わらせず、理念を伝え、社員同士をつなぐ仕組みとして設計します。採用や社外への発信にもつなげられます。']].map(([b, p], i) => `<div class="rv"><i>0${i + 1}</i><h3>${b}</h3><p>${p}</p></div>`).join('')}</div></div></section>
+
+<div class="ns-telop" aria-hidden="true"><div>${nsTelop}${nsTelop}</div></div>
 
 <section><div class="wrap">${sh('Paper & Web', '紙でも、Webでも')}
 <div class="br-vs">
@@ -1149,22 +1167,24 @@ page('newsletter-service.html', '社内報制作｜企画から撮影・デザ�
 <div class="rv"><small>WEB</small><h3>Web社内報・デジタルブック</h3><p>スマホでいつでも読め、発行の手間と費用を抑えられます。どの記事が読まれているかが分かり、次の号の企画に生かせます。社外に公開して、採用や会社の発信に使うこともできます。</p></div>
 </div></div></section>
 
-<section class="soft"><div class="wrap">${sh('Flow', '進め方')}
-<h3 class="nl-ph rv"><span>準備期間</span>約2か月</h3>
-<ol class="ib-steps">${[['テーマ・方向性の設定', '社内報で何を伝えたいのか、誰に読んでほしいのかをお聞きし、社内報のテーマと方向性を決めます。'], ['記事の基本フレームづくり', '代表メッセージ、社員紹介、部署紹介など、毎号の定番コーナーと記事の型を一緒に考えます。'], ['年間スケジュールの確認', '会社の行事や季節の話題をふまえ、1年分の発行スケジュールと各号の特集の候補を決めます。']].map(([b, p], i) => `<li class="bz-link rv"><small style="font-family:var(--en);font-size:11px;letter-spacing:.2em;color:var(--red)">STEP ${String(i + 1).padStart(2, '0')}</small><b>${b}</b><span>${p}</span></li>`).join('')}</ol>
-<h3 class="nl-ph rv" style="margin-top:48px"><span>発行開始後</span>毎月</h3>
-<ol class="ib-steps">${[['毎月のフレームワークで制作', '決めたフレームに沿って、取材・撮影・原稿・デザインを進めます。'], ['発行（印刷・Web）', '紙・Web・デジタルブックなど、ご希望の形で発行します。'], ['来月号のすり合わせ', '毎月、次の号の内容と取材先・撮影の予定をすり合わせます。続けるうちに、社内から自然にネタが集まるようになります。']].map(([b, p], i) => `<li class="bz-link rv"><small style="font-family:var(--en);font-size:11px;letter-spacing:.2em;color:var(--red)">STEP ${String(i + 4).padStart(2, '0')}</small><b>${b}</b><span>${p}</span></li>`).join('')}</ol></div></section>
-
-<section><div class="wrap">${sh('Photography', '写真撮影について')}
+<section class="soft"><div class="wrap">${sh('Price', '料金・プラン')}
+<p class="ns-note rv">ページ数・発行の頻度・部数・紙かWebかによって変わるため、内容をお聞きしてお見積りします。撮影の条件は次のとおりです。</p>
 <div class="nl-photo rv">
 <div><small>INCLUDED</small><b>撮影は毎号1回まで無料</b><span>拘束2時間まで</span></div>
 <div><small>OPTION</small><b>追加の撮影は1回10,000円(税別)</b><span>オプション</span></div>
 <div><small>FREE</small><b>写真をご提供いただく場合</b><span>追加料金はかかりません</span></div>
-</div></div></section>
+</div>
+<dl class="ns-price rv">${[['企画・記事の基本フレームづくり', 'お見積り'], ['取材・原稿', 'お見積り'], ['写真撮影', '毎号1回まで無料（拘束2時間まで）／追加1回10,000円(税別)'], ['デザイン', 'お見積り'], ['印刷', 'お見積り'], ['Web化・デジタルブック', 'お見積り']].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div></section>
 
-<section class="soft"><div class="wrap">${sh('Example', '見本：メディアブレインの社内報')}
-<div class="grid4">${[['story/index.html', 'MB STORY（Web版）', '社内報の記事をWebで読めるオウンドメディア'], [NEWSLETTER, 'MB STORY（デジタルブック）', '紙面のまま、ページをめくって読む'], ['branding.html', 'なぜインナーから始めるのか', 'インナーとアウターのブランディング'], ['inner-branding.html', 'インナーブランディング', '理念づくりから実装支援まで']].map(([h, b, p]) => `<a href="${h}" class="bz-link rv"><b>${b}</b><span>${p}</span><i>VIEW</i></a>`).join('')}</div></div></section>
-<section><div class="wrap"><div class="post-cta" style="max-width:none"><p>まずは、つくりたい社内報のイメージをお聞かせください。MB STORYを見本にご説明します（お電話 ${TEL}）。</p><a class="btn" href="contact.html?kind=consult&amp;topic=newsletter">社内報づくりを相談する →</a><a class="btn line" href="story/index.html">MB STORYを読む</a></div></div></section>`);
+<section><div class="wrap">${sh('Flow', 'サービスの流れ')}
+<h3 class="nl-ph rv"><span>準備期間</span>約2か月</h3>
+${nsStep([['テーマ・方向性の設定', '社内報で何を伝えたいのか、誰に読んでほしいのかをお聞きし、社内報のテーマと方向性を決めます。'], ['記事の基本フレームづくり', '代表メッセージ、社員紹介、部署紹介など、毎号の定番コーナーと記事の型を一緒に考えます。'], ['年間スケジュールの確認', '会社の行事や季節の話題をふまえ、1年分の発行スケジュールと各号の特集の候補を決めます。']], 1)}
+<h3 class="nl-ph rv" style="margin-top:48px"><span>発行開始後</span>毎月</h3>
+${nsStep([['フレームワークで制作', '決めたフレームに沿って、取材・撮影・原稿・デザインを進めます。'], ['発行（印刷・Web）', '紙・Web・デジタルブックなど、ご希望の形で発行します。'], ['来月号のすり合わせ', '毎月、次の号の内容と取材先・撮影の予定をすり合わせます。続けるうちに、社内から自然にネタが集まるようになります。']], 4)}</div></section>
+
+<section class="ns-cta"><div class="wrap"><div class="en-l">CONTACT</div><h2>まずは、つくりたい社内報の<br>イメージをお聞かせください。</h2><p>MB STORYを見本にご説明します。どこから始めればよいか分からない段階からご相談いただけます（お電話 ${TEL}）。</p><div class="ns-btns"><a class="btn white" href="contact.html?kind=consult&amp;topic=newsletter">社内報づくりを相談する →</a><a class="btn line-w" href="story/index.html">MB STORYを読む</a></div>
+<div class="ns-rel">${[['branding.html', 'なぜインナーから始めるのか'], ['inner-branding.html', 'インナーブランディング'], [NEWSLETTER, 'MB STORY（デジタルブック）']].map(([h, b]) => `<a href="${h}">${b} →</a>`).join('')}</div></div></section>`, { noCta: true });
+}
 
 // ---------- story/（オウンドメディア「MB STORY」。コーポレートの共通ヘッダー・フッターを使わない単独メディア。2026-10-12 黒田さん指示） ----------
 // 社内報データは data/newsletter.mjs。写真は紙面から切り抜いた assets/story/crop/<号>-p<ページ>-<連番>.jpg（記事の page と対応）。
