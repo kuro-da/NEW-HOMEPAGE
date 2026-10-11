@@ -1136,7 +1136,7 @@ ${[['お客様が会うのは、広告ではなく社員だから', 'どれだ�
 <section><div class="wrap"><div class="post-cta" style="max-width:none"><p>どこから始めればよいか分からない、という段階からご相談いただけます（お電話 ${TEL}）。</p><a class="btn" href="contact.html?kind=consult&amp;topic=brand">ブランディングを相談する →</a><a class="btn line" href="contact.html?kind=consult&amp;topic=newsletter">社内報づくりを相談する</a></div></div></section>`);
 
 // ---------- newsletter-service.html（社内報制作サービス。2026-10-12 黒田さん指示。撮影の条件・料金は黒田さん提示のとおり） ----------
-page('newsletter-service.html', '社内報制作｜企画から撮影・デザイン・印刷・Web化まで', '毎月デジタル社内報「MB STORY」を発行するメディアブレインが、御社の社内報を企画から撮影・原稿・デザイン・印刷・Web化まで一緒につくります。準備期間2か月、撮影は1回まで無料（拘束2時間）。', `<div class="phero" data-en="Newsletter"><div class="wrap"><div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / 社内報制作</div><div class="en-l">IN-HOUSE NEWSLETTER</div><h1>社員の声が届き合う、<br>社内報をつくる。</h1><p class="lead">自社で毎月、社内報「MB STORY」を発行している私たちが、御社の社内報を企画から一緒につくります。紙でも、Webでも。</p></div></div>
+page('newsletter-service.html', '社内報制作｜企画から撮影・デザイン・印刷・Web化まで', '毎月デジタル社内報「MB STORY」を発行するメディアブレインが、御社の社内報を企画から撮影・原稿・デザイン・印刷・Web化まで一緒につくります。準備期間2か月、撮影は毎号1回まで無料（拘束2時間）。', `<div class="phero" data-en="Newsletter"><div class="wrap"><div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / 社内報制作</div><div class="en-l">IN-HOUSE NEWSLETTER</div><h1>社員の声が届き合う、<br>社内報をつくる。</h1><p class="lead">自社で毎月、社内報「MB STORY」を発行している私たちが、御社の社内報を企画から一緒につくります。紙でも、Webでも。</p></div></div>
 <section><div class="wrap split"><div class="im rv"><img src="${A('news/2025-08-newsletter-2.webp')}" alt="メディアブレインの社内報 MB STORY" loading="lazy"></div><div class="rv">
 <h4 class="nl-h4">こんなお悩みはありませんか</h4><ul class="pain">${['社内報をつくりたいが、専任の担当者がいない', '始めても、ネタ切れで続かない', 'つくっても、社員に読まれているか分からない', '紙とWeb、どちらがいいのか決められない', '社長の想いや、頑張っている社員の姿を届けたい'].map((t) => `<li>${t}</li>`).join('')}</ul></div></div></section>
 
@@ -1157,7 +1157,7 @@ page('newsletter-service.html', '社内報制作｜企画から撮影・デザ�
 
 <section><div class="wrap">${sh('Photography', '写真撮影について')}
 <div class="nl-photo rv">
-<div><small>INCLUDED</small><b>撮影のご依頼は1回まで無料</b><span>拘束2時間まで</span></div>
+<div><small>INCLUDED</small><b>撮影は毎号1回まで無料</b><span>拘束2時間まで</span></div>
 <div><small>OPTION</small><b>追加の撮影は1回10,000円</b><span>オプション</span></div>
 <div><small>FREE</small><b>写真をご提供いただく場合</b><span>追加料金はかかりません</span></div>
 </div></div></section>
