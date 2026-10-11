@@ -64,12 +64,16 @@ const CTA = {
   people: ['簡易対策リストを請求する', 'docs'], office: ['現状の見える化・お見積り', 'quote'], ict: ['無料の環境診断を受ける', 'trial'], place: ['現地確認・ご提案を依頼する', 'consult'],
 };
 
+// OGP image per page (vision.html is left unchanged: needs approval)
+const ogKind = (f) => /^(recruit|entry)\.html$/.test(f) ? 'recruit' : /^(service|web)\.html$|^products\//.test(f) ? 'service' : /^works/.test(f) ? 'works' : /^(news|blog)/.test(f) ? 'news' : f === 'e1000.html' ? 'e1000' : 'default';
+const ogImg = (f) => f === 'vision.html' ? '<meta name="twitter:card" content="summary">' : `<meta property="og:image" content="${SITE}assets/og/og-${ogKind(f)}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">`;
+
 const head = (title, desc, css = '', cls = '', file = '', noindex = false) => `<!doctype html>
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${desc}">${noindex ? '<meta name="robots" content="noindex,nofollow">' : `
 <link rel="canonical" href="${file === 'index.html' ? SITE : SITE + file}">`}
-<meta property="og:type" content="website"><meta property="og:site_name" content="株式会社メディアブレイン"><meta property="og:locale" content="ja_JP"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${file === 'index.html' ? SITE : SITE + file}"><meta name="twitter:card" content="summary">${file === 'index.html' || file === 'company.html' ? `
+<meta property="og:type" content="website"><meta property="og:site_name" content="株式会社メディアブレイン"><meta property="og:locale" content="ja_JP"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${file === 'index.html' ? SITE : SITE + file}">${ogImg(file)}${file === 'index.html' || file === 'company.html' ? `
 <script type="application/ld+json">${ORG}</script>` : ''}${file === 'index.html' ? `<script type="application/ld+json">${WEBSITE}</script>` : ''}${noindex ? '' : crumbLd(file, title)}
 <link rel="icon" href="${A('icon-mb.png')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
