@@ -1186,6 +1186,7 @@ ${nsStep([['フレームワークで制作', '決めたフレームに沿って�
 }
 
 // ---------- story/（オウンドメディア「MB STORY」。コーポレートの共通ヘッダー・フッターを使わない単独メディア。2026-10-12 黒田さん指示） ----------
+let STORY_CORNERS = []; // story ブロックで代入（コーナー定義。HP側の露出でも使う）
 // 社内報データは data/newsletter.mjs。写真は紙面から切り抜いた assets/story/crop/<号>-p<ページ>-<連番>.jpg（記事の page と対応）。
 {
   const SA = (f) => `assets/story/${f}`;
@@ -1206,10 +1207,22 @@ ${nsStep([['フレームワークで制作', '決めたフレームに沿って�
   const catOf = (c) => cats.find((x) => x.name === c);
   const latest = issues[0];
 
+  // ---- コーナー（5つ。記事URLは変えない。items 0件のコーナーは出さない） ----
+  const YAMA = ['202608-budou-season', '202608-kitchencar-hanabi', '202602-kitchencar-toukaichi', '202605-agriyell', '202511-kiwi', '202512-marimo-cafe', '202603-senyo-yoru', '202602-marimo-tv'];
+  const artItem = (a) => ({ href: `story/${a.slug}.html`, title: a.title, eye: a.eye, label: `${a.cat}　${a.issue.label}`, lead: a.lead || '' });
+  const CORNERS = [
+    { key: 'people', name: 'はたらく人', en: 'PEOPLE', desc: '一緒に働く仲間や、受賞の報告をご紹介します。', items: nlArts.filter((a) => ['社員紹介', '受賞報告'].includes(a.cat)).map(artItem) },
+    { key: 'newsletter', name: '社内報', en: 'NEWSLETTER', desc: '毎月発行している社内報「MB STORY」の各号です。', items: issues.map((is) => ({ href: `story/issue-${is.id}.html`, title: is.theme || `MB STORY ${is.label}`, eye: cimg(is.id), label: is.label, lead: '' })) },
+    { key: 'tips', name: 'お役立ち', en: 'TIPS', desc: 'ホームページやITの困りごとに役立つ話をまとめています。', items: blog.filter((p) => !p.draft).map((p) => ({ href: `blog/${p.slug}.html`, title: p.title, eye: p.thumb ? BA(p.thumb) : A('logo.png'), label: p.cat, lead: '' })) },
+    { key: 'customers', name: 'お客様の挑戦', en: 'CUSTOMERS', desc: 'メディアブレインがお手伝いした、お客様の取り組みをご紹介します。', items: cases.map((c) => ({ href: `works/${c.slug}.html`, title: c.name, eye: WK(c.imgs[0]), label: c.chips[0] || '', lead: c.summary })) },
+    { key: 'yamanashi', name: '山梨で働く・暮らす', en: 'YAMANASHI', desc: '山梨の旬や地域のイベント、地元での取り組みをお届けします。', items: nlArts.filter((a) => YAMA.includes(a.slug)).map(artItem) },
+  ].filter((c) => c.items.length);
+  STORY_CORNERS = CORNERS;
+
   // 単独メディアの枠（ヘッダー・フッター）。コーポレートサイトへのリンクは控えめに残す
   const sxHead = (cur) => `<div class="sx-hd"><div class="sx-in">
 <a class="sx-logo" href="story/index.html" aria-label="MB STORY トップ"><b>MB</b><span>STORY</span></a>
-<nav class="sx-nav" aria-label="MB STORY"><a href="story/index.html"${cur === 'top' ? ' class="on"' : ''}>TOP</a>${cats.slice(0, 5).map((c) => `<a href="story/category-${c.slug}.html"${cur === c.slug ? ' class="on"' : ''}>${esc(c.name)}</a>`).join('')}<a href="story/index.html#backnumber"${cur === 'back' ? ' class="on"' : ''}>バックナンバー</a></nav>
+<nav class="sx-nav" aria-label="MB STORY"><a href="story/index.html"${cur === 'top' ? ' class="on"' : ''}>TOP</a>${CORNERS.map((c) => `<a href="story/corner-${c.key}.html"${cur === 'corner-' + c.key ? ' class="on"' : ''}>${esc(c.name)}</a>`).join('')}<a href="story/index.html#backnumber"${cur === 'back' ? ' class="on"' : ''}>バックナンバー</a></nav>
 <a class="sx-corp" href="index.html">メディアブレイン公式サイト ↗</a></div></div>`;
   const sxFoot = `<div class="sx-svc"><div class="sx-in"><p>この社内報は、メディアブレインが自社でつくっています。御社の社内報づくりもお手伝いします。</p><a href="newsletter-service.html">社内報制作サービスを見る →</a><a href="recruit.html">メディアブレインで働く →</a></div></div>
 <div class="sx-ft"><div class="sx-in">
@@ -1236,9 +1249,17 @@ ${nsStep([['フレームワークで制作', '決めたフレームに沿って�
 <div class="sx-fv"><div class="sx-fv-grid" aria-hidden="true">${mixed.map((s, i) => `<i style="animation-delay:${(i % 8) * 0.12}s"><img src="${s}" alt=""></i>`).join('')}</div>
 <div class="sx-fv-c"><p class="sx-fv-en">IN-HOUSE NEWSLETTER OF MEDIA BRAIN</p><h1 class="sx-fv-logo"><b>MB</b><span>STORY</span></h1><p class="sx-fv-catch">人を大切にする会社の、<br>毎日の物語。</p><p class="sx-fv-lead">社員の声、代表の考え、日々の取り組み。メディアブレインの社内報を、Webで読めるようにしました。</p><a class="sx-btn" href="story/issue-${latest.id}.html">最新号 ${latest.label} を読む</a></div></div>
 <div class="sx-mq" aria-label="最新の記事"><div class="sx-mq-t">${titles}${titles.replace(/<a /g, '<a tabindex="-1" aria-hidden="true" ')}</div></div>
+${sec('CORNER', 'コーナーから読む', `<div class="sx-cats sx-cors">${CORNERS.map((c) => `<a href="story/corner-${c.key}.html"><img src="${c.items[0].eye}" alt="" loading="lazy"><span><small>${c.en}</small><b>${esc(c.name)}</b><em>${c.items.length}本</em></span></a>`).join('')}</div><p class="sx-more"><a href="jindo.html">代表のことば　人道 →</a></p>`)}
 ${sec('CATEGORY', 'カテゴリから読む', `<div class="sx-cats">${cats.map((c) => `<a href="story/category-${c.slug}.html"><img src="${c.arts[0].eye}" alt="" loading="lazy"><span><small>${c.en}</small><b>${esc(c.name)}</b><em>${c.arts.length}本</em></span></a>`).join('')}</div>`)}
 ${sec('LATEST', '最新の記事', `<div class="sx-grid">${nlArts.slice(0, 13).map((a, i) => card(a, i === 0)).join('')}</div>`)}
 ${sec('BACK NUMBER', 'バックナンバー', `<div class="sx-back">${issues.map((is) => `<a href="story/issue-${is.id}.html"><img src="${cimg(is.id)}" alt="MB STORY ${is.label} 表紙" loading="lazy"><b>${is.label}</b>${is.theme ? `<small>${esc(is.theme)}</small>` : ''}</a>`).join('')}</div><p class="sx-more"><a href="${NEWSLETTER}">デジタルブック（紙面）で読む →</a></p>`, 'backnumber')}`);
+
+  // ---- コーナー一覧 ----
+  const ccard = (it) => `<a class="sx-card" href="${it.href}"><div class="im"><img src="${it.eye}" alt="" loading="lazy"></div><div class="tx"><small><b>${esc(it.label)}</b></small><h3>${esc(it.title)}</h3>${it.lead ? `<p>${esc(it.lead)}</p>` : ''}</div></a>`;
+  CORNERS.forEach((c) => spage(`story/corner-${c.key}.html`, `${c.name}｜MB STORY`, esc(`メディアブレインの社内報「MB STORY」の「${c.name}」。${c.desc}`), 'corner-' + c.key, `
+<div class="sx-ph"><div class="sx-in"><p class="sx-crumb"><a href="story/index.html">MB STORY</a> / ${esc(c.name)}</p><p class="sx-ph-en">${c.en}</p><h1>${esc(c.name)}</h1><p>${esc(c.desc)}</p></div></div>
+<section class="sx-sec"><div class="sx-in"><div class="sx-grid">${c.items.map(ccard).join('')}</div>
+<div class="sx-chips">${CORNERS.map((x) => `<a href="story/corner-${x.key}.html"${x === c ? ' class="on"' : ''}>${esc(x.name)}</a>`).join('')}</div></div></section>`));
 
   // ---- カテゴリ ----
   cats.forEach((c) => spage(`story/category-${c.slug}.html`, `${c.name}｜MB STORY`, esc(`メディアブレインの社内報「MB STORY」の「${c.name}」の記事一覧。`), c.slug, `

@@ -1172,3 +1172,6 @@ body.sx{background:#fff}
 .ns-cta p{max-width:640px}
 .ns-rel{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px;font-size:14px}.ns-rel a{color:#fff;opacity:.85;border-bottom:1px solid rgba(255,255,255,.5)}
 @media (max-width:900px){.ns-works,.ns-str,.ns-steps{grid-template-columns:1fr}.ns-price>div{grid-template-columns:1fr;gap:2px}.ns-fv-bg{opacity:.1}.ns-fv::before{background:linear-gradient(90deg,#fff 10%,rgba(255,255,255,.55))}}
+
+.sx-cors{grid-template-columns:repeat(5,1fr)}.sx-cors b{font-size:clamp(14px,1.4vw,18px)}
+@media (max-width:900px){.sx-cors{grid-template-columns:repeat(2,1fr)}}
