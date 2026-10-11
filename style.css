@@ -898,3 +898,19 @@ main form :is(select,input,textarea){max-width:100%}
   .bk-pain,.bk-learn,.bk-who{grid-template-columns:1fr}.bk-au img{width:220px}
 }
 .ib-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;list-style:none;padding:0}@media (max-width:900px){.ib-steps{grid-template-columns:1fr 1fr}}@media (max-width:520px){.ib-steps{grid-template-columns:1fr}}
+/* 人道 (jindo): dark hero with a staff photo behind */
+.jd-hero{background:#0a0a0b center/cover no-repeat;color:#fff;padding:calc(var(--hd) + clamp(56px,9vw,120px)) 0 clamp(56px,8vw,104px)}
+.jd-hero .crumb,.jd-hero .crumb a{color:rgba(255,255,255,.7)}
+.jd-hero .en-l{font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.24em;color:var(--red);margin-top:20px}
+.jd-catch{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(40px,7vw,96px);line-height:1.2;letter-spacing:.04em;margin:18px 0 24px}
+.jd-title{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(26px,4vw,48px);line-height:1.45;margin:14px 0 18px}
+.jd-lead{max-width:640px;line-height:2;color:rgba(255,255,255,.88)}
+.jd-by{margin-top:24px;font-size:13px;letter-spacing:.08em;color:rgba(255,255,255,.7)}
+.jd-hero .bmeta,.jd-hero .bmeta span,.jd-hero .bmeta time{color:rgba(255,255,255,.75)}
+.jd-list{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;border-top:1px solid var(--line)}
+.jd-item{display:block;padding:28px 0;border-bottom:1px solid var(--line)}
+.jd-item .meta{display:flex;gap:12px;font-size:12px;color:var(--mute)}.jd-item .ct{color:var(--red);font-weight:700}
+.jd-item h3{font-family:"Shippori Mincho B1",serif;font-size:clamp(19px,2vw,24px);font-weight:800;line-height:1.5;margin:8px 0}
+.jd-item p{font-size:14px;color:var(--mute);line-height:1.8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.jd-item:hover h3{color:var(--red)}
+@media (max-width:760px){.jd-list{grid-template-columns:1fr}}

@@ -9,7 +9,7 @@ import { cases } from './data/works.mjs';
 import { products } from './data/products.mjs';
 import { blog } from './data/blog.mjs';
 import { solutions } from './data/solutions.mjs';
-import { jindo } from './data/jindo.mjs';
+import { jindo, JINDO_CATCH } from './data/jindo.mjs';
 const OUT = dirname(fileURLToPath(import.meta.url));
 const TEL = '055-268-2960';
 const A = (f) => `assets/${f}`;
@@ -21,8 +21,8 @@ const NAV = [
   ['service.html', 'サービス', [['solutions.html', '課題から探す（課題解決）'], ['inner-branding.html', 'インナーブランディング'], ['consulting.html', '代表によるコンサルティング'], ['service.html#k-sales', 'GROWTH PLUS+（営業にAIを）'], ['service.html#k-energy', '節電・アイグリーズ'], ['web.html', '売れるHP（ホームページ制作）'], ['service.html#k-people', 'カスハラ対策'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-ict', 'ICT・セキュリティ'], ['service.html#k-place', '場づくり']]],
   ['works.html', '導入実績', []],
   ['news.html', 'お知らせ', []],
+  ['jindo.html', '人道', []],
   ['recruit.html', '採用情報', []],
-  ['company.html', '会社概要', []],
 ];
 
 const SITE = 'https://www.media-b.com/';
@@ -86,7 +86,7 @@ const splash = `<div id="splash" aria-hidden="true"><div class="in"><img class="
 
 const header = (cur) => `<header><div class="wrap bar">
 <a href="index.html" class="logo" aria-label="株式会社メディアブレイン"><img src="${A('logo.png')}" alt="mediaBRAIN Grit For The Customer"></a>
-<nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'works.html' && cur.startsWith('works/')) || (h === 'service.html' && /^(products\/|solutions|inner-branding|consulting)/.test(cur)) || (h === 'vision.html' && cur.startsWith('jindo')) ? ' class="on"' : ''}>${t}</a>${sub.length ? `<div class="sub">${sub.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>` : ''}</li>`).join('')}</ul></nav>
+<nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'works.html' && cur.startsWith('works/')) || (h === 'service.html' && /^(products\/|solutions|inner-branding|consulting)/.test(cur)) || (h === 'jindo.html' && cur.startsWith('jindo/')) ? ' class="on"' : ''}>${t}</a>${sub.length ? `<div class="sub">${sub.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>` : ''}</li>`).join('')}</ul></nav>
 <div class="hr"><a class="tel h" href="tel:${TEL}">${TEL}</a><a class="btn s line hd-rec" href="recruit.html">採用情報</a><a class="btn s" href="contact.html">お問い合わせ</a><button class="menu" id="menu" aria-label="メニュー" aria-controls="nav" aria-expanded="false">MENU</button></div></div></header><main>`;
 
 const cta = `<section class="cta-band"><div class="wrap">
@@ -317,7 +317,7 @@ page('vision.html', 'ビジョン｜経営理念・心得・ブランドビジ�
 page('business.html', '事業案内｜OA機器卸・ICT・飲食', 'グループ会社とメディアブレインの事業をあわせて12事業。主な事業として、OA機器卸売（ビジネスパートナー）、エリアマーケティング（直販）、デジタルソリューション（ICT）、飲食事業部。', phero('Business', '事業案内', 'モノを売る会社ではなく、お客様のコトを起こす会社として。グループ会社とメディアブレインの事業をあわせて12事業で、挑戦する人と地域を支えます。') + `
 <section><div class="wrap">${tiles}</div></section>
 <section class="soft" id="group"><div class="wrap">${sh('12 Businesses', 'グループ会社とメディアブレインの12事業')}
-<div class="grid4">${[['株式会社メディアブレイン', 'OA機器卸・直販・ICT・Web・飲食', 'company.html'], ['株式会社山紫堂', '小中学校の教材などで教育を支える', 'https://sanshido.net/'], ['株式会社メディコス', 'スポーツ施設・健康増進施設の運営', 'https://mb-medicos.com/'], ['株式会社奥田商会', '家電・パソコン・サプライ・オフィス用品などの総合商社', 'http://www.okuda-shokai.co.jp/'], ['オークフィールド株式会社', ''], ['株式会社タスクライズ', '事業承継・事業再建の支援', 'https://taskraiz.net/'], ['合同会社メディアブレインアグリエール', '山梨の果物の通販「やまなしだもの 結 musubi」', 'https://mb-musubi.net/'], ['合同会社センヨフーズ', '山梨県産の豚肉・ハム・惣菜の販売「とことん871」', 'https://tokoton871.jp/'], ['キッチンカー 肉処 千代', '肉料理メインのキッチンカー', 'business-food.html'], ['肉処 千与', '山梨・昭和町の焼肉店', 'sites/senyo/index.html'], ['marimo cafe &amp; dining', 'カフェ＆ダイニング', 'sites/marimo/index.html'], ['一般社団法人メディアブレインユナイテッドアカデミー', '少年サッカークラブ・スクール「エアフォルク山梨」', 'https://erfolg-yamanashi.com/']].map(([n, p, h]) => (h ? `<a href="${h}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''} class="bz-link rv"><b>${n}</b><span>${p}</span><i>VIEW</i></a>` : `<div class="bz-link rv"><b>${n}</b>${p ? `<span>${p}</span>` : ''}</div>`)).join('')}</div></div></section>
+<div class="grid4">${[['株式会社メディアブレイン', 'OA機器卸・直販・ICT・Web・飲食', 'company.html'], ['株式会社山紫堂', '小中学校の教材などで教育を支える', 'https://sanshido.net/'], ['株式会社メディコス', 'スポーツ施設・健康増進施設の運営', 'https://mb-medicos.com/'], ['株式会社奥田商会', '家電・パソコン・サプライ・オフィス用品などの総合商社', 'http://www.okuda-shokai.co.jp/'], ['オークフィールド株式会社', '家電・パソコン・サプライ・オフィス用品などの販売'], ['株式会社タスクライズ', '事業承継・事業再建の支援', 'https://taskraiz.net/'], ['合同会社メディアブレインアグリエール', '山梨の果物の通販「やまなしだもの 結 musubi」', 'https://mb-musubi.net/'], ['合同会社センヨフーズ', '山梨県産の豚肉・ハム・惣菜の販売「とことん871」', 'https://tokoton871.jp/'], ['キッチンカー 肉処 千代', '肉料理メインのキッチンカー', 'business-food.html'], ['肉処 千与', '山梨・昭和町の焼肉店', 'sites/senyo/index.html'], ['marimo cafe &amp; dining', 'カフェ＆ダイニング', 'sites/marimo/index.html'], ['一般社団法人メディアブレインユナイテッドアカデミー', '少年サッカークラブ・スクール「エアフォルク山梨」', 'https://erfolg-yamanashi.com/']].map(([n, p, h]) => (h ? `<a href="${h}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''} class="bz-link rv"><b>${n}</b><span>${p}</span><i>VIEW</i></a>` : `<div class="bz-link rv"><b>${n}</b>${p ? `<span>${p}</span>` : ''}</div>`)).join('')}</div></div></section>
 ${biz.map(([en, ja, p, h, img], i) => `<section${i % 2 ? '' : ' class="soft"'} id="${['bp', 'am', 'it', 'food'][i]}"><div class="wrap split"><div class="im rv"><img src="${A(img)}" alt="${ja}" loading="lazy" style="aspect-ratio:1;max-height:520px"></div><div class="rv"><div class="en-l" style="font-family:var(--en);color:var(--red);font-weight:700;letter-spacing:.24em;font-size:12px">${en}</div><h2 style="font-size:clamp(24px,3vw,38px);font-weight:900;margin:8px 0 16px">${ja}</h2><p class="lead">${p}</p><a class="btn" style="margin-top:28px" href="${h}">${ja}を詳しく見る →</a></div></div></section>`).join('')}`);
 
 // ---------- 事業の詳細ページ（business-*.html） ----------
@@ -1092,16 +1092,19 @@ page('inner-branding.html', 'インナーブランディング｜理念を社員
 // ---------- jindo.html + jindo/<slug>.html（人道: 代表・黒田の考え方。データは data/jindo.mjs） ----------
 {
   const jp = jindo.filter((p) => !p.draft).sort((a, b) => b.date.localeCompare(a.date));
-  const jcard = (p) => `<a href="jindo/${p.slug}.html" class="ncard rv" data-c="${esc(p.cat)}"><div class="im"><img class="logo-ph" src="${A('logo.png')}" alt="" loading="lazy"></div><div class="meta"><time datetime="${p.date}">${p.date.replace(/-/g, '.').slice(2)}</time><span class="ct">${esc(p.cat)}</span></div><h3>${esc(p.title)}</h3></a>`;
-  page('jindo.html', '人道｜代表・黒田啓彰の考え方', 'メディアブレイン代表・黒田啓彰が、経営や働き方、人との向き合い方について綴るブログ「人道」。', phero('Jindo', '人道', '代表・黒田啓彰が、経営や働き方、人との向き合い方について日々考えていることを綴ります。') + `
-<section><div class="wrap"><div class="ncards">${jp.map(jcard).join('')}</div>
-<p class="rv" style="margin-top:40px"><a class="btn line" href="book.html">代表の著書を見る</a> <a class="btn line" href="consulting.html">代表によるコンサルティング</a></p></div></section>`);
+  const jcats = [...new Set(jp.map((p) => p.cat))];
+  const jhero = (inner) => `<div class="jd-hero" style="background-image:linear-gradient(rgba(10,10,11,.78),rgba(10,10,11,.86)),url(${A('p-2368.jpg')})"><div class="wrap">${inner}</div></div>`;
+  const jcard = (p) => `<a href="jindo/${p.slug}.html" class="jd-item ncard rv" data-c="${esc(p.cat)}"><div class="meta"><time datetime="${p.date}">${p.date.replace(/-/g, '.')}</time><span class="ct">${esc(p.cat)}</span></div><h3>${esc(p.title)}</h3><p>${esc(plain(p))}</p></a>`;
+  page('jindo.html', '人道｜代表・黒田啓彰の考え方', 'メディアブレイン代表・黒田啓彰が、毎朝社員に送っている「気付き」をもとに、経営や仕事、人との向き合い方について綴るブログ「人道」。', jhero(`<div class="crumb"><a href="index.html">HOME</a> / 人道</div><div class="en-l">JINDO ／ 人道</div>
+<h1 class="jd-catch">${JINDO_CATCH[0]}</h1><p class="jd-lead">${JINDO_CATCH[1]}</p><p class="jd-by">株式会社メディアブレイン 代表取締役社長　黒田 啓彰</p>`) + `
+<section><div class="wrap"><div class="tabs">${['ALL', ...jcats].map((t, i) => `<button data-f="${esc(t)}"${i ? '' : ' class="on"'}>${esc(t)}</button>`).join('')}</div>
+<div class="jd-list">${jp.map(jcard).join('')}</div>
+<p class="rv" style="margin-top:40px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn line" href="book.html">代表の著書を見る</a><a class="btn line" href="consulting.html">代表によるコンサルティング</a></p></div></section>`);
   jp.forEach((p, i) => {
     const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, datePublished: p.date, url: `${SITE}jindo/${p.slug}.html`, author: { '@type': 'Person', name: '黒田 啓彰', jobTitle: '代表取締役社長' }, publisher: { '@type': 'Organization', name: '株式会社メディアブレイン' } });
     const nb = [jp[i + 1], jp[i - 1]];
-    page(`jindo/${p.slug}.html`, `${p.title}｜人道`, esc(plain(p)), `<div class="phero" data-en="Jindo"><div class="wrap">
-<div class="crumb"><a href="index.html">HOME</a> / <a href="jindo.html">人道</a></div><div class="en-l">JINDO</div><h1 style="font-size:clamp(24px,3.4vw,40px)">${esc(p.title)}</h1>
-<p class="bmeta"><time datetime="${p.date}">${p.date.replace(/-/g, '.')}</time><span>${esc(p.cat)}</span><span>黒田 啓彰</span></p></div></div>
+    page(`jindo/${p.slug}.html`, `${p.title}｜人道`, esc(plain(p)), jhero(`<div class="crumb"><a href="index.html">HOME</a> / <a href="jindo.html">人道</a></div><div class="en-l">JINDO ／ 人道</div><h1 class="jd-title">${esc(p.title)}</h1>
+<p class="bmeta"><time datetime="${p.date}">${p.date.replace(/-/g, '.')}</time><span>${esc(p.cat)}</span><span>黒田 啓彰</span></p>`) + `
 ${p.review ? todoBox(['この記事は書籍・経営理念の既存の文言をもとにした下書きです。黒田さんの確認後に公開します。']) : ''}
 <section><div class="wrap"><article class="post">
 ${md(p.body)}
