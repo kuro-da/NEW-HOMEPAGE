@@ -914,3 +914,4 @@ main form :is(select,input,textarea){max-width:100%}
 .jd-item p{font-size:14px;color:var(--mute);line-height:1.8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .jd-item:hover h3{color:var(--red)}
 @media (max-width:760px){.jd-list{grid-template-columns:1fr}}
+.post{overflow-wrap:anywhere}
