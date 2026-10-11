@@ -576,6 +576,71 @@ page('partner.html', 'ご販売店様へ｜お取引のご案内', '全国のOA�
 ${(() => { const nw = newsList.filter((p) => /休業|休暇|遅延/.test(p.title)).slice(0, 4); return nw.length ? `<section><div class="wrap">${sh('Notice', '休業・納期のお知らせ', 'news.html')}<div class="ncards">${nw.map(ncard).join('')}</div></div></section>` : ''; })()}
 <section class="soft"><div class="wrap">${sh('Group', 'グループ会社')}<div class="grid3"><a href="https://mb-medicos.com/" target="_blank" rel="noopener" class="card rv"><div class="im"><img src="${WK('medicos-1.jpg')}" alt="" loading="lazy"></div><h3>株式会社メディコス ↗</h3><p>スポーツ施設・健康増進施設の運営を行うグループ会社。</p></a></div></div></section>`);
 
+// ---------- book (content from the book LP sites/book and news posts; on sale since 2026-05-12) ----------
+{
+  const AMZ = 'https://www.amazon.co.jp/dp/4478123098/';
+  const BT = '「人生」も「会社」も一度ぜんぶ失ったからズバ抜けて働きがいのある職場を作ってみた';
+  const bookNews = newsList.filter((p) => /書籍|著書|講演/.test(p.title + (p.tags || []).join())).slice(0, 6);
+  const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Book', name: BT, author: { '@type': 'Person', name: '黒田 啓彰', jobTitle: '代表取締役社長', worksFor: { '@type': 'Organization', name: '株式会社メディアブレイン', url: SITE } }, publisher: { '@type': 'Organization', name: 'ダイヤモンド社' }, isbn: '978-4-478-12309-6', datePublished: '2026-05-12', inLanguage: 'ja', image: SITE + 'assets/book-cover.webp', url: SITE + 'book.html', offers: { '@type': 'Offer', price: '1760', priceCurrency: 'JPY', availability: 'https://schema.org/InStock', url: AMZ } });
+  page('book.html', `書籍『${BT}』絶賛発売中`, `メディアブレイン代表・黒田啓彰の著書（ダイヤモンド社）。倒産寸前・不治の病からの再起と、週休3日・離職率ほぼゼロの職場づくりを語る一冊。絶賛発売中。`, `
+<div class="bkh"><div class="wrap"><div class="crumb"><a href="index.html">HOME</a> / 書籍のご案内</div>
+<div class="bkh-g"><div><span class="tag">絶賛発売中！</span>
+<h1>「人生」も「会社」も<br>一度ぜんぶ失ったから<br><span>ズバ抜けて</span>働きがいのある<br>職場を作ってみた</h1>
+<p class="lead">信頼度マイナス200%からのリスタート。<br>どん底を経験したからこそ語れる、本物の職場改革。</p>
+<p class="meta">著：黒田 啓彰（株式会社メディアブレイン 代表取締役社長）／ダイヤモンド社／2026年5月12日発売</p>
+<div class="btns"><a class="btn white" href="${AMZ}" target="_blank" rel="noopener">Amazonで購入する ↗</a><a class="btn line-w" href="#info">書籍情報を見る</a></div></div>
+<div class="bkh-c"><img src="${A('book-cover.webp')}" alt="書籍『${BT}』の表紙" width="640" height="925"></div></div></div></div>
+
+<section><div class="wrap">${sh('Reaction', '発売後の反響')}
+<div class="bk-aw rv"><a href="news/2026-06-rogetsudo-ranking-2.html"><small>RANKING</small><b>朗月堂書店 週間ランキング<br>2週連続 第1位</b><span>2026年6月</span></a>
+<a href="news/2026-08-nikkei-top-leader.html"><small>MEDIA</small><b>『日経トップリーダー』7月号<br>書籍紹介コーナーで紹介</b><span>2026年8月掲載のお知らせ</span></a>
+<a href="news/2026-09-diamond-keieisha-club.html"><small>MEDIA</small><b>ダイヤモンド経営者倶楽部で<br>著書と共に紹介</b><span>2026年9月</span></a>
+<a href="news/2026-08-saposute-lecture.html"><small>LECTURE</small><b>本の内容をもとに<br>講演会に登壇</b><span>やまなし若者サポートステーション（2026年8月）</span></a></div></div></section>
+
+<section class="bk-story"><div class="wrap">${sh('Story', 'あらすじ')}
+<div class="bk-lines rv"><p>10期連続黒字。順調だった会社経営は、ある時を境に崩れていきました。</p>
+<p>業績は急落し、信頼は失われ、気づけば会社は<em>倒産寸前</em>。</p>
+<p>何をやってもうまくいかない。社員も離れ、すべてが崩れていく中で、追い打ちをかけるように<em>不治の病</em>が見つかり、緊急入院。</p>
+<p class="q">「人生も、会社も、もう終わった」</p>
+<p>そう思ったとき、ある人の<em>たった一言</em>がすべてを変えました。</p>
+<p>そこから始まったのは、経営の立て直しではなく、「人」と向き合う挑戦。試行錯誤の末にたどり着いたのは、<em>離職率ほぼゼロ、週休3日でも成長する</em>「働きがいのある職場」という新しい形でした。</p></div></div></section>
+
+<section><div class="wrap">${sh("Author's Story", '著者が歩んだ、どん底からの復活の軌跡')}
+<ol class="bk-ph rv">${[['10期連続黒字', '業績も信頼も順調。経営者として自信にあふれていた。'], ['失敗の連続、倒産危機', '銀行からの催促が毎日続き、社員からの信頼は「マイナス200%」に。'], ['不治の病、緊急入院', '「すべて終わった」と覚悟したとき、ある言葉が価値観を変えた。'], ['「人を大切にする経営」へ', '経営の軸を利益から人へ。職場改革を始める。'], ['審査員特別賞を受賞', '2025年3月、「日本でいちばん大切にしたい会社」大賞 審査員特別賞を受賞。業績も黒字を続けている。']].map(([b, p], i) => `<li><small>PHASE ${String(i + 1).padStart(2, '0')}</small><b>${b}</b><p>${p}</p></li>`).join('')}</ol>
+<p class="bk-quote rv">すべてを失ったからこそ、わかったことがある。<br>本当の経営とは、人を幸せにすることだ。</p></div></section>
+
+<section class="soft"><div class="wrap">${sh('Your Pain Points', 'こんな悩みを抱えていませんか')}
+<ul class="bk-pain rv">${['優秀な社員ほど辞めていき、採用コストが膨らむ一方だ', '社員が「やらされ感」で動いていて、自分から動いてくれない', '経営者として孤立し、組織の信頼を失ってきた', '働き方改革を掲げても、現場がついてこない', '残業や休日出勤が当たり前の文化から抜け出せない', '業績は保てても、職場の活気がなくなってきた'].map((t) => `<li>${t}</li>`).join('')}</ul></div></section>
+
+<section><div class="wrap">${sh("What You'll Learn", 'この本でわかる、3つのこと')}
+<ol class="bk-learn rv">${[['倒産寸前からの「信頼」の再構築', '社員・銀行・取引先の信頼をゼロから作り直した、著者の実際の行動を公開。信頼は、つくり直せる。'], ['週休3日・離職率ほぼゼロの職場づくり', '制度だけでは職場は変わらない。文化と環境をどう変えたかを、具体的な施策と失敗も含めて紹介。'], ['「人を大切にする」ことが業績につながる理由', '気持ちの話ではなく、経営の数字として説明できる「人を幸せにする経営」の考え方。経営者・管理職が今日から使える。']].map(([b, p], i) => `<li><i>0${i + 1}</i><b>${b}</b><p>${p}</p></li>`).join('')}</ol></div></section>
+
+<section class="soft"><div class="wrap">${sh('In Practice', '本に書いた取り組みは、いまもメディアブレインで続いています')}
+<ul class="bk-do rv">${[['WORK STYLE', '週休3日制度'], ['CAREER', '副業・兼業OK'], ['HOLIDAY', '年間休日152日'], ['RETENTION', '離職率ほぼゼロ']].map(([s, b]) => `<li><small>${s}</small>${b}</li>`).join('')}</ul>
+<p class="bk-note">※離職率・休日などの数字は、2025年3月「日本でいちばん大切にしたい会社」大賞 審査員特別賞 受賞時のものです。</p>
+<div class="btns rv" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px"><a class="btn" href="recruit.html">この会社で働く（採用情報）→</a><a class="btn line" href="vision.html">経営理念を見る</a></div></div></section>
+
+<section><div class="wrap">${sh('Recommended For', 'こんな方に読んでほしい')}
+<ul class="bk-who rv">${[['経', '中小企業の経営者', '社員との信頼関係を作り直したい'], ['人', '人事・採用の担当者', '離職を減らす取り組みを探している'], ['管', '管理職・マネージャー', 'チームの働きがいを高めたい'], ['起', '起業家・創業者', '最初から良い組織文化をつくりたい'], ['再', '会社を立て直している経営者', 'どん底から立ち上がる方法を知りたい'], ['迷', '人生に迷いを感じている方', '何かを失ってから、どう立ち上がるかを知りたい']].map(([i, b, s]) => `<li><i>${i}</i><div><b>${b}</b><span>${s}</span></div></li>`).join('')}</ul></div></section>
+
+<section class="soft" id="info"><div class="wrap split"><div class="im rv"><img src="${A('book-cover.webp')}" alt="" loading="lazy" width="640" height="925" style="max-width:320px;margin-inline:auto;box-shadow:0 16px 40px rgba(0,0,0,.18)"></div><div class="rv">${sh('Book Information', '書籍情報')}
+<dl class="co"><dt>書名</dt><dd>${BT}</dd><dt>著者</dt><dd>黒田 啓彰</dd><dt>出版社</dt><dd>ダイヤモンド社</dd><dt>発売日</dt><dd>2026年5月12日（絶賛発売中）</dd><dt>定価</dt><dd>1,760円（税込）</dd><dt>ISBN</dt><dd>978-4-478-12309-6</dd></dl>
+<div class="btns" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px"><a class="btn" href="${AMZ}" target="_blank" rel="noopener">Amazonで購入する ↗</a></div>
+<p class="bk-note">紀伊國屋書店・有隣堂をはじめ、全国の書店でも販売中です。</p></div></div></section>
+
+<section><div class="wrap bk-au"><div class="rv"><img src="${A('book-author.webp')}" alt="著者 黒田啓彰" loading="lazy" width="900" height="1020"></div><div class="rv">${sh('About The Author', '著者紹介')}
+<b>黒田 啓彰</b><small>株式会社メディアブレイン 代表取締役社長</small>
+<p>10期連続黒字を達成したのち、経営の失敗で倒産の危機に直面。銀行からの毎日の催促、社員からの信頼の喪失、さらに不治の病による緊急入院を経験し、すべてを失う寸前まで追い込まれる。そこで出会ったある言葉をきっかけに、「人を大切にする経営」へと大きく舵を切る。離職率ほぼゼロ・週休3日・副業兼業OKを実現しながら業績も回復し、2025年3月に「日本でいちばん大切にしたい会社」大賞 審査員特別賞を受賞。</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><a class="btn line" href="company.html">会社概要</a><a class="btn line" href="e1000.html">ENTREPRENEURSHIP 1000</a></div></div></div></section>
+
+${bookNews.length ? `<section class="soft"><div class="wrap">${sh('News', '書籍に関するお知らせ', 'news.html')}<div class="ncards">${bookNews.map(ncard).join('')}</div></div></section>` : ''}
+
+<section><div class="wrap" style="text-align:center">${sh('Get Your Copy', '「働きがい」は制度ではなく、経営者の覚悟から生まれる。')}
+<p class="rv">すべてを失った著者だからこそ語れる、立て直しの考え方と実践をまとめました。</p>
+<div class="rv" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px"><a class="btn" href="${AMZ}" target="_blank" rel="noopener">Amazonで購入する ↗</a><a class="btn line" href="sites/book/index.html">書籍特設サイトを見る</a></div></div></section>
+<script type="application/ld+json">${ld}</script>`);
+}
+
 page('company.html', '会社概要', '山梨県甲府市下石田に本社を置く株式会社メディアブレインの会社概要。代表者、創立2008年、事業内容、2025健康優良法人認定、グループ会社を掲載。', phero('Company', '会社概要', '') + vtrioSec + `
 <section><div class="wrap"><dl class="co rv">
 <dt>会社名</dt><dd>株式会社メディアブレイン（mediaBRAIN）</dd>
@@ -753,7 +818,7 @@ page('index.html', '山梨のOA機器・ICT総合商社（甲府市）', '山梨
 <div class="h1-mid" aria-hidden="true"><b>オルタナティブカンパニー</b><img src="${A('logo.png')}" alt="" width="320" height="55"></div></div>
 <script>(()=>{const h=document.querySelector('.hero1');if(!h||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let p=0;try{p=sessionStorage.getItem('mb-splash')}catch(e){}const d=document.getElementById('splash')&&!p?2700:150;h.classList.add('pre');h.dataset.hold=d+11200;setTimeout(()=>h.classList.add('play'),d);addEventListener('pageshow',e=>{if(e.persisted){h.classList.remove('play');void h.offsetWidth;h.classList.add('play')}})})()</script>
 <a class="slide gp-s" href="service.html#k-sales" data-label="GROWTH PLUS+ ― 営業にAIを実装する仕組みで、企業の成長発展と社員のしあわせが両立する社会を実現する"><div class="wrap gp-in"><div class="gp-in-t"><img class="gl" src="${A('gp-logo-horizontal.png')}" alt="GROWTH PLUS+ AI MANAGEMENT PARTNER"><span class="gp-pill">「日本でいちばん大切にしたい会社」がつくった。</span><b class="t">営業にAIを実装する仕組みで<br>企業の成長発展と社員の<em>しあわせ</em>が<br>両立する社会を実現する</b><span class="en">GROW PEOPLE. GROW BUSINESS.</span><span class="go">サービスの詳細はこちら →</span></div><img class="ph" src="${A('gp-photo-hero.png')}" alt=""></div></a>
-<a class="slide" href="sites/book/index.html" data-label="『「人生」も「会社」も一度ぜんぶ失ったからズバ抜けて働きがいのある職場を作ってみた』発売"><img src="${A('hero2.webp')}" alt="書籍のご案内"></a>
+<a class="slide bk-s" href="book.html" data-label="『「人生」も「会社」も一度ぜんぶ失ったからズバ抜けて働きがいのある職場を作ってみた』絶賛発売中"><div class="bk-l"><small>ダイヤモンド社刊　著：黒田 啓彰（メディアブレイン代表）</small><b>「人生」も「会社」も<br>一度ぜんぶ失ったから<br><span>ズバ抜けて</span>働きがいのある<br>職場を作ってみた</b><p>信頼度マイナス200%からのリスタート。<br>どん底を経験したからこそ語れる、本物の職場改革。</p></div><div class="bk-r"><em>絶賛発売中！</em><img src="${A('book-cover.webp')}" alt="書籍の表紙" width="640" height="925"><span class="go">詳細はこちら →</span></div></a>
 <a class="slide dark" href="company.html" data-label="仲間と共に、同じ方向へ。"><img src="${A('team-1200.jpg')}" alt="仲間と共に、同じ方向へ"><div class="cap"><span>OUR TEAM</span><b>仲間と共に、同じ方向へ。</b></div></a>
 </div></div>
 <div class="ctrl"><div class="wrap"><div class="dots"><button aria-label="1"><i></i></button><button aria-label="2"><i></i></button><button aria-label="3"><i></i></button><button aria-label="4"><i></i></button></div>
@@ -778,7 +843,7 @@ ${sh('Pick up', '注目のコンテンツ')}
 <div class="pick">
 <a class="pcard hotc rv" href="e1000.html"><div class="hn" aria-hidden="true">1000</div><div class="tx"><small>ENTREPRENEURSHIP 1000</small><b>1000社。1000人のアントレプレナー。<br>私たちが本気でやろうとしていること。</b></div></a>
 <div class="pcol"><a class="pcard gpc rv" href="service.html#k-sales"><img class="gl" src="${A('gp-logo-horizontal.png')}" alt="GROWTH PLUS+"><div class="tx"><small>NEW SERVICE</small><b>営業にAIを実装する。<br><span>社員の幸せと営業成果を、両立させる。</span></b></div></a>
-<a class="pcard rv" href="sites/book/index.html"><img src="${A('team-1200.jpg')}" alt=""><div class="tx"><small>BOOK</small><b>「人生」も「会社」も一度ぜんぶ失ったからズバ抜けて働きがいのある職場を作ってみた</b></div></a></div>
+<a class="pcard rv" href="book.html"><img src="${A('team-1200.jpg')}" alt=""><div class="tx"><small>BOOK</small><b>「人生」も「会社」も一度ぜんぶ失ったからズバ抜けて働きがいのある職場を作ってみた</b></div></a></div>
 </div></div></section>
 
 <section class="mf"><div class="wrap"><div class="mf-grid">
