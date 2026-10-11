@@ -45,6 +45,18 @@ const ORG = JSON.stringify({
   address: { '@type': 'PostalAddress', postalCode: '400-0046', addressRegion: '山梨県', addressLocality: '甲府市', streetAddress: '下石田2-14-8', addressCountry: 'JP' },
   founder: { '@type': 'Person', name: '黒田 啓彰' }, foundingDate: '2008-05-12', sameAs: Object.values(SNS),
 });
+const WEBSITE = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: '株式会社メディアブレイン', alternateName: 'mediaBRAIN', url: SITE, inLanguage: 'ja' });
+const decEnt = (t) => t.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+const PARENT = [[/^works\//, ['導入実績', 'works.html']], [/^blog\//, ['ブログ', 'blog.html']], [/^news\//, ['お知らせ', 'news.html']], [/^business-/, ['事業案内', 'business.html']]];
+const crumbLd = (file, title) => {
+  if (file === 'index.html' || file.startsWith('products/')) return '';
+  const name = decEnt(title.split(' | 株式会社メディアブレイン')[0].split('｜')[0]);
+  const items = [['ホーム', SITE]];
+  const par = PARENT.find(([re]) => re.test(file));
+  if (par) items.push([par[1][0], SITE + par[1][1]]);
+  items.push([name, SITE + file]);
+  return '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([n, item], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item })) }) + '</script>';
+};
 const sitemap = []; // filled by page(); written at the end
 // per-service call to action: [button text, contact.html ?kind=]
 const CTA = {
@@ -58,7 +70,7 @@ const head = (title, desc, css = '', cls = '', file = '', noindex = false) => `<
 <title>${title}</title><meta name="description" content="${desc}">${noindex ? '<meta name="robots" content="noindex,nofollow">' : `
 <link rel="canonical" href="${file === 'index.html' ? SITE : SITE + file}">`}
 <meta property="og:type" content="website"><meta property="og:site_name" content="株式会社メディアブレイン"><meta property="og:locale" content="ja_JP"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${file === 'index.html' ? SITE : SITE + file}"><meta name="twitter:card" content="summary">${file === 'index.html' || file === 'company.html' ? `
-<script type="application/ld+json">${ORG}</script>` : ''}
+<script type="application/ld+json">${ORG}</script>` : ''}${file === 'index.html' ? `<script type="application/ld+json">${WEBSITE}</script>` : ''}${noindex ? '' : crumbLd(file, title)}
 <link rel="icon" href="${A('icon-mb.png')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=${css ? 'Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Anton&family=Cinzel:wght@700;900&family=Zen+Antique&family=Alfa+Slab+One&family=Poppins:wght@700;800&family=Zen+Kaku+Gothic+New:wght@700;900&family=Noto+Serif+JP:wght@900&family=Montserrat:wght@600;700&family=Shippori+Mincho+B1:wght@700;800' : 'Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Montserrat:wght@600;700&family=Shippori+Mincho+B1:wght@700;800'}&display=swap" rel="stylesheet">
@@ -524,7 +536,7 @@ products.forEach((p) => {
   const nw = (p.news || []).map((s) => newsList.find((n) => n.slug === s)).filter(Boolean);
   const kl = KOTO_LINK[p.koto];
   const btns = (cls = '') => p.cta.map(([t, k], i) => `<a class="btn${i ? ' line' : ''}${cls}" href="contact.html?kind=${k}&amp;topic=${p.koto}">${t} →</a>`).join('');
-  const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ホーム', SITE], ['サービス', SITE + 'service.html'], [p.name, `${SITE}products/${p.slug}.html`]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
+  const ld = JSON.stringify([{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ホーム', SITE], ['サービス', SITE + 'service.html'], [p.name, `${SITE}products/${p.slug}.html`]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }, { '@context': 'https://schema.org', '@type': 'Service', name: p.name, description: decEnt(`${p.catch}`.replace(/<[^>]+>/g, '')), url: `${SITE}products/${p.slug}.html`, areaServed: '山梨県', provider: { '@type': 'Organization', name: '株式会社メディアブレイン', url: SITE } }]);
   page(`products/${p.slug}.html`, `${p.name}｜取扱商品・サービス`, esc(`${p.name}。${p.catch} 山梨県甲府市のメディアブレイン。お見積り・資料請求はお気軽に。`), `<div class="phero" data-en="${p.en}"><div class="wrap">
 <div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / <a href="service.html#means">取扱商品</a> / ${esc(p.name)}</div><div class="en-l">${p.en.toUpperCase()}</div><h1>${esc(p.name)}</h1>${p.flag ? `<p class="pd-flag">${p.flag}</p>` : ''}<p class="lead" style="margin-top:16px">${p.catch}</p></div></div>
 <section><div class="wrap split"><div class="im pd-im rv"><img src="${PD(p.img)}" alt="${esc(p.name)}"></div><div class="rv">${sh('About', '商品・サービスについて')}${p.lead.map((t) => `<p class="bz-p">${t}</p>`).join('')}

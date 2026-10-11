@@ -31,3 +31,7 @@
 - [採用情報](https://www.media-b.com/recruit.html) / [採用サイト（募集職種・エントリーフォーム）](https://mb-recruit.com/)
 - [会社概要](https://www.media-b.com/company.html)
 - [お知らせ](https://www.media-b.com/news.html)
+- [売れるHP（ホームページ制作・DTP・IT相談）](https://www.media-b.com/web.html)
+- [ブログ](https://www.media-b.com/blog.html): ホームページ運用・ITツール・パソコンの困りごとなどの情報
+- [ご販売店様へ（お取引のご案内）](https://www.media-b.com/partner.html)
+- [お問い合わせ](https://www.media-b.com/contact.html)
