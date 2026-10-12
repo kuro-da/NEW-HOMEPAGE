@@ -21,7 +21,6 @@ const NAV = [
   ['business.html', '事業案内', [['business-bp.html', 'ビジネスパートナー（OA卸）'], ['business-am.html', 'エリアマーケティング（直販）'], ['business-it.html', 'デジタルソリューション（ICT）'], ['business-food.html', '飲食事業部'], ['partner.html', 'ご販売店様へ（お取引のご案内）']]],
   ['service.html', 'サービス', [['solutions.html', '課題から探す（課題解決）'], ['branding.html', 'ブランディング（インナー・アウター）'], ['newsletter-service.html', '社内報制作'], ['consulting.html', '代表によるコンサルティング'], ['service.html#k-sales', 'GROWTH PLUS+（営業にAIを）'], ['service.html#k-energy', '節電・アイグリーズ'], ['web.html', '売れるHP（ホームページ制作）'], ['service.html#k-people', 'カスハラ対策'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-ict', 'ICT・セキュリティ'], ['service.html#k-place', '場づくり']]],
   ['works.html', '導入実績', []],
-  ['starlight/index.html', 'MB STARLIGHT', []],
   ['news.html', 'お知らせ', [['news.html', 'お知らせ'], ['story/index.html', 'MB STORY（社内報）'], ['blog.html', 'ブログ']]],
   ['jindo.html', '人道', []],
   ['recruit.html', '採用情報', []],
@@ -88,7 +87,7 @@ const splash = `<div id="splash" aria-hidden="true"><div class="in"><img class="
 
 const header = (cur) => `<header><div class="wrap bar">
 <a href="index.html" class="logo" aria-label="株式会社メディアブレイン"><img src="${A('logo.png')}" alt="mediaBRAIN Grit For The Customer"></a>
-<nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'works.html' && cur.startsWith('works/')) || (h === 'service.html' && /^(products\/|solutions|inner-branding|branding|consulting)/.test(cur)) || (h === 'jindo.html' && cur.startsWith('jindo/')) || (h === 'starlight/index.html' && cur.startsWith('starlight/')) ? ' class="on"' : ''}>${t}</a>${sub.length ? `<div class="sub">${sub.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>` : ''}</li>`).join('')}</ul></nav>
+<nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'works.html' && cur.startsWith('works/')) || (h === 'service.html' && /^(products\/|solutions|inner-branding|branding|consulting)/.test(cur)) || (h === 'jindo.html' && cur.startsWith('jindo/')) ? ' class="on"' : ''}>${t}</a>${sub.length ? `<div class="sub">${sub.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>` : ''}</li>`).join('')}</ul></nav>
 <div class="hr"><a class="tel h" href="tel:${TEL}">${TEL}</a><a class="btn s line hd-rec" href="recruit.html">採用情報</a><a class="btn s" href="contact.html">お問い合わせ</a><button class="menu" id="menu" aria-label="メニュー" aria-controls="nav" aria-expanded="false">MENU</button></div></div></header><main>`;
 
 const cta = `<section class="cta-band"><div class="wrap">
@@ -104,7 +103,7 @@ const footer = `</main><footer><div class="wrap">
 <div><h4>ABOUT</h4><ul><li><a href="e1000.html">アントレプレナーシップ1000</a></li><li><a href="vision.html">ビジョン</a></li><li><a href="jindo.html">人道（代表のブログ）</a></li><li><a href="company.html">会社概要</a></li><li><a href="recruit.html">採用情報</a></li></ul></div>
 <div><h4>BUSINESS</h4><ul><li><a href="business-bp.html">ビジネスパートナー</a></li><li><a href="business-am.html">エリアマーケティング</a></li><li><a href="business-it.html">デジタルソリューション</a></li><li><a href="business-food.html">飲食事業部</a></li><li><a href="partner.html">ご販売店様へ</a></li></ul></div>
 <div><h4>SERVICE</h4><ul><li><a href="service.html">取扱商品・サービス</a></li><li><a href="solutions.html">課題から探す</a></li><li><a href="branding.html">ブランディング（インナー・アウター）</a></li><li><a href="newsletter-service.html">社内報制作</a></li><li><a href="inner-branding.html">インナーブランディング</a></li><li><a href="consulting.html">代表によるコンサルティング</a></li><li><a href="web.html">売れるHP（ホームページ制作）</a></li><li><a href="works.html">導入実績</a></li></ul></div>
-<div><h4>INFORMATION</h4><ul><li><a href="news.html">お知らせ</a></li><li><a href="story/index.html">MB STORY（社内報）</a></li><li><a href="blog.html">ブログ</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="${PRIVACY}">個人情報の取扱いについて</a></li></ul></div></div>
+<div><h4>INFORMATION</h4><ul><li><a href="news.html">お知らせ</a></li><li><a href="story/index.html">MB STORY（社内報）</a></li><li><a href="starlight/index.html">MB STARLIGHT（読みもの）</a></li><li><a href="blog.html">ブログ</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="${PRIVACY}">個人情報の取扱いについて</a></li></ul></div></div>
 <div class="copy"><span>© Media Brain Inc. All rights reserved.</span><span>幸福の好循環スパイラル</span></div></div></footer>
 <nav class="dock" aria-label="お問い合わせ・採用"><a href="tel:${TEL}"><small>TEL</small>電話</a><a href="recruit.html"><small>RECRUIT</small>採用情報</a><a class="on" href="contact.html"><small>CONTACT</small>お問い合わせ</a></nav>
 <script src="app.js"></script></body></html>`;
@@ -120,6 +119,8 @@ const nextMark = (href) => { NEXT_PENDING.push(href); return `<!--NEXTREADS:${hr
 // 帯（MB STARLIGHT のコーナーの記事カード）も story ブロックより前のページから使うため、目印だけ置いて後で差し替える（storyCards は下で定義）
 const STORY_PENDING = [];
 const storyMark = (key, n, en, ja) => `<!--STORY:${key || ''}|${n}|${en}|${ja}-->`;
+// 課題解決ページの帯に出す STARLIGHT の連載（合うものだけ。ないページは帯なし）
+const SL_SOL = { 'cyber-security': 'ai-it', 'office-move': 'ai-it', 'no-inquiry': 'ai-it', meeting: 'ai-it', storefront: 'ai-it', 'paper-cost': 'toolbox', downtime: 'toolbox', 'energy-cost': 'toolbox', 'air-quality': 'toolbox' };
 const page = (file, title, desc, body, { noCta = false, splashOn = false, css = '', cls = '', noindex = false } = {}) => {
   if (!noindex) sitemap.push(file);
   if (body.includes('<!--STORY:')) STORY_PENDING.push(file);
@@ -517,7 +518,7 @@ ${k.proof ? `<p class="proof">${k.proof}</p>` : ''}${k.feature ? gpBlock : ''}</
 <a class="btn" href="contact.html?kind=${(CTA[k.id] || [])[1] || 'consult'}&amp;topic=${k.id}">${(CTA[k.id] || [])[0] || 'このコトを相談する'} →</a>${k.page ? `<a class="btn line" href="${k.page[0]}">${k.page[1]} →</a>` : ''}${k.page2 ? `<a class="btn line" href="${k.page2[0]}">${k.page2[1]} →</a>` : ''}</div>
 </div></div></section>`).join('\n')}
 
-${storyMark('customers', 3, 'Customers', 'お客様の挑戦（MB STARLIGHT）')}
+${storyMark('toolbox', 3, 'Toolbox', '仕事の道具箱（MB STARLIGHT）')}
 <section class="band"><div class="wrap">
 ${sh('How we work', '進め方')}
 <div class="quad" style="grid-template-columns:repeat(3,1fr)">
@@ -716,7 +717,7 @@ page('recruit.html','採用情報｜山梨・甲府で働く', 'メディアブ�
 <div class="gp-cta" style="margin-top:40px"><a class="btn" href="${RU('entry')}">気軽にエントリー →</a><a class="btn line" href="${RU('list')}">採用サイトで詳しく見る</a></div>
 <p class="note" style="margin-top:14px;font-size:12.5px;color:var(--mute)">応募は採用サイトのエントリーフォームで受け付けています。職種が決まっていない方は「まずは話を聞いてみたい」を選んでください。</p></div></section>
 <section><div class="wrap split"><div class="im rv"><img src="${A('n-story-1200.webp')}" alt="MB STORY" loading="lazy"></div><div class="rv"><div class="sh"><h2>MB STORY<small>デジタル社内報</small></h2></div><p class="lead">毎月発行のデジタル社内報で、社内の様子や社員をご紹介しています。</p><div class="gp-cta" style="margin-top:28px"><a class="btn" href="${NEWSLETTER}">社内報を読む →</a><a class="btn line" href="contact.html?kind=other">採用について問い合わせる</a></div></div></div></section>
-${storyMark('people', 3, 'People', '一緒に働く仲間（MB STARLIGHT）')}`);
+${storyMark('naka', 3, 'Inside', 'MBの中の人（MB STARLIGHT）')}`);
 
 // ---------- entry / contact forms (posted to send.php, which mails info@media-b.com) ----------
 const consent = `<label class="agree"><input type="checkbox" name="agree" value="1" required><span><a href="${PRIVACY}" target="_blank" rel="noopener">個人情報の取扱いについて</a>に同意します<small>必須</small></span></label>`;
@@ -868,7 +869,7 @@ page('index.html', '山梨のOA機器・ICT総合商社（甲府市）', '山梨
 ${sh('News', 'お知らせ', 'news.html')}
 <div class="tabs rv">${['ALL', 'お知らせ', 'プレスリリース', 'メディア掲載'].map((t, i) => `<button data-f="${t}"${i ? '' : ' class="on"'}>${t}</button>`).join('')}</div>
 <div class="ncards feat">${newsList.slice(0, 9).map(ncard).join('')}</div></div></section>
-${storyMark('', 6, 'MB STARLIGHT', '社内報の最新記事')}
+${storyMark('', 0, 'MB STARLIGHT', '')}
 
 <section class="tband"><div class="tband-mq" aria-hidden="true"><div>${'<span>GRIT FOR THE CUSTOMER</span><span>あなたとつくる、いまとミライ</span>'.repeat(4)}</div></div>
 <div class="wrap tband-g"><div class="tband-t"><small class="rv">BRAND VISION</small>
@@ -1095,7 +1096,7 @@ ${s.story ? st2Html(s) : ''}<section class="kz"><div class="wrap kz-g"><div clas
 </div></div></section>
 <section class="soft"><div class="wrap">${sh('Means', '解決に使える商品・サービス', 'service.html#means')}
 <div class="grid4">${means.map(([h, n, p]) => `<a href="${h}" class="bz-link rv"><b>${esc(n)}</b><span>${esc(p)}</span><i>VIEW</i></a>`).join('')}</div></div></section>
-${storyMark('tips', 3, 'Tips', 'あわせて読みたい（MB STARLIGHT）')}
+${SL_SOL[s.slug] ? storyMark(SL_SOL[s.slug], 3, 'MB STARLIGHT', 'あわせて読みたい') : ''}
 <section><div class="wrap"><div class="post-cta" style="max-width:none"><p>課題がいくつも重なっている場合は、まとめてご相談ください。OA・ICT・ホームページ・人と組織づくりまで、窓口ひとつでお受けします（お電話 ${TEL}）。</p><a class="btn" href="contact.html?kind=${s.kind}&amp;topic=${s.topic}">お問い合わせ →</a><a class="btn line" href="consulting.html">代表によるコンサルティング</a></div>
 <nav class="pnav" aria-label="前後の課題">${nb[0] ? `<a href="solutions/${nb[0].slug}.html">← ${esc(nb[0].title)}</a>` : '<span></span>'}<a href="solutions.html">一覧へ</a>${nb[1] ? `<a href="solutions/${nb[1].slug}.html">${esc(nb[1].title)} →</a>` : '<span></span>'}</nav>
 <script type="application/ld+json">${ld}</script></div></section>`);
@@ -1210,7 +1211,7 @@ ${nsStep([['フレームワークで制作', '決めたフレームに沿って�
 }
 
 // ---------- story/（オウンドメディア「MB STORY」。コーポレートの共通ヘッダー・フッターを使わない単独メディア。2026-10-12 黒田さん指示） ----------
-let SL_CORNERS = []; // MB STARLIGHT のコーナー定義（story ブロックから slCorners() で代入。HP側の露出でも使う）
+let SL_CORNERS = []; // MB STARLIGHT の連載定義（starlight ブロックで代入。HP側の帯・次に読むでも使う）
 let STORY_LATEST = []; // 社内報記事の新しい順（story ブロックで代入）
 // コーナー key の先頭 n 件のカード HTML（コーポレート側の見た目）。key 省略時は社内報記事の新しい順
 const storyCards = (key, n = 3) => {
@@ -1241,8 +1242,6 @@ const nextReads = (href, n = 3) => { const c = SL_CORNERS.find((x) => x.items.so
   const latest = issues[0];
 
   const artItem = (a) => ({ href: `story/${a.slug}.html`, title: a.title, eye: a.eye, label: `${a.cat}　${a.issue.label}`, lead: a.lead || '', date: a.date });
-  // MB STARLIGHT のコーナー（記事は社内報の各号の写真を使うため、ここで計算する。定義は下の slCorners）
-  SL_CORNERS = slCorners(nlArts, issues, artItem, cimg);
   STORY_LATEST = nlArts.map(artItem);
 
   // 単独メディアの枠（ヘッダー・フッター）。コーポレートサイトへのリンクは控えめに残す
@@ -1327,58 +1326,107 @@ ${same.length ? sec('MORE', `ほかの「${esc(a.cat)}」の記事`, `<div class
   });
 }
 
-// ---------- starlight/（統合オウンドメディア「MB STARLIGHT」。コーポレートの共通ヘッダー・フッターを使う。2026-10-12 黒田さん承認） ----------
-// コーナー（5つ。記事URLは変えない。items 0件のコーナーは出さない）。社内報の記事データを使うため story ブロックから呼ぶ
-function slCorners(nlArts, issues, artItem, cimg) {
-  const YAMA = ['202608-budou-season', '202608-kitchencar-hanabi', '202602-kitchencar-toukaichi', '202605-agriyell', '202511-kiwi', '202512-marimo-cafe', '202603-senyo-yoru', '202602-marimo-tv'];
-  return [
-    { key: 'people', name: 'はたらく人', en: 'PEOPLE', desc: '一緒に働く仲間や、受賞の報告をご紹介します。', items: nlArts.filter((a) => ['社員紹介', '受賞報告'].includes(a.cat)).map(artItem) },
-    { key: 'newsletter', name: '社内報', en: 'NEWSLETTER', desc: '毎月発行している社内報「MB STORY」の各号です。', items: issues.map((is) => ({ href: `story/issue-${is.id}.html`, title: is.theme || `MB STORY ${is.label}`, eye: cimg(is.id), label: is.label, lead: '' })) },
-    { key: 'tips', name: 'お役立ち', en: 'TIPS', desc: 'ホームページやITの困りごとに役立つ話をまとめています。', items: blog.filter((p) => !p.draft).map((p) => ({ href: `blog/${p.slug}.html`, title: p.title, eye: p.thumb ? BA(p.thumb) : A('logo.png'), label: p.cat, lead: '', date: p.date })) },
-    { key: 'customers', name: 'お客様の挑戦', en: 'CUSTOMERS', desc: 'メディアブレインがお手伝いした、お客様の取り組みをご紹介します。', items: cases.map((c) => ({ href: `works/${c.slug}.html`, title: c.name, eye: WK(c.imgs[0]), label: c.chips[0] || '', lead: c.summary })) },
-    { key: 'yamanashi', name: '山梨で働く・暮らす', en: 'YAMANASHI', desc: '山梨の旬や地域のイベント、地元での取り組みをお届けします。', items: nlArts.filter((a) => YAMA.includes(a.slug)).map(artItem) },
-  ].filter((c) => c.items.length);
-}
+// ---------- starlight/（独立オウンドメディア「MB STARLIGHT」。独自のヘッダー・フッター。見た目は独自＝GROWTH PLUS+ と同じ例外。2026-10-12 黒田さん承認 v2） ----------
+// 連載6本。A・B・C・E は取材前のため coming soon の枠だけ（架空の人物・発言は作らない）。D・F は既存ブログを振り分け（URL は blog/ のまま）
 {
-  const SLDESC = 'メディアブレインの統合オウンドメディア「MB STARLIGHT」。はたらく人、お役立ち、お客様の挑戦、山梨で働く・暮らす、社内報の記事を読めます。';
-  // page() が starlight/ 配下のリンクに ../ を付けるため、リンクはサイトのルートからのパスで書く
-  const slCard = (i) => `<a href="${i.href}" class="ncard rv"><div class="im"><img src="${i.eye}" alt="" loading="lazy"></div><div class="meta"><span class="ct">${esc(i.label)}</span></div><h3>${esc(i.title)}</h3></a>`;
-  const slSky = '<div class="sl-sky" aria-hidden="true"><i></i><i></i><i></i></div>';
-  const slChips = (cur) => `<nav class="sl-chips" aria-label="MB STARLIGHT のコーナー"><a href="starlight/index.html"${cur ? '' : ' class="on"'}>TOP</a>${SL_CORNERS.map((x) => `<a href="starlight/${x.key}.html"${x === cur ? ' class="on"' : ''}>${esc(x.name)}</a>`).join('')}<a href="jindo.html">人道</a></nav>`;
-  const latest = SL_CORNERS.flatMap((c) => c.items.filter((i) => i.date)).filter((i, k, arr) => arr.findIndex((x) => x.href === i.href) === k).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
+  const blogItem = (p) => ({ href: `blog/${p.slug}.html`, title: p.title, eye: p.thumb ? BA(p.thumb) : A('logo.png'), label: p.cat, lead: '', date: p.date });
+  // ブログの振り分け。一覧にない新しい記事は、題名で 事務機器・印刷・オフィス・電話 → toolbox、それ以外 → ai-it
+  const TOOLBOX = ['print-cost-check', 'office-trouble-prepare', 'free-pdf-tools'];
+  const isTool = (p) => TOOLBOX.includes(p.slug) || /印刷|コピー|複合機|オフィス|電話|事務|PDF/.test(p.title);
+  const live = blog.filter((p) => !p.draft).sort((a, b) => b.date.localeCompare(a.date));
+  const CONSULT = 'contact.html?kind=consult';
+  SL_CORNERS = [
+    { key: 'hikaru', no: '01', type: 'series', name: '山梨で光る10人', short: '光る10人', en: 'TEN WHO SHINE IN YAMANASHI', desc: '山梨で挑戦する人に会いに行く連載です。',
+      points: ['山梨で新しいことに挑戦している人に、会いに行きます。', '毎回「あなたの“こうなりたい”は？」という10の質問と、インタビューでお話を聞きます。', '01から10まで、10人を順に紹介します。'],
+      slots: 10, cta: ['contact.html', 'お問い合わせ', '連載についてのご感想・お問い合わせはこちらから。'], items: [] },
+    { key: 'talk', no: '02', type: 'series', name: '社長と飲みながら', short: '社長と飲みながら', en: 'DRINKS WITH THE PRESIDENT', desc: 'メディアブレイン代表・黒田と、経営者やクリエイターの対談です。',
+      points: ['代表・黒田が、経営者やクリエイターと飲みながら話します。', '仕事のこと、これからのことを、対談の形でお届けします。'],
+      slots: 3, cta: ['book.html', '代表・黒田の著書を見る', '黒田の考え方は、著書でも紹介しています。'], items: [] },
+    { key: 'naka', no: '03', type: 'series', name: 'MBの中の人', short: 'MBの中の人', en: 'INSIDE MEDIA BRAIN', desc: 'メディアブレインの社員が主役の連載です。',
+      series: [['山梨に来た人', 'COME TO YAMANASHI', '県外から山梨に来て働く社員を紹介します。'], ['山梨の外で働く人', 'WORK OUTSIDE', '山梨の外で働く社員を紹介します。']],
+      slots: 3, cta: [RU('entry'), 'エントリーする', 'メディアブレインで働くことに興味を持った方は、採用サイトからエントリーできます。'], items: [] },
+    { key: 'ai-it', no: '04', type: 'pull', name: 'AI・ITのギモン', short: 'AI・ITのギモン', en: 'AI & IT QUESTIONS', desc: 'AI・IT・Web・セキュリティの、よくある疑問に答えます。',
+      cta: [CONSULT, 'ITのことを相談する', 'パソコン・ネットワーク・ホームページ・セキュリティのことは、まとめてご相談ください。'], items: live.filter((p) => !isTool(p)).map(blogItem) },
+    { key: 'food', no: '05', type: 'pull', name: '食と店づくり', short: '食と店づくり', en: 'FOOD & SHOPS', desc: '千与・marimo・キッチンカーの取り組みと、店を続ける工夫を紹介します。',
+      points: ['メディアブレインの飲食事業（千与・marimo・キッチンカー）の取り組みを紹介します。', 'お店を続けていくための工夫を、現場の目線でお伝えします。'],
+      slots: 3, cta: [CONSULT, '飲食店のことを相談する', '集客・予約・店づくりのことは、お気軽にご相談ください。'], items: [] },
+    { key: 'toolbox', no: '06', type: 'pull', name: '仕事の道具箱', short: '仕事の道具箱', en: 'WORK TOOLBOX', desc: '印刷コスト・オフィス・電話など、総務の疑問に答えます。',
+      cta: [CONSULT, 'オフィスのことを相談する', '複合機・電話・オフィス機器のことは、お気軽にご相談ください。'], items: live.filter(isTool).map(blogItem) },
+  ];
+  const SLDESC = 'メディアブレインのオウンドメディア「MB STARLIGHT」。山梨で挑戦する人、社員、仕事に役立つAI・IT・オフィスの話を届けます。';
+  const cHref = (c) => `starlight/${c.key}.html`;
+  const stars = '<div class="sl-stars" aria-hidden="true"><i></i><i></i><i></i></div>';
+  const logo = (tag = 'a') => `<${tag} class="sl-logo"${tag === 'a' ? ' href="starlight/index.html" aria-label="MB STARLIGHT トップ"' : ''}><b>MB</b><span>STAR<em>LIGHT</em></span></${tag}>`;
+  const slHead = (cur) => `<header class="sl-hd"><div class="sl-in">${logo()}
+<nav class="sl-nav" aria-label="MB STARLIGHT の連載">${SL_CORNERS.map((c) => `<a href="${cHref(c)}"${c.key === cur ? ' class="on" aria-current="page"' : ''}><small>${c.no}</small>${esc(c.short)}</a>`).join('')}</nav>
+<a class="sl-corp" href="index.html">メディアブレイン ↗</a></div></header>`;
+  const slFoot = `<footer class="sl-ft">${stars}<div class="sl-in">
+<div class="sl-ft-g"><div>${logo()}<p>山梨で挑戦する人と、はたらく人のための読みもの。<br>株式会社メディアブレインが運営しています。</p></div>
+<div><h4>SERIES</h4><ul>${SL_CORNERS.map((c) => `<li><a href="${cHref(c)}"><small>${c.no}</small>${esc(c.name)}</a></li>`).join('')}</ul></div>
+<div><h4>LINKS</h4><ul><li><a href="index.html">メディアブレイン公式サイト</a></li><li><a href="recruit.html">採用情報</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="story/index.html">社内報「MB STORY」</a></li><li><a href="jindo.html">代表のブログ「人道」</a></li><li><a href="${PRIVACY}">個人情報の取扱いについて</a></li></ul></div></div>
+<p class="sl-copy">© Media Brain Inc. MB STARLIGHT</p></div></footer>`;
+  const slpage = (file, title, desc, cur, body) => {
+    sitemap.push(file);
+    let html = head(title, desc, '', ' class="sl"', file) + slHead(cur) + `<main class="sl-main">${body}</main>` + slFoot + '</body></html>';
+    html = html.replace(/((?:href|src)=")(?![a-z][a-z0-9+.-]*:|#|\/|\.\.\/)/g, '$1../').replace(/url\((?!['"]?(?:[a-z]+:|\/))/g, 'url(../');
+    mkdirSync(join(OUT, 'starlight'), { recursive: true });
+    writeFileSync(join(OUT, file), html);
+  };
+  const tag = (c) => (c.items.length ? `<span class="sl-pill on">${c.items.length}本の記事</span>` : '<span class="sl-pill">COMING SOON</span>');
+  const dots = (c) => `<ol class="sl-dots" aria-label="${c.slots}回の枠">${Array.from({ length: c.slots }, (_, i) => `<li>${String(i + 1).padStart(2, '0')}</li>`).join('')}</ol>`;
+  const art = (i, k) => `<a class="sl-art" href="${i.href}"><div class="im"><img src="${i.eye}" alt="" loading="lazy"><b>${String(k + 1).padStart(2, '0')}</b></div><div class="tx"><small>${esc(i.label)}${i.date ? `<time datetime="${i.date}">${i.date.replace(/-/g, '.')}</time>` : ''}</small><h3>${esc(i.title)}</h3></div></a>`;
+  const others = (cur) => `<section class="sl-sec sl-others"><div class="sl-in"><h2 class="sl-h"><span>OTHER SERIES</span>ほかの連載</h2><div class="sl-ot">${SL_CORNERS.filter((c) => c !== cur).map((c) => `<a href="${cHref(c)}"><b>${c.no}</b><span><small>${c.en}</small>${esc(c.name)}</span></a>`).join('')}</div></div></section>`;
 
   // ---- トップ ----
-  page('starlight/index.html', 'MB STARLIGHT｜メディアブレインのオウンドメディア', SLDESC, `
-<div class="sl-fv">${slSky}<div class="wrap"><div class="crumb"><a href="index.html">HOME</a> / MB STARLIGHT</div>
-<p class="sl-en">OWNED MEDIA OF MEDIA BRAIN</p><h1 class="sl-logo">MB <b>STARLIGHT</b></h1><p class="sl-lead">一人ひとりが光る、メディアブレインの読みものです。</p></div></div>
-<section><div class="wrap">${sh('Corner', 'コーナーから読む')}
-<div class="sl-cors">${SL_CORNERS.map((c) => `<a href="starlight/${c.key}.html" class="rv"><img src="${c.items[0].eye}" alt="" loading="lazy"><span><small>${c.en}</small><b>${esc(c.name)}</b><em>${c.items.length}本</em></span></a>`).join('')}<a href="jindo.html" class="rv"><img src="${A('book-author.webp')}" alt="" loading="lazy"><span><small>JINDO</small><b>人道（代表のブログ）</b><em>代表のことば</em></span></a></div></div></section>
-${latest.length ? `<section class="soft"><div class="wrap">${sh('Latest', '最新の記事')}<div class="grid3">${latest.map(slCard).join('')}</div></div></section>` : ''}
-${SL_CORNERS.map((c, k) => `<section${k % 2 ? ' class="soft"' : ''}><div class="wrap">${sh(c.en.charAt(0) + c.en.slice(1).toLowerCase(), c.name)}<div class="grid3">${c.items.slice(0, 3).map(slCard).join('')}</div><p class="more-l"><a href="starlight/${c.key}.html">「${esc(c.name)}」の記事一覧 →</a></p></div></section>`).join('\n')}`);
+  const feat = SL_CORNERS.filter((c) => c.type === 'series');
+  const pull = SL_CORNERS.filter((c) => c.type === 'pull');
+  const latest = pull.flatMap((c) => c.items.map((i) => ({ ...i, label: c.name }))).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
+  slpage('starlight/index.html', 'MB STARLIGHT｜メディアブレインのオウンドメディア', SLDESC, '', `
+<section class="sl-fv">${stars}<div class="sl-in sl-fv-g">
+<div class="sl-fv-l"><p class="sl-kick"><span>OWNED MEDIA</span>by MEDIA BRAIN</p>
+<h1 class="sl-big" aria-label="MB STARLIGHT"><span class="mb">MB</span><span>STAR</span><span>LIGHT<i aria-hidden="true">✦</i></span></h1>
+<p class="sl-catch">山梨で光る人と、<br>はたらくヒントを。</p>
+<p class="sl-lead">山梨で挑戦する人、メディアブレインの社員、仕事に役立つAI・IT・オフィスの話。メディアブレインがつくる読みものです。</p></div>
+<ol class="sl-toc" aria-label="連載一覧">${SL_CORNERS.map((c) => `<li><a href="${cHref(c)}"><b>${c.no}</b><span>${esc(c.name)}<small>${c.en}</small></span><em>${c.items.length ? `${c.items.length}本` : 'SOON'}</em></a></li>`).join('')}</ol></div></section>
+<section class="sl-sec"><div class="sl-in"><h2 class="sl-h"><span>SERIES</span>人が主役の、3つの連載</h2>
+<div class="sl-feat">${feat.map((c) => `<a class="sl-fc sl-fc-${c.key}" href="${cHref(c)}">${stars}<b class="no">${c.no}</b><div class="tx">${tag(c)}<small>${c.en}</small><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p>${dots(c)}<i>連載を見る →</i></div></a>`).join('')}</div></div></section>
+<section class="sl-sec sl-pull"><div class="sl-in"><h2 class="sl-h"><span>FOR YOUR WORK</span>調べものはこちら</h2>
+<div class="sl-pc">${pull.map((c) => `<a href="${cHref(c)}"><b class="no">${c.no}</b><small>${c.en}</small><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p>${tag(c)}</a>`).join('')}</div></div></section>
+${latest.length ? `<section class="sl-sec"><div class="sl-in"><h2 class="sl-h"><span>NEW</span>新しい記事</h2><div class="sl-arts">${latest.map(art).join('')}</div></div></section>` : ''}
+<section class="sl-sec sl-about"><div class="sl-in"><h2 class="sl-h"><span>ABOUT</span>MB STARLIGHT について</h2><p>MB STARLIGHT は、株式会社メディアブレインのオウンドメディアです。山梨で挑戦する人や、メディアブレインで働く人に会いに行き、一人ひとりの“こうなりたい”を記事にしていきます。仕事の中で出てくるAI・IT・オフィスの疑問にも答えます。</p><p class="sl-btns"><a class="sl-btn" href="index.html">メディアブレイン公式サイトへ</a><a class="sl-btn ghost" href="recruit.html">採用情報を見る</a></p></div></section>`);
 
-  // ---- コーナー一覧 ----
-  SL_CORNERS.forEach((c) => page(`starlight/${c.key}.html`, `${c.name}｜MB STARLIGHT`, esc(`メディアブレインのオウンドメディア「MB STARLIGHT」の「${c.name}」。${c.desc}`), `
-<div class="sl-fv sl-ph">${slSky}<div class="wrap"><div class="crumb"><a href="index.html">HOME</a> / <a href="starlight/index.html">MB STARLIGHT</a> / ${esc(c.name)}</div>
-<p class="sl-en">${c.en}</p><h1>${esc(c.name)}</h1><p class="sl-lead">${esc(c.desc)}</p></div></div>
-<section><div class="wrap">${slChips(c)}<div class="grid3">${c.items.map(slCard).join('')}</div>
-${c.key === 'newsletter' ? '<p class="more-l"><a href="story/index.html">社内報「MB STORY」のトップへ →</a></p>' : ''}<p class="more-l"><a href="starlight/index.html">MB STARLIGHT のトップへ →</a></p></div></section>`));
+  // ---- 連載ページ ----
+  SL_CORNERS.forEach((c) => slpage(cHref(c), `${c.name}｜MB STARLIGHT`, esc(`メディアブレインのオウンドメディア「MB STARLIGHT」の連載「${c.name}」。${c.desc}`), c.key, `
+<section class="sl-fv sl-fv-sm">${stars}<div class="sl-in"><p class="sl-crumb"><a href="starlight/index.html">MB STARLIGHT</a> / ${esc(c.name)}</p>
+<div class="sl-ch"><b class="no">${c.no}</b><div><p class="sl-kick"><span>${c.type === 'series' ? 'SERIES' : 'FOR YOUR WORK'}</span>${c.en}</p><h1>${esc(c.name)}</h1><p class="sl-lead">${esc(c.desc)}</p>${tag(c)}</div></div></div></section>
+${c.points ? `<section class="sl-sec"><div class="sl-in"><h2 class="sl-h"><span>CONCEPT</span>この連載について</h2><ol class="sl-pts">${c.points.map((p, k) => `<li><b>${String(k + 1).padStart(2, '0')}</b><p>${esc(p)}</p></li>`).join('')}</ol></div></section>` : ''}
+${c.series ? `<section class="sl-sec"><div class="sl-in"><h2 class="sl-h"><span>TWO SERIES</span>2つのシリーズ</h2><div class="sl-ser">${c.series.map(([n, en, d]) => `<div><small>${en}</small><h3>${esc(n)}</h3><p>${esc(d)}</p></div>`).join('')}</div></div></section>` : ''}
+${c.items.length ? `<section class="sl-sec"><div class="sl-in"><h2 class="sl-h"><span>ARTICLES</span>記事一覧</h2><div class="sl-arts">${c.items.map(art).join('')}</div></div></section>` : ''}
+${c.slots ? `<section class="sl-sec sl-dark">${stars}<div class="sl-in"><h2 class="sl-h"><span>LINEUP</span>${c.slots}回のラインナップ</h2><div class="sl-slots${c.slots > 3 ? ' many' : ''}">${Array.from({ length: c.slots }, (_, i) => `<div class="sl-slot"><b>${String(i + 1).padStart(2, '0')}</b><span class="sl-pill">COMING SOON</span><dl><dt>肩書き</dt><dd>準備中</dd><dt>名前</dt><dd>準備中</dd></dl></div>`).join('')}</div><p class="sl-note">取材の準備を進めています。公開までお待ちください。</p></div></section>` : ''}
+${c.key === 'ai-it' ? `<section class="sl-sec"><div class="sl-in"><a class="sl-lab" href="sites/growth-lab/index.html"><small>GROWTH LAB</small><b>飲食店のデジタル活用は、Growth Lab で詳しく。</b><span>山梨の飲食店を、デジタルで育てるためのサイトです。</span><i>Growth Lab を見る ↗</i></a></div></section>` : ''}
+<section class="sl-sec"><div class="sl-in"><div class="sl-cta"><p>${esc(c.cta[2])}</p><a class="sl-btn" href="${c.cta[0]}">${esc(c.cta[1])} →</a></div></div></section>
+${others(c)}`));
 }
 
-// ---------- blog・works 記事の「次に読む」差し替え（コーナー確定後） ----------
+// ---------- blog 記事の「次に読む」差し替え（同じ STARLIGHT 連載の別の記事。該当なしは出さない） ----------
 for (const href of NEXT_PENDING) {
   const f = join(OUT, href); const nr = nextReads(href);
-  const inner = nr.items.length ? `<section class="soft nextreads"><div class="wrap">${sh('MB STARLIGHT', '次に読む')}<div class="grid3">${nr.items.map((i) => `<a href="${i.href}" class="ncard"><div class="im"><img src="${i.eye}" alt="" loading="lazy"></div><div class="meta"><span class="ct">${esc(i.label)}</span></div><h3>${esc(i.title)}</h3></a>`).join('')}</div><p class="more-l"><a href="starlight/${nr.corner.key}.html">MB STARLIGHT「${esc(nr.corner.name)}」の記事一覧 →</a></p></div></section>` : '';
+  const inner = nr.items.length ? `<section class="soft nextreads"><div class="wrap">${sh('MB STARLIGHT', `次に読む（${esc(nr.corner.name)}）`)}<div class="grid3">${nr.items.map((i) => `<a href="${i.href}" class="ncard"><div class="im"><img src="${i.eye}" alt="" loading="lazy"></div><div class="meta"><span class="ct">${esc(i.label)}</span></div><h3>${esc(i.title)}</h3></a>`).join('')}</div><p class="more-l"><a href="starlight/${nr.corner.key}.html">MB STARLIGHT「${esc(nr.corner.name)}」の記事一覧 →</a></p></div></section>` : '';
   const up = '../'.repeat(href.split('/').length - 1);
   writeFileSync(f, readFileSync(f, 'utf8').replace(`<!--NEXTREADS:${href}-->`, () => inner.replace(/((?:href|src)=")(?![a-z][a-z0-9+.-]*:|#|\/|\.\.\/)/g, `$1${up}`)));
 }
 
-// ---------- MB STARLIGHT の帯の差し替え（index・recruit・service・solutions。コーナー確定後） ----------
+// ---------- MB STARLIGHT の帯（index＝小さなバナー、recruit＝MBの中の人、service・solutions＝AI・ITのギモン／仕事の道具箱） ----------
 for (const file of STORY_PENDING) {
   const f = join(OUT, file); const up = '../'.repeat(file.split('/').length - 1);
   const html = readFileSync(f, 'utf8').replace(/<!--STORY:([^|]*)\|(\d+)\|([^|]*)\|([^>]*?)-->/g, (_, key, n, en, ja) => {
-    const sc = storyCards(key, +n); if (!sc.n) return '';
-    const more = key ? `starlight/${key}.html` : 'starlight/index.html';
-    return `<section class="soft story-band"><div class="wrap">${sh(en, ja)}<div class="grid3">${sc.html}</div><p class="more-l"><a href="${more}">${key ? `MB STARLIGHT「${esc(sc.corner.name)}」の記事一覧` : 'MB STARLIGHT をもっと読む'} →</a></p></div></section>`.replace(/((?:href|src)=")(?![a-z][a-z0-9+.-]*:|#|\/|\.\.\/)/g, `$1${up}`);
+    const c = SL_CORNERS.find((x) => x.key === key);
+    const bn = (href, title, text) => `<section class="story-band sl-bnw"><div class="wrap"><a class="sl-bn" href="${href}"><span class="sl-bn-k">MB STARLIGHT</span><b>${title}</b><span class="sl-bn-t">${text}</span><i>READ →</i></a></div></section>`;
+    let out;
+    if (!c) out = bn('starlight/index.html', '読みもの「MB STARLIGHT」', '山梨で挑戦する人、社員、仕事に役立つAI・IT・オフィスの話を届けます。');
+    else if (!c.items.length) out = bn(`starlight/${c.key}.html`, `${c.no}　${esc(c.name)}`, `${esc(c.desc)}（準備中）`);
+    else { const sc = storyCards(key, +n); out = `<section class="soft story-band"><div class="wrap">${sh(en, ja)}<div class="grid3">${sc.html}</div><p class="more-l"><a href="starlight/${key}.html">MB STARLIGHT「${esc(c.name)}」の記事一覧 →</a></p></div></section>`; }
+    return out.replace(/((?:href|src)=")(?![a-z][a-z0-9+.-]*:|#|\/|\.\.\/)/g, `$1${up}`);
   });
   writeFileSync(f, html);
 }

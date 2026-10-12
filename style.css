@@ -1178,36 +1178,153 @@ body.sx{background:#fff}
 
 /* MB STARLIGHT の帯・次に読む（コーポレート側） */
 .more-l{margin-top:28px;font-weight:700}.more-l a{color:var(--red)}.more-l a:hover{text-decoration:underline}
-
-/* MB STARLIGHT（starlight/）。夜空の黒に光の点（CSSのみ） */
-.sl-fv{position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 120%,var(--deep) 0%,#0a0a0b 60%);color:#fff;padding:clamp(56px,9vw,128px) 0 clamp(56px,8vw,112px)}
-.sl-fv .wrap{position:relative;z-index:1}
-.sl-fv .crumb,.sl-fv .crumb a{color:rgba(255,255,255,.7)}
-.sl-sky,.sl-sky i{position:absolute;inset:0;pointer-events:none}
-.sl-sky i{background-repeat:repeat;animation:sl-tw 4s ease-in-out infinite alternate}
-.sl-sky i:nth-child(1){background-image:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 120px 80px,#fff,transparent),radial-gradient(1.5px 1.5px at 200px 150px,#fff,transparent),radial-gradient(1px 1px at 60px 190px,#fff,transparent);background-size:240px 220px;opacity:.7}
-.sl-sky i:nth-child(2){background-image:radial-gradient(1.5px 1.5px at 40px 60px,#fff,transparent),radial-gradient(1px 1px at 170px 20px,#fff,transparent),radial-gradient(2px 2px at 260px 170px,#fff,transparent);background-size:320px 260px;animation-delay:1.3s;opacity:.55}
-.sl-sky i:nth-child(3){background-image:radial-gradient(2.5px 2.5px at 90px 110px,#db1d16,transparent),radial-gradient(2px 2px at 380px 40px,#fdecea,transparent);background-size:460px 300px;animation-delay:2.4s}
-@keyframes sl-tw{from{opacity:.25}to{opacity:.9}}
-@media (prefers-reduced-motion:reduce){.sl-sky i{animation:none}}
-.sl-en{font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.24em;color:#fdecea}
-.sl-logo{font-family:var(--en);font-size:clamp(40px,9vw,120px);font-weight:500;letter-spacing:-.03em;line-height:1;margin-top:16px}
-.sl-logo b{color:var(--red);font-weight:700}
-.sl-fv h1:not(.sl-logo){font-size:clamp(30px,4.4vw,52px);font-weight:900;line-height:1.3;margin-top:10px}
-.sl-lead{margin-top:20px;font-size:clamp(15px,1.6vw,18px);color:rgba(255,255,255,.85);max-width:640px}
-.sl-ph{padding:clamp(48px,7vw,96px) 0 clamp(36px,5vw,64px)}
-.sl-cors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.sl-cors a{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#0a0a0b}
-.sl-cors img{width:100%;height:100%;object-fit:cover;opacity:.55;transition:.5s}
-.sl-cors a:hover img{opacity:.8;transform:scale(1.05)}
-.sl-cors span{position:absolute;left:0;right:0;bottom:0;padding:16px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7))}
-.sl-cors small{display:block;font-family:var(--en);font-size:11px;font-weight:700;letter-spacing:.2em;color:#fdecea}
-.sl-cors b{display:block;font-size:clamp(15px,1.6vw,20px);font-weight:900;margin-top:4px}
-.sl-cors em{font-style:normal;font-size:12px;opacity:.8}
-.sl-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
-.sl-chips a{font-size:13px;font-weight:700;padding:6px 14px;border:1px solid var(--line);transition:.2s}
-.sl-chips a.on,.sl-chips a:hover{border-color:var(--red);color:var(--red)}
-@media (max-width:767px){.sl-cors{grid-template-columns:1fr 1fr}}
+/* MB STARLIGHT（starlight/。独立オウンドメディア。body.sl のページだけ＋HP側のバナー .sl-bn）。夜空に星の光（CSSのみ・画像なし） */
+body.sl{--sl-night:#060a1c;--sl-navy:#0e1638;--sl-ink:#e9ecf8;--sl-dim:rgba(233,236,248,.66);--sl-line:rgba(233,236,248,.14);--sl-star:#ffe08a;background:var(--sl-night);color:var(--sl-ink);overflow-x:hidden}
+body.sl a{color:inherit}
+body.sl main.sl-main{padding-top:0}
+.sl-in{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,40px);position:relative;z-index:1}
+.sl-stars,.sl-stars i{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sl-stars i{background-repeat:repeat;animation:sl-tw 5s ease-in-out infinite alternate}
+.sl-stars i:nth-child(1){background-image:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 120px 80px,#fff,transparent),radial-gradient(1.5px 1.5px at 200px 150px,#fff,transparent),radial-gradient(1px 1px at 60px 210px,#fff,transparent),radial-gradient(1px 1px at 250px 20px,#fff,transparent);background-size:300px 240px}
+.sl-stars i:nth-child(2){background-image:radial-gradient(1.5px 1.5px at 40px 60px,#fff,transparent),radial-gradient(1px 1px at 170px 20px,#fff,transparent),radial-gradient(2px 2px at 330px 170px,var(--sl-star,#fff),transparent),radial-gradient(1px 1px at 90px 260px,#fff,transparent);background-size:420px 320px;animation-delay:-2.5s}
+.sl-stars i:nth-child(3){background-image:radial-gradient(2.5px 2.5px at 90px 110px,#db1d16,transparent),radial-gradient(3px 3px at 480px 60px,rgba(255,255,255,.9),transparent),radial-gradient(14px 14px at 480px 60px,rgba(255,255,255,.12),transparent);background-size:620px 400px;animation-duration:7s}
+@keyframes sl-tw{from{opacity:.3}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sl-stars i{animation:none}}
+/* ヘッダー */
+.sl-hd{position:sticky;top:0;z-index:50;background:rgba(6,10,28,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--sl-line)}
+.sl-hd .sl-in{display:flex;align-items:center;gap:28px;height:64px}
+.sl-logo{display:inline-flex;align-items:center;gap:8px;font-family:"Montserrat",var(--en);font-weight:700;line-height:1;white-space:nowrap;color:#fff}
+.sl-logo b{background:var(--red);color:#fff;font-size:15px;padding:5px 6px 4px;letter-spacing:.04em}
+.sl-logo span{font-size:18px;letter-spacing:.18em}.sl-logo em{font-style:normal;color:var(--sl-star)}
+.sl-nav{display:flex;gap:20px;flex:1;justify-content:center;overflow-x:auto;scrollbar-width:none;font-size:13px;font-weight:700}
+.sl-nav::-webkit-scrollbar{display:none}
+.sl-nav a{white-space:nowrap;color:var(--sl-dim);padding:6px 0;border-bottom:2px solid transparent;transition:.2s}
+.sl-nav small{font-family:"Montserrat",var(--en);font-size:10px;color:var(--red);margin-right:5px}
+.sl-nav a:hover,.sl-nav a.on{color:#fff;border-color:var(--red)}
+.sl-corp{font-size:12px;color:var(--sl-dim);white-space:nowrap}.sl-corp:hover{color:#fff}
+@media (max-width:1023px){.sl-hd .sl-in{flex-wrap:wrap;height:auto;padding-top:12px;gap:8px 16px}.sl-hd .sl-corp{margin-left:auto}.sl-nav{order:3;flex:0 0 100%;justify-content:flex-start;padding-bottom:6px;gap:18px}}
+/* 共通 */
+.sl-sec{position:relative;padding:clamp(56px,8vw,104px) 0;border-top:1px solid var(--sl-line)}
+.sl-h{font-size:clamp(24px,3.2vw,38px);font-weight:900;line-height:1.35;margin-bottom:clamp(28px,4vw,44px);color:#fff}
+.sl-h span{display:block;font-family:"Montserrat",var(--en);font-size:12px;font-weight:700;letter-spacing:.3em;color:var(--sl-star);margin-bottom:10px}
+.sl-pill{display:inline-block;font-family:"Montserrat",var(--en);font-size:10.5px;font-weight:700;letter-spacing:.16em;padding:5px 12px;border:1px solid rgba(255,224,138,.6);color:var(--sl-star);border-radius:999px;white-space:nowrap}
+.sl-pill.on{background:var(--red);border-color:var(--red);color:#fff}
+.sl-btn{display:inline-block;background:var(--red);color:#fff!important;font-weight:700;padding:14px 26px;border-radius:999px;transition:.2s}
+.sl-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(219,29,22,.35)}
+.sl-btn.ghost{background:transparent;border:1px solid var(--sl-line)}
+.sl-kick{font-family:"Montserrat",var(--en);font-size:12px;font-weight:700;letter-spacing:.24em;color:var(--sl-dim);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.sl-kick span{background:#fff;color:var(--sl-night);padding:4px 10px;border-radius:999px}
+/* FV */
+.sl-fv{position:relative;overflow:hidden;background:radial-gradient(ellipse 80% 70% at 85% 110%,rgba(219,29,22,.32),transparent 60%),radial-gradient(ellipse 60% 60% at 10% 0%,rgba(60,80,170,.35),transparent 60%),linear-gradient(180deg,var(--sl-night),var(--sl-navy));padding:clamp(56px,8vw,112px) 0 clamp(56px,7vw,96px)}
+.sl-fv-g{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,5vw,72px);align-items:end}
+.sl-big{font-family:"Montserrat",var(--en);font-weight:700;font-size:clamp(64px,11.5vw,168px);line-height:.86;letter-spacing:-.04em;margin-top:22px;color:#fff}
+.sl-big span{display:block}
+.sl-big .mb{font-size:.34em;letter-spacing:.02em;color:#fff;background:var(--red);display:inline-block;padding:.1em .2em .04em;margin-bottom:.18em;line-height:1}
+.sl-big span:nth-child(3){color:transparent;-webkit-text-stroke:2px var(--sl-star)}
+.sl-big i{font-style:normal;-webkit-text-stroke:0;color:var(--sl-star);font-size:.36em;vertical-align:top;margin-left:.08em;display:inline-block;animation:sl-tw 2.4s ease-in-out infinite alternate}
+.sl-catch{font-size:clamp(24px,3.4vw,40px);font-weight:900;line-height:1.4;margin-top:28px;color:#fff}
+.sl-lead{margin-top:16px;font-size:clamp(14px,1.5vw,16px);line-height:1.9;color:var(--sl-dim);max-width:560px}
+.sl-toc{list-style:none;padding:0;margin:0;border-top:1px solid var(--sl-line)}
+.sl-toc a{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid var(--sl-line);transition:.25s}
+.sl-toc b{font-family:"Montserrat",var(--en);font-size:26px;color:transparent;-webkit-text-stroke:1px #fff;transition:.25s}
+.sl-toc span{font-size:16px;font-weight:900;color:#fff;line-height:1.35}
+.sl-toc small{display:block;font-family:"Montserrat",var(--en);font-size:10px;letter-spacing:.18em;color:var(--sl-dim);font-weight:700}
+.sl-toc em{font-style:normal;font-family:"Montserrat",var(--en);font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--sl-star)}
+.sl-toc a:hover{padding-left:12px;background:rgba(255,255,255,.04)}.sl-toc a:hover b{color:var(--red);-webkit-text-stroke-color:var(--red)}
+/* 看板連載 */
+.sl-feat{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px}
+.sl-fc{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:440px;padding:28px;border-radius:20px;background:linear-gradient(160deg,#18225a,var(--sl-night) 75%);border:1px solid var(--sl-line);transition:.35s}
+.sl-fc-talk{background:linear-gradient(160deg,#3a1030,var(--sl-night) 75%)}
+.sl-fc-naka{background:linear-gradient(160deg,#103a44,var(--sl-night) 75%)}
+.sl-fc:hover{transform:translateY(-4px);border-color:rgba(255,224,138,.5)}
+.sl-fc .no{position:absolute;top:8px;right:20px;font-family:"Montserrat",var(--en);font-size:clamp(88px,9vw,128px);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.5)}
+.sl-fc .tx{position:relative}
+.sl-fc small{display:block;margin-top:16px;font-family:"Montserrat",var(--en);font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--sl-star)}
+.sl-fc h3{font-size:clamp(24px,2.3vw,30px);font-weight:900;line-height:1.25;margin-top:6px;color:#fff}
+.sl-fc-hikaru h3{font-size:clamp(28px,3.2vw,42px)}
+.sl-fc p{margin-top:10px;font-size:14px;line-height:1.8;color:var(--sl-dim)}
+.sl-fc i{display:inline-block;margin-top:18px;font-style:normal;font-weight:700;font-size:13px;color:#fff;border-bottom:1px solid var(--red)}
+.sl-dots{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.sl-dots li{width:30px;height:30px;border-radius:50%;border:1px dashed rgba(255,255,255,.35);display:grid;place-items:center;font-family:"Montserrat",var(--en);font-size:10px;font-weight:700;color:var(--sl-dim)}
+/* 調べもの */
+.sl-pull{background:linear-gradient(180deg,transparent,rgba(14,22,56,.7))}
+.sl-pc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sl-pc a{position:relative;display:block;padding:26px 24px 24px;border-radius:16px;background:#fff;color:var(--ink)!important;transition:.3s;overflow:hidden}
+.sl-pc a:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.sl-pc .no{font-family:"Montserrat",var(--en);font-size:44px;line-height:1;color:var(--red)}
+.sl-pc small{display:block;margin-top:14px;font-family:"Montserrat",var(--en);font-size:10.5px;font-weight:700;letter-spacing:.2em;color:var(--mute)}
+.sl-pc h3{font-size:22px;font-weight:900;margin-top:4px}
+.sl-pc p{margin:8px 0 16px;font-size:13.5px;line-height:1.8;color:var(--mute)}
+.sl-pc .sl-pill:not(.on){color:var(--ink);border-color:var(--line)}
+/* 記事カード */
+.sl-arts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.sl-art{display:block;transition:.3s}
+.sl-art .im{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:var(--sl-navy)}
+.sl-art img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.sl-art:hover img{transform:scale(1.05)}
+.sl-art .im b{position:absolute;left:10px;top:8px;font-family:"Montserrat",var(--en);font-size:28px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.sl-art small{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:11.5px;font-weight:700;color:var(--sl-star)}
+.sl-art time{color:var(--sl-dim);font-family:"Montserrat",var(--en)}
+.sl-art h3{font-size:15px;font-weight:700;line-height:1.6;margin-top:6px;color:#fff}
+.sl-about p{max-width:760px;line-height:2;color:var(--sl-dim)}
+.sl-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+/* 連載ページ */
+.sl-fv-sm{padding:clamp(40px,6vw,80px) 0 clamp(44px,6vw,80px)}
+.sl-crumb{font-size:12px;color:var(--sl-dim);margin-bottom:clamp(20px,3vw,36px)}.sl-crumb a:hover{color:#fff}
+.sl-ch{display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,3vw,40px);align-items:center}
+.sl-ch .no{font-family:"Montserrat",var(--en);font-size:clamp(88px,15vw,200px);line-height:.85;color:transparent;-webkit-text-stroke:2px var(--sl-star)}
+.sl-ch h1{font-size:clamp(32px,5.4vw,64px);font-weight:900;line-height:1.2;margin:14px 0 4px;color:#fff}
+.sl-ch .sl-pill{margin-top:18px}
+.sl-pts{list-style:none;padding:0;margin:0;display:grid;gap:12px;max-width:860px}
+.sl-pts li{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:center;padding:18px 22px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--sl-line)}
+.sl-pts b{font-family:"Montserrat",var(--en);font-size:26px;color:var(--red)}
+.sl-pts p{line-height:1.8;color:var(--sl-ink)}
+.sl-ser{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sl-ser div{padding:28px;border-radius:16px;background:linear-gradient(150deg,#16204e,var(--sl-night));border:1px solid var(--sl-line)}
+.sl-ser small{font-family:"Montserrat",var(--en);font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--sl-star)}
+.sl-ser h3{font-size:clamp(22px,2.6vw,30px);font-weight:900;margin:6px 0 8px;color:#fff}
+.sl-ser p{color:var(--sl-dim);line-height:1.8}
+.sl-dark{background:linear-gradient(180deg,var(--sl-navy),var(--sl-night));overflow:hidden}
+.sl-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sl-slots.many{grid-template-columns:repeat(5,1fr)}
+.sl-slot{position:relative;padding:20px;border-radius:14px;border:1px dashed rgba(255,255,255,.28);background:rgba(6,10,28,.55);min-height:200px;display:flex;flex-direction:column;gap:12px}
+.sl-slot b{font-family:"Montserrat",var(--en);font-size:52px;line-height:1;color:transparent;-webkit-text-stroke:1.5px #fff}
+.sl-slot .sl-pill{align-self:flex-start}
+.sl-slot dl{margin:auto 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:12px}
+.sl-slot dt{color:var(--sl-dim)}.sl-slot dd{margin:0;color:var(--sl-ink);font-weight:700}
+.sl-note{margin-top:20px;font-size:13px;color:var(--sl-dim)}
+.sl-lab{display:grid;gap:6px;padding:28px;border-radius:16px;background:#fff;color:var(--ink)!important;border-left:6px solid var(--red);transition:.3s}
+.sl-lab:hover{transform:translateY(-2px)}
+.sl-lab small{font-family:"Montserrat",var(--en);font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--red)}
+.sl-lab b{font-size:clamp(18px,2.2vw,24px);font-weight:900}.sl-lab span{color:var(--mute);font-size:14px}.sl-lab i{font-style:normal;font-weight:700;font-size:13px;margin-top:6px}
+.sl-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:clamp(24px,4vw,40px);border-radius:20px;background:linear-gradient(120deg,rgba(219,29,22,.22),rgba(14,22,56,.9));border:1px solid rgba(219,29,22,.45)}
+.sl-cta p{font-size:clamp(15px,1.7vw,18px);font-weight:700;line-height:1.7;color:#fff;max-width:640px}
+.sl-ot{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.sl-ot a{display:flex;gap:10px;align-items:center;padding:14px;border-radius:12px;border:1px solid var(--sl-line);transition:.25s}
+.sl-ot a:hover{border-color:var(--red);background:rgba(255,255,255,.04)}
+.sl-ot b{font-family:"Montserrat",var(--en);font-size:22px;color:var(--red)}
+.sl-ot span{font-size:13px;font-weight:900;line-height:1.4;color:#fff}.sl-ot small{display:block;font-family:"Montserrat",var(--en);font-size:9px;letter-spacing:.14em;color:var(--sl-dim)}
+/* フッター */
+.sl-ft{position:relative;overflow:hidden;background:#03050f;border-top:1px solid var(--sl-line);padding:64px 0 28px;font-size:13px;color:var(--sl-dim)}
+.sl-ft-g{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.sl-ft p{margin-top:16px;line-height:1.9}
+.sl-ft h4{font-family:"Montserrat",var(--en);font-size:12px;letter-spacing:.24em;color:#fff;margin-bottom:12px}
+.sl-ft ul{list-style:none;padding:0;margin:0}.sl-ft li{margin-bottom:8px}
+.sl-ft li small{font-family:"Montserrat",var(--en);color:var(--red);margin-right:8px;font-weight:700}
+.sl-ft a:hover{color:#fff}
+.sl-copy{margin-top:40px;font-family:"Montserrat",var(--en);font-size:11px;letter-spacing:.14em}
+@media (max-width:1023px){.sl-fv-g{grid-template-columns:1fr}.sl-feat{grid-template-columns:1fr}.sl-fc{min-height:340px}.sl-pc{grid-template-columns:1fr}.sl-arts{grid-template-columns:1fr 1fr}.sl-slots.many{grid-template-columns:repeat(2,1fr)}.sl-ot{grid-template-columns:1fr 1fr}}
+@media (max-width:767px){.sl-slots{grid-template-columns:1fr}.sl-slots.many{grid-template-columns:repeat(2,minmax(0,1fr))}.sl-slot{min-height:170px;padding:16px 14px}.sl-slot .sl-pill{font-size:9.5px;padding:4px 8px;letter-spacing:.1em}.sl-slot b{font-size:40px}.sl-ser{grid-template-columns:1fr}.sl-ft-g{grid-template-columns:1fr;gap:28px}.sl-ch{grid-template-columns:1fr}.sl-ch .no{font-size:88px}.sl-big .mb{font-size:.4em}}
+@media (max-width:479px){.sl-arts{grid-template-columns:1fr}.sl-ot{grid-template-columns:1fr}.sl-fc{padding:22px}.sl-toc a{grid-template-columns:44px 1fr auto}}
+/* HP側の小さなバナー（index・recruit など） */
+.sl-bnw{padding:clamp(32px,5vw,56px) 0}
+.sl-bn{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px 24px;padding:24px clamp(20px,3vw,36px);border-radius:16px;color:#fff;background:radial-gradient(1px 1px at 20px 30px,#fff,transparent) 0 0/180px 120px,radial-gradient(1.5px 1.5px at 120px 80px,#fff,transparent) 0 0/240px 140px,radial-gradient(ellipse at 90% 120%,rgba(219,29,22,.45),transparent 60%),linear-gradient(120deg,#060a1c,#0e1638);transition:.3s}
+.sl-bn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(6,10,28,.3)}
+.sl-bn-k{font-family:"Montserrat",var(--en);font-size:12px;font-weight:700;letter-spacing:.2em;padding:5px 10px;border:1px solid rgba(255,255,255,.4);border-radius:999px;white-space:nowrap}
+.sl-bn b{font-size:clamp(17px,2vw,22px);font-weight:900}
+.sl-bn-t{grid-column:2;font-size:13px;color:rgba(255,255,255,.75)}
+.sl-bn i{grid-row:1/3;grid-column:3;font-style:normal;font-family:"Montserrat",var(--en);font-weight:700;font-size:13px;letter-spacing:.12em}
+@media (max-width:767px){.sl-bn{grid-template-columns:1fr}.sl-bn-t,.sl-bn i{grid-column:1;grid-row:auto}.sl-bn-k{justify-self:start}}
 
 /* ---------- 課題解決ページのストーリー版（solutions/*.html で story があるページだけ。st2-） ---------- */
 .st2{padding:clamp(56px,8vw,104px) 0;background:var(--soft)}
