@@ -21,7 +21,8 @@ const NAV = [
   ['business.html', '事業案内', [['business-bp.html', 'ビジネスパートナー（OA卸）'], ['business-am.html', 'エリアマーケティング（直販）'], ['business-it.html', 'デジタルソリューション（ICT）'], ['business-food.html', '飲食事業部'], ['partner.html', 'ご販売店様へ（お取引のご案内）']]],
   ['service.html', 'サービス', [['solutions.html', '課題から探す（課題解決）'], ['branding.html', 'ブランディング（インナー・アウター）'], ['newsletter-service.html', '社内報制作'], ['consulting.html', '代表によるコンサルティング'], ['service.html#k-sales', 'GROWTH PLUS+（営業にAIを）'], ['service.html#k-energy', '節電・アイグリーズ'], ['web.html', '売れるHP（ホームページ制作）'], ['service.html#k-people', 'カスハラ対策'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-ict', 'ICT・セキュリティ'], ['service.html#k-place', '場づくり']]],
   ['works.html', '導入実績', []],
-  ['news.html', 'お知らせ', [['news.html', 'お知らせ'], ['story/index.html', 'MB STORY（社内報・オウンドメディア）'], ['blog.html', 'ブログ']]],
+  ['story/index.html', 'MB STORY', []],
+  ['news.html', 'お知らせ', [['news.html', 'お知らせ'], ['blog.html', 'ブログ']]],
   ['jindo.html', '人道', []],
   ['recruit.html', '採用情報', []],
 ];
@@ -87,7 +88,7 @@ const splash = `<div id="splash" aria-hidden="true"><div class="in"><img class="
 
 const header = (cur) => `<header><div class="wrap bar">
 <a href="index.html" class="logo" aria-label="株式会社メディアブレイン"><img src="${A('logo.png')}" alt="mediaBRAIN Grit For The Customer"></a>
-<nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'works.html' && cur.startsWith('works/')) || (h === 'service.html' && /^(products\/|solutions|inner-branding|branding|consulting)/.test(cur)) || (h === 'jindo.html' && cur.startsWith('jindo/')) || (h === 'news.html' && cur.startsWith('story/')) ? ' class="on"' : ''}>${t}</a>${sub.length ? `<div class="sub">${sub.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>` : ''}</li>`).join('')}</ul></nav>
+<nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'works.html' && cur.startsWith('works/')) || (h === 'service.html' && /^(products\/|solutions|inner-branding|branding|consulting)/.test(cur)) || (h === 'jindo.html' && cur.startsWith('jindo/')) || (h === 'story/index.html' && cur.startsWith('story/')) ? ' class="on"' : ''}>${t}</a>${sub.length ? `<div class="sub">${sub.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>` : ''}</li>`).join('')}</ul></nav>
 <div class="hr"><a class="tel h" href="tel:${TEL}">${TEL}</a><a class="btn s line hd-rec" href="recruit.html">採用情報</a><a class="btn s" href="contact.html">お問い合わせ</a><button class="menu" id="menu" aria-label="メニュー" aria-controls="nav" aria-expanded="false">MENU</button></div></div></header><main>`;
 
 const cta = `<section class="cta-band"><div class="wrap">
@@ -116,8 +117,12 @@ const sh = (en, ja, more) => `<div class="sh rv"><h2>${en}<small>${ja}</small></
 // blog・works 記事は story ブロック（コーナー確定）より前に生成されるため、「次に読む」は目印だけ置き、story ブロックの後で差し替える
 const NEXT_PENDING = [];
 const nextMark = (href) => { NEXT_PENDING.push(href); return `<!--NEXTREADS:${href}-->`; };
+// 帯（MB STORY の記事カード）も story ブロックより前のページから使うため、目印だけ置いて後で差し替える（storyCards は下で定義）
+const STORY_PENDING = [];
+const storyMark = (key, n, en, ja) => `<!--STORY:${key || ''}|${n}|${en}|${ja}-->`;
 const page = (file, title, desc, body, { noCta = false, splashOn = false, css = '', cls = '', noindex = false } = {}) => {
   if (!noindex) sitemap.push(file);
+  if (body.includes('<!--STORY:')) STORY_PENDING.push(file);
   let html = head(`${title} | 株式会社メディアブレイン`, desc, css, cls, file, noindex) + (splashOn ? splash : '') + header(file) + body + (noCta ? '' : cta) + footer;
   // pages in a subfolder (e.g. blog/<slug>.html): prefix relative links with ../
   const up = '../'.repeat(file.split('/').length - 1);
@@ -512,6 +517,7 @@ ${k.proof ? `<p class="proof">${k.proof}</p>` : ''}${k.feature ? gpBlock : ''}</
 <a class="btn" href="contact.html?kind=${(CTA[k.id] || [])[1] || 'consult'}&amp;topic=${k.id}">${(CTA[k.id] || [])[0] || 'このコトを相談する'} →</a>${k.page ? `<a class="btn line" href="${k.page[0]}">${k.page[1]} →</a>` : ''}${k.page2 ? `<a class="btn line" href="${k.page2[0]}">${k.page2[1]} →</a>` : ''}</div>
 </div></div></section>`).join('\n')}
 
+${storyMark('customers', 3, 'Customers', 'お客様の挑戦（MB STORY）')}
 <section class="band"><div class="wrap">
 ${sh('How we work', '進め方')}
 <div class="quad" style="grid-template-columns:repeat(3,1fr)">
@@ -709,7 +715,8 @@ page('recruit.html','採用情報｜山梨・甲府で働く', 'メディアブ�
 <div class="grid4">${JOBS.map(([k, h, p, chips, img]) => `<a href="${RU(k)}" class="card rv"><div class="im"><img src="${A(img)}" alt="${h}" loading="lazy"></div><h3>${h}</h3><p>${p}</p><div class="chips">${chips.map((c) => `<span>${c}</span>`).join('')}</div></a>`).join('')}</div>
 <div class="gp-cta" style="margin-top:40px"><a class="btn" href="${RU('entry')}">気軽にエントリー →</a><a class="btn line" href="${RU('list')}">採用サイトで詳しく見る</a></div>
 <p class="note" style="margin-top:14px;font-size:12.5px;color:var(--mute)">応募は採用サイトのエントリーフォームで受け付けています。職種が決まっていない方は「まずは話を聞いてみたい」を選んでください。</p></div></section>
-<section><div class="wrap split"><div class="im rv"><img src="${A('n-story-1200.webp')}" alt="MB STORY" loading="lazy"></div><div class="rv"><div class="sh"><h2>MB STORY<small>デジタル社内報</small></h2></div><p class="lead">毎月発行のデジタル社内報で、社内の様子や社員をご紹介しています。</p><div class="gp-cta" style="margin-top:28px"><a class="btn" href="${NEWSLETTER}">社内報を読む →</a><a class="btn line" href="contact.html?kind=other">採用について問い合わせる</a></div></div></div></section>`);
+<section><div class="wrap split"><div class="im rv"><img src="${A('n-story-1200.webp')}" alt="MB STORY" loading="lazy"></div><div class="rv"><div class="sh"><h2>MB STORY<small>デジタル社内報</small></h2></div><p class="lead">毎月発行のデジタル社内報で、社内の様子や社員をご紹介しています。</p><div class="gp-cta" style="margin-top:28px"><a class="btn" href="${NEWSLETTER}">社内報を読む →</a><a class="btn line" href="contact.html?kind=other">採用について問い合わせる</a></div></div></div></section>
+${storyMark('people', 3, 'People', '一緒に働く仲間（MB STORY）')}`);
 
 // ---------- entry / contact forms (posted to send.php, which mails info@media-b.com) ----------
 const consent = `<label class="agree"><input type="checkbox" name="agree" value="1" required><span><a href="${PRIVACY}" target="_blank" rel="noopener">個人情報の取扱いについて</a>に同意します<small>必須</small></span></label>`;
@@ -861,6 +868,7 @@ page('index.html', '山梨のOA機器・ICT総合商社（甲府市）', '山梨
 ${sh('News', 'お知らせ', 'news.html')}
 <div class="tabs rv">${['ALL', 'お知らせ', 'プレスリリース', 'メディア掲載'].map((t, i) => `<button data-f="${t}"${i ? '' : ' class="on"'}>${t}</button>`).join('')}</div>
 <div class="ncards feat">${newsList.slice(0, 9).map(ncard).join('')}</div></div></section>
+${storyMark('', 6, 'MB STORY', '社内報の最新記事')}
 
 <section class="tband"><div class="tband-mq" aria-hidden="true"><div>${'<span>GRIT FOR THE CUSTOMER</span><span>あなたとつくる、いまとミライ</span>'.repeat(4)}</div></div>
 <div class="wrap tband-g"><div class="tband-t"><small class="rv">BRAND VISION</small>
@@ -1077,6 +1085,7 @@ ${nextMark(`blog/${p.slug}.html`)}
 </div></div></section>
 <section class="soft"><div class="wrap">${sh('Means', '解決に使える商品・サービス', 'service.html#means')}
 <div class="grid4">${means.map(([h, n, p]) => `<a href="${h}" class="bz-link rv"><b>${esc(n)}</b><span>${esc(p)}</span><i>VIEW</i></a>`).join('')}</div></div></section>
+${storyMark('tips', 3, 'Tips', 'あわせて読みたい（MB STORY）')}
 <section><div class="wrap"><div class="post-cta" style="max-width:none"><p>課題がいくつも重なっている場合は、まとめてご相談ください。OA・ICT・ホームページ・人と組織づくりまで、窓口ひとつでお受けします（お電話 ${TEL}）。</p><a class="btn" href="contact.html?kind=${s.kind}&amp;topic=${s.topic}">お問い合わせ →</a><a class="btn line" href="consulting.html">代表によるコンサルティング</a></div>
 <nav class="pnav" aria-label="前後の課題">${nb[0] ? `<a href="solutions/${nb[0].slug}.html">← ${esc(nb[0].title)}</a>` : '<span></span>'}<a href="solutions.html">一覧へ</a>${nb[1] ? `<a href="solutions/${nb[1].slug}.html">${esc(nb[1].title)} →</a>` : '<span></span>'}</nav>
 <script type="application/ld+json">${ld}</script></div></section>`);
@@ -1193,6 +1202,13 @@ ${nsStep([['フレームワークで制作', '決めたフレームに沿って�
 // ---------- story/（オウンドメディア「MB STORY」。コーポレートの共通ヘッダー・フッターを使わない単独メディア。2026-10-12 黒田さん指示） ----------
 let STORY_CORNERS = []; // story ブロックで代入（コーナー定義。HP側の露出でも使う）
 // href を含む最初のコーナーの別の記事を最大 n 件返す（自分自身は除く）
+let STORY_LATEST = []; // 社内報記事の新しい順（story ブロックで代入）
+// コーナー key の先頭 n 件のカード HTML（コーポレート側の見た目）。key 省略時は社内報記事の新しい順
+const storyCards = (key, n = 3) => {
+  const c = key ? STORY_CORNERS.find((x) => x.key === key) : null;
+  const items = (key ? (c ? c.items : []) : STORY_LATEST).slice(0, n);
+  return { corner: c, html: items.map((i) => `<a href="${i.href}" class="ncard rv"><div class="im"><img src="${i.eye}" alt="" loading="lazy"></div><div class="meta"><span class="ct">${esc(i.label)}</span></div><h3>${esc(i.title)}</h3></a>`).join(''), n: items.length };
+};
 const nextReads = (href, n = 3) => { const c = STORY_CORNERS.find((x) => x.items.some((i) => i.href === href)); return c ? { corner: c, items: c.items.filter((i) => i.href !== href).slice(0, n) } : { corner: null, items: [] }; };
 // 社内報データは data/newsletter.mjs。写真は紙面から切り抜いた assets/story/crop/<号>-p<ページ>-<連番>.jpg（記事の page と対応）。
 {
@@ -1225,6 +1241,7 @@ const nextReads = (href, n = 3) => { const c = STORY_CORNERS.find((x) => x.items
     { key: 'yamanashi', name: '山梨で働く・暮らす', en: 'YAMANASHI', desc: '山梨の旬や地域のイベント、地元での取り組みをお届けします。', items: nlArts.filter((a) => YAMA.includes(a.slug)).map(artItem) },
   ].filter((c) => c.items.length);
   STORY_CORNERS = CORNERS;
+  STORY_LATEST = nlArts.map(artItem);
 
   // 単独メディアの枠（ヘッダー・フッター）。コーポレートサイトへのリンクは控えめに残す
   const sxHead = (cur) => `<div class="sx-hd"><div class="sx-in">
@@ -1320,6 +1337,17 @@ for (const href of NEXT_PENDING) {
   const inner = nr.items.length ? `<section class="soft nextreads"><div class="wrap">${sh('MB STORY', '次に読む')}<div class="grid3">${nr.items.map((i) => `<a href="${i.href}" class="ncard"><div class="im"><img src="${i.eye}" alt="" loading="lazy"></div><div class="meta"><span class="ct">${esc(i.label)}</span></div><h3>${esc(i.title)}</h3></a>`).join('')}</div><p class="more-l"><a href="story/corner-${nr.corner.key}.html">${esc(nr.corner.name)}の記事一覧 →</a></p></div></section>` : '';
   const up = '../'.repeat(href.split('/').length - 1);
   writeFileSync(f, readFileSync(f, 'utf8').replace(`<!--NEXTREADS:${href}-->`, () => inner.replace(/((?:href|src)=")(?![a-z][a-z0-9+.-]*:|#|\/|\.\.\/)/g, `$1${up}`)));
+}
+
+// ---------- MB STORY の帯の差し替え（index・recruit・service・solutions。コーナー確定後） ----------
+for (const file of STORY_PENDING) {
+  const f = join(OUT, file); const up = '../'.repeat(file.split('/').length - 1);
+  const html = readFileSync(f, 'utf8').replace(/<!--STORY:([^|]*)\|(\d+)\|([^|]*)\|([^>]*?)-->/g, (_, key, n, en, ja) => {
+    const sc = storyCards(key, +n); if (!sc.n) return '';
+    const more = key ? `story/corner-${key}.html` : 'story/index.html';
+    return `<section class="soft story-band"><div class="wrap">${sh(en, ja, more)}<div class="grid3">${sc.html}</div><p class="more-l"><a href="${more}">${key ? esc(sc.corner.name) + 'の記事一覧' : 'MB STORY をもっと読む'} →</a></p></div></section>`.replace(/((?:href|src)=")(?![a-z][a-z0-9+.-]*:|#|\/|\.\.\/)/g, `$1${up}`);
+  });
+  writeFileSync(f, html);
 }
 
 // ---------- jindo.html + jindo/<slug>.html（人道: 代表・黒田の考え方。データは data/jindo.mjs） ----------

@@ -21,5 +21,25 @@ ok(pc.includes('次に読む') && pc.includes('MB STORY'), 'pc-trouble に次に
 const pcn = (pc.split('class="soft nextreads"')[1] || '').split('</section>')[0];
 ok(pcn.includes('href="../blog/') && !pcn.includes('blog/pc-trouble.html'), 'pc-trouble の次に読むに自身がない');
 ok(!pc.includes('NEXTREADS'), '目印が残っていない');
+// Task 3: HP内の露出
+const idx = rd('index.html');
+ok(idx.includes('href="story/index.html"'), 'index → story/index.html');
+const ixn = (idx.split('story-band')[1] || '').split('</section>')[0];
+ok((ixn.match(/href="story\/[^"]+\.html"/g) || []).length >= 6, 'index の MB STORY 帯に記事リンク6件以上');
+ok(!idx.includes('<!--STORY:'), 'index に目印が残っていない');
+for (const f of ['index.html', 'recruit.html', 'service.html', 'news.html', 'solutions/no-inquiry.html', 'story/index.html']) {
+  const h = rd(f).split('</header>')[0];
+  if (f === 'story/index.html') continue;
+  const nav = (h.split('<nav id="nav">')[1] || '').split('</nav>')[0];
+  const top = nav.split('<li>').slice(1).filter((li) => /^<a href="(\.\.\/)?story\/index\.html"/.test(li));
+  ok(top.length === 1, f + ' のヘッダー NAV に story/index.html がトップレベルで1つ');
+  ok((nav.match(/story\/index\.html/g) || []).length === 1, f + ' の NAV に story/index.html が重複していない');
+}
+ok(rd('recruit.html').includes('href="story/corner-people.html"'), 'recruit → corner-people');
+ok(/href="story\/[^"]+\.html"/.test((rd('recruit.html').split('story-band')[1] || '')), 'recruit の people 帯に記事リンク');
+ok(rd('service.html').includes('story/corner-customers.html') || rd('service.html').includes('story/corner-tips.html'), 'service → 関連コーナー');
+const sn = rd('solutions/no-inquiry.html');
+ok(sn.includes('story/corner-customers.html') || sn.includes('story/corner-tips.html'), 'solutions/no-inquiry → 関連コーナー');
+ok(sn.includes('href="../story/corner-tips.html"'), 'solutions 記事のリンクが ../ 付き');
 if (fail) process.exit(1);
 console.log('test-story: OK');

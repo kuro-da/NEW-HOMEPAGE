@@ -1175,3 +1175,6 @@ body.sx{background:#fff}
 
 .sx-cors{grid-template-columns:repeat(5,1fr)}.sx-cors b{font-size:clamp(14px,1.4vw,18px)}
 @media (max-width:900px){.sx-cors{grid-template-columns:repeat(2,1fr)}}
+
+/* MB STORY の帯・次に読む（コーポレート側） */
+.more-l{margin-top:28px;font-weight:700}.more-l a{color:var(--red)}.more-l a:hover{text-decoration:underline}
