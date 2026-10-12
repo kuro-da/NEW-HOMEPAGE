@@ -73,5 +73,13 @@ ok(ni.includes('よくあるご相談をもとにした例'), 'no-inquiry に架
 ok(ni.includes('class="pain"') && ni.includes('class="flow"') && ni.includes('解決に使える商品・サービス'), 'no-inquiry に既存の課題・解決策・商品が残る');
 ok(ni.indexOf('st2-ch') < ni.indexOf('class="pain"'), 'no-inquiry はストーリーが先');
 ok(rd('solutions/paper-cost.html').includes('st2-'), 'paper-cost もストーリー版');
+const pl = rd('products.html');
+ok((pl.match(/href="products\/[a-z0-9-]+\.html"/g) || []).length === 13, 'products.html に products/ リンク13件');
+ok(rd('service.html').includes('href="products.html"'), 'service → products.html');
+ok(rd('solutions.html').includes('href="products.html"'), 'solutions → products.html');
+ok(rd('solutions/hiring.html').includes('採用の進め方を相談する'), 'hiring の ctaLabel');
+ok(rd('solutions/management.html').includes('経営の悩みを相談する'), 'management の ctaLabel');
+ok(rd('solutions/inner-branding.html').includes('インナーブランディングを相談する'), 'inner-branding の ctaLabel');
+ok(rd('sitemap.xml').includes('products.html'), 'sitemap に products.html');
 if (fail) process.exit(1);
 console.log('test-story: OK');
