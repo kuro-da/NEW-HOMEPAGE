@@ -1583,19 +1583,15 @@ for (const file of STORY_PENDING) {
     const bn = (href, title, text) => `<section class="story-band sl-bnw"><div class="wrap"><a class="sl-bn" href="${href}"><span class="sl-bn-k">MB STARLIGHT</span><b>${title}</b><span class="sl-bn-t">${text}</span><i>READ →</i></a></div></section>`;
     let out;
     if (key === '@media') {
-      // コーポレートトップの入口: MB STARLIGHT（白黒・格子）と MB STORY（クリーム地・黒インク）を並べる
+      // コーポレートトップの入口: 4つのメディア・プロジェクトを1列に並べる（各サイトのテイストを小さなカードで）
       const ms = MS_INFO;
-      out = `<section class="story-band mg"><div class="wrap">${sh('Our Media', 'メディアブレインの読みもの')}<div class="mg-g">
-<a class="mg-sl rv" href="starlight/index.html"><div class="mg-sl-hd"><span class="mg-k"><b>MB</b>OWNED MEDIA</span><span class="mg-k2">01 → 06 SERIES</span></div>
-<p class="mg-t" aria-label="MB STARLIGHT">STAR<em>LIGHT</em></p><p class="mg-c">山梨で光る人と、<br>はたらくヒントを。</p><p class="mg-d">山梨で挑戦する人、社員、仕事に役立つAI・IT・オフィスの話を届けます。</p>
-<ol class="mg-sl-list">${SL_CORNERS.map((x) => `<li><b>${x.no}</b>${esc(x.name)}</li>`).join('')}</ol><i class="mg-go">MB STARLIGHT を読む →</i></a>
-<a class="mg-ms rv" href="mbstory/index.html"><div class="mg-ms-fig" aria-hidden="true"><span class="cv"><img src="${ms.cover}" alt="" loading="lazy"></span>${ms.photos.slice(0, 2).map((p, k) => `<span class="c${k + 1}"><img src="${p}" alt="" loading="lazy"></span>`).join('')}</div>
-<div class="mg-ms-tx"><span class="mg-pill">IN-HOUSE NEWSLETTER</span><p class="mg-t" aria-label="MB STORY"><b>MB</b>STOR<em>Y</em></p><svg class="mg-wave" viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8${' q10 -7 20 0 q10 7 20 0'.repeat(5)}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
-<p class="mg-c">人を大切にする会社の、<br>毎日の物語。</p><p class="mg-d">社員の声、代表の考え、日々の取り組み。メディアブレインの社内報を、Webで読めるようにしました。</p>
-<span class="mg-new">最新号　${ms.latest}</span><i class="mg-go">MB STORY を読む →</i></div></a>
-</div></div></section>
-<section class="cmx"><div class="wrap"><a class="cmx-a rv" href="sites/pcs/index.html"><div class="cmx-fig" aria-hidden="true"><span><img src="sites/pcs/img/trainer-a.webp" alt="" loading="lazy"></span><span><img src="sites/pcs/img/trainer-b.webp" alt="" loading="lazy"></span></div><div class="cmx-tx"><span class="cmx-k">HUMAN DEVELOPMENT PROJECT</span><p class="cmx-t">COMMUNIA</p><p class="cmx-c">コミュニケーションは、<br>センスではなく技術。</p><p class="cmx-d">人と組織の可能性をひらく人財育成プロジェクト。新入社員から管理職まで、伝える力・聴く力・信頼を築く力を研修で身につけます。</p><i class="cmx-go">COMMUNIA を見る →</i></div></a></div></section>
-<section class="glx"><div class="wrap"><a class="glx-a rv" href="sites/growth-lab/index.html"><div class="glx-tx"><span class="glx-k">DIGITAL SUPPORT FOR LOCAL SHOPS</span><p class="glx-t">GROWTH<br>LAB<em>.</em></p><p class="glx-c">山梨のお店を、<br>デジタルで育てる。</p><p class="glx-d">Googleマップ(MEO)対策、LINE公式アカウント・デジタルスタンプカード、SNS・ショート動画の発信を支援します。自社のカフェ「marimo café &amp; dining」での実践も紹介しています。</p><i class="glx-go">Growth Lab を見る →</i></div><ul class="glx-g"><li><img src="assets/business/food-marimo-1200.jpg" alt="" loading="lazy"><span>飲食・カフェ</span></li><li><img src="assets/stock/g-beauty.jpg" alt="" loading="lazy"><span>美容・サロン</span></li><li><img src="assets/stock/g-retail.jpg" alt="" loading="lazy"><span>小売・物販</span></li><li><img src="assets/stock/g-car.jpg" alt="" loading="lazy"><span>車の販売・整備</span></li><li><img src="assets/stock/g-care.jpg" alt="" loading="lazy"><span>治療院・医療・介護</span></li><li><img src="assets/stock/g-school.jpg" alt="" loading="lazy"><span>教室・スクール</span></li></ul></a></div></section>`;
+      const card = (cls, href, img, k, t, c, go) => `<a class="mg4-c ${cls} rv" href="${href}"><span class="mg4-fig"><img src="${img}" alt="" loading="lazy"></span><span class="mg4-tx"><span class="mg4-k">${k}</span><span class="mg4-t">${t}</span><span class="mg4-cp">${c}</span><i class="mg4-go">${go} →</i></span></a>`;
+      out = `<section class="story-band mg"><div class="wrap">${sh('Our Media', 'メディアブレインの読みもの・プロジェクト')}<div class="mg4">
+${card('is-sl', 'starlight/index.html', 'assets/story/crop/202510-p2-2.jpg', 'OWNED MEDIA', 'STAR<em>LIGHT</em>', '山梨で光る人と、はたらくヒントを。', '読む')}
+${card('is-ms', 'mbstory/index.html', ms.cover, 'IN-HOUSE NEWSLETTER', '<b>MB</b> STOR<em>Y</em>', '人を大切にする会社の、毎日の物語。最新号 ' + ms.latest, '読む')}
+${card('is-cm', 'sites/pcs/index.html', 'sites/pcs/img/trainer-a.webp', 'HUMAN DEVELOPMENT', 'COMMUNIA', 'コミュニケーションは、センスではなく技術。', '見る')}
+${card('is-gl', 'sites/growth-lab/index.html', 'assets/business/food-marimo-1200.jpg', 'DIGITAL FOR SHOPS', 'GROWTH LAB<em>.</em>', '山梨のお店を、デジタルで育てる。', '見る')}
+</div></div></section>`;
     } else if (!c) out = bn('starlight/index.html', '読みもの「MB STARLIGHT」', '山梨で挑戦する人、社員、仕事に役立つAI・IT・オフィスの話を届けます。');
     else if (!c.items.length) out = bn(`starlight/${c.key}.html`, `${c.no}　${esc(c.name)}`, `${esc(c.desc)}（準備中）`);
     else { const sc = storyCards(key, +n); out = `<section class="soft story-band"><div class="wrap">${sh(en, ja)}<div class="grid3">${sc.html}</div><p class="more-l"><a href="starlight/${key}.html">MB STARLIGHT「${esc(c.name)}」の記事一覧 →</a></p></div></section>`; }
