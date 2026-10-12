@@ -1071,13 +1071,23 @@ ${nextMark(`blog/${p.slug}.html`)}
 <div class="grid3">${solutions.map(solCard).join('')}</div>
 <p class="rv" style="margin-top:40px">当てはまる課題がない場合も、お気軽にご相談ください。<a href="consulting.html">代表・黒田によるコンサルティング</a>もお受けしています。</p></div></section>`);
 
+  // ストーリー版（data/solutions.mjs の story があるページだけ。CSS は st2-）
+  const st2Say = ([who, t, side]) => `<div class="st2-say${side === 'mb' ? ' st2-mb' : ''}"><i>${esc(who)}</i><p>「${esc(t)}」</p></div>`;
+  const st2Html = (s) => `<section class="st2" aria-label="よくあるケース"><div class="wrap">
+<div class="st2-top rv"><div class="en-l">STORY</div><h2>ある会社の、よくあるケース</h2><p class="st2-note">${esc(s.story.note)}</p>
+<ol class="st2-toc">${s.story.chapters.map((c, j) => `<li><a href="solutions/${s.slug}.html#st2-${j + 1}"><b>${String(j + 1).padStart(2, '0')}</b>${esc(c.h)}</a></li>`).join('')}</ol></div>
+${s.story.chapters.map((c, j) => `<article class="st2-ch rv${c.img ? ' st2-has-im' : ''}" id="st2-${j + 1}"><div class="st2-hd"><b>${String(j + 1).padStart(2, '0')}</b><span>${esc(c.en)}</span><h3>${esc(c.h)}</h3></div>
+<div class="st2-bd"><div class="st2-tx">${c.p.map((t) => `<p>${esc(t)}</p>`).join('')}${c.list ? `<ul class="st2-list">${c.list.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${c.steps ? `<ol class="st2-steps">${c.steps.map(([b, t, l], k) => `<li><small>STEP ${k + 1}</small><b>${esc(b)}</b><span>${esc(t)}</span>${l ? `<a href="${esc(l[0])}">${esc(l[1])} →</a>` : ''}</li>`).join('')}</ol>` : ''}${c.say ? st2Say(c.say) : ''}${c.cta ? `<div class="st2-cta"><a class="btn" href="contact.html?kind=${s.kind}&amp;topic=${s.topic}">${esc(s.first)}を申し込む →</a><a class="btn line" href="contact.html?kind=consult&amp;topic=${s.topic}">まずは相談する</a></div>` : ''}</div>
+${c.img ? `<figure class="st2-im"><img src="${A(c.img)}" alt="" loading="lazy"></figure>` : ''}</div>
+${c.ba ? `<div class="st2-ba"><div class="st2-b"><small>BEFORE</small><ul>${c.ba.before.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div><div class="st2-arw" aria-hidden="true"></div><div class="st2-a"><small>AFTER</small><ul>${c.ba.after.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div></div>` : ''}</article>`).join('\n')}
+<p class="st2-next rv">ここからは、この課題の要点と解決の進め方をまとめています。</p></div></section>`;
   solutions.forEach((s, i) => {
-    const means = [...s.means.map((m) => PDN[m]).filter(Boolean).map((r) => [`products/${r.slug}.html`, r.name, r.catch]), ...(s.extra || [])];
+    const means =[...s.means.map((m) => PDN[m]).filter(Boolean).map((r) => [`products/${r.slug}.html`, r.name, r.catch]), ...(s.extra || [])];
     const nb = [solutions[i - 1], solutions[i + 1]];
     const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: s.title, description: s.lead, url: `${SITE}solutions/${s.slug}.html`, author: { '@type': 'Organization', name: '株式会社メディアブレイン', url: SITE }, publisher: { '@type': 'Organization', name: '株式会社メディアブレイン' } });
     page(`solutions/${s.slug}.html`, `${s.title}｜課題から探す`, esc(s.lead), `<div class="phero" data-en="Solutions"><div class="wrap">
 <div class="crumb"><a href="index.html">HOME</a> / <a href="solutions.html">課題から探す</a></div><div class="en-l">${s.n} ${s.en}</div><h1 style="font-size:clamp(24px,3.4vw,42px)">${esc(s.title)}</h1><p>${esc(s.lead)}</p></div></div>
-<section class="kz"><div class="wrap kz-g"><div class="kz-n rv"><b>${s.n}</b><span>${s.en}</span></div><div class="kz-b">
+${s.story ? st2Html(s) : ''}<section class="kz"><div class="wrap kz-g"><div class="kz-n rv"><b>${s.n}</b><span>${s.en}</span></div><div class="kz-b">
 <div class="rv"><h4>こんなお悩みはありませんか</h4><ul class="pain">${s.pain.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>
 <div class="rv"><h4>なぜ起きるのか</h4><p class="how">${esc(s.cause)}</p></div>
 <div class="rv"><h4>解決の進め方</h4><ol class="flow">${s.steps.map(([b, p], j) => `<li><b>${String(j + 1).padStart(2, '0')}</b><span>${esc(b)}<small style="display:block;font-weight:400;margin-top:4px">${esc(p)}</small></span></li>`).join('')}</ol></div>

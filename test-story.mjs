@@ -60,5 +60,13 @@ const sv = band('service.html');
 ok(sv.includes('href="starlight/customers.html"') || sv.includes('href="starlight/tips.html"'), 'service → 関連コーナー');
 const sn = band('solutions/no-inquiry.html');
 ok(sn.includes('href="../starlight/customers.html"') || sn.includes('href="../starlight/tips.html"'), 'solutions/no-inquiry → ../starlight/ の関連コーナー');
+// 課題解決のストーリー版（story があるページだけ）
+const ni = rd('solutions/no-inquiry.html');
+ok((ni.match(/class="st2-ch/g) || []).length >= 5, 'no-inquiry にストーリーの章が5つ以上');
+ok(ni.includes('st2-ba') && ni.includes('st2-say'), 'no-inquiry に Before/After と吹き出し');
+ok(ni.includes('よくあるご相談をもとにした例'), 'no-inquiry に架空の例である注記');
+ok(ni.includes('class="pain"') && ni.includes('class="flow"') && ni.includes('解決に使える商品・サービス'), 'no-inquiry に既存の課題・解決策・商品が残る');
+ok(ni.indexOf('st2-ch') < ni.indexOf('class="pain"'), 'no-inquiry はストーリーが先');
+ok(!rd('solutions/paper-cost.html').includes('st2-'), 'paper-cost はストーリー版にしない');
 if (fail) process.exit(1);
 console.log('test-story: OK');
