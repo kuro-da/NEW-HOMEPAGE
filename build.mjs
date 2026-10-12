@@ -1246,6 +1246,26 @@ const nextReads = (href, n = 3) => { const c = SL_CORNERS.find((x) => x.items.so
 // 社内報データは data/newsletter.mjs。写真は紙面から切り抜いた assets/story/crop/<号>-p<ページ>-<連番>.jpg（記事の page と対応）。
 {
   const SA = (f) => `assets/story/${f}`;
+  // 画像の幅・高さ [w, h]（JPEG・PNG・WebP のヘッダを読む。読めない時は [0, 0]）
+  const imgDim = (src) => {
+    let b; try { b = readFileSync(join(OUT, src)); } catch { return [0, 0]; }
+    if (b[0] === 0x89 && b[1] === 0x50) return [b.readUInt32BE(16), b.readUInt32BE(20)];
+    if (b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP') {
+      const t = b.toString('ascii', 12, 16);
+      if (t === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+      if (t === 'VP8L') { const v = b.readUInt32LE(21); return [(v & 0x3fff) + 1, ((v >> 14) & 0x3fff) + 1]; }
+      return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+    }
+    if (b[0] === 0xff && b[1] === 0xd8) {
+      for (let i = 2; i + 9 < b.length;) {
+        if (b[i] !== 0xff) { i++; continue; }
+        const m = b[i + 1]; if (m === 0xff) { i++; continue; }
+        if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+        i += 2 + b.readUInt16BE(i + 2);
+      }
+    }
+    return [0, 0];
+  };
   const pimg = (id, n) => SA(`${id}-p${n}.jpg`);
   const cimg = (id) => (existsSync(join(OUT, 'assets/story', `${id}-cover.jpg`)) ? SA(`${id}-cover.jpg`) : pimg(id, 1));
   const idate = (id) => `${id.slice(0, 4)}-${id.slice(4, 6)}-01`;
@@ -1363,15 +1383,15 @@ ${same.length ? sec('MORE', `ほかの「${esc(a.cat)}」の記事`, `<div class
 <div><h4>LINKS</h4><ul><li><a href="${NEWSLETTER}">デジタルブック（紙面）で読む</a></li><li><a href="newsletter-service.html">社内報制作サービス</a></li><li><a href="recruit.html">採用情報</a></li><li><a href="jindo.html">代表のブログ「人道」</a></li><li><a href="index.html">メディアブレイン公式サイト</a></li><li><a href="${PRIVACY}">個人情報の取扱いについて</a></li></ul></div></div>
 <p class="ms-ft-big" aria-hidden="true">STORY</p>
 <p class="ms-copy">© Media Brain Inc. MB STORY</p></div></footer>`;
-    const MSFONT = '<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">';
+    const MSFONT = '<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet"><script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("ms-js")</script>';
     const mpage = (file, title, desc, cur, body) => {
-      let html = head(title, desc, '', ' class="ms"', file).replace('</head>', MSFONT + '</head>') + msHead(cur) + `<main class="ms-main">${body}</main>` + msFoot + '</body></html>';
+      let html = head(title, desc, '', ' class="ms"', file).replace('</head>', MSFONT + '</head>') + msHead(cur) + `<main class="ms-main">${body}</main>` + msFoot + '<script src="assets/ms.js" defer></script></body></html>';
       html = html.replace(/((?:href|src)=")(?![a-z][a-z0-9+.-]*:|#|\/|\.\.\/)/g, '$1../').replace(/url\((?!['"]?(?:[a-z]+:|\/))/g, 'url(../');
       mkdirSync(join(OUT, MD), { recursive: true });
       writeFileSync(join(OUT, file), html);
     };
     // 飾り: 波線・ギザギザの丸バッジ・矢印の範囲表示・傾いた文字・流れる帯
-    const wave = (w = 240) => `<svg class="ms-wave" viewBox="0 0 ${w} 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8${' q10 -7 20 0 q10 7 20 0'.repeat(Math.ceil(w / 40))}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`;
+    const wave = (w = 240) => `<svg class="ms-wave" viewBox="0 0 ${w} 16" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 8${' q10 -7 20 0 q10 7 20 0'.repeat(Math.ceil(w / 40))}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`;
     const BURST = (() => { const n = 18, R = 44; const p = Array.from({ length: n }, (_, i) => [50 + R * Math.cos((i / n) * 2 * Math.PI), 50 + R * Math.sin((i / n) * 2 * Math.PI)].map((v) => v.toFixed(2)).join(' ')); return `M${p[0]}${p.map((_, i) => ` A8 8 0 0 1 ${p[(i + 1) % n]}`).join('')}Z`; })();
     const burst = (txt, cls = '') => `<div class="ms-burst${cls}" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="${BURST}"/></svg><span>${txt}</span></div>`;
     const range = (a, b, u) => `<p class="ms-range"><b>${a}</b><i aria-hidden="true">→</i><b>${b}</b>${u ? `<small>${u}</small>` : ''}</p>`;
@@ -1431,13 +1451,34 @@ ${sec('PAGES', '紙面で読む', `<div class="ms-pages">${pages.map((n) => `<a 
     });
 
     // ---- 記事 ----（写真＋本文。紙面の写真を本文の段落の間に入れる。上の story/ と同じ組み方）
+    // 写真は紙面の切り抜きで小さいものが多い。元の画素数の約1.25倍を表示の上限にする（--mw）。引き伸ばして粗く見せない（2026-10-13 黒田さん指示）
+    //   大（幅600px以上）＝本文幅で1枚 ／ 中（380〜599px）＝本文の横に回り込み（左右交互） ／ 小（380px未満）＝2枚（260px未満は3枚）を並べる（1枚だけなら回り込み）
+    const mw = (d) => (d[0] ? Math.round(d[0] * 1.25) : 1200);
+    const fig = (src, d, cls, alt) => `<figure class="ms-fig ${cls}" style="--mw:${mw(d)}px"><img src="${src}" alt="${alt}" width="${d[0]}" height="${d[1]}" loading="lazy"></figure>`;
     nlArts.forEach((a) => {
       const blocks = md(a.body).split('\n');
-      const ph = a.photos.slice(0, 6);
-      const step = Math.max(2, Math.floor(blocks.length / (ph.length + 1)));
+      const alt = `${esc(a.title)}の写真`;
+      const ph = a.photos.slice(0, 6).map((src) => ({ src, d: imgDim(src) }));
+      const units = []; let side = 0;
+      for (let i = 0; i < ph.length;) {
+        const p = ph[i];
+        if (p.d[0] >= 600) { units.push({ f: false, h: fig(p.src, p.d, 'ms-ph-l', alt) }); i++; continue; }
+        if (p.d[0] >= 380) { units.push({ f: true, h: fig(p.src, p.d, `ms-ph-m ${side++ % 2 ? 'fl' : 'fr'}`, alt) }); i++; continue; }
+        const g = []; const max = p.d[0] < 260 ? 3 : 2; while (i < ph.length && ph[i].d[0] < 380 && g.length < max) g.push(ph[i++]);
+        if (g.length === 1) units.push({ f: true, h: fig(g[0].src, g[0].d, `ms-ph-s ${side++ % 2 ? 'fl' : 'fr'}`, alt) });
+        else units.push({ f: false, h: `<div class="ms-phg n${g.length}">${g.map((x) => fig(x.src, x.d, 'ms-ph-s', alt)).join('')}</div>` });
+      }
+      // 回り込みの写真は段落の前に、それ以外は段落の後に入れる
+      const step = Math.max(2, Math.floor(blocks.length / (units.length + 1)));
       const out = []; let k = 0; let n = 0;
-      blocks.forEach((b, j) => { out.push(b); n++; if (k < ph.length && n >= step && /^<(p|ul|div)/.test(b) && j < blocks.length - 1) { n = 0; out.push(`<figure class="ms-fig"><img src="${ph[k++]}" alt="${esc(a.title)}の写真" loading="lazy"></figure>`); } });
-      while (k < ph.length) out.push(`<figure class="ms-fig"><img src="${ph[k++]}" alt="${esc(a.title)}の写真" loading="lazy"></figure>`);
+      blocks.forEach((b, j) => {
+        const ok = /^<(p|ul|div)/.test(b) && j < blocks.length - 1;
+        if (k < units.length && units[k].f && n + 1 >= step && /^<p/.test(b) && j < blocks.length - 1) { n = 0; out.push(units[k++].h); }
+        out.push(b); n++;
+        if (k < units.length && !units[k].f && n >= step && ok) { n = 0; out.push(units[k++].h); }
+      });
+      while (k < units.length) out.push(units[k++].h.replace(/ (fl|fr)"/, '"'));
+      const eyeD = imgDim(a.eye); const eyeL = eyeD[0] >= 600;
       const c = catOf(a.cat);
       const sib = nlArts.filter((s) => s.issue.id === a.issue.id && s.slug !== a.slug);
       const same = c.arts.filter((s) => s.slug !== a.slug && s.issue.id !== a.issue.id).slice(0, 4);
@@ -1445,8 +1486,8 @@ ${sec('PAGES', '紙面で読む', `<div class="ms-pages">${pages.map((n) => `<a 
 <article class="ms-art-pg"><section class="ms-fv ms-fv-sm ms-art-hd"><div class="ms-in">
 <p class="ms-crumb"><a href="${MD}/index.html">MB STORY</a> / <a href="${MD}/category-${c.slug}.html">${esc(a.cat)}</a></p>
 <p class="ms-kick"><a href="${MD}/category-${c.slug}.html"><span>${esc(a.cat)}</span></a><a href="${MD}/issue-${a.issue.id}.html">${a.issue.label}</a></p>
-<h1>${esc(a.title)}</h1>${wave(220)}${a.lead ? `<p class="ms-art-lead">${esc(a.lead)}</p>` : ''}
-<figure class="ms-eye"><img src="${a.eye}" alt="${esc(a.title)}"></figure></div></section>
+<div class="ms-art-top${eyeL ? '' : ' side'}"><div class="ms-art-tx"><h1>${esc(a.title)}</h1>${wave(220)}${a.lead ? `<p class="ms-art-lead">${esc(a.lead)}</p>` : ''}</div>
+<figure class="ms-eye" style="--mw:${mw(eyeD)}px"><img src="${a.eye}" alt="${esc(a.title)}" width="${eyeD[0]}" height="${eyeD[1]}"></figure></div></div></section>
 <div class="ms-in"><div class="post ms-body">
 ${out.join('\n')}
 </div>

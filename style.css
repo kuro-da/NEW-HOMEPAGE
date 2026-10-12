@@ -1517,7 +1517,7 @@ body.ms{--ms-bg:#f4efe6;--ms-ink:#141414;--ms-dim:#5b5650;--ms-c1:#efe6d6;--ms-c
 body.ms a{color:inherit}
 body.ms main.ms-main{padding-top:0}
 .ms-in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px);position:relative;z-index:1}
-.ms-hd{position:sticky;top:0;z-index:50;background:var(--ms-bg);border-bottom:2px solid var(--ms-ink)}
+.ms-hd{position:sticky;top:0;z-index:50;height:auto;background:var(--ms-bg);border-bottom:2px solid var(--ms-ink)}
 .ms-hd .ms-in{display:flex;align-items:center;gap:28px;height:64px}
 .ms-logo{display:inline-flex;align-items:center;gap:8px;font-family:var(--ms-en);font-weight:900;line-height:1;white-space:nowrap;color:var(--ms-ink)}
 .ms-logo b{background:var(--red);color:#fff;font-size:14px;padding:6px 7px 5px;border-radius:999px;letter-spacing:.02em}
@@ -1656,11 +1656,57 @@ body.ms main.ms-main{padding-top:0}
 /* 記事 */
 .ms-art-hd .ms-kick>a:last-child{text-decoration:underline;text-underline-offset:3px}
 .ms-art-lead{margin-top:18px;font-size:clamp(15px,1.6vw,17px);line-height:1.9;color:var(--ms-dim);max-width:820px}
-.ms-eye{margin:clamp(28px,4vw,48px) 0 0;border:2px solid var(--ms-ink);border-radius:18px;overflow:hidden}
-.ms-eye img{width:100%;max-height:620px;object-fit:cover}
+/* 記事の写真: 元の画素数の約1.25倍（--mw）を上限に。大＝1枚大きく、中＝本文の横に回り込み、小＝2〜3枚並べる。アイキャッチが小さい時は見出しの横に額装（2026-10-13） */
+.ms-art-top.side{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,4vw,64px);align-items:center}
+.ms-eye{margin:clamp(28px,4vw,48px) auto 0;max-width:min(100%,var(--mw,1200px));border:2px solid var(--ms-ink);border-radius:18px;overflow:hidden;background:#fff}
+.ms-eye img{display:block;width:100%;height:auto}
+.ms-art-top.side .ms-eye{margin:0;width:min(var(--mw),520px);border:6px solid #fff;outline:2px solid var(--ms-ink);border-radius:16px;box-shadow:12px 12px 0 var(--ms-c3);rotate:2deg}
 .ms-body{max-width:760px;margin:clamp(40px,6vw,72px) auto 0;font-size:16px}
-.ms-body h2,.ms-body h3{font-family:var(--ms-jp)}
-.ms-fig{margin:2em 0}.ms-fig img{width:100%;height:auto;border:2px solid var(--ms-ink);border-radius:14px}
+.ms-body::after{content:"";display:block;clear:both}
+.ms-body h2,.ms-body h3{font-family:var(--ms-jp);clear:both}
+.ms-body .ms-fig{margin:2.2em auto;max-width:min(100%,var(--mw,760px))}
+.ms-body .ms-fig img{display:block;width:100%;height:auto;border:2px solid var(--ms-ink);border-radius:14px;background:#fff}
+.ms-body .ms-ph-l{clear:both}
+.ms-body .ms-fig.fr,.ms-body .ms-fig.fl{width:min(44%,var(--mw));margin-top:.4em;margin-bottom:1.2em}
+.ms-body .ms-fig.fr{float:right;margin-left:clamp(20px,3vw,32px);margin-right:0;rotate:1.5deg}
+.ms-body .ms-fig.fl{float:left;margin-right:clamp(20px,3vw,32px);margin-left:0;rotate:-1.5deg}
+.ms-body .ms-fig.fr img{box-shadow:8px 8px 0 var(--ms-c2)}.ms-body .ms-fig.fl img{box-shadow:-8px 8px 0 var(--ms-c6)}
+.ms-phg{clear:both;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(12px,2vw,22px);margin:2.4em 0;padding:clamp(16px,2.4vw,26px);background:var(--ms-c1);border:2px solid var(--ms-ink);border-radius:18px}
+.ms-body .ms-phg .ms-fig{flex:1 1 0;min-width:0;margin:0}
+.ms-phg .ms-fig:nth-child(odd){rotate:-1.2deg}.ms-phg .ms-fig:nth-child(even){rotate:1.4deg}
+.ms-src{clear:both}
+@media (max-width:899px){.ms-art-top.side{grid-template-columns:1fr}.ms-art-top.side .ms-eye{width:auto;max-width:min(92%,var(--mw));margin:8px auto 0}}
+@media (max-width:599px){.ms-body .ms-fig.fr,.ms-body .ms-fig.fl{float:none;width:auto;margin:1.8em auto}.ms-phg{padding:12px;gap:10px}}
+/* MB STORY の動き（assets/ms.js が html に ms-js を付けた時だけ。動きを減らす設定では付けない） */
+.ms-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ms-js .ms-rv{opacity:0;translate:0 28px;transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),translate .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),rotate .35s,box-shadow .35s}
+.ms-js .ms-rv.in{opacity:1;translate:none}
+.ms-h .ms-chars span{display:inline;margin:0}.ms-h .ms-chars .w{white-space:nowrap}.ms-h .ms-chars .ch{display:inline-block}
+.ms-js .ms-chars .ch{opacity:0;translate:0 .45em;rotate:6deg;transition:opacity .5s,translate .7s cubic-bezier(.3,1.5,.5,1),rotate .7s cubic-bezier(.3,1.5,.5,1);transition-delay:calc(var(--i) * 45ms)}
+.ms-js .ms-chars.in .ch{opacity:1;translate:none;rotate:none}
+.ms-js .ms-draw path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s cubic-bezier(.6,0,.3,1) .25s}
+.ms-js .ms-draw.in path{stroke-dashoffset:0}
+@keyframes ms-pop{from{opacity:0;translate:0 .35em;scale:.6}}
+@keyframes ms-up{from{opacity:0;translate:0 22px}}
+.ms-js .ms-big .ln i,.ms-js .ms-ch .no i{animation:ms-pop .8s cubic-bezier(.3,1.6,.5,1) backwards}
+.ms-big .ln i:nth-child(2),.ms-ch .no i:nth-child(2){animation-delay:.08s}.ms-big .ln i:nth-child(3){animation-delay:.16s}.ms-big .ln i:nth-child(4){animation-delay:.24s}.ms-big .ln i:nth-child(5){animation-delay:.32s}
+.ms-js .ms-col span{animation:ms-pop 1s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--i,0) * 60ms + .1s)}
+.ms-js .ms-fv-c>*,.ms-js .ms-fv-sm .ms-crumb,.ms-js .ms-art-hd .ms-in>.ms-kick,.ms-js .ms-art-tx>*,.ms-js .ms-ch-tx>*{animation:ms-up .8s cubic-bezier(.2,.7,.2,1) backwards}
+.ms-js .ms-fv-c>:nth-child(2),.ms-js .ms-art-tx>:nth-child(2),.ms-js .ms-ch-tx>:nth-child(2){animation-delay:.1s}
+.ms-js .ms-fv-c>:nth-child(3),.ms-js .ms-art-tx>:nth-child(3),.ms-js .ms-ch-tx>:nth-child(3){animation-delay:.2s}
+.ms-js .ms-fv-c>:nth-child(n+4),.ms-js .ms-ch-tx>:nth-child(n+4){animation-delay:.3s}
+.ms-js .ms-eye,.ms-js .ms-is-cv,.ms-js .ms-ch-b{animation:ms-pop 1s cubic-bezier(.3,1.3,.5,1) .25s backwards}
+.ms-range i{display:inline-block;animation:ms-nudge 1.8s ease-in-out infinite}
+@keyframes ms-nudge{50%{translate:5px 0}}
+.ms-mq:hover>div{animation-play-state:paused}
+.ms-burst:hover svg{animation-duration:6s}
+.ms-cc{transition:background .3s,rotate .35s cubic-bezier(.3,1.5,.5,1),box-shadow .35s,translate .35s}
+.ms-cc:hover{z-index:2;rotate:-1.2deg;translate:0 -4px;box-shadow:8px 8px 0 var(--ms-ink)}
+.ms-art .im{transition:rotate .35s cubic-bezier(.3,1.5,.5,1),translate .35s,box-shadow .35s}
+.ms-art:hover .im{rotate:-1.5deg;translate:-3px -3px;box-shadow:6px 6px 0 var(--ms-ink)}
+.ms-art:nth-child(even):hover .im{rotate:1.5deg}
+.ms-ot a:hover{rotate:-1deg}
+@media (prefers-reduced-motion:reduce){.ms-range i{animation:none}.ms-cc:hover,.ms-art:hover .im,.ms-ot a:hover{rotate:none;translate:none}}
 .ms-src{max-width:760px;margin:40px auto 0;padding:16px 0 clamp(56px,7vw,96px);border-top:2px solid var(--ms-ink);font-size:12.5px;color:var(--ms-dim)}
 .ms-src a{color:var(--red);text-decoration:underline}
 /* フッター */
