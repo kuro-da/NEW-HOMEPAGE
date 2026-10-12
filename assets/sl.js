@@ -1,37 +1,34 @@
 /* MB STARLIGHT（starlight/ のページだけ）の動き。ライブラリなし。
-   文字のデコード（題字・見出しの英字）、FV 題字のグリッチ（ときどき・短く）、スクロールで表示、写真ホバー（CSS）。
-   prefers-reduced-motion: reduce のときは何もしない（CSS 側でも表示状態に戻す）。 */
+   FV: 写真がゆっくり漂う（CSS）＋PC はマウスで奥行き、題字は文字が集まって細い線が引かれる。
+   見出しの英字は画面に入るとデコード。カード・節はスクロールで表示。
+   prefers-reduced-motion: reduce のときは何もしない（CSS 側でも止める）。 */
 (() => {
   const root = document.documentElement;
   const mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   if ((mq && mq.matches) || !('IntersectionObserver' in window)) { root.classList.remove('sl-js'); return; }
 
-  // 文字のデコード: 一文字ずつランダムな記号から元の文字に戻す（幅は固定して横はみ出しを防ぐ）
+  // 見出しの英字のデコード: 一文字ずつ記号から元の文字に戻す（高さは固定してずれを防ぐ）
   const GLY = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#_-+=';
   const scramble = (el) => {
     if (el.dataset.scrOn) return;
     const txt = el.dataset.orig || (el.dataset.orig = el.textContent);
     el.dataset.scrOn = '1';
-    el.style.height = `${el.offsetHeight}px`; // 入れかえ中に高さが変わらないように
+    el.style.height = `${el.offsetHeight}px`;
     el.classList.add('scr');
-    const t0 = performance.now(), dur = Math.min(900, 260 + txt.length * 45);
-    let last = 0;
-    const step = (t) => {
-      const p = Math.min(1, (t - t0) / dur);
-      if (t - last > 40 || p === 1) { // 25fps 程度で文字を入れかえる（点滅ではなく文字の変化）
-        last = t;
-        const n = Math.floor(p * txt.length);
-        el.textContent = [...txt].map((ch, i) => (i < n || ch === ' ' ? ch : GLY[(Math.random() * GLY.length) | 0])).join('');
-      }
-      if (p < 1) requestAnimationFrame(step);
+    const t0 = Date.now(), dur = Math.min(900, 260 + txt.length * 45);
+    const step = () => {
+      const p = Math.min(1, (Date.now() - t0) / dur);
+      const n = Math.floor(p * txt.length);
+      el.textContent = [...txt].map((ch, i) => (i < n || ch === ' ' ? ch : GLY[(Math.random() * GLY.length) | 0])).join('');
+      if (p < 1) setTimeout(step, 40);
       else { el.textContent = txt; el.classList.remove('scr'); el.style.height = ''; delete el.dataset.scrOn; }
     };
-    requestAnimationFrame(step);
+    step();
   };
-  const scrEls = [...document.querySelectorAll('[data-scr], .sl-h > span')];
+  const scrEls = [...document.querySelectorAll('.sl-h > span')];
 
   // スクロールで表示（カード・枠・節）
-  const RV = '.sl-fc, .sl-pc > a, .sl-art, .sl-slot, .sl-pts li, .sl-ser > div, .sl-ot > a, .sl-cta, .sl-ab-g > div, .sl-lab, .sl-h, .sl-ch, .sl-col > span';
+  const RV = '.sl-fc, .sl-pc > a, .sl-art, .sl-slot, .sl-pts li, .sl-ser > div, .sl-ot > a, .sl-cta, .sl-ab-g > div, .sl-lab, .sl-h, .sl-ch';
   const rvEls = [...document.querySelectorAll(RV)];
   rvEls.forEach((el) => {
     el.classList.add('sl-rv');
@@ -41,31 +38,55 @@
   const io = new IntersectionObserver((ents) => ents.forEach((e) => {
     if (!e.isIntersecting) return;
     const el = e.target;
-    // FV の写真は切り抜き（clip-path）で隠しているので、親の格子が見えたら子をまとめて出す
-    if (el.classList.contains('sl-col')) { [...el.children].forEach((c) => c.classList.add('in')); io.unobserve(el); return; }
     el.classList.add('in');
     setTimeout(() => { el.style.transitionDelay = ''; }, 1400); // 表示後はホバーの色変化を遅らせない
-    if (el.matches('[data-scr], .sl-h > span')) scramble(el);
+    if (el.matches('.sl-h > span')) scramble(el);
     io.unobserve(el);
   }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-  rvEls.forEach((el) => io.observe(el.matches('.sl-col > span') ? el.parentElement : el));
+  rvEls.forEach((el) => io.observe(el));
   scrEls.forEach((el) => io.observe(el));
 
-  // FV 題字のグリッチ: 0.36秒だけ（変化は2回）、5〜9秒に1回。画面外・タブが裏のときはしない
-  const gl = document.querySelector('.sl-gl');
-  if (gl) {
-    let vis = true;
-    new IntersectionObserver(([e]) => { vis = e.isIntersecting; }).observe(gl);
-    const tick = () => {
-      if (vis && !document.hidden && !gl.dataset.scrOn) {
-        gl.classList.add('g');
-        setTimeout(() => gl.classList.remove('g'), 360);
-      }
-      setTimeout(tick, 5000 + Math.random() * 4000);
-    };
-    setTimeout(tick, 2400);
+  // FV の題字: ばらばらの位置から文字が集まる → 細い線が左から引かれる（CSS の .set → .go）
+  const big = document.querySelector('.sl-fv .sl-big');
+  if (big) {
+    const ls = [...big.querySelectorAll('.ln i')];
+    ls.forEach((l, k) => {
+      const a = Math.random() * Math.PI * 2, d = 0.6 + Math.random() * 1.1;
+      l.style.setProperty('--x', `${(Math.cos(a) * d).toFixed(2)}em`);
+      l.style.setProperty('--y', `${(Math.sin(a) * d * 0.7).toFixed(2)}em`);
+      l.style.setProperty('--r', `${((Math.random() - 0.5) * 50).toFixed(1)}deg`);
+      l.style.setProperty('--dl', `${(k * 0.045 + Math.random() * 0.08).toFixed(3)}s`);
+    });
+    big.classList.add('set');
+    void big.offsetWidth;
+    setTimeout(() => { big.classList.remove('set'); big.classList.add('go'); }, 120);
+  }
+
+  // FV の写真: 表示＋PC だけマウスで奥行き（transform だけ。なめらかに追いかける）
+  const col = document.querySelector('.sl-fv .sl-col');
+  if (col) {
+    setTimeout(() => col.classList.add('in'), 60);
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (fine) {
+      const fv = col.closest('.sl-fv');
+      let tx = 0, ty = 0, x = 0, y = 0, run = false;
+      const loop = () => {
+        x += (tx - x) * 0.08; y += (ty - y) * 0.08;
+        col.style.setProperty('--mx', x.toFixed(3));
+        col.style.setProperty('--my', y.toFixed(3));
+        if (Math.abs(tx - x) > 0.002 || Math.abs(ty - y) > 0.002) requestAnimationFrame(loop); else run = false;
+      };
+      const kick = () => { if (!run) { run = true; requestAnimationFrame(loop); } };
+      fv.addEventListener('pointermove', (e) => {
+        const r = fv.getBoundingClientRect();
+        tx = ((e.clientX - r.left) / r.width - 0.5) * -2;
+        ty = ((e.clientY - r.top) / r.height - 0.5) * -2;
+        kick();
+      });
+      fv.addEventListener('pointerleave', () => { tx = 0; ty = 0; kick(); });
+    }
   }
 
   // 途中で「動きを減らす」に切りかえたら、すべて表示状態にする
-  if (mq && mq.addEventListener) mq.addEventListener('change', (e) => { if (e.matches) { root.classList.remove('sl-js'); rvEls.forEach((el) => el.classList.add('in')); } });
+  if (mq && mq.addEventListener) mq.addEventListener('change', (e) => { if (e.matches) { root.classList.remove('sl-js'); rvEls.forEach((el) => el.classList.add('in')); if (col) col.style.cssText = ''; } });
 })();

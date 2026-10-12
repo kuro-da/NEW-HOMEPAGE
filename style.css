@@ -1230,14 +1230,10 @@ body.sl main.sl-main{padding-top:0}
 .sl-stamp::before{left:-1px;top:-1px;border-width:3px 0 0 3px}.sl-stamp::after{right:-1px;bottom:-1px;border-width:0 3px 3px 0}
 .sl-stamp span{font-size:30px}
 .sl-stamp small{display:block;font-family:var(--sl-mono);font-size:10px;letter-spacing:.16em;font-weight:700;margin-top:6px}
-/* 写真: 白黒。ホバーで色がにじみ、赤と青緑がずれる（.sl-rgb は style の --im に同じ写真） */
-.sl-col img,.sl-fc-fig img,.sl-ch-ph img,.sl-art img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.25) brightness(.96);transition:filter .35s,opacity .35s,transform .5s}
-.sl-rgb{position:relative;overflow:hidden;isolation:isolate;background:#000}
-.sl-rgb::before,.sl-rgb::after{content:"";position:absolute;inset:-6px;background-image:linear-gradient(rgb(255,0,0),rgb(255,0,0)),var(--im);background-size:cover;background-position:center;background-blend-mode:multiply;mix-blend-mode:screen;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none}
-.sl-rgb::after{background-image:linear-gradient(rgb(0,255,255),rgb(0,255,255)),var(--im)}
-.sl-rgb:hover img,.sl-fc:hover .sl-rgb img{opacity:0}
-.sl-rgb:hover::before,.sl-fc:hover .sl-rgb::before{opacity:1;transform:translate(-4px,1px)}
-.sl-rgb:hover::after,.sl-fc:hover .sl-rgb::after{opacity:1;transform:translate(4px,-1px)}
+/* 写真: 白黒。ホバーで少し色が戻り、少し大きくなる（点滅はしない） */
+.sl-col img,.sl-fc-fig img,.sl-ch-ph img,.sl-art img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.2) brightness(.96);transition:filter .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.sl-col span:hover img,.sl-fc:hover .sl-fc-fig img,.sl-ch-ph span:hover img,.sl-art:hover img{filter:grayscale(.55) contrast(1.1);transform:scale(1.05)}
+.sl-ch-ph span{overflow:hidden}
 /* 流れる英字の帯 */
 .sl-mq{overflow:hidden;background:var(--sl-ink);color:#fff;border-top:1px solid var(--sl-dline);border-bottom:1px solid var(--sl-dline);padding:12px 0 10px;white-space:nowrap}
 .sl-mq div{display:inline-flex;animation:sl-mq 60s linear infinite}
@@ -1245,35 +1241,57 @@ body.sl main.sl-main{padding-top:0}
 .sl-mq b{font-size:11px;color:var(--red);margin-right:10px}
 .sl-mq i{font-style:normal;font-weight:400;color:var(--sl-mute);margin:0 .6em}
 @keyframes sl-mq{to{transform:translateX(-50%)}}
-/* FV（トップ）: 黒地。左に題字、右に白黒写真の格子 */
+/* FV（トップ）: 黒地に白黒の切り抜き写真を自由に散らす（ゆっくり漂う＋PCはマウスで奥行き）。題字は中央、写真の上 */
 .sl-fv{position:relative;overflow:hidden;background:var(--sl-ink);color:#fff;--sl-grid:rgba(255,255,255,.08)}
-.sl-fv:not(.sl-fv-sm){min-height:clamp(620px,calc(100vh - 60px),880px);display:flex;align-items:center;padding:clamp(48px,6vw,80px) 0}
-.sl-fv-g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center;width:100%}
-.sl-big{font-size:clamp(64px,11.5vw,164px);line-height:.8;margin-top:28px}
-.sl-big .ln{display:block}
-.sl-big .mb{display:inline-block;font-family:var(--sl-mono);font-stretch:normal;font-weight:700;font-size:max(13px,.13em);letter-spacing:.06em;background:var(--red);color:#fff;padding:.4em .55em .32em;margin-bottom:.6em;line-height:1}
-.sl-gl{position:relative}
-.sl-gl::before,.sl-gl::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;visibility:hidden}
-.sl-gl.g::before{visibility:visible;color:var(--red);animation:sl-g1 .36s steps(1) both}
-.sl-gl.g::after{visibility:visible;color:#fff;animation:sl-g2 .36s steps(1) both}
-@keyframes sl-g1{0%{clip-path:inset(14% 0 60% 0);transform:translateX(-.05em)}50%{clip-path:inset(60% 0 16% 0);transform:translateX(.035em)}100%{clip-path:inset(0 0 100% 0)}}
-@keyframes sl-g2{0%{clip-path:inset(42% 0 40% 0);transform:translateX(.045em)}50%{clip-path:inset(6% 0 82% 0);transform:translateX(-.03em)}100%{clip-path:inset(0 0 100% 0)}}
-.sl-catch{font-family:var(--sl-jp);font-size:clamp(26px,3.2vw,42px);font-weight:900;line-height:1.4;margin-top:32px}
-.sl-fv-c .sl-range{margin-top:22px}
+.sl-fv:not(.sl-fv-sm){min-height:clamp(640px,calc(100vh - 60px),900px);display:flex;align-items:center;justify-content:center;padding:clamp(56px,7vw,96px) 0}
+.sl-fv:not(.sl-fv-sm)::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 44% 50% at 50% 50%,rgba(11,11,11,.9) 35%,rgba(11,11,11,.55) 72%,rgba(11,11,11,0) 100%)}
+.sl-fv-c{position:relative;z-index:3;text-align:center;display:flex;flex-direction:column;align-items:center;pointer-events:none;width:100%}
+.sl-big{position:relative;font-size:clamp(72px,13vw,188px);line-height:.8;margin-top:26px;text-shadow:0 2px 28px rgba(0,0,0,.6)}
+.sl-big .ln{display:block;white-space:nowrap}
+.sl-big .ln i{display:inline-block;font-style:normal}
+.sl-big .mb{display:inline-block;font-family:var(--sl-mono);font-stretch:normal;font-weight:700;font-size:max(13px,.12em);letter-spacing:.06em;background:var(--red);color:#fff;padding:.4em .55em .32em;margin-bottom:.5em;line-height:1;text-shadow:none}
+.sl-tl{position:relative;display:block;height:1px;width:100%;margin-top:.12em;background:#fff;transform-origin:left center}
+.sl-tl::before{content:"";position:absolute;left:0;top:-1px;width:.36em;height:3px;background:var(--red)}
+/* 題字: ばらばらの位置から文字が集まり、そのあと細い線が左から引かれる（JS が --x --y --r --dl を入れる） */
+.sl-js .sl-big .ln i{opacity:0}
+.sl-js .sl-tl{transform:scaleX(0)}
+.sl-big.set .ln i{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r));transition:none}
+.sl-big.go .ln i{opacity:1;transform:none;transition:transform 1.15s cubic-bezier(.16,1,.3,1) var(--dl),opacity .45s linear var(--dl)}
+.sl-big.go .sl-tl{transform:scaleX(1);transition:transform .9s cubic-bezier(.7,0,.2,1) 1.05s}
+.sl-catch{font-family:var(--sl-jp);font-size:clamp(26px,3.2vw,42px);font-weight:900;line-height:1.4;margin-top:30px;text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.sl-fv-c .sl-range{margin-top:20px;justify-content:center}
 .sl-lead{margin-top:16px;font-size:clamp(14px,1.4vw,15.5px);line-height:1.95;color:var(--sl-dim);max-width:520px}
-.sl-fv:not(.sl-fv-sm) .sl-lead{color:var(--sl-mute)}
-.sl-col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--sl-dline);border:1px solid var(--sl-dline)}
-.sl-col span{position:relative;display:block;aspect-ratio:1}
-.sl-col i{position:absolute;left:6px;top:5px;z-index:2;font-style:normal;font-size:9.5px;color:#fff;mix-blend-mode:difference}
+.sl-fv:not(.sl-fv-sm) .sl-lead{color:rgba(255,255,255,.8);text-shadow:0 1px 12px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.9);margin-left:auto;margin-right:auto}
+/* 写真の散らし: 位置・大きさ・傾き（--r）・縦横比（--ar）・奥行き（--z）・漂い方（--t --fx --fy --fr --dl） */
+.sl-col{position:absolute;inset:0;z-index:0;--mx:0;--my:0}
+.sl-col span{position:absolute;display:block;aspect-ratio:var(--ar);transform:translate3d(calc(var(--mx) * var(--z) * 1px),calc(var(--my) * var(--z) * 1px),0) rotate(var(--r));will-change:transform}
+.sl-col b{display:block;width:100%;height:100%;overflow:hidden;border:1px solid rgba(255,255,255,.3);box-shadow:0 18px 40px rgba(0,0,0,.55);animation:sl-float var(--t) ease-in-out var(--dl) infinite alternate}
+@keyframes sl-float{0%{transform:translate3d(0,0,0) rotate(0deg)}50%{transform:translate3d(var(--fx),var(--fy),0) rotate(var(--fr))}100%{transform:translate3d(calc(var(--fx) * -.6),calc(var(--fy) * .5),0) rotate(calc(var(--fr) * -1))}}
+.sl-js .sl-col span{opacity:0;transition:opacity 1.2s ease}
+.sl-col.in span{opacity:1}
+.sl-col .p1{left:3%;top:7%;width:13%;--r:-5deg;--ar:4/5;--z:18;--t:11s;--dl:-2s;--fx:14px;--fy:-18px;--fr:1.5deg}
+.sl-col .p2{left:15.5%;top:31%;width:10%;--r:4deg;--ar:1;--z:32;--t:13s;--dl:-7s;--fx:-12px;--fy:16px;--fr:-2deg}
+.sl-col .p3{left:2%;top:55%;width:14.5%;--r:3deg;--ar:5/4;--z:12;--t:15s;--dl:-4s;--fx:18px;--fy:12px;--fr:1deg}
+.sl-col .p4{left:17%;top:75%;width:9%;--r:-7deg;--ar:3/4;--z:26;--t:10s;--dl:-1s;--fx:-10px;--fy:-14px;--fr:2deg}
+.sl-col .p5{left:79%;top:5%;width:13%;--r:6deg;--ar:4/5;--z:16;--t:12s;--dl:-5s;--fx:-16px;--fy:14px;--fr:-1.5deg}
+.sl-col .p6{left:70%;top:27%;width:9%;--r:-4deg;--ar:1;--z:36;--t:14s;--dl:-9s;--fx:12px;--fy:-16px;--fr:2deg}
+.sl-col .p7{left:83%;top:44%;width:14%;--r:-2deg;--ar:3/4;--z:14;--t:16s;--dl:-3s;--fx:-14px;--fy:-10px;--fr:1deg}
+.sl-col .p8{left:69.5%;top:68%;width:10.5%;--r:7deg;--ar:5/4;--z:28;--t:11s;--dl:-6s;--fx:16px;--fy:12px;--fr:-2deg}
+.sl-col .p9{left:27%;top:4%;width:8%;--r:8deg;--ar:1;--z:40;--t:9s;--dl:-2s;--fx:-10px;--fy:12px;--fr:-2.5deg}
+.sl-col .p10{left:86%;top:77%;width:10%;--r:-6deg;--ar:1;--z:22;--t:13s;--dl:-8s;--fx:10px;--fy:-12px;--fr:1.5deg}
+.sl-col .p11{left:61%;top:3%;width:8%;--r:-3deg;--ar:4/5;--z:38;--t:10s;--dl:-4s;--fx:12px;--fy:14px;--fr:2deg}
+.sl-col .p12{left:7%;top:84%;width:8%;--r:5deg;--ar:1;--z:20;--t:12s;--dl:-10s;--fx:-12px;--fy:-10px;--fr:-1.5deg}
 .sl-vt{position:absolute;left:clamp(8px,1vw,16px);top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--sl-jp);font-weight:700;font-size:11px;letter-spacing:.3em;color:var(--sl-mute);z-index:2}
 .sl-scroll{position:absolute;right:clamp(8px,1vw,16px);bottom:28px;z-index:2;writing-mode:vertical-rl;font-size:9.5px;color:var(--sl-mute);display:flex;align-items:center;gap:10px}
 .sl-scroll::after{content:"";width:1px;height:56px;background:#fff;transform-origin:top;animation:sl-line 2.6s cubic-bezier(.6,0,.3,1) infinite}
 @keyframes sl-line{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @media (max-width:1023px){
-  .sl-fv:not(.sl-fv-sm){display:block;min-height:0;padding:20px 0 56px}
-  .sl-fv-g{grid-template-columns:1fr;gap:28px}
-  .sl-col{order:-1;grid-template-columns:repeat(4,minmax(0,1fr))}.sl-col span:nth-child(n+9){display:none}
-  .sl-big{font-size:clamp(64px,22.5vw,200px);margin-top:20px}
+  .sl-fv:not(.sl-fv-sm){min-height:clamp(600px,calc(100svh - 110px),820px);padding:72px 0}
+  .sl-fv:not(.sl-fv-sm)::after{background:radial-gradient(ellipse 72% 40% at 50% 50%,rgba(11,11,11,.9) 40%,rgba(11,11,11,.5) 75%,rgba(11,11,11,0) 100%)}
+  .sl-big{font-size:clamp(64px,21vw,200px);margin-top:20px}
+  .sl-col span:nth-child(n+9){display:none}
+  .sl-col .p1{left:-6%;top:4%;width:36%}.sl-col .p2{left:31%;top:3%;width:25%}.sl-col .p3{left:62%;top:6%;width:40%}.sl-col .p4{left:82%;top:36%;width:27%}
+  .sl-col .p5{left:-8%;top:70%;width:34%}.sl-col .p6{left:25%;top:83%;width:28%}.sl-col .p7{left:58%;top:73%;width:38%}.sl-col .p8{left:-10%;top:38%;width:26%}
   .sl-vt,.sl-scroll{display:none}
 }
 /* 看板連載: 罫線で区切ったカード。ホバーで白黒反転 */
@@ -1314,7 +1332,6 @@ body.sl main.sl-main{padding-top:0}
 .sl-arts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .sl-art{display:block}
 .sl-art .im{position:relative;aspect-ratio:16/10;border:1px solid var(--sl-ink);overflow:hidden;background:var(--sl-bg2)}
-.sl-art:hover img{filter:none;transform:scale(1.04)}
 .sl-art .im b{position:absolute;left:0;top:0;font-size:10.5px;background:var(--sl-ink);color:#fff;padding:5px 8px 4px}
 .sl-art small{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:10.5px;letter-spacing:.06em}
 .sl-art time{color:var(--sl-dim)}
@@ -1386,14 +1403,13 @@ body.sl main.sl-main{padding-top:0}
 .sl-copy{margin-top:20px!important;font-size:10px}
 /* スクロールで表示（JS があり、動きを減らす設定でないときだけ） */
 .sl-js .sl-rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1),background-color .25s,color .25s}
-.sl-js .sl-col>.sl-rv{opacity:1;transform:none;clip-path:inset(0 0 100% 0);transition:clip-path .8s cubic-bezier(.7,0,.2,1)}
-.sl-js .sl-rv.in{opacity:1;transform:none;clip-path:inset(0)}
+.sl-js .sl-rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
-  .sl-js .sl-rv,.sl-js .sl-col>.sl-rv{opacity:1;transform:none;clip-path:none;transition:none}
-  .sl-mq div,.sl-scroll::after{animation:none}
-  .sl-gl::before,.sl-gl::after,.sl-rgb::before,.sl-rgb::after{display:none}
-  .sl-rgb:hover img,.sl-fc:hover .sl-rgb img{opacity:1;filter:none}
-  .sl-art:hover img{transform:none}
+  .sl-js .sl-rv,.sl-js .sl-col span,.sl-js .sl-big .ln i{opacity:1;transform:none;transition:none}
+  .sl-js .sl-tl{transform:none}
+  .sl-mq div,.sl-scroll::after,.sl-col b{animation:none}
+  .sl-col span{transform:rotate(var(--r))}
+  .sl-col span:hover img,.sl-fc:hover .sl-fc-fig img,.sl-ch-ph span:hover img,.sl-art:hover img{transform:none}
 }
 @media (max-width:1023px){.sl-feat{grid-template-columns:1fr}.sl-fc+.sl-fc{border-left:0;border-top:1px solid var(--sl-ink)}.sl-fc-fig .arch{max-width:340px}.sl-pc{grid-template-columns:1fr}.sl-arts{grid-template-columns:1fr 1fr}.sl-slots.many{grid-template-columns:repeat(3,minmax(0,1fr))}.sl-ot{grid-template-columns:repeat(2,minmax(0,1fr))}.sl-ft-g{grid-template-columns:1fr 1fr}.sl-ab-g{grid-template-columns:1fr}.sl-vt2{display:none}.sl-ch{grid-template-columns:auto minmax(0,1fr)}.sl-ch>.sl-stamp,.sl-ch-ph{grid-column:1/-1;justify-self:end}}
 @media (max-width:767px){.sl-sec::before,.sl-fv::before{background:repeating-linear-gradient(90deg,transparent 0 calc(50% - 1px),var(--sl-grid) calc(50% - 1px) 50%)}.sl-slots,.sl-slots.many{grid-template-columns:repeat(2,minmax(0,1fr))}.sl-slot{padding:12px 14px 14px 12px}.sl-slot .ed{display:none}.sl-ser{grid-template-columns:1fr}.sl-ser div+div{border-left:0;border-top:1px solid var(--sl-ink)}.sl-ft-g{grid-template-columns:1fr}.sl-ch{grid-template-columns:1fr}.sl-ch .no{font-size:150px}.sl-ch>.sl-stamp{position:absolute;right:0;top:0;width:108px}.sl-ch>.sl-stamp span{font-size:24px}.sl-ch-ph{justify-self:start}.sl-cta{flex-direction:column;align-items:flex-start}}
