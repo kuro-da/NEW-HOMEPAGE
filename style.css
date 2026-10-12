@@ -1269,6 +1269,14 @@ body.sl main.sl-main{padding-top:0}
 @keyframes sl-float{0%{transform:translate3d(0,0,0) rotate(0deg)}50%{transform:translate3d(var(--fx),var(--fy),0) rotate(var(--fr))}100%{transform:translate3d(calc(var(--fx) * -.6),calc(var(--fy) * .5),0) rotate(calc(var(--fr) * -1))}}
 .sl-js .sl-col span{opacity:0;transition:opacity 1.2s ease}
 .sl-col.in span{opacity:1}
+/* かわるがわる光る: 1枚（.on）がカラーになり、白い光をまとって少し前へ。ほかは白黒のまま少し暗く（filter・scale・opacity だけ） */
+.sl-col span{scale:1;transition:opacity 1.2s ease,scale .8s cubic-bezier(.2,.7,.2,1)}
+.sl-col b{transition:filter .8s ease}
+.sl-col span img{transition:filter .8s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.sl-col.lit span:not(.on) img{filter:grayscale(1) contrast(1.15) brightness(.66)}
+.sl-col span.on{z-index:5;scale:1.07}
+.sl-col span.on b{filter:drop-shadow(0 0 14px rgba(255,255,255,.55)) drop-shadow(0 0 36px rgba(255,255,255,.28))}
+.sl-col span.on img{filter:grayscale(0) contrast(1.05) brightness(1.04)}
 .sl-col .p1{left:3%;top:7%;width:13%;--r:-5deg;--ar:4/5;--z:18;--t:11s;--dl:-2s;--fx:14px;--fy:-18px;--fr:1.5deg}
 .sl-col .p2{left:15.5%;top:31%;width:10%;--r:4deg;--ar:1;--z:32;--t:13s;--dl:-7s;--fx:-12px;--fy:16px;--fr:-2deg}
 .sl-col .p3{left:2%;top:55%;width:14.5%;--r:3deg;--ar:5/4;--z:12;--t:15s;--dl:-4s;--fx:18px;--fy:12px;--fr:1deg}
@@ -1408,6 +1416,7 @@ body.sl main.sl-main{padding-top:0}
   .sl-js .sl-rv,.sl-js .sl-col span,.sl-js .sl-big .ln i{opacity:1;transform:none;transition:none}
   .sl-js .sl-tl{transform:none}
   .sl-mq div,.sl-scroll::after,.sl-col b{animation:none}
+  .sl-col span,.sl-col b,.sl-col span img{transition:none}
   .sl-col span{transform:rotate(var(--r))}
   .sl-col span:hover img,.sl-fc:hover .sl-fc-fig img,.sl-ch-ph span:hover img,.sl-art:hover img{transform:none}
 }

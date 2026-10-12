@@ -5,7 +5,14 @@
 (() => {
   const root = document.documentElement;
   const mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-  if ((mq && mq.matches) || !('IntersectionObserver' in window)) { root.classList.remove('sl-js'); return; }
+  const col = document.querySelector('.sl-fv .sl-col');
+  const shown = () => (col ? [...col.children].filter((s) => s.offsetParent !== null) : []);
+  if ((mq && mq.matches) || !('IntersectionObserver' in window)) {
+    root.classList.remove('sl-js');
+    const s = shown()[0]; // 動きを減らす設定: 1枚だけ光ったまま止める
+    if (s) { col.classList.add('lit'); s.classList.add('on'); }
+    return;
+  }
 
   // 見出しの英字のデコード: 一文字ずつ記号から元の文字に戻す（高さは固定してずれを防ぐ）
   const GLY = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#_-+=';
@@ -63,9 +70,23 @@
   }
 
   // FV の写真: 表示＋PC だけマウスで奥行き（transform だけ。なめらかに追いかける）
-  const col = document.querySelector('.sl-fv .sl-col');
   if (col) {
     setTimeout(() => col.classList.add('in'), 60);
+    // かわるがわる光る: 2.5〜3.5秒ごとに、前回と違う1枚を選ぶ。タブが裏のときは止める
+    let cur = null, timer = 0;
+    const next = () => {
+      if (mq && mq.matches) return; // 途中で「動きを減らす」にしたら、今の1枚を光らせたまま止める
+      const list = shown().filter((s) => s !== cur);
+      if (cur) cur.classList.remove('on');
+      cur = list.length ? list[(Math.random() * list.length) | 0] : null;
+      if (cur) { col.classList.add('lit'); cur.classList.add('on'); }
+      timer = setTimeout(next, 2500 + Math.random() * 1000);
+    };
+    document.addEventListener('visibilitychange', () => {
+      clearTimeout(timer);
+      if (!document.hidden) timer = setTimeout(next, 1200);
+    });
+    if (!document.hidden) timer = setTimeout(next, 1600);
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     if (fine) {
       const fv = col.closest('.sl-fv');
