@@ -1,7 +1,7 @@
 // Static page generator: `node build.mjs` writes *.html next to this file.
 // Layout frame follows hakuhodo.co.jp (opening → hero slider → News cards → Pick up → Business tiles → sitemap footer);
 // brand, copy and photos come from the current media-b.com (saved under ./assets).
-import { writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { newsPosts } from './data/news.mjs';
@@ -113,6 +113,9 @@ const phero = (en, ja, lead) => `<div class="phero" data-en="${en}"><div class="
 
 const sh = (en, ja, more) => `<div class="sh rv"><h2>${en}<small>${ja}</small></h2>${more ? `<a class="more" href="${more}">VIEW ALL</a>` : ''}</div>`;
 
+// blog・works 記事は story ブロック（コーナー確定）より前に生成されるため、「次に読む」は目印だけ置き、story ブロックの後で差し替える
+const NEXT_PENDING = [];
+const nextMark = (href) => { NEXT_PENDING.push(href); return `<!--NEXTREADS:${href}-->`; };
 const page = (file, title, desc, body, { noCta = false, splashOn = false, css = '', cls = '', noindex = false } = {}) => {
   if (!noindex) sitemap.push(file);
   let html = head(`${title} | 株式会社メディアブレイン`, desc, css, cls, file, noindex) + (splashOn ? splash : '') + header(file) + body + (noCta ? '' : cta) + footer;
@@ -548,6 +551,7 @@ cases.forEach((c, i) => {
 ${c.note ? `<p class="note">${c.note}</p>` : ''}<p class="note">掲載している内容は、取材当時のものです。</p>
 </article>
 <div class="post-cta"><p>同じようなお悩みはありませんか。まずはお気軽にご相談ください。</p><a class="btn" href="contact.html?kind=${cta[1]}&amp;topic=${c.topic}">${cta[0]} →</a>${TOPIC_PAGE[c.topic] ? `<a class="btn line" href="${TOPIC_PAGE[c.topic][0]}">${TOPIC_PAGE[c.topic][1]}</a>` : ''}${c.biz.map((b) => `<a class="btn line" href="${BIZ_NAME[b][0]}">${BIZ_NAME[b][1]}</a>`).join('')}</div>
+${nextMark(`works/${c.slug}.html`)}
 <nav class="pnav" aria-label="前後の事例">${nb[0] ? `<a href="works/${nb[0].slug}.html">← ${esc(nb[0].name)}</a>` : '<span></span>'}<a href="works.html">一覧へ</a>${nb[1] ? `<a href="works/${nb[1].slug}.html">${esc(nb[1].name)} →</a>` : '<span></span>'}</nav>
 <script type="application/ld+json">${ld}</script></div></section>
 ${others.length ? `<section class="soft"><div class="wrap">${sh('More Cases', 'ほかの導入実績', 'works.html')}<div class="grid3">${others.map(wcard).join('')}</div></div></section>` : ''}`);
@@ -1045,6 +1049,7 @@ ${p.thumb && !p.body.includes(`(${p.thumb})`) ? `<figure><img src="${BA(p.thumb)
 ${md(p.body)}
 </article>
 <div class="post-cta"><p>ホームページの集客・採用・スマホ対応が気になったら、無料診断をご利用ください。</p><a class="btn" href="${WEB_CTA}">HP無料診断を申し込む →</a><a class="btn line" href="web.html">売れるHPについて</a></div>
+${nextMark(`blog/${p.slug}.html`)}
 <nav class="pnav" aria-label="前後の記事">${nb[0] ? `<a href="blog/${nb[0].slug}.html">← ${esc(nb[0].title)}</a>` : '<span></span>'}<a href="blog.html">一覧へ</a>${nb[1] ? `<a href="blog/${nb[1].slug}.html">${esc(nb[1].title)} →</a>` : '<span></span>'}</nav>
 <script type="application/ld+json">${ld}</script></div></section>`);
 });
@@ -1187,6 +1192,8 @@ ${nsStep([['フレームワークで制作', '決めたフレームに沿って�
 
 // ---------- story/（オウンドメディア「MB STORY」。コーポレートの共通ヘッダー・フッターを使わない単独メディア。2026-10-12 黒田さん指示） ----------
 let STORY_CORNERS = []; // story ブロックで代入（コーナー定義。HP側の露出でも使う）
+// href を含む最初のコーナーの別の記事を最大 n 件返す（自分自身は除く）
+const nextReads = (href, n = 3) => { const c = STORY_CORNERS.find((x) => x.items.some((i) => i.href === href)); return c ? { corner: c, items: c.items.filter((i) => i.href !== href).slice(0, n) } : { corner: null, items: [] }; };
 // 社内報データは data/newsletter.mjs。写真は紙面から切り抜いた assets/story/crop/<号>-p<ページ>-<連番>.jpg（記事の page と対応）。
 {
   const SA = (f) => `assets/story/${f}`;
@@ -1300,10 +1307,19 @@ ${sec('BACK NUMBER', 'バックナンバー', `<div class="sx-back">${issues.map
 ${out.join('\n')}
 </div>
 <p class="sx-src">出典：MB STORY ${a.issue.label} P.${a.page || 1}（<a href="${pimg(a.issue.id, a.page || 1)}" target="_blank" rel="noopener">紙面で読む</a>）</p></div></article>
+${(() => { const nr = nextReads(`story/${a.slug}.html`); return nr.items.length ? sec('NEXT', '次に読む', `<div class="sx-grid">${nr.items.map(ccard).join('')}</div><p class="sx-more"><a href="story/corner-${nr.corner.key}.html">${esc(nr.corner.name)}の記事一覧 →</a></p>`) : ''; })()}
 ${sib.length ? sec('IN THIS ISSUE', `${a.issue.label}の記事`, `<div class="sx-grid">${sib.map((s) => card(s)).join('')}</div>`) : ''}
 ${same.length ? sec('MORE', `ほかの「${esc(a.cat)}」の記事`, `<div class="sx-grid">${same.map((s) => card(s)).join('')}</div>`) : ''}
 <script type="application/ld+json">${ld}</script>`);
   });
+}
+
+// ---------- blog・works 記事の「次に読む」差し替え（コーナー確定後） ----------
+for (const href of NEXT_PENDING) {
+  const f = join(OUT, href); const nr = nextReads(href);
+  const inner = nr.items.length ? `<section class="soft nextreads"><div class="wrap">${sh('MB STORY', '次に読む')}<div class="grid3">${nr.items.map((i) => `<a href="${i.href}" class="ncard"><div class="im"><img src="${i.eye}" alt="" loading="lazy"></div><div class="meta"><span class="ct">${esc(i.label)}</span></div><h3>${esc(i.title)}</h3></a>`).join('')}</div><p class="more-l"><a href="story/corner-${nr.corner.key}.html">${esc(nr.corner.name)}の記事一覧 →</a></p></div></section>` : '';
+  const up = '../'.repeat(href.split('/').length - 1);
+  writeFileSync(f, readFileSync(f, 'utf8').replace(`<!--NEXTREADS:${href}-->`, () => inner.replace(/((?:href|src)=")(?![a-z][a-z0-9+.-]*:|#|\/|\.\.\/)/g, `$1${up}`)));
 }
 
 // ---------- jindo.html + jindo/<slug>.html（人道: 代表・黒田の考え方。データは data/jindo.mjs） ----------
