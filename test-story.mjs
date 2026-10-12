@@ -72,6 +72,6 @@ ok(ni.includes('st2-ba') && ni.includes('st2-say'), 'no-inquiry に Before/After
 ok(ni.includes('よくあるご相談をもとにした例'), 'no-inquiry に架空の例である注記');
 ok(ni.includes('class="pain"') && ni.includes('class="flow"') && ni.includes('解決に使える商品・サービス'), 'no-inquiry に既存の課題・解決策・商品が残る');
 ok(ni.indexOf('st2-ch') < ni.indexOf('class="pain"'), 'no-inquiry はストーリーが先');
-ok(!rd('solutions/paper-cost.html').includes('st2-'), 'paper-cost はストーリー版にしない');
+ok(rd('solutions/paper-cost.html').includes('st2-'), 'paper-cost もストーリー版');
 if (fail) process.exit(1);
 console.log('test-story: OK');
