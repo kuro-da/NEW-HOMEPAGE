@@ -1082,14 +1082,14 @@ ${nextMark(`blog/${p.slug}.html`)}
 <p class="rv" style="margin-top:24px">当てはまる課題がない場合も、お気軽にご相談ください。<a href="consulting.html">代表・黒田によるコンサルティング</a>もお受けしています。</p></div></section>`);
 
   // ストーリー版（data/solutions.mjs の story があるページだけ。CSS は st2-）
-  // 人物表示: お客様側=顔なしのシルエット、メディアブレイン側=社内報の切り抜き(名前は出さない)。章の photo: {src, alt, credit, stock:true} でストック写真(顔あり)も差し込める(stock のときは「※写真はイメージです」を表示)
+  // 人物表示: お客様側=顔なしのシルエット、メディアブレイン側=社内報の切り抜き(名前は出さない)。章の photo: {src, alt, stock:true, pos} でストック写真(ぱくたそ)も差し込める。キャプション・クレジットは出さない(2026-10-12 黒田さん)。出典は assets/stock/original/SOURCES.md。モデルを自社の担当と表示しない・問題場面は顔なし
   const ST2_SIL = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#e6e1dc"/><circle cx="24" cy="19" r="8" fill="#fff"/><path d="M8 42c2-10 9-14 16-14s14 4 16 14a24 24 0 0 1-32 0z" fill="#fff"/></svg>';
   const ST2_SIL_MB = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" fill="#fff" stroke="#DB1D16" stroke-width="3"/><circle cx="24" cy="19" r="8" fill="#DB1D16"/><path d="M9 41c2-9 8-13 15-13s13 4 15 13a22 22 0 0 1-30 0z" fill="#DB1D16"/></svg>';
   const ST2_MB = 'メディアブレインの担当';
   const st2Say = ([who, t, side]) => `<div class="st2-say${side === 'mb' ? ' st2-mb' : ''}"><span class="st2-av">${side === 'mb' ? ST2_SIL_MB : ST2_SIL}</span><div class="st2-bub"><i>${esc(side === 'mb' ? ST2_MB : who)}</i><p>「${esc(t)}」</p></div></div>`;
   const st2Fig = (c) => {
     const ph = c.photo || (c.img ? { src: c.img, alt: '' } : null);
-    if (ph) return `<figure class="st2-im"><img src="${A(ph.src)}" alt="${esc(ph.alt || '')}" loading="lazy">${ph.stock ? `<figcaption>※写真はイメージです${ph.credit ? ' / ' + esc(ph.credit) : ''}</figcaption>` : ''}</figure>`;
+    if (ph) return `<figure class="st2-im"><img src="${A(ph.src)}" alt="${esc(ph.alt || '')}" loading="lazy"${ph.pos ? ` style="object-position:${esc(ph.pos)}"` : ''}></figure>`;
     return '';
   };
 

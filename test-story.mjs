@@ -75,6 +75,11 @@ ok(ni.indexOf('st2-ch') < ni.indexOf('class="pain"'), 'no-inquiry はストー�
 ok(rd('solutions/paper-cost.html').includes('st2-'), 'paper-cost もストーリー版');
 ok(rd('solutions/air-quality.html').includes('メディアブレインの担当'), 'air-quality に MB 担当ラベル');
 ok(!readdirSync('solutions').some((f) => rd('solutions/' + f).includes('story/crop/')), 'solutions に社員写真(story/crop)がない');
+// ストック写真（ぱくたそ）: 使うページには架空の例の注記がある
+const stk = readdirSync('solutions').filter((f) => rd('solutions/' + f).includes('assets/stock/'));
+ok(stk.length === 15, 'ストック写真を使う solutions ページが15: ' + stk.length);
+stk.forEach((f) => ok(rd('solutions/' + f).includes('よくあるご相談をもとにした例'), f + ' にストーリーの注記'));
+stk.forEach((f) => ok(!/assets\/stock\/original\//.test(rd('solutions/' + f)), f + ' は縮小版を使う'));
 const pl = rd('products.html');
 ok((pl.match(/href="products\/[a-z0-9-]+\.html"/g) || []).length === 13, 'products.html に products/ リンク13件');
 ok(rd('service.html').includes('href="products.html"'), 'service → products.html');
