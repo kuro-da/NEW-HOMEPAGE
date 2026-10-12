@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Growth Lab｜山梨の飲食店を、デジタルで育てる｜メディアブレイン</title>
-<meta name="description" content="山梨の飲食店のデジタル支援「Growth Lab」。Googleマップ(MEO)対策、LINE公式アカウント・デジタルスタンプカード、SNS・ショート動画の発信を支援します。メディアブレインは自社でもカフェ「marimo café &amp; dining」などの飲食店を運営しています。">
+<title>Growth Lab｜山梨のお店を、デジタルで育てる｜メディアブレイン</title>
+<meta name="description" content="山梨のお店のデジタル支援「Growth Lab」。飲食・美容・小売・車の整備・治療院・教室など、店舗ビジネスのGoogleマップ(MEO)対策、LINE公式アカウント・デジタルスタンプカード、SNS・ショート動画の発信を支援します。メディアブレインは自社でもカフェ「marimo café &amp; dining」などの飲食店を運営しています。">
 <link rel="icon" href="assets/wp-content/uploads/2021/04/cropped-favicon-1-32x32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/wp-content/uploads/2021/04/cropped-favicon-1-180x180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -206,6 +206,63 @@ a{color:inherit}
 .reel .prog::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:prog 6s linear infinite}
 @keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
+/* ---------- genre ---------- */
+.gn-ui{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);align-items:start}
+.gn-list{display:flex;flex-direction:column;border-top:2px solid var(--ink);position:sticky;top:84px}
+.gn-tab{appearance:none;background:none;border:0;border-bottom:2px solid var(--ink);color:inherit;font:inherit;text-align:left;cursor:pointer;display:grid;grid-template-columns:30px 1fr;align-items:baseline;gap:2px 10px;padding:14px 6px;transition:background .2s,padding .25s,color .2s}
+.gn-tab .no{font:800 12px/1 var(--en);color:var(--sub)}
+.gn-tab b{font:900 clamp(22px,2.4vw,32px)/1.05 var(--en);letter-spacing:-.04em}
+.gn-tab small{grid-column:2;font-size:13px;font-weight:700;color:var(--sub)}
+.gn-tab:hover b{color:var(--g)}
+.gn-tab[aria-selected=true]{background:var(--ink);color:#fff;padding-left:16px}
+.gn-tab[aria-selected=true] b{color:var(--g-pale)}
+.gn-tab[aria-selected=true] .no,.gn-tab[aria-selected=true] small{color:#ccc}
+.gn-panel{background:#fff;border:2px solid var(--ink);scroll-margin-top:90px}
+.gn-panel + .gn-panel{margin-top:24px}
+.js-gn .gn-panel + .gn-panel{margin-top:0}
+.js-gn .gn-panel.is-on{animation:gnIn .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes gnIn{from{opacity:0;transform:translateY(18px)}}
+.gp-ph{position:relative;aspect-ratio:21/9;overflow:hidden;border-bottom:2px solid var(--ink);margin:0}
+.gp-ph img{width:100%;height:100%;object-fit:cover}
+.gp-ph figcaption{position:absolute;left:0;bottom:0;background:var(--ink);color:#fff;font:900 clamp(22px,3vw,40px)/1 var(--en);letter-spacing:-.04em;padding:12px 16px 10px}
+.gp-body{padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:1fr 1.25fr;gap:22px 32px}
+.gp-body h3{grid-column:1/-1;font-size:clamp(20px,2.2vw,28px);font-weight:900;line-height:1.4}
+.gp-body h4{font:800 12px/1 var(--en);letter-spacing:.1em;margin-bottom:12px;color:var(--g-deep)}
+.gp-body h4 span{font-family:var(--ja);font-size:13px;letter-spacing:.02em;margin-left:6px;color:var(--ink)}
+.gp-pain li{list-style:none;position:relative;padding:0 0 10px 20px;font-size:14.5px;line-height:1.7;font-weight:700}
+.gp-pain li::before{content:"";position:absolute;left:0;top:.75em;width:10px;height:2px;background:var(--red)}
+.gp-sup li{list-style:none;border-top:1px solid #ddd;padding:9px 0;font-size:14px;line-height:1.65}
+.gp-sup li:last-child{border-bottom:1px solid #ddd}
+.gp-sup b{display:block;font-size:14.5px}
+.gp-sup span{color:#444}
+.gp-links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gp-links a.sm{font-size:13px;font-weight:700;text-decoration:none;border:2px solid var(--ink);padding:7px 12px;background:#fff}
+.gp-links a.sm:hover{background:var(--ink);color:#fff}
+.gp-links .btn{margin-left:auto;padding:12px 22px;font-size:14px}
+.gn-note{margin-top:18px;font-size:13px;color:var(--sub)}
+@media (max-width:900px){
+  .gn-ui{grid-template-columns:1fr}
+  .gn-list{position:static;flex-direction:row;flex-wrap:wrap;gap:8px;border-top:0}
+  .gn-tab{display:block;border:2px solid var(--ink);padding:9px 12px;background:#fff}
+  .gn-tab .no{display:none}
+  .gn-tab b{font-size:15px}
+  .gn-tab small{display:block;font-size:11px;margin-top:3px}
+  .gn-tab[aria-selected=true]{padding-left:12px}
+  .gp-body{grid-template-columns:1fr}
+  .gp-links .btn{margin-left:0;width:100%}
+}
+.more{margin-top:clamp(40px,6vw,72px);border-top:2px solid var(--ink);padding-top:clamp(32px,5vw,56px)}
+.more-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;font-size:clamp(18px,2vw,24px);font-weight:900;line-height:1.5;margin-bottom:22px}
+.more-h .en{font:900 clamp(34px,4.4vw,60px)/1 var(--en);color:var(--g)}
+.more-g{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.more-g a{display:block;background:#fff;border:2px solid var(--ink);padding:18px 18px 16px;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.more-g a:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--g)}
+.more-g small{display:block;font:800 11px/1 var(--en);letter-spacing:.1em;color:var(--sub);margin-bottom:8px}
+.more-g b{display:block;font-size:16px;line-height:1.45;margin-bottom:6px}
+.more-g span{display:block;font-size:13px;color:#444;line-height:1.7}
+@media (max-width:900px){.more-g{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.more-g{grid-template-columns:1fr}}
+
 /* ---------- marimo ---------- */
 .mrm{background:var(--ink);color:#fff;overflow-x:clip}
 .mrm .sec-en{color:#fff}
@@ -225,13 +282,15 @@ a{color:inherit}
 
 /* snap horizontal */
 .snap{position:relative}
-.snap-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
+.snap-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px;width:100%}
 .snap-head b{font:900 clamp(30px,4vw,54px)/1 var(--en);letter-spacing:-.04em}
 .snap-head span{font-size:13px;color:#aaa}
 .snap-pin{height:auto}
 .snap-sticky{position:relative}
-.snap-track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:0 var(--pad) 18px;scrollbar-width:thin;scrollbar-color:var(--g) #222}
-.snap-card{flex:0 0 min(78vw,380px);scroll-snap-align:start;color:#fff}
+.snap{--edge:var(--pad)}
+.snap-track{position:relative;display:flex;gap:22px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:var(--edge);padding:0 0 18px var(--edge);scrollbar-width:thin;scrollbar-color:var(--g) #222}
+.snap-track::after{content:"";flex:0 0 var(--edge);margin-left:-22px}
+.snap-card{flex:0 0 min(78vw,380px);scroll-snap-align:start;color:#fff;margin:0}
 .snap-card .im{position:relative;overflow:hidden;aspect-ratio:4/5;background:#222}
 .snap-card .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
 .snap-card:hover .im img{transform:scale(1.05)}
@@ -242,7 +301,10 @@ a{color:inherit}
   .js-hs .snap-pin{height:var(--hs-h,300vh)}
   .js-hs .snap-sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow-x:clip}
   .js-hs .snap-track{overflow:visible;scroll-snap-type:none;will-change:transform;padding-bottom:0}
-  .js-hs .snap-card{flex-basis:min(30vw,400px)}
+  .js-hs .snap-track::after{display:none}
+  .js-hs .snap-card{flex-basis:calc(min(58vh,520px) * .8)}
+  .js-hs .snap-card .im{aspect-ratio:auto;height:min(58vh,520px)}
+  .js-hs .snap-head{margin-top:40px}
 }
 
 .tries{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid #333;margin-top:clamp(56px,8vw,100px)}
@@ -333,7 +395,7 @@ a{color:inherit}
 .solu .ls a{font-size:14px;font-weight:700;text-decoration:none;background:#fff;border:2px solid var(--ink);padding:9px 14px}
 .solu .ls a:hover{background:var(--ink);color:#fff}
 .ft{background:var(--ink);color:#fff;padding:56px 0 40px}
-.ft-big{font:900 clamp(60px,15vw,220px)/.8 var(--en);letter-spacing:-.06em;color:var(--g);margin-bottom:28px;white-space:nowrap;overflow:hidden}
+.ft-big{font:900 clamp(40px,11.5vw,168px)/1 var(--en);letter-spacing:-.05em;color:var(--g);margin-bottom:28px;white-space:nowrap;padding-bottom:.04em}
 .ft-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;font-size:13px}
 .ft-row a{text-decoration:none}
 .ft-row .mb{display:inline-flex;align-items:center;gap:12px;background:#fff;padding:10px 14px}
@@ -374,7 +436,7 @@ a{color:inherit}
 <header class="hd" id="hd">
   <a class="hd-logo" href="#top" aria-label="Growth Lab ページの先頭へ"><b>GROWTH LAB</b><span>by MB</span></a>
   <nav class="hd-nav" aria-label="ページ内">
-    <a href="#issues">ISSUES</a><a href="#service">SERVICE</a><a href="#marimo">MARIMO</a><a href="#flow">FLOW</a><a href="#local">YAMANASHI</a>
+    <a href="#issues">ISSUES</a><a href="#genre">GENRE</a><a href="#service">SERVICE</a><a href="#marimo">MARIMO</a><a href="#flow">FLOW</a><a href="#local">YAMANASHI</a>
   </nav>
   <a class="hd-cta" href="#contact">無料相談 <span aria-hidden="true">→</span></a>
 </header>
@@ -389,9 +451,9 @@ a{color:inherit}
       <div class="pic"><img src="../../assets/business/food-marimo-1.jpg" alt="marimo café &amp; dining の料理" width="1600" height="1201" fetchpriority="high"></div>
     </div>
     <div class="hero-copy">
-      <span class="kicker"><i></i>YAMANASHI × RESTAURANT × DIGITAL</span>
-      <h1 id="hero-h">山梨の飲食店を、<br>デジタルで育てる。</h1>
-      <p>見つけてもらう。また来てもらう。お店の魅力を届け続ける。<br>自社でもカフェを営むメディアブレインが、山梨のお店づくりを一緒に進めます。</p>
+      <span class="kicker"><i></i>YAMANASHI × LOCAL SHOP × DIGITAL</span>
+      <h1 id="hero-h">山梨のお店を、<br>デジタルで育てる。</h1>
+      <p>見つけてもらう。また来てもらう。お店の魅力を届け続ける。<br>飲食、美容、小売、車の整備、治療院、教室。自社でも飲食店を営むメディアブレインが、山梨のお店づくりを一緒に進めます。</p>
       <a class="btn" href="#contact">無料相談を申し込む <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -403,8 +465,8 @@ a{color:inherit}
   </a>
 </section>
 <div class="mq" aria-hidden="true"><div class="mq-track">
-  <span>GOOGLE MAP</span><span class="r">LINE</span><span>STAMP CARD</span><span class="r">INSTAGRAM</span><span>TIKTOK</span><span class="r">SHORT VIDEO</span><span>marimo café &amp; dining</span><span class="r">山梨の飲食店を、デジタルで育てる</span>
-  <span>GOOGLE MAP</span><span class="r">LINE</span><span>STAMP CARD</span><span class="r">INSTAGRAM</span><span>TIKTOK</span><span class="r">SHORT VIDEO</span><span>marimo café &amp; dining</span><span class="r">山梨の飲食店を、デジタルで育てる</span>
+  <span>GOOGLE MAP</span><span class="r">LINE</span><span>STAMP CARD</span><span class="r">INSTAGRAM</span><span>TIKTOK</span><span class="r">SHORT VIDEO</span><span>CAFÉ</span><span class="r">SALON</span><span>SHOP</span><span class="r">GARAGE</span><span>CLINIC</span><span class="r">SCHOOL</span><span>山梨のお店を、デジタルで育てる</span>
+  <span>GOOGLE MAP</span><span class="r">LINE</span><span>STAMP CARD</span><span class="r">INSTAGRAM</span><span>TIKTOK</span><span class="r">SHORT VIDEO</span><span>CAFÉ</span><span class="r">SALON</span><span>SHOP</span><span class="r">GARAGE</span><span>CLINIC</span><span class="r">SCHOOL</span><span>山梨のお店を、デジタルで育てる</span>
 </div></div>
 
 <!-- ===== ISSUES ===== -->
@@ -416,16 +478,16 @@ a{color:inherit}
       <h2 class="sec-ja rv" id="issues-h">現場の声、<br>ちゃんと聞いています。</h2>
     </div>
     <div class="issues">
-      <div class="issue rv"><span class="n">01</span><p>接客や調理に追われて、SNSの発信まで手が回らない</p><small>始めたSNSも、忙しさに押されて止まってしまった。</small></div>
+      <div class="issue rv"><span class="n">01</span><p>接客や施術、日々の作業に追われて、SNSの発信まで手が回らない</p><small>始めたSNSも、忙しさに押されて止まってしまった。</small></div>
       <div class="issue rv"><span class="n">02</span><p>Googleマップ（MEO）の対策をしたいが、何から始めればいいか分からない</p><small>検索して出てくる営業時間が前のまま、写真も数枚だけ。</small></div>
       <div class="issue rv"><span class="n">03</span><p>スタンプカードの管理が煩雑で、常連客のリピートにつながっていない</p><small>一度来てくれたお客様に、次のきっかけを届けられていない。</small></div>
-      <div class="issue rv"><span class="n">04</span><p>料理の良さが、来店する前に伝わっていない</p><small>来てくれた人は喜んでくれる。でも、知ってもらえない。</small></div>
+      <div class="issue rv"><span class="n">04</span><p>お店の良さが、来店する前に伝わっていない</p><small>来てくれた人は喜んでくれる。でも、知ってもらえない。</small></div>
       <div class="issue rv"><span class="n">05</span><p>若い世代の視点を取り入れて、お店をもっとアップデートしたい</p><small>今の言葉で、今のお客様に届く発信をしたい。</small></div>
       <div class="issue rv"><span class="n">06</span><p>紙やアナログの管理が多く、何から変えればいいか分からない</p><small>どこから手をつけるかを、一緒に決めるところから始めます。</small></div>
     </div>
     <div class="why rv">
       <b class="en">WHY?</b>
-      <p>お店を選ぶとき、多くの人はスマホで調べます。ネット上の情報とリピートの仕組みが整っていないと、料理の良さが伝わりません。<br><strong>「Growth Lab」は、そのお悩みをデジタルの力で解決します。</strong></p>
+      <p>お店を選ぶとき、多くの人はスマホで調べます。ネット上の情報とリピートの仕組みが整っていないと、お店の良さが伝わりません。<br><strong>「Growth Lab」は、そのお悩みをデジタルの力で解決します。</strong></p>
     </div>
   </div>
 </section>
@@ -435,11 +497,89 @@ a{color:inherit}
   <span>FIND</span><span>VISIT</span><span>RETURN</span><span>SHARE</span><span>見つけてもらう</span><span>また来てもらう</span><span>魅力を届け続ける</span>
 </div></div>
 
+<!-- ===== GENRE ===== -->
+<section class="sec grid-bg" id="genre" aria-labelledby="genre-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">02 — 業種から探す</span>
+      <span class="sec-en rv" aria-hidden="true">GENRE</span>
+      <h2 class="sec-ja rv" id="genre-h">業種に合わせて、<br>打ち手を選びます。</h2>
+    </div>
+    <div class="gn-ui" id="gnUi">
+      <div class="gn-list" role="tablist" aria-label="業種">
+        <button class="gn-tab" type="button" role="tab" id="gt-food" aria-controls="food" aria-selected="true"><span class="no">01</span><b>FOOD &amp; CAFÉ</b><small>飲食・カフェ</small></button>
+        <button class="gn-tab" type="button" role="tab" id="gt-beauty" aria-controls="beauty" aria-selected="false"><span class="no">02</span><b>BEAUTY &amp; SALON</b><small>美容・サロン</small></button>
+        <button class="gn-tab" type="button" role="tab" id="gt-retail" aria-controls="retail" aria-selected="false"><span class="no">03</span><b>RETAIL &amp; SHOP</b><small>小売・物販</small></button>
+        <button class="gn-tab" type="button" role="tab" id="gt-car" aria-controls="car" aria-selected="false"><span class="no">04</span><b>CAR &amp; GARAGE</b><small>車の販売・整備</small></button>
+        <button class="gn-tab" type="button" role="tab" id="gt-care" aria-controls="care" aria-selected="false"><span class="no">05</span><b>CLINIC &amp; CARE</b><small>治療院・医療・介護</small></button>
+        <button class="gn-tab" type="button" role="tab" id="gt-school" aria-controls="school" aria-selected="false"><span class="no">06</span><b>SCHOOL &amp; STUDIO</b><small>教室・スクール・スポーツ施設</small></button>
+      </div>
+      <div class="gn-panels">
+      <article class="gn-panel" role="tabpanel" id="food" aria-labelledby="gt-food">
+        <figure class="gp-ph"><img src="../../assets/business/food-marimo-3-1200.jpg" alt="サラダのワンプレート（marimo café &amp; dining）" loading="lazy"><figcaption>FOOD &amp; CAFÉ</figcaption></figure>
+        <div class="gp-body">
+          <h3>飲食・カフェ</h3>
+          <div><h4>ISSUES<span>よくあるお悩み</span></h4><ul class="gp-pain"><li>検索して出てくる営業時間やメニューが、前のまま</li><li>始めたSNSが、忙しさに押されて止まっている</li><li>一度来たお客様が、なかなか戻ってこない</li></ul></div>
+          <div><h4>SUPPORT<span>使える支援</span></h4><ul class="gp-sup"><li><b>Googleマップ（MEO）</b><span>営業時間・写真・口コミへの返信を整えます</span></li><li><b>LINE公式アカウント・デジタルスタンプカード</b><span>また来たくなるきっかけをつくります</span></li><li><b>SNS・ショート動画</b><span>料理やお店の雰囲気を、写真と動画で届けます</span></li><li><b>デジタルサイネージ</b><span>店頭で、おすすめや季節のメニューを映像で伝えます</span></li></ul></div>
+          <div class="gp-links"><a class="sm" href="#marimo">自社の飲食店での実践を見る</a><a class="sm" href="../../solutions/restaurant.html">飲食店の集客・リピーター</a><a class="btn" href="#contact" data-genre="food">この業種で相談する <span class="arr" aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
+      <article class="gn-panel" role="tabpanel" id="beauty" aria-labelledby="gt-beauty">
+        <figure class="gp-ph"><img src="../../assets/stock/g-beauty.jpg" alt="髪をカットする美容師の手元" loading="lazy"><figcaption>BEAUTY &amp; SALON</figcaption></figure>
+        <div class="gp-body">
+          <h3>美容・サロン</h3>
+          <div><h4>ISSUES<span>よくあるお悩み</span></h4><ul class="gp-pain"><li>初めての方に、お店の雰囲気や仕上がりが伝わっていない</li><li>次の来店につながるきっかけを、届けられていない</li><li>検索したときに出てくる写真や情報が少ない</li></ul></div>
+          <div><h4>SUPPORT<span>使える支援</span></h4><ul class="gp-sup"><li><b>Googleマップ（MEO）</b><span>写真の更新や口コミへの返信で、初めての方が選びやすくします</span></li><li><b>LINE公式アカウント</b><span>次の来店のきっかけを、お客様に直接届けます</span></li><li><b>SNS・ショート動画</b><span>仕上がりや店内の様子を発信します</span></li><li><b>法人向け空気清浄機</b><span>お客様が過ごす店内の空気に。広さに合う機種を選びます</span></li></ul></div>
+          <div class="gp-links"><a class="sm" href="../../solutions/air-quality.html">人が集まる場所の空気</a><a class="btn" href="#contact" data-genre="beauty">この業種で相談する <span class="arr" aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
+      <article class="gn-panel" role="tabpanel" id="retail" aria-labelledby="gt-retail">
+        <figure class="gp-ph"><img src="../../assets/stock/g-retail.jpg" alt="商品が並ぶ店内" loading="lazy"><figcaption>RETAIL &amp; SHOP</figcaption></figure>
+        <div class="gp-body">
+          <h3>小売・物販</h3>
+          <div><h4>ISSUES<span>よくあるお悩み</span></h4><ul class="gp-pain"><li>新商品やキャンペーンの案内が、店頭で目に入っていない</li><li>営業時間や取り扱い商品が、ネットで正しく出てこない</li><li>店頭以外で、商品を買ってもらう手段がない</li><li>電気代が年々重くなっている</li></ul></div>
+          <div><h4>SUPPORT<span>使える支援</span></h4><ul class="gp-sup"><li><b>デジタルサイネージ</b><span>店頭で、新商品やキャンペーンを映像で伝えます</span></li><li><b>Googleマップ（MEO）</b><span>営業時間や商品の写真を整えます</span></li><li><b>LINE公式アカウント</b><span>常連のお客様に、新商品やセールのお知らせを届けます</span></li><li><b>ホームページ・ネットショップ</b><span>ネットでも商品を見て、買ってもらえる仕組みをつくります</span></li><li><b>節電「アイグリーズ」</b><span>空調を止めずに、電気の使い方のピークを抑えます</span></li></ul></div>
+          <div class="gp-links"><a class="sm" href="../../solutions/storefront.html">店頭で伝わらない</a><a class="sm" href="../../solutions/energy-cost.html">電気代が重い</a><a class="sm" href="../concierge/index.html">MBコンシェル（ネットショップ）</a><a class="btn" href="#contact" data-genre="retail">この業種で相談する <span class="arr" aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
+      <article class="gn-panel" role="tabpanel" id="car" aria-labelledby="gt-car">
+        <figure class="gp-ph"><img src="../../assets/stock/g-car.jpg" alt="整備工場の工具と部品の棚" loading="lazy"><figcaption>CAR &amp; GARAGE</figcaption></figure>
+        <div class="gp-body">
+          <h3>車の販売・整備</h3>
+          <div><h4>ISSUES<span>よくあるお悩み</span></h4><ul class="gp-pain"><li>点検や車検を待つ時間に、何も伝えられていない</li><li>ホームページが古く、スマホで見にくい</li><li>次の点検やキャンペーンのお知らせを、届けにくい</li></ul></div>
+          <div><h4>SUPPORT<span>使える支援</span></h4><ul class="gp-sup"><li><b>デジタルサイネージ</b><span>待合で、キャンペーンやサービスの案内を映像で伝えます</span></li><li><b>ホームページ</b><span>問い合わせにつながるホームページをつくります</span></li><li><b>LINE公式アカウント</b><span>点検やキャンペーンのお知らせを届けます</span></li><li><b>Googleマップ（MEO）</b><span>お店の情報と写真を整えます</span></li></ul></div>
+          <div class="gp-links"><a class="sm" href="../../works/fortis.html">支援事例：FORTIS 様（ホームページ）</a><a class="sm" href="../../works/tsukada.html">支援事例：のりもの工房 ツカダ 様</a><a class="sm" href="../../solutions/storefront.html">店頭・受付で伝わらない</a><a class="btn" href="#contact" data-genre="car">この業種で相談する <span class="arr" aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
+      <article class="gn-panel" role="tabpanel" id="care" aria-labelledby="gt-care">
+        <figure class="gp-ph"><img src="../../assets/stock/g-care.jpg" alt="肩まわりの施術の様子" loading="lazy"><figcaption>CLINIC &amp; CARE</figcaption></figure>
+        <div class="gp-body">
+          <h3>治療院・医療・介護</h3>
+          <div><h4>ISSUES<span>よくあるお悩み</span></h4><ul class="gp-pain"><li>初めての方に、施術や院内の様子が伝わっていない</li><li>待合室の空気が気になる</li><li>窓口や電話の対応が、スタッフの負担になっている</li></ul></div>
+          <div><h4>SUPPORT<span>使える支援</span></h4><ul class="gp-sup"><li><b>ホームページ・チラシ</b><span>院内の様子や想いを伝え、知ってもらうきっかけをつくります</span></li><li><b>看板・デジタルサイネージ</b><span>待合で、お知らせを映像で伝えます</span></li><li><b>法人向け空気清浄機</b><span>待合室や施術スペースの空気に</span></li><li><b>カスハラ対策</b><span>対応方針・対応フロー・記録の仕組みを整えます</span></li></ul></div>
+          <div class="gp-links"><a class="sm" href="../../works/yamamoto.html">支援事例：やまもと整骨院 様</a><a class="sm" href="../../works/rehabilidou.html">支援事例：デイサービス リハビリ道 様</a><a class="sm" href="../../works/iris-ryuo.html">支援事例：アイリス調剤薬局 竜王店 様</a><a class="sm" href="../../solutions/customer-harassment.html">窓口・電話対応の負担</a><a class="btn" href="#contact" data-genre="care">この業種で相談する <span class="arr" aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
+      <article class="gn-panel" role="tabpanel" id="school" aria-labelledby="gt-school">
+        <figure class="gp-ph"><img src="../../assets/stock/g-school.jpg" alt="机と椅子が並ぶ明るい教室" loading="lazy"><figcaption>SCHOOL &amp; STUDIO</figcaption></figure>
+        <div class="gp-body">
+          <h3>教室・スクール・スポーツ施設</h3>
+          <div><h4>ISSUES<span>よくあるお悩み</span></h4><ul class="gp-pain"><li>体験や入会の問い合わせが、なかなか増えない</li><li>教室や施設の雰囲気が、来る前に伝わっていない</li><li>人が集まる部屋の空気が気になる</li></ul></div>
+          <div><h4>SUPPORT<span>使える支援</span></h4><ul class="gp-sup"><li><b>ホームページ</b><span>体験・入会の問い合わせにつながる導線をつくります</span></li><li><b>SNS・ショート動画</b><span>レッスンや施設の様子を発信します</span></li><li><b>Googleマップ（MEO）</b><span>場所や写真、口コミへの返信を整えます</span></li><li><b>法人向け空気清浄機</b><span>教室や待合の広さに合う機種を選びます</span></li></ul></div>
+          <div class="gp-links"><a class="sm" href="../../works/medicos.html">支援事例：メディコス 様（スポーツ施設）</a><a class="sm" href="../../solutions/no-inquiry.html">ホームページから問い合わせが来ない</a><a class="sm" href="../../solutions/air-quality.html">人が集まる場所の空気</a><a class="btn" href="#contact" data-genre="school">この業種で相談する <span class="arr" aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
+      </div>
+    </div>
+    <p class="gn-note">ここにない業種でも、店舗のお悩みならご相談ください。</p>
+  </div>
+</section>
+
 <!-- ===== SERVICE ===== -->
 <section class="sec grid-bg" id="service" aria-labelledby="service-h">
   <div class="wrap">
     <div class="sec-head">
-      <span class="sec-no">02 — 支援内容</span>
+      <span class="sec-no">03 — 支援内容</span>
       <span class="sec-en rv" aria-hidden="true">SERVICE</span>
       <h2 class="sec-ja rv" id="service-h">見つけてもらう、<br>また来てもらう、<br>伝え続ける。</h2>
     </div>
@@ -518,6 +658,17 @@ a{color:inherit}
         </ul></div>
       </div>
     </article>
+    <div class="more">
+      <h3 class="more-h rv"><span class="en">MORE</span>お店づくりに使える、メディアブレインのほかの支援</h3>
+      <div class="more-g">
+        <a class="rv" href="../concierge/index.html"><small>WEB / EC</small><b>ホームページ・ネットショップ</b><span>MBコンシェルで、ホームページ制作・ネットショップ構築を</span></a>
+        <a class="rv" href="../../solutions/storefront.html"><small>SIGNAGE</small><b>デジタルサイネージ</b><span>店頭・受付・待合で、伝えたいことを映像で</span></a>
+        <a class="rv" href="../../solutions/air-quality.html"><small>CLEAN AIR</small><b>法人向け空気清浄機</b><span>店舗や待合室など、人が集まる場所の空気に</span></a>
+        <a class="rv" href="../../solutions/energy-cost.html"><small>ENERGY</small><b>節電「アイグリーズ」</b><span>空調を止めずに、電気代のピークを抑える</span></a>
+        <a class="rv" href="../../solutions/customer-harassment.html"><small>PEOPLE</small><b>カスハラ対策</b><span>窓口・電話対応の方針と手順、記録の仕組み</span></a>
+        <a class="rv" href="../../web.html"><small>HOMEPAGE</small><b>売れるHP</b><span>問い合わせ・予約が来るホームページ</span></a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -525,7 +676,7 @@ a{color:inherit}
 <section class="sec mrm" id="marimo" aria-labelledby="marimo-h">
   <div class="wrap">
     <div class="sec-head">
-      <span class="sec-no">03 — 自社のお店での実践</span>
+      <span class="sec-no">04 — 自社の飲食店での実践</span>
       <span class="sec-en rv" aria-hidden="true">OUR<br><em>CAFÉ.</em></span>
       <h2 class="sec-ja rv" id="marimo-h">自分たちのお店で、<br>確かめています。</h2>
     </div>
@@ -594,7 +745,7 @@ a{color:inherit}
 <section class="sec grid-bg" id="flow" aria-labelledby="flow-h">
   <div class="wrap">
     <div class="sec-head">
-      <span class="sec-no">04 — 進め方</span>
+      <span class="sec-no">05 — 進め方</span>
       <span class="sec-en rv" aria-hidden="true">FLOW</span>
       <h2 class="sec-ja rv" id="flow-h">どこから手をつけるかを、<br>一緒に決めます。</h2>
     </div>
@@ -614,7 +765,7 @@ a{color:inherit}
     <div class="rv">
       <p class="big" aria-hidden="true">FOR<br><em>YAMANASHI.</em></p>
       <h3 id="local-h">地元の未来を、デジタルで守る。</h3>
-      <p>山梨県では若者の県外流出が大きな課題となっています。「Growth Lab」は、地元の飲食店をデジタル技術で支援し、目に見える成果（売上・集客の向上）を出すことで、地域経済のサステナビリティを追求するプロジェクトです。</p>
+      <p>山梨県では若者の県外流出が大きな課題となっています。「Growth Lab」は、地元のお店をデジタル技術で支援し、目に見える成果（売上・集客の向上）を出すことで、地域経済のサステナビリティを追求するプロジェクトです。</p>
       <p>このプロジェクトは、「日本でいちばん大切にしたい会社」大賞 審査員特別賞（2025年3月）を受賞したメディアブレインの経営理念に基づき、10年後もその先も愛され続けるお店づくりを支えます。</p>
       <div class="award"><i>MB</i><span>「日本でいちばん大切にしたい会社」大賞 審査員特別賞 受賞企業 ― メディアブレイン</span></div>
     </div>
@@ -629,7 +780,7 @@ a{color:inherit}
 <section class="sec ct" id="contact" aria-labelledby="contact-h">
   <div class="wrap">
     <div class="sec-head">
-      <span class="sec-no">05 — まずはご相談ください</span>
+      <span class="sec-no">06 — まずはご相談ください</span>
       <span class="sec-en rv" aria-hidden="true">LET'S TALK.</span>
     </div>
     <div class="ct-grid">
@@ -643,6 +794,16 @@ a{color:inherit}
         <div class="f-row"><label class="f-lab" for="f-name">お名前<span class="req">必須</span></label><input id="f-name" type="text" name="name" placeholder="例：山田 太郎" required></div>
         <div class="f-row"><label class="f-lab" for="f-email">メールアドレス<span class="req">必須</span></label><input id="f-email" type="email" name="email" placeholder="例：info@example.com" required></div>
         <div class="f-row"><label class="f-lab" for="f-tel">電話番号<span class="opt">任意</span></label><input id="f-tel" type="tel" name="tel" placeholder="例：055-268-2960"></div>
+        <fieldset class="f-row" style="border:0"><legend class="f-lab">業種<span class="opt">任意</span></legend>
+          <div class="chk">
+            <label><input type="radio" name="genre" value="food">飲食・カフェ</label>
+            <label><input type="radio" name="genre" value="beauty">美容・サロン</label>
+            <label><input type="radio" name="genre" value="retail">小売・物販</label>
+            <label><input type="radio" name="genre" value="car">車の販売・整備</label>
+            <label><input type="radio" name="genre" value="care">治療院・医療・介護</label>
+            <label><input type="radio" name="genre" value="school">教室・スクール・スポーツ施設</label>
+            <label><input type="radio" name="genre" value="other">その他</label>
+          </div></fieldset>
         <fieldset class="f-row" style="border:0"><legend class="f-lab">どのようなご相談ですか？<span class="sub">複数選択可</span></legend>
           <div class="chk">
             <label><input type="checkbox" name="type[]" value="meo">Googleマップ（MEO）対策</label>
@@ -672,13 +833,15 @@ a{color:inherit}
 </section>
 </main>
 
-<section class="solu grid-bg" aria-label="飲食店の課題から探す">
+<section class="solu grid-bg" aria-label="お店の課題から探す">
   <div class="wrap">
-    <b>飲食店の課題から探す</b>
+    <b>お店の課題から探す</b>
     <div class="ls">
       <a href="../../solutions/restaurant.html">飲食店の集客・リピーター</a>
       <a href="../../solutions/storefront.html">店頭で伝わらない</a>
       <a href="../../solutions/air-quality.html">店内の空気</a>
+      <a href="../../solutions/no-inquiry.html">ホームページから問い合わせが来ない</a>
+      <a href="../../solutions/customer-harassment.html">窓口・電話対応の負担</a>
       <a href="../../business-food.html">メディアブレインの飲食事業部</a>
       <a href="../../solutions.html">すべての課題を見る</a>
     </div>
@@ -733,6 +896,41 @@ a{color:inherit}
   if ('IntersectionObserver' in window) new IntersectionObserver(function(e){ near = e[0].isIntersecting; onScroll(); }, { rootMargin: '0px 0px -20% 0px' }).observe(ct);
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+  /* genre tabs */
+  var gn = document.getElementById('gnUi'), gTabs = [].slice.call(gn.querySelectorAll('.gn-tab'));
+  gn.classList.add('js-gn');
+  function pick(id, focus){
+    gTabs.forEach(function(t){
+      var on = t.getAttribute('aria-controls') === id, p = document.getElementById(t.getAttribute('aria-controls'));
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; p.hidden = !on; p.classList.toggle('is-on', on);
+      if (on && focus) t.focus();
+    });
+  }
+  gTabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ pick(t.getAttribute('aria-controls')); });
+    t.addEventListener('keydown', function(e){
+      var d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return; e.preventDefault(); pick(gTabs[(i + d + gTabs.length) % gTabs.length].getAttribute('aria-controls'), true);
+    });
+  });
+  var h0 = location.hash.slice(1);
+  pick(gTabs.some(function(t){ return t.getAttribute('aria-controls') === h0; }) ? h0 : gTabs[0].getAttribute('aria-controls'));
+  document.querySelectorAll('[data-genre]').forEach(function(a){
+    a.addEventListener('click', function(){
+      var r = document.querySelector('input[name="genre"][value="' + a.getAttribute('data-genre') + '"]'); if (r) r.checked = true;
+    });
+  });
+
+  /* snap: align the first and last photo with the page column */
+  var snap = document.getElementById('snap'), track = document.getElementById('snapTrack'), head = snap.querySelector('.snap-head');
+  function edge(){
+    var cs = getComputedStyle(head);
+    var e = head.getBoundingClientRect().left + parseFloat(cs.paddingLeft);
+    snap.style.setProperty('--edge', Math.round(e) + 'px');
+  }
+  edge();
+  window.addEventListener('resize', edge);
+
   if (reduce) return;
 
   /* hero parallax */
@@ -742,23 +940,29 @@ a{color:inherit}
     hp.style.translate = '0 ' + (y * -0.12) + 'px';
   }, { passive: true });
 
-  /* horizontal snap gallery (desktop) */
-  var snap = document.getElementById('snap'), track = document.getElementById('snapTrack'), mq = window.matchMedia('(min-width: 901px)');
+  /* horizontal snap gallery (desktop): 1px of vertical scroll = 1px of horizontal move */
+  var mq = window.matchMedia('(min-width: 901px)'), dist = 0, ticking = false;
   function setup(){
-    if (!mq.matches) { snap.classList.remove('js-hs'); track.style.transform = ''; return; }
+    edge();
+    if (!mq.matches) { snap.classList.remove('js-hs'); snap.style.removeProperty('--hs-h'); track.style.transform = ''; return; }
     snap.classList.add('js-hs');
-    var dist = track.scrollWidth - window.innerWidth;
-    snap.style.setProperty('--hs-h', (window.innerHeight + Math.max(dist, 0)) + 'px');
+    track.style.transform = '';
+    var last = track.lastElementChild, e = parseFloat(getComputedStyle(snap).getPropertyValue('--edge')) || 0;
+    /* last card's right edge should stop at the page column's right edge */
+    dist = Math.max(0, last.offsetLeft + last.offsetWidth - (track.clientWidth - e));
+    snap.style.setProperty('--hs-h', (snap.querySelector('.snap-sticky').offsetHeight + dist) + 'px');
     move();
   }
   function move(){
+    ticking = false;
     if (!snap.classList.contains('js-hs')) return;
-    var r = snap.getBoundingClientRect(), dist = track.scrollWidth - window.innerWidth;
-    var p = Math.min(Math.max(-r.top / Math.max(r.height - window.innerHeight, 1), 0), 1);
-    track.style.transform = 'translateX(' + (-dist * p) + 'px)';
+    var pin = snap.querySelector('.snap-pin'), r = pin.getBoundingClientRect(), range = pin.offsetHeight - snap.querySelector('.snap-sticky').offsetHeight;
+    var p = range > 0 ? Math.min(Math.max(-r.top / range, 0), 1) : 0;
+    track.style.transform = 'translate3d(' + (-dist * p).toFixed(1) + 'px,0,0)';
   }
-  window.addEventListener('scroll', move, { passive: true });
+  window.addEventListener('scroll', function(){ if (!ticking) { ticking = true; requestAnimationFrame(move); } }, { passive: true });
   window.addEventListener('resize', setup);
+  if (mq.addEventListener) mq.addEventListener('change', setup);
   window.addEventListener('load', setup); setup();
 })();
 

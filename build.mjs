@@ -176,7 +176,7 @@ const ncard = (p) => `<a href="news/${p.slug}.html" class="ncard nw rv" data-c="
 // 記事下の導線: 内容に合わせた関連ページ（最大3つ）＋お問い合わせ
 const nrel = (p) => {
   const t = p.title + p.body; const r = [];
-  if (/GROW|飲食|marimo|キッチンカー/i.test(t)) r.push(['sites/growth-lab/index.html', 'Growth Lab（飲食店のデジタル支援）'], ['business-food.html', '飲食事業部']);
+  if (/GROW|飲食|marimo|キッチンカー/i.test(t)) r.push(['sites/growth-lab/index.html', 'Growth Lab（お店のデジタル支援）'], ['business-food.html', '飲食事業部']);
   if (/社内報|MB STORY/.test(t)) r.push([NEWSLETTER, 'デジタル社内報 MB STORY']);
   if (/書籍|著書|講演|講話/.test(t)) r.push(['e1000.html', 'アントレプレナーシップ1000']);
   if (/休業|休暇|遅延|ご注文/.test(t)) r.push(['business-bp.html', 'ビジネスパートナー（OA卸）']);
@@ -336,7 +336,7 @@ ${biz.map(([en, ja, p, h, img], i) => `<section${i % 2 ? '' : ' class="soft"'} i
 const BZ = (f) => { if (!f.includes('/') && !existsSync(join(OUT, 'assets/business', f))) return A(f); const r = f.replace(/\.[a-z0-9]+$/i, '-1200.jpg'); return `assets/business/${existsSync(join(OUT, 'assets/business', r)) ? r : f}`; };
 const todoBox = (items) => (items.length ? `<section class="soft"><div class="wrap"><div class="todo rv"><h3>【要確認】公開前に確認が必要な点</h3><ul>${items.map((t) => `<li>${t}</li>`).join('')}</ul><p>この枠は確認用です（公開前に外します）。</p></div></div></section>` : '');
 // 専門サイト（ICT系）。事業案内（ICT）とトップで共用
-const SPEC_SITES = [['sites/concierge/index.html', 'MBコンシェル', 'ホームページ制作・ネットショップ構築・システム構築・Webマーケティングのご相談'], ['sites/kintone/index.html', 'kintone 導入支援', '専門家と一緒に進める「支援型導入」で、はじめてでも安心'], ['sites/pcs/index.html', 'COMMUNIA', '人と組織の可能性をひらく人財育成プロジェクト'], ['sites/growth-lab/index.html', 'Growth Lab', '山梨の飲食店を、デジタルで育てる']];
+const SPEC_SITES = [['sites/concierge/index.html', 'MBコンシェル', 'ホームページ制作・ネットショップ構築・システム構築・Webマーケティングのご相談'], ['sites/kintone/index.html', 'kintone 導入支援', '専門家と一緒に進める「支援型導入」で、はじめてでも安心'], ['sites/pcs/index.html', 'COMMUNIA', '人と組織の可能性をひらく人財育成プロジェクト'], ['sites/growth-lab/index.html', 'Growth Lab', '山梨のお店を、デジタルで育てる']];
 const bizPages = [
   { id: 'bp', file: 'business-bp.html', en: 'Business Partner', short: 'ビジネスパートナー', ja: 'OA機器卸売販売事業<br>（ビジネスパートナー）', title: 'ビジネスパートナー｜OA機器・サプライ品の卸売', desc: '全国のOAディーラー様・販売店様向けのOA機器・オフィスサプライ品の卸売。独自の受発注・販売管理システムと、山梨県南アルプス市の自社物流センターから全国へ発送します。',
     img: 'biz-bp-1200.jpg', team: 'bp-team.jpg', catch: '全国の販売店様の「売れる」を、支える。',
@@ -387,7 +387,7 @@ ${[
 ].map(([k, no, kana, name, h, p, dl, links, photos], i) => `<article class="store rv${i % 2 ? ' rev' : ''}"><div class="im"><img src="${BZ(`food-${k}.webp`)}" alt="${name}" loading="lazy"></div><div class="tx"><small>${no}</small><img class="lg" src="${BZ(`food-${k}-logo.webp`)}" alt="" loading="lazy"><p class="kana">${kana}</p><h3>${name}</h3><h4>${h}</h4><p>${p}</p>${photos ? `<div class="ph" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:16px">${photos.map((f) => `<img src="${BZ(f)}" alt="${name}の写真（公式サイトより）" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover">`).join('')}</div>` : ''}<dl>${dl.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl><div class="lk">${links.map(([u, t, local]) => (local ? `<a href="${u}">${t} →</a>` : `<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`)).join('')}</div></div></article>`).join('')}
 <div style="margin-top:72px">${sh('Group', '食に関わるグループ会社')}
 <div class="grid3"><div class="bz-of rv"><h3>合同会社センヨフーズ</h3><p>山梨県昭和町の精肉店「とことん871」の運営。</p></div><div class="bz-of rv"><h3>合同会社メディアブレインアグリエール</h3><p>山梨の魅力的な果物・農作物の栽培、卸売り。</p></div></div></div></div></section>`,
-    services: [['sites/growth-lab/index.html', 'Growth Lab', '山梨の飲食店を、デジタルで育てる'], ['web.html', '売れるHP', '問い合わせ・予約が来るホームページ']],
+    services: [['sites/growth-lab/index.html', 'Growth Lab', '山梨のお店を、デジタルで育てる'], ['web.html', '売れるHP', '問い合わせ・予約が来るホームページ']],
     news: (p) => /marimo|キッチンカー|千与|千代|飲食|GROW|アグリエール/i.test(p.title + p.body), noWorks: '飲食事業部の取り組みは、下の「関連するお知らせ」でご紹介しています。',
     cta: ['飲食事業部に問い合わせる', 'other', 'food'],
     todo: ['キッチンカーの出店予定（日程・場所）は、現行サイトに情報がないため載せていません。今は Instagram へのリンクで案内しています。', 'キッチンカー「肉処 千代」と marimo café &amp; dining の運営会社の表記（メディアブレイン飲食事業部か、グループ会社か）をご確認ください。焼肉店「肉処 千与」は、公式サイトの記載どおり「運営：株式会社メディアブレイン」としています。', 'marimo café &amp; dining のメニュー・価格は、公式サイトに載っていないため載せていません。載せる場合は、おすすめメニューと価格をご提供ください。', '焼肉店の「2025年1月オープン」は現行サイトの記載で、公式サイトには記載がないため、今回は載せていません。載せる場合はご確認ください。', '焼肉店のコース・ランチの価格は、公式サイト（2026年10月時点）の記載です。価格が変わったときは、このページも更新が必要です。', '「公式サイトのコピー（確認用）」のリンクは社内確認用です。公開前に外すか、本番の公式サイトへのリンクだけにします。', '今後の出店・新店舗の予定があれば、載せるかどうかをご指示ください。'] },
@@ -1562,7 +1562,7 @@ ${c.points ? `<section class="sl-sec"><div class="sl-in"><h2 class="sl-h"><span>
 ${c.series ? `<section class="sl-sec"><div class="sl-in"><h2 class="sl-h"><span>TWO SERIES</span>2つのシリーズ</h2><div class="sl-ser">${c.series.map(([n, en, d], k) => `<div><b class="no">${pad(k + 1)}</b><small>${en}</small><h3>${esc(n)}</h3><p>${esc(d)}</p></div>`).join('')}</div></div></section>` : ''}
 ${c.items.length ? `<section class="sl-sec"><div class="sl-in"><h2 class="sl-h"><span>ARTICLES</span>記事一覧</h2><div class="sl-arts">${c.items.map(art).join('')}</div></div></section>` : ''}
 ${c.slots ? `<section class="sl-sec sl-lineup"><div class="sl-in"><h2 class="sl-h"><span>LINEUP</span>${c.slots}回のラインナップ</h2><div class="sl-slots${c.slots > 3 ? ' many' : ''}">${Array.from({ length: c.slots }, (_, i) => `<div class="sl-slot"><div class="t"><b>${pad(i + 1)}</b><span>[ ${BR[c.key]} ]</span></div><div class="fig">${sil}</div><p class="cs">coming<br>soon</p><dl><dt>肩書き</dt><dd>準備中</dd><dt>名前</dt><dd>○○ ○○</dd></dl><span class="ed" aria-hidden="true">MB STARLIGHT ${c.no}</span></div>`).join('')}</div><p class="sl-note">取材の準備を進めています。公開までお待ちください。</p></div></section>` : ''}
-${c.key === 'ai-it' ? `<section class="sl-sec"><div class="sl-in"><a class="sl-lab" href="sites/growth-lab/index.html"><small>GROWTH LAB</small><b>飲食店のデジタル活用は、Growth Lab で詳しく。</b><span>山梨の飲食店を、デジタルで育てるためのサイトです。</span><i>Growth Lab を見る ↗</i></a></div></section>` : ''}
+${c.key === 'ai-it' ? `<section class="sl-sec"><div class="sl-in"><a class="sl-lab" href="sites/growth-lab/index.html"><small>GROWTH LAB</small><b>お店のデジタル活用は、Growth Lab で詳しく。</b><span>山梨のお店を、デジタルで育てるためのサイトです。</span><i>Growth Lab を見る ↗</i></a></div></section>` : ''}
 <section class="sl-sec"><div class="sl-in"><div class="sl-cta"><p>${esc(c.cta[2])}</p><a class="sl-btn" href="${c.cta[0]}">${esc(c.cta[1])} →</a></div></div></section>
 ${others(c)}`));
 }

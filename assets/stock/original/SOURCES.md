@@ -24,3 +24,12 @@
 | P29 | kagaminHFKE8327_TP_V.jpg | https://www.pakutaso.com/20240551144post-51314.html | たくみ、ガーミー | 115,433 | 不採用（カメラ目線の握手。お客様の声に見える） |
 | P30 | kagamiraraHFKE8171_TP_V.jpg | https://www.pakutaso.com/20240345085post-50897.html | Lala、ガーミー | 138,754 | 不採用（カメラ目線で首をかしげる表情） |
 | — | PAK85_callcentergirl1292_TP_V.jpg | page URL unknown — 黒田さん saved it | 不明 | 132,995 | 保留（ページURL・モデル表記が未確認のため未使用。縮小版 desk-headset.jpg のみ作成） |
+
+## 追加（2026-10-12 Growth Lab の業種ジャンル用・curl で M サイズ取得）
+| ID | ファイル | 素材ページ | モデル | バイト | 採否 → 縮小版 |
+|---|---|---|---|---|---|
+| G1 | YAT249A0846_TP_V.jpg | https://www.pakutaso.com/20250142004post-53348.html | 表記なし（手元・横顔の一部） | 106,942 | 採用 → g-beauty.jpg |
+| G2 | PK-PAUI8372_TP_V.jpg | https://www.pakutaso.com/20230407111post-46551.html | 表記なし（店内風景） | 484,241 | 採用 → g-retail.jpg |
+| G3 | YATcar191231389_TP_V.jpg | https://www.pakutaso.com/20200522146post-25056.html | 表記なし（風景） | 403,414 | 採用 → g-car.jpg |
+| G4 | takao313DSC_07442064_TP_V.jpg | https://www.pakutaso.com/20220302081post-39496.html | 表記なし（顔は写らない） | 239,424 | 採用 → g-care.jpg |
+| G5 | PK-PAUI9949_TP_V.jpg | https://www.pakutaso.com/20231005278post-48834.html | 表記なし（風景） | 129,938 | 採用 → g-school.jpg |
