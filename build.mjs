@@ -1143,13 +1143,15 @@ page('inner-branding.html', 'インナーブランディング｜理念を社員
 <section class="kz"><div class="wrap kz-g"><div class="kz-n rv"><b>IB</b><span>INNER BRANDING</span></div><div class="kz-b">
 <div class="kz-c"><div class="rv"><h4>こんなお悩みはありませんか</h4><ul class="pain"><li>経営理念はあるが、社員が覚えていない</li><li>会社の考え方が、現場の行動につながっていない</li><li>社員が会社に誇りを持てていない</li><li>採用ページで、会社らしさを伝えられていない</li></ul></div>
 <div class="kz-im rv"><img src="${A('bv-illustrat_vision.webp')}" alt="" loading="lazy"></div></div>
-<div class="rv"><h4>私たちの考え方</h4><p class="how">理念は、額に飾るだけでは伝わりません。言葉にし、目に見える形にし、毎日の仕事の中で何度も触れることで、少しずつ社員の言葉になっていきます。</p></div></div></div></section>
+</div></div></section>
+<section style="padding-top:0"><div class="wrap split"><div class="im rv"><img src="${A('stock/consult-terrace.jpg')}" alt="テラス席で資料を見ながら話し合う人たち" loading="lazy" style="aspect-ratio:4/3"></div><div class="rv"><h4>私たちの考え方</h4><p class="how">理念は、額に飾るだけでは伝わりません。言葉にし、目に見える形にし、毎日の仕事の中で何度も触れることで、少しずつ社員の言葉になっていきます。</p></div></div></section>
 <section style="padding-top:0"><div class="wrap"><a class="bz-link rv" href="branding.html" style="display:block"><b>インナーとアウターの違い、なぜインナーから始めるのか</b><span>2つのブランディングの違いと、社内から始めたほうがブランドが強くなる理由を詳しくご説明しています。</span><i>VIEW</i></a></div></section>
+<div class="bz-wide rv"><img src="${A('stock/meeting-listen.jpg')}" alt="会議で話に耳を傾ける人たち" loading="lazy"></div>
 <section class="soft"><div class="wrap">${sh('Process', '理念づくりから、インナーからアウターへ')}
 <ol class="ib-steps">${[['理念づくり', '経営者の想いをお聞きし、社員が覚えやすく、行動に移しやすい理念・心得の言葉にまとめます。'], ['仕組みづくり', '理念が評価・会議・日々の仕事の判断に生きるように、社内の仕組みに落とし込みます。'], ['組織づくり', '理念を共有できるチームと、役割・関係づくりを進めます。'], ['実装支援', '決めたことが現場で動くまで、研修やワークショップを交えて伴走します。'], ['社内報の導入', '社内報で社員の声と取り組みを発信し、理念に触れる機会を続けてつくります。'], ['インナーからアウターへ', '社内で育てた言葉と姿を、採用ページ・ホームページ・会社案内へ広げ、社外に伝わるブランドにします。']].map(([b, p], i) => `<li class="bz-link rv"><small style="font-family:var(--en);font-size:11px;letter-spacing:.2em;color:var(--red)">STEP ${String(i + 1).padStart(2, '0')}</small><b>${b}</b><span>${p}</span></li>`).join('')}</ol>
-<p class="rv" style="margin-top:24px">代表・黒田だけでなく、メディアブレインのインナーブランディングを担ってきたメンバーがチームでご支援します。</p></div></section>
+<div class="split" style="margin-top:40px"><div class="im rv"><img src="${A('stock/team-docs.jpg')}" alt="資料を囲んで打ち合わせをする人たち" loading="lazy" style="aspect-ratio:4/3"></div><p class="rv">代表・黒田だけでなく、メディアブレインのインナーブランディングを担ってきたメンバーがチームでご支援します。</p></div></div></section>
 <section><div class="wrap">${sh('Our Practice', 'メディアブレインでの取り組み')}
-<p class="lead rv" style="margin:-16px 0 32px">メディアブレインでは、経営理念・8つの心得・ブランドビジョンを言葉とイラストで表し、社内報で社員の声を発信しています。</p>
+<div class="split" style="margin:-16px 0 40px"><p class="lead rv">メディアブレインでは、経営理念・8つの心得・ブランドビジョンを言葉とイラストで表し、社内報で社員の声を発信しています。</p><div class="im rv"><img src="${A('story/202510-p1.jpg')}" alt="社内報 MB STORY の紙面" loading="lazy" style="max-height:420px;object-position:top"></div></div>
 <div class="grid4">${[['vision.html', '経営理念・心得・ブランドビジョン', '言葉とイラストで表した、私たちの考え方'], [NEWSLETTER, '社内報', '社員の声と日々の取り組み'], ['book.html', '代表の著書', '人を大切にする経営と職場づくり'], ['sites/pcs/index.html', 'COMMUNIA', '人と組織の可能性をひらく人財育成']].map(([h, b, p]) => `<a href="${h}" class="bz-link rv"><b>${b}</b><span>${p}</span><i>VIEW</i></a>`).join('')}</div></div></section>
 <section><div class="wrap"><div class="post-cta" style="max-width:none"><p>まずは会社の今の状態をお聞かせください（お電話 ${TEL}）。</p><a class="btn" href="contact.html?kind=consult&amp;topic=brand">インナーブランディングを相談する →</a><a class="btn line" href="consulting.html">代表によるコンサルティング</a></div></div></section>`);
 
