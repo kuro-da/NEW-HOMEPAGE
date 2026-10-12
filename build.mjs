@@ -1593,7 +1593,8 @@ for (const file of STORY_PENDING) {
 <div class="mg-ms-tx"><span class="mg-pill">IN-HOUSE NEWSLETTER</span><p class="mg-t" aria-label="MB STORY"><b>MB</b>STOR<em>Y</em></p><svg class="mg-wave" viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8${' q10 -7 20 0 q10 7 20 0'.repeat(5)}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
 <p class="mg-c">人を大切にする会社の、<br>毎日の物語。</p><p class="mg-d">社員の声、代表の考え、日々の取り組み。メディアブレインの社内報を、Webで読めるようにしました。</p>
 <span class="mg-new">最新号　${ms.latest}</span><i class="mg-go">MB STORY を読む →</i></div></a>
-</div></div></section>`;
+</div></div></section>
+<section class="cmx"><div class="wrap"><a class="cmx-a rv" href="sites/pcs/index.html"><div class="cmx-fig" aria-hidden="true"><span><img src="sites/pcs/img/trainer-a.webp" alt="" loading="lazy"></span><span><img src="sites/pcs/img/trainer-b.webp" alt="" loading="lazy"></span></div><div class="cmx-tx"><span class="cmx-k">HUMAN DEVELOPMENT PROJECT</span><p class="cmx-t">COMMUNIA</p><p class="cmx-c">コミュニケーションは、<br>センスではなく技術。</p><p class="cmx-d">人と組織の可能性をひらく人財育成プロジェクト。新入社員から管理職まで、伝える力・聴く力・信頼を築く力を研修で身につけます。</p><i class="cmx-go">COMMUNIA を見る →</i></div></a></div></section>`;
     } else if (!c) out = bn('starlight/index.html', '読みもの「MB STARLIGHT」', '山梨で挑戦する人、社員、仕事に役立つAI・IT・オフィスの話を届けます。');
     else if (!c.items.length) out = bn(`starlight/${c.key}.html`, `${c.no}　${esc(c.name)}`, `${esc(c.desc)}（準備中）`);
     else { const sc = storyCards(key, +n); out = `<section class="soft story-band"><div class="wrap">${sh(en, ja)}<div class="grid3">${sc.html}</div><p class="more-l"><a href="starlight/${key}.html">MB STARLIGHT「${esc(c.name)}」の記事一覧 →</a></p></div></section>`; }
