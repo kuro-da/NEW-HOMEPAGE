@@ -73,7 +73,8 @@ ok(ni.includes('よくあるご相談をもとにした例'), 'no-inquiry に架
 ok(ni.includes('class="pain"') && ni.includes('class="flow"') && ni.includes('解決に使える商品・サービス'), 'no-inquiry に既存の課題・解決策・商品が残る');
 ok(ni.indexOf('st2-ch') < ni.indexOf('class="pain"'), 'no-inquiry はストーリーが先');
 ok(rd('solutions/paper-cost.html').includes('st2-'), 'paper-cost もストーリー版');
-ok(rd('solutions/air-quality.html').includes('メディアブレインの担当') && rd('solutions/air-quality.html').includes('story/crop/'), 'air-quality に MB 担当ラベルと社員写真');
+ok(rd('solutions/air-quality.html').includes('メディアブレインの担当'), 'air-quality に MB 担当ラベル');
+ok(!readdirSync('solutions').some((f) => rd('solutions/' + f).includes('story/crop/')), 'solutions に社員写真(story/crop)がない');
 const pl = rd('products.html');
 ok((pl.match(/href="products\/[a-z0-9-]+\.html"/g) || []).length === 13, 'products.html に products/ リンク13件');
 ok(rd('service.html').includes('href="products.html"'), 'service → products.html');
