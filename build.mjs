@@ -1082,14 +1082,25 @@ ${nextMark(`blog/${p.slug}.html`)}
 <p class="rv" style="margin-top:24px">当てはまる課題がない場合も、お気軽にご相談ください。<a href="consulting.html">代表・黒田によるコンサルティング</a>もお受けしています。</p></div></section>`);
 
   // ストーリー版（data/solutions.mjs の story があるページだけ。CSS は st2-）
-  const st2Say = ([who, t, side]) => `<div class="st2-say${side === 'mb' ? ' st2-mb' : ''}"><i>${esc(who)}</i><p>「${esc(t)}」</p></div>`;
+  // 人物表示: お客様側=顔なしのシルエット、メディアブレイン側=社内報の切り抜き(名前は出さない)。章の photo: {src, alt, credit, stock:true} でストック写真(顔あり)も差し込める(stock のときは「※写真はイメージです」を表示)
+  const ST2_STAFF = ['202510-p2-1', '202511-p2-1', '202602-p2-1', '202603-p1-2', '202603-p1-3', '202604-p1-2', '202604-p3-3', '202604-p2-1', '202605-p4-1', '202605-p6-1', '202606-p2-1', '202606-p2-2', '202608-p3-1', '202604-p5-2', '202602-p2-3', '202510-p3-1', '202512-p5-1', '202606-p1-4'];
+  const ST2_SIL = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#e6e1dc"/><circle cx="24" cy="19" r="8" fill="#fff"/><path d="M8 42c2-10 9-14 16-14s14 4 16 14a24 24 0 0 1-32 0z" fill="#fff"/></svg>';
+  const ST2_MB = 'メディアブレインの担当';
+  const st2Say = ([who, t, side], av, noAv) => `<div class="st2-say${side === 'mb' ? ' st2-mb' : ''}">${noAv ? '' : '<span class="st2-av">'}${side === 'mb' && av ? `<img src="${A(`story/crop/${av}.jpg`)}" alt="" loading="lazy">` : noAv ? '' : ST2_SIL}${noAv ? '' : '</span>'}<div class="st2-bub"><i>${esc(side === 'mb' ? ST2_MB : who)}</i><p>「${esc(t)}」</p></div></div>`;
+  const st2Fig = (c, staff) => {
+    const ph = c.photo || (c.img ? { src: c.img, alt: '' } : null);
+    const chip = staff ? `<span class="st2-chip"><img src="${A(`story/crop/${staff}.jpg`)}" alt="" loading="lazy"><b>${ST2_MB}</b></span>` : '';
+    if (ph) return `<figure class="st2-im"><img src="${A(ph.src)}" alt="${esc(ph.alt || '')}" loading="lazy">${ph.stock ? `<figcaption>※写真はイメージです${ph.credit ? ' / ' + esc(ph.credit) : ''}</figcaption>` : ''}${chip}</figure>`;
+    return staff ? `<figure class="st2-im st2-staff"><img src="${A(`story/crop/${staff}.jpg`)}" alt="メディアブレインの担当スタッフ" loading="lazy"><figcaption>${ST2_MB}</figcaption></figure>` : '';
+  };
+
   const st2Html = (s) => `<section class="st2" aria-label="よくあるケース"><div class="wrap">
 <div class="st2-top rv"><div class="en-l">STORY</div><h2>ある会社の、よくあるケース</h2><p class="st2-note">${esc(s.story.note)}</p>
 <ol class="st2-toc">${s.story.chapters.map((c, j) => `<li><a href="solutions/${s.slug}.html#st2-${j + 1}"><b>${String(j + 1).padStart(2, '0')}</b>${esc(c.h)}</a></li>`).join('')}</ol></div>
-${s.story.chapters.map((c, j) => `<article class="st2-ch rv${c.img ? ' st2-has-im' : ''}" id="st2-${j + 1}"><div class="st2-hd"><b>${String(j + 1).padStart(2, '0')}</b><span>${esc(c.en)}</span><h3>${esc(c.h)}</h3></div>
-<div class="st2-bd"><div class="st2-tx">${c.p.map((t) => `<p>${esc(t)}</p>`).join('')}${c.list ? `<ul class="st2-list">${c.list.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${c.steps ? `<ol class="st2-steps">${c.steps.map(([b, t, l], k) => `<li><small>STEP ${k + 1}</small><b>${esc(b)}</b><span>${esc(t)}</span>${l ? `<a href="${esc(l[0])}">${esc(l[1])} →</a>` : ''}</li>`).join('')}</ol>` : ''}${c.say ? st2Say(c.say) : ''}${c.cta ? `<div class="st2-cta"><a class="btn" href="contact.html?kind=${s.kind}&amp;topic=${s.topic}">${s.ctaLabel ? esc(s.ctaLabel) : esc(s.first) + "を申し込む"} →</a><a class="btn line" href="contact.html?kind=consult&amp;topic=${s.topic}">まずは相談する</a></div>` : ''}</div>
-${c.img ? `<figure class="st2-im"><img src="${A(c.img)}" alt="" loading="lazy"></figure>` : ''}</div>
-${c.ba ? `<div class="st2-ba"><div class="st2-b"><small>BEFORE</small><ul>${c.ba.before.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div><div class="st2-arw" aria-hidden="true"></div><div class="st2-a"><small>AFTER</small><ul>${c.ba.after.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div></div>` : ''}</article>`).join('\n')}
+${s.story.chapters.map((c, j) => { const sIdx = solutions.indexOf(s); const si = s.story.staff || [0, 1, 2].map((k) => ST2_STAFF[(sIdx * 7 + k * 5) % ST2_STAFF.length]); const isMb = c.say && c.say[2] === 'mb'; const role = isMb ? 0 : c.cta || c.steps ? 1 + s.story.chapters.slice(0, j).filter((x) => !(x.say && x.say[2] === 'mb') && (x.cta || x.steps)).length : -1; const staff = role >= 0 ? si[role] : null; const fig = st2Fig(c, staff); return `<article class="st2-ch rv${fig ? ' st2-has-im' : ''}${fig && j % 2 ? ' st2-rev' : ''}" id="st2-${j + 1}"><div class="st2-hd"><b>${String(j + 1).padStart(2, '0')}</b><span>${esc(c.en)}</span><h3>${esc(c.h)}</h3></div>
+<div class="st2-bd"><div class="st2-tx">${c.p.map((t) => `<p>${esc(t)}</p>`).join('')}${c.list ? `<ul class="st2-list">${c.list.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${c.steps ? `<ol class="st2-steps">${c.steps.map(([b, t, l], k) => `<li><small>STEP ${k + 1}</small><b>${esc(b)}</b><span>${esc(t)}</span>${l ? `<a href="${esc(l[0])}">${esc(l[1])} →</a>` : ''}</li>`).join('')}</ol>` : ''}${c.say ? st2Say(c.say, isMb && fig.includes('st2-staff') ? null : si[0], isMb && fig.includes('st2-staff')) : ''}${c.cta ? `<div class="st2-cta"><a class="btn" href="contact.html?kind=${s.kind}&amp;topic=${s.topic}">${s.ctaLabel ? esc(s.ctaLabel) : esc(s.first) + "を申し込む"} →</a><a class="btn line" href="contact.html?kind=consult&amp;topic=${s.topic}">まずは相談する</a></div>` : ''}</div>
+${fig}</div>
+${c.ba ? `<div class="st2-ba"><div class="st2-b"><small>BEFORE</small><ul>${c.ba.before.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div><div class="st2-arw" aria-hidden="true"></div><div class="st2-a"><small>AFTER</small><ul>${c.ba.after.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div></div>` : ''}</article>`; }).join('\n')}
 <p class="st2-next rv">ここからは、この課題の要点と解決の進め方をまとめています。</p></div></section>`;
   solutions.forEach((s, i) => {
     const means =[...s.means.map((m) => PDN[m]).filter(Boolean).map((r) => [`products/${r.slug}.html`, r.name, r.catch]), ...(s.extra || [])];
