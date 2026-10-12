@@ -56,8 +56,8 @@ for (const f of ['index.html', 'recruit.html', 'service.html', 'news.html', 'sol
 // 帯
 const band = (f) => (rd(f).split('story-band')[1] || '').split('</section>')[0];
 const idx = rd('index.html'); const ixn = band('index.html');
-ok(ixn.includes('class="sl-bn" href="starlight/index.html"'), 'index に STARLIGHT の小さなバナー');
-ok((idx.match(/class="sl-bn"/g) || []).length === 1, 'index のバナーは1つ');
+ok(ixn.includes('class="mg-sl rv" href="starlight/index.html"') && ixn.includes('class="mg-ms rv" href="mbstory/index.html"'), 'index に MB STARLIGHT と MB STORY の入口');
+ok(!idx.includes('class="sl-bn"'), 'index の旧バナーは入口に置き換え');
 ok(!idx.includes('<!--STORY:'), 'index に目印が残っていない');
 ok(band('recruit.html').includes('href="starlight/naka.html"'), 'recruit → starlight/naka.html');
 const sv = band('service.html');
