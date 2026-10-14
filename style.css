@@ -1995,3 +1995,15 @@ body.e nav .hs-list .hs-all a,body.e nav.open .hs-list .hs-all a{color:var(--red
   .cr-q{padding:20px}
 }
 .cr-h .nw{white-space:nowrap}
+/* キャリア採用: ポジションカード・役割カード */
+.cr-pos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cr-pos a{display:flex;flex-direction:column;gap:10px;padding:32px 28px 26px;background:var(--ink);color:#fff;border-top:6px solid var(--red);transition:.25s;min-height:230px}
+.cr-pos a:hover{background:var(--red);transform:translateY(-4px)}
+.cr-pos small{font-family:var(--en);font-size:11px;letter-spacing:.22em;color:#ff8a84}.cr-pos a:hover small{color:#fff}
+.cr-pos b{font-size:clamp(19px,1.9vw,24px);font-weight:900;line-height:1.45}
+.cr-pos span{font-size:13.5px;line-height:1.9;color:#d5d5d5}.cr-pos a:hover span{color:#fff}
+.cr-pos i{margin-top:auto;font-style:normal;font-family:var(--en);font-weight:700;font-size:12px;letter-spacing:.16em}
+.cr-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.soft .cr-cards .cr-wc{background:#fff}section:not(.soft) .cr-cards .cr-wc{background:var(--soft)}
+@media (max-width:900px){.cr-pos{grid-template-columns:1fr}.cr-pos a{min-height:0}}
+@media (max-width:760px){.cr-cards{grid-template-columns:1fr}}

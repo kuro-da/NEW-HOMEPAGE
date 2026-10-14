@@ -55,7 +55,7 @@ const ORG = JSON.stringify({
 });
 const WEBSITE = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: '株式会社メディアブレイン', alternateName: 'mediaBRAIN', url: SITE, inLanguage: 'ja' });
 const decEnt = (t) => t.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
-const PARENT = [[/^works\//, ['導入実績', 'works.html']], [/^blog\//, ['ブログ', 'blog.html']], [/^news\//, ['お知らせ', 'news.html']], [/^business-/, ['事業案内', 'business.html']], [/^solutions\//, ['課題から探す', 'solutions.html']], [/^jindo\//,['人道', 'jindo.html']]];
+const PARENT = [[/^recruit-career-/, ['採用情報', 'recruit.html']], [/^works\//, ['導入実績', 'works.html']], [/^blog\//, ['ブログ', 'blog.html']], [/^news\//, ['お知らせ', 'news.html']], [/^business-/, ['事業案内', 'business.html']], [/^solutions\//, ['課題から探す', 'solutions.html']], [/^jindo\//,['人道', 'jindo.html']]];
 const crumbLd = (file, title) => {
   if (file === 'index.html' || file.startsWith('products/')) return '';
   const name = decEnt(title.split(' | 株式会社メディアブレイン')[0].split('｜')[0]);
@@ -73,7 +73,7 @@ const CTA = {
 };
 
 // OGP image per page (vision.html included: approved 2026-10-11)
-const ogKind = (f) => /^(recruit|entry)\.html$/.test(f) ? 'recruit' : /^(service|web)\.html$|^products\//.test(f) ? 'service' : /^works/.test(f) ? 'works' : /^(news|blog)/.test(f) ? 'news' : f === 'e1000.html' ? 'e1000' : 'default';
+const ogKind = (f) => /^(recruit|entry)\.html$|^recruit-career-/.test(f) ? 'recruit' : /^(service|web)\.html$|^products\//.test(f) ? 'service' : /^works/.test(f) ? 'works' : /^(news|blog)/.test(f) ? 'news' : f === 'e1000.html' ? 'e1000' : 'default';
 const ogImg = (f) => `<meta property="og:image" content="${SITE}assets/og/og-${ogKind(f)}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">`;
 
 const head = (title, desc, css = '', cls = '', file = '', noindex = false) => `<!doctype html>
@@ -95,7 +95,7 @@ const HS_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="tr
 const HS = `<form class="hs" role="search" action="search.html" method="get" autocomplete="off"><button class="hs-tg" type="button" aria-label="サイト内検索を開く" aria-expanded="false" aria-controls="hs-f">${HS_ICON}</button><div class="hs-f" id="hs-f"><label class="vh" for="hs-q">サイト内検索</label><span class="hs-i">${HS_ICON}</span><input id="hs-q" class="hs-q" type="search" name="q" placeholder="サイト内検索" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hs-list" enterkeyhint="search"><ul class="hs-list" id="hs-list" role="listbox" aria-label="検索候補" hidden></ul></div></form>`;
 const header = (cur) => `<header><div class="wrap bar">
 <a href="index.html" class="logo" aria-label="株式会社メディアブレイン"><img src="${A('logo.png')}" alt="mediaBRAIN Grit For The Customer"></a>
-<nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'works.html' && cur.startsWith('works/')) || (h === 'service.html' && /^(products[\/.]|solutions|inner-branding|branding|consulting)/.test(cur)) || (h === 'jindo.html' && cur.startsWith('jindo/')) ? ' class="on"' : ''}>${t}</a>${sub.length ? `<div class="sub">${sub.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>` : ''}</li>`).join('')}</ul>${HS}</nav>
+<nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'works.html' && cur.startsWith('works/')) || (h === 'service.html' && /^(products[\/.]|solutions|inner-branding|branding|consulting)/.test(cur)) || (h === 'jindo.html' && cur.startsWith('jindo/')) || (h === 'recruit.html' && cur.startsWith('recruit-career-')) ? ' class="on"' : ''}>${t}</a>${sub.length ? `<div class="sub">${sub.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>` : ''}</li>`).join('')}</ul>${HS}</nav>
 <div class="hr"><a class="tel h" href="tel:${TEL}">${TEL}</a><a class="btn s" href="contact.html">お問い合わせ</a><button class="menu" id="menu" aria-label="メニュー" aria-controls="nav" aria-expanded="false">MENU</button></div></div></header><main>`;
 
 const cta = `<section class="cta-band"><div class="wrap">
@@ -778,6 +778,36 @@ const JOBS = [
 ];
 // キャリア採用（中途）。2026-10-14 黒田さん依頼。文言は経営理念・心得・ブランドビジョン（vision.html）、ENTRE 1000（e1000.html）、人道（data/jindo.mjs）、書籍（book.html）の既存の言葉から引用。
 // 募集要項は採用サイト sites/recruit/job-*.html の既存項目だけ。給与・雇用形態・待遇は「応相談」（黒田さん指示）。選考の流れは採用サイトの既存の段階名だけ（回数・期間は書かない）。
+// キャリア採用の共通部品（recruit.html と recruit-career-*.html で共用）
+const crReqTbl = (job) => `<dl class="cr-tbl rv">${[
+  ['募集区分', 'キャリア採用（中途採用）'],
+  job,
+  ['雇用形態', '<b>応相談</b>'],
+  ['給与', '<b>応相談</b><small>これまでのご経験・スキルとご希望をうかがって決めます。</small>'],
+  ['待遇', '<b>応相談</b>'],
+  ['勤務地', '山梨県甲府市下石田2-14-8（本社・一部テレワーク）<small>転勤・出向はありません。</small>'],
+  ['就業時間', '9時〜18時'],
+  ['休日・休暇', '完全週休2日制（土・日）、祝日、夏季休暇、年末年始休暇、年次有給休暇（時間有給制度あり）、バースデー休暇、5連休制度、週休3日制（試験導入）<small>週休3日制と5連休制度は、入社から1年経過後に使えます。</small>'],
+  ['加入保険', '労災保険・雇用保険・厚生年金・健康保険'],
+  ['応募資格', '65歳未満（定年が65歳のため）'],
+].map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>
+<p class="note rv" style="margin-top:14px;font-size:12.5px;color:var(--mute)">出典：採用サイトの各職種の募集要項。</p>`;
+const crFlowSec = `<section><div class="wrap">${sh('Selection Flow', '選考の流れ')}
+<p class="lead rv" style="margin:-12px 0 28px">まずは、カジュアルにお話ししましょう。</p>
+<ol class="cr-flow">${[['エントリー', '応募フォームに必要事項を入力して送信してください。職種が決まっていない方は「まずは話を聞いてみたい」を選べます。'], ['カジュアル面談', '選考の前に、仕事内容や職場の様子をお話しします。'], ['面接', ''], ['内定', '']].map(([b, p], i) => `<li class="rv"><small>STEP ${String(i + 1).padStart(2, '0')}</small><b>${b}</b>${p ? `<span>${p}</span>` : ''}</li>`).join('')}</ol></div></section>`;
+const crCta = (n, alt, pos, h) => `<section class="cr-cta"><div class="cr-bg">${ofi(n, alt, pos, '100vw')}</div><div class="wrap cr-hc">
+<p class="cr-en rv">JOIN US</p>
+<h2 class="cr-h rv">${h}</h2>
+<p class="cr-lead rv">応募前の質問や、話を聞いてみたいだけでも歓迎です。</p>
+<div class="cr-hb rv"><a class="btn white" href="${RU('entry')}">キャリア採用でエントリー →</a><a class="btn line-w" href="contact.html?kind=other">採用について問い合わせる</a></div>
+<p class="cr-tel rv">お電話でのご相談　<a href="tel:${TEL}">${TEL}</a></p></div></section>`;
+// キャリア採用のポジション（2026-10-14 黒田さん依頼: 営業部門のトップ・サブ／リーダー候補／起業家を目指す人）
+const CR_POS = [
+  ['recruit-career-sales.html', 'Sales Leader', '営業部門のトップ・サブ候補', '営業部長・副部長クラスとして、営業チームを率い、営業が育つ組織をつくる方。'],
+  ['recruit-career-leader.html', 'Team Leader', '各部門・各事業のリーダー候補', 'OA卸・直販・ICT・Web・飲食、グループ会社の各事業で、チームをまとめる方。'],
+  ['recruit-career-entrepreneur.html', 'Entrepreneur', '起業家を目指す人', '「1000社1000人の志の創出」を掲げる会社で、事業をつくる経験を積みたい方。'],
+];
+const crPosCards = (cur = '') => `<div class="cr-pos">${CR_POS.filter(([f]) => f !== cur).map(([f, en, ja, p]) => `<a class="rv" href="${f}"><small>${en}</small><b>${ja}</b><span>${p}</span><i>VIEW →</i></a>`).join('')}</div>`;
 const crQ = (q, src, href) => `<blockquote class="cr-q rv"><p>${q}</p><cite><a href="${href}">${src} →</a></cite></blockquote>`;
 const careerSec = `<section class="cr-hero" id="career"><div class="cr-bg">${ofi(11, 'メディアブレインの社員', '50% 40%', '100vw')}</div><div class="wrap cr-hc">
 <p class="cr-en rv">CAREER RECRUITMENT</p>
@@ -820,34 +850,19 @@ ${crQ('最大限の努力をして、あとは天命を待つ', '人道「我の
 ].map(([h, b, p]) => `<a href="${h}" class="bz-link rv"><b>${b}</b><span>${p}</span><i>VIEW</i></a>`).join('')}</div>
 <p class="note rv" style="margin-top:20px;font-size:13px;color:var(--mute)">いま募集中の職種は、<a href="#jobs" style="color:var(--red);font-weight:700">内勤営業・オフィスコンサルティング・AI開発・セールスサポート</a>です。職種が決まっていない方は、エントリーフォームで「まずは話を聞いてみたい」を選んでください。</p></div></section>
 
+<section class="cr-posw" id="cr-pos"><div class="wrap">${sh('Positions', 'キャリア採用のポジション')}
+<p class="lead rv" style="margin:-12px 0 28px">経験に合わせて、次のポジションも募集しています。</p>
+${crPosCards()}</div></section>
+
 <section class="soft" id="cr-req"><div class="wrap">${sh('Requirements', 'キャリア採用の募集要項')}
-<dl class="cr-tbl rv">${[
-  ['募集区分', 'キャリア採用（中途採用）'],
-  ['募集職種', `内勤営業（ディーラー営業）／オフィスコンサルティング／AI開発／セールスサポート<br><small>職種ごとの仕事内容は、<a href="${RU('list')}">採用サイトの募集要項</a>でご覧いただけます。</small>`],
-  ['雇用形態', '<b>応相談</b>'],
-  ['給与', '<b>応相談</b><small>これまでのご経験・スキルとご希望をうかがって決めます。</small>'],
-  ['待遇', '<b>応相談</b>'],
-  ['勤務地', '山梨県甲府市下石田2-14-8（本社・一部テレワーク）<small>転勤・出向はありません。</small>'],
-  ['就業時間', '9時〜18時'],
-  ['休日・休暇', '完全週休2日制（土・日）、祝日、夏季休暇、年末年始休暇、年次有給休暇（時間有給制度あり）、バースデー休暇、5連休制度、週休3日制（試験導入）<small>週休3日制と5連休制度は、入社から1年経過後に使えます。</small>'],
-  ['加入保険', '労災保険・雇用保険・厚生年金・健康保険'],
-  ['応募資格', '65歳未満（定年が65歳のため）'],
-].map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>
-<p class="note rv" style="margin-top:14px;font-size:12.5px;color:var(--mute)">出典：採用サイトの各職種の募集要項。</p></div></section>
+${crReqTbl(['募集職種', `内勤営業（ディーラー営業）／オフィスコンサルティング／AI開発／セールスサポート<br><small>職種ごとの仕事内容は、<a href="${RU('list')}">採用サイトの募集要項</a>でご覧いただけます。</small>`])}</div></section>
 
-<section><div class="wrap">${sh('Selection Flow', '選考の流れ')}
-<p class="lead rv" style="margin:-12px 0 28px">まずは、カジュアルにお話ししましょう。</p>
-<ol class="cr-flow">${[['エントリー', '応募フォームに必要事項を入力して送信してください。職種が決まっていない方は「まずは話を聞いてみたい」を選べます。'], ['カジュアル面談', '選考の前に、仕事内容や職場の様子をお話しします。'], ['面接', ''], ['内定', '']].map(([b, p], i) => `<li class="rv"><small>STEP ${String(i + 1).padStart(2, '0')}</small><b>${b}</b>${p ? `<span>${p}</span>` : ''}</li>`).join('')}</ol></div></section>
+${crFlowSec}
 
-<section class="cr-cta"><div class="cr-bg">${ofi(5, '資料を見ながら確認する社員', '58% 40%', '100vw')}</div><div class="wrap cr-hc">
-<p class="cr-en rv">JOIN US</p>
-<h2 class="cr-h rv">その経験を、<br>一緒に、次の挑戦へ。</h2>
-<p class="cr-lead rv">応募前の質問や、話を聞いてみたいだけでも歓迎です。</p>
-<div class="cr-hb rv"><a class="btn white" href="${RU('entry')}">キャリア採用でエントリー →</a><a class="btn line-w" href="contact.html?kind=other">採用について問い合わせる</a></div>
-<p class="cr-tel rv">お電話でのご相談　<a href="tel:${TEL}">${TEL}</a></p></div></section>`;
+${crCta(5, '資料を見ながら確認する社員', '58% 40%', 'その経験を、<br>一緒に、次の挑戦へ。')}`;
 
 page('recruit.html','採用情報｜山梨・甲府で働く', 'メディアブレインの採用情報。「ズバ抜けて働きがいのある職場」で、1000社1000人の志の創出に一緒に挑戦しませんか。キャリア採用（中途）も募集しています。', phero('Recruit', '採用情報', 'ズバ抜けて働きがいのある職場で、一緒に挑戦しませんか。') + `
-<section style="padding-block:40px 0"><div class="wrap"><div class="qchips cr-nav rv"><a href="#why"><b>01</b>働く魅力</a><a href="#workplace"><b>02</b>職場の雰囲気</a><a href="#jobs"><b>03</b>募集中の職種</a><a class="on" href="#career"><b>04</b>キャリア採用（中途）</a><a href="#cr-req"><b>05</b>募集要項</a></div></div></section>
+<section style="padding-block:40px 0"><div class="wrap"><div class="qchips cr-nav rv"><a href="#why"><b>01</b>働く魅力</a><a href="#workplace"><b>02</b>職場の雰囲気</a><a href="#jobs"><b>03</b>募集中の職種</a><a class="on" href="#career"><b>04</b>キャリア採用（中途）</a><a href="#cr-pos"><b>05</b>ポジション</a><a href="#cr-req"><b>06</b>募集要項</a></div></div></section>
 <section id="why"><div class="wrap">${sh('Why MB', 'メディアブレインで働く魅力')}
 <div class="grid4">${[
   ['休みを取りやすい', '完全週休2日制（土・日）と祝日に加え、5連休制度・バースデー休暇があります。週休3日制も試験導入中です（使う場合の年間休日は152日）。'],
@@ -865,6 +880,86 @@ ${ofStrip([[4, 'デスクで話す社員', '50% 40%'], [10, 'ミーティング�
 ${careerSec}
 <section><div class="wrap split"><div class="im rv"><img src="${A('n-story-1200.webp')}" alt="MB STORY" loading="lazy"></div><div class="rv"><div class="sh"><h2>MB STORY<small>デジタル社内報</small></h2></div><p class="lead">毎月発行のデジタル社内報で、社内の様子や社員をご紹介しています。</p><div class="gp-cta" style="margin-top:28px"><a class="btn" href="${NEWSLETTER}">社内報を読む →</a><a class="btn line" href="contact.html?kind=other">採用について問い合わせる</a></div></div></div></section>
 ${storyMark('naka', 3, 'Inside', 'MBの中の人（MB STARLIGHT）')}`);
+
+// ---------- キャリア採用のポジション別ページ（recruit-career-*.html） ----------
+// 文言の根拠: 人道（data/jindo.mjs）、経営理念・心得・ブランドビジョン・スピリット（vision.html）、ENTRE 1000（e1000.html）、事業案内（business-*.html）、MBグループ（group.html）、トップの代表紹介。
+// 部下の人数・売上目標・出資や独立支援の制度などは書かない（根拠がないため）。募集要項は crReqTbl（採用サイトの既存項目＋応相談）。
+const crCards = (list) => `<div class="cr-cards">${list.map(([h, p], i) => `<div class="cr-wc rv"><i>${String(i + 1).padStart(2, '0')}</i><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>`;
+const CR_PAGES = [
+  { file: 'recruit-career-sales.html', en: 'Sales Leader', ja: '営業部門のトップ・サブ候補',
+    title: 'キャリア採用｜営業部門のトップ・サブ候補', desc: 'メディアブレインのキャリア採用。営業部長・副部長クラスの候補を募集しています。給与・待遇は応相談。山梨県甲府市。',
+    hero: [2, '電話とパソコンで対応する社員', '84% 40%'], msgImg: [9, '電話で対応する社員', '62% 45%'], cta: [3, 'ご相談をうかがう打合せ', '60% 35%'],
+    h: '営業が育つ組織を、<br><span class="nw">一緒につくる。</span>', lead: '営業部門を率いる、部長・副部長クラスの候補を募集しています。給与・待遇は、これまでのご経験とご希望をうかがって決めます（応相談）。',
+    big: ['チームのトップは、それでも全体を勝利に導かなければなりません。', '人道「欠点を直すより、必殺技で戦う」', 'jindo/hissatsu-waza.html'],
+    msg: '営業の現場で結果を出してきた方に、次はチーム全体を勝たせる側に立ってほしい。代表・黒田が毎朝社員に送っている言葉から、営業を率いる方に届けたいものを選びました。',
+    quotes: [['自分の欠点や苦手なことは、それが得意な誰かに担ってもらう。これがチームで成功するためのセオリーです。', '人道「欠点を直すより、必殺技で戦う」', 'jindo/hissatsu-waza.html'], ['まず動かなければ、何も変わりません。', '人道「優先すべきを優先する。スピードは最大の武器」', 'jindo/yusen-subeki-wo-yusen.html'], ['これからの会社に必要なのは、倫理観と事業性の両方です。', '人道「会社は、一人の意識から変わる」', 'jindo/hitori-no-ishiki.html'], ['失敗や困難を恐れずに挑み、うまくいかない日も、一歩ずつ進み続けること。', 'ブランドビジョン「不屈と挑戦」', 'vision.html#brand']],
+    roles: [['営業チームを率いる', '全国のOAディーラー様への提案型の法人営業（ビジネスパートナー）と、山梨県を中心とした直販（エリアマーケティング）。営業チームを、全体の勝利に導く役割です。'], ['営業が育つ組織をつくる', '個人技に頼らず、営業が育つ組織へ。メンバーそれぞれの得意を生かせるチームをつくります。'], ['お客様の役に立つ営業を広げる', 'エリアマーケティングが大切にしているのは、「売る」のではなく「お客様の役に立つ」を一番にすること。その考え方を、営業部門全体に広げます。'], ['部門をこえて連携する', '受発注・配送管理のCSチーム、ICT・Webの担当と連携し、見積りから納品完了までお客様を支えます。']],
+    who: [['法人営業の経験がある方', '扱ってきた商材や業界は問いません。お客様に提案してきた経験を生かせます。'], ['チームをまとめた経験がある方', 'メンバーを育て、チームで成果を出すことに向き合ってきた方。'], ['数字にも、人にも向き合える方', '倫理観と事業性の両方を大切にできる方。'], ['まず動ける方', '心得の「まずやってみる」「やりぬく」を、自分の行動で示せる方。']],
+    merit: [['business-bp.html', '扱う領域が広い', 'OA機器・オフィスサプライ・デジタル・ICTの総合商社。複合機からネットワーク機器、Webまで提案できます。'], ['business-am.html', '全国と地域の両方', '全国のOAディーラー様への卸売と、山梨の企業への直販。二つの営業の形があります。'], ['partner.html', '支える仕組みがある', '独自の受発注・販売管理システムと、山梨県南アルプス市の自社物流センターがあります。'], ['recruit.html#why', '休みを取りやすい', '完全週休2日制（土・日）と祝日に加え、5連休制度・バースデー休暇があります。転勤はありません。']] },
+  { file: 'recruit-career-leader.html', en: 'Team Leader', ja: '各部門・各事業のリーダー候補',
+    title: 'キャリア採用｜各部門・各事業のリーダー候補', desc: 'メディアブレインのキャリア採用。OA卸・直販・ICT・Web・飲食、グループ会社の各事業のリーダー候補を募集しています。給与・待遇は応相談。',
+    hero: [10, 'ミーティングスペースでの打合せ', '60% 40%'], msgImg: [4, 'デスクで話す社員', '50% 40%'], cta: [7, '席での打合せ', '40% 40%'],
+    h: '一人の意識から、<br><span class="nw">チームを動かす。</span>', lead: '各部門・各事業で、チームをまとめるリーダー候補を募集しています。給与・待遇は、これまでのご経験とご希望をうかがって決めます（応相談）。',
+    big: ['大きなことをなすには、自分がもっと高いところに到達し、実践しなければなりません。そして、その高みに多くの人を連れていきたい。', '人道「人のためにやるほうが、人は力を出せる」', 'jindo/hito-no-tame.html'],
+    msg: 'リーダーに求めるのは、指示を出すことよりも、自分が先に実践し、仲間を連れていくこと。代表・黒田の言葉から、チームをまとめる方に届けたいものを選びました。',
+    quotes: [['先陣を行く者こそ相手を思いあい、笑顔を届けよう', 'スピリット', 'vision.html#spirit'], ['今の結果は、過去の行動からもたらされています。これからの結果は、今日からの行動で決まります。', '人道「欠点を直すより、必殺技で戦う」', 'jindo/hissatsu-waza.html'], ['毎日用意される困難や難題は、自分の心を磨くための材料です。', '人道「器を磨くとは、どういうことか」', 'jindo/utsuwa-wo-migaku.html'], ['悪口を言わず、いい言葉を使う。', '人道「正しさを説くより、耳を傾ける」', 'jindo/mottomo-mottomo.html']],
+    roles: [['チームをまとめる', '担当する部門・事業のチームをまとめ、全体の勝利のために、何を最優先すべきかを決めて動かします。'], ['メンバーの得意を生かす', '欠点を直すより、必殺技で戦う。苦手なことは得意な誰かに担ってもらう、チームの形をつくります。'], ['理念を、現場の行動に', '経営理念・心得が、会議や日々の仕事の判断に生きるように、現場で実践します。'], ['仕組みをつくる', '任せっぱなしにせず、「できて当たり前」にとらわれずに、仕事の仕組みを整えます。']],
+    who: [['チームをまとめた経験がある方', '役職の有無は問いません。仲間と一緒に成果を出してきた方。'], ['人の話に耳を傾けられる方', '正しさを説くより、まず相手の話を聞ける方。'], ['自分から変われる方', '相手に求める前に、自分はどうかを問える方。'], ['素直に、感謝を忘れない方', '心得の「素直」「感謝」「思いあう」を大切にできる方。']],
+    fields: true,
+    merit: [['group.html', '12の事業がある', 'グループ会社とメディアブレインの事業をあわせて12事業。経験を生かせる場があります。'], ['vision.html', '考え方が言葉になっている', '経営理念・8つの心得・ブランドビジョンを言葉とイラストで表しています。'], ['story/index.html', '取り組みが見える', '毎月発行のデジタル社内報「MB STORY」で、社員の声と取り組みを発信しています。'], ['recruit.html#why', '休みを取りやすい', '完全週休2日制（土・日）と祝日に加え、5連休制度・バースデー休暇があります。転勤はありません。']] },
+  { file: 'recruit-career-entrepreneur.html', en: 'Entrepreneur', ja: '起業家を目指す人',
+    title: 'キャリア採用｜起業家を目指す人へ', desc: 'メディアブレインのキャリア採用。「1000社1000人の志の創出」を掲げる会社で、事業をつくる経験を積みたい方へ。給与・待遇は応相談。',
+    hero: [11, 'メディアブレインの社員', '50% 40%'], msgImg: [8, 'オフィスでの一コマ', '45% 35%'], cta: [6, '打合せで話す社員', '54% 40%'],
+    h: '<span class="nw">1000人の</span><span class="nw">アントレプレナー。</span><br><span class="nw">その一人へ。</span>', lead: 'メディアブレインは「1000社1000人の志の創出」を掲げています。いつか自分の事業を起こしたい方、事業をつくる経験を積みたい方を歓迎します。給与・待遇は応相談です。',
+    big: ['“生き方の選択肢”を、この社会に取り戻すための挑戦だ。', 'ENTREPRENEURSHIP 1000', 'e1000.html'],
+    msg: '代表・黒田は、著書『「人生」も「会社」も一度ぜんぶ失ったから ズバ抜けて働きがいのある職場を作ってみた』で、どん底からの再起を書いています。山梨の次世代に向けて「山梨で起業しよう！」と講演活動も行っています。',
+    quotes: [['挑戦した人間の価値は、決して失われない。', 'ENTREPRENEURSHIP 1000', 'e1000.html'], ['一つが終わってもいい。終わらせなければいい。', 'ENTREPRENEURSHIP 1000', 'e1000.html'], ['今やらなければ、いつやるのか。今やらなければ、一生やらない。', '人道「動いたからこそ、見える景色がある」', 'jindo/ugoita-kara-mieru.html'], ['最大限の努力をして、あとは天命を待つ', '人道「我の力にあらず」', 'jindo/ware-no-chikara-ni-arazu.html']],
+    roles: [['この街の当事者として動く', '「誰かがやるだろう」ではなく、自分たちが、この街の当事者になる。担当する仕事を、自分の事業のつもりで動かします。'], ['事業の現場を知る', 'OA卸・直販・ICT・Web・飲食、そしてグループ会社。12の事業の現場から、事業がどう回っているかを学べます。'], ['挑戦を形にする', '一社の小さな一歩が、新たな事業、新たな雇用につながる。ENTREPRENEURSHIP 1000 が描く流れを、一緒に動かします。'], ['利益の使い道を考える', '利益は目的ではなく、手段。その利益をどこに、誰のために使うのかを考えられる人になります。']],
+    who: [['自分の事業を持ちたい方', '時期や分野が決まっていなくてもかまいません。'], ['「この街をこうしたい」がある方', '自分の意思で立ち上がり、自分の手で現実を変えていきたい方。'], ['失敗を恐れず挑戦できる方', 'スピリットの「失敗ウェルカム！チャレンジした素直な証。」に共感できる方。'], ['人のために力を出せる方', '自分の欲のためだけでなく、誰かのために動ける方。']],
+    fields: true,
+    merit: [['e1000.html', '1000社を目指す会社', '「1000社。1000人のアントレプレナー。」を、本気で目指しています。'], ['group.html', '9社・12事業のグループ', '教材、スポーツ施設、事業承継・事業再建の支援、果物の通販、食肉、サッカークラブまで、さまざまな事業があります。'], ['book.html', '代表の経営を近くで見られる', '倒産寸前からの再起と、職場づくりを語る著書があります。'], ['jindo.html', '考えを言葉で受け取れる', '代表のブログ「人道」で、経営・仕事・人についての考えを綴っています。']],
+    note: '独立や新規事業についての具体的な形は、面談でご相談ください。' },
+];
+for (const c of CR_PAGES) {
+  const top = phero(c.en, c.ja, '').replace('<a href="index.html">HOME</a> / ', '<a href="index.html">HOME</a> / <a href="recruit.html">採用情報</a> / <a href="recruit.html#career">キャリア採用</a> / ');
+  page(c.file, c.title, c.desc, top + `
+<section class="cr-hero"><div class="cr-bg">${ofi(c.hero[0], c.hero[1], c.hero[2], '100vw', false)}</div><div class="wrap cr-hc">
+<p class="cr-en rv">CAREER ／ ${c.en.toUpperCase()}</p>
+<h2 class="cr-h rv"><small>キャリア採用｜${c.ja}</small>${c.h}</h2>
+<p class="cr-lead rv">${c.lead}</p>
+<div class="cr-hb rv"><a class="btn white" href="${RU('entry')}">このポジションでエントリー →</a><a class="btn line-w" href="#cr-req">募集要項を見る</a></div></div></section>
+
+<section class="cr-msg"><div class="wrap">${sh('Message', '代表・黒田の言葉から')}
+<div class="cr-mg"><div class="cr-mi rv">${ofi(c.msgImg[0], c.msgImg[1], c.msgImg[2], '(max-width:760px) 100vw, 40vw')}</div>
+<div><p class="cr-big rv">「${c.big[0]}」</p>
+<p class="cr-src rv"><a href="${c.big[2]}">${c.big[1]} →</a></p>
+<p class="cr-p rv">${c.msg}</p>
+<p class="rv" style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px 24px;font-size:13.5px;font-weight:700"><a class="cr-ln" href="book.html">著書を見る →</a><a class="cr-ln" href="jindo.html">人道を読む →</a><a class="cr-ln" href="e1000.html">ENTRE 1000 を見る →</a></p></div></div>
+<div class="cr-qs">${c.quotes.map(([q, s, h]) => crQ(q, s, h)).join('')}</div></div></section>
+
+<section class="soft"><div class="wrap">${sh('Role', '期待する役割')}
+${crCards(c.roles)}</div></section>
+${c.fields ? `
+<section><div class="wrap">${sh('Fields', '活躍の場（事業・グループ会社）', 'group.html')}
+<div class="grid3 cr-biz">${[['business-bp.html', 'OA機器卸売（ビジネスパートナー）'], ['business-am.html', 'OA機器・IT直販（エリアマーケティング）'], ['business-it.html', 'ICT（デジタルソリューション）'], ['sites/concierge/index.html', 'Web（MBコンシェル）'], ['business-food.html', '飲食事業部'], ['group.html', `MBグループ（${GROUP_COS.filter((g) => g.id !== 'mediabrain').map((g) => g.short || g.name).join('・')}）`]].map(([h, b]) => `<a href="${h}" class="bz-link rv"><b>${b}</b><i>VIEW</i></a>`).join('')}</div></div></section>` : ''}
+
+<section${c.fields ? ' class="soft"' : ''}><div class="wrap">${sh('Who We Want', '求める経験・人物像')}
+${crCards(c.who)}
+<p class="note rv" style="margin-top:18px;font-size:13px;color:var(--mute)">すべてに当てはまらなくてもかまいません。まずはお話ししましょう。${c.note || ''}</p></div></section>
+
+<section${c.fields ? '' : ' class="soft"'}><div class="wrap">${sh('Attraction', 'このポジションの魅力')}
+<div class="grid4">${c.merit.map(([h, b, p]) => `<a href="${h}" class="bz-link rv"><b>${b}</b><span>${p}</span><i>VIEW</i></a>`).join('')}</div></div></section>
+
+<section class="soft" id="cr-req"><div class="wrap">${sh('Requirements', '募集要項')}
+${crReqTbl(['募集ポジション', `${c.ja}<small>キャリア採用（中途採用）のポジションです。</small>`])}</div></section>
+
+${crFlowSec}
+
+<section class="soft"><div class="wrap">${sh('Other Positions', 'ほかのキャリア採用ポジション', 'recruit.html#career')}
+${crPosCards(c.file)}</div></section>
+
+${crCta(c.cta[0], c.cta[1], c.cta[2], 'その経験を、<br>一緒に、次の挑戦へ。')}`, { noCta: true });
+}
 
 // ---------- entry / contact forms (posted to send.php, which mails info@media-b.com) ----------
 const consent = `<label class="agree"><input type="checkbox" name="agree" value="1" required><span><a href="${PRIVACY}" target="_blank" rel="noopener">個人情報の取扱いについて</a>に同意します<small>必須</small></span></label>`;
@@ -1922,7 +2017,7 @@ ${sitemap.map((f) => `<url><loc>${f === 'index.html' ? SITE : SITE + f}</loc><la
   const SKIP = new Set(['search.html', 'lab.html', 'thanks.html', 'entry.html']);
   const BODY_MAX = 600, BODY_SHORT = 360, HEAD_MAX = 200;
   const SITES_SKIP = /(^|\/)(_original|_tools|thanks|404|category-|hello-world|sample-page|[^/]*-test|post-test|[^/]*privacy)/;
-  const CAT = [[/^works\//, '導入実績'], [/^blog\//, 'ブログ'], [/^news\//, 'お知らせ'], [/^jindo\//, '人道'], [/^solutions\//, '課題から探す'], [/^products\//, '取扱商品'], [/^business-|^business\.html|^partner/, '事業案内'], [/^mbstory\//, 'MB STORY'], [/^starlight\//, 'MB STARLIGHT'], [/^sites\/recruit\//, '採用サイト'], [/^sites\//, '専門サイト'], [/^(recruit|e1000)\.html/, '採用・ENTRE 1000'], [/^(service|products|solutions|web|branding|inner-branding|newsletter-service|consulting)\.html/, 'サービス'], [/^(vision|company|group|jindo)\.html/, '会社情報']];
+  const CAT = [[/^works\//, '導入実績'], [/^blog\//, 'ブログ'], [/^news\//, 'お知らせ'], [/^jindo\//, '人道'], [/^solutions\//, '課題から探す'], [/^products\//, '取扱商品'], [/^business-|^business\.html|^partner/, '事業案内'], [/^mbstory\//, 'MB STORY'], [/^starlight\//, 'MB STARLIGHT'], [/^sites\/recruit\//, '採用サイト'], [/^sites\//, '専門サイト'], [/^(recruit|e1000)\.html|^recruit-career-/, '採用・ENTRE 1000'], [/^(service|products|solutions|web|branding|inner-branding|newsletter-service|consulting)\.html/, 'サービス'], [/^(vision|company|group|jindo)\.html/, '会社情報']];
   const ent = (t) => decEnt(t.replace(/&nbsp;/g, ' ').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))));
   const txt = (h) => ent(h.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
   const files = [];
