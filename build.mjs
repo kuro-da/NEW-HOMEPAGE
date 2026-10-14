@@ -627,7 +627,12 @@ page('partner.html', 'ご販売店様へ｜お取引のご案内', '全国のOA�
 <section class="soft"><div class="wrap">${sh('Contact', 'ビジネスパートナーグループ 法人営業窓口')}
 <dl class="co rv"><dt>山梨本社</dt><dd>〒400-0046 山梨県甲府市下石田2-14-8</dd><dt>TEL / FAX</dt><dd>TEL <a href="tel:${TEL}">${TEL}</a>／FAX 055-268-2961</dd><dt>物流センター</dt><dd>山梨県南アルプス市</dd><dt>受付時間</dt><dd>月～金 9:30～18:00（土日祝日・年末年始・夏期休暇を除く）</dd></dl></div></section>
 ${(() => { const nw = newsList.filter((p) => /休業|休暇|遅延/.test(p.title)).slice(0, 4); return nw.length ? `<section><div class="wrap">${sh('Notice', '休業・納期のお知らせ', 'news.html')}<div class="ncards">${nw.map(ncard).join('')}</div></div></section>` : ''; })()}
-<section class="soft"><div class="wrap">${sh('Group', 'グループ会社')}<div class="grid3"><a href="https://mb-medicos.com/" target="_blank" rel="noopener" class="card rv"><div class="im"><img src="${WK('medicos-1.jpg')}" alt="" loading="lazy"></div><h3>株式会社メディコス ↗</h3><p>スポーツ施設・健康増進施設の運営を行うグループ会社。</p></a></div></div></section>`);
+<section class="soft"><div class="wrap">${sh('Group', 'グループ会社', 'group.html')}<div class="grp-g"><a class="grp-c rv" href="https://sanshido.net/" target="_blank" rel="noopener"><i>01</i><h3>株式会社山紫堂</h3><p>小中学校の教材などで教育を支える</p><span>sanshido.net ↗</span></a>
+<a class="grp-c rv" href="https://mb-medicos.com/" target="_blank" rel="noopener"><i>02</i><h3>株式会社メディコス</h3><p>スポーツ施設・健康増進施設の運営</p><span>mb-medicos.com ↗</span></a>
+<a class="grp-c rv" href="http://www.okuda-shokai.co.jp/" target="_blank" rel="noopener"><i>03</i><h3>株式会社奥田商会</h3><p>家電・パソコン・サプライ・オフィス用品などの総合商社</p><span>www.okuda-shokai.co.jp ↗</span></a>
+<a class="grp-c rv" href="https://mb-musubi.net/" target="_blank" rel="noopener"><i>04</i><h3>合同会社メディアブレインアグリエール</h3><p>山梨の果物の通販「やまなしだもの 結 musubi」</p><span>mb-musubi.net ↗</span></a>
+<a class="grp-c rv" href="https://taskraiz.net/" target="_blank" rel="noopener"><i>05</i><h3>株式会社タスクライズ</h3><p>事業承継・事業再建の支援</p><span>taskraiz.net ↗</span></a>
+</div></div></section>`);
 
 // ---------- book (content from the book LP sites/book and news posts; on sale since 2026-05-12) ----------
 {
@@ -715,7 +720,7 @@ page('company.html', '会社概要', '山梨県甲府市下石田に本社を置
 <dt>事業内容</dt><dd>OA機器卸売販売事業（BP）／OA機器・IT直販事業（AM）／ICTソリューション・デジタルサービス／飲食事業</dd>
 <dt>物流センター</dt><dd>山梨県南アルプス市</dd>
 <dt>認定</dt><dd>2025 健康優良法人</dd>
-<dt>グループ会社</dt><dd>株式会社メディコス</dd></dl>
+<dt>グループ会社</dt><dd>株式会社山紫堂、株式会社メディコス、株式会社奥田商会、合同会社メディアブレインアグリエール、株式会社タスクライズ（<a href="group.html">MBグループ</a>）</dd></dl>
 <div class="grid3" style="margin-top:56px"><div class="im rv"><img src="${A('office1f.jpg')}" alt="本社1F" loading="lazy" style="aspect-ratio:3/4;object-fit:cover;width:100%"></div><div class="im rv" style="grid-column:span 2"><img src="${A('team-1200.jpg')}" alt="" loading="lazy" style="aspect-ratio:16/10;object-fit:cover;width:100%"></div></div></div></section>`);
 
 page('news.html', 'お知らせ', 'お知らせ・プレスリリース・メディア掲載。', phero('News', 'お知らせ', '') + `
