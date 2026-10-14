@@ -5,6 +5,8 @@ const DIR = 'C:/Users/kuroda/Desktop/CLAUDE OAK/NEW-HOMEPAGE/sites/recruit';
 const src = readFileSync(join(DIR, '_original/job_offer.html'), 'utf8');
 
 const IMG = (f) => `assets/wp-content/themes/mb-recruit/images/${f}`;
+// 募集要項の見出し写真: 社内の写真（../../assets/office-2026/。2026-10-14 黒田さん提供・掲載許可済み）。以前の Unsplash（images/opt/mv_job-*.jpg）は残してある
+const OFC = (k) => `../../assets/office-2026/office-${{ offer: 4, 'dealer-sales': 2, 'office-consulting': 3, ai: 1, 'sales-support': 9 }[k]}-1600.webp`;
 const TODAY = '2026-10-10';
 const TBC = '<span class="rb-tbc">【要確認】</span>';
 
@@ -214,7 +216,7 @@ const tail = (barHtml) => `${barHtml}\n${preselect}\n${footerPart}`;
 
 // --- 職種一覧（job_offer.html） ---
 const listBody = `<div class="job_recruit" id="job_offer">
-<div class="mv_box rb-mv-short" style="background-image:url(${IMG('opt/mv_job-offer.jpg')})"><h1><small>RECRUITMENT</small>採用情報</h1></div>
+<div class="mv_box rb-mv-short" style="background-image:url(${OFC('offer')})"><h1><small>RECRUITMENT</small>採用情報</h1></div>
 
 <section class="rb-sec" id="jobs">
 <h2 class="rb-title"><span class="jp">募集中の職種</span><span class="en">OPEN POSITIONS</span></h2>
@@ -257,7 +259,7 @@ for (const j of JOBS) {
   const others = JOBS.filter((o) => o !== j);
   const applyHref = `job_offer.html?job=${j.slug}#entry`;
   const body = `<div class="job_recruit" id="job_offer">
-<div class="mv_box rb-mv-short" style="background-image:url(${IMG(`opt/mv_job-${j.slug}.jpg`)})"><h1><small>JOB DESCRIPTION</small>${j.short}${j.sub ? `<br><small style="letter-spacing:.05em;margin:.6em 0 0">${j.sub}</small>` : ''}</h1></div>
+<div class="mv_box rb-mv-short" style="background-image:url(${OFC(j.slug)})"><h1><small>JOB DESCRIPTION</small>${j.short}${j.sub ? `<br><small style="letter-spacing:.05em;margin:.6em 0 0">${j.sub}</small>` : ''}</h1></div>
 <div class="rb-joblead"><p>${j.lead}</p></div>
 <section><div class="content_width">
 <h2 class="rb-h2">募集要項</h2>

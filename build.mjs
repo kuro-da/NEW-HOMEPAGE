@@ -14,6 +14,10 @@ import { nlIssues } from './data/newsletter.mjs';
 const OUT = dirname(fileURLToPath(import.meta.url));
 const TEL = '055-268-2960';
 const A = (f) => `assets/${f}`;
+// 社内の写真（assets/office-2026/。2026-10-14 黒田さん提供・掲載許可済み）。office-<番号>-1600/800.webp。人物の名前・役職は書かない
+const OF = (n, w = 1600) => `assets/office-2026/office-${n}-${w}.webp`;
+const ofi = (n, alt = '', pos = '', sizes = '(max-width:760px) 100vw, 50vw', lazy = true) => `<img src="${OF(n)}" srcset="${OF(n, 800)} 800w, ${OF(n)} 1600w" sizes="${sizes}" alt="${alt}"${lazy ? ' loading="lazy"' : ''}${pos ? ` style="object-position:${pos}"` : ''}>`;
+const ofStrip = (list, cls = '') => `<div class="ofs rv${cls ? ' ' + cls : ''}">${list.map(([n, cap, pos]) => `<figure>${ofi(n, cap || '', pos, '(max-width:760px) 50vw, 25vw')}${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`).join('')}</div>`;
 
 const NAV = [
   ['e1000.html', 'ENTRE 1000', []],
@@ -334,13 +338,13 @@ ${biz.map(([en, ja, p, h, img], i) => `<section${i % 2 ? '' : ' class="soft"'} i
 // ---------- 事業の詳細ページ（business-*.html） ----------
 // 内容の根拠: 現行 media-b.com の /works/（BP）、/area-marketing-team/（AM）、/business/ と /outline/（ICT）、/事業案内-飲食事業部/（飲食）。
 // 根拠のない数字・実績は載せない。不足している情報は todo（【要確認】の枠）に書く。画像は assets/business/（500KB超は '-1200.jpg' の縮小版を自動で使う）。
-const BZ = (f) => { if (!f.includes('/') && !existsSync(join(OUT, 'assets/business', f))) return A(f); const r = f.replace(/\.[a-z0-9]+$/i, '-1200.jpg'); return `assets/business/${existsSync(join(OUT, 'assets/business', r)) ? r : f}`; };
+const BZ = (f) => { if (f.startsWith('office-2026/')) return A(f); if (!f.includes('/') && !existsSync(join(OUT, 'assets/business', f))) return A(f); const r = f.replace(/\.[a-z0-9]+$/i, '-1200.jpg'); return `assets/business/${existsSync(join(OUT, 'assets/business', r)) ? r : f}`; };
 const todoBox = (items) => (items.length ? `<section class="soft"><div class="wrap"><div class="todo rv"><h3>【要確認】公開前に確認が必要な点</h3><ul>${items.map((t) => `<li>${t}</li>`).join('')}</ul><p>この枠は確認用です（公開前に外します）。</p></div></div></section>` : '');
 // 専門サイト（ICT系）。事業案内（ICT）とトップで共用
 const SPEC_SITES = [['sites/concierge/index.html', 'MBコンシェル', 'ホームページ制作・ネットショップ構築・システム構築・Webマーケティングのご相談'], ['sites/kintone/index.html', 'kintone 導入支援', '専門家と一緒に進める「支援型導入」で、はじめてでも安心'], ['sites/pcs/index.html', 'COMMUNIA', '人と組織の可能性をひらく人財育成プロジェクト'], ['sites/growth-lab/index.html', 'Growth Lab', '山梨のお店を、デジタルで育てる']];
 const bizPages = [
   { id: 'bp', file: 'business-bp.html', en: 'Business Partner', short: 'ビジネスパートナー', ja: 'OA機器卸売販売事業<br>（ビジネスパートナー）', title: 'ビジネスパートナー｜OA機器・サプライ品の卸売', desc: '全国のOAディーラー様・販売店様向けのOA機器・オフィスサプライ品の卸売。独自の受発注・販売管理システムと、山梨県南アルプス市の自社物流センターから全国へ発送します。',
-    img: 'biz-bp-1200.jpg', team: 'bp-team.jpg', catch: '全国の販売店様の「売れる」を、支える。',
+    img: 'biz-bp-1200.jpg', office: [9, '電話とパソコンで対応する社員', '50% 45%'], team: 'bp-team.jpg', catch: '全国の販売店様の「売れる」を、支える。',
     lead: ['メディアブレインは、OA機器・オフィスサプライ・デジタル・ICTの総合商社です。ビジネスパートナーグループでは、全国の事務機器系販売店様（OAディーラー様）、商社様、量販店様、官公庁などに向けて、OA機器やオフィスサプライ品を卸売販売しています。', '事務機器系販売店様にとって必要な、安定したOAマーケットの構築を「市場」「供給」「物流」の面からサポートします。オフィスサプライ品を幅広く取り揃えて独自の販売管理システムを構築し、山梨県南アルプス市の自社物流センターから全国へ発送しています。'],
     offers: [['OA機器', '複合機／レーザープリンター／インクジェットプリンター 等'], ['OAサプライ品', 'トナーカートリッジ／ドラムカートリッジ／インクカートリッジ 等'], ['オフィス機器', 'パソコン（ノートPC・デスクトップPC）／液晶モニター／ネットワーク機器（Wi-Fiルーター等）'], ['その他のOA関連商品', 'オフィス家電・家具（空気清浄機など）／セキュリティー機器（UTMなど）／情報家電（プロジェクターなど）']],
     strengths: [['お客様ごとの専属チーム', '見積依頼から在庫確認、商品の確保、発送日確定、納品日のご連絡まで、ご依頼ごとに専属のスタッフが営業と連携し、納品完了までサポートします。'], ['BPチーム（OAディーラー法人営業）', '全国のOAディーラー様へ、提案型の法人営業を行っています。プリンター消耗品や SHARP 製品など、様々な商品・サービスをご提案します。'], ['CSチーム（受発注・配送管理センター）', '独自の受発注・販売管理システムで、受注から納期対応、発送手配まで一貫して対応。受注・発注・発送手配を行っています。'], ['自社の物流センター', '山梨県南アルプス市に自社の物流センターを設け、ご注文に対してスピーディで確実なお届けを実現しています。']],
@@ -354,7 +358,7 @@ const bizPages = [
     todo: ['主要納品先（官公庁名など）は、現行サイトの事業ページ（2024年10月更新）の記載です。掲載可否をご確認ください。', '主要取引先のシャープの社名が、現行の事業ページ（シャープマーケティングジャパン）と会社概要（シャープビジネスソリューション）で違います。今回は会社概要（2025年10月更新）に合わせました。', '2021年の旧ページにあった東京支店の記載は載せていません。現在も拠点がある場合はお知らせください。', 'チーム写真は2021年ごろの撮影です。差し替えの要否をご確認ください。', 'ご販売店様向けの導入事例・お客様の声で、掲載できるものがあれば追加します。'] },
 
   { id: 'am', file: 'business-am.html', en: 'Area Marketing', short: 'エリアマーケティング', ja: 'OA機器・IT直販事業<br>（エリアマーケティング）', title: 'エリアマーケティング｜山梨のOA機器・IT直販', desc: '山梨県を中心に、複合機・OA機器・Gプリ・ホームページ制作などを直接ご提案するエリアマーケティングチーム。「売る」のではなく「お客様の役に立つ」を一番に。',
-    img: 'biz-am-1200.jpg', team: 'am-team.jpg', catch: 'お客様の「役に立つ」を、形にする。',
+    img: 'biz-am-1200.jpg', office: [6, '打合せで話す社員', '50% 35%'], team: 'am-team.jpg', catch: 'お客様の「役に立つ」を、形にする。',
     lead: ['メディアブレインの業績の多くを担っているのが、営業グループのエリアマーケティングチームです。主な仕事は、お客様が今必要としている商品やサービスを把握し、的確に提案していくこと。「売る」のではなく「お客様の役に立つ」ことを一番に考えて行動しています。', '山梨県を中心に、様々な業種の会社様にご提案しています。複合機の販売・修理、オフィス機器をはじめ、Webサイト・ECサイトの制作やDTPのデザイン制作、マーケティングなど、多岐にわたってお客様のお役に立てるよう活動しています。'],
     offers: [['OA機器', 'レーザープリンターやビジネスフォンなど、会社のオフィスに欠かせないものはなんでも取り扱っています。その中から、お客様に合ったものをご提案します。', 'am-oa.jpg', 'service.html#k-office'], ['Gプリ（GiftPrinter）', '本体費用と導入費用が無料で、初期費用0円で導入できる「Gプリ」（導入には一部条件があります）。複数のマシンメーカーから認定を受けたエンジニアが在籍しているため、トラブルにも迅速に対応できます。用途に合わせて、オフィスにぴったりの機種をご提案します。', 'am-gprint.jpg', 'service.html#k-office'], ['ホームページ・DTPデザイン', '専門のチームが、Webデザインやホームページ・ECサイト等を制作しています。テンプレートではなく、お客様のイメージに合わせて1から制作。ヒアリングを重ね、ご要望を形にします。', 'am-web.jpg', 'web.html']],
     items: true,
@@ -365,7 +369,7 @@ const bizPages = [
     todo: ['チーム写真は2021年ごろの撮影です。差し替えの要否をご確認ください。'] },
 
   { id: 'it', file: 'business-it.html', en: 'Digital Solution', short: 'デジタルソリューション', ja: 'ICTソリューション・ベンダー事業<br>（デジタルソリューション）', title: 'デジタルソリューション｜IT・Web・DTP・ICTの伴走支援', desc: 'ITをフル活用し、お客様の問題解決を「実行支援」「現場関与」で伴走。ホームページ・EC制作、ITツール導入、SFA・CRM・MA、AI活用、デジタルサイネージ、印刷・デザインまで。',
-    img: 'biz-it-1200.jpg', team: 'it-team.jpg', catch: 'お客様の課題を、実行まで伴走する。',
+    img: 'biz-it-1200.jpg', office: [1, 'キーボードで入力する手元', '50% 55%'], team: 'it-team.jpg', catch: 'お客様の課題を、実行まで伴走する。',
     lead: ['ITをフル活用し、お客様の「問題解決」や「顧客要求」を実現します。Web制作、DTP関連のデザイン・制作・印刷まで行っています。', 'IT専門家チームによる伴走型支援で、「経営効果」の高い、持続可能なプロジェクトを推進します。企業様の「課題解決」に必要な様々な実行プロセスを専門家がファシリテーションし、「実行支援」「現場関与」の高い施策をともに進めます。'],
     offers: [['IT活用・DX支援', '', '', '', ['Webマーケティング', 'ITコンサルティング', '各種ITツール導入支援', 'SFA（営業支援システム）、CRM（顧客関係管理）の構築', 'MA（マーケティングオートメーション）の構築', 'AIを活用した業務支援アプリケーションの導入・開発支援', '中小企業のDX推進支援']], ['ホームページ・インターネット', '', '', 'web.html', ['ホームページ制作及び保守', 'ECサイト制作', 'モバイルサイト制作', 'レンタルサーバー、ホスティングサービス', 'ネットワーク環境の構築']], ['デジタルサイネージ', '', '', 'service.html#k-place', ['デジタルサイネージの導入、運用及び保守', '映像コンテンツの開発、運用', 'デジタルサイネージによるコンサルティング']], ['印刷・デザイン', '', '', '', ['カタログ・パンフレット・リーフレット・ポスター・カードなど、各種印刷媒体のレイアウト・デザイン', 'イラスト、CIロゴ、マークの制作・加工', '各種印刷媒体の企画', '印刷各種']], ['運用・保守', '', '', 'service.html#k-ict', ['コンサルティング（経営、情報システム）、業務システムの運用と保守', '情報システムの運用と保守（システム運用、メンテナンス、監視サービス、ヘルプデスク）', 'プリントコストコンサルティングシステムの運用']], ['人材育成・組織づくり', '', '', 'sites/pcs/index.html', ['人材育成・組織づくりに関するコンサルティング', '各種セミナーの開催', 'ビジネスイベントの開催']]],
     strengths: [['専門家チームが伴走', '広告戦略・セールスプロモーションや、インナー・アウターブランディングなどの専門家が在籍。課題解決に必要な実行プロセスを、専門家がファシリテーションします。'], ['「実行支援」と「現場関与」', '計画づくりで終わらせず、現場に関わりながら、実行までお客様と一緒に進めます。'], ['ひとつの窓口で、まとめて', 'OA機器・ネットワークから、ホームページ・印刷物のデザインまで。分野をまたぐご相談も、まとめてお受けします。']],
@@ -400,7 +404,7 @@ bizPages.forEach((b) => {
   const offer = ([h, p, img, href, list]) => `<${href ? `a href="${href}"` : 'div'} class="bz-of rv">${img ? `<div class="im"><img src="${BZ(img)}" alt="${h}" loading="lazy"></div>` : ''}<h3>${h}</h3>${p ? `<p>${p}</p>` : ''}${list ? `<ul>${list.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}${href ? '<span class="more">MORE</span>' : ''}</${href ? 'a' : 'div'}>`;
   page(b.file, b.title, b.desc, `<div class="phero" data-en="${b.en}"><div class="wrap">
 <div class="crumb"><a href="index.html">HOME</a> / <a href="business.html">事業案内</a> / ${b.short}</div><div class="en-l">${b.en.toUpperCase()}</div><h1>${b.ja}</h1><p class="lead" style="margin-top:16px">${b.catch}</p></div></div>
-${b.wide ? `<div class="bz-wide rv"><img src="${BZ(b.wide)}" alt="" ></div>` : ''}
+${b.wide ? `<div class="bz-wide rv"><img src="${BZ(b.wide)}" alt="" ></div>` : b.office ? `<div class="bz-wide rv">${ofi(b.office[0], b.office[1], b.office[2], '100vw', false)}</div>` : ''}
 <section><div class="wrap split"><div class="im rv"><img src="${BZ(b.img)}" alt="${b.short}" loading="lazy" style="aspect-ratio:1"></div><div class="rv">${sh('About', b.id === 'food' ? '食を通じて、人と人、人と地域をつなぐ。' : '事業について')}${b.lead.map((t) => `<p class="bz-p">${t}</p>`).join('')}
 <div class="gp-cta" style="margin-top:28px"><a class="btn" href="contact.html?kind=${b.cta[1]}&amp;topic=${b.cta[2]}">${b.cta[0]} →</a>${b.id === 'food' ? '<a class="btn line" href="#stores">店舗を見る</a>' : ''}</div></div></div></section>
 ${b.nums ? `<section class="band"><div class="wrap"><div class="bz-nums">${b.nums.map(([v, u, l]) => `<div class="rv"><b>${v}<small>${u}</small></b><span>${l}</span></div>`).join('')}</div></div></section>` : ''}
@@ -484,7 +488,7 @@ const kotos = [
     pain: ['経営理念はあるが、社員が覚えていない', '会社の考え方が、現場の行動につながっていない', '社員が会社に誇りを持てていない', '若手が数年で辞めてしまう。理由が分からない', '社長の想いが、管理職で止まっている'],
     trend: ['「働く意味」で、会社が選ばれる時代に', '若い世代は、給与や条件だけでなく「その会社で働く意味」で会社を選びます。人を資本としてとらえる「人的資本経営」への関心も高まり、理念を社員と共有できているかどうかが、採用・定着・業績の差になって表れています。'], 
     how: '理念づくり、仕組みづくり、組織づくり、実装支援、社内報の導入まで。社内で育てたブランドを、社外へ（インナーからアウターへ）。メディアブレインが自社で取り組んできたインナーブランディングを、お客様の会社に合わせて一緒につくります。',
-    first: 'まずは現状のご相談', tags: ['インナーブランディング', '社内報', '人財育成'], img: 'bv-illustrat_vision.webp', page: ['inner-branding.html', 'インナーブランディングを詳しく見る'], page2: ['branding.html', 'なぜインナーから始めるのか'] },
+    first: 'まずは現状のご相談', tags: ['インナーブランディング', '社内報', '人財育成'], img: 'office-2026/office-10-800.webp', page: ['inner-branding.html', 'インナーブランディングを詳しく見る'], page2: ['branding.html', 'なぜインナーから始めるのか'] },
   { n: '09', id: 'outer', en: 'OUTER BRANDING', short: '会社の魅力が伝わらない', koto: '会社らしさを、<br>お客様と求職者に伝わる形に。',
     pain: ['いい会社なのに、外から見ると他社と違いが分からない', 'ロゴや会社案内、ホームページの印象がバラバラ', '採用ページに、働く人の姿や会社の考え方が出ていない', '何を発信すればいいのか、言葉が決まっていない'],
     trend: ['「どんな会社か」で選ばれる時代に', '商品やサービスの差が小さくなるなかで、お客様も求職者も「どんな考え方の会社か」を見て選ぶようになっています。SNSや口コミ、AI検索で会社の情報が広く比べられる今、見た目だけ整えても、中身と合っていなければすぐに伝わってしまいます。'],
@@ -525,7 +529,8 @@ ${sh('How we work', '進め方')}
 <div class="quad" style="grid-template-columns:repeat(3,1fr)">
 <div class="rv"><b>01</b><h4>診る（無償）</h4><p>まず現状を診断し、結果を数字と言葉でお返しします。売り込みは、その後です。</p></div>
 <div class="rv"><b>02</b><h4>決める</h4><p>「どうなりたいか」から逆算して、必要な手段だけをご提案します。</p></div>
-<div class="rv"><b>03</b><h4>やり切る</h4><p>導入して終わりにしません。「実行支援」と「現場関与」で、成果が出るまで伴走します。</p></div></div></div></section>
+<div class="rv"><b>03</b><h4>やり切る</h4><p>導入して終わりにしません。「実行支援」と「現場関与」で、成果が出るまで伴走します。</p></div></div>
+${ofStrip([[3, 'ご相談をうかがう打合せ', '60% 35%'], [5, '資料を見ながらの確認', '58% 40%'], [9, '電話での対応', '62% 45%']], 'cap on-dark')}</div></section>
 
 <section id="means"><div class="wrap">
 ${sh('Means', 'コトを支える、モノ・サービス一覧')}
@@ -719,10 +724,10 @@ page('news.html', 'お知らせ', 'お知らせ・プレスリリース・メデ
 
 // 募集中の職種（採用情報とトップで共用）
 const JOBS = [
-  ['dealer', '内勤営業（ディーラー営業）', '全国のOA機器販売店へ、消耗品やSHARP製品、IT商材を提案する内勤の法人営業です。', ['正社員', '未経験歓迎'], 'biz-bp-1200.jpg'],
-  ['consulting', 'オフィスコンサルティング', '仕事内容・待遇は、採用サイトの募集要項でご覧いただけます。', ['募集中'], 'biz-am-1200.jpg'],
-  ['ai', 'AI開発', '仕事内容・待遇は、採用サイトの募集要項でご覧いただけます。', ['募集中'], 'biz-it-1200.jpg'],
-  ['support', 'セールスサポート', '受注・発注、見積書の作成、営業アシスタントで営業チームを支える仕事です。', ['募集中'], 'team-1200.jpg'],
+  ['dealer', '内勤営業（ディーラー営業）', '全国のOA機器販売店へ、消耗品やSHARP製品、IT商材を提案する内勤の法人営業です。', ['正社員', '未経験歓迎'], 'office-2026/office-2-800.webp'],
+  ['consulting', 'オフィスコンサルティング', '仕事内容・待遇は、採用サイトの募集要項でご覧いただけます。', ['募集中'], 'office-2026/office-3-800.webp'],
+  ['ai', 'AI開発', '仕事内容・待遇は、採用サイトの募集要項でご覧いただけます。', ['募集中'], 'office-2026/office-1-800.webp'],
+  ['support', 'セールスサポート', '受注・発注、見積書の作成、営業アシスタントで営業チームを支える仕事です。', ['募集中'], 'office-2026/office-9-800.webp'],
 ];
 page('recruit.html','採用情報｜山梨・甲府で働く', 'メディアブレインの採用情報。「ズバ抜けて働きがいのある職場」で、1000社1000人の志の創出に一緒に挑戦しませんか。', phero('Recruit', '採用情報', 'ズバ抜けて働きがいのある職場で、一緒に挑戦しませんか。') + `
 <section><div class="wrap">${sh('Why MB', 'メディアブレインで働く魅力')}
@@ -732,6 +737,8 @@ page('recruit.html','採用情報｜山梨・甲府で働く', 'メディアブ�
   ['未経験から始められる', '各種研修と資格取得の補助があり、営業が初めての方も先輩から学びながら成長できます。'],
   ['健康優良法人 2025', '社員が長く元気に働けるよう、健康づくりに取り組んでいます。インフルエンザワクチン接種の補助もあります。'],
 ].map(([h, p]) => `<div class="rv"><h3 style="font-size:17px;font-weight:900;margin:0 0 8px;border-top:3px solid var(--red);padding-top:14px">${h}</h3><p style="font-size:14px;line-height:1.9;color:var(--mute)">${p}</p></div>`).join('')}</div></div></section>
+<section style="padding-top:0"><div class="wrap">${sh('Workplace', '職場の雰囲気')}
+${ofStrip([[4, 'デスクで話す社員', '50% 40%'], [10, 'ミーティングスペースでの打合せ', '60% 40%'], [7, '席での打合せ', '40% 40%'], [8, 'オフィスでの一コマ', '45% 35%']], 'cap')}</div></section>
 <section class="soft" id="jobs"><div class="wrap">${sh('Open Positions', '募集中の職種', RU('list'))}
 <div class="grid4">${JOBS.map(([k, h, p, chips, img]) => `<a href="${RU(k)}" class="card rv"><div class="im"><img src="${A(img)}" alt="${h}" loading="lazy"></div><h3>${h}</h3><p>${p}</p><div class="chips">${chips.map((c) => `<span>${c}</span>`).join('')}</div></a>`).join('')}</div>
 <div class="gp-cta" style="margin-top:40px"><a class="btn" href="${RU('entry')}">気軽にエントリー →</a><a class="btn line" href="${RU('list')}">採用サイトで詳しく見る</a></div>
@@ -815,7 +822,7 @@ page('e1000.html', 'ENTREPRENEURSHIP 1000', '1000社。1000人のアントレプ
 <div class="txt">${ln('誰かがつくったルールの中で、誰かが決めた正解に従いながら、文句を言い、諦め、流されていく人生じゃなくていい。')}
 ${ln('「この街をこうしたい」「こんな未来を残したい」そう思った人間が、自分の意思で立ち上がり、自分の手で現実を変えていく。')}</div></div></section>
 
-<section class="ch ph" style="--bg:url(assets/c-tokyo.jpg)"><div class="wrap">
+<section class="ch ph grp" style="--bg:url(assets/office-2026/office-11-1600.webp);--bg-sp:url(assets/office-2026/office-11-800.webp)"><div class="wrap">
 <div class="no rv">02 ／ 当事者</div>
 <h2 class="rv">行政に期待する前に、<br>自分たちが、<em>この街の当事者</em>になる。</h2>
 <p class="rv">それが、私たちの考えるまちづくりだ。私たちは、行政に不平不満を言う側には立たない。「誰かがやるだろう」ではなく、自分たちが、この街の当事者になる。</p></div></section>
@@ -879,7 +886,7 @@ page('index.html', '山梨のOA機器・ICT総合商社（甲府市）', '山梨
 <script>(()=>{const h=document.querySelector('.hero1');if(!h||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let p=0;try{p=sessionStorage.getItem('mb-splash')}catch(e){}const d=document.getElementById('splash')&&!p?2700:150;h.classList.add('pre');h.dataset.hold=d+11200;setTimeout(()=>h.classList.add('play'),d);addEventListener('pageshow',e=>{if(e.persisted){h.classList.remove('play');void h.offsetWidth;h.classList.add('play')}})})()</script>
 <a class="slide gp-s" href="service.html#k-sales" data-label="GROWTH PLUS+ ― 営業にAIを実装する仕組みで、企業の成長発展と社員のしあわせが両立する社会を実現する"><div class="wrap gp-in"><div class="gp-in-t"><img class="gl" src="${A('gp-logo-horizontal.png')}" alt="GROWTH PLUS+ AI MANAGEMENT PARTNER"><span class="gp-pill">「日本でいちばん大切にしたい会社」がつくった。</span><b class="t">営業にAIを実装する仕組みで<br>企業の成長発展と社員の<em>しあわせ</em>が<br>両立する社会を実現する</b><span class="en">GROW PEOPLE. GROW BUSINESS.</span><span class="go">サービスの詳細はこちら →</span></div><img class="ph" src="${A('gp-photo-hero.png')}" alt=""></div></a>
 <a class="slide bk-s" href="book.html" data-label="『「人生」も「会社」も一度ぜんぶ失ったからズバ抜けて働きがいのある職場を作ってみた』絶賛発売中"><div class="bk-l"><small>ダイヤモンド社刊　著：黒田 啓彰（メディアブレイン代表）</small><b>「人生」も「会社」も<br>一度ぜんぶ失ったから<br><span>ズバ抜けて</span>働きがいのある<br>職場を作ってみた</b><p>信頼度マイナス200%からのリスタート。<br>どん底を経験したからこそ語れる、本物の職場改革。</p></div><div class="bk-r"><em>絶賛発売中！</em><img src="${A('book-cover.webp')}" alt="書籍の表紙" width="640" height="925"><span class="go">詳細はこちら →</span></div></a>
-<a class="slide dark" href="company.html" data-label="仲間と共に、同じ方向へ。"><img src="${A('team-1200.jpg')}" alt="仲間と共に、同じ方向へ"><div class="cap"><span>OUR TEAM</span><b>仲間と共に、同じ方向へ。</b></div></a>
+<a class="slide dark" href="company.html" data-label="仲間と共に、同じ方向へ。">${ofi(4, 'オフィスで笑顔で話す社員', '50% 40%', '100vw', false)}<div class="cap"><span>OUR TEAM</span><b>仲間と共に、同じ方向へ。</b></div></a>
 </div></div>
 <div class="ctrl"><div class="wrap"><div class="dots"><button aria-label="1"><i></i></button><button aria-label="2"><i></i></button><button aria-label="3"><i></i></button><button aria-label="4"><i></i></button></div>
 <div class="arrows"><button class="prev" aria-label="前へ">←</button><button class="next" aria-label="次へ">→</button></div>
@@ -899,12 +906,14 @@ ${storyMark('@media', 0, 'OUR MEDIA', '')}
 <img class="tband-i rv" src="${A('bv-illustrat_vision.webp')}" alt="" loading="lazy"></div>
 <div class="wrap"><nav class="tband-nav" aria-label="主なページ">${[['business.html', 'BUSINESS', '事業案内'], ['service.html', 'SERVICE', 'サービス'], ['works.html', 'CASE STUDY', '導入実績'], ['recruit.html', 'RECRUIT', '採用情報'], ['contact.html', 'CONTACT', 'お問い合わせ']].map(([h, en, ja]) => `<a class="rv" href="${h}"><b>${en}</b><small>${ja}</small></a>`).join('')}</nav></div></section>
 
+<section class="ofp"><div class="wrap">${sh('People', 'はたらく人', 'recruit.html')}
+${ofStrip([[2, '', '84% 40%'], [9, '', '62% 45%'], [6, '', '54% 40%'], [1, '', '55% 55%'], [5, '', '58% 40%']])}</div></section>
 <section class="soft"><div class="wrap">
 ${sh('Pick up', '注目のコンテンツ')}
 <div class="pick">
 <a class="pcard hotc rv" href="e1000.html"><div class="hn" aria-hidden="true">1000</div><div class="tx"><small>ENTREPRENEURSHIP 1000</small><b>1000社。1000人のアントレプレナー。<br>私たちが本気でやろうとしていること。</b></div></a>
 <div class="pcol"><a class="pcard gpc rv" href="service.html#k-sales"><img class="gl" src="${A('gp-logo-horizontal.png')}" alt="GROWTH PLUS+"><div class="tx"><small>NEW SERVICE</small><b>営業にAIを実装する。<br><span>社員の幸せと営業成果を、両立させる。</span></b></div></a>
-<a class="pcard rv" href="book.html"><img src="${A('team-1200.jpg')}" alt=""><div class="tx"><small>BOOK</small><b>「人生」も「会社」も一度ぜんぶ失ったからズバ抜けて働きがいのある職場を作ってみた</b></div></a></div>
+<a class="pcard rv" href="book.html">${ofi(10, '', '60% 40%')}<div class="tx"><small>BOOK</small><b>「人生」も「会社」も一度ぜんぶ失ったからズバ抜けて働きがいのある職場を作ってみた</b></div></a></div>
 </div></div></section>
 
 <section class="mf"><div class="wrap"><div class="mf-grid">
@@ -948,7 +957,7 @@ ${sh('Service', 'お客様のコトから選ぶ', 'service.html')}
 <p class="rv">OA機器・ICT・ホームページ・採用まで。まずはお気軽にご相談ください。</p>
 <ul class="gate-l">${['sales', 'web', 'energy', 'office'].map((k) => `<li class="rv"><a href="contact.html?kind=${CTA[k][1]}&amp;topic=${k}">${CTA[k][0]}<em aria-hidden="true">→</em></a></li>`).join('')}</ul>
 <div class="gate-b rv"><a class="btn white" href="contact.html">お問い合わせはこちら →</a><a class="tel" href="tel:${TEL}">TEL ${TEL}</a></div></div></div>
-<div class="gate-r"><img src="${A('team-1200.jpg')}" alt="" loading="lazy">
+<div class="gate-r">${ofi(8, '', '12% 30%')}
 <div class="gate-in"><small class="rv">RECRUIT ／ 採用情報</small><h2 class="rv">ズバ抜けて働きがいのある職場で、<br>一緒に挑戦しませんか。</h2>
 <ul class="gate-l">${JOBS.map(([k, h]) => `<li class="rv"><a href="${RU(k)}">${h}<em aria-hidden="true">→</em></a></li>`).join('')}</ul>
 <div class="gate-b rv"><a class="btn white" href="${RU('entry')}">気軽にエントリー →</a><a class="btn line-w" href="recruit.html">採用情報を見る</a></div></div></div></section>`, { splashOn: true, noCta: true });
@@ -1098,7 +1107,12 @@ ${nextMark(`blog/${p.slug}.html`)}
   const ST2_SIL = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#e6e1dc"/><circle cx="24" cy="19" r="8" fill="#fff"/><path d="M8 42c2-10 9-14 16-14s14 4 16 14a24 24 0 0 1-32 0z" fill="#fff"/></svg>';
   const ST2_SIL_MB = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" fill="#fff" stroke="#DB1D16" stroke-width="3"/><circle cx="24" cy="19" r="8" fill="#DB1D16"/><path d="M9 41c2-9 8-13 15-13s13 4 15 13a22 22 0 0 1-30 0z" fill="#DB1D16"/></svg>';
   const ST2_MB = 'メディアブレインの担当';
-  const st2Say = ([who, t, side]) => `<div class="st2-say${side === 'mb' ? ' st2-mb' : ''}"><span class="st2-av">${side === 'mb' ? ST2_SIL_MB : ST2_SIL}</span><div class="st2-bub"><i>${esc(side === 'mb' ? ST2_MB : who)}</i><p>「${esc(t)}」</p></div></div>`;
+  // 2026-10-14 方針変更（黒田さん）: メディアブレイン側（担当の吹き出しの顔・WHY・CONTACT の写真）は社内の写真を使う。[WHY の写真, 吹き出しの顔, CONTACT の写真] を課題ごとに順に回す（同じページで同じ写真を重ねない）
+  const ST2_OF = [[3, 9, 2], [6, 5, 9], [7, 8, 1], [5, 6, 2], [10, 7, 9], [4, 6, 1]];
+  const ST2_OF_ALT = { 1: 'キーボードで入力するメディアブレインの社員', 2: 'パソコンで作業するメディアブレインの社員', 3: '打合せで話を聞くメディアブレインの社員', 4: 'デスクで話すメディアブレインの社員', 5: '資料を見ながら話すメディアブレインの社員', 6: '打合せで話すメディアブレインの社員', 7: '席で打合せをするメディアブレインの社員', 9: '電話で対応するメディアブレインの社員', 10: 'ミーティングスペースで話すメディアブレインの社員' };
+  const ST2_OF_POS = { 1: '50% 55%', 2: '80% 40%', 3: '55% 35%', 4: '50% 40%', 5: '58% 40%', 6: '50% 35%', 7: '40% 40%', 9: '62% 45%', 10: '60% 40%' };
+  const st2Of = (s) => ST2_OF[Math.max(0, solutions.indexOf(s)) % ST2_OF.length];
+  const st2Say = ([who, t, side], av) => `<div class="st2-say${side === 'mb' ? ' st2-mb' : ''}"><span class="st2-av">${side === 'mb' ? (av ? `<img src="assets/office-2026/office-av-${av}.webp" alt="" width="240" height="240">` : ST2_SIL_MB) : ST2_SIL}</span><div class="st2-bub"><i>${esc(side === 'mb' ? ST2_MB : who)}</i><p>「${esc(t)}」</p></div></div>`;
   const st2Fig = (c) => {
     const ph = c.photo || (c.img ? { src: c.img, alt: '' } : null);
     if (ph) return `<figure class="st2-im"><img src="${A(ph.src)}" alt="${esc(ph.alt || '')}" loading="lazy"${ph.pos ? ` style="object-position:${esc(ph.pos)}"` : ''}></figure>`;
@@ -1108,8 +1122,8 @@ ${nextMark(`blog/${p.slug}.html`)}
   const st2Html = (s) => `<section class="st2" aria-label="よくあるケース"><div class="wrap">
 <div class="st2-top rv"><div class="en-l">STORY</div><h2>ある会社の、よくあるケース</h2><p class="st2-note">${esc(s.story.note)}</p>
 <ol class="st2-toc">${s.story.chapters.map((c, j) => `<li><a href="solutions/${s.slug}.html#st2-${j + 1}"><b>${String(j + 1).padStart(2, '0')}</b>${esc(c.h)}</a></li>`).join('')}</ol></div>
-${s.story.chapters.map((c, j) => { const isMb = c.say && c.say[2] === 'mb'; const fig = st2Fig(c); return `<article class="st2-ch rv${fig ? ' st2-has-im' : ''}${fig && j % 2 ? ' st2-rev' : ''}" id="st2-${j + 1}"><div class="st2-hd"><b>${String(j + 1).padStart(2, '0')}</b><span>${esc(c.en)}</span><h3>${esc(c.h)}</h3></div>
-<div class="st2-bd"><div class="st2-tx">${c.p.map((t) => `<p>${esc(t)}</p>`).join('')}${c.list ? `<ul class="st2-list">${c.list.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${c.steps ? `<ol class="st2-steps">${c.steps.map(([b, t, l], k) => `<li><small>STEP ${k + 1}</small><b>${esc(b)}</b><span>${esc(t)}</span>${l ? `<a href="${esc(l[0])}">${esc(l[1])} →</a>` : ''}</li>`).join('')}</ol>` : ''}${c.say ? st2Say(c.say) : ''}${c.cta ? `<div class="st2-cta"><a class="btn" href="contact.html?kind=${s.kind}&amp;topic=${s.topic}">${s.ctaLabel ? esc(s.ctaLabel) : esc(s.first) + "を申し込む"} →</a><a class="btn line" href="contact.html?kind=consult&amp;topic=${s.topic}">まずは相談する</a></div>` : ''}</div>
+${s.story.chapters.map((c0, j) => { const o = st2Of(s), on = c0.en === 'WHY' ? o[0] : c0.en === 'CONTACT' && c0.img === 'office1f.jpg' ? o[2] : 0; const c = on ? { ...c0, photo: { src: `office-2026/office-${on}-800.webp`, alt: ST2_OF_ALT[on], pos: ST2_OF_POS[on] } } : c0; const isMb = c.say && c.say[2] === 'mb'; const fig = st2Fig(c); return `<article class="st2-ch rv${fig ? ' st2-has-im' : ''}${fig && j % 2 ? ' st2-rev' : ''}" id="st2-${j + 1}"><div class="st2-hd"><b>${String(j + 1).padStart(2, '0')}</b><span>${esc(c.en)}</span><h3>${esc(c.h)}</h3></div>
+<div class="st2-bd"><div class="st2-tx">${c.p.map((t) => `<p>${esc(t)}</p>`).join('')}${c.list ? `<ul class="st2-list">${c.list.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${c.steps ? `<ol class="st2-steps">${c.steps.map(([b, t, l], k) => `<li><small>STEP ${k + 1}</small><b>${esc(b)}</b><span>${esc(t)}</span>${l ? `<a href="${esc(l[0])}">${esc(l[1])} →</a>` : ''}</li>`).join('')}</ol>` : ''}${c.say ? st2Say(c.say, st2Of(s)[1]) : ''}${c.cta ? `<div class="st2-cta"><a class="btn" href="contact.html?kind=${s.kind}&amp;topic=${s.topic}">${s.ctaLabel ? esc(s.ctaLabel) : esc(s.first) + "を申し込む"} →</a><a class="btn line" href="contact.html?kind=consult&amp;topic=${s.topic}">まずは相談する</a></div>` : ''}</div>
 ${fig}</div>
 ${c.ba ? `<div class="st2-ba"><div class="st2-b"><small>BEFORE</small><ul>${c.ba.before.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div><div class="st2-arw" aria-hidden="true"></div><div class="st2-a"><small>AFTER</small><ul>${c.ba.after.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div></div>` : ''}</article>`; }).join('\n')}
 <p class="st2-next rv">ここからは、この課題の要点と解決の進め方をまとめています。</p></div></section>`;
@@ -1423,8 +1437,10 @@ ${same.length ? sec('MORE', `ほかの「${esc(a.cat)}」の記事`, `<div class
     const beltPh = (src) => { const d = imgDim(src); if (!d[0]) return null; const r = Math.min(1.6, Math.max(0.8, d[0] / d[1])); const w = Math.round(BH * r); return Math.max(w / d[0], BH / d[1]) <= 1.25 ? { src, r: r.toFixed(3) } : null; };
     const big = (src) => { const d = imgDim(src); return d[0] >= 300 && d[1] >= 240; };
     const latestCr = issueCrops(latest.id).filter(big);
-    const fvPh = [latestCr[0], latestCr[1]].filter(Boolean);
-    const beltAll = heroPh.filter((s) => !fvPh.includes(s)).map(beltPh).filter(Boolean).slice(0, 32);
+    const fvPh = [latestCr[0], OF(4, 800)].filter(Boolean); // 2枚目は社内の写真（2026-10-14）
+    // 帯: 社内報の切り抜き3枚ごとに社内の写真（assets/office-2026/）を1枚混ぜる（2026-10-14 黒田さん）
+    const ofBelt = [2, 9, 6, 10, 8, 3, 7, 5, 1].map((n) => beltPh(OF(n, 800))).filter(Boolean);
+    const beltAll = heroPh.filter((s) => !fvPh.includes(s)).map(beltPh).filter(Boolean).slice(0, 27).flatMap((p, i) => (i % 3 === 2 && ofBelt[(i - 2) / 3] ? [p, ofBelt[(i - 2) / 3]] : [p]));
     const beltA = beltAll.filter((_, i) => i % 2 === 0), beltB = beltAll.filter((_, i) => i % 2 === 1).reverse();
     const belt = (list, cls) => `<div class="ms-belt ${cls}" aria-hidden="true"><div>${[0, 1].map((r) => list.map((p, i) => `<span style="--r:${p.r}"><img src="${p.src}" alt=""${r || i > 9 ? ' loading="lazy"' : ''}></span>`).join('')).join('')}</div></div>`;
     const cvD = imgDim(cimg(latest.id));
