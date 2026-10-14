@@ -24,7 +24,7 @@ const NAV = [
   ['vision.html', 'ビジョン', [['vision.html#philosophy', '経営理念'], ['vision.html#kokoroe', 'メディアブレインの心得'], ['vision.html#brand', 'ブランドビジョン'], ['company.html', '会社概要'], ['jindo.html', '人道（代表のブログ）']]],
   ['business.html', '事業案内', [['business-bp.html', 'ビジネスパートナー（OA卸）'], ['business-am.html', 'エリアマーケティング（直販）'], ['business-it.html', 'デジタルソリューション（ICT）'], ['business-food.html', '飲食事業部'], ['partner.html', 'ご販売店様へ（お取引のご案内）']]],
   ['group.html', 'MBグループ', [['group.html#mediabrain', 'メディアブレイン'], ['group.html#sanshido', '山紫堂'], ['group.html#medicos', 'メディコス'], ['group.html#okuda', '奥田商会'], ['group.html#oakfield', 'オークフィールド'], ['group.html#taskraiz', 'タスクライズ'], ['group.html#agriyell', 'メディアブレインアグリエール'], ['group.html#senyo', 'センヨフーズ'], ['group.html#academy', 'メディアブレインユナイテッドアカデミー']]],
-  ['service.html', 'サービス', [['solutions.html', '課題から探す（課題解決）'], ['products.html', '取扱商品一覧'], ['branding.html', 'ブランディング（インナー・アウター）'], ['newsletter-service.html', '社内報制作'], ['consulting.html', '代表によるコンサルティング'], ['service.html#k-sales', 'GROWTH PLUS+（営業にAIを）'], ['service.html#k-energy', '節電・アイグリーズ'], ['web.html', '売れるHP（ホームページ制作）'], ['service.html#k-people', 'カスハラ対策'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-ict', 'ICT・セキュリティ'], ['service.html#k-place', '場づくり']]],
+  ['service.html', 'サービス', [['sites/concierge/index.html', 'MBコンシェル（HP・Web制作）'], ['sites/kintone/index.html', 'kintone 導入支援'], ['sites/pcs/index.html', 'COMMUNIA（人財育成）'], ['sites/growth-lab/index.html', 'Growth Lab（お店のデジタル支援）'], ['solutions.html', '課題から探す（課題解決）'], ['products.html', '取扱商品一覧'], ['branding.html', 'ブランディング（インナー・アウター）'], ['newsletter-service.html', '社内報制作'], ['consulting.html', '代表によるコンサルティング'], ['service.html#k-sales', 'GROWTH PLUS+（営業にAIを）'], ['service.html#k-energy', '節電・アイグリーズ'], ['web.html', '売れるHP（ホームページ制作）'], ['service.html#k-people', 'カスハラ対策'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-ict', 'ICT・セキュリティ'], ['service.html#k-place', '場づくり']]],
   ['works.html', '導入実績', []],
   ['news.html', 'お知らせ', [['news.html', 'お知らせ'], ['story/index.html', 'MB STORY（社内報）'], ['blog.html', 'ブログ']]],
   ['jindo.html', '人道', []],
@@ -379,6 +379,7 @@ ${biz.map(([en, ja, p, h, img], i) => `<section${i % 2 ? '' : ' class="soft"'} i
 const BZ = (f) => { if (f.startsWith('office-2026/')) return A(f); if (!f.includes('/') && !existsSync(join(OUT, 'assets/business', f))) return A(f); const r = f.replace(/\.[a-z0-9]+$/i, '-1200.jpg'); return `assets/business/${existsSync(join(OUT, 'assets/business', r)) ? r : f}`; };
 const todoBox = (items) => (items.length ? `<section class="soft"><div class="wrap"><div class="todo rv"><h3>【要確認】公開前に確認が必要な点</h3><ul>${items.map((t) => `<li>${t}</li>`).join('')}</ul><p>この枠は確認用です（公開前に外します）。</p></div></div></section>` : '');
 // 専門サイト（ICT系）。事業案内（ICT）とトップで共用
+const SPEC_IMG = {"sites/concierge/index.html":"sites/concierge/chara/12-800.webp","sites/kintone/index.html":"assets/office-2026/office-1-800.webp","sites/pcs/index.html":"sites/pcs/img/trainer-a.webp","sites/growth-lab/index.html":"assets/business/food-marimo-1200.jpg","sites/senyo/index.html":"assets/business/food-hero-1200.jpg","sites/marimo/index.html":"assets/business/food-marimo-3-1200.jpg","sites/book/index.html":"assets/book-cover.webp"}; // トップの専門サイト欄の写真
 const SPEC_SITES = [['sites/concierge/index.html', 'MBコンシェル', 'ホームページ制作・ネットショップ構築・システム構築・Webマーケティングのご相談'], ['sites/kintone/index.html', 'kintone 導入支援', '専門家と一緒に進める「支援型導入」で、はじめてでも安心'], ['sites/pcs/index.html', 'COMMUNIA', '人と組織の可能性をひらく人財育成プロジェクト'], ['sites/growth-lab/index.html', 'Growth Lab', '山梨のお店を、デジタルで育てる']];
 const bizPages = [
   { id: 'bp', file: 'business-bp.html', en: 'Business Partner', short: 'ビジネスパートナー', ja: 'OA機器卸売販売事業<br>（ビジネスパートナー）', title: 'ビジネスパートナー｜OA機器・サプライ品の卸売', desc: '全国のOAディーラー様・販売店様向けのOA機器・オフィスサプライ品の卸売。独自の受発注・販売管理システムと、山梨県南アルプス市の自社物流センターから全国へ発送します。',
@@ -943,6 +944,8 @@ ${sh('News', 'お知らせ', 'news.html')}
 <div class="tabs rv">${['ALL', 'お知らせ', 'プレスリリース', 'メディア掲載'].map((t, i) => `<button data-f="${t}"${i ? '' : ' class="on"'}>${t}</button>`).join('')}</div>
 <div class="ncards feat">${newsList.slice(0, 9).map(ncard).join('')}</div></div></section>
 ${storyMark('@media', 0, 'OUR MEDIA', '')}
+<section class="spx"><div class="wrap">${sh('Specialty Sites', '専門サイト')}
+<div class="spx-g">${[...SPEC_SITES, ['sites/senyo/index.html', '肉処 千与', '大切な人と過ごす、特別なひととき'], ['sites/marimo/index.html', 'marimo café &amp; dining', 'あなたにとって、ちょうどいい居心地を'], ['sites/book/index.html', 'BOOK', '代表・黒田啓彰の著書']].map(([h, t, p], i) => `<a href="${h}" class="spx-c rv"><span class="spx-im"><img src="${SPEC_IMG[h] || ''}" alt="" loading="lazy"></span><span class="spx-tx"><i>${String(i + 1).padStart(2, '0')}</i><b>${t}</b><span>${p}</span><em>サイトを見る →</em></span></a>`).join('')}</div></div></section>
 
 <section class="tband"><div class="tband-mq" aria-hidden="true"><div>${'<span>GRIT FOR THE CUSTOMER</span><span>あなたとつくる、いまとミライ</span>'.repeat(4)}</div></div>
 <div class="wrap tband-g"><div class="tband-t"><small class="rv">BRAND VISION</small>
@@ -976,9 +979,7 @@ ${tiles}</div></section>
 
 ${vtrioSec}
 
-<section><div class="wrap">
-${sh('Specialty Sites', '専門サイト')}
-<div class="sites">${[...SPEC_SITES, ['sites/senyo/index.html', '肉処 千与', '大切な人と過ごす、特別なひととき'], ['sites/marimo/index.html', 'marimo café &amp; dining', 'あなたにとって、ちょうどいい居心地を'], ['sites/book/index.html', 'BOOK', '「人生」も「会社」も一度ぜんぶ失ったからズバ抜けて働きがいのある職場を作ってみた']].map(([h, t, p], i) => `<a href="${h}" class="site rv"><i>${String(i + 1).padStart(2, '0')}</i><b>${t}</b><span>${p}</span><em aria-hidden="true">→</em></a>`).join('')}</div></div></section>
+
 
 <section class="soft"><div class="wrap">
 ${sh('Case Study', 'コトの実績（導入実績）', 'works.html')}
