@@ -23,7 +23,7 @@ const NAV = [
   ['e1000.html', 'ENTRE 1000', []],
   ['vision.html', 'ビジョン', [['vision.html#philosophy', '経営理念'], ['vision.html#kokoroe', 'メディアブレインの心得'], ['vision.html#brand', 'ブランドビジョン'], ['company.html', '会社概要'], ['jindo.html', '人道（代表のブログ）']]],
   ['business.html', '事業案内', [['business-bp.html', 'ビジネスパートナー（OA卸）'], ['business-am.html', 'エリアマーケティング（直販）'], ['business-it.html', 'デジタルソリューション（ICT）'], ['business-food.html', '飲食事業部'], ['partner.html', 'ご販売店様へ（お取引のご案内）']]],
-  ['group.html', 'MBグループ', [['group.html#sanshido', '山紫堂'], ['group.html#medicos', 'メディコス'], ['group.html#okuda', '奥田商会'], ['group.html#agriyell', 'メディアブレインアグリエール'], ['group.html#taskraiz', 'タスクライズ']]],
+  ['group.html', 'MBグループ', [['group.html#mediabrain', 'メディアブレイン'], ['group.html#sanshido', '山紫堂'], ['group.html#medicos', 'メディコス'], ['group.html#okuda', '奥田商会'], ['group.html#oakfield', 'オークフィールド'], ['group.html#taskraiz', 'タスクライズ'], ['group.html#agriyell', 'メディアブレインアグリエール'], ['group.html#senyo', 'センヨフーズ'], ['group.html#academy', 'メディアブレインユナイテッドアカデミー']]],
   ['service.html', 'サービス', [['solutions.html', '課題から探す（課題解決）'], ['products.html', '取扱商品一覧'], ['branding.html', 'ブランディング（インナー・アウター）'], ['newsletter-service.html', '社内報制作'], ['consulting.html', '代表によるコンサルティング'], ['service.html#k-sales', 'GROWTH PLUS+（営業にAIを）'], ['service.html#k-energy', '節電・アイグリーズ'], ['web.html', '売れるHP（ホームページ制作）'], ['service.html#k-people', 'カスハラ対策'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-ict', 'ICT・セキュリティ'], ['service.html#k-place', '場づくり']]],
   ['works.html', '導入実績', []],
   ['news.html', 'お知らせ', [['news.html', 'お知らせ'], ['story/index.html', 'MB STORY（社内報）'], ['blog.html', 'ブログ']]],
@@ -329,10 +329,45 @@ page('vision.html', 'ビジョン｜経営理念・心得・ブランドビジ�
 <p class="sp-f rv">わたしたちの本気で感動を創り出し 幸せが、また次の幸せへ<br><b>それが MB Spirit！！！</b></p>
 </div></div></section>`);
 
+// ---------- MBグループのデータ（business.html・group.html・partner.html・company.html・NAV で共用） ----------
+// 法人9社。more は各社の公開サイトの事業内容を短くまとめたもの（出典: sanshido.net / mb-medicos.com / taskraiz.net / tokoton871.jp / erfolg-yamanashi.com、2026-10-14 閲覧）。数字・所在地・設立年は書かない
+const GROUP_COS = [
+  { id: 'mediabrain', name: '株式会社メディアブレイン', short: 'メディアブレイン', en: 'mediaBRAIN', href: 'business.html', link: '事業案内を見る', desc: 'OA機器卸・直販・ICT・Web・飲食', more: 'OA機器卸売（ビジネスパートナー）、エリアマーケティング（直販）、デジタルソリューション（ICT）、飲食事業部。モノを売る会社ではなく、お客様のコトを起こす会社として。', img: [OF(9, 800), '電話とパソコンで対応する社員'] },
+  { id: 'sanshido', name: '株式会社山紫堂', short: '山紫堂', en: 'SANSHIDO', href: 'https://sanshido.net/', desc: '小中学校の教材などで教育を支える', more: '進路対策テキスト、修学旅行向けの教材、夏休み用のワークなど、学校で使う教材を扱っています。' },
+  { id: 'medicos', name: '株式会社メディコス', short: 'メディコス', en: 'mediCos', href: 'https://mb-medicos.com/', desc: 'スポーツ施設・健康増進施設の運営', more: '忍者ナイン、ダンススクール、サッカークラブ・スクール、レンタルスタジオなどを通じて、家族みんなの健康づくりと学びを支えています。', img: [A('c-medicos.jpg'), 'メディコスの施設の外観'] },
+  { id: 'okuda', name: '株式会社奥田商会', short: '奥田商会', en: 'OKUDA SHOKAI', href: 'http://www.okuda-shokai.co.jp/', desc: '家電・パソコン・サプライ・オフィス用品などの総合商社' },
+  { id: 'oakfield', name: 'オークフィールド株式会社', short: 'オークフィールド', en: 'OAKFIELD', desc: '家電・パソコン・サプライ・オフィス用品などの販売' },
+  { id: 'taskraiz', name: '株式会社タスクライズ', short: 'タスクライズ', en: 'TASKRAIZ', href: 'https://taskraiz.net/', desc: '事業承継・事業再建の支援', more: '親族への承継、外部への引き継ぎ（M&amp;A）、社内からの登用、外部からの招へいなど、事業の引き継ぎと立て直しを支えます。' },
+  { id: 'agriyell', name: '合同会社メディアブレインアグリエール', short: 'メディアブレインアグリエール', en: 'AGRIYELL', href: 'https://mb-musubi.net/', desc: '山梨の果物の通販「やまなしだもの 結 musubi」', more: '山梨の魅力的な果物・農作物の栽培、卸売り。' },
+  { id: 'senyo', name: '合同会社センヨフーズ', short: 'センヨフーズ', en: 'SENYO FOODS', href: 'https://tokoton871.jp/', desc: '山梨県産の豚肉・ハム・惣菜の販売「とことん871」', more: '山梨県昭和町の精肉店「とことん871」の運営。富士ヶ嶺の豚肉や山中湖ハム・ソーセージ、惣菜・ギフトセットを扱っています。' },
+  { id: 'academy', name: '一般社団法人メディアブレインユナイテッドアカデミー', short: 'ユナイテッドアカデミー', en: 'UNITED ACADEMY', href: 'https://erfolg-yamanashi.com/', desc: '少年サッカークラブ・スクール「エアフォルク山梨」', more: '小学生のサッカークラブ。自ら考えて行動できる、自立した人への成長を大切にしています。' },
+];
+// 12事業: [名前, 説明, リンク, 分野, 運営会社id]
+const GROUP_BIZ = [
+  ['株式会社メディアブレイン', 'OA機器卸・直販・ICT・Web・飲食', 'company.html', 'oa', 'mediabrain'],
+  ['株式会社山紫堂', '小中学校の教材などで教育を支える', 'https://sanshido.net/', 'edu', 'sanshido'],
+  ['株式会社メディコス', 'スポーツ施設・健康増進施設の運営', 'https://mb-medicos.com/', 'sports', 'medicos'],
+  ['株式会社奥田商会', '家電・パソコン・サプライ・オフィス用品などの総合商社', 'http://www.okuda-shokai.co.jp/', 'oa', 'okuda'],
+  ['オークフィールド株式会社', '家電・パソコン・サプライ・オフィス用品などの販売', '', 'oa', 'oakfield'],
+  ['株式会社タスクライズ', '事業承継・事業再建の支援', 'https://taskraiz.net/', 'succession', 'taskraiz'],
+  ['合同会社メディアブレインアグリエール', '山梨の果物の通販「やまなしだもの 結 musubi」', 'https://mb-musubi.net/', 'agri', 'agriyell'],
+  ['合同会社センヨフーズ', '山梨県産の豚肉・ハム・惣菜の販売「とことん871」', 'https://tokoton871.jp/', 'agri', 'senyo'],
+  ['キッチンカー 肉処 千代', '肉料理メインのキッチンカー', 'business-food.html', 'food', 'mediabrain'],
+  ['肉処 千与', '山梨・昭和町の焼肉店', 'sites/senyo/index.html', 'food', 'mediabrain'],
+  ['marimo cafe &amp; dining', 'カフェ＆ダイニング', 'sites/marimo/index.html', 'food', 'mediabrain'],
+  ['一般社団法人メディアブレインユナイテッドアカデミー', '少年サッカークラブ・スクール「エアフォルク山梨」', 'https://erfolg-yamanashi.com/', 'sports', 'academy'],
+];
+// 分野: [id, 英字, 名前, 写真（任意）]
+const GROUP_FIELDS = [['oa', 'OA / ICT / Trading', 'OA・ICT・商社'], ['edu', 'Education', '教育'], ['sports', 'Sports &amp; Health', 'スポーツ・健康'], ['succession', 'Business Succession', '事業承継'], ['agri', 'Food &amp; Agriculture', '食・農'], ['food', 'Restaurants', '飲食', [['assets/business/food-kitchencar-1200.jpg', 'キッチンカー 肉処 千代'], ['assets/business/food-yakiniku-1200.jpg', '肉処 千与'], ['assets/business/food-marimo-1200.jpg', 'marimo cafe &amp; dining']]]];
+const extA = (h) => (/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : '');
+const bizLink = ([n, p, h]) => (h ? `<a href="${h}"${extA(h)} class="bz-link rv"><b>${n}</b><span>${p}</span><i>VIEW</i></a>` : `<div class="bz-link rv"><b>${n}</b>${p ? `<span>${p}</span>` : ''}</div>`);
+// 文字だけのグループ会社カード（partner.html）
+const grpCard = (c, i) => { const tag = c.href ? 'a' : 'div'; return `<${tag} class="grp-c rv"${c.href ? ` href="${c.href}"${extA(c.href)}` : ''}><i>${String(i + 1).padStart(2, '0')}</i><h3>${c.name}</h3><p>${c.desc}</p>${c.href ? `<span>${/^https?:/.test(c.href) ? c.href.replace(/^https?:\/\//, '').replace(/\/$/, '') + ' ↗' : c.link || 'VIEW →'}</span>` : ''}</${tag}>`; };
+
 page('business.html', '事業案内｜OA機器卸・ICT・飲食', 'グループ会社とメディアブレインの事業をあわせて12事業。主な事業として、OA機器卸売（ビジネスパートナー）、エリアマーケティング（直販）、デジタルソリューション（ICT）、飲食事業部。', phero('Business', '事業案内', 'モノを売る会社ではなく、お客様のコトを起こす会社として。グループ会社とメディアブレインの事業をあわせて12事業で、挑戦する人と地域を支えます。') + `
 <section><div class="wrap">${tiles}</div></section>
 <section class="soft" id="group"><div class="wrap">${sh('12 Businesses', 'グループ会社とメディアブレインの12事業')}
-<div class="grid4">${[['株式会社メディアブレイン', 'OA機器卸・直販・ICT・Web・飲食', 'company.html'], ['株式会社山紫堂', '小中学校の教材などで教育を支える', 'https://sanshido.net/'], ['株式会社メディコス', 'スポーツ施設・健康増進施設の運営', 'https://mb-medicos.com/'], ['株式会社奥田商会', '家電・パソコン・サプライ・オフィス用品などの総合商社', 'http://www.okuda-shokai.co.jp/'], ['オークフィールド株式会社', '家電・パソコン・サプライ・オフィス用品などの販売'], ['株式会社タスクライズ', '事業承継・事業再建の支援', 'https://taskraiz.net/'], ['合同会社メディアブレインアグリエール', '山梨の果物の通販「やまなしだもの 結 musubi」', 'https://mb-musubi.net/'], ['合同会社センヨフーズ', '山梨県産の豚肉・ハム・惣菜の販売「とことん871」', 'https://tokoton871.jp/'], ['キッチンカー 肉処 千代', '肉料理メインのキッチンカー', 'business-food.html'], ['肉処 千与', '山梨・昭和町の焼肉店', 'sites/senyo/index.html'], ['marimo cafe &amp; dining', 'カフェ＆ダイニング', 'sites/marimo/index.html'], ['一般社団法人メディアブレインユナイテッドアカデミー', '少年サッカークラブ・スクール「エアフォルク山梨」', 'https://erfolg-yamanashi.com/']].map(([n, p, h]) => (h ? `<a href="${h}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''} class="bz-link rv"><b>${n}</b><span>${p}</span><i>VIEW</i></a>` : `<div class="bz-link rv"><b>${n}</b>${p ? `<span>${p}</span>` : ''}</div>`)).join('')}</div></div></section>
+<div class="grid4">${GROUP_BIZ.map(bizLink).join('')}</div></div></section>
 ${biz.map(([en, ja, p, h, img], i) => `<section${i % 2 ? '' : ' class="soft"'} id="${['bp', 'am', 'it', 'food'][i]}"><div class="wrap split"><div class="im rv"><img src="${A(img)}" alt="${ja}" loading="lazy" style="aspect-ratio:1;max-height:520px"></div><div class="rv"><div class="en-l" style="font-family:var(--en);color:var(--red);font-weight:700;letter-spacing:.24em;font-size:12px">${en}</div><h2 style="font-size:clamp(24px,3vw,38px);font-weight:900;margin:8px 0 16px">${ja}</h2><p class="lead">${p}</p><a class="btn" style="margin-top:28px" href="${h}">${ja}を詳しく見る →</a></div></div></section>`).join('')}`);
 
 // ---------- 事業の詳細ページ（business-*.html） ----------
@@ -627,11 +662,7 @@ page('partner.html', 'ご販売店様へ｜お取引のご案内', '全国のOA�
 <section class="soft"><div class="wrap">${sh('Contact', 'ビジネスパートナーグループ 法人営業窓口')}
 <dl class="co rv"><dt>山梨本社</dt><dd>〒400-0046 山梨県甲府市下石田2-14-8</dd><dt>TEL / FAX</dt><dd>TEL <a href="tel:${TEL}">${TEL}</a>／FAX 055-268-2961</dd><dt>物流センター</dt><dd>山梨県南アルプス市</dd><dt>受付時間</dt><dd>月～金 9:30～18:00（土日祝日・年末年始・夏期休暇を除く）</dd></dl></div></section>
 ${(() => { const nw = newsList.filter((p) => /休業|休暇|遅延/.test(p.title)).slice(0, 4); return nw.length ? `<section><div class="wrap">${sh('Notice', '休業・納期のお知らせ', 'news.html')}<div class="ncards">${nw.map(ncard).join('')}</div></div></section>` : ''; })()}
-<section class="soft"><div class="wrap">${sh('Group', 'グループ会社', 'group.html')}<div class="grp-g"><a class="grp-c rv" href="https://sanshido.net/" target="_blank" rel="noopener"><i>01</i><h3>株式会社山紫堂</h3><p>小中学校の教材などで教育を支える</p><span>sanshido.net ↗</span></a>
-<a class="grp-c rv" href="https://mb-medicos.com/" target="_blank" rel="noopener"><i>02</i><h3>株式会社メディコス</h3><p>スポーツ施設・健康増進施設の運営</p><span>mb-medicos.com ↗</span></a>
-<a class="grp-c rv" href="http://www.okuda-shokai.co.jp/" target="_blank" rel="noopener"><i>03</i><h3>株式会社奥田商会</h3><p>家電・パソコン・サプライ・オフィス用品などの総合商社</p><span>www.okuda-shokai.co.jp ↗</span></a>
-<a class="grp-c rv" href="https://mb-musubi.net/" target="_blank" rel="noopener"><i>04</i><h3>合同会社メディアブレインアグリエール</h3><p>山梨の果物の通販「やまなしだもの 結 musubi」</p><span>mb-musubi.net ↗</span></a>
-<a class="grp-c rv" href="https://taskraiz.net/" target="_blank" rel="noopener"><i>05</i><h3>株式会社タスクライズ</h3><p>事業承継・事業再建の支援</p><span>taskraiz.net ↗</span></a>
+<section class="soft"><div class="wrap">${sh('Group', 'グループ会社', 'group.html')}<div class="grp-g">${GROUP_COS.map(grpCard).join('')}
 </div></div></section>`);
 
 // ---------- book (content from the book LP sites/book and news posts; on sale since 2026-05-12) ----------
@@ -700,15 +731,22 @@ ${bookNews.length ? `<section class="soft"><div class="wrap">${sh('News', '書�
 }
 
 // ---------- MBグループ（group.html） ----------
-page('group.html', 'MBグループ｜グループ会社', 'メディアブレインのグループ会社。山紫堂、メディコス、奥田商会、メディアブレインアグリエール、タスクライズ。グループ会社とメディアブレインの事業をあわせて12事業です。', phero('MB Group', 'MBグループ', 'グループ会社とメディアブレインの事業をあわせて12事業で、挑戦する人と地域を支えます。') + `
-<section><div class="wrap">${sh('Group Companies', 'グループ会社')}
-<div class="grp-g"><a id="sanshido" class="grp-c rv" href="https://sanshido.net/" target="_blank" rel="noopener"><i>01</i><h3>株式会社山紫堂</h3><p>小中学校の教材などで教育を支える</p><span>sanshido.net ↗</span></a>
-<a id="medicos" class="grp-c rv" href="https://mb-medicos.com/" target="_blank" rel="noopener"><i>02</i><h3>株式会社メディコス</h3><p>スポーツ施設・健康増進施設の運営</p><span>mb-medicos.com ↗</span></a>
-<a id="okuda" class="grp-c rv" href="http://www.okuda-shokai.co.jp/" target="_blank" rel="noopener"><i>03</i><h3>株式会社奥田商会</h3><p>家電・パソコン・サプライ・オフィス用品などの総合商社</p><span>www.okuda-shokai.co.jp ↗</span></a>
-<a id="agriyell" class="grp-c rv" href="https://mb-musubi.net/" target="_blank" rel="noopener"><i>04</i><h3>合同会社メディアブレインアグリエール</h3><p>山梨の果物の通販「やまなしだもの 結 musubi」</p><span>mb-musubi.net ↗</span></a>
-<a id="taskraiz" class="grp-c rv" href="https://taskraiz.net/" target="_blank" rel="noopener"><i>05</i><h3>株式会社タスクライズ</h3><p>事業承継・事業再建の支援</p><span>taskraiz.net ↗</span></a>
-</div>
-<p class="more-l"><a href="business.html#group">グループ会社とメディアブレインの12事業を見る →</a></p></div></section>`);
+{
+  const fieldOf = (id) => GROUP_FIELDS.find((f) => f[0] === GROUP_BIZ.find((z) => z[4] === id)[3]);
+  const coCard = (c, i) => { const brands = GROUP_BIZ.filter((z) => z[4] === c.id && z[0] !== c.name); const ext = /^https?:/.test(c.href || '');
+    return `<article id="${c.id}" class="grp-k rv"><div class="grp-k-im">${c.img ? `<img src="${c.img[0]}" alt="${c.img[1]}" loading="lazy">` : `<span>${c.en}</span>`}</div><div class="grp-k-tx"><div class="grp-k-m"><i>${String(i + 1).padStart(2, '0')}</i><small>${fieldOf(c.id)[2]}</small></div><h3>${c.name}</h3><p class="grp-k-d">${c.desc}</p>${c.more ? `<p>${c.more}</p>` : ''}${brands.length ? `<ul class="grp-k-b">${brands.map(([n, , h]) => `<li>${h ? `<a href="${h}"${extA(h)}>${n}</a>` : n}</li>`).join('')}</ul>` : ''}${c.href ? `<a class="grp-k-l" href="${c.href}"${extA(c.href)}>${ext ? c.href.replace(/^https?:\/\//, '').replace(/\/$/, '') + ' ↗' : (c.link || 'VIEW') + ' →'}</a>` : ''}</div></article>`; };
+  page('group.html', 'MBグループ｜グループ会社9社と12事業', 'メディアブレインのグループ会社9社。メディアブレイン、山紫堂、メディコス、奥田商会、オークフィールド、タスクライズ、メディアブレインアグリエール、センヨフーズ、メディアブレインユナイテッドアカデミー。グループ会社とメディアブレインの事業をあわせて12事業です。', `
+<section class="grp-fv"><div class="grp-fv-im">${ofi(11, 'メディアブレインの社員', '50% 35%', '100vw', false)}</div><div class="wrap"><div class="grp-fv-tx"><div class="crumb"><a href="index.html">HOME</a> / MBグループ</div><div class="en-l">MB GROUP</div><h1>MBグループ</h1><p>モノを売る会社ではなく、お客様のコトを起こす会社として。グループ会社とメディアブレインの事業をあわせて12事業で、挑戦する人と地域を支えます。</p></div></div></section>
+<section><div class="wrap grp-cc"><div class="rv"><div class="en-l">Concept</div><h2>モノを売る会社から、<br><em>コトを起こす会社</em>へ。</h2></div><div class="rv"><p class="lead">メディアブレインは「しあわせの好循環スパイラル」を理念に掲げ、OA機器・ICTの総合商社として、お客様や地域とともに歩んできました。グループ会社とメディアブレインの事業をあわせて12事業で、挑戦する人と地域を支えます。</p>
+<dl class="grp-n"><div><dt>グループ会社</dt><dd>${GROUP_COS.length}<small>社</small></dd></div><div><dt>事業</dt><dd>${GROUP_BIZ.length}<small>事業</small></dd></div><div><dt>分野</dt><dd>${GROUP_FIELDS.length}<small>分野</small></dd></div></dl>
+<ul class="grp-tags">${GROUP_FIELDS.map(([id, , ja]) => `<li><a href="#f-${id}">${ja}</a></li>`).join('')}</ul></div></div></section>
+<section class="soft" id="companies"><div class="wrap">${sh('Group Companies', 'グループ会社 9社')}
+<div class="grp-ks">${GROUP_COS.map(coCard).join('')}</div></div></section>
+<section id="fields"><div class="wrap">${sh('Fields', '分野ごとの事業（12事業）')}
+${GROUP_FIELDS.map(([id, en, ja, photos]) => `<div class="grp-f rv" id="f-${id}"><div class="grp-f-h"><small>${en}</small><h3>${ja}</h3></div><div class="grp-f-b">${photos ? `<div class="grp-f-ph">${photos.map(([f, alt]) => `<figure><img src="${f}" alt="${alt}" loading="lazy"><figcaption>${alt}</figcaption></figure>`).join('')}</div>` : ''}<div class="grp-f-l">${GROUP_BIZ.filter((z) => z[3] === id).map(bizLink).join('')}</div></div></div>`).join('')}</div></section>
+<section class="soft"><div class="wrap">${sh('mediaBRAIN', 'メディアブレインの事業', 'business.html')}${tiles}
+<p class="more-l"><a href="business.html">メディアブレインの事業案内を見る →</a></p></div></section>`);
+}
 
 page('company.html', '会社概要', '山梨県甲府市下石田に本社を置く株式会社メディアブレインの会社概要。代表者、創立2008年、事業内容、2025健康優良法人認定、グループ会社を掲載。', phero('Company', '会社概要', '') + vtrioSec + `
 <section><div class="wrap"><dl class="co rv">
@@ -720,7 +758,7 @@ page('company.html', '会社概要', '山梨県甲府市下石田に本社を置
 <dt>事業内容</dt><dd>OA機器卸売販売事業（BP）／OA機器・IT直販事業（AM）／ICTソリューション・デジタルサービス／飲食事業</dd>
 <dt>物流センター</dt><dd>山梨県南アルプス市</dd>
 <dt>認定</dt><dd>2025 健康優良法人</dd>
-<dt>グループ会社</dt><dd>株式会社山紫堂、株式会社メディコス、株式会社奥田商会、合同会社メディアブレインアグリエール、株式会社タスクライズ（<a href="group.html">MBグループ</a>）</dd></dl>
+<dt>グループ会社</dt><dd>${GROUP_COS.filter((c) => c.id !== 'mediabrain').map((c) => c.name).join('、')}（<a href="group.html">MBグループ</a>）</dd></dl>
 <div class="grid3" style="margin-top:56px"><div class="im rv"><img src="${A('office1f.jpg')}" alt="本社1F" loading="lazy" style="aspect-ratio:3/4;object-fit:cover;width:100%"></div><div class="im rv" style="grid-column:span 2"><img src="${A('team-1200.jpg')}" alt="" loading="lazy" style="aspect-ratio:16/10;object-fit:cover;width:100%"></div></div></div></section>`);
 
 page('news.html', 'お知らせ', 'お知らせ・プレスリリース・メディア掲載。', phero('News', 'お知らせ', '') + `
