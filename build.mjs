@@ -90,10 +90,13 @@ const head = (title, desc, css = '', cls = '', file = '', noindex = false) => `<
 
 const splash = `<div id="splash" aria-hidden="true"><div class="in"><img class="l" src="${A('logo.png')}" alt=""><div class="bar"><i></i></div><div class="tg">GRIT FOR THE CUSTOMER</div></div></div>`;
 
+// サイト内検索（assets/search.js・assets/search-index.json。検索語は外部に送らない。2026-10-14 黒田さん依頼）
+const HS_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const HS = `<form class="hs" role="search" action="search.html" method="get" autocomplete="off"><button class="hs-tg" type="button" aria-label="サイト内検索を開く" aria-expanded="false" aria-controls="hs-f">${HS_ICON}</button><div class="hs-f" id="hs-f"><label class="vh" for="hs-q">サイト内検索</label><span class="hs-i">${HS_ICON}</span><input id="hs-q" class="hs-q" type="search" name="q" placeholder="サイト内検索" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hs-list" enterkeyhint="search"><ul class="hs-list" id="hs-list" role="listbox" aria-label="検索候補" hidden></ul></div></form>`;
 const header = (cur) => `<header><div class="wrap bar">
 <a href="index.html" class="logo" aria-label="株式会社メディアブレイン"><img src="${A('logo.png')}" alt="mediaBRAIN Grit For The Customer"></a>
-<nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'works.html' && cur.startsWith('works/')) || (h === 'service.html' && /^(products[\/.]|solutions|inner-branding|branding|consulting)/.test(cur)) || (h === 'jindo.html' && cur.startsWith('jindo/')) ? ' class="on"' : ''}>${t}</a>${sub.length ? `<div class="sub">${sub.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>` : ''}</li>`).join('')}</ul></nav>
-<div class="hr"><a class="tel h" href="tel:${TEL}">${TEL}</a><a class="btn s line hd-rec" href="recruit.html">採用情報</a><a class="btn s" href="contact.html">お問い合わせ</a><button class="menu" id="menu" aria-label="メニュー" aria-controls="nav" aria-expanded="false">MENU</button></div></div></header><main>`;
+<nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'works.html' && cur.startsWith('works/')) || (h === 'service.html' && /^(products[\/.]|solutions|inner-branding|branding|consulting)/.test(cur)) || (h === 'jindo.html' && cur.startsWith('jindo/')) ? ' class="on"' : ''}>${t}</a>${sub.length ? `<div class="sub">${sub.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>` : ''}</li>`).join('')}</ul>${HS}</nav>
+<div class="hr"><a class="tel h" href="tel:${TEL}">${TEL}</a><a class="btn s" href="contact.html">お問い合わせ</a><button class="menu" id="menu" aria-label="メニュー" aria-controls="nav" aria-expanded="false">MENU</button></div></div></header><main>`;
 
 const cta = `<section class="cta-band"><div class="wrap">
 <small class="rv">CONTACT</small><h2 class="rv">その挑戦、一緒に楽しみましょう。</h2>
@@ -111,7 +114,7 @@ const footer = `</main><footer><div class="wrap">
 <div><h4>INFORMATION</h4><ul><li><a href="news.html">お知らせ</a></li><li><a href="story/index.html">MB STORY（社内報）</a></li><li><a href="starlight/index.html">MB STARLIGHT（読みもの）</a></li><li><a href="blog.html">ブログ</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="${PRIVACY}">個人情報の取扱いについて</a></li></ul></div></div>
 <div class="copy"><span>© Media Brain Inc. All rights reserved.</span><span>幸福の好循環スパイラル</span></div></div></footer>
 <nav class="dock" aria-label="お問い合わせ・採用"><a href="tel:${TEL}"><small>TEL</small>電話</a><a href="recruit.html"><small>RECRUIT</small>採用情報</a><a class="on" href="contact.html"><small>CONTACT</small>お問い合わせ</a></nav>
-<script src="app.js"></script></body></html>`;
+<script src="app.js"></script><script src="assets/search.js" defer></script></body></html>`;
 
 const phero = (en, ja, lead) => `<div class="phero" data-en="${en}"><div class="wrap">
 <div class="crumb"><a href="index.html">HOME</a> / ${ja}</div><div class="en-l">${en.toUpperCase()}</div><h1>${ja}</h1>${lead ? `<p class="lead" style="margin-top:16px">${lead}</p>` : ''}</div></div>`;
@@ -1821,6 +1824,15 @@ ${nrel(p)}
 <script type="application/ld+json">${ld}</script></div></section>`);
 });
 
+// ---------- search.html（サイト内検索の結果一覧。?q= を assets/search.js が読んで表示。noindex） ----------
+page('search.html', 'サイト内検索', '株式会社メディアブレインのサイト内検索。', phero('Search', 'サイト内検索', '') + `
+<section><div class="wrap sr" id="sr">
+<form class="sr-f" role="search" action="search.html" method="get" autocomplete="off"><label class="vh" for="sr-q">サイト内検索のキーワード</label><span class="hs-i">${HS_ICON}</span><input id="sr-q" type="search" name="q" placeholder="キーワードを入力（例: 複合機、採用、kintone）" enterkeyhint="search"><button class="btn s" type="submit">検索</button></form>
+<p class="sr-n" id="sr-n" role="status" aria-live="polite"></p>
+<ol class="sr-list" id="sr-list"></ol>
+<noscript><p>検索には JavaScript を有効にしてください。</p></noscript>
+</div></section>`, { noCta: true, noindex: true });
+
 console.log('built');
 
 // ---------- sitemap.xml (every indexable page; lab.html and thanks.html are excluded) ----------
@@ -1830,3 +1842,42 @@ writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 ${sitemap.map((f) => `<url><loc>${f === 'index.html' ? SITE : SITE + f}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
 </urlset>
 `);
+
+// ---------- assets/search-index.json（サイト内検索の索引。出力済みの HTML から title・description・見出し・本文の先頭を抜く。旧 story/ は除外、sites/ はタイトルと説明だけ） ----------
+{
+  const SKIP = new Set(['search.html', 'lab.html', 'thanks.html', 'entry.html']);
+  const BODY_MAX = 600, BODY_SHORT = 360, HEAD_MAX = 200;
+  const SITES_SKIP = /(^|\/)(_original|_tools|thanks|404|category-|hello-world|sample-page|[^/]*-test|post-test|[^/]*privacy)/;
+  const CAT = [[/^works\//, '導入実績'], [/^blog\//, 'ブログ'], [/^news\//, 'お知らせ'], [/^jindo\//, '人道'], [/^solutions\//, '課題から探す'], [/^products\//, '取扱商品'], [/^business-|^business\.html|^partner/, '事業案内'], [/^mbstory\//, 'MB STORY'], [/^starlight\//, 'MB STARLIGHT'], [/^sites\/recruit\//, '採用サイト'], [/^sites\//, '専門サイト'], [/^(recruit|e1000)\.html/, '採用・ENTRE 1000'], [/^(service|products|solutions|web|branding|inner-branding|newsletter-service|consulting)\.html/, 'サービス'], [/^(vision|company|group|jindo)\.html/, '会社情報']];
+  const ent = (t) => decEnt(t.replace(/&nbsp;/g, ' ').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))));
+  const txt = (h) => ent(h.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+  const files = [];
+  const walk = (dir) => {
+    for (const d of readdirSync(join(OUT, dir), { withFileTypes: true })) {
+      const rel = dir ? `${dir}/${d.name}` : d.name;
+      if (d.isDirectory()) { if (/^(story|node_modules|assets|data|docs|tools|\.)/.test(rel) || d.name.startsWith('.') || d.name === 'assets') continue; walk(rel); }
+      else if (d.name.endsWith('.html') && !SKIP.has(rel) && !(rel.startsWith('sites/') && SITES_SKIP.test(rel.slice(6)))) files.push(rel);
+    }
+  };
+  walk('');
+  const idx = [];
+  for (const f of files) {
+    const html = readFileSync(join(OUT, f), 'utf8');
+    if (!f.startsWith('sites/') && /<meta name="robots" content="[^"]*noindex/i.test(html)) continue; // sites/ はプレビュー用コピーで全ページ noindex のため除外しない
+    const title = txt((html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '').replace(/\s*[|｜]\s*株式会社メディアブレイン\s*$/, '');
+    if (!title) continue;
+    const desc = txt((html.match(/<meta name="description" content="([^"]*)"/i) || [])[1] || '');
+    const cat = (CAT.find(([re]) => re.test(f)) || [, 'メディアブレイン'])[1];
+    let hd = '', body = '';
+    if (!f.startsWith('sites/')) {
+      let m = (html.match(/<main[^>]*>([\s\S]*)<\/main>/i) || [])[1] || (html.match(/<body[^>]*>([\s\S]*)<\/body>/i) || [])[1] || '';
+      m = m.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|noscript|svg|nav|header|footer|form|button)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<section class="cta-band"[\s\S]*?<\/section>/, ' ').replace(/<div class="crumb">[\s\S]*?<\/div>/, ' ');
+      hd = [...new Set([...m.matchAll(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/gi)].map((x) => txt(x[1])).filter(Boolean))].join(' / ').slice(0, HEAD_MAX);
+      body = txt(m.replace(/<h[1-3][^>]*>[\s\S]*?<\/h[1-3]>/gi, ' ')).slice(0, /^(mbstory|news)\//.test(f) ? BODY_SHORT : BODY_MAX);
+    }
+    idx.push([f, title, cat, desc, hd, body]);
+  }
+  const json = JSON.stringify(idx);
+  writeFileSync(join(OUT, 'assets', 'search-index.json'), json);
+  console.log(`search-index: ${idx.length} pages, ${Math.round(Buffer.byteLength(json) / 1024)}KB`);
+}

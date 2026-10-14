@@ -1868,3 +1868,57 @@ body.ms main.ms-main{padding-top:0}
   .ofs figure:first-child:nth-last-child(odd) img{aspect-ratio:16/9}
   .ofs:not(.cap) figure:nth-child(even) img{margin-top:0}
 }
+
+/* ---------- サイト内検索（ヘッダー .hs ＋ search.html .sr。2026-10-14）
+   PC: メニューは隠さない。虫めがねアイコンだけを置き、開くとヘッダーの下に入力欄のドロップダウン。スマホ: メニューの先頭に入力欄 ---------- */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hs{display:flex;align-items:center}
+.hs-tg{display:grid;place-items:center;width:36px;height:36px;background:none;border:1px solid transparent;color:inherit;cursor:pointer;transition:.2s}
+.hs-tg:hover,.hs.open .hs-tg{color:var(--red);border-color:var(--line)}
+.hs-tg:focus-visible,.hs-q:focus-visible,.sr-f input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.hs-f{position:relative}
+.hs-i{position:absolute;left:12px;top:21px;transform:translateY(-50%);display:grid;color:var(--mute);pointer-events:none}
+.hs-q,.sr-f input{width:100%;height:42px;padding:0 14px 0 40px;border:1px solid var(--line);border-radius:0;background:#fff;color:var(--ink);font:500 14px var(--jp);-webkit-appearance:none;appearance:none}
+.hs-q:focus,.sr-f input:focus{border-color:var(--red);outline:none}
+.hs-list{list-style:none;background:#fff;border:1px solid var(--line);border-top:2px solid var(--red);box-shadow:0 20px 40px rgba(0,0,0,.1);max-height:min(62vh,520px);overflow:auto;margin-top:6px}
+.hs-list li+li{border-top:1px solid var(--line)}
+.hs-list a{display:block;padding:10px 14px;line-height:1.55;color:var(--ink)}
+.hs-list li[aria-selected="true"] a,.hs-list a:hover{background:var(--soft)}
+.hs-list b{display:block;font-size:14px;font-weight:700}
+.hs-list small{display:block;font-size:12px;color:var(--mute);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.hs-c{display:inline-block;font-size:10.5px;font-weight:700;color:var(--red);letter-spacing:.06em;margin-bottom:2px}
+.hs-all a{font-size:13px;font-weight:700;color:var(--red)}
+.hs mark,.sr mark{background:var(--pink);color:var(--red);padding:0 1px}
+@media (min-width:1101px){
+  nav{display:flex;align-items:center;gap:6px}
+  .hs-f{display:none;position:absolute;top:var(--hd);right:max(32px,(100% - 1280px) / 2);width:min(460px,100% - 64px);padding:14px;background:#fff;border:1px solid var(--line);border-top:0;box-shadow:0 20px 40px rgba(0,0,0,.08)}
+  .hs.open .hs-f{display:block}
+  .hs-f .hs-i{top:35px}
+  .hs-f .hs-list{margin:8px -14px -14px;border-left:0;border-right:0;border-bottom:0;box-shadow:none}
+}
+@media (max-width:1100px){
+  .hs-tg{display:none}
+  nav.open{display:flex;flex-direction:column}nav.open>*{flex-shrink:0}
+  nav.open .hs{order:-1;display:block;padding:8px 0 12px}
+  .hs-q{font-size:16px;height:46px}.hs-f .hs-i{top:23px}.hs-list{max-height:48vh}
+}
+body.e .hs-tg{color:#fff}
+body.e .hs-tg:hover,body.e .hs.open .hs-tg{color:#fff;border-color:rgba(255,255,255,.4)}
+body.e nav .hs-list a,body.e nav.open .hs-list a{color:var(--ink)}
+body.e nav .hs-list .hs-all a,body.e nav.open .hs-list .hs-all a{color:var(--red)}
+/* search.html */
+.sr{max-width:880px}
+.sr-f{position:relative;display:flex;gap:10px}
+.sr-f .hs-i{left:14px;top:26px}
+.sr-f input{height:52px;font-size:16px;flex:1}
+.sr-f .btn{flex:none}
+.sr-n{margin:22px 0 8px;font-size:14px;color:var(--mute)}
+.sr-n b{color:var(--ink)}
+.sr-list{list-style:none;border-top:1px solid var(--line)}
+.sr-list li{border-bottom:1px solid var(--line)}
+.sr-list a{display:block;padding:20px 4px;transition:.2s}
+.sr-list a:hover{background:var(--soft)}
+.sr-list h2{font-size:18px;line-height:1.5;margin:2px 0 6px}
+.sr-list a:hover h2{color:var(--red)}
+.sr-list p{font-size:14px;color:var(--mute);line-height:1.8}
+.sr-list small{display:block;margin-top:6px;font:500 11px var(--en);color:var(--mute);word-break:break-all}
