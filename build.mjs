@@ -1402,7 +1402,7 @@ ${same.length ? sec('MORE', `ほかの「${esc(a.cat)}」の記事`, `<div class
       mkdirSync(join(OUT, MD), { recursive: true });
       writeFileSync(join(OUT, file), html);
     };
-    // 飾り: 波線・ギザギザの丸バッジ・矢印の範囲表示・傾いた文字・流れる帯
+    // 飾り: 波線・ギザギザの丸バッジ・矢印の範囲表示・傾いた文字・流れる帯（2026-10-14 黒田さん指示で落ち着いたトーンに: 波線はトップ FV だけ・バッジは回さない・傾きなし）
     const wave = (w = 240) => `<svg class="ms-wave" viewBox="0 0 ${w} 16" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 8${' q10 -7 20 0 q10 7 20 0'.repeat(Math.ceil(w / 40))}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`;
     const BURST = (() => { const n = 18, R = 44; const p = Array.from({ length: n }, (_, i) => [50 + R * Math.cos((i / n) * 2 * Math.PI), 50 + R * Math.sin((i / n) * 2 * Math.PI)].map((v) => v.toFixed(2)).join(' ')); return `M${p[0]}${p.map((_, i) => ` A8 8 0 0 1 ${p[(i + 1) % n]}`).join('')}Z`; })();
     const burst = (txt, cls = '') => `<div class="ms-burst${cls}" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="${BURST}"/></svg><span>${txt}</span></div>`;
@@ -1453,7 +1453,7 @@ ${sec('BACK NUMBER', 'バックナンバー', `${volRange}${backs}<p class="ms-b
     // ---- カテゴリ ----
     cats.forEach((c, k) => mpage(`${MD}/category-${c.slug}.html`, `${c.name}｜MB STORY`, esc(`メディアブレインの社内報「MB STORY」の「${c.name}」の記事一覧。`), c.slug, `
 <section class="ms-fv ms-fv-sm"><div class="ms-in"><p class="ms-crumb"><a href="${MD}/index.html">MB STORY</a> / ${esc(c.name)}</p>
-<div class="ms-ch"><b class="no">${tilt(pad2(k + 1))}</b><div class="ms-ch-tx"><p class="ms-kick"><span>CATEGORY</span>${c.en || 'STORY'}</p><h1>${esc(c.name)}</h1>${wave(220)}<div class="ms-ch-meta"><span class="ms-pill red">${c.arts.length}本の記事</span></div></div>
+<div class="ms-ch"><b class="no">${tilt(pad2(k + 1))}</b><div class="ms-ch-tx"><p class="ms-kick"><span>CATEGORY</span>${c.en || 'STORY'}</p><h1>${esc(c.name)}</h1><div class="ms-ch-meta"><span class="ms-pill red">${c.arts.length}本の記事</span></div></div>
 ${burst(`${c.arts.length}<small>ARTICLES</small>`, ' ms-ch-b')}</div></div></section>
 ${mq}
 ${sec('ARTICLES', '記事一覧', `<div class="ms-arts">${c.arts.map(acard).join('')}</div>`)}
@@ -1465,7 +1465,7 @@ ${sec('OTHER CATEGORIES', 'ほかのカテゴリ', `<div class="ms-ot">${cats.fi
       const arts = nlArts.filter((a) => a.issue.id === is.id);
       mpage(`${MD}/issue-${is.id}.html`, `${is.label}｜MB STORY`, esc(`メディアブレインの社内報「MB STORY」${is.label}。${is.articles.map((a) => a.title).join('／')}`).slice(0, 120), 'back', `
 <section class="ms-fv ms-fv-sm"><div class="ms-in"><p class="ms-crumb"><a href="${MD}/index.html">MB STORY</a> / <a href="${MD}/index.html#backnumber">バックナンバー</a> / ${is.label}</p>
-<div class="ms-is"><div class="ms-is-cv"><img src="${cimg(is.id)}" alt="${is.label} 表紙"></div><div class="ms-ch-tx"><p class="ms-kick"><span>BACK NUMBER</span>${vol(is) ? `Vol.${vol(is)}` : ''}</p><h1>${is.label}</h1>${wave(220)}${is.theme ? `<p class="ms-lead">${esc(is.theme)}</p>` : ''}<div class="ms-ch-meta"><span class="ms-pill red">${arts.length}本の記事</span><span class="ms-pill">${pages.length}ページ</span></div></div>
+<div class="ms-is"><div class="ms-is-cv"><img src="${cimg(is.id)}" alt="${is.label} 表紙"></div><div class="ms-ch-tx"><p class="ms-kick"><span>BACK NUMBER</span>${vol(is) ? `Vol.${vol(is)}` : ''}</p><h1>${is.label}</h1>${is.theme ? `<p class="ms-lead">${esc(is.theme)}</p>` : ''}<div class="ms-ch-meta"><span class="ms-pill red">${arts.length}本の記事</span><span class="ms-pill">${pages.length}ページ</span></div></div>
 ${burst(vol(is) ? `VOL.<br>${vol(is)}` : 'ISSUE', ' ms-ch-b')}</div></div></section>
 ${mq}
 ${sec('CONTENTS', 'この号の記事', `<div class="ms-arts">${arts.map(acard).join('')}</div>`)}
@@ -1509,7 +1509,7 @@ ${sec('PAGES', '紙面で読む', `<div class="ms-pages">${pages.map((n) => `<a 
 <article class="ms-art-pg"><section class="ms-fv ms-fv-sm ms-art-hd"><div class="ms-in">
 <p class="ms-crumb"><a href="${MD}/index.html">MB STORY</a> / <a href="${MD}/category-${c.slug}.html">${esc(a.cat)}</a></p>
 <p class="ms-kick"><a href="${MD}/category-${c.slug}.html"><span>${esc(a.cat)}</span></a><a href="${MD}/issue-${a.issue.id}.html">${a.issue.label}</a></p>
-<div class="ms-art-top${eyeL ? '' : ' side'}"><div class="ms-art-tx"><h1>${esc(a.title)}</h1>${wave(220)}${a.lead ? `<p class="ms-art-lead">${esc(a.lead)}</p>` : ''}</div>
+<div class="ms-art-top${eyeL ? '' : ' side'}"><div class="ms-art-tx"><h1>${esc(a.title)}</h1>${a.lead ? `<p class="ms-art-lead">${esc(a.lead)}</p>` : ''}</div>
 <figure class="ms-eye" style="--mw:${mw(eyeD)}px"><img src="${a.eye}" alt="${esc(a.title)}" width="${eyeD[0]}" height="${eyeD[1]}"></figure></div></div></section>
 <div class="ms-in"><div class="post ms-body">
 ${out.join('\n')}
