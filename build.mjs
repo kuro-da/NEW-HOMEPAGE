@@ -776,20 +776,93 @@ const JOBS = [
   ['ai', 'AI開発', '仕事内容・待遇は、採用サイトの募集要項でご覧いただけます。', ['募集中'], 'office-2026/office-1-800.webp'],
   ['support', 'セールスサポート', '受注・発注、見積書の作成、営業アシスタントで営業チームを支える仕事です。', ['募集中'], 'office-2026/office-9-800.webp'],
 ];
-page('recruit.html','採用情報｜山梨・甲府で働く', 'メディアブレインの採用情報。「ズバ抜けて働きがいのある職場」で、1000社1000人の志の創出に一緒に挑戦しませんか。', phero('Recruit', '採用情報', 'ズバ抜けて働きがいのある職場で、一緒に挑戦しませんか。') + `
-<section><div class="wrap">${sh('Why MB', 'メディアブレインで働く魅力')}
+// キャリア採用（中途）。2026-10-14 黒田さん依頼。文言は経営理念・心得・ブランドビジョン（vision.html）、ENTRE 1000（e1000.html）、人道（data/jindo.mjs）、書籍（book.html）の既存の言葉から引用。
+// 募集要項は採用サイト sites/recruit/job-*.html の既存項目だけ。給与・雇用形態・待遇は「応相談」（黒田さん指示）。選考の流れは採用サイトの既存の段階名だけ（回数・期間は書かない）。
+const crQ = (q, src, href) => `<blockquote class="cr-q rv"><p>${q}</p><cite><a href="${href}">${src} →</a></cite></blockquote>`;
+const careerSec = `<section class="cr-hero" id="career"><div class="cr-bg">${ofi(11, 'メディアブレインの社員', '50% 40%', '100vw')}</div><div class="wrap cr-hc">
+<p class="cr-en rv">CAREER RECRUITMENT</p>
+<h2 class="cr-h rv"><small>キャリア採用（中途採用）</small>これまでのキャリアを、<br><em>この街の当事者</em><span class="nw">として生かす。</span></h2>
+<p class="cr-lead rv">経験を積んできた方の入社を歓迎しています。給与・待遇は、これまでのご経験とご希望をうかがったうえで、ご相談して決めます。</p>
+<div class="cr-hb rv"><a class="btn white" href="${RU('entry')}">キャリア採用でエントリー →</a><a class="btn line-w" href="#cr-req">募集要項を見る</a></div></div></section>
+
+<section class="cr-msg"><div class="wrap">${sh('Message', '代表・黒田の言葉から')}
+<div class="cr-mg"><div class="cr-mi rv">${ofi(6, '打合せで話す社員', '54% 40%', '(max-width:760px) 100vw, 40vw')}</div>
+<div><p class="cr-big rv">「一人の意識が変わると、<br>とてつもなく大きなものが<br>動き出す。」</p>
+<p class="cr-src rv"><a href="jindo/hitori-no-ishiki.html">人道「会社は、一人の意識から変わる」 →</a></p>
+<p class="cr-p rv">代表・黒田は著書『「人生」も「会社」も一度ぜんぶ失ったから ズバ抜けて働きがいのある職場を作ってみた』で、どん底からの再起と職場づくりを書いています。毎朝社員に送っている「気付き」は、ブログ「人道」で読めます。その言葉の中から、キャリア採用で出会いたい方へ届けたいものを選びました。</p>
+<p class="rv" style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px 24px;font-size:13.5px;font-weight:700"><a class="cr-ln" href="book.html">著書を見る →</a><a class="cr-ln" href="jindo.html">人道を読む →</a><a class="cr-ln" href="vision.html">経営理念・心得を見る →</a></p></div></div>
+<div class="cr-qs">
+${crQ('社員一人一人が志をもち、その志事に情熱を燃やし、人生を輝かせること', '経営理念「しあわせの好循環スパイラルの構築」', 'vision.html#philosophy')}
+${crQ('行政に期待する前に、自分たちが、この街の当事者になる。', 'ENTREPRENEURSHIP 1000', 'e1000.html')}
+${crQ('大きなことをなすには、自分がもっと高いところに到達し、実践しなければなりません。そして、その高みに多くの人を連れていきたい。', '人道「人のためにやるほうが、人は力を出せる」', 'jindo/hito-no-tame.html')}
+${crQ('最大限の努力をして、あとは天命を待つ', '人道「我の力にあらず」', 'jindo/ware-no-chikara-ni-arazu.html')}
+</div></div></section>
+
+<section class="soft"><div class="wrap">${sh('Who We Want', 'こんな人と働きたい')}
+<div class="grid3 cr-who">${[
+  ['まず、やってみる人', '知っているか、知らないか。そのうえで、やるか、やらないか。', '人道「動いたからこそ、見える景色がある」', 'jindo/ugoita-kara-mieru.html'],
+  ['得意なことで勝負できる人', '戦うなら、必殺技で戦ったほうがいいに決まっています。', '人道「欠点を直すより、必殺技で戦う」', 'jindo/hissatsu-waza.html'],
+  ['相手に求める前に、自分を問える人', '相手に求める前に、自分はどうか。', '人道「会社は、一人の意識から変わる」', 'jindo/hitori-no-ishiki.html'],
+  ['人のために力を出せる人', '人のためのほうが、人は力を発揮できます。', '人道「人のためにやるほうが、人は力を出せる」', 'jindo/hito-no-tame.html'],
+  ['うまくいかない日も、進み続ける人', '失敗や困難を恐れずに挑み、うまくいかない日も、一歩ずつ進み続けること。', 'ブランドビジョン「不屈と挑戦」', 'vision.html#brand'],
+  ['挑戦を楽しめる人', '失敗ウェルカム！チャレンジした素直な証。', 'スピリット', 'vision.html#spirit'],
+].map(([h, q, s, l], i) => `<div class="cr-wc rv"><i>${String(i + 1).padStart(2, '0')}</i><h3>${h}</h3><p>「${q}」</p><a href="${l}">${s} →</a></div>`).join('')}</div>
+<p class="cr-kk rv"><b>メディアブレインの心得</b>${kokoroe.map((k) => `<span>${k}</span>`).join('')}<a href="vision.html#kokoroe">心得を見る →</a></p></div></section>
+
+<section><div class="wrap">${sh('Your Career', 'キャリアを生かせる仕事', 'business.html')}
+<div class="grid3 cr-biz">${[
+  ['business-bp.html', 'OA機器卸売（ビジネスパートナー）', '全国のOAディーラー様へ、OA機器・オフィスサプライ品を卸売。法人営業と、受発注・配送管理のチームがあります。'],
+  ['business-am.html', 'OA機器・IT直販（エリアマーケティング）', '山梨県を中心に、複合機・OA機器・ホームページ制作などを直接ご提案します。「売る」のではなく「お客様の役に立つ」を一番に。'],
+  ['business-it.html', 'ICT（デジタルソリューション）', 'ITツール導入、SFA・CRM・MA、AI活用、デジタルサイネージなどで、お客様の問題解決に伴走します。'],
+  ['sites/concierge/index.html', 'Web（MBコンシェル）', 'ホームページ制作・ネットショップ構築・システム構築・Webマーケティングのご相談を受けています。'],
+  ['business-food.html', '飲食事業部', 'キッチンカー「肉処 千代」、焼肉店「肉処 千与」、marimo café & dining。食を通じて、人と人、人と地域をつなぎます。'],
+  ['group.html', 'MBグループ', 'グループ会社とメディアブレインの事業をあわせて12事業で、挑戦する人と地域を支えています。'],
+].map(([h, b, p]) => `<a href="${h}" class="bz-link rv"><b>${b}</b><span>${p}</span><i>VIEW</i></a>`).join('')}</div>
+<p class="note rv" style="margin-top:20px;font-size:13px;color:var(--mute)">いま募集中の職種は、<a href="#jobs" style="color:var(--red);font-weight:700">内勤営業・オフィスコンサルティング・AI開発・セールスサポート</a>です。職種が決まっていない方は、エントリーフォームで「まずは話を聞いてみたい」を選んでください。</p></div></section>
+
+<section class="soft" id="cr-req"><div class="wrap">${sh('Requirements', 'キャリア採用の募集要項')}
+<dl class="cr-tbl rv">${[
+  ['募集区分', 'キャリア採用（中途採用）'],
+  ['募集職種', `内勤営業（ディーラー営業）／オフィスコンサルティング／AI開発／セールスサポート<br><small>職種ごとの仕事内容は、<a href="${RU('list')}">採用サイトの募集要項</a>でご覧いただけます。</small>`],
+  ['雇用形態', '<b>応相談</b>'],
+  ['給与', '<b>応相談</b><small>これまでのご経験・スキルとご希望をうかがって決めます。</small>'],
+  ['待遇', '<b>応相談</b>'],
+  ['勤務地', '山梨県甲府市下石田2-14-8（本社・一部テレワーク）<small>転勤・出向はありません。</small>'],
+  ['就業時間', '9時〜18時'],
+  ['休日・休暇', '完全週休2日制（土・日）、祝日、夏季休暇、年末年始休暇、年次有給休暇（時間有給制度あり）、バースデー休暇、5連休制度、週休3日制（試験導入）<small>週休3日制と5連休制度は、入社から1年経過後に使えます。</small>'],
+  ['加入保険', '労災保険・雇用保険・厚生年金・健康保険'],
+  ['応募資格', '65歳未満（定年が65歳のため）'],
+].map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>
+<p class="note rv" style="margin-top:14px;font-size:12.5px;color:var(--mute)">出典：採用サイトの各職種の募集要項。</p></div></section>
+
+<section><div class="wrap">${sh('Selection Flow', '選考の流れ')}
+<p class="lead rv" style="margin:-12px 0 28px">まずは、カジュアルにお話ししましょう。</p>
+<ol class="cr-flow">${[['エントリー', '応募フォームに必要事項を入力して送信してください。職種が決まっていない方は「まずは話を聞いてみたい」を選べます。'], ['カジュアル面談', '選考の前に、仕事内容や職場の様子をお話しします。'], ['面接', ''], ['内定', '']].map(([b, p], i) => `<li class="rv"><small>STEP ${String(i + 1).padStart(2, '0')}</small><b>${b}</b>${p ? `<span>${p}</span>` : ''}</li>`).join('')}</ol></div></section>
+
+<section class="cr-cta"><div class="cr-bg">${ofi(5, '資料を見ながら確認する社員', '58% 40%', '100vw')}</div><div class="wrap cr-hc">
+<p class="cr-en rv">JOIN US</p>
+<h2 class="cr-h rv">その経験を、<br>一緒に、次の挑戦へ。</h2>
+<p class="cr-lead rv">応募前の質問や、話を聞いてみたいだけでも歓迎です。</p>
+<div class="cr-hb rv"><a class="btn white" href="${RU('entry')}">キャリア採用でエントリー →</a><a class="btn line-w" href="contact.html?kind=other">採用について問い合わせる</a></div>
+<p class="cr-tel rv">お電話でのご相談　<a href="tel:${TEL}">${TEL}</a></p></div></section>`;
+
+page('recruit.html','採用情報｜山梨・甲府で働く', 'メディアブレインの採用情報。「ズバ抜けて働きがいのある職場」で、1000社1000人の志の創出に一緒に挑戦しませんか。キャリア採用（中途）も募集しています。', phero('Recruit', '採用情報', 'ズバ抜けて働きがいのある職場で、一緒に挑戦しませんか。') + `
+<section style="padding-block:40px 0"><div class="wrap"><div class="qchips cr-nav rv"><a href="#why"><b>01</b>働く魅力</a><a href="#workplace"><b>02</b>職場の雰囲気</a><a href="#jobs"><b>03</b>募集中の職種</a><a class="on" href="#career"><b>04</b>キャリア採用（中途）</a><a href="#cr-req"><b>05</b>募集要項</a></div></div></section>
+<section id="why"><div class="wrap">${sh('Why MB', 'メディアブレインで働く魅力')}
 <div class="grid4">${[
   ['休みを取りやすい', '完全週休2日制（土・日）と祝日に加え、5連休制度・バースデー休暇があります。週休3日制も試験導入中です（使う場合の年間休日は152日）。'],
   ['転勤なし・甲府で働く', '勤務地は山梨県甲府市の本社です。転勤・出向はありません。'],
   ['未経験から始められる', '各種研修と資格取得の補助があり、営業が初めての方も先輩から学びながら成長できます。'],
   ['健康優良法人 2025', '社員が長く元気に働けるよう、健康づくりに取り組んでいます。インフルエンザワクチン接種の補助もあります。'],
 ].map(([h, p]) => `<div class="rv"><h3 style="font-size:17px;font-weight:900;margin:0 0 8px;border-top:3px solid var(--red);padding-top:14px">${h}</h3><p style="font-size:14px;line-height:1.9;color:var(--mute)">${p}</p></div>`).join('')}</div></div></section>
-<section style="padding-top:0"><div class="wrap">${sh('Workplace', '職場の雰囲気')}
+<section id="workplace" style="padding-top:0"><div class="wrap">${sh('Workplace', '職場の雰囲気')}
 ${ofStrip([[4, 'デスクで話す社員', '50% 40%'], [10, 'ミーティングスペースでの打合せ', '60% 40%'], [7, '席での打合せ', '40% 40%'], [8, 'オフィスでの一コマ', '45% 35%']], 'cap')}</div></section>
 <section class="soft" id="jobs"><div class="wrap">${sh('Open Positions', '募集中の職種', RU('list'))}
 <div class="grid4">${JOBS.map(([k, h, p, chips, img]) => `<a href="${RU(k)}" class="card rv"><div class="im"><img src="${A(img)}" alt="${h}" loading="lazy"></div><h3>${h}</h3><p>${p}</p><div class="chips">${chips.map((c) => `<span>${c}</span>`).join('')}</div></a>`).join('')}</div>
 <div class="gp-cta" style="margin-top:40px"><a class="btn" href="${RU('entry')}">気軽にエントリー →</a><a class="btn line" href="${RU('list')}">採用サイトで詳しく見る</a></div>
-<p class="note" style="margin-top:14px;font-size:12.5px;color:var(--mute)">応募は採用サイトのエントリーフォームで受け付けています。職種が決まっていない方は「まずは話を聞いてみたい」を選んでください。</p></div></section>
+<p class="note" style="margin-top:14px;font-size:12.5px;color:var(--mute)">応募は採用サイトのエントリーフォームで受け付けています。職種が決まっていない方は「まずは話を聞いてみたい」を選んでください。</p>
+<a class="cr-jump rv" href="#career"><small>CAREER</small><b>経験を生かしたい方へ　キャリア採用（中途）</b><span>給与・待遇は応相談 →</span></a></div></section>
+${careerSec}
 <section><div class="wrap split"><div class="im rv"><img src="${A('n-story-1200.webp')}" alt="MB STORY" loading="lazy"></div><div class="rv"><div class="sh"><h2>MB STORY<small>デジタル社内報</small></h2></div><p class="lead">毎月発行のデジタル社内報で、社内の様子や社員をご紹介しています。</p><div class="gp-cta" style="margin-top:28px"><a class="btn" href="${NEWSLETTER}">社内報を読む →</a><a class="btn line" href="contact.html?kind=other">採用について問い合わせる</a></div></div></div></section>
 ${storyMark('naka', 3, 'Inside', 'MBの中の人（MB STARLIGHT）')}`);
 
