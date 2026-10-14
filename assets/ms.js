@@ -25,12 +25,13 @@
     el.style.setProperty('--d', `${(sib.indexOf(el) % 4) * 0.08}s`);
     el.classList.add('ms-rv'); io.observe(el);
   });
-  $$('.ms-col>span').forEach((el, i) => el.style.setProperty('--i', i));
+  $$('.ms-belt span').forEach((el, i) => el.style.setProperty('--i', i % 16));
+  $$('.ms-fv2-v .ph,.ms-fv2-cv img').forEach((el, i) => el.style.setProperty('--i', i + 4));
 
-  // 写真の軽いパララックス（トップのコラージュ・記事のアイキャッチ・号の表紙）。見えている時だけ計算する
-  const px = $$('.ms-col>span,.ms-eye,.ms-is-cv');
+  // 写真の軽いパララックス（トップ FV の写真・記事のアイキャッチ・号の表紙）。見えている時だけ計算する
+  const px = $$('.ms-fv2-v .ph,.ms-eye,.ms-is-cv');
   if (!px.length) return;
-  px.forEach((el, i) => { el._s = el.matches('.ms-col>span') ? (i % 2 ? -1 : 1) * (0.03 + (i % 3) * 0.025) : -0.05; });
+  px.forEach((el, i) => { el._s = el.matches('.ms-fv2-v .ph') ? (i % 2 ? -1 : 1) * (0.03 + (i % 3) * 0.025) : -0.05; });
   const vis = new Set(); let busy = false;
   const po = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? vis.add(e.target) : vis.delete(e.target))) || upd());
   px.forEach((el) => po.observe(el));

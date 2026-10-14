@@ -1560,36 +1560,53 @@ body.ms main.ms-main{padding-top:0}
 .ms-mq b{font-family:var(--ms-jp);font-size:.62em;background:var(--ms-ink);color:var(--ms-bg);border-radius:999px;padding:4px 10px;margin-right:10px;vertical-align:middle}
 .ms-mq i{font-style:normal;color:var(--red);margin:0 24px;font-size:.8em}
 @keyframes ms-mq{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.ms-mq>div,.ms-burst svg{animation:none}}
-/* トップ FV */
+@media (prefers-reduced-motion:reduce){.ms-mq>div,.ms-belt>div,.ms-burst svg{animation:none}}
+/* トップ FV（2026-10-14 旧 story/ の写真の量 × mbstory のクリーム地・太い英字。上下に写真の帯、中央に題字と最新号の表紙） */
 .ms-fv{position:relative;overflow:hidden;background:var(--ms-bg)}
-.ms-fv:not(.ms-fv-sm){min-height:clamp(640px,calc(100vh - 64px),860px);display:flex;align-items:center;padding:56px 0 64px}
-.ms-col{position:absolute;inset:0;pointer-events:none}
-.ms-col span{position:absolute;display:block;border:6px solid #fff;box-shadow:0 10px 24px rgba(20,20,20,.16);overflow:hidden;background:var(--ms-c4)}
-.ms-col img,.ms-cc-fig img{width:100%;height:100%;object-fit:cover;display:block}
-.ms-col span:nth-child(odd){border-radius:999px 999px 14px 14px;aspect-ratio:4/5}
-.ms-col span:nth-child(even){border-radius:50%;aspect-ratio:1}
-.ms-col .p1{left:2%;top:7%;width:12.5%;transform:rotate(-6deg)}.ms-col .p2{left:14%;top:30%;width:10%;transform:rotate(5deg)}.ms-col .p3{left:3%;top:56%;width:13%;transform:rotate(4deg)}.ms-col .p4{left:16%;top:76%;width:9%;transform:rotate(-8deg)}
-.ms-col .p5{left:80%;top:5%;width:12.5%;transform:rotate(6deg)}.ms-col .p6{left:72%;top:24%;width:8.5%;transform:rotate(-5deg)}.ms-col .p7{left:83%;top:42%;width:13%;transform:rotate(-3deg)}.ms-col .p8{left:71%;top:66%;width:9%;transform:rotate(7deg)}
-.ms-col .p9{left:24%;top:4%;width:7%;transform:rotate(8deg)}.ms-col .p10{left:86%;top:76%;width:9%;transform:rotate(-6deg)}.ms-col .p11{left:63%;top:3%;width:7.5%;transform:rotate(-4deg)}.ms-col .p12{left:7%;top:85%;width:6.5%;transform:rotate(5deg)}
-.ms-vt{position:absolute;left:clamp(10px,1.2vw,20px);top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--ms-jp);font-weight:700;font-size:12px;letter-spacing:.3em;z-index:2;background:var(--ms-bg);padding:10px 4px}
+.ms-fv2{padding:6px 0 8px}
+.ms-cc-fig img{width:100%;height:100%;object-fit:cover;display:block}
+.ms-belt{overflow:hidden;white-space:nowrap;padding:10px 0;pointer-events:none}
+.ms-belt>div{display:inline-flex;animation:ms-mq 110s linear infinite}
+.ms-belt.b>div{animation-direction:reverse;animation-duration:130s}
+.ms-belt span{flex:none;display:block;height:112px;width:calc(112px * var(--r));margin-right:14px;border:5px solid #fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 16px rgba(20,20,20,.14);background:var(--ms-c4)}
+.ms-belt span:nth-child(3n+1){transform:rotate(-2deg)}.ms-belt span:nth-child(3n+2){transform:rotate(1.5deg)}
+.ms-belt span:nth-child(5n+3){border-radius:999px}
+.ms-belt img,.ms-fv2-v .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ms-fv2-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);align-items:center;gap:clamp(24px,4vw,64px);padding-top:clamp(12px,1.8vw,22px);padding-bottom:clamp(12px,1.8vw,22px)}
 .ms-fv-c{text-align:center;display:flex;flex-direction:column;align-items:center;max-width:660px}
+.ms-fv2 .ms-fv-c{text-align:left;align-items:flex-start;max-width:none}
 .ms-big{font-family:var(--ms-en);font-weight:900;font-size:clamp(84px,13vw,184px);line-height:.86;letter-spacing:-.04em;margin-top:22px}
+.ms-fv2 .ms-big{font-size:clamp(76px,9.4vw,124px);margin-top:14px;display:flex;align-items:center;gap:.08em}
+.ms-fv2 .ms-big .mb{font-size:.3em;margin:0;transform:rotate(-8deg)}
 .ms-big span{display:block}
 .ms-big .mb{font-size:.22em;letter-spacing:.02em;background:var(--red);color:#fff;display:inline-block;padding:.16em .42em .1em;border-radius:999px;margin-bottom:.16em;line-height:1}
 .ms-big i{display:inline-block;font-style:normal}
 .ms-big i:nth-child(1){transform:rotate(-8deg)}.ms-big i:nth-child(2){transform:translateY(-.05em) rotate(5deg)}.ms-big i:nth-child(3){transform:rotate(-3deg)}.ms-big i:nth-child(4){transform:translateY(.04em) rotate(7deg)}.ms-big i:nth-child(5){transform:rotate(-6deg);color:var(--red)}
 .ms-fv-c .ms-wave{margin:22px auto 0}.ms-fv-c .ms-range{margin-top:20px;justify-content:center}.ms-fv-c .ms-btns{justify-content:center}
+.ms-fv2 .ms-fv-c .ms-wave{margin:16px 0 0}.ms-fv2 .ms-fv-c .ms-btns{justify-content:flex-start;margin-top:22px}
 .ms-catch{font-family:var(--ms-jp);font-size:clamp(24px,3vw,36px);font-weight:900;line-height:1.45;margin-top:22px}
+.ms-fv2 .ms-catch{font-size:clamp(22px,2.3vw,28px);margin-top:14px}
+@media (min-width:1024px){.ms-fv2 .ms-catch br{display:none}}
 .ms-lead{margin-top:16px;font-size:clamp(14px,1.4vw,15.5px);line-height:1.95;color:var(--ms-dim);max-width:560px}
-.ms-scroll{position:absolute!important;right:clamp(16px,3vw,48px);bottom:28px;z-index:3;width:112px}.ms-scroll em{font-size:18px}
+.ms-fv2 .ms-lead{margin-top:10px}
+.ms-fv2-v{position:relative;height:clamp(320px,29vw,370px)}
+.ms-fv2-v .ph{position:absolute;display:block;overflow:hidden;border:6px solid #fff;box-shadow:0 10px 24px rgba(20,20,20,.16);background:var(--ms-c4)}
+.ms-fv2-v .p1{left:0;top:3%;width:40%;aspect-ratio:4/5;border-radius:999px 999px 14px 14px;transform:rotate(-7deg)}
+.ms-fv2-v .p2{right:0;bottom:0;width:34%;aspect-ratio:1;border-radius:50%;transform:rotate(6deg)}
+.ms-fv2-cv{position:absolute;left:50%;top:50%;z-index:2;width:clamp(170px,18vw,240px);transform:translate(-50%,-50%) rotate(4deg);border:6px solid #fff;background:#fff;box-shadow:0 14px 30px rgba(20,20,20,.22);transition:transform .35s}
+.ms-fv2-cv:hover{transform:translate(-50%,-52%) rotate(0deg)}
+.ms-fv2-cv img{display:block;width:100%;height:auto}
+.ms-fv2-cv .ms-pill{position:absolute;left:-16px;bottom:18px;transform:rotate(-6deg)}
+.ms-fv2-b{position:absolute!important;right:2%;top:0;z-index:3;width:118px}
+.ms-fv2-b svg{fill:var(--ms-c2)}.ms-fv2-b em{font-size:20px}
 @media (max-width:1023px){
-  .ms-fv:not(.ms-fv-sm){display:block;min-height:0;padding:0 0 56px}
-  .ms-col{position:relative;inset:auto;height:clamp(300px,70vw,460px)}
-  .ms-col .p1{left:-3%;top:6%;width:30%}.ms-col .p2{left:24%;top:2%;width:22%}.ms-col .p3{left:44%;top:10%;width:28%}.ms-col .p4{left:72%;top:3%;width:22%}
-  .ms-col .p5{left:76%;top:38%;width:28%}.ms-col .p6{left:8%;top:52%;width:22%}.ms-col .p7{left:28%;top:46%;width:27%}.ms-col .p8{left:55%;top:58%;width:22%}
-  .ms-col .p9,.ms-col .p10,.ms-col .p11,.ms-col .p12{display:none}
-  .ms-col span{border-width:4px}.ms-vt,.ms-scroll{display:none}.ms-fv-c{margin:-8px auto 0}
+  .ms-fv2-g{grid-template-columns:minmax(0,1fr);gap:20px;width:100%}
+  .ms-fv2 .ms-fv-c{align-items:center;text-align:center}.ms-fv2 .ms-big{justify-content:center}.ms-fv2 .ms-fv-c .ms-wave{margin:16px auto 0}.ms-fv2 .ms-fv-c .ms-btns{justify-content:center}
+  .ms-fv2-v{width:100%;max-width:480px;margin:0 auto;height:clamp(290px,78vw,380px)}
+  .ms-fv2-cv{width:clamp(150px,40vw,210px)}
+  .ms-fv2-b{width:96px}.ms-fv2-b em{font-size:17px}
+  .ms-fv2{display:flex;flex-direction:column}.ms-belt.a{order:-2}.ms-belt.b{order:-1;padding-top:0}
+  .ms-belt span{height:96px;width:calc(96px * var(--r));border-width:4px;margin-right:10px}
 }
 /* カテゴリ: 色ちがいの番号付きカード */
 .ms-cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ms-ink);border-left:2px solid var(--ms-ink)}
@@ -1690,7 +1707,7 @@ body.ms main.ms-main{padding-top:0}
 @keyframes ms-up{from{opacity:0;translate:0 22px}}
 .ms-js .ms-big .ln i,.ms-js .ms-ch .no i{animation:ms-pop .8s cubic-bezier(.3,1.6,.5,1) backwards}
 .ms-big .ln i:nth-child(2),.ms-ch .no i:nth-child(2){animation-delay:.08s}.ms-big .ln i:nth-child(3){animation-delay:.16s}.ms-big .ln i:nth-child(4){animation-delay:.24s}.ms-big .ln i:nth-child(5){animation-delay:.32s}
-.ms-js .ms-col span{animation:ms-pop 1s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--i,0) * 60ms + .1s)}
+.ms-js .ms-belt span,.ms-js .ms-fv2-v .ph,.ms-js .ms-fv2-cv img{animation:ms-pop 1s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--i,0) * 60ms + .1s)}
 .ms-js .ms-fv-c>*,.ms-js .ms-fv-sm .ms-crumb,.ms-js .ms-art-hd .ms-in>.ms-kick,.ms-js .ms-art-tx>*,.ms-js .ms-ch-tx>*{animation:ms-up .8s cubic-bezier(.2,.7,.2,1) backwards}
 .ms-js .ms-fv-c>:nth-child(2),.ms-js .ms-art-tx>:nth-child(2),.ms-js .ms-ch-tx>:nth-child(2){animation-delay:.1s}
 .ms-js .ms-fv-c>:nth-child(3),.ms-js .ms-art-tx>:nth-child(3),.ms-js .ms-ch-tx>:nth-child(3){animation-delay:.2s}

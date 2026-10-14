@@ -1417,21 +1417,32 @@ ${same.length ? sec('MORE', `ほかの「${esc(a.cat)}」の記事`, `<div class
 <div class="ms-cc-fig"><div class="arch"><img src="${c.arts[0].eye}" alt="" loading="lazy"></div><p class="vt" aria-hidden="true">${vtx(c.name)}</p></div>
 <div class="tx"><p class="en">${c.en || 'STORY'}<br>MB STORY</p><h3>${esc(c.name)}</h3><div class="ms-cc-meta"><span class="ms-pill">${c.arts.length}本の記事</span></div><i>記事を見る →</i></div></a>`; }).join('')}</div>`;
     const backs = `<div class="ms-back">${issues.map((is) => `<a href="${MD}/issue-${is.id}.html"><div class="im"><img src="${cimg(is.id)}" alt="MB STORY ${is.label} 表紙" loading="lazy"></div><span class="ms-pill">${vol(is) ? `Vol.${vol(is)}` : 'ISSUE'}</span><b>${is.label}</b>${is.theme ? `<small>${esc(is.theme)}</small>` : ''}</a>`).join('')}</div>`;
-    // トップのコラージュ写真（社内報の切り抜き。MB STORY で使用済み。飾りなので名前は付けない）
-    const FV = heroPh.slice(0, 12);
+    // トップの FV（2026-10-14 黒田さん指示: 旧 story/ の写真の量と熱量 × mbstory のクリーム地・太い英字・遊び心の中間）
+    //   上下に社内報の切り抜き写真（カラー）が流れる帯、中央に題字 MB STORY と最新号の表紙。写真は表示が元の幅・高さの1.25倍以内のものだけ使う
+    const BH = 112; // 帯の写真の高さ（PC）。スマホは 96px
+    const beltPh = (src) => { const d = imgDim(src); if (!d[0]) return null; const r = Math.min(1.6, Math.max(0.8, d[0] / d[1])); const w = Math.round(BH * r); return Math.max(w / d[0], BH / d[1]) <= 1.25 ? { src, r: r.toFixed(3) } : null; };
+    const big = (src) => { const d = imgDim(src); return d[0] >= 300 && d[1] >= 240; };
+    const latestCr = issueCrops(latest.id).filter(big);
+    const fvPh = [latestCr[0], latestCr[1]].filter(Boolean);
+    const beltAll = heroPh.filter((s) => !fvPh.includes(s)).map(beltPh).filter(Boolean).slice(0, 32);
+    const beltA = beltAll.filter((_, i) => i % 2 === 0), beltB = beltAll.filter((_, i) => i % 2 === 1).reverse();
+    const belt = (list, cls) => `<div class="ms-belt ${cls}" aria-hidden="true"><div>${[0, 1].map((r) => list.map((p, i) => `<span style="--r:${p.r}"><img src="${p.src}" alt=""${r || i > 9 ? ' loading="lazy"' : ''}></span>`).join('')).join('')}</div></div>`;
+    const cvD = imgDim(cimg(latest.id));
+    const FV = heroPh.slice(0, 12); // コーポレートトップの入口（MS_INFO）で使う写真。以前と同じ
 
     // ---- トップ ----
     mpage(`${MD}/index.html`, 'MB STORY｜メディアブレインの社内報Web版', '社員の声、代表の考え、日々の取り組み。株式会社メディアブレインの社内報「MB STORY」を、写真と記事で読めるWebメディアにしました。', 'top', `
-<section class="ms-fv"><div class="ms-col" aria-hidden="true">${FV.map((s, i) => `<span class="p${i + 1}"><img src="${s}" alt=""${i > 5 ? ' loading="lazy"' : ''}></span>`).join('')}</div>
-<p class="ms-vt" aria-hidden="true">人を大切にする会社の、毎日の物語</p>
-<div class="ms-in ms-fv-c"><p class="ms-kick"><span>IN-HOUSE NEWSLETTER</span>by MEDIA BRAIN</p>
+<section class="ms-fv ms-fv2">${belt(beltA, 'a')}
+<div class="ms-in ms-fv2-g"><div class="ms-fv-c"><p class="ms-kick"><span>IN-HOUSE NEWSLETTER</span>by MEDIA BRAIN</p>
 <h1 class="ms-big" aria-label="MB STORY"><span class="mb">MB</span><span class="ln">${tilt('STORY')}</span></h1>
 ${wave(280)}
 <p class="ms-catch">人を大切にする会社の、<br>毎日の物語。</p>
-${volRange}
 <p class="ms-lead">社員の声、代表の考え、日々の取り組み。メディアブレインの社内報を、Webで読めるようにしました。</p>
-<p class="ms-btns"><a class="ms-btn red" href="${MD}/issue-${latest.id}.html">最新号 ${latest.label} を読む</a></p></div>
-${burst('SCROLL<em>↓</em>', ' ms-scroll')}</section>
+<p class="ms-btns"><a class="ms-btn red" href="${MD}/issue-${latest.id}.html">最新号 ${latest.label} を読む</a><a class="ms-btn ghost" href="${MD}/index.html#backnumber">バックナンバー</a></p></div>
+<div class="ms-fv2-v">${fvPh.map((s, i) => `<span class="ph p${i + 1}" aria-hidden="true"><img src="${s}" alt=""></span>`).join('')}
+<a class="ms-fv2-cv" href="${MD}/issue-${latest.id}.html"><img src="${cimg(latest.id)}" alt="MB STORY ${latest.label} 表紙"${cvD[0] ? ` width="${cvD[0]}" height="${cvD[1]}"` : ''}><span class="ms-pill red">LATEST ISSUE</span></a>
+${burst(`NEW<em>${vol(latest) ? 'Vol.' + vol(latest) : 'ISSUE'}</em>`, ' ms-fv2-b')}</div></div>
+${belt(beltB, 'b')}</section>
 ${mq}
 ${sec('CATEGORY', 'カテゴリから読む', catCards(cats))}
 ${sec('LATEST', '最新の記事', `<div class="ms-arts">${nlArts.slice(0, 12).map(acard).join('')}</div>`, 'ms-soft')}
