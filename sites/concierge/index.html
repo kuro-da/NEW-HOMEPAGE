@@ -4,302 +4,44 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>山梨を中心にホームページ制作のお悩みを解決します。 - MBコンシェル</title>
-<meta name="description" content="MBコンシェルでは、山梨を中心にホームページ制作・ネットショップ構築・システム構築・WEBマーケティング・WEBコンサルティング・ブランディングを主軸に、会社案内・パンフレット・名刺等のDTP制作まで企業の皆様の発展をトータルサポートします。">
-<link rel="canonical" href="https://mb-concierge.com/">
+<title>MBコンシェル｜山梨のホームページ制作・ネットショップ・Web集客の相談窓口</title>
+<meta name="description" content="山梨を中心に、スマホで見やすいホームページ制作、ネットショップ、Googleマップ・SNS・LINEの集客、予約や業務のシステム化、名刺・封筒などのDTP制作までまとめてご相談いただけます。ご相談とHP無料診断は無料です。">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:type" content="website">
-<meta property="og:title" content="山梨を中心にホームページ制作のお悩みを解決します。 - MBコンシェル">
+<meta property="og:title" content="MBコンシェル｜山梨のホームページ制作・ネットショップ・Web集客の相談窓口">
 <meta property="og:site_name" content="MBコンシェル">
 <link rel="icon" href="assets/wp-content/uploads/2018/08/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,700;0,900;1,900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common/mbc.css">
 <link rel="preload" as="image" href="chara/12-1600.webp" imagesrcset="chara/12-800.webp 800w, chara/12-1600.webp 1586w" imagesizes="100vw">
-<style>
-:root{--ink:#0c0f16;--ink2:#151a24;--paper:#f5f3ef;--line:#e3dfd8;--red:#DB1D16;--tx:#1b1d22;--mute:#5d6170;--c:#E2412F;--c2:#F2B544;--en:"Inter Tight",system-ui,sans-serif;--ja:"Noto Sans JP",system-ui,sans-serif}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--ja);color:var(--tx);background:#fff;line-height:1.85;overflow-x:hidden}
-img{max-width:100%;display:block}
-a{color:inherit}
-.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;left:12px;top:-60px;z-index:100;background:#fff;color:#000;padding:8px 14px;border-radius:6px}
-.skip:focus{top:12px}
-:focus-visible{outline:3px solid var(--c2);outline-offset:3px}
-
-/* header */
-.hd{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,3vw,40px);color:#fff;transition:background .3s,color .3s,box-shadow .3s}
-.hd.solid{background:rgba(255,255,255,.94);color:var(--tx);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(8px)}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;letter-spacing:.04em;font-size:17px;white-space:nowrap}
-.logo img{width:36px;height:36px;border-radius:8px;object-fit:cover}
-.gnav{display:flex;align-items:center;gap:clamp(14px,2vw,28px);font-size:14px;font-weight:700}
-.gnav a{text-decoration:none;position:relative;white-space:nowrap}
-.gnav a:not(.cta)::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .3s}
-.gnav a:not(.cta):hover::after{transform:scaleX(1);transform-origin:left}
-.cta{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff!important;padding:10px 20px;border-radius:999px;text-decoration:none;font-weight:700}
-.menu-btn{display:none;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer;padding:10px}
-.menu-btn span{display:block;height:2px;background:currentColor;margin:6px 0;transition:transform .3s}
-@media (max-width:900px){
- .menu-btn{display:block}
- .gnav{position:fixed;inset:0;background:var(--ink);color:#fff;flex-direction:column;justify-content:center;font-size:20px;gap:22px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
- .gnav.open{opacity:1;visibility:visible}
- .menu-btn{position:relative;z-index:2}
- .hd.navopen{color:#fff;background:transparent;box-shadow:none}
- .menu-btn[aria-expanded=true] span:first-child{transform:translateY(4px) rotate(45deg)}
- .menu-btn[aria-expanded=true] span:last-child{transform:translateY(-4px) rotate(-45deg)}
-}
-
-/* hero */
-.hero{position:relative;height:100svh;min-height:600px;background:var(--ink);color:#fff;overflow:hidden;isolation:isolate}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
-.slide.on{opacity:1}
-.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;transform:scale(1.08);transition:transform 7s linear}
-.slide.on img{transform:scale(1)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,10,16,.88) 0%,rgba(8,10,16,.55) 42%,rgba(8,10,16,0) 75%),linear-gradient(0deg,rgba(8,10,16,.75),rgba(8,10,16,0) 40%);z-index:1;pointer-events:none}
-.hero-in{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:center;padding:96px clamp(20px,6vw,96px) 140px}
-.hero-kicker{font-family:var(--en);font-weight:700;letter-spacing:.24em;font-size:13px;margin:0 0 18px;color:var(--c2)}
-.hero h1{margin:0;font-size:clamp(28px,4.4vw,60px);line-height:1.35;font-weight:900;letter-spacing:.02em}
-@media (min-width:761px){.hero h1 .ln span{white-space:nowrap}}
-.hero h1 .ln{display:block;overflow:hidden}
-.hero h1 .ln span{display:inline-block;transform:translateY(110%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.hero.ready h1 .ln span{transform:none}
-.hero h1 .ln:nth-child(2) span{transition-delay:.12s}
-.hero-lead{margin:22px 0 30px;max-width:34em;font-size:clamp(14px,1.3vw,16px);color:rgba(255,255,255,.85)}
-.hero-btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid currentColor;transition:background .25s,color .25s,transform .25s}
-.btn:hover{transform:translateY(-2px)}
-.btn.red{background:var(--red);border-color:var(--red);color:#fff}
-.btn.ghost{color:#fff}
-.btn.ghost:hover{background:#fff;color:var(--ink)}
-.giant{position:absolute;left:0;bottom:-.18em;z-index:2;font-family:var(--en);font-weight:900;font-size:clamp(90px,17vw,260px);line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.28);letter-spacing:-.02em;animation:drift 40s linear infinite;pointer-events:none}
-@keyframes drift{to{transform:translateX(-50%)}}
-.hero-ctrl{position:absolute;right:clamp(16px,4vw,56px);bottom:clamp(24px,5vh,48px);z-index:4;display:flex;align-items:center;gap:14px;font-family:var(--en);font-weight:700;font-size:13px}
-.dots{display:flex;gap:10px}
-.dots button{width:56px;height:3px;border:0;padding:0;background:rgba(255,255,255,.3);cursor:pointer;position:relative;overflow:hidden}
-.dots button::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
-.dots button.on::after{animation:prog var(--dur,7s) linear forwards}
-.hero.paused .dots button.on::after{animation:none;transform:scaleX(1)}
-@keyframes prog{to{transform:scaleX(1)}}
-.pause{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:none;color:#fff;cursor:pointer;font-size:11px}
-.scroll-cue{position:absolute;left:clamp(20px,6vw,96px);bottom:clamp(24px,5vh,48px);z-index:4;font-family:var(--en);font-size:11px;letter-spacing:.3em;writing-mode:vertical-rl;display:flex;align-items:center;gap:10px}
-.scroll-cue::after{content:"";width:1px;height:48px;background:linear-gradient(#fff,transparent);animation:cue 1.8s ease-in-out infinite}
-@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-
-/* news strip */
-.news-strip{background:var(--ink2);color:#fff}
-.news-strip .wrap{display:flex;align-items:center;gap:20px;padding:16px 0;font-size:14px}
-.news-strip b{font-family:var(--en);letter-spacing:.2em;font-size:12px;color:var(--c2)}
-.news-strip a{text-decoration:none;display:flex;gap:14px;min-width:0;flex:1}
-.news-strip a span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.news-strip time{color:rgba(255,255,255,.6);font-family:var(--en);white-space:nowrap}
-.news-strip .more{flex:none;font-size:13px;text-decoration:underline}
-
-/* section heads */
-.sec{padding:clamp(80px,12vw,160px) 0}
-.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,64px)}
-.sh-en{display:block;font-family:var(--en);font-weight:900;font-size:clamp(52px,9vw,140px);line-height:.9;letter-spacing:-.03em}
-.sh-ja{display:block;margin-top:14px;font-size:15px;font-weight:700;color:var(--mute)}
-.sh-ja::before{content:"";display:inline-block;width:28px;height:2px;background:var(--red);vertical-align:middle;margin-right:10px}
-.sh p{max-width:30em;margin:0;color:var(--mute)}
-
-/* about */
-.about{background:#fff}
-.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}
-.about-catch{font-size:clamp(34px,5.4vw,78px);line-height:1.25;font-weight:900;margin:0;letter-spacing:.01em}
-.about-catch em{font-style:normal;background:linear-gradient(transparent 62%,rgba(219,29,22,.22) 62%)}
-.about-tx p{margin:0 0 1.2em;font-size:16px}
-.about-tx strong{background:linear-gradient(transparent 60%,#f8e2a8 60%)}
-
-/* guides */
-.guides{position:relative;background:var(--ink);color:#fff;overflow:hidden;transition:background .6s}
-.guides::before{content:"";position:absolute;inset:-20%;background:radial-gradient(40% 40% at 75% 30%,color-mix(in srgb,var(--c) 45%,transparent),transparent 70%),radial-gradient(35% 35% at 15% 85%,color-mix(in srgb,var(--c2) 22%,transparent),transparent 70%);opacity:.75;transition:background .6s;pointer-events:none}
-.guides .wrap{position:relative}
-.guides .sh-ja{color:rgba(255,255,255,.7)}
-.guides .sh p{color:rgba(255,255,255,.75)}
-.gcs{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:40px}
-.gc{all:unset;box-sizing:border-box;cursor:pointer;position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:3/4.4;display:block;outline-offset:3px;box-shadow:0 0 0 1px rgba(255,255,255,.12);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
-.gc:focus-visible{outline:3px solid var(--c2)}
-.gc-img{position:absolute;inset:0}
-.gc-img img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:saturate(.7) brightness(.7);transition:filter .4s,transform .6s}
-.gc::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent 55%)}
-.gc-tx{position:absolute;left:12px;right:12px;bottom:12px;z-index:1;display:flex;flex-direction:column;line-height:1.35}
-.gc-tx i{font-style:normal;font-family:var(--en);font-weight:700;font-size:10px;letter-spacing:.14em;color:var(--c2)}
-.gc-tx b{font-size:20px;font-weight:900;margin:2px 0}
-.gc-tx small{font-size:11px;color:rgba(255,255,255,.8)}
-.gc:hover,.gc[aria-selected=true]{transform:translateY(-8px);box-shadow:0 0 0 2px var(--c),0 18px 40px -10px var(--c)}
-.gc:hover .gc-img img,.gc[aria-selected=true] .gc-img img{filter:none;transform:scale(1.05)}
-.gp{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:clamp(18px,3vw,40px)}
-.js .gp[data-off]{display:none}
-.gp.show .gp-fig img{animation:pop .7s cubic-bezier(.2,.8,.2,1)}
-.gp.show .gp-tx{animation:rise .6s .1s both cubic-bezier(.2,.8,.2,1)}
-@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}}
-.gp-fig{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 0 0 2px var(--c),0 30px 80px -30px var(--c)}
-.gp-fig img{width:100%;aspect-ratio:1;object-fit:cover}
-.gp-big{position:absolute;left:12px;bottom:-.12em;font-family:var(--en);font-weight:900;font-style:italic;font-size:clamp(40px,6vw,84px);line-height:1;color:#fff;mix-blend-mode:overlay;opacity:.9;white-space:nowrap}
-.gp-who{margin:0 0 6px;font-size:13px;color:var(--c2)}
-.gp-who b{font-size:16px;color:#fff}
-.gp h3{margin:0 0 14px;font-size:clamp(24px,3vw,40px);line-height:1.3;font-weight:900}
-.gp h3::after{content:"";display:block;width:64px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--c),var(--c2));margin-top:14px}
-.gp-lead{margin:0 0 16px;color:rgba(255,255,255,.88)}
-.gp ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:6px}
-.gp li{position:relative;padding-left:22px;font-size:15px}
-.gp li::before{content:"";position:absolute;left:0;top:.72em;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
-.gp-links{display:flex;flex-wrap:wrap;gap:10px;margin:0}
-.gp-links a{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);text-decoration:none;font-size:14px;font-weight:700;transition:background .25s,border-color .25s}
-.gp-links a:hover{background:var(--c);border-color:var(--c)}
-.trail{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;pointer-events:none;z-index:60;background:var(--c2);box-shadow:0 0 12px 3px var(--c);opacity:0}
-.trail.go{animation:tr .7s ease-out forwards}
-@keyframes tr{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(.2)}}
-
-/* worries */
-.worry{background:var(--paper)}
-.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.wc{background:#fff;border-radius:18px;padding:30px 26px 28px;position:relative;overflow:hidden;border:1px solid var(--line)}
-.wc i{font-family:var(--en);font-style:normal;font-weight:900;font-size:64px;line-height:1;color:var(--paper);position:absolute;right:16px;top:8px;-webkit-text-stroke:1px var(--line)}
-.wc h3{position:relative;margin:0 0 12px;font-size:21px;font-weight:900}
-.wc p{position:relative;margin:0;color:var(--mute);font-size:15px}
-.center{text-align:center;margin-top:40px}
-.btn.dark{color:var(--tx)}
-.btn.dark:hover{background:var(--tx);color:#fff}
-
-/* flow */
-.flow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:f;border-top:1px solid var(--line)}
-.flow li{padding:28px 20px 10px 0;border-right:1px solid var(--line);counter-increment:f}
-.flow li:last-child{border-right:0}
-.flow li+li{padding-left:20px}
-.flow li::before{content:counter(f,decimal-leading-zero);display:block;font-family:var(--en);font-weight:900;font-size:44px;line-height:1;color:var(--red);margin-bottom:12px}
-.flow h3{margin:0 0 8px;font-size:18px}
-.flow p{margin:0;font-size:14px;color:var(--mute)}
-
-/* works */
-.works{background:var(--ink);color:#fff;overflow:hidden}
-.works .sh-ja{color:rgba(255,255,255,.7)}
-.works .sh p{color:rgba(255,255,255,.75)}
-.mq{display:flex;overflow:hidden;margin-bottom:18px;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.mq ul{list-style:none;margin:0;padding:0;display:flex;gap:18px;flex:none;padding-right:18px;animation:mq 80s linear infinite}
-.mq.rev ul{animation-direction:reverse}
-.mq:hover ul{animation-play-state:paused}
-@keyframes mq{to{transform:translateX(-100%)}}
-.mq li{width:clamp(220px,24vw,320px);flex:none}
-.mq img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;background:#222}
-.mq span{display:block;font-size:12px;margin-top:8px;color:rgba(255,255,255,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.works .btn{color:#fff}
-.works .btn:hover{background:#fff;color:var(--ink)}
-
-/* blog */
-.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 24px}
-.post{text-decoration:none;display:block}
-.post figure{margin:0 0 14px;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:linear-gradient(135deg,#242a38,#0c0f16);display:grid;place-items:center}
-.post figure img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.post figure span{font-family:var(--en);font-weight:900;color:rgba(255,255,255,.18);font-size:40px}
-.post:hover figure img{transform:scale(1.05)}
-.post small{display:flex;gap:12px;font-size:12px;color:var(--mute)}
-.post small time{font-family:var(--en);font-weight:700}
-.post b{display:block;margin-top:6px;font-size:16px;line-height:1.6}
-.post:hover b{text-decoration:underline}
-.nlist{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--line)}
-.nlist a{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 4px;border-bottom:1px solid var(--line);text-decoration:none;font-size:15px}
-.nlist time{font-family:var(--en);font-weight:700;color:var(--mute)}
-.nlist a:hover span{color:var(--red)}
-
-/* contact */
-.contact{position:relative;background:var(--red);color:#fff;overflow:hidden}
-.contact .giant2{position:absolute;right:-.05em;bottom:-.2em;font-family:var(--en);font-weight:900;font-size:clamp(100px,20vw,300px);line-height:1;color:rgba(255,255,255,.1);pointer-events:none;white-space:nowrap}
-.ct-grid{position:relative;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
-.ct-grid h2{margin:0;font-size:clamp(30px,4.4vw,60px);line-height:1.3;font-weight:900}
-.ct-grid p{margin:16px 0 0}
-.ct-box{background:#fff;color:var(--tx);border-radius:20px;padding:30px 28px}
-.ct-box dl{margin:0 0 20px;display:grid;grid-template-columns:auto 1fr;gap:6px 16px}
-.ct-box dt{font-family:var(--en);font-weight:900;color:var(--red)}
-.ct-box dd{margin:0;font-weight:700;font-size:18px}
-.ct-box dd a{text-decoration:none}
-.ct-box .note{font-size:13px;color:var(--mute);margin:0 0 20px}
-.ct-box .btn{width:100%;justify-content:center}
-
-/* solutions + footer */
-.sol{padding:40px 16px;background:var(--paper);text-align:center;font-size:15px;line-height:2}
-.sol p{margin:0}
-.sol a{color:var(--red);margin:0 10px;text-decoration:underline}
-.ft{background:var(--ink);color:rgba(255,255,255,.8);padding:64px 0 28px;font-size:14px}
-.ft-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px}
-.ft h3{color:#fff;font-size:13px;font-family:var(--en);letter-spacing:.2em;margin:0 0 14px}
-.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.ft a{text-decoration:none}
-.ft a:hover{text-decoration:underline}
-.ft .co img{width:240px;border-radius:8px;margin-top:8px}
-.ft .copy{margin:48px 0 0;font-size:12px;color:rgba(255,255,255,.5);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-
-/* reveal */
-.rv{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0) * 90ms)}
-.rv.in{opacity:1;transform:none}
-.gc.rv.in:hover,.gc.rv.in[aria-selected=true]{transform:translateY(-8px)}
-.no-js .rv{opacity:1;transform:none}
-
-@media (max-width:1000px){
- .gcs{grid-template-columns:repeat(3,1fr)}
- .flow ol{grid-template-columns:1fr 1fr}
- .flow li,.flow li+li{padding:22px 16px 14px 0;border-right:0;border-bottom:1px solid var(--line)}
-}
-@media (max-width:760px){
- .wrap{width:calc(100% - 32px)}
- .hero{min-height:620px}
- .slide img{object-position:72% 50%}
- .hero::after{background:linear-gradient(0deg,rgba(8,10,16,.92) 8%,rgba(8,10,16,.55) 55%,rgba(8,10,16,.25))}
- .hero-in{justify-content:flex-end;padding-bottom:120px}
- .scroll-cue{display:none}
- .hero-ctrl{left:16px;right:auto}
- .dots button{width:40px}
- .news-strip .wrap{flex-wrap:wrap;gap:6px 14px}
- .news-strip a{flex-basis:100%;order:3}
- .news-strip .more{margin-left:auto}
- .about-grid,.ct-grid,.ft-grid{grid-template-columns:1fr}
- .gcs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 4px 18px;margin:0 -4px 24px;gap:12px}
- .gc{flex:0 0 42%;scroll-snap-align:start}
- .gp{grid-template-columns:1fr}
- .wgrid,.posts{grid-template-columns:1fr}
- .flow ol{grid-template-columns:1fr}
- .nlist a{grid-template-columns:1fr;gap:0}
- .sol a{display:inline-block;margin:0 6px}
-}
-@media (prefers-reduced-motion:reduce){
- *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
- .rv{opacity:1;transform:none}
- .slide img{transform:none}
- .hero h1 .ln span{transform:none}
- .mq{overflow-x:auto;mask-image:none}
- .mq.rev{display:none}
- .trail{display:none}
-}
-</style>
 </head>
-<body class="no-js">
+<body class="no-js" id="top" style="--c:#DB1D16;--c2:#F2B544">
 <a class="skip" href="#main">本文へ移動</a>
 <header class="hd" id="hd">
 <a class="logo" href="index.html"><img src="assets/wp-content/uploads/2018/08/logo.jpg" alt="" width="36" height="36">MBコンシェル</a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav" aria-label="メニューを開く"><span></span><span></span></button>
-<nav class="gnav" id="gnav" aria-label="メインメニュー">
-<a href="index.html" aria-current="page">ホーム</a>
-<a href="service/index.html">サービス内容</a>
-<a href="works/index.html">制作実績</a>
-<a href="blog/index.html">お役立ち情報</a>
-<a href="company/index.html">運営会社</a>
-<a class="cta" href="contact/index.html">お問い合わせ</a>
+<nav class="gnav" id="gnav" aria-label="メインメニュー"><ul class="gnav-l">
+<li><a href="index.html" aria-current="page">ホーム</a></li>
+<li class="has-sub"><a href="service/index.html">サービス<i aria-hidden="true">▾</i></a><ul class="sub"><li><a href="service/index.html">サービス一覧</a></li><li><a href="service/homepage/index.html">ホームページ制作</a></li><li><a href="service/analytics/index.html">解析・改善(SEO・AI検索)</a></li><li><a href="service/netshop/index.html">ネットショップ構築・運用</a></li><li><a href="service/marketing/index.html">Web集客(マップ・SNS・LINE)</a></li><li><a href="service/system/index.html">業務のシステム化・保守</a></li><li><a href="service/dtp/index.html">名刺・封筒・チラシ(DTP)</a></li><li><a href="service/dtp/business-card/index.html">名刺制作</a></li><li><a href="service/dtp/envelope/index.html">封筒制作</a></li></ul></li>
+<li class="has-sub"><a href="works/index.html">制作実績<i aria-hidden="true">▾</i></a><ul class="sub"><li><a href="works/index.html">制作実績トップ</a></li><li><a href="web/index.html">ホームページ制作実績</a></li><li><a href="dtp/index.html">DTP制作実績</a></li></ul></li>
+<li><a href="blog/index.html">お役立ち情報</a></li>
+<li><a href="company/index.html">運営会社</a></li>
+</ul>
+<div class="gnav-cta"><a class="tel-link" href="tel:0552682960">TEL 055-268-2960</a><a class="cta" href="contact/index.html">無料で相談する</a></div>
 </nav>
 </header>
-
 <main id="main">
-<section class="hero" id="hero" aria-label="メインビジュアル">
+<section class="hero" id="hero" aria-label="メインビジュアル" data-trail>
 <div class="slide on" data-kick="WEB &amp; DESIGN CONCIERGE"><img src="chara/12-1600.webp" srcset="chara/12-800.webp 800w, chara/12-1600.webp 1586w" sizes="100vw" alt="夜の竹林と月を背に、剣・巻物・大筆を手にした3人のキャラクター" width="1586" height="992" fetchpriority="high"></div>
 <div class="slide" data-kick="CREATE / GROW / SUPPORT"><img src="chara/18-1600.webp" srcset="chara/18-800.webp 800w, chara/18-1600.webp 1586w" sizes="100vw" alt="月夜の水辺に並ぶ3人のキャラクター" width="1586" height="992" loading="lazy"></div>
 <div class="giant" aria-hidden="true">MB CONCIERGE — MB CONCIERGE — </div>
 <div class="hero-in">
 <p class="hero-kicker" id="kick">WEB &amp; DESIGN CONCIERGE</p>
-<h1><span class="ln"><span>ホームページのお悩み、</span></span><span class="ln"><span>MBコンシェルにお任せください。</span></span></h1>
-<p class="hero-lead">山梨を中心に、ホームページ制作・ネットショップ構築・システム構築・Webマーケティングから、会社案内・名刺などのDTP制作まで。企業の皆さまの発展をトータルでサポートします。</p>
-<div class="hero-btns"><a class="btn red" href="contact/index.html">お問い合わせ <span aria-hidden="true">→</span></a><a class="btn ghost" href="#guides">サービスを見る</a></div>
+<h1><span class="ln"><span>ホームページのお悩み、</span></span><span class="ln"><span>まずは気軽にご相談ください。</span></span></h1>
+<p class="hero-lead">スマホで見やすいホームページ、ネットショップ、Googleマップ・SNS・LINEでの集客、予約や業務のシステム化、名刺・封筒まで。山梨を中心に、6人の案内役がまとめてお手伝いします。</p>
+<div class="hero-btns"><a class="btn red" href="contact/index.html">無料で相談する <span aria-hidden="true">→</span></a><a class="btn ghost" href="contact/index.html?topic=diag">HP無料診断を申し込む</a></div>
 </div>
 <div class="scroll-cue" aria-hidden="true">SCROLL</div>
 <div class="hero-ctrl"><span id="cnt">01 / 02</span><div class="dots"><button type="button" class="on" aria-label="スライド1"></button><button type="button" aria-label="スライド2"></button></div><button class="pause" type="button" aria-label="スライドを一時停止">II</button></div>
@@ -307,210 +49,131 @@ a{color:inherit}
 
 <div class="news-strip"><div class="wrap"><b>NEWS</b><a href="figma-jamboard-%EF%BD%9E%E6%A6%82%E8%A6%81%E3%81%A8%E4%BD%BF%E7%94%A8%E4%BE%8B%EF%BD%9E/index.html"><time datetime="2024-11-15">2024.11.15</time><span>Figma Jamboard ～概要と使用例～</span></a><a class="more" href="blog/index.html">一覧へ</a></div></div>
 
+<section class="sec pick" id="pick"><div class="wrap"><div class="sh"><h2><span class="sh-en rv">ISSUES</span><span class="sh-ja">お悩みから選ぶ</span></h2><p class="rv" style="--i:1">あてはまるものを選ぶと、担当の案内役とご相談の入口が開きます。</p></div>
+<ul class="pick-l"><li class="rv" style="--i:0"><a href="service/analytics/index.html" style="--c:#1FA79E;--c2:#9FE7D8"><img src="chara/13-800.webp" alt="" width="48" height="48" loading="lazy"><b>ホームページから問い合わせが来ない</b><small>ミオが案内 / 解析・改善</small></a></li><li class="rv" style="--i:1"><a href="service/homepage/index.html" style="--c:#E2412F;--c2:#F2B544"><img src="chara/19-800.webp" alt="" width="48" height="48" loading="lazy"><b>スマホで見にくい・古いまま</b><small>アカネが案内 / HP制作</small></a></li><li class="rv" style="--i:2"><a href="service/homepage/index.html" style="--c:#E2412F;--c2:#F2B544"><img src="chara/19-800.webp" alt="" width="48" height="48" loading="lazy"><b>採用ページがほしい</b><small>アカネが案内 / HP制作</small></a></li><li class="rv" style="--i:3"><a href="service/netshop/index.html" style="--c:#D19A2A;--c2:#F6D77A"><img src="chara/14-800.webp" alt="" width="48" height="48" loading="lazy"><b>ネットで商品を売りたい</b><small>ゴウが案内 / ネットショップ</small></a></li><li class="rv" style="--i:0"><a href="service/marketing/index.html" style="--c:#3F8E4A;--c2:#B9E08A"><img src="chara/17-800.webp" alt="" width="48" height="48" loading="lazy"><b>地図アプリやSNSで見つけてもらいたい</b><small>カイが案内 / Web集客</small></a></li><li class="rv" style="--i:1"><a href="service/marketing/index.html" style="--c:#3F8E4A;--c2:#B9E08A"><img src="chara/17-800.webp" alt="" width="48" height="48" loading="lazy"><b>リピーターを増やしたい</b><small>カイが案内 / Web集客</small></a></li><li class="rv" style="--i:2"><a href="service/system/index.html" style="--c:#2E5FAE;--c2:#9CC0F5"><img src="chara/15-800.webp" alt="" width="48" height="48" loading="lazy"><b>予約や受付の手間を減らしたい</b><small>ソウが案内 / システム・保守</small></a></li><li class="rv" style="--i:3"><a href="service/system/index.html" style="--c:#2E5FAE;--c2:#9CC0F5"><img src="chara/15-800.webp" alt="" width="48" height="48" loading="lazy"><b>保守・セキュリティが心配</b><small>ソウが案内 / システム・保守</small></a></li><li class="rv" style="--i:0"><a href="service/dtp/index.html" style="--c:#8B5CC9;--c2:#D6BDF7"><img src="chara/16-800.webp" alt="" width="48" height="48" loading="lazy"><b>名刺・封筒・チラシをそろえたい</b><small>シオンが案内 / DTP制作</small></a></li><li class="rv" style="--i:1"><a href="contact/index.html?topic=diag" style="--c:#DB1D16;--c2:#F2B544"><span class="pk-q" aria-hidden="true">?</span><b>何から始めればいいかわからない</b><small>まずはHP無料診断から</small></a></li></ul></div></section>
+
+<section class="sec guides" id="guides" style="--c:#E2412F;--c2:#F2B544" data-trail>
+<div class="wrap">
+<div class="sh"><h2><span class="sh-en rv">GUIDES</span><span class="sh-ja">案内役を選んで、サービスを見る</span></h2><p class="rv" style="--i:1">6人の案内役が、それぞれの担当サービスをご紹介します。気になるキャラクターを選んでください。</p></div>
+<div class="gcs" role="tablist" aria-label="案内役とサービス">
+<button class="gc rv" type="button" role="tab" id="tab-homepage" aria-controls="panel-homepage" aria-selected="true" tabindex="0" data-g="homepage" style="--c:#E2412F;--c2:#F2B544;--i:0">
+<span class="gc-img"><img src="chara/19-800.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></span>
+<span class="gc-tx"><i>01 / HOMEPAGE</i><b>アカネ</b><small>ホームページ制作</small></span></button>
+<button class="gc rv" type="button" role="tab" id="tab-analytics" aria-controls="panel-analytics" aria-selected="false" tabindex="-1" data-g="analytics" style="--c:#1FA79E;--c2:#9FE7D8;--i:1">
+<span class="gc-img"><img src="chara/13-800.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></span>
+<span class="gc-tx"><i>02 / ANALYTICS</i><b>ミオ</b><small>解析・改善(SEO・AI検索)</small></span></button>
+<button class="gc rv" type="button" role="tab" id="tab-netshop" aria-controls="panel-netshop" aria-selected="false" tabindex="-1" data-g="netshop" style="--c:#D19A2A;--c2:#F6D77A;--i:2">
+<span class="gc-img"><img src="chara/14-800.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></span>
+<span class="gc-tx"><i>03 / NET SHOP</i><b>ゴウ</b><small>ネットショップ構築・運用</small></span></button>
+<button class="gc rv" type="button" role="tab" id="tab-marketing" aria-controls="panel-marketing" aria-selected="false" tabindex="-1" data-g="marketing" style="--c:#3F8E4A;--c2:#B9E08A;--i:3">
+<span class="gc-img"><img src="chara/17-800.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></span>
+<span class="gc-tx"><i>04 / MARKETING</i><b>カイ</b><small>Web集客(マップ・SNS・LINE)</small></span></button>
+<button class="gc rv" type="button" role="tab" id="tab-system" aria-controls="panel-system" aria-selected="false" tabindex="-1" data-g="system" style="--c:#2E5FAE;--c2:#9CC0F5;--i:4">
+<span class="gc-img"><img src="chara/15-800.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></span>
+<span class="gc-tx"><i>05 / SYSTEM</i><b>ソウ</b><small>業務のシステム化・保守</small></span></button>
+<button class="gc rv" type="button" role="tab" id="tab-dtp" aria-controls="panel-dtp" aria-selected="false" tabindex="-1" data-g="dtp" style="--c:#8B5CC9;--c2:#D6BDF7;--i:5">
+<span class="gc-img"><img src="chara/16-800.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></span>
+<span class="gc-tx"><i>06 / DTP</i><b>シオン</b><small>名刺・封筒・チラシ(DTP)</small></span></button>
+</div>
+<section class="gp" role="tabpanel" id="panel-homepage" aria-labelledby="tab-homepage" data-g="homepage" style="--c:#E2412F;--c2:#F2B544">
+<div class="gp-fig"><img src="chara/19-800.webp" alt="ホームページ制作を案内するキャラクター「アカネ」" width="800" height="800" loading="lazy" decoding="async"><span class="gp-big" aria-hidden="true">HOMEPAGE</span></div>
+<div class="gp-tx"><p class="gp-who"><b>アカネ</b> が案内します ── 大きな筆で、会社の顔を描く担当</p>
+<h3>ホームページ制作</h3><p class="gp-lead">お客さまも求職者も、まずスマホで会社を調べます。「見つけてもらえる」「読んでもらえる」「問い合わせしやすい」ホームページを、目的から逆算してつくります。</p>
+<ul><li>目的と目標から設計</li><li>スマホ前提のデザイン</li><li>原稿づくりからお手伝い</li><li>自分で更新できる</li></ul>
+<p class="gp-links"><a class="go" href="service/homepage/index.html">詳しく見る<span aria-hidden="true">→</span></a><a class="ask-b" href="contact/index.html?topic=homepage">この相談はアカネに(無料)<span aria-hidden="true">→</span></a></p></div></section>
+<section class="gp" role="tabpanel" id="panel-analytics" aria-labelledby="tab-analytics" data-g="analytics" style="--c:#1FA79E;--c2:#9FE7D8" data-off>
+<div class="gp-fig"><img src="chara/13-800.webp" alt="解析・改善(SEO・AI検索)を案内するキャラクター「ミオ」" width="800" height="800" loading="lazy" decoding="async"><span class="gp-big" aria-hidden="true">ANALYTICS</span></div>
+<div class="gp-tx"><p class="gp-who"><b>ミオ</b> が案内します ── 地図と虫めがねで、サイトの現在地を調べる担当</p>
+<h3>解析・改善(SEO・AI検索)</h3><p class="gp-lead">つくったあとが本番です。アクセス解析で「どこから来て、どこで離れているか」を確かめ、問い合わせにつながるホームページへ少しずつ改善します。</p>
+<ul><li>アクセス解析</li><li>検索で見つけてもらう(SEO)</li><li>AI検索への対応</li><li>導線の改善</li></ul>
+<p class="gp-links"><a class="go" href="service/analytics/index.html">詳しく見る<span aria-hidden="true">→</span></a><a class="ask-b" href="contact/index.html?topic=analytics">この相談はミオに(無料)<span aria-hidden="true">→</span></a></p></div></section>
+<section class="gp" role="tabpanel" id="panel-netshop" aria-labelledby="tab-netshop" data-g="netshop" style="--c:#D19A2A;--c2:#F6D77A" data-off>
+<div class="gp-fig"><img src="chara/14-800.webp" alt="ネットショップ構築・運用を案内するキャラクター「ゴウ」" width="800" height="800" loading="lazy" decoding="async"><span class="gp-big" aria-hidden="true">NET SHOP</span></div>
+<div class="gp-tx"><p class="gp-who"><b>ゴウ</b> が案内します ── そろばん片手に、売れる仕組みを考える担当</p>
+<h3>ネットショップ構築・運用</h3><p class="gp-lead">店頭の商品を、ネットでも買えるように。ネットショップの立ち上げから、商品ページの見せ方、日々の運用まで一緒に考えます。</p>
+<ul><li>ネットショップの構築</li><li>商品ページの見せ方</li><li>スマホで買いやすく</li><li>運用のご相談</li></ul>
+<p class="gp-links"><a class="go" href="service/netshop/index.html">詳しく見る<span aria-hidden="true">→</span></a><a class="ask-b" href="contact/index.html?topic=netshop">この相談はゴウに(無料)<span aria-hidden="true">→</span></a></p></div></section>
+<section class="gp" role="tabpanel" id="panel-marketing" aria-labelledby="tab-marketing" data-g="marketing" style="--c:#3F8E4A;--c2:#B9E08A" data-off>
+<div class="gp-fig"><img src="chara/17-800.webp" alt="Web集客(マップ・SNS・LINE)を案内するキャラクター「カイ」" width="800" height="800" loading="lazy" decoding="async"><span class="gp-big" aria-hidden="true">MARKETING</span></div>
+<div class="gp-tx"><p class="gp-who"><b>カイ</b> が案内します ── 羅針盤で、進む方向を決める担当</p>
+<h3>Web集客(マップ・SNS・LINE)</h3><p class="gp-lead">ホームページだけでなく、地図アプリ・SNS・LINE も、お客さまとの入口です。それぞれの役割を決めて、無理なく続く集客の仕組みをつくります。</p>
+<ul><li>Googleビジネスプロフィールの整備</li><li>SNS・ショート動画のご相談</li><li>LINE公式アカウント</li><li>入口の役割分担</li></ul>
+<p class="gp-links"><a class="go" href="service/marketing/index.html">詳しく見る<span aria-hidden="true">→</span></a><a class="ask-b" href="contact/index.html?topic=marketing">この相談はカイに(無料)<span aria-hidden="true">→</span></a></p></div></section>
+<section class="gp" role="tabpanel" id="panel-system" aria-labelledby="tab-system" data-g="system" style="--c:#2E5FAE;--c2:#9CC0F5" data-off>
+<div class="gp-fig"><img src="chara/15-800.webp" alt="業務のシステム化・保守を案内するキャラクター「ソウ」" width="800" height="800" loading="lazy" decoding="async"><span class="gp-big" aria-hidden="true">SYSTEM</span></div>
+<div class="gp-tx"><p class="gp-who"><b>ソウ</b> が案内します ── 扇子ひとつで、裏側を涼しく整える担当</p>
+<h3>業務のシステム化・保守</h3><p class="gp-lead">電話と紙の予約受付、Excel の顧客管理、ホームページの保守。毎日の「手間」と「不安」を、システム化と保守で軽くします。</p>
+<ul><li>予約・受付・顧客管理のシステム化</li><li>生成AI・RPAで業務を効率化</li><li>ホームページの保守・更新</li><li>セキュリティ対策</li></ul>
+<p class="gp-links"><a class="go" href="service/system/index.html">詳しく見る<span aria-hidden="true">→</span></a><a class="ask-b" href="contact/index.html?topic=system">この相談はソウに(無料)<span aria-hidden="true">→</span></a></p></div></section>
+<section class="gp" role="tabpanel" id="panel-dtp" aria-labelledby="tab-dtp" data-g="dtp" style="--c:#8B5CC9;--c2:#D6BDF7" data-off>
+<div class="gp-fig"><img src="chara/16-800.webp" alt="名刺・封筒・チラシ(DTP)を案内するキャラクター「シオン」" width="800" height="800" loading="lazy" decoding="async"><span class="gp-big" aria-hidden="true">DTP</span></div>
+<div class="gp-tx"><p class="gp-who"><b>シオン</b> が案内します ── 手紙とランタンで、紙のツールを届ける担当</p>
+<h3>名刺・封筒・チラシ(DTP)</h3><p class="gp-lead">名刺・封筒・チラシ・パンフレットは、お客さまが手に取る「会社の顔」です。ホームページと同じトーンでそろえると、どこで会社に触れても同じ印象が伝わります。</p>
+<ul><li>名刺制作</li><li>封筒制作</li><li>チラシ・パンフレット・会社案内</li><li>ポスター・懸垂幕</li></ul>
+<p class="gp-links"><a class="go" href="service/dtp/index.html">詳しく見る<span aria-hidden="true">→</span></a><a class="ask-b" href="contact/index.html?topic=dtp">この相談はシオンに(無料)<span aria-hidden="true">→</span></a></p></div></section>
+</div>
+</section>
+
 <section class="sec about" id="about">
 <div class="wrap">
 <div class="sh"><h2><span class="sh-en rv">ABOUT</span><span class="sh-ja">MBコンシェルとは</span></h2></div>
 <div class="about-grid">
-<p class="about-catch rv">事業の価値を、<br><em>お客さまと共に</em><br>高めていく。</p>
+<p class="about-catch rv">つくって終わりに<br><em>しない</em>、<br>Webの相談窓口。</p>
 <div class="about-tx rv" style="--i:1">
-<p>MBコンシェルは、各分野のスペシャリストがお客さまと一緒に「企業の価値」を高め、社会の好循環をつくる、ホームページ制作・Webマーケティング・ブランディングに特化した<strong>「IT・Webコンサルティングサービス」</strong>です。</p>
-<p>SEO対策やアクセス解析などの専門知識と、豊富な実践経験をもつコンシェルジュが、直接お会いしてご要望を伺います。続けられる事業の仕組みづくりのために、事業・経営の戦略も含めて<strong>ITをトータルでサポート</strong>できることが私たちの強みです。</p>
-<p>「安さ」を売りにするのではなく、お客さまの志に寄り添い、事業と経営を一緒につくる「共創」を大切に、サービスを磨き続けます。</p>
+<p>MBコンシェルは、山梨の株式会社メディアブレインが運営する、ホームページ制作・Webマーケティング・ブランディングの相談窓口です。</p>
+<p>担当者が直接お会いしてご要望を伺い、ホームページだけでなく、ネットショップ、Googleマップ・SNS・LINEでの集客、予約や業務のシステム化、名刺やチラシなどの印刷物まで、<strong>まとめてご相談いただけます</strong>。</p>
+<p>「安さ」を売りにするのではなく、お客さまの事業を一緒に考え、問い合わせや応募という<strong>結果につながるまで</strong>伴走することを大切にしています。</p>
+<div class="cta-row"><a class="btn red" href="contact/index.html?topic=other">無料で相談する <span aria-hidden="true">→</span></a><a class="btn line" href="tel:0552682960">電話で相談 055-268-2960</a></div>
 </div>
 </div>
 </div>
 </section>
 
-<section class="sec guides" id="guides" style="--c:#E2412F;--c2:#F2B544">
-<div class="wrap">
-<div class="sh"><h2><span class="sh-en rv">GUIDES</span><span class="sh-ja">案内役を選んで、サービスを見る</span></h2><p class="rv" style="--i:1">6人の案内役が、それぞれの担当サービスをご紹介します。気になるキャラクターを選んでください。</p></div>
-<div class="gcs" role="tablist" aria-label="案内役とサービス">
-<button class="gc rv" type="button" role="tab" id="tab-design" aria-controls="panel-design" aria-selected="true" tabindex="0" data-g="design" style="--c:#E2412F;--c2:#F2B544;--i:0">
-<span class="gc-img"><img src="chara/19-800.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></span>
-<span class="gc-tx"><i>01 / DESIGN</i><b>アカネ</b><small>ホームページ制作</small></span></button>
-<button class="gc rv" type="button" role="tab" id="tab-research" aria-controls="panel-research" aria-selected="false" tabindex="-1" data-g="research" style="--c:#1FA79E;--c2:#9FE7D8;--i:1">
-<span class="gc-img"><img src="chara/13-800.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></span>
-<span class="gc-tx"><i>02 / RESEARCH</i><b>ミオ</b><small>SEO対策・アクセス解析</small></span></button>
-<button class="gc rv" type="button" role="tab" id="tab-shop" aria-controls="panel-shop" aria-selected="false" tabindex="-1" data-g="shop" style="--c:#D19A2A;--c2:#F6D77A;--i:2">
-<span class="gc-img"><img src="chara/14-800.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></span>
-<span class="gc-tx"><i>03 / NET SHOP</i><b>ゴウ</b><small>ネットショップ構築</small></span></button>
-<button class="gc rv" type="button" role="tab" id="tab-marketing" aria-controls="panel-marketing" aria-selected="false" tabindex="-1" data-g="marketing" style="--c:#3F8E4A;--c2:#B9E08A;--i:3">
-<span class="gc-img"><img src="chara/17-800.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></span>
-<span class="gc-tx"><i>04 / MARKETING</i><b>カイ</b><small>Webマーケティング・コンサルティング</small></span></button>
-<button class="gc rv" type="button" role="tab" id="tab-system" aria-controls="panel-system" aria-selected="false" tabindex="-1" data-g="system" style="--c:#2E5FAE;--c2:#9CC0F5;--i:4">
-<span class="gc-img"><img src="chara/15-800.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></span>
-<span class="gc-tx"><i>05 / SYSTEM</i><b>ソウ</b><small>システム構築・保守</small></span></button>
-<button class="gc rv" type="button" role="tab" id="tab-dtp" aria-controls="panel-dtp" aria-selected="false" tabindex="-1" data-g="dtp" style="--c:#8B5CC9;--c2:#D6BDF7;--i:5">
-<span class="gc-img"><img src="chara/16-800.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></span>
-<span class="gc-tx"><i>06 / DTP</i><b>シオン</b><small>DTP制作(名刺・封筒・パンフレット)</small></span></button>
-</div>
-<section class="gp" role="tabpanel" id="panel-design" aria-labelledby="tab-design" data-g="design" style="--c:#E2412F;--c2:#F2B544">
-<div class="gp-fig"><img src="chara/19-800.webp" alt="ホームページ制作を案内するキャラクター「アカネ」" width="800" height="800" loading="lazy" decoding="async"><span class="gp-big" aria-hidden="true">DESIGN</span></div>
-<div class="gp-tx"><p class="gp-who"><b>アカネ</b> が案内します ── 大きな筆で、会社の顔を描く担当</p>
-<h3>ホームページ制作</h3><p class="gp-lead">ホームページは、企業の品格を映す鏡です。ご予算とご要望に合わせたプランで、スマートフォンにも対応したサイトをつくります。</p>
-<ul><li>ご予算・ご要望に応じたプラン</li><li>スマートフォン対応サイト構築</li><li>レンタルサーバー・独自ドメインの用意</li></ul>
-<p class="gp-links"><a href="service/homepage/index.html">ホームページ制作の詳細<span aria-hidden="true">→</span></a><a href="web/index.html">ホームページ制作実績<span aria-hidden="true">→</span></a></p></div></section>
-<section class="gp" role="tabpanel" id="panel-research" aria-labelledby="tab-research" data-g="research" style="--c:#1FA79E;--c2:#9FE7D8" data-off>
-<div class="gp-fig"><img src="chara/13-800.webp" alt="SEO対策・アクセス解析を案内するキャラクター「ミオ」" width="800" height="800" loading="lazy" decoding="async"><span class="gp-big" aria-hidden="true">RESEARCH</span></div>
-<div class="gp-tx"><p class="gp-who"><b>ミオ</b> が案内します ── 地図と虫めがねで、サイトの現在地を調べる担当</p>
-<h3>SEO対策・アクセス解析</h3><p class="gp-lead">どこから人が来て、どこで離れているのか。アクセス解析で効果を測り、改善のご提案につなげます。SEO対策も、MBコンシェルの専門分野です。</p>
-<ul><li>SEO対策</li><li>月次アクセス解析レポート</li><li>効果測定と改善のご提案</li></ul>
-<p class="gp-links"><a href="service/homepage/index.html">制作の流れと運用プラン<span aria-hidden="true">→</span></a><a href="contact/index.html">解析について相談する<span aria-hidden="true">→</span></a></p></div></section>
-<section class="gp" role="tabpanel" id="panel-shop" aria-labelledby="tab-shop" data-g="shop" style="--c:#D19A2A;--c2:#F6D77A" data-off>
-<div class="gp-fig"><img src="chara/14-800.webp" alt="ネットショップ構築を案内するキャラクター「ゴウ」" width="800" height="800" loading="lazy" decoding="async"><span class="gp-big" aria-hidden="true">NET SHOP</span></div>
-<div class="gp-tx"><p class="gp-who"><b>ゴウ</b> が案内します ── そろばん片手に、売れる仕組みを考える担当</p>
-<h3>ネットショップ構築</h3><p class="gp-lead">商品を手に取れないネットショップだからこそ、見せ方と使いやすさが大切です。ショップの立ち上げから、その後の運用までご相談いただけます。</p>
-<ul><li>ネットショップの構築</li><li>商品ページの見せ方のご相談</li><li>公開後の運用サポート</li></ul>
-<p class="gp-links"><a href="%E3%83%8D%E3%83%83%E3%83%88%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97%E3%81%A8%E9%87%8F%E8%B2%A9%E5%BA%97%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/index.html">コラム: ネットショップと量販店について<span aria-hidden="true">→</span></a><a href="contact/index.html">ネットショップについて相談する<span aria-hidden="true">→</span></a></p></div></section>
-<section class="gp" role="tabpanel" id="panel-marketing" aria-labelledby="tab-marketing" data-g="marketing" style="--c:#3F8E4A;--c2:#B9E08A" data-off>
-<div class="gp-fig"><img src="chara/17-800.webp" alt="Webマーケティング・コンサルティングを案内するキャラクター「カイ」" width="800" height="800" loading="lazy" decoding="async"><span class="gp-big" aria-hidden="true">MARKETING</span></div>
-<div class="gp-tx"><p class="gp-who"><b>カイ</b> が案内します ── 羅針盤で、進む方向を決める担当</p>
-<h3>Webマーケティング・コンサルティング</h3><p class="gp-lead">ホームページを、事業を伸ばす道具にするために。Webマーケティングとブランディングの知見をもとに、事業・経営の戦略も含めて一緒に考えます。</p>
-<ul><li>Webマーケティング</li><li>Webコンサルティング</li><li>ブランディング</li></ul>
-<p class="gp-links"><a href="../../web.html">メディアブレインの「売れるHP」<span aria-hidden="true">→</span></a><a href="contact/index.html">集客について相談する<span aria-hidden="true">→</span></a></p></div></section>
-<section class="gp" role="tabpanel" id="panel-system" aria-labelledby="tab-system" data-g="system" style="--c:#2E5FAE;--c2:#9CC0F5" data-off>
-<div class="gp-fig"><img src="chara/15-800.webp" alt="システム構築・保守を案内するキャラクター「ソウ」" width="800" height="800" loading="lazy" decoding="async"><span class="gp-big" aria-hidden="true">SYSTEM</span></div>
-<div class="gp-tx"><p class="gp-who"><b>ソウ</b> が案内します ── 扇子ひとつで、裏側を涼しく整える担当</p>
-<h3>システム構築・保守</h3><p class="gp-lead">システムの構築から、公開後の保守・メンテナンスまで。操作方法などのご質問には、お電話での技術サポートでお応えします。</p>
-<ul><li>システム構築</li><li>サイト保守・メンテナンス</li><li>技術サポート(操作方法などのお電話でのお問い合わせ対応)</li></ul>
-<p class="gp-links"><a href="%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%AE%E6%9B%B4%E6%96%B0%E3%81%8C%E3%81%A7%E3%81%8D%E3%81%AA%E3%81%84%E6%96%B9%E3%81%B8/index.html">コラム: ホームページの更新ができない方へ<span aria-hidden="true">→</span></a><a href="contact/index.html">システムについて相談する<span aria-hidden="true">→</span></a></p></div></section>
-<section class="gp" role="tabpanel" id="panel-dtp" aria-labelledby="tab-dtp" data-g="dtp" style="--c:#8B5CC9;--c2:#D6BDF7" data-off>
-<div class="gp-fig"><img src="chara/16-800.webp" alt="DTP制作(名刺・封筒・パンフレット)を案内するキャラクター「シオン」" width="800" height="800" loading="lazy" decoding="async"><span class="gp-big" aria-hidden="true">DTP</span></div>
-<div class="gp-tx"><p class="gp-who"><b>シオン</b> が案内します ── 手紙とランタンで、紙のツールを届ける担当</p>
-<h3>DTP制作(名刺・封筒・パンフレット)</h3><p class="gp-lead">名刺も封筒も、相手が最初に手に取る「会社の顔」です。会社案内・パンフレット・名刺・封筒まで、デザインからまとめてお任せいただけます。</p>
-<ul><li>名刺制作</li><li>封筒制作</li><li>会社案内・パンフレットなどのDTP制作</li></ul>
-<p class="gp-links"><a href="service/dtp/business-card/index.html">名刺制作<span aria-hidden="true">→</span></a><a href="service/dtp/envelope/index.html">封筒制作<span aria-hidden="true">→</span></a><a href="dtp/index.html">DTP制作実績<span aria-hidden="true">→</span></a></p></div></section>
-</div>
-</section>
-
-<section class="sec worry" id="worry">
-<div class="wrap">
-<div class="sh"><h2><span class="sh-en rv">ISSUES</span><span class="sh-ja">企業の経営者さま、個人事業主さまへ</span></h2><p class="rv" style="--i:1">ホームページについて、こんなお悩みはありませんか。MBコンシェルが一緒に解決します。</p></div>
-<div class="wgrid">
-<article class="wc rv"><i aria-hidden="true">01</i><h3>ホームページ制作費用が高い</h3><p>事業を広げるためにホームページが欲しい。でも見積もりは数十万円以上。初期費用はできるだけ抑えたい。</p></article>
-<article class="wc rv" style="--i:1"><i aria-hidden="true">02</i><h3>お問い合わせが少ない</h3><p>費用をかけてホームページをつくったのに、資料請求や見積もりの問い合わせが来ない。どうすれば集客できるのか。</p></article>
-<article class="wc rv" style="--i:2"><i aria-hidden="true">03</i><h3>運用方法がわからない</h3><p>ホームページはあるけれど、集客がうまくいかない。運用の仕方や改善の方法がわからない。</p></article>
-</div>
-<p class="center"><a class="btn dark" href="service/homepage/index.html">ホームページ制作の詳細へ <span aria-hidden="true">→</span></a></p>
-</div>
-</section>
-
-<section class="sec flow" id="flow">
-<div class="wrap">
-<div class="sh"><h2><span class="sh-en rv">FLOW</span><span class="sh-ja">ホームページ制作の流れ</span></h2><p class="rv" style="--i:1">公開してからがスタート。効果を測りながら、サイトを育てていきます。</p></div>
-<ol>
-<li class="rv"><h3>お問い合わせ</h3><p>ささいなことでもお気軽に。ご予算や納期を伺い、制作プランとお見積りをご提案します。</p></li>
-<li class="rv" style="--i:1"><h3>ヒアリング</h3><p>サイトの目的やご要望、スケジュールなどを具体的にお打ち合わせします。</p></li>
-<li class="rv" style="--i:2"><h3>サイト構築</h3><p>ヒアリングをもとに構築します。制作中もご質問や確認をしながら進めます。</p></li>
-<li class="rv" style="--i:3"><h3>サイト公開</h3><p>デザインやテキストに間違いがないことを確認して、公開します。</p></li>
-<li class="rv" style="--i:4"><h3>運用・効果測定</h3><p>アクセス解析による効果測定や改善のご提案で、サイトの成長をサポートします。</p></li>
-</ol>
-</div>
-</section>
+<section class="sec flow"><div class="wrap"><div class="sh"><h2><span class="sh-en rv">FLOW</span><span class="sh-ja">ご相談から公開まで</span></h2><p class="rv" style="--i:1">最初のご相談とHP無料診断は無料です。公開してからがスタート。効果を確かめながら育てていきます。</p></div>
+<ol><li class="rv" style="--i:0"><h3>無料相談・HP無料診断</h3><p>今の状況やお悩みを伺います。ホームページがある場合は、集客・採用・スマホ対応の3つの観点で診断します。</p></li><li class="rv" style="--i:1"><h3>ヒアリング</h3><p>目的、ほしい問い合わせ・応募の件数、ご予算、スケジュールを伺い、構成とお見積りをご提案します。</p></li><li class="rv" style="--i:2"><h3>制作</h3><p>確認を取りながら、原稿・デザイン・構築を進めます。途中の画面を見ながら一緒に決めていきます。</p></li><li class="rv" style="--i:3"><h3>公開</h3><p>デザインや文章に間違いがないことを確かめてから公開します。</p></li><li class="rv" style="--i:4"><h3>運用・改善</h3><p>アクセス解析で効果を確かめ、更新と改善の提案を続けます。</p></li></ol></div></section>
 
 <section class="sec works" id="works">
-<div class="wrap">
-<div class="sh"><h2><span class="sh-en rv">WORKS</span><span class="sh-ja">ホームページ制作事例</span></h2><p class="rv" style="--i:1">業種を問わず、お客さまのご要望に合わせたホームページを制作しています。</p></div>
-</div>
-<div class="mq"><ul><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp05.jpg" alt="ホームクチュール by 依田工務店" width="300" height="200" loading="lazy" decoding="async"><span>ホームクチュール by 依田工務店</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp07.jpg" alt="メディアブレインフットボールアカデミー" width="300" height="200" loading="lazy" decoding="async"><span>メディアブレインフットボールアカデミー</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp08.jpg" alt="エアフォルク" width="300" height="200" loading="lazy" decoding="async"><span>エアフォルク</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp09.jpg" alt="G-PRI(ジープリ)" width="300" height="200" loading="lazy" decoding="async"><span>G-PRI(ジープリ)</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp10.jpg" alt="株式会社寺田ニット" width="300" height="200" loading="lazy" decoding="async"><span>株式会社寺田ニット</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp11.jpg" alt="社会福祉法人和告福祉会" width="300" height="200" loading="lazy" decoding="async"><span>社会福祉法人和告福祉会</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp12.jpg" alt="Uスポーツクラブ" width="300" height="200" loading="lazy" decoding="async"><span>Uスポーツクラブ</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp14.jpg" alt="フードバンク山梨" width="300" height="200" loading="lazy" decoding="async"><span>フードバンク山梨</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp15.jpg" alt="ソレアード" width="300" height="200" loading="lazy" decoding="async"><span>ソレアード</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp16.jpg" alt="サン・グローバル総合研究所" width="300" height="200" loading="lazy" decoding="async"><span>サン・グローバル総合研究所</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp17.jpg" alt="道の駅甲斐大和" width="300" height="200" loading="lazy" decoding="async"><span>道の駅甲斐大和</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp18.jpg" alt="和告Village" width="300" height="200" loading="lazy" decoding="async"><span>和告Village</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp19.jpg" alt="あっとほーむ" width="300" height="200" loading="lazy" decoding="async"><span>あっとほーむ</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp20.jpg" alt="のりもの工房ツカダ" width="300" height="200" loading="lazy" decoding="async"><span>のりもの工房ツカダ</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp21.jpg" alt="あすなろ工房様" width="300" height="200" loading="lazy" decoding="async"><span>あすなろ工房様</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp22.jpg" alt="第２制作株式会社様" width="300" height="200" loading="lazy" decoding="async"><span>第２制作株式会社様</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp42.jpg" alt="有限会社衣川ウレタン" width="300" height="200" loading="lazy" decoding="async"><span>有限会社衣川ウレタン</span></li></ul><ul aria-hidden="true"><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp05.jpg" alt="ホームクチュール by 依田工務店" width="300" height="200" loading="lazy" decoding="async"><span>ホームクチュール by 依田工務店</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp07.jpg" alt="メディアブレインフットボールアカデミー" width="300" height="200" loading="lazy" decoding="async"><span>メディアブレインフットボールアカデミー</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp08.jpg" alt="エアフォルク" width="300" height="200" loading="lazy" decoding="async"><span>エアフォルク</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp09.jpg" alt="G-PRI(ジープリ)" width="300" height="200" loading="lazy" decoding="async"><span>G-PRI(ジープリ)</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp10.jpg" alt="株式会社寺田ニット" width="300" height="200" loading="lazy" decoding="async"><span>株式会社寺田ニット</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp11.jpg" alt="社会福祉法人和告福祉会" width="300" height="200" loading="lazy" decoding="async"><span>社会福祉法人和告福祉会</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp12.jpg" alt="Uスポーツクラブ" width="300" height="200" loading="lazy" decoding="async"><span>Uスポーツクラブ</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp14.jpg" alt="フードバンク山梨" width="300" height="200" loading="lazy" decoding="async"><span>フードバンク山梨</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp15.jpg" alt="ソレアード" width="300" height="200" loading="lazy" decoding="async"><span>ソレアード</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp16.jpg" alt="サン・グローバル総合研究所" width="300" height="200" loading="lazy" decoding="async"><span>サン・グローバル総合研究所</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp17.jpg" alt="道の駅甲斐大和" width="300" height="200" loading="lazy" decoding="async"><span>道の駅甲斐大和</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp18.jpg" alt="和告Village" width="300" height="200" loading="lazy" decoding="async"><span>和告Village</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp19.jpg" alt="あっとほーむ" width="300" height="200" loading="lazy" decoding="async"><span>あっとほーむ</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp20.jpg" alt="のりもの工房ツカダ" width="300" height="200" loading="lazy" decoding="async"><span>のりもの工房ツカダ</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp21.jpg" alt="あすなろ工房様" width="300" height="200" loading="lazy" decoding="async"><span>あすなろ工房様</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp22.jpg" alt="第２制作株式会社様" width="300" height="200" loading="lazy" decoding="async"><span>第２制作株式会社様</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp42.jpg" alt="有限会社衣川ウレタン" width="300" height="200" loading="lazy" decoding="async"><span>有限会社衣川ウレタン</span></li></ul></div>
-<div class="mq rev"><ul><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp43.jpg" alt="株式会社トプテック" width="300" height="200" loading="lazy" decoding="async"><span>株式会社トプテック</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp44.jpg" alt="協同組合山梨県柔道整復師会" width="300" height="200" loading="lazy" decoding="async"><span>協同組合山梨県柔道整復師会</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp51.jpg" alt="リハビリ道" width="300" height="200" loading="lazy" decoding="async"><span>リハビリ道</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp52.jpg" alt="辻豊玉園" width="300" height="200" loading="lazy" decoding="async"><span>辻豊玉園</span></li><li><img src="assets/wp-content/uploads/2020/08/hp54.jpg" alt="こんね" width="300" height="200" loading="lazy" decoding="async"><span>こんね</span></li><li><img src="assets/wp-content/uploads/2020/10/hp55.jpg" alt="昭和総合警備保障" width="300" height="200" loading="lazy" decoding="async"><span>昭和総合警備保障</span></li><li><img src="assets/wp-content/uploads/2021/05/hp56.jpg" alt="株式会社KFKファクトリー" width="300" height="200" loading="lazy" decoding="async"><span>株式会社KFKファクトリー</span></li><li><img src="assets/wp-content/uploads/2021/05/hp57.jpg" alt="東京福幸株式会社" width="300" height="200" loading="lazy" decoding="async"><span>東京福幸株式会社</span></li><li><img src="assets/wp-content/uploads/2021/05/hp58.jpg" alt="若彦神経リハビリセンター" width="300" height="200" loading="lazy" decoding="async"><span>若彦神経リハビリセンター</span></li><li><img src="assets/wp-content/uploads/2021/05/hp59.jpg" alt="さおり皮ふ科クリニック　オンラインショップ" width="300" height="200" loading="lazy" decoding="async"><span>さおり皮ふ科クリニック　オンラインショップ</span></li><li><img src="assets/wp-content/uploads/2021/07/hp60.jpg" alt="有薗整体院" width="300" height="200" loading="lazy" decoding="async"><span>有薗整体院</span></li><li><img src="assets/wp-content/uploads/2021/07/hp61.jpg" alt="株式会社アレン" width="300" height="200" loading="lazy" decoding="async"><span>株式会社アレン</span></li><li><img src="assets/wp-content/uploads/2021/09/hp62.jpg" alt="平賀建設" width="300" height="200" loading="lazy" decoding="async"><span>平賀建設</span></li><li><img src="assets/wp-content/uploads/2021/09/hp63.jpg" alt="FORTIS" width="300" height="200" loading="lazy" decoding="async"><span>FORTIS</span></li><li><img src="assets/wp-content/uploads/2021/09/hp64.jpg" alt="こうの内科クリニック" width="300" height="200" loading="lazy" decoding="async"><span>こうの内科クリニック</span></li><li><img src="assets/wp-content/uploads/2021/09/hp65.jpg" alt="和告福祉会様" width="300" height="200" loading="lazy" decoding="async"><span>和告福祉会様</span></li></ul><ul aria-hidden="true"><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp43.jpg" alt="株式会社トプテック" width="300" height="200" loading="lazy" decoding="async"><span>株式会社トプテック</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp44.jpg" alt="協同組合山梨県柔道整復師会" width="300" height="200" loading="lazy" decoding="async"><span>協同組合山梨県柔道整復師会</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp51.jpg" alt="リハビリ道" width="300" height="200" loading="lazy" decoding="async"><span>リハビリ道</span></li><li><img src="assets/wp-content/themes/mb-concierge/images/works/web/hp52.jpg" alt="辻豊玉園" width="300" height="200" loading="lazy" decoding="async"><span>辻豊玉園</span></li><li><img src="assets/wp-content/uploads/2020/08/hp54.jpg" alt="こんね" width="300" height="200" loading="lazy" decoding="async"><span>こんね</span></li><li><img src="assets/wp-content/uploads/2020/10/hp55.jpg" alt="昭和総合警備保障" width="300" height="200" loading="lazy" decoding="async"><span>昭和総合警備保障</span></li><li><img src="assets/wp-content/uploads/2021/05/hp56.jpg" alt="株式会社KFKファクトリー" width="300" height="200" loading="lazy" decoding="async"><span>株式会社KFKファクトリー</span></li><li><img src="assets/wp-content/uploads/2021/05/hp57.jpg" alt="東京福幸株式会社" width="300" height="200" loading="lazy" decoding="async"><span>東京福幸株式会社</span></li><li><img src="assets/wp-content/uploads/2021/05/hp58.jpg" alt="若彦神経リハビリセンター" width="300" height="200" loading="lazy" decoding="async"><span>若彦神経リハビリセンター</span></li><li><img src="assets/wp-content/uploads/2021/05/hp59.jpg" alt="さおり皮ふ科クリニック　オンラインショップ" width="300" height="200" loading="lazy" decoding="async"><span>さおり皮ふ科クリニック　オンラインショップ</span></li><li><img src="assets/wp-content/uploads/2021/07/hp60.jpg" alt="有薗整体院" width="300" height="200" loading="lazy" decoding="async"><span>有薗整体院</span></li><li><img src="assets/wp-content/uploads/2021/07/hp61.jpg" alt="株式会社アレン" width="300" height="200" loading="lazy" decoding="async"><span>株式会社アレン</span></li><li><img src="assets/wp-content/uploads/2021/09/hp62.jpg" alt="平賀建設" width="300" height="200" loading="lazy" decoding="async"><span>平賀建設</span></li><li><img src="assets/wp-content/uploads/2021/09/hp63.jpg" alt="FORTIS" width="300" height="200" loading="lazy" decoding="async"><span>FORTIS</span></li><li><img src="assets/wp-content/uploads/2021/09/hp64.jpg" alt="こうの内科クリニック" width="300" height="200" loading="lazy" decoding="async"><span>こうの内科クリニック</span></li><li><img src="assets/wp-content/uploads/2021/09/hp65.jpg" alt="和告福祉会様" width="300" height="200" loading="lazy" decoding="async"><span>和告福祉会様</span></li></ul></div>
-<p class="center"><a class="btn" href="works/index.html">制作事例一覧へ <span aria-hidden="true">→</span></a></p>
+<div class="wrap"><div class="sh"><h2><span class="sh-en rv">WORKS</span><span class="sh-ja">ホームページ制作事例</span></h2><p class="rv" style="--i:1">山梨を中心に、業種を問わずホームページを制作しています。</p></div></div>
+<div class="mq"><ul><li><img src="assets/wp-content/uploads/2026/09/natori_main.jpg" alt="なとり巻き爪矯正院" width="300" height="200" loading="lazy" decoding="async"><span>なとり巻き爪矯正院</span></li><li><img src="assets/wp-content/uploads/2022/03/hp69.jpg" alt="永井庭園" width="300" height="200" loading="lazy" decoding="async"><span>永井庭園様</span></li><li><img src="assets/wp-content/uploads/2022/03/hp68.jpg" alt="M.A.C.Orchard" width="300" height="200" loading="lazy" decoding="async"><span>M.A.C.Orchard様</span></li><li><img src="assets/wp-content/uploads/2022/03/hp67.jpg" alt="アイリス調剤薬局様" width="300" height="200" loading="lazy" decoding="async"><span>アイリス調剤薬局様</span></li><li><img src="assets/wp-content/uploads/2022/03/hp66.jpg" alt="SAZARE様" width="300" height="200" loading="lazy" decoding="async"><span>SAZARE様</span></li><li><img src="assets/wp-content/uploads/2021/09/hp65.jpg" alt="和告福祉会" width="300" height="200" loading="lazy" decoding="async"><span>和告福祉会様</span></li><li><img src="assets/wp-content/uploads/2021/09/hp64.jpg" alt="こうの内科クリニック" width="300" height="200" loading="lazy" decoding="async"><span>こうの内科クリニック様</span></li><li><img src="assets/wp-content/uploads/2021/09/hp63.jpg" alt="FORTIS" width="300" height="200" loading="lazy" decoding="async"><span>FORTIS様</span></li><li><img src="assets/wp-content/uploads/2021/09/hp62.jpg" alt="平賀建設有限会社" width="300" height="200" loading="lazy" decoding="async"><span>平賀建設有限会社</span></li><li><img src="assets/wp-content/uploads/2021/07/hp61.jpg" alt="株式会社アレン" width="300" height="200" loading="lazy" decoding="async"><span>株式会社アレン様</span></li><li><img src="assets/wp-content/uploads/2021/07/hp60.jpg" alt="有薗整体院" width="300" height="200" loading="lazy" decoding="async"><span>有薗整体院様</span></li><li><img src="assets/wp-content/uploads/2021/05/hp59.jpg" alt="さおり皮ふ科クリニック　オンラインショップ" width="300" height="200" loading="lazy" decoding="async"><span>さおり皮ふ科クリニック オンラインショップ</span></li></ul><ul aria-hidden="true"><li><img src="assets/wp-content/uploads/2026/09/natori_main.jpg" alt="" width="300" height="200" loading="lazy" decoding="async"><span>なとり巻き爪矯正院</span></li><li><img src="assets/wp-content/uploads/2022/03/hp69.jpg" alt="" width="300" height="200" loading="lazy" decoding="async"><span>永井庭園様</span></li><li><img src="assets/wp-content/uploads/2022/03/hp68.jpg" alt="" width="300" height="200" loading="lazy" decoding="async"><span>M.A.C.Orchard様</span></li><li><img src="assets/wp-content/uploads/2022/03/hp67.jpg" alt="" width="300" height="200" loading="lazy" decoding="async"><span>アイリス調剤薬局様</span></li><li><img src="assets/wp-content/uploads/2022/03/hp66.jpg" alt="" width="300" height="200" loading="lazy" decoding="async"><span>SAZARE様</span></li><li><img src="assets/wp-content/uploads/2021/09/hp65.jpg" alt="" width="300" height="200" loading="lazy" decoding="async"><span>和告福祉会様</span></li><li><img src="assets/wp-content/uploads/2021/09/hp64.jpg" alt="" width="300" height="200" loading="lazy" decoding="async"><span>こうの内科クリニック様</span></li><li><img src="assets/wp-content/uploads/2021/09/hp63.jpg" alt="" width="300" height="200" loading="lazy" decoding="async"><span>FORTIS様</span></li><li><img src="assets/wp-content/uploads/2021/09/hp62.jpg" alt="" width="300" height="200" loading="lazy" decoding="async"><span>平賀建設有限会社</span></li><li><img src="assets/wp-content/uploads/2021/07/hp61.jpg" alt="" width="300" height="200" loading="lazy" decoding="async"><span>株式会社アレン様</span></li><li><img src="assets/wp-content/uploads/2021/07/hp60.jpg" alt="" width="300" height="200" loading="lazy" decoding="async"><span>有薗整体院様</span></li><li><img src="assets/wp-content/uploads/2021/05/hp59.jpg" alt="" width="300" height="200" loading="lazy" decoding="async"><span>さおり皮ふ科クリニック オンラインショップ</span></li></ul></div>
+<div class="mq rev"><ul><li><img src="assets/wp-content/uploads/2021/05/hp58.jpg" alt="若彦神経リハビリセンター" width="300" height="200" loading="lazy" decoding="async"><span>若彦神経リハビリセンター様</span></li><li><img src="assets/wp-content/uploads/2021/05/hp57.jpg" alt="東京福幸株式会社" width="300" height="200" loading="lazy" decoding="async"><span>東京福幸株式会社様</span></li><li><img src="assets/wp-content/uploads/2021/05/hp56.jpg" alt="株式会社KFKファクトリー" width="300" height="200" loading="lazy" decoding="async"><span>株式会社KFKファクトリー様</span></li><li><img src="assets/wp-content/uploads/2020/10/hp55.jpg" alt="昭和総合警備保障株式会社" width="300" height="200" loading="lazy" decoding="async"><span>昭和総合警備保障株式会社様</span></li><li><img src="assets/wp-content/uploads/2020/08/hp54.jpg" alt="Conne" width="300" height="200" loading="lazy" decoding="async"><span>Conne様</span></li><li><img src="assets/wp-content/uploads/2020/08/hp53.jpg" alt="上野石材店" width="300" height="200" loading="lazy" decoding="async"><span>上野石材店様</span></li><li><img src="assets/wp-content/uploads/2020/08/hp51.jpg" alt="リハビリ道" width="300" height="200" loading="lazy" decoding="async"><span>リハビリ道様</span></li><li><img src="assets/wp-content/uploads/2020/06/hp50.jpg" alt="山梨生コンクリート様" width="300" height="200" loading="lazy" decoding="async"><span>山梨生コンクリート様</span></li><li><img src="assets/wp-content/uploads/2020/04/hp48.jpg" alt="相川プレス工業" width="300" height="200" loading="lazy" decoding="async"><span>相川プレス工業様</span></li><li><img src="assets/wp-content/uploads/2020/04/hp46.jpg" alt="JAフルーツ山梨様" width="300" height="200" loading="lazy" decoding="async"><span>JAフルーツ山梨様</span></li><li><img src="assets/wp-content/uploads/2020/04/hp45.jpg" alt="合同会社Aoi" width="300" height="200" loading="lazy" decoding="async"><span>合同会社Aoi様</span></li><li><img src="assets/wp-content/uploads/2020/03/hp44.jpg" alt="協同組合山梨県柔道整復師会" width="300" height="200" loading="lazy" decoding="async"><span>協同組合山梨県柔道整復師会</span></li></ul><ul aria-hidden="true"><li><img src="assets/wp-content/uploads/2021/05/hp58.jpg" alt="" width="300" height="200" loading="lazy" decoding="async"><span>若彦神経リハビリセンター様</span></li><li><img src="assets/wp-content/uploads/2021/05/hp57.jpg" alt="" width="300" height="200" loading="lazy" decoding="async"><span>東京福幸株式会社様</span></li><li><img src="assets/wp-content/uploads/2021/05/hp56.jpg" alt="" width="300" height="200" loading="lazy" decoding="async"><span>株式会社KFKファクトリー様</span></li><li><img src="assets/wp-content/uploads/2020/10/hp55.jpg" alt="" width="300" height="200" loading="lazy" decoding="async"><span>昭和総合警備保障株式会社様</span></li><li><img src="assets/wp-content/uploads/2020/08/hp54.jpg" alt="" width="300" height="200" loading="lazy" decoding="async"><span>Conne様</span></li><li><img src="assets/wp-content/uploads/2020/08/hp53.jpg" alt="" width="300" height="200" loading="lazy" decoding="async"><span>上野石材店様</span></li><li><img src="assets/wp-content/uploads/2020/08/hp51.jpg" alt="" width="300" height="200" loading="lazy" decoding="async"><span>リハビリ道様</span></li><li><img src="assets/wp-content/uploads/2020/06/hp50.jpg" alt="" width="300" height="200" loading="lazy" decoding="async"><span>山梨生コンクリート様</span></li><li><img src="assets/wp-content/uploads/2020/04/hp48.jpg" alt="" width="300" height="200" loading="lazy" decoding="async"><span>相川プレス工業様</span></li><li><img src="assets/wp-content/uploads/2020/04/hp46.jpg" alt="" width="300" height="200" loading="lazy" decoding="async"><span>JAフルーツ山梨様</span></li><li><img src="assets/wp-content/uploads/2020/04/hp45.jpg" alt="" width="300" height="200" loading="lazy" decoding="async"><span>合同会社Aoi様</span></li><li><img src="assets/wp-content/uploads/2020/03/hp44.jpg" alt="" width="300" height="200" loading="lazy" decoding="async"><span>協同組合山梨県柔道整復師会</span></li></ul></div>
+<p class="center"><a class="btn ghost" href="works/index.html">制作実績を見る <span aria-hidden="true">→</span></a> <a class="btn red" href="contact/index.html?topic=homepage">制作について相談する <span aria-hidden="true">→</span></a></p>
 </section>
 
 <section class="sec blog" id="blog">
 <div class="wrap">
-<div class="sh"><h2><span class="sh-en rv">COLUMN</span><span class="sh-ja">最新情報・お役立ち情報</span></h2><p class="rv" style="--i:1"><a class="btn dark" href="blog/index.html">お役立ち情報一覧 <span aria-hidden="true">→</span></a></p></div>
+<div class="sh"><h2><span class="sh-en rv">COLUMN</span><span class="sh-ja">お役立ち情報</span></h2><p class="rv" style="--i:1"><a class="btn line" href="blog/index.html">一覧を見る <span aria-hidden="true">→</span></a></p></div>
 <div class="posts">
-<a class="post rv" style="--i:0" href="figma-jamboard-%EF%BD%9E%E6%A6%82%E8%A6%81%E3%81%A8%E4%BD%BF%E7%94%A8%E4%BE%8B%EF%BD%9E/index.html"><figure><span aria-hidden="true">COLUMN</span></figure><small><time datetime="2024-11-15">2024.11.15</time><span>お役立ち情報</span></small><b>Figma Jamboard ～概要と使用例～</b></a>
-<a class="post rv" style="--i:1" href="%E7%84%A1%E6%96%99%E3%81%A7%E4%BD%BF%E3%81%88%E3%82%8Bpdf%E7%B7%A8%E9%9B%86%E3%83%84%E3%83%BC%E3%83%AB%E3%82%92%E7%B4%B9%E4%BB%8B/index.html"><figure><img src="assets/wp-content/uploads/2024/10/OIP.jpg" alt="" loading="lazy" decoding="async"></figure><small><time datetime="2024-10-30">2024.10.30</time><span>便利なツール</span></small><b>無料で使えるPDF編集ツールを紹介</b></a>
-<a class="post rv" style="--i:2" href="%E7%9F%A5%E8%AD%98%E3%81%A0%E3%81%91%E3%81%A7%E3%81%AF%E3%82%8F%E3%81%8B%E3%82%89%E3%81%AA%E3%81%84%E3%80%82pc%E3%81%AE%E4%B8%8D%E5%85%B7%E5%90%88%E5%AF%BE%E5%BF%9C%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/index.html"><figure><img src="assets/wp-content/uploads/2021/08/4964951_m.jpg" alt="" loading="lazy" decoding="async"></figure><small><time datetime="2021-08-20">2021.08.20</time><span>WEB制作</span></small><b>知識だけではわからない。PCの不具合対応について</b></a>
-<a class="post rv" style="--i:0" href="%E3%80%90%E3%81%94%E5%A0%B1%E5%91%8A%E3%80%91robo-pat%E8%A3%BD%E5%93%81%E3%81%AE%E8%B3%87%E6%A0%BC%E3%82%92%E5%8F%96%E5%BE%97%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%EF%BC%81/index.html"><figure><img src="assets/wp-content/uploads/2021/07/01_logo-gold.png" alt="" loading="lazy" decoding="async"></figure><small><time datetime="2021-07-20">2021.07.20</time><span>お知らせ</span></small><b>【ご報告】Robo-Pat製品の資格を取得しました！</b></a>
-<a class="post rv" style="--i:1" href="%E3%83%8D%E3%83%83%E3%83%88%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97%E3%81%A8%E9%87%8F%E8%B2%A9%E5%BA%97%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/index.html"><figure><img src="assets/wp-content/uploads/2021/07/%E3%82%A2%E3%82%A4%E3%82%AD%E3%83%A3%E3%83%83%E3%83%81%E7%94%BB%E5%83%8F.jpg" alt="" loading="lazy" decoding="async"></figure><small><time datetime="2021-07-01">2021.07.01</time><span>お役立ち情報</span></small><b>ネットショップと量販店について</b></a>
-<a class="post rv" style="--i:2" href="it%E3%81%AE%E5%A3%81/index.html"><figure><img src="assets/wp-content/uploads/2021/03/4191037_m.jpg" alt="" loading="lazy" decoding="async"></figure><small><time datetime="2021-06-29">2021.06.29</time><span>地方共創</span></small><b>ITの壁</b></a>
+<a class="post rv" style="--i:0" href="figma-jamboard-%EF%BD%9E%E6%A6%82%E8%A6%81%E3%81%A8%E4%BD%BF%E7%94%A8%E4%BE%8B%EF%BD%9E/index.html"><figure><span aria-hidden="true">COLUMN</span></figure><small><time>2024.11.15</time><span>お役立ち情報</span></small><b>Figma Jamboard ～概要と使用例～</b></a>
+<a class="post rv" style="--i:1" href="%E7%84%A1%E6%96%99%E3%81%A7%E4%BD%BF%E3%81%88%E3%82%8Bpdf%E7%B7%A8%E9%9B%86%E3%83%84%E3%83%BC%E3%83%AB%E3%82%92%E7%B4%B9%E4%BB%8B/index.html"><figure><img src="assets/wp-content/uploads/2024/10/OIP.jpg" alt="" loading="lazy" decoding="async"></figure><small><time>2024.10.30</time><span>便利なツール</span></small><b>無料で使えるPDF編集ツールを紹介</b></a>
+<a class="post rv" style="--i:2" href="%E7%9F%A5%E8%AD%98%E3%81%A0%E3%81%91%E3%81%A7%E3%81%AF%E3%82%8F%E3%81%8B%E3%82%89%E3%81%AA%E3%81%84%E3%80%82pc%E3%81%AE%E4%B8%8D%E5%85%B7%E5%90%88%E5%AF%BE%E5%BF%9C%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/index.html"><figure><img src="assets/wp-content/uploads/2021/08/4964951_m-1118x538.jpg" alt="" loading="lazy" decoding="async"></figure><small><time>2021.08.20</time><span>WEB制作</span></small><b>知識だけではわからない。PCの不具合対応について</b></a>
+<a class="post rv" style="--i:0" href="%E3%80%90%E3%81%94%E5%A0%B1%E5%91%8A%E3%80%91robo-pat%E8%A3%BD%E5%93%81%E3%81%AE%E8%B3%87%E6%A0%BC%E3%82%92%E5%8F%96%E5%BE%97%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%EF%BC%81/index.html"><figure><img src="assets/wp-content/uploads/2021/07/01_logo-gold.png" alt="" loading="lazy" decoding="async"></figure><small><time>2021.07.20</time><span>お知らせ</span></small><b>【ご報告】Robo-Pat製品の資格を取得しました！</b></a>
+<a class="post rv" style="--i:1" href="%E3%83%8D%E3%83%83%E3%83%88%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97%E3%81%A8%E9%87%8F%E8%B2%A9%E5%BA%97%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/index.html"><figure><img src="assets/wp-content/uploads/2021/07/%E3%82%A2%E3%82%A4%E3%82%AD%E3%83%A3%E3%83%83%E3%83%81%E7%94%BB%E5%83%8F.jpg" alt="" loading="lazy" decoding="async"></figure><small><time>2021.07.01</time><span>お知らせ</span></small><b>ネットショップと量販店について</b></a>
+<a class="post rv" style="--i:2" href="it%E3%81%AE%E5%A3%81/index.html"><figure><img src="assets/wp-content/uploads/2021/03/4191037_m-1118x538.jpg" alt="" loading="lazy" decoding="async"></figure><small><time>2021.06.29</time><span>地方共創</span></small><b>ITの壁</b></a>
 </div>
-<ul class="nlist">
-<li><a href="%E3%81%93%E3%82%8C%E3%81%8B%E3%82%89%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%8D%E3%83%83%E3%83%88%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/index.html"><time datetime="2021-06-15">2021.06.15</time><span>これからのインターネットについて</span></a></li>
-<li><a href="%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%AE%E6%9B%B4%E6%96%B0%E3%81%8C%E3%81%A7%E3%81%8D%E3%81%AA%E3%81%84%E6%96%B9%E3%81%B8/index.html"><time datetime="2021-06-10">2021.06.10</time><span>ホームページの更新ができない方へ</span></a></li>
-<li><a href="%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0%E3%81%AE%E7%BE%A9%E5%8B%99%E6%95%99%E8%82%B2%E5%8C%96%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/index.html"><time datetime="2021-06-08">2021.06.08</time><span>プログラミングの義務教育化について</span></a></li>
-<li><a href="%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E3%83%96%E3%83%83%E3%82%AF%E3%81%AF%E4%BD%9C%E3%82%8C%E3%82%8B%EF%BC%81/index.html"><time datetime="2021-06-02">2021.06.02</time><span>デジタルブックは作れる！</span></a></li>
-</ul>
 </div>
 </section>
 
-<section class="sec contact" id="contact">
-<span class="giant2" aria-hidden="true">CONTACT</span>
-<div class="wrap ct-grid">
-<div class="rv"><h2>まずは、<br>お気軽にご相談ください。</h2><p>MBコンシェルが、皆さまのホームページ制作のお悩みを解決します。</p></div>
-<div class="ct-box rv" style="--i:1">
-<dl><dt>TEL</dt><dd><a href="tel:0552682960">055-268-2960</a></dd><dt>FAX</dt><dd>055-268-2961</dd></dl>
-<p class="note">受付時間 9:00-18:00(土日・祝日除く)</p>
-<a class="btn red" href="contact/index.html">メールでお問い合わせ <span aria-hidden="true">→</span></a>
-</div>
-</div>
-</section>
+<section class="ask" style="--c:#E2412F;--c2:#F2B544" data-trail><div class="wrap ask-in">
+<div class="ask-fig rv"><img src="chara/19-800.webp" alt="ホームページ制作の案内役「アカネ」" width="800" height="800" loading="lazy"></div>
+<div class="ask-tx rv" style="--i:1"><p class="ask-en">CONSULT / HOMEPAGE</p><h2>ホームページのご相談は、わたしアカネが受け付けます。</h2><p>どの案内役に相談すればいいかわからなくても大丈夫です。お問い合わせフォームは、お名前と連絡先だけで送れます。</p>
+<div class="cta-row"><a class="btn red" href="contact/index.html?topic=homepage">アカネに相談する(無料) <span aria-hidden="true">→</span></a><a class="btn ghost" href="tel:0552682960">TEL 055-268-2960</a></div><small>受付時間 9:00-18:00(土日・祝日除く)</small></div>
+</div></section>
 </main>
-
-<section class="sol"><p style="font-weight:700;margin:0 0 8px">メディアブレインの課題解決</p><p><a href="../../solutions/no-inquiry.html">HPから問い合わせが来ない</a> <a href="../../solutions/hiring.html">採用・定着</a> <a href="../../web.html">売れるHP</a> <a href="../../inner-branding.html">インナーブランディング</a> <a href="../../solutions.html">すべての課題を見る</a></p></section>
-
+<section class="sol"><p class="sol-t">メディアブレインの課題解決</p><p><a href="../../solutions/no-inquiry.html">HPから問い合わせが来ない</a> <a href="../../solutions/hiring.html">採用・定着</a> <a href="../../web.html">売れるHP</a> <a href="../../inner-branding.html">インナーブランディング</a> <a href="../../solutions.html">すべての課題を見る</a></p></section>
 <footer class="ft">
 <div class="wrap">
+<div class="ft-cta"><p>ホームページ・ネットショップ・集客・システム・印刷物のこと、まとめてご相談ください。</p><div><a class="btn red" href="contact/index.html">無料で相談する <span aria-hidden="true">→</span></a><a class="btn ghost" href="tel:0552682960">TEL 055-268-2960</a></div><small>受付時間 9:00-18:00(土日・祝日除く)</small></div>
 <div class="ft-grid">
-<div><a class="logo" href="index.html"><img src="assets/wp-content/uploads/2018/08/logo.jpg" alt="" width="36" height="36">MBコンシェル</a><p>山梨でホームページ制作・DTP制作にお悩みなら「MBコンシェル」にお任せください。</p>
-<ul style="display:flex;gap:16px;grid-auto-flow:column"><li><a href="https://twitter.com/mb_renecs" target="_blank" rel="noopener">X</a></li><li><a href="https://www.facebook.com/%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E3%83%96%E3%83%AC%E3%82%A4%E3%83%B3-355346304531060/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.youtube.com/channel/UCflxncX5TEt5ttzU-7Cg0mg" target="_blank" rel="noopener">YouTube</a></li></ul></div>
-<div><h3>CONTENTS</h3><ul>
-<li><a href="index.html">ホーム</a></li><li><a href="blog/index.html">お役立ち情報</a></li><li><a href="service/index.html">サービス内容</a></li><li><a href="service/homepage/index.html">ホームページ制作</a></li><li><a href="service/dtp/business-card/index.html">名刺制作</a></li><li><a href="service/dtp/envelope/index.html">封筒制作</a></li><li><a href="works/index.html">制作実績</a>(<a href="web/index.html">ホームページ</a> / <a href="dtp/index.html">DTP</a>)</li><li><a href="company/index.html">運営会社</a></li><li><a href="contact/index.html">お問い合わせ</a></li></ul></div>
-<div class="co"><h3>COMPANY</h3><p style="margin:0">運営会社</p><a href="http://www.media-b.com/"><img src="assets/wp-content/uploads/2018/08/bnr_media05-300x161-300x161.jpg" alt="株式会社メディアブレイン" width="300" height="161" loading="lazy"></a></div>
+<div><a class="logo" href="index.html"><img src="assets/wp-content/uploads/2018/08/logo.jpg" alt="" width="36" height="36" loading="lazy">MBコンシェル</a><p>山梨を中心に、ホームページ制作・ネットショップ・Web集客・業務のシステム化・DTP制作をお手伝いしています。</p>
+<ul class="sns"><li><a href="https://twitter.com/mb_renecs" target="_blank" rel="noopener">X</a></li><li><a href="https://www.facebook.com/%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E3%83%96%E3%83%AC%E3%82%A4%E3%83%B3-355346304531060/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.youtube.com/channel/UCflxncX5TEt5ttzU-7Cg0mg" target="_blank" rel="noopener">YouTube</a></li></ul></div>
+<div><h3>SERVICE</h3><ul><li><a href="service/index.html">サービス一覧</a></li><li><a href="service/homepage/index.html">ホームページ制作</a></li><li><a href="service/analytics/index.html">解析・改善(SEO・AI検索)</a></li><li><a href="service/netshop/index.html">ネットショップ構築・運用</a></li><li><a href="service/marketing/index.html">Web集客(マップ・SNS・LINE)</a></li><li><a href="service/system/index.html">業務のシステム化・保守</a></li><li><a href="service/dtp/index.html">名刺・封筒・チラシ(DTP)</a></li></ul></div>
+<div><h3>CONTENTS</h3><ul><li><a href="index.html">ホーム</a></li><li><a href="works/index.html">制作実績</a></li><li><a href="web/index.html">ホームページ制作実績</a></li><li><a href="dtp/index.html">DTP制作実績</a></li><li><a href="blog/index.html">お役立ち情報</a></li><li><a href="company/index.html">運営会社</a></li><li><a href="contact/index.html">お問い合わせ</a></li></ul></div>
+<div class="co"><h3>COMPANY</h3><p>運営会社</p><a href="http://www.media-b.com/"><img src="assets/wp-content/uploads/2018/08/bnr_media05-300x161-300x161.jpg" alt="株式会社メディアブレイン" width="300" height="161" loading="lazy"></a></div>
 </div>
-<p class="copy"><span>Copyright © MBコンシェル all right Reserved.</span><a href="#hero">PAGE TOP ↑</a></p>
+<p class="copy"><span>Copyright © MBコンシェル all right Reserved.</span><a href="#top">PAGE TOP ↑</a></p>
 </div>
 </footer>
-
-<script>
-(() => {
-  const d = document, b = d.body; b.classList.remove('no-js'); d.documentElement.classList.add('js');
-  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // header
-  const hd = d.getElementById('hd'), hero = d.getElementById('hero');
-  const onS = () => hd.classList.toggle('solid', scrollY > hero.offsetHeight - 80);
-  addEventListener('scroll', onS, { passive: true }); onS();
-  const mb = d.querySelector('.menu-btn'), gn = d.getElementById('gnav');
-  mb.addEventListener('click', () => { const o = mb.getAttribute('aria-expanded') !== 'true'; mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? 'メニューを閉じる' : 'メニューを開く'); gn.classList.toggle('open', o); hd.classList.toggle('navopen', o); });
-  gn.addEventListener('click', (e) => { if (e.target.closest('a') && gn.classList.contains('open')) mb.click(); });
-  // hero slider
-  const sl = [...hero.querySelectorAll('.slide')], dots = [...hero.querySelectorAll('.dots button')], cnt = d.getElementById('cnt'), kick = d.getElementById('kick'), pz = hero.querySelector('.pause');
-  let cur = 0, timer = null, paused = RM; const DUR = 7000;
-  const go = (n) => { sl[cur].classList.remove('on'); dots[cur].classList.remove('on'); cur = (n + sl.length) % sl.length; sl[cur].classList.add('on'); void dots[cur].offsetWidth; dots[cur].classList.add('on'); cnt.textContent = '0' + (cur + 1) + ' / 0' + sl.length; kick.innerHTML = sl[cur].dataset.kick; sched(); };
-  const sched = () => { clearTimeout(timer); if (!paused) timer = setTimeout(() => go(cur + 1), DUR); };
-  dots.forEach((x, i) => x.addEventListener('click', () => go(i)));
-  const setP = (p) => { paused = p; hero.classList.toggle('paused', p); pz.textContent = p ? '▶' : 'II'; pz.setAttribute('aria-label', p ? 'スライドを再生' : 'スライドを一時停止'); sched(); };
-  pz.addEventListener('click', () => setP(!paused));
-  setP(paused); requestAnimationFrame(() => hero.classList.add('ready'));
-  // reveal
-  const rvs = d.querySelectorAll('.rv');
-  if (RM || !('IntersectionObserver' in window)) rvs.forEach((e) => e.classList.add('in'));
-  else { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }); rvs.forEach((e) => io.observe(e)); }
-  // guides: tabs + theme color
-  const gs = d.getElementById('guides'), tabs = [...gs.querySelectorAll('[role=tab]')], panels = [...gs.querySelectorAll('[role=tabpanel]')];
-  const pick = (t, focus) => {
-    tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; });
-    panels.forEach((p) => { const on = p.dataset.g === t.dataset.g; p.toggleAttribute('data-off', !on); p.classList.toggle('show', on && !RM); });
-    gs.style.setProperty('--c', t.style.getPropertyValue('--c')); gs.style.setProperty('--c2', t.style.getPropertyValue('--c2'));
-    if (focus) t.focus();
-  };
-  tabs.forEach((t, i) => { t.addEventListener('click', () => pick(t)); t.addEventListener('keydown', (e) => { const k = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1 }[e.key]; if (k) { e.preventDefault(); pick(tabs[(i + k + tabs.length) % tabs.length], true); } }); });
-  // light trail (pointer devices only)
-  if (!RM && matchMedia('(hover:hover) and (pointer:fine)').matches) {
-    const pool = [], N = 18; let k = 0, last = 0;
-    for (let i = 0; i < N; i++) { const s = d.createElement('span'); s.className = 'trail'; b.appendChild(s); pool.push(s); }
-    const zones = [gs, hero];
-    zones.forEach((z) => z.addEventListener('pointermove', (e) => {
-      const now = performance.now(); if (now - last < 24) return; last = now;
-      const s = pool[k++ % N], cs = getComputedStyle(z);
-      s.style.setProperty('--c', cs.getPropertyValue('--c')); s.style.setProperty('--c2', cs.getPropertyValue('--c2'));
-      s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px'; s.classList.remove('go'); void s.offsetWidth; s.classList.add('go');
-    }, { passive: true }));
-  }
-})();
-</script>
+<div class="fcta" id="fcta" aria-label="お問い合わせ"><a class="fcta-tel" href="tel:0552682960"><span aria-hidden="true">☎</span>電話する</a><a class="fcta-main" href="contact/index.html"><span class="fcta-av" aria-hidden="true"><img src="chara/19-800.webp" alt="" width="28" height="28" loading="lazy"><img src="chara/17-800.webp" alt="" width="28" height="28" loading="lazy"><img src="chara/16-800.webp" alt="" width="28" height="28" loading="lazy"></span>無料で相談する</a></div>
+<script src="common/mbc.js" defer></script>
 </body>
 </html>
