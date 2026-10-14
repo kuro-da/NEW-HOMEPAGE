@@ -1788,3 +1788,14 @@ body.ms main.ms-main{padding-top:0}
 .is-sl:hover .mg4-go,.is-cm:hover .mg4-go{color:#ff6b63}
 @media (max-width:900px){.mg4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.mg4-c,.mg4-fig img{transition:none}}
+/* MBグループ */
+.grp-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.grp-c{position:relative;display:flex;flex-direction:column;padding:28px 24px 22px;background:#fff;border:1px solid #e5e5e5;border-top:4px solid var(--red);transition:transform .3s,box-shadow .3s;scroll-margin-top:100px}
+.grp-c:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.08)}
+.grp-c i{font-family:var(--en);font-style:normal;font-weight:700;font-size:13px;color:var(--red);letter-spacing:.1em}
+.grp-c h3{font-size:18px;font-weight:900;margin:10px 0 8px;line-height:1.5}
+.grp-c p{font-size:14px;line-height:1.8;color:#444}
+.grp-c span{margin-top:auto;padding-top:16px;font-family:var(--en);font-size:12px;color:#666;word-break:break-all}
+/* メニューに MBグループを足した分、PC幅での間隔を詰める */
+@media (min-width:1101px) and (max-width:1365px){nav>ul>li>a{padding:0 5px;font-size:12px;letter-spacing:0!important}nav>ul>li>a::after{left:5px;right:5px}}
+@media (min-width:1366px) and (max-width:1600px){nav>ul{gap:0}nav>ul>li>a{padding:0 9px}nav>ul>li>a::after{left:9px;right:9px}}
