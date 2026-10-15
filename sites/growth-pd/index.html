@@ -292,6 +292,13 @@ body[data-side=player] .ck[data-side=player],body[data-side=manager] .ck[data-si
 .ckc{max-width:760px;margin:24px auto 0;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
 .ckc small{font-family:var(--sans);font-size:13px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.card{display:none}}
+
+/* ===== v6: 物語の深掘り ===== */
+.mono{margin-top:2.2em;font-size:clamp(16px,1.9vw,19px);line-height:2.2;color:var(--wh);padding-left:18px;border-left:1px solid rgba(242,239,233,.4);font-style:normal}
+.cast{position:relative;z-index:1;padding:22vh 20px 0;margin-left:max(6vw,0px);font-size:15px;color:var(--mute)}
+.cast small{display:block;font-family:var(--en);font-style:italic;font-size:14px;color:var(--red);letter-spacing:.1em}
+.fic{position:relative;z-index:1;padding:0 20px 12vh;margin-left:max(6vw,0px);font-family:var(--sans);font-size:12px;color:var(--mute)}
+.clock b{white-space:nowrap}
 </style>
 </head>
 <body data-side="player">
@@ -329,130 +336,205 @@ body[data-side=player] .ck[data-side=player],body[data-side=manager] .ck[data-si
 <p class="en fade">Choose your sight.</p>
 <h2 class="chars">どちらの視点で、見ますか。</h2>
 <div class="pk fade" role="group" aria-label="視点を選ぶ">
-<button type="button" data-side="player" aria-pressed="true"><small>SALESPERSON SIGHT</small>営業パーソンの一日</button>
-<button type="button" data-side="manager" aria-pressed="false"><small>MANAGEMENT SIGHT</small>マネージャーの一日</button>
-<button type="button" data-side="executive" aria-pressed="false"><small>EXECUTIVE SIGHT</small>経営者の一日</button>
+<button type="button" data-side="player" aria-pressed="true"><small>SALESPERSON SIGHT</small>営業パーソンの一年</button>
+<button type="button" data-side="manager" aria-pressed="false"><small>MANAGEMENT SIGHT</small>マネージャーの一年</button>
+<button type="button" data-side="executive" aria-pressed="false"><small>EXECUTIVE SIGHT</small>経営者の一年</button>
 </div>
 </section>
 <section class="book" id="days" aria-label="一日の物語">
 <div class="stage">
-<div class="m on" data-side="player" data-i="0"><video muted loop playsinline preload="none" data-poster="../../assets/stock/headset-smile.jpg"><source data-src="../../assets/video/pd-phone.mp4" type="video/mp4"></video></div>
-<div class="m" data-side="player" data-i="1"><video muted loop playsinline preload="none" data-poster="../../assets/stock/gp-ojt-outdoor.jpg"><source data-src="../../assets/video/pd-crossing.mp4" type="video/mp4"></video></div>
-<div class="m" data-side="player" data-i="2"><video muted loop playsinline preload="none" data-poster="../../assets/stock/graph-think.jpg"><source data-src="../../assets/video/pd-night.mp4" type="video/mp4"></video></div>
-<div class="m" data-side="player" data-i="3"><video muted loop playsinline preload="none" data-poster="../../assets/stock/gp-1on1.jpg"><source data-src="../../assets/video/pd-meeting.mp4" type="video/mp4"></video></div>
-<div class="m" data-side="player" data-i="4"><video muted loop playsinline preload="none" data-poster="../../assets/stock/gp-deal-smile.jpg"><source data-src="../../assets/video/pd-clap.mp4" type="video/mp4"></video></div>
-<div class="m" data-side="manager" data-i="0"><video muted loop playsinline preload="none" data-poster="../../assets/stock/gp-team-talk.jpg"><source data-src="../../assets/video/mg-team-morning.mp4" type="video/mp4"></video></div>
-<div class="m" data-side="manager" data-i="1"><img data-src="../../assets/stock/graph-think.jpg" alt="" style="object-position:70% 30%"></div>
-<div class="m" data-side="manager" data-i="2"><video muted loop playsinline preload="none" data-poster="../../assets/stock/consult-terrace.jpg"><source data-src="../../assets/video/mg-prepare.mp4" type="video/mp4"></video></div>
-<div class="m" data-side="manager" data-i="3"><video muted loop playsinline preload="none" data-poster="../../assets/stock/gp-1on1.jpg"><source data-src="../../assets/video/mg-1on1.mp4" type="video/mp4"></video></div>
-<div class="m" data-side="manager" data-i="4"><video muted loop playsinline preload="none" data-poster="../../assets/stock/gp-exec-talk.jpg"><source data-src="../../assets/video/mg-celebrate.mp4" type="video/mp4"></video></div>
-<div class="m" data-side="executive" data-i="0"><video muted loop playsinline preload="none" data-poster="../../assets/stock/walk-tablet.jpg"><source data-src="../../assets/video/pd-sunrise.mp4" type="video/mp4"></video></div>
-<div class="m" data-side="executive" data-i="1"><img data-src="../../assets/stock/gp-exec-talk.jpg" alt="" style="object-position:55% 30%"></div>
-<div class="m" data-side="executive" data-i="2"><img data-src="../../assets/stock/team-docs.jpg" alt="" style="object-position:60% 30%"></div>
-<div class="m" data-side="executive" data-i="3"><video muted loop playsinline preload="none" data-poster="../../assets/stock/gp-team-talk.jpg"><source data-src="../../assets/video/pd-team.mp4" type="video/mp4"></video></div>
-<div class="m" data-side="executive" data-i="4"><img data-src="../../assets/stock/hands-table.jpg" alt=""></div>
+<div class="m on" data-side="player" data-i="0"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/sp-prologue.jpg"><source data-src="../../assets/video/sp-prologue.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="player" data-i="1"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/sp-morning.jpg"><source data-src="../../assets/video/sp-morning.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="player" data-i="2"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/pd-crossing.jpg"><source data-src="../../assets/video/pd-crossing.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="player" data-i="3"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/sp-night.jpg"><source data-src="../../assets/video/sp-night.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="player" data-i="4"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/sp-setback.jpg"><source data-src="../../assets/video/sp-setback.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="player" data-i="5"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/pd-meeting.jpg"><source data-src="../../assets/video/pd-meeting.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="player" data-i="6"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/sp-win.jpg"><source data-src="../../assets/video/sp-win.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="player" data-i="7"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/sp-mentor.jpg"><source data-src="../../assets/video/sp-mentor.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="manager" data-i="0"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/mg-prologue.jpg"><source data-src="../../assets/video/mg-prologue.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="manager" data-i="1"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/mg-alone.jpg"><source data-src="../../assets/video/mg-alone.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="manager" data-i="2"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/mg-team-morning.jpg"><source data-src="../../assets/video/mg-team-morning.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="manager" data-i="3"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/mg-notice.jpg"><source data-src="../../assets/video/mg-notice.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="manager" data-i="4"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/mg-prepare.jpg"><source data-src="../../assets/video/mg-prepare.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="manager" data-i="5"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/mg-1on1.jpg"><source data-src="../../assets/video/mg-1on1.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="manager" data-i="6"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/mg-window.jpg"><source data-src="../../assets/video/mg-window.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="manager" data-i="7"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/mg-propose.jpg"><source data-src="../../assets/video/mg-propose.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="executive" data-i="0"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/ex-prologue.jpg"><source data-src="../../assets/video/ex-prologue.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="executive" data-i="1"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/pd-sunrise.jpg"><source data-src="../../assets/video/pd-sunrise.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="executive" data-i="2"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/ex-graph.jpg"><source data-src="../../assets/video/ex-graph.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="executive" data-i="3"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/ex-board.jpg"><source data-src="../../assets/video/ex-board.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="executive" data-i="4"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/pd-team.jpg"><source data-src="../../assets/video/pd-team.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="executive" data-i="5"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/ex-walk.jpg"><source data-src="../../assets/video/ex-walk.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="executive" data-i="6"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/ex-talk.jpg"><source data-src="../../assets/video/ex-talk.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="executive" data-i="7"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/mg-celebrate.jpg"><source data-src="../../assets/video/mg-celebrate.mp4" type="video/mp4"></video></div>
 <div class="clock"><b id="clk"><span>08:45</span></b><small id="clks">Morning</small></div>
 <div class="who2" id="who2"><button type="button" data-side="player" aria-pressed="true">Salesperson sight</button><button type="button" data-side="manager" aria-pressed="false">Management sight</button><button type="button" data-side="executive" aria-pressed="false">Executive sight</button></div>
-<div class="prog"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+<div class="prog"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
 <div class="chs" data-side="player">
-<article class="ch" data-i="0" data-t="08:45" data-s="Morning"><div class="box">
-<p class="lb fade">Morning<b>朝の宣言</b></p>
+<p class="cast fade"><small>Main character</small>佐藤 拓也（営業・入社3年目）</p>
+<article class="ch" data-i="0" data-t="DAY 0" data-s="Prologue"><div class="box">
+<p class="lb fade">Prologue<b>月末の夜</b></p>
+<h2 class="chars">また、<br>届かなかった。</h2>
+<p class="lines">月末の夜、誰もいないフロアで、もう一度数字を見直す。<br>今月も、目標には届かなかった。</p>
+<p class="lines">頑張っていないわけじゃない。<br>ただ、何を変えればいいのかが分からない。</p>
+<p class="mono fade">「次は頑張ります」。その言葉を、もう何回言っただろう。</p>
+</div></article>
+<article class="ch" data-i="1" data-t="08:45" data-s="Day 1 · Morning"><div class="box">
+<p class="lb fade">Day 1 · Morning<b>はじめての宣言</b></p>
 <h2 class="chars">今日の自分に、<br>小さな約束をする。</h2>
-<p class="lines">始業前、今日の行動目標をアプリに打ち込む。<br>電話を20件。訪問を5件。提案書を3通。</p>
-<p class="lines">誰かに言われた数字ではない。<br>今月の目標から逆算した、自分で決めた数字だ。</p>
+<p class="lines">新しく始まったアプリに、今日の行動目標を打ち込む。<br>電話を20件。訪問を5件。提案書を3通。</p>
+<p class="lines">上司に言われた数字ではない。<br>今月の目標から逆算した、自分で決めた数字だ。</p>
 <p class="ai fade type"><small>AI coaching</small>今朝の宣言、いいですね。製造業のお客様への訪問は、あなたの得意な形です。</p>
 </div></article>
-<article class="ch" data-i="1" data-t="12:30" data-s="Noon"><div class="box">
-<p class="lb fade">Noon<b>昼の進捗</b></p>
+<article class="ch" data-i="2" data-t="12:30" data-s="Noon"><div class="box">
+<p class="lb fade">Noon<b>30秒の記録</b></p>
 <h2 class="chars">あと、どれくらい。<br>それが分かるだけで、<br>午後は少し変わる。</h2>
 <p class="lines">移動の合間に、午前の行動をひとつ記録する。<br>かかる時間は30秒ほど。</p>
 <p class="lines">足りない分が見えれば、<br>残りの半日の動き方を、自分で選び直せる。</p>
 </div></article>
-<article class="ch" data-i="2" data-t="19:10" data-s="Night"><div class="box">
+<article class="ch" data-i="3" data-t="19:10" data-s="Night"><div class="box">
 <p class="lb fade">Night<b>夜の振り返り</b></p>
 <h2 class="chars">詰められるためではなく、<br>明日の自分のために。</h2>
 <p class="lines">一日の終わりに、できたことと、できなかったことを並べる。</p>
-<p class="lines">積み重なった記録から、AIが行動と成果のつながりを見つけていく。<br>自分でも気づいていなかった「勝ちパターン」が、言葉になる。</p>
+<p class="lines">記録が積み重なるうちに、AIが行動と成果のつながりを見つけていく。<br>製造業の訪問は、話が前に進みやすい。<br>自分でも気づいていなかった「勝ちパターン」が、言葉になった。</p>
 </div></article>
-<article class="ch" data-i="3" data-t="FRI" data-s="Weekly 1on1"><div class="box">
-<p class="lb fade">Weekly<b>1on1</b></p>
+<article class="ch" data-i="4" data-t="DAY 9" data-s="Setback"><div class="box">
+<p class="lb fade">Setback<b>うまくいかない日</b></p>
+<h2 class="chars">宣言どおりに、<br>いかない日もある。</h2>
+<p class="lines">電話はつながらず、訪問は延期になった。<br>画面の数字は、宣言の半分にも届かない。</p>
+<p class="lines">それでも、夜の振り返りで責められることはなかった。</p>
+<p class="ai fade type"><small>AI coaching</small>今日は思うように進みませんでしたね。それでも昨日より、電話を1件多くかけています。</p>
+<p class="mono fade">責められないと、正直に書ける。正直に書くと、次の手が見えてくる。</p>
+</div></article>
+<article class="ch" data-i="5" data-t="FRI" data-s="Weekly 1on1"><div class="box">
+<p class="lb fade">Weekly 1on1<b>上司との面談</b></p>
 <h2 class="chars">「最近どう？」から、<br>はじまる面談。</h2>
 <p class="lines">上司の手元には、直近3週間の宣言と実績、<br>そしてAIが下書きした準備メモがある。</p>
-<p class="lines">確認のための時間が減って、<br>「次にどうする？」を話す時間が増えた。</p>
+<p class="lines">叱られると思っていた面談で、<br>「製造業、強いね。次はどこを狙う？」と聞かれた。</p>
 </div></article>
-<article class="ch" data-i="4" data-t="365" data-s="Someday"><div class="box">
-<p class="lb fade">Someday<b>ある日</b></p>
-<h2 class="chars">「これで、あっているんだ」</h2>
-<p class="lines">先月より、少しだけ数字が伸びていた。<br>理由は、自分で説明できる。</p>
-<p class="lines">特別な才能があったわけではない。<br>小さな一日を、毎日積み重ねただけだ。</p>
+<article class="ch" data-i="6" data-t="DAY 30" data-s="Month end"><div class="box">
+<p class="lb fade">Month end<b>ひと月後</b></p>
+<h2 class="chars">「これで、<br>あっているんだ」</h2>
+<p class="lines">月末の夜。先月より、少しだけ数字が伸びていた。<br>理由は、自分で説明できる。</p>
+<p class="lines">隣の席から、小さな拍手が聞こえた。</p>
 </div></article>
+<article class="ch" data-i="7" data-t="DAY 365" data-s="Someday"><div class="box">
+<p class="lb fade">Someday<b>教える側へ</b></p>
+<h2 class="chars">小さな一日を、<br>今度は誰かに手渡す。</h2>
+<p class="lines">一年後。入ったばかりの後輩が、<br>あの頃の自分と同じ顔で、画面を見ている。</p>
+<p class="lines">「まず、明日の約束をひとつ決めよう」。<br>特別な才能はいらない。毎日を積み重ねるやり方なら、教えられる。</p>
+</div></article>
+<p class="fic">※この物語はフィクションです。登場する人物・会社は架空のものです。</p>
 </div>
 <div class="chs" data-side="manager">
-<article class="ch" data-i="0" data-t="08:30" data-s="Morning"><div class="box">
+<p class="cast fade"><small>Main character</small>高橋 健一（営業課長）</p>
+<article class="ch" data-i="0" data-t="MON" data-s="Prologue"><div class="box">
+<p class="lb fade">Prologue<b>月曜の会議</b></p>
+<h2 class="chars">気づけば、<br>声を荒げていた。</h2>
+<p class="lines">月曜の営業会議。数字の足りない部下に、<br>「で、どうするの」と強く言ってしまった。</p>
+<p class="lines">会議室が静かになる。<br>誰も目を合わせない。</p>
+</div></article>
+<article class="ch" data-i="1" data-t="21:40" data-s="That night"><div class="box">
+<p class="lb fade">That night<b>退職の相談</b></p>
+<h2 class="chars">「少し、<br>お時間いいですか」</h2>
+<p class="lines">その夜、若手のひとりから退職の相談を受けた。</p>
+<p class="lines">自分がプレーヤーだった頃は、背中を見せれば部下は育った。<br>そのやり方が、もう通じない。</p>
+<p class="mono fade">自分の数字で手一杯で、部下の何を見ていたのだろう。</p>
+</div></article>
+<article class="ch" data-i="2" data-t="08:30" data-s="Morning"><div class="box">
 <p class="lb fade">Morning<b>チームの朝</b></p>
 <h2 class="chars">チームの宣言が、<br>届く。</h2>
 <p class="lines">始業前、メンバーそれぞれの今日の宣言が並ぶ。<br>電話の件数、訪問の予定、提案書の数。</p>
 <p class="lines">一人ずつ聞いて回らなくても、<br>チームの一日が見えている。</p>
-<p class="ai fade type"><small>AI coaching</small>Aさんは今週、訪問の宣言が少なめです。昼に一言かけてみませんか。</p>
+<p class="ai fade type"><small>AI coaching</small>山田さんは今週、訪問の宣言が少なめです。昼に一言かけてみませんか。</p>
 </div></article>
-<article class="ch" data-i="1" data-t="13:00" data-s="Noon"><div class="box">
+<article class="ch" data-i="3" data-t="13:00" data-s="Noon"><div class="box">
 <p class="lb fade">Noon<b>早めのひと声</b></p>
 <h2 class="chars">数字が落ちる前に、<br>気づける。</h2>
 <p class="lines">月末に結果を見て、慌てて声をかける。<br>そんな毎月を、繰り返さなくていい。</p>
-<p class="lines">行動量の変化は、日々の記録にあらわれる。<br>小さな変化のうちに、そっと声をかけられる。</p>
+<p class="lines">行動量の変化は、日々の記録にあらわれる。<br>「午後、一緒に回ろうか」。小さな変化のうちに、声をかけた。</p>
 </div></article>
-<article class="ch" data-i="2" data-t="18:30" data-s="Evening"><div class="box">
+<article class="ch" data-i="4" data-t="18:30" data-s="Evening"><div class="box">
 <p class="lb fade">Evening<b>1on1の準備</b></p>
 <h2 class="chars">準備に追われない、<br>1on1。</h2>
 <p class="lines">面談の前に、AIが直近3週間の宣言と実績を読み、<br>準備メモを下書きする。</p>
-<p class="lines">メンバーの気質に合わせた「話の入り方」のヒントもある。<br>自分の経験だけに頼らなくていい。</p>
+<p class="lines">「この人は、まず話を聞いてほしいタイプ」。<br>気質に合わせた入り方のヒントもある。自分の経験だけに頼らなくていい。</p>
 </div></article>
-<article class="ch" data-i="3" data-t="FRI" data-s="Weekly 1on1"><div class="box">
-<p class="lb fade">Weekly<b>面談</b></p>
+<article class="ch" data-i="5" data-t="FRI" data-s="Weekly 1on1"><div class="box">
+<p class="lb fade">Weekly 1on1<b>面談</b></p>
 <h2 class="chars">詰めない。<br>でも、ごまかさない。</h2>
 <p class="lines">「どうなっている？」ではなく、<br>「次にどうする？」から話す。</p>
-<p class="lines">数字という共通の言葉があるから、<br>責めずに、まっすぐ向き合える。</p>
+<p class="lines">数字という共通の言葉があるから、責めずに、まっすぐ向き合える。<br>あの夜とは違う顔で、部下が本音を話しはじめた。</p>
 </div></article>
-<article class="ch" data-i="4" data-t="365" data-s="Someday"><div class="box">
-<p class="lb fade">Someday<b>ある日</b></p>
+<article class="ch" data-i="6" data-t="DAY 40" data-s="Conflict"><div class="box">
+<p class="lb fade">Conflict<b>手放す怖さ</b></p>
+<h2 class="chars">自分でやった方が、<br>早い。</h2>
+<p class="lines">大きな商談が来た。いつもなら、自分が出ていく場面だ。</p>
+<p class="lines">任せるのは怖い。けれど、任せなければ人は育たない。<br>記録を見ると、彼女はこの業界の訪問をいちばん重ねていた。</p>
+<p class="mono fade">「任せるよ。困ったら、一緒に考えよう」</p>
+</div></article>
+<article class="ch" data-i="7" data-t="DAY 365" data-s="Someday"><div class="box">
+<p class="lb fade">Someday<b>任せられるチーム</b></p>
 <h2 class="chars">任せられる、<br>チームになった。</h2>
-<p class="lines">気づけば、メンバーが自分で振り返り、<br>自分で次の一手を決めている。</p>
-<p class="lines">空いた時間で、マネージャーはもう一度、<br>人を育てることに向き合える。</p>
+<p class="lines">一年後の月曜の会議。<br>声を荒げる人は、もういない。</p>
+<p class="lines">メンバーが自分で振り返り、自分で次の一手を提案している。<br>空いた時間で、もう一度、人を育てることに向き合える。</p>
 </div></article>
+<p class="fic">※この物語はフィクションです。登場する人物・会社は架空のものです。</p>
 </div>
 <div class="chs" data-side="executive">
-<article class="ch" data-i="0" data-t="07:30" data-s="Morning"><div class="box">
-<p class="lb fade">Morning<b>会社の今</b></p>
+<p class="cast fade"><small>Main character</small>中村 誠（社長）</p>
+<article class="ch" data-i="0" data-t="23:10" data-s="Prologue"><div class="box">
+<p class="lb fade">Prologue<b>社長室の夜</b></p>
+<h2 class="chars">エースが、<br>辞めると言った。</h2>
+<p class="lines">売上の多くを支えてきた営業から、退職の申し出があった。</p>
+<p class="lines">窓の外の明かりを見ながら考える。<br>彼が抜けたら、この会社の売上は、どうなるのか。</p>
+<p class="mono fade">人に頼っていたのではない。人に、任せきりにしていたのだ。</p>
+</div></article>
+<article class="ch" data-i="1" data-t="07:30" data-s="Next morning"><div class="box">
+<p class="lb fade">Next morning<b>会社の今</b></p>
 <h2 class="chars">朝いちばんに、<br>会社の今が見える。</h2>
 <p class="lines">出社前に、ダッシュボードを開く。<br>部署ごとの目標に対する進み具合が、ひと目で分かる。</p>
 <p class="lines">報告を待たなくても、<br>どこが順調で、どこに手が必要かが見えている。</p>
-<p class="ai fade type"><small>AI analysis</small>営業2課は、今週の訪問の宣言が先週より増えています。</p>
+<p class="ai fade type"><small>AI coaching</small>営業2課は、今週の訪問の宣言が先週より増えています。</p>
 </div></article>
-<article class="ch" data-i="1" data-t="11:00" data-s="Noon"><div class="box">
-<p class="lb fade">Noon<b>人に頼らない売上</b></p>
+<article class="ch" data-i="2" data-t="10:00" data-s="Turning point"><div class="box">
+<p class="lb fade">Turning point<b>勝ちパターンを残す</b></p>
 <h2 class="chars">エースが辞めても、<br>売上が消えない。</h2>
-<p class="lines">トップ営業の行動と成果のつながりが、<br>データとして会社に残っていく。</p>
-<p class="lines">「あの人だからできた」を、<br>「誰でも学べるやり方」に変えていく。</p>
+<p class="lines">彼が残る最後の数か月、その行動と成果のつながりを、<br>データとして会社に残していった。</p>
+<p class="lines">どの業界に、どんな順番で、どれだけ足を運んでいたのか。<br>「あの人だからできた」が、「誰でも学べるやり方」に変わっていく。</p>
 </div></article>
-<article class="ch" data-i="2" data-t="16:00" data-s="Afternoon"><div class="box">
+<article class="ch" data-i="3" data-t="16:00" data-s="Afternoon"><div class="box">
 <p class="lb fade">Afternoon<b>想いをつなぐ</b></p>
 <h2 class="chars">想いが、<br>現場の一歩につながる。</h2>
 <p class="lines">年間の目標から、今月の指標、今日の行動までが<br>一本の線でつながっている。</p>
 <p class="lines">社長が語る言葉と、現場が毎日積み重ねる行動が、<br>同じ方向を向いていく。</p>
 </div></article>
-<article class="ch" data-i="3" data-t="MON" data-s="Monthly meeting"><div class="box">
-<p class="lb fade">Monthly<b>会議</b></p>
+<article class="ch" data-i="4" data-t="MON" data-s="Monthly meeting"><div class="box">
+<p class="lb fade">Monthly meeting<b>会議が変わる</b></p>
 <h2 class="chars">会議が、責める場から<br>考える場へ。</h2>
 <p class="lines">結果だけを並べる会議では、<br>言い訳と反省が増えるだけだった。</p>
 <p class="lines">行動の記録があるから、<br>「次にどうするか」を全員で考えられる。</p>
 </div></article>
-<article class="ch" data-i="4" data-t="365" data-s="Someday"><div class="box">
-<p class="lb fade">Someday<b>ある日</b></p>
-<h2 class="chars">人が育つ会社は、<br>強い。</h2>
-<p class="lines">社員が自分で考え、自分で動き、<br>自分で育っていく。</p>
-<p class="lines">社員の幸せと、会社の成長。<br>その両方を、あきらめなくていい。</p>
+<article class="ch" data-i="5" data-t="15:00" data-s="On the floor"><div class="box">
+<p class="lb fade">On the floor<b>現場を歩く</b></p>
+<h2 class="chars">報告を聞きに、<br>ではなく。</h2>
+<p class="lines">数字の確認は、もう画面で済む。<br>だから現場には、声をかけに行く。</p>
+<p class="lines">「最近、製造業の訪問を頑張ってるね」。<br>行動を見ているから、言葉が具体的になる。</p>
 </div></article>
+<article class="ch" data-i="6" data-t="DAY 180" data-s="Change"><div class="box">
+<p class="lb fade">Change<b>社員の表情</b></p>
+<h2 class="chars">社員の表情が、<br>変わってきた。</h2>
+<p class="lines">月末に下を向く人が減り、<br>「次はこうしてみます」と話す人が増えた。</p>
+<p class="lines">社員の幸せと、会社の成長。<br>どちらかを選ばなくていいのかもしれない、と思えた。</p>
+</div></article>
+<article class="ch" data-i="7" data-t="DAY 365" data-s="Someday"><div class="box">
+<p class="lb fade">Someday<b>人が育つ会社</b></p>
+<h2 class="chars">人が育つ会社は、<br>強い。</h2>
+<p class="lines">一年後。新しいエースが、何人も育っていた。<br>誰か一人に頼る会社では、もうない。</p>
+<p class="lines">社員が自分で考え、自分で動き、自分で育っていく。<br>その仕組みを、次の世代へ手渡していく。</p>
+</div></article>
+<p class="fic">※この物語はフィクションです。登場する人物・会社は架空のものです。</p>
 </div>
 </section>
 <section class="chk" id="check">
@@ -585,7 +667,7 @@ body[data-side=player] .ck[data-side=player],body[data-side=manager] .ck[data-si
 </main>
 <a class="modesw" href="../growth/index.html#hero" data-go><span class="dot"></span><span><small>STANDARD MODE</small>通常ページで見る</span></a>
 <div class="wipe" id="wipe" aria-hidden="true"></div>
-<div class="card" id="card" aria-hidden="true"><small id="cardEn"></small><b id="cardJa"></b><i>Five scenes from a day.</i></div>
+<div class="card" id="card" aria-hidden="true"><small id="cardEn"></small><b id="cardJa"></b><i>Eight scenes from a year.</i></div>
 
 <footer class="ft">
 <span>GROWTH PLUS+ ― 社員の幸せと営業成果を両立させる成長支援アプリケーション</span>
@@ -690,7 +772,7 @@ body[data-side=player] .ck[data-side=player],body[data-side=manager] .ck[data-si
 <script>
 (function(){
   var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,body=document.body;
-  var L={player:['SALESPERSON SIGHT','営業パーソンの一日'],manager:['MANAGEMENT SIGHT','マネージャーの一日'],executive:['EXECUTIVE SIGHT','経営者の一日']};
+  var L={player:['SALESPERSON SIGHT','営業パーソンの一年'],manager:['MANAGEMENT SIGHT','マネージャーの一年'],executive:['EXECUTIVE SIGHT','経営者の一年']};
   var card=document.getElementById('card');
   function show(side){if(rm)return;card.querySelector('#cardEn').textContent=L[side][0];card.querySelector('#cardJa').textContent=L[side][1];card.classList.add('on');setTimeout(function(){card.classList.remove('on')},1900)}
   // 入口で選んで来たときは、章の幕から始める
