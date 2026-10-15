@@ -18,3 +18,7 @@ Pexels（https://www.pexels.com/license/ 商用無料・クレジット表示不
 | mg-prepare.mp4 | https://www.pexels.com/video/woman-writing-on-the-table-7844956/ | RDNE | 2,055,589 | 1on1の準備 |
 | mg-1on1.mp4 | https://www.pexels.com/video/coworkers-talking-in-an-office-7844922/ | RDNE | 2,489,323 | 面談 |
 | mg-celebrate.mp4 | https://www.pexels.com/video/businesspeople-celebrating-success-7844891/ | RDNE | 3,172,027 | ある日 |
+
+## 圧縮（2026-10-15・ffmpeg 9.0.1 を winget で導入して実施）
+- 元ファイルは original/ に移動（削除なし）。公開用は 960×540・24fps・音声なし・最長12秒・H.264 CRF30・faststart。合計 約28MB → 約3.5MB。
+- pd-night.mp4 は縦動画の中央を横長に切り取り、実在の看板の文字が読めないよう全体をぼかした（gblur sigma 9）。
