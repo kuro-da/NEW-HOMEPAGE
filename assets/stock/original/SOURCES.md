@@ -36,3 +36,12 @@
 
 ## 追加（2026-10-15 GROWTH PLUS+ 専用サイト sites/growth/ で再利用）
 既存の縮小版を使用（新規取得なし）: walk-tablet / consult-terrace / team-docs / headset-smile / graph-think / sofa-docs / hands-table / meeting-listen / consult-outdoor / hands-laptops / handshake
+
+## 追加（2026-10-15 GROWTH PLUS+ 専用サイト用・黒田さん許可のうえ curl で M サイズ取得）
+| ID | ファイル | 素材ページ | バイト | 採否 → 縮小版 |
+|---|---|---|---|---|
+| GP1 | takagiIMG_8022_TP_V.jpg | https://www.pakutaso.com/20240857232post-51949.html | 79,387 | 採用 → gp-1on1.jpg（立場別・マネージャー） |
+| GP2 | tk2556IMG_8737_TP_V.jpg | https://www.pakutaso.com/20250541132post-54361.html | 179,082 | 採用 → gp-exec-talk.jpg（立場別・社長） |
+| GP3 | yurisanIMG_7967_TP_V.jpg | https://www.pakutaso.com/20240208033post-50459.html | 111,399 | 採用 → gp-deal-smile.jpg（現場の声） |
+| GP4 | takagiIMG_7517_TP_V.jpg | https://www.pakutaso.com/20240905257post-51969.html | 134,458 | 採用 → gp-ojt-outdoor.jpg（1日の背景） |
+| GP5 | minnadewaiwaiHFKE1900_TP_V.jpg | https://www.pakutaso.com/20240534144post-51319.html | 159,982 | 採用 → gp-team-talk.jpg（写真の帯） |
