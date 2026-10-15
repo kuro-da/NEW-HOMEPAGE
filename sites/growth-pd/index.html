@@ -7,7 +7,7 @@
 <!-- GROWTH PLUS+ 専用サイト 別案（黒基調・読む構成）。前の案は仮名称「ide」= sites/growth/index.html -->
 <title>GROWTH PLUS+｜小さな一日を、積み重ねる。｜メディアブレイン</title>
 <meta name="description" content="朝、今日やることを決める。昼、少しだけ振り返る。夜、できたことを数える。GROWTH PLUS+ は、毎日の小さな行動を習慣に変え、一人ひとりの成長を支える営業の成長支援アプリケーションです。">
-<link rel="icon" href="../../assets/wp-content/uploads/2021/04/cropped-favicon-1-32x32.png" sizes="32x32">
+<link rel="icon" href="../../assets/icon-mb.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -264,6 +264,8 @@ body[data-side=player] .chs[data-side=player],body[data-side=manager] .chs[data-
 .wipe.on{transform:scaleY(1)}
 .wipe.out{transform:scaleY(0);transform-origin:top}
 @media (prefers-reduced-motion:reduce){.lines .ln>span{transform:none;opacity:1;transition:none}.tt h1,.modesw .dot{animation:none}.clock.tick b span,.clock.tick small{animation:none}}
+@media (max-width:760px){.grain{display:none}}
+.stage .m>img:not([src]){visibility:hidden}
 </style>
 </head>
 <body data-side="player">
@@ -287,7 +289,7 @@ body[data-side=player] .chs[data-side=player],body[data-side=manager] .chs[data-
 </section>
 
 <section class="tt">
-<div class="media"><video muted loop playsinline preload="metadata" poster="../../assets/stock/walk-tablet.jpg" autoplay><source src="../../assets/video/pd-sunrise.mp4" type="video/mp4"></video></div>
+<div class="media"><video muted loop playsinline preload="none" data-poster="../../assets/stock/walk-tablet.jpg"><source data-src="../../assets/video/pd-sunrise.mp4" type="video/mp4"></video></div>
 <div class="c">
 <span class="awd fade">「日本でいちばん大切にしたい会社」大賞 審査員特別賞 受賞企業がつくった</span>
 <h1 class="split">GROWTH<br>PLUS<i>+</i></h1>
@@ -308,21 +310,21 @@ body[data-side=player] .chs[data-side=player],body[data-side=manager] .chs[data-
 </section>
 <section class="book" id="days" aria-label="一日の物語">
 <div class="stage">
-<div class="m on" data-side="player" data-i="0"><video muted loop playsinline preload="metadata" poster="../../assets/stock/headset-smile.jpg"><source src="../../assets/video/pd-phone.mp4" type="video/mp4"></video></div>
-<div class="m" data-side="player" data-i="1"><video muted loop playsinline preload="metadata" poster="../../assets/stock/gp-ojt-outdoor.jpg"><source src="../../assets/video/pd-crossing.mp4" type="video/mp4"></video></div>
-<div class="m" data-side="player" data-i="2"><video muted loop playsinline preload="metadata" poster="../../assets/stock/graph-think.jpg"><source src="../../assets/video/pd-night.mp4" type="video/mp4"></video></div>
-<div class="m" data-side="player" data-i="3"><video muted loop playsinline preload="metadata" poster="../../assets/stock/gp-1on1.jpg"><source src="../../assets/video/pd-meeting.mp4" type="video/mp4"></video></div>
-<div class="m" data-side="player" data-i="4"><video muted loop playsinline preload="metadata" poster="../../assets/stock/gp-deal-smile.jpg"><source src="../../assets/video/pd-clap.mp4" type="video/mp4"></video></div>
-<div class="m" data-side="manager" data-i="0"><video muted loop playsinline preload="metadata" poster="../../assets/stock/gp-team-talk.jpg"><source src="../../assets/video/mg-team-morning.mp4" type="video/mp4"></video></div>
-<div class="m" data-side="manager" data-i="1"><img src="../../assets/stock/graph-think.jpg" alt="" style="object-position:70% 30%"></div>
-<div class="m" data-side="manager" data-i="2"><video muted loop playsinline preload="metadata" poster="../../assets/stock/consult-terrace.jpg"><source src="../../assets/video/mg-prepare.mp4" type="video/mp4"></video></div>
-<div class="m" data-side="manager" data-i="3"><video muted loop playsinline preload="metadata" poster="../../assets/stock/gp-1on1.jpg"><source src="../../assets/video/mg-1on1.mp4" type="video/mp4"></video></div>
-<div class="m" data-side="manager" data-i="4"><video muted loop playsinline preload="metadata" poster="../../assets/stock/gp-exec-talk.jpg"><source src="../../assets/video/mg-celebrate.mp4" type="video/mp4"></video></div>
-<div class="m" data-side="executive" data-i="0"><video muted loop playsinline preload="metadata" poster="../../assets/stock/walk-tablet.jpg"><source src="../../assets/video/pd-sunrise.mp4" type="video/mp4"></video></div>
-<div class="m" data-side="executive" data-i="1"><img src="../../assets/stock/gp-exec-talk.jpg" alt="" style="object-position:55% 30%"></div>
-<div class="m" data-side="executive" data-i="2"><img src="../../assets/stock/team-docs.jpg" alt="" style="object-position:60% 30%"></div>
-<div class="m" data-side="executive" data-i="3"><video muted loop playsinline preload="metadata" poster="../../assets/stock/gp-team-talk.jpg"><source src="../../assets/video/pd-team.mp4" type="video/mp4"></video></div>
-<div class="m" data-side="executive" data-i="4"><img src="../../assets/stock/hands-table.jpg" alt=""></div>
+<div class="m on" data-side="player" data-i="0"><video muted loop playsinline preload="none" data-poster="../../assets/stock/headset-smile.jpg"><source data-src="../../assets/video/pd-phone.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="player" data-i="1"><video muted loop playsinline preload="none" data-poster="../../assets/stock/gp-ojt-outdoor.jpg"><source data-src="../../assets/video/pd-crossing.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="player" data-i="2"><video muted loop playsinline preload="none" data-poster="../../assets/stock/graph-think.jpg"><source data-src="../../assets/video/pd-night.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="player" data-i="3"><video muted loop playsinline preload="none" data-poster="../../assets/stock/gp-1on1.jpg"><source data-src="../../assets/video/pd-meeting.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="player" data-i="4"><video muted loop playsinline preload="none" data-poster="../../assets/stock/gp-deal-smile.jpg"><source data-src="../../assets/video/pd-clap.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="manager" data-i="0"><video muted loop playsinline preload="none" data-poster="../../assets/stock/gp-team-talk.jpg"><source data-src="../../assets/video/mg-team-morning.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="manager" data-i="1"><img data-src="../../assets/stock/graph-think.jpg" alt="" style="object-position:70% 30%"></div>
+<div class="m" data-side="manager" data-i="2"><video muted loop playsinline preload="none" data-poster="../../assets/stock/consult-terrace.jpg"><source data-src="../../assets/video/mg-prepare.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="manager" data-i="3"><video muted loop playsinline preload="none" data-poster="../../assets/stock/gp-1on1.jpg"><source data-src="../../assets/video/mg-1on1.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="manager" data-i="4"><video muted loop playsinline preload="none" data-poster="../../assets/stock/gp-exec-talk.jpg"><source data-src="../../assets/video/mg-celebrate.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="executive" data-i="0"><video muted loop playsinline preload="none" data-poster="../../assets/stock/walk-tablet.jpg"><source data-src="../../assets/video/pd-sunrise.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="executive" data-i="1"><img data-src="../../assets/stock/gp-exec-talk.jpg" alt="" style="object-position:55% 30%"></div>
+<div class="m" data-side="executive" data-i="2"><img data-src="../../assets/stock/team-docs.jpg" alt="" style="object-position:60% 30%"></div>
+<div class="m" data-side="executive" data-i="3"><video muted loop playsinline preload="none" data-poster="../../assets/stock/gp-team-talk.jpg"><source data-src="../../assets/video/pd-team.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="executive" data-i="4"><img data-src="../../assets/stock/hands-table.jpg" alt=""></div>
 <div class="clock"><b id="clk"><span>08:45</span></b><small id="clks">Morning</small></div>
 <div class="who2" id="who2"><button type="button" data-side="player" aria-pressed="true">Salesperson sight</button><button type="button" data-side="manager" aria-pressed="false">Management sight</button><button type="button" data-side="executive" aria-pressed="false">Executive sight</button></div>
 <div class="prog"><i class="on"></i><i></i><i></i><i></i><i></i></div>
@@ -467,8 +469,8 @@ body[data-side=player] .chs[data-side=player],body[data-side=manager] .chs[data-
 </ol>
 </div>
 <div class="scr">
-<figure class="fade par"><img src="../../assets/gp-screen-dashboard.png" alt="GROWTH PLUS+ 売上ダッシュボードの画面" loading="lazy"><figcaption><i>Dashboard</i>チーム全員の進捗を、目標比で一目で。</figcaption></figure>
-<figure class="fade par"><img src="../../assets/gp-screen-1on1.png" alt="GROWTH PLUS+ 1on1記録の画面" loading="lazy"><figcaption><i>1on1 support</i>AIが下書きする、納得できる1on1。</figcaption></figure>
+<figure class="fade par"><img src="../../assets/gp-screen-dashboard.jpg" alt="GROWTH PLUS+ 売上ダッシュボードの画面" loading="lazy"><figcaption><i>Dashboard</i>チーム全員の進捗を、目標比で一目で。</figcaption></figure>
+<figure class="fade par"><img src="../../assets/gp-screen-1on1.jpg" alt="GROWTH PLUS+ 1on1記録の画面" loading="lazy"><figcaption><i>1on1 support</i>AIが下書きする、納得できる1on1。</figcaption></figure>
 </div>
 </div></section>
 
@@ -503,7 +505,7 @@ body[data-side=player] .chs[data-side=player],body[data-side=manager] .chs[data-
 
 <div class="mq" aria-hidden="true"><div><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em></div></div>
 <section class="rt">
-<div class="media"><video muted loop playsinline preload="metadata" poster="../../assets/stock/gp-team-talk.jpg"><source src="../../assets/video/pd-team.mp4" type="video/mp4"></video></div>
+<div class="media"><video muted loop playsinline preload="none" data-poster="../../assets/stock/gp-team-talk.jpg"><source data-src="../../assets/video/pd-team.mp4" type="video/mp4"></video></div>
 <div class="c">
 <small class="fade">OUR ROOTS</small>
 <h2 class="chars">「社員を大切にする」が、<br>このアプリの根本にある。</h2>
@@ -542,6 +544,25 @@ body[data-side=player] .chs[data-side=player],body[data-side=manager] .chs[data-
 <span><a href="../../index.html">株式会社メディアブレイン</a>　<a href="../../privacy.html">プライバシーポリシー</a>　© 2026 MediaBrain Inc.</span>
 </footer>
 
+<script>
+/* 軽量化: 動画と背景写真は出番の直前に読み込む。スマホ・データ節約・動きを減らす設定では動画を読まず写真だけ */
+(function(){
+  var c=navigator.connection||{},noVideo=window.matchMedia('(max-width:760px)').matches||c.saveData||/2g|3g/.test(c.effectiveType||'')||window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var play=HTMLMediaElement.prototype.play;
+  function prep(el){if(!el)return;el.querySelectorAll('img[data-src]').forEach(function(i){i.src=i.dataset.src;i.removeAttribute('data-src')});el.querySelectorAll('video').forEach(function(v){if(v.dataset.poster){v.poster=v.dataset.poster;v.removeAttribute('data-poster')}})}
+  function load(v,buffer){if(noVideo||v.dataset.ld)return;var s=v.querySelector('source');if(!s||!s.dataset.src)return;s.src=s.dataset.src;v.dataset.ld='1';v.preload=buffer?'auto':'metadata';v.load()}
+  document.querySelectorAll('video').forEach(function(v){v.play=function(){if(noVideo)return Promise.reject(new Error('no video'));prep(v.parentNode);load(v);return play.call(v)}});
+  // 物語: 表示中の場面と、その次の場面だけ準備
+  function around(m){prep(m);var side=m.getAttribute('data-side'),i=+m.getAttribute('data-i'),nx=document.querySelector('.stage .m[data-side='+side+'][data-i="'+(i+1)+'"]');prep(nx);if(nx){var v=nx.querySelector('video');if(v)load(v,true)}}
+  if('MutationObserver' in window){new MutationObserver(function(ms){ms.forEach(function(r){if(r.target.classList.contains('on'))around(r.target)})}).observe(document.querySelector('.stage'),{subtree:true,attributes:true,attributeFilter:['class']})}
+  // 物語の外（タイトル・背景）は近づいたら準備
+  var outs=[].slice.call(document.querySelectorAll('.tt,.rt'));
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);prep(e.target)}})},{rootMargin:'600px 0px'});outs.forEach(function(o){io.observe(o)})}else{outs.forEach(prep)}
+  // 物語の区間に近づいたら最初の場面を準備
+  var book=document.getElementById('days');
+  if(book&&'IntersectionObserver' in window){var bo=new IntersectionObserver(function(es){if(es[0].isIntersecting){bo.disconnect();var m=document.querySelector('.stage .m.on');if(m)around(m)}},{rootMargin:'800px 0px'});bo.observe(book)}
+})();
+</script>
 <script>
 (function(){
   var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;

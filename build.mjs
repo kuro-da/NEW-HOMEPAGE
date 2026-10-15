@@ -473,15 +473,15 @@ const gpBlock = `<div class="gp rv" id="growth-plus">
 <p class="gp-en">GROW PEOPLE. GROW BUSINESS.</p>
 <p class="gp-lead">社員の幸せと営業成果を両立させる『成長支援アプリケーション』。<span class="gp-tag">GROWTH PLUS+</span> は、数字を管理するのではなく、一人ひとりの<b>成長を支える</b>アプリです。<br>面倒な管理は仕組みで半自動化。空いた時間で、マネージャーは人を育て、社員は自ら成長する。</p>
 <div class="gp-cta"><a class="gb1" href="contact.html?kind=trial&amp;topic=sales">資料をダウンロード（無料）</a><a class="gb2" href="contact.html?kind=trial&amp;topic=sales">無料デモを申し込む</a></div></div>
-<div class="gp-ph"><img src="${A('gp-photo-hero.png')}" alt="手でハートを作り微笑む社員" loading="lazy"></div></div>
+<div class="gp-ph"><img src="${A('gp-photo-hero.jpg')}" alt="手でハートを作り微笑む社員" loading="lazy"></div></div>
 <div class="gp-lg"><img src="${A('gp-logo-horizontal.png')}" alt="GROWTH PLUS+ AI MANAGEMENT PARTNER" loading="lazy"></div>
 <div class="gp-3">
-<div><img src="${A('gp-value-1-ai.png')}" alt="" loading="lazy"><b>1</b><h5>AI×個性理解</h5><span>一人ひとりに合わせた、成長の声掛け</span><p>AIが社員の個性や価値観を理解し、最適なフィードバックを提供。人を変えるのではなく、人の可能性を引き出す。</p></div>
-<div><img src="${A('gp-value-2-pdca.png')}" alt="" loading="lazy"><b>2</b><h5>朝・昼・夜の高速PDCA</h5><span>昨日の自分を超える習慣</span><p>朝の宣言、昼の進捗、夜の振り返り。日々の習慣が、小さな成長を積み重ねていく。</p></div>
-<div><img src="${A('gp-value-3-people.png')}" alt="" loading="lazy"><b>3</b><h5>日本一の哲学を実装</h5><span>人を大切にする経営思想</span><p>従業員とその家族の幸せを願い、業績を伸ばしてきたメディアブレインの成功ノウハウをシステム化。</p></div></div>
+<div><img src="${A('gp-value-1-ai.jpg')}" alt="" loading="lazy"><b>1</b><h5>AI×個性理解</h5><span>一人ひとりに合わせた、成長の声掛け</span><p>AIが社員の個性や価値観を理解し、最適なフィードバックを提供。人を変えるのではなく、人の可能性を引き出す。</p></div>
+<div><img src="${A('gp-value-2-pdca.jpg')}" alt="" loading="lazy"><b>2</b><h5>朝・昼・夜の高速PDCA</h5><span>昨日の自分を超える習慣</span><p>朝の宣言、昼の進捗、夜の振り返り。日々の習慣が、小さな成長を積み重ねていく。</p></div>
+<div><img src="${A('gp-value-3-people.jpg')}" alt="" loading="lazy"><b>3</b><h5>日本一の哲学を実装</h5><span>人を大切にする経営思想</span><p>従業員とその家族の幸せを願い、業績を伸ばしてきたメディアブレインの成功ノウハウをシステム化。</p></div></div>
 <div class="gp-scr">
-<figure><img src="${A('gp-screen-dashboard.png')}" alt="GROWTH PLUS+ 売上ダッシュボード" loading="lazy"><figcaption><i>DASHBOARD</i>チーム全員の進捗を、目標比で一目で。</figcaption></figure>
-<figure><img src="${A('gp-screen-1on1.png')}" alt="GROWTH PLUS+ 1on1記録" loading="lazy"><figcaption><i>1on1 SUPPORT</i>AIが下書きする、納得できる1on1。</figcaption></figure></div>
+<figure><img src="${A('gp-screen-dashboard.jpg')}" alt="GROWTH PLUS+ 売上ダッシュボード" loading="lazy"><figcaption><i>DASHBOARD</i>チーム全員の進捗を、目標比で一目で。</figcaption></figure>
+<figure><img src="${A('gp-screen-1on1.jpg')}" alt="GROWTH PLUS+ 1on1記録" loading="lazy"><figcaption><i>1on1 SUPPORT</i>AIが下書きする、納得できる1on1。</figcaption></figure></div>
 <p class="gp-note">SFA／CRMが「数値の管理」を目的とするのに対し、GROWTH PLUS+ は「行動習慣の形成と人の成長」が目的。ランキングや監視ではなく、「詰める」ためではなく「育てる」ために使います。</p>
 <div class="gp-r"><div><b>2.7倍</b><span>個人の案件創出額（先月比）</span></div><div><b>0→80%</b><span>1on1実施率</span></div><small>導入現場の声より。効果は組織・運用により異なります。</small></div>
 <div class="gp-cta"><a class="gb1" href="${GROWTH_URL}">GROWTH PLUS+ 専用サイトへ →</a><span>最短2週間で運用開始。目標の初期設定は弊社が伴走します。</span></div>
@@ -1099,7 +1099,7 @@ page('index.html', '山梨のOA機器・ICT総合商社（甲府市）', '山梨
 <div class="h1-b"><a class="btn white" href="contact.html">お問い合わせ</a><a class="btn line-w" href="recruit.html">採用情報</a></div></div>
 <div class="h1-mid" aria-hidden="true"><b>オルタナティブカンパニー</b><img src="${A('logo.png')}" alt="" width="320" height="55"></div></div>
 <script>(()=>{const h=document.querySelector('.hero1');if(!h||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let p=0;try{p=sessionStorage.getItem('mb-splash')}catch(e){}const d=document.getElementById('splash')&&!p?2700:150;h.classList.add('pre');h.dataset.hold=d+11200;setTimeout(()=>h.classList.add('play'),d);addEventListener('pageshow',e=>{if(e.persisted){h.classList.remove('play');void h.offsetWidth;h.classList.add('play')}})})()</script>
-<a class="slide gp-s" href="service.html#k-sales" data-label="GROWTH PLUS+ ― 営業にAIを実装する仕組みで、企業の成長発展と社員のしあわせが両立する社会を実現する"><div class="wrap gp-in"><div class="gp-in-t"><img class="gl" src="${A('gp-logo-horizontal.png')}" alt="GROWTH PLUS+ AI MANAGEMENT PARTNER"><span class="gp-pill">「日本でいちばん大切にしたい会社」大賞 審査員特別賞 受賞企業がつくった。</span><b class="t">営業にAIを実装する仕組みで<br>企業の成長発展と社員の<em>しあわせ</em>が<br>両立する社会を実現する</b><span class="en">GROW PEOPLE. GROW BUSINESS.</span><span class="go">サービスの詳細はこちら →</span></div><img class="ph" src="${A('gp-photo-hero.png')}" alt=""></div></a>
+<a class="slide gp-s" href="service.html#k-sales" data-label="GROWTH PLUS+ ― 営業にAIを実装する仕組みで、企業の成長発展と社員のしあわせが両立する社会を実現する"><div class="wrap gp-in"><div class="gp-in-t"><img class="gl" src="${A('gp-logo-horizontal.png')}" alt="GROWTH PLUS+ AI MANAGEMENT PARTNER"><span class="gp-pill">「日本でいちばん大切にしたい会社」大賞 審査員特別賞 受賞企業がつくった。</span><b class="t">営業にAIを実装する仕組みで<br>企業の成長発展と社員の<em>しあわせ</em>が<br>両立する社会を実現する</b><span class="en">GROW PEOPLE. GROW BUSINESS.</span><span class="go">サービスの詳細はこちら →</span></div><img class="ph" src="${A('gp-photo-hero.jpg')}" alt=""></div></a>
 <a class="slide bk-s" href="book.html" data-label="『「人生」も「会社」も一度ぜんぶ失ったからズバ抜けて働きがいのある職場を作ってみた』絶賛発売中"><div class="bk-l"><small>ダイヤモンド社刊　著：黒田 啓彰（メディアブレイン代表）</small><b>「人生」も「会社」も<br>一度ぜんぶ失ったから<br><span>ズバ抜けて</span>働きがいのある<br>職場を作ってみた</b><p>信頼度マイナス200%からのリスタート。<br>どん底を経験したからこそ語れる、本物の職場改革。</p></div><div class="bk-r"><em>絶賛発売中！</em><img src="${A('book-cover.webp')}" alt="書籍の表紙" width="640" height="925"><span class="go">詳細はこちら →</span></div></a>
 <a class="slide dark" href="company.html" data-label="仲間と共に、同じ方向へ。">${ofi(4, 'オフィスで笑顔で話す社員', '50% 40%', '100vw', false)}<div class="cap"><span>OUR TEAM</span><b>仲間と共に、同じ方向へ。</b></div></a>
 </div></div>
