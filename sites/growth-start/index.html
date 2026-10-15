@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<!-- GROWTH PLUS+ 入口ページ。ここで視点を選び、物語（sites/growth-pd/）か通常ページ ide（sites/growth/）へ進む -->
+<title>GROWTH PLUS+｜どの視点で見ますか｜メディアブレイン</title>
+<meta name="description" content="GROWTH PLUS+ は、社員の幸せと営業成果を両立させる成長支援アプリケーション。営業パーソン・マネージャー・経営者、それぞれの一日の物語から、または概要ページからご覧いただけます。">
+<link rel="icon" href="../../assets/icon-mb.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=Noto+Serif+JP:wght@300;400&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bk:#0b0b0b;--wh:#f2efe9;--mute:rgba(242,239,233,.55);--line:rgba(242,239,233,.18);--red:#CE3C2C;--serif:'Noto Serif JP',serif;--en:'EB Garamond',Georgia,serif;--sans:'Noto Sans JP',sans-serif}
+html,body{height:100%}
+body{background:var(--bk);color:var(--wh);font-family:var(--serif);font-weight:300;letter-spacing:.06em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.grain{position:fixed;inset:-50%;z-index:30;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-4%,3%)}50%{transform:translate(3%,-5%)}75%{transform:translate(-6%,-2%)}100%{transform:translate(0,0)}}
+
+/* 1) 書き出し */
+.intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;padding:24px;background:var(--bk);transition:opacity 1.2s ease,visibility 1.2s}
+.intro.done{opacity:0;visibility:hidden}
+.intro p{font-size:clamp(17px,2.2vw,22px);line-height:2.6}
+.intro .c{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(.5em);transition:opacity .9s,filter .9s,transform .9s;transition-delay:calc(var(--i) * 60ms)}
+.intro.on .c{opacity:1;filter:none;transform:none}
+.skip{position:fixed;right:20px;bottom:20px;z-index:21;font-family:var(--en);font-style:italic;font-size:15px;color:var(--mute);background:none;border:0;cursor:pointer;letter-spacing:.1em}
+.skip:hover{color:var(--wh)}
+.intro.done~.skip{display:none}
+
+/* 2) 選択 */
+.gate{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:28px 24px 24px;gap:28px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.top .lg{font-family:var(--en);font-size:20px;letter-spacing:.14em}
+.top .lg i{color:var(--red);font-style:normal}
+.top .aw{font-family:var(--sans);font-size:11px;color:var(--mute);letter-spacing:.12em;text-align:right}
+.q{text-align:center;align-self:end}
+.q small{font-family:var(--en);font-style:italic;font-size:20px;color:var(--mute)}
+.q h1{font-weight:400;font-size:clamp(24px,3.6vw,40px);letter-spacing:.16em;margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;min-height:52vh}
+.cd{position:relative;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;padding:26px;isolation:isolate;opacity:0;transform:translateY(30px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.8,.2,1),border-color .5s;transition-delay:calc(var(--d) * 150ms)}
+.ready .cd{opacity:1;transform:none}
+.cd .bg{position:absolute;inset:0;z-index:-1}
+.cd .bg img,.cd .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.38) grayscale(.6);transform:scale(1.04);transition:filter 1s,transform 2.4s ease}
+.cd:hover .bg img,.cd:hover .bg video,.cd:focus-visible .bg img,.cd:focus-visible .bg video{filter:brightness(.55) grayscale(0);transform:scale(1.12)}
+.cd:hover,.cd:focus-visible{border-color:var(--red);outline:none}
+.cd .n{font-family:var(--en);font-style:italic;font-size:15px;color:var(--mute)}
+.cd small{display:block;font-family:var(--en);font-size:13px;letter-spacing:.24em;color:var(--red);margin-top:auto}
+.cd b{display:block;font-weight:400;font-size:clamp(20px,2.2vw,26px);letter-spacing:.12em;margin:8px 0 10px}
+.cd span.s{font-size:14px;line-height:2;color:rgba(242,239,233,.8)}
+.cd em{display:inline-block;font-style:normal;font-family:var(--sans);font-size:13px;letter-spacing:.12em;margin-top:18px;padding-top:12px;border-top:1px solid var(--line);width:100%;transition:color .4s}
+.cd:hover em{color:var(--red)}
+.cd .n{position:absolute;top:22px;left:26px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;font-family:var(--sans);font-size:13px}
+.std{display:inline-flex;align-items:center;gap:14px;padding:14px 22px;border:1px solid var(--line);letter-spacing:.1em;transition:background .4s,color .4s}
+.std:hover{background:var(--wh);color:var(--bk)}
+.std small{font-family:var(--en);font-style:italic;font-size:13px;color:var(--mute)}
+.foot .mb{color:var(--mute)}
+.wipe{position:fixed;inset:0;z-index:40;background:var(--bk);transform:scaleY(0);transform-origin:bottom;transition:transform .7s cubic-bezier(.7,0,.2,1);pointer-events:none}
+.wipe.on{transform:scaleY(1)}
+.wipe.lt{background:#f7f2ec}
+@media (max-width:860px){.cards{grid-template-columns:1fr;min-height:0}.cd{min-height:200px}.top .aw{display:none}.grain{display:none}}
+@media (prefers-reduced-motion:reduce){.grain{animation:none}.intro .c,.cd{opacity:1;filter:none;transform:none;transition:none}}
+
+/* ===== 没入 v2 ===== */
+.iclk{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--en);font-size:clamp(120px,24vw,320px);color:rgba(242,239,233,.05);letter-spacing:.02em;font-variant-numeric:tabular-nums;pointer-events:none;white-space:nowrap}
+.intro>div:not(.iclk){position:relative}
+.kb{font-family:var(--sans);font-size:12px;color:var(--mute);margin-top:12px;letter-spacing:.1em}
+@media (hover:hover) and (min-width:861px){
+  .cards{display:flex}
+  .cd{flex:1 1 0;transition:flex 1s cubic-bezier(.2,.8,.2,1),opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.8,.2,1),border-color .5s;transition-delay:0s,calc(var(--d) * 150ms),calc(var(--d) * 150ms),0s}
+  .cards:hover .cd{flex-grow:.8}
+  .cards .cd:hover,.cards .cd:focus-visible{flex-grow:2.2}
+  .cd span.s{display:block;min-height:4em}
+}
+.cd .bg>*{will-change:transform}
+.cd .vo{display:block;font-size:15px;color:var(--wh);min-height:2em;margin-top:6px}
+.cd .vo::after{content:"";display:inline-block;width:1px;height:1em;background:var(--red);margin-left:3px;vertical-align:-2px;animation:bl .9s steps(1) infinite;opacity:0}
+.cd.typing .vo::after{opacity:1}
+@keyframes bl{50%{opacity:0}}
+.spot{position:fixed;inset:0;z-index:25;pointer-events:none;background:radial-gradient(circle 280px at var(--mx,50%) var(--my,50%),transparent 0,rgba(0,0,0,.45) 100%);opacity:0;transition:opacity 1.2s}
+.ready~.spot{opacity:1}
+.zoom{position:fixed;z-index:45;overflow:hidden;transition:all .9s cubic-bezier(.7,0,.2,1);pointer-events:none}
+.zoom img,.zoom video{width:100%;height:100%;object-fit:cover;filter:brightness(.45)}
+.zoom .zt{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--wh);opacity:0;transition:opacity .6s .5s}
+.zoom.full .zt{opacity:1}
+.zoom .zt small{font-family:var(--en);letter-spacing:.3em;color:var(--red);font-size:14px}
+.zoom .zt b{font-weight:400;font-size:clamp(26px,4vw,48px);letter-spacing:.16em;margin-top:10px}
+@media (hover:none),(max-width:860px){.spot{display:none}}
+@media (prefers-reduced-motion:reduce){.spot{display:none}.cd .vo::after{display:none}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="intro" id="intro" aria-hidden="true">
+<div class="iclk" id="iclk">00:00</div>
+<div>
+<p class="sp">営業が育つ会社と、育たない会社。<br>その違いは、才能ではなく<br>毎日の小さな仕組みにある。</p>
+<p class="sp" style="margin-top:2.2em">その毎日を、<br>あなたはどこから見ていますか。</p>
+</div>
+</div>
+<button class="skip" id="skip" type="button">Skip</button>
+
+<main class="gate" id="gate">
+<header class="top"><p class="lg">GROWTH PLUS<i>+</i></p><p class="aw">「日本でいちばん大切にしたい会社」大賞<br>審査員特別賞 受賞企業がつくった</p></header>
+<div>
+<div class="q"><small>Choose your sight.</small><h1>どの視点で、見ますか。</h1><p class="kb">キーボードの 1・2・3 でも選べます</p></div>
+<nav class="cards" aria-label="視点を選ぶ" style="margin-top:32px">
+<a class="cd" style="--d:0" href="../growth-pd/index.html" data-go><span class="bg"><video muted loop playsinline preload="none" poster="../../assets/stock/headset-smile.jpg" data-src="../../assets/video/pd-phone.mp4"></video></span><span class="n">i.</span><small>SALESPERSON SIGHT</small><b>営業パーソンの一日</b><span class="s" data-v="「頑張っているのに、何を変えればいいのか分からない」">頑張っているのに、何を変えればいいのか分からない。</span><em>物語を見る →</em></a>
+<a class="cd" style="--d:1" href="../growth-pd/index.html?sight=management" data-go><span class="bg"><video muted loop playsinline preload="none" poster="../../assets/stock/gp-1on1.jpg" data-src="../../assets/video/mg-1on1.mp4"></video></span><span class="n">ii.</span><small>MANAGEMENT SIGHT</small><b>マネージャーの一日</b><span class="s" data-v="「強く言えば辞めてしまう。でも言わないと、数字が落ちる」">自分の数字で手一杯。部下と向き合う時間がない。</span><em>物語を見る →</em></a>
+<a class="cd" style="--d:2" href="../growth-pd/index.html?sight=executive" data-go><span class="bg"><video muted loop playsinline preload="none" poster="../../assets/stock/gp-exec-talk.jpg" data-src="../../assets/video/pd-sunrise.mp4"></video></span><span class="n">iii.</span><small>EXECUTIVE SIGHT</small><b>経営者の一日</b><span class="s" data-v="「想いを伝えているつもりでも、現場に届いている実感がない」">エースが辞めたら、売上はどうなるのか。</span><em>物語を見る →</em></a>
+</nav>
+</div>
+<footer class="foot">
+<a class="std" href="../growth/index.html" data-go data-lt><span>機能・現場の声・よくある質問を、まとめて見る</span><small>Standard page →</small></a>
+<a class="mb" href="../../service.html#k-sales">メディアブレインのサービス一覧へ</a>
+</footer>
+</main>
+<div class="spot" aria-hidden="true"></div>
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+
+<script>
+(function(){
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,c=navigator.connection||{};
+  var noVideo=rm||matchMedia('(max-width:860px)').matches||c.saveData||/2g|3g/.test(c.effectiveType||'');
+  var intro=document.getElementById('intro'),gate=document.getElementById('gate'),wipe=document.getElementById('wipe'),iclk=document.getElementById('iclk');
+  // 書き出し：一文字ずつ＋背景の時計が朝まで進む
+  var k=0;document.querySelectorAll('.sp').forEach(function(p){p.innerHTML=p.innerHTML.split('<br>').map(function(t){return Array.from(t.trim()).map(function(ch){return '<span class="c" style="--i:'+(k++)+'">'+ch+'</span>'}).join('')}).join('<br>')});
+  var seen=false;try{seen=sessionStorage.getItem('gp-intro')==='1'}catch(e){}
+  var opened=false;
+  function open(){if(opened)return;opened=true;intro.classList.add('done');gate.classList.add('ready');try{sessionStorage.setItem('gp-intro','1')}catch(e){}
+    if(!noVideo){document.querySelectorAll('.cd video').forEach(function(v){v.src=v.dataset.src;v.preload='auto';v.play().catch(function(){})})}}
+  if(rm||seen){open()}else{
+    requestAnimationFrame(function(){intro.classList.add('on')});
+    var dur=k*60+2600,t0=performance.now();
+    (function tk(t){var p=Math.min(1,(t-t0)/dur),m=Math.round(525*p*p);iclk.textContent=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');if(p<1&&!opened)requestAnimationFrame(tk)})(t0);
+    setTimeout(open,dur)}
+  document.getElementById('skip').addEventListener('click',open);
+  // 本音をタイプ表示
+  var cards=[].slice.call(document.querySelectorAll('.cd'));
+  cards.forEach(function(cd){var s=cd.querySelector('.s'),v=document.createElement('span');v.className='vo';s.after(v);var timer;
+    function type(){if(rm){v.textContent=s.dataset.v;return}clearTimeout(timer);var full=s.dataset.v,i=v.textContent.length&&full.indexOf(v.textContent)===0?v.textContent.length:0;cd.classList.add('typing');(function st(){v.textContent=full.slice(0,++i);if(i<full.length)timer=setTimeout(st,55);else cd.classList.remove('typing')})()}
+    function clear(){clearTimeout(timer);cd.classList.remove('typing');v.textContent=''}
+    cd.addEventListener('mouseenter',type);cd.addEventListener('focus',type);cd.addEventListener('mouseleave',clear);cd.addEventListener('blur',clear);
+    if(matchMedia('(hover:none)').matches)v.textContent=s.dataset.v});
+  // マウスに合わせて背景が動く・スポットライト
+  if(!rm&&matchMedia('(hover:hover)').matches){var tx=0,ty=0,cx=0,cy=0,root=document.documentElement;
+    addEventListener('mousemove',function(e){tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;root.style.setProperty('--mx',e.clientX+'px');root.style.setProperty('--my',e.clientY+'px')});
+    (function lp(){cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;cards.forEach(function(cd,i){var b=cd.querySelector('.bg>*');if(b)b.style.translate=(cx*-30*(i%2?1:-1))+'px '+(cy*-20)+'px'});requestAnimationFrame(lp)})()}
+  // 選んだカードが画面いっぱいに広がってから移動
+  function go(a){if(rm){location.href=a.href;return}
+    if(a.classList.contains('cd')){var r=a.getBoundingClientRect(),z=document.createElement('div'),m=a.querySelector('.bg>*').cloneNode(true);z.className='zoom';
+      z.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';
+      if(m.tagName==='VIDEO'){m.muted=true;if(m.dataset.src&&!m.src)m.removeAttribute('src')}z.appendChild(m);
+      var t=document.createElement('div');t.className='zt';t.innerHTML='<small>'+a.querySelector('small').textContent+'</small><b>'+a.querySelector('b').textContent+'</b>';z.appendChild(t);document.body.appendChild(z);
+      if(m.tagName==='VIDEO'&&m.src){try{m.currentTime=a.querySelector('video').currentTime}catch(e){}m.play().catch(function(){})}
+      requestAnimationFrame(function(){requestAnimationFrame(function(){z.style.cssText='left:0;top:0;width:100vw;height:100vh';z.classList.add('full')})});
+      setTimeout(function(){location.href=a.href},1500)}
+    else{if(a.hasAttribute('data-lt'))wipe.classList.add('lt');wipe.classList.add('on');setTimeout(function(){location.href=a.href},650)}}
+  document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey)return;e.preventDefault();go(a)})});
+  addEventListener('keydown',function(e){if(!opened){if(e.key==='Escape'||e.key===' '||e.key==='Enter')open();return}var n=+e.key;if(n>=1&&n<=3&&!e.metaKey&&!e.ctrlKey&&!e.altKey)go(cards[n-1])});
+  addEventListener('pageshow',function(e){wipe.classList.remove('on','lt');if(e.persisted)document.querySelectorAll('.zoom').forEach(function(z){z.remove()})});
+})();
+</script>
+</body>
+</html>

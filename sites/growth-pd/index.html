@@ -266,6 +266,32 @@ body[data-side=player] .chs[data-side=player],body[data-side=manager] .chs[data-
 @media (prefers-reduced-motion:reduce){.lines .ln>span{transform:none;opacity:1;transition:none}.tt h1,.modesw .dot{animation:none}.clock.tick b span,.clock.tick small{animation:none}}
 @media (max-width:760px){.grain{display:none}}
 .stage .m>img:not([src]){visibility:hidden}
+
+/* ===== 没入 v5: 章の幕・セルフチェック ===== */
+.card{position:fixed;inset:0;z-index:85;background:#0b0b0b;display:grid;place-content:center;text-align:center;gap:14px;opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 1.2s}
+.card.on{opacity:1;visibility:visible;transition:none}
+.card small{font-family:var(--en);letter-spacing:.34em;color:var(--red);font-size:14px}
+.card b{font-weight:400;font-size:clamp(26px,4.4vw,52px);letter-spacing:.18em}
+.card i{font-family:var(--en);color:var(--mute);font-size:17px}
+.card.on b{animation:cardin 1.6s cubic-bezier(.2,.8,.2,1)}
+@keyframes cardin{0%{letter-spacing:.6em;opacity:0;filter:blur(8px)}100%{letter-spacing:.18em;opacity:1;filter:none}}
+.chk{padding:140px 20px;border-top:1px solid var(--line)}
+.ck{display:none;max-width:760px;margin:0 auto}
+body[data-side=player] .ck[data-side=player],body[data-side=manager] .ck[data-side=manager],body[data-side=executive] .ck[data-side=executive]{display:block}
+.ck .en{font-size:18px;color:var(--mute)}
+.ck h2{font-weight:400;font-size:clamp(22px,3vw,34px);line-height:1.9;letter-spacing:.12em;margin:14px 0 40px}
+.ck ul{list-style:none;display:grid;gap:12px}
+.ck li button{width:100%;text-align:left;font:inherit;font-size:16px;color:var(--wh);background:transparent;border:1px solid var(--line);padding:20px 22px 20px 60px;cursor:pointer;position:relative;line-height:1.8;transition:border-color .4s,background .4s}
+.ck li button i{position:absolute;left:22px;top:20px;font-family:var(--en);color:var(--mute)}
+.ck li button::after{content:"";position:absolute;right:22px;top:50%;width:18px;height:18px;margin-top:-9px;border:1px solid var(--mute);border-radius:50%;transition:background .3s,border-color .3s}
+.ck li button:hover{border-color:var(--wh)}
+.ck li button[aria-pressed=true]{border-color:var(--red);background:rgba(206,60,44,.12)}
+.ck li button[aria-pressed=true]::after{background:var(--red);border-color:var(--red);box-shadow:0 0 0 4px rgba(206,60,44,.25)}
+.ck .res{margin-top:32px;font-size:clamp(17px,2vw,20px);line-height:2.1;min-height:4.2em;transition:opacity .4s}
+.ck .res b{color:var(--red);font-weight:400}
+.ckc{max-width:760px;margin:24px auto 0;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.ckc small{font-family:var(--sans);font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.card{display:none}}
 </style>
 </head>
 <body data-side="player">
@@ -429,6 +455,27 @@ body[data-side=player] .chs[data-side=player],body[data-side=manager] .chs[data-
 </div></article>
 </div>
 </section>
+<section class="chk" id="check">
+<div class="ck" data-side="player">
+<p class="en fade">SALESPERSON SIGHT — Check</p>
+<h2 class="chars">あなたの毎日にも、<br>当てはまりますか。</h2>
+<ul><li class="fade"><button type="button" aria-pressed="false"><i>i.</i>何を変えれば数字が上がるのか、分からない時がある</button></li><li class="fade"><button type="button" aria-pressed="false"><i>ii.</i>振り返りを、つい後回しにしてしまう</button></li><li class="fade"><button type="button" aria-pressed="false"><i>iii.</i>面談が、結果の確認だけで終わることが多い</button></li></ul>
+<p class="res" aria-live="polite">当てはまるものを選んでください。</p>
+</div>
+<div class="ck" data-side="manager">
+<p class="en fade">MANAGEMENT SIGHT — Check</p>
+<h2 class="chars">あなたの毎日にも、<br>当てはまりますか。</h2>
+<ul><li class="fade"><button type="button" aria-pressed="false"><i>i.</i>部下の行動量の変化に、月末まで気づけないことがある</button></li><li class="fade"><button type="button" aria-pressed="false"><i>ii.</i>1on1の準備に、時間をかけられない</button></li><li class="fade"><button type="button" aria-pressed="false"><i>iii.</i>強く言うか、言わないかで迷うことがある</button></li></ul>
+<p class="res" aria-live="polite">当てはまるものを選んでください。</p>
+</div>
+<div class="ck" data-side="executive">
+<p class="en fade">EXECUTIVE SIGHT — Check</p>
+<h2 class="chars">あなたの毎日にも、<br>当てはまりますか。</h2>
+<ul><li class="fade"><button type="button" aria-pressed="false"><i>i.</i>売上の多くを、特定の営業に頼っている</button></li><li class="fade"><button type="button" aria-pressed="false"><i>ii.</i>現場の状況を、報告を待たないと把握できない</button></li><li class="fade"><button type="button" aria-pressed="false"><i>iii.</i>会社の想いが、現場まで届いているか分からない</button></li></ul>
+<p class="res" aria-live="polite">当てはまるものを選んでください。</p>
+</div>
+<div class="ckc fade"><a class="btn r" href="../../contact.html?kind=trial&amp;topic=sales">無料の「組織診断」を申し込む</a><small>結果報告書と改善提案1点を、無償で48時間以内にお届けします。</small></div>
+</section>
 
 <div class="mq" aria-hidden="true"><div><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em></div></div>
 <section class="st">
@@ -538,6 +585,7 @@ body[data-side=player] .chs[data-side=player],body[data-side=manager] .chs[data-
 </main>
 <a class="modesw" href="../growth/index.html" data-go><span class="dot"></span><span><small>STANDARD MODE</small>通常ページで見る</span></a>
 <div class="wipe" id="wipe" aria-hidden="true"></div>
+<div class="card" id="card" aria-hidden="true"><small id="cardEn"></small><b id="cardJa"></b><i>Five scenes from a day.</i></div>
 
 <footer class="ft">
 <span>GROWTH PLUS+ ― 社員の幸せと営業成果を両立させる成長支援アプリケーション</span>
@@ -629,7 +677,7 @@ body[data-side=player] .chs[data-side=player],body[data-side=manager] .chs[data-
     dots.forEach(function(d,k){d.classList.toggle('on',k===0)});
     var first=chs.querySelector('.ch');window.pdClock(first.getAttribute('data-t'),first.getAttribute('data-s'));
     chs.querySelectorAll('.lines,.chars,.fade').forEach(function(e){e.classList.add('on')});
-    try{history.replaceState(null,'',side==='manager'?'?sight=management#days':side==='executive'?'?sight=executive#days':location.pathname+'#days')}catch(e){}
+    try{history.replaceState(null,'',(side==='manager'?'?sight=management':side==='executive'?'?sight=executive':location.pathname)+(jump?'#days':''))}catch(e){}
     if(jump){document.getElementById('days').scrollIntoView({behavior:rm?'auto':'smooth'})}}
   document.querySelectorAll('button[data-side]').forEach(function(b){b.addEventListener('click',function(){setSide(b.getAttribute('data-side'),!!b.closest('.pk'))})});
   if(/sight=management/.test(location.search))setSide('manager',false);if(/sight=executive/.test(location.search))setSide('executive',false);
@@ -637,6 +685,23 @@ body[data-side=player] .chs[data-side=player],body[data-side=manager] .chs[data-
   var wipe=document.getElementById('wipe');
   document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(e){if(rm||e.metaKey||e.ctrlKey)return;e.preventDefault();wipe.classList.add('on');setTimeout(function(){location.href=a.href},650)})});
   addEventListener('pageshow',function(){wipe.classList.remove('on')});
+})();
+</script>
+<script>
+(function(){
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,body=document.body;
+  var L={player:['SALESPERSON SIGHT','営業パーソンの一日'],manager:['MANAGEMENT SIGHT','マネージャーの一日'],executive:['EXECUTIVE SIGHT','経営者の一日']};
+  var card=document.getElementById('card');
+  function show(side){if(rm)return;card.querySelector('#cardEn').textContent=L[side][0];card.querySelector('#cardJa').textContent=L[side][1];card.classList.add('on');setTimeout(function(){card.classList.remove('on')},1900)}
+  // 入口で選んで来たときは、章の幕から始める
+  var q=location.search,side=/sight=management/.test(q)?'manager':/sight=executive/.test(q)?'executive':'player';
+  if(/sight=/.test(q)||/growth-start/.test(document.referrer))show(side);
+  // 視点を切り替えたときも幕を出す
+  document.querySelectorAll('.pk button[data-side]').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-side'))})});
+  // セルフチェック
+  var R=['当てはまるものを選んでください。','<b>ひとつ、当てはまりました。</b><br>小さな仕組みから整えると、毎日が少し変わります。','<b>ふたつ、当てはまりました。</b><br>その悩みは、個人の努力より「仕組み」で解決できることが多いものです。','<b>すべて、当てはまりました。</b><br>GROWTH PLUS+ が、いちばん力を発揮できる状態です。まずは無料の組織診断から。'];
+  document.querySelectorAll('.ck').forEach(function(ck){var bs=ck.querySelectorAll('li button'),res=ck.querySelector('.res');
+    bs.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));var n=ck.querySelectorAll('li button[aria-pressed=true]').length;res.style.opacity=0;setTimeout(function(){res.innerHTML=R[n];res.style.opacity=1},200)})})});
 })();
 </script>
 </body>
