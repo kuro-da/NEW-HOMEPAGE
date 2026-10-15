@@ -302,6 +302,26 @@ body[data-side=player] .ck[data-side=player],body[data-side=manager] .ck[data-si
 .cast small{display:block;font-family:var(--en);font-style:italic;font-size:14px;color:var(--red);letter-spacing:.1em}
 .fic{position:relative;z-index:1;padding:0 20px 12vh;margin-left:max(6vw,0px);font-family:var(--sans);font-size:12px;color:var(--mute)}
 .clock b{white-space:nowrap}
+
+/* ===== v7: 最後にほかの視点を選ぶ ===== */
+.other{padding:120px 20px 140px;border-top:1px solid var(--line);text-align:center}
+.other .en{font-size:20px;color:var(--mute)}
+.other h2{font-weight:400;font-size:clamp(22px,3vw,34px);line-height:1.9;letter-spacing:.14em;margin:12px 0 44px}
+.oc{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;max-width:1000px;margin:0 auto}
+body[data-side=player] .ocd[data-side=player],body[data-side=manager] .ocd[data-side=manager],body[data-side=executive] .ocd[data-side=executive]{display:none}
+.ocd{position:relative;flex:1 1 360px;max-width:480px;min-height:300px;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;padding:28px;font:inherit;color:var(--wh);background:#000;border:1px solid var(--line);cursor:pointer;transition:border-color .5s}
+.ocd .bg{position:absolute;inset:0;z-index:-1}
+.ocd .bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.38) grayscale(.6);transition:filter 1s,transform 2.4s ease;transform:scale(1.03)}
+.ocd:hover,.ocd:focus-visible{border-color:var(--red);outline:none}
+.ocd:hover .bg img,.ocd:focus-visible .bg img{filter:brightness(.55) grayscale(0);transform:scale(1.1)}
+.ocd small{font-family:var(--en);letter-spacing:.24em;color:var(--red);font-size:13px}
+.ocd b{font-weight:400;font-size:clamp(20px,2.2vw,26px);letter-spacing:.12em;margin:6px 0 4px}
+.ocd .w{font-family:var(--sans);font-size:12px;color:var(--mute)}
+.ocd .l{font-size:15px;line-height:2;margin-top:10px}
+.ocd em{font-style:normal;font-family:var(--sans);font-size:13px;letter-spacing:.12em;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.ocd:hover em{color:#FF9C8F}
+.other .ov{display:inline-block;margin-top:40px;font-family:var(--sans);font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:4px}
+.other .ov:hover{color:var(--wh)}
 </style>
 </head>
 <body data-side="player">
@@ -335,15 +355,6 @@ body[data-side=player] .ck[data-side=player],body[data-side=manager] .ck[data-si
 </div>
 </section>
 
-<section class="pick" id="pick">
-<p class="en fade">Choose your sight.</p>
-<h2 class="chars">どちらの視点で、見ますか。</h2>
-<div class="pk fade" role="group" aria-label="視点を選ぶ">
-<button type="button" data-side="player" aria-pressed="true"><small>SALESPERSON SIGHT</small>営業パーソンの一年</button>
-<button type="button" data-side="manager" aria-pressed="false"><small>MANAGEMENT SIGHT</small>マネージャーの一年</button>
-<button type="button" data-side="executive" aria-pressed="false"><small>EXECUTIVE SIGHT</small>経営者の一年</button>
-</div>
-</section>
 <section class="book" id="days" aria-label="一日の物語">
 <div class="stage">
 <div class="m on" data-side="player" data-i="0"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/sp-prologue.jpg"><source data-src="../../assets/video/sp-prologue.mp4" type="video/mp4"></video></div>
@@ -371,7 +382,6 @@ body[data-side=player] .ck[data-side=player],body[data-side=manager] .ck[data-si
 <div class="m" data-side="executive" data-i="6"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/ex-talk.jpg"><source data-src="../../assets/video/ex-talk.mp4" type="video/mp4"></video></div>
 <div class="m" data-side="executive" data-i="7"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/mg-celebrate.jpg"><source data-src="../../assets/video/mg-celebrate.mp4" type="video/mp4"></video></div>
 <div class="clock"><b id="clk"><span>08:45</span></b><small id="clks">Morning</small></div>
-<div class="who2" id="who2"><button type="button" data-side="player" aria-pressed="true">Salesperson sight</button><button type="button" data-side="manager" aria-pressed="false">Management sight</button><button type="button" data-side="executive" aria-pressed="false">Executive sight</button></div>
 <div class="prog"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
 <div class="chs" data-side="player">
@@ -560,6 +570,16 @@ body[data-side=player] .ck[data-side=player],body[data-side=manager] .ck[data-si
 <p class="res" aria-live="polite">当てはまるものを選んでください。</p>
 </div>
 <div class="ckc fade"><a class="btn r" href="../../contact.html?kind=trial&amp;topic=sales">無料の「組織診断」を申し込む</a><small>結果報告書と改善提案1点を、無償で48時間以内にお届けします。</small></div>
+</section>
+<section class="other" id="other">
+<p class="en fade">Another sight.</p>
+<h2 class="chars">同じ一年を、<br>ほかの視点からも。</h2>
+<div class="oc">
+<button type="button" class="ocd fade" data-side="player" data-other><span class="bg"><img src="../../assets/video/poster/sp-prologue.jpg" alt="" loading="lazy"></span><small>SALESPERSON SIGHT</small><b>営業パーソンの一年</b><span class="w">佐藤 拓也（営業・入社3年目）</span><span class="l">また、届かなかった。月末の夜から始まる一年。</span><em>この物語を見る →</em></button>
+<button type="button" class="ocd fade" data-side="manager" data-other><span class="bg"><img src="../../assets/video/poster/mg-prologue.jpg" alt="" loading="lazy"></span><small>MANAGEMENT SIGHT</small><b>マネージャーの一年</b><span class="w">高橋 健一（営業課長）</span><span class="l">気づけば、声を荒げていた。月曜の会議から始まる一年。</span><em>この物語を見る →</em></button>
+<button type="button" class="ocd fade" data-side="executive" data-other><span class="bg"><img src="../../assets/video/poster/ex-prologue.jpg" alt="" loading="lazy"></span><small>EXECUTIVE SIGHT</small><b>経営者の一年</b><span class="w">中村 誠（社長）</span><span class="l">エースが、辞めると言った。社長室の夜から始まる一年。</span><em>この物語を見る →</em></button>
+</div>
+<a class="ov" href="../growth/index.html#hero">機能・画面・現場の声を、まとめて見る →</a>
 </section>
 
 <div class="mq" aria-hidden="true"><div><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em></div></div>
@@ -780,13 +800,25 @@ body[data-side=player] .ck[data-side=player],body[data-side=manager] .ck[data-si
   function show(side){if(rm)return;card.querySelector('#cardEn').textContent=L[side][0];card.querySelector('#cardJa').textContent=L[side][1];card.classList.add('on');setTimeout(function(){card.classList.remove('on')},1900)}
   // 入口で選んで来たときは、章の幕から始める
   var q=location.search,side=/sight=management/.test(q)?'manager':/sight=executive/.test(q)?'executive':'player';
-  if(/sight=/.test(q)||/growth-start/.test(document.referrer))show(side);
+  if(/sight=/.test(q)||/\/growth(-start)?\//.test(document.referrer))show(side);
   // 視点を切り替えたときも幕を出す
   document.querySelectorAll('.pk button[data-side]').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-side'))})});
   // セルフチェック
   var R=['当てはまるものを選んでください。','<b>ひとつ、当てはまりました。</b><br>小さな仕組みから整えると、毎日が少し変わります。','<b>ふたつ、当てはまりました。</b><br>その悩みは、個人の努力より「仕組み」で解決できることが多いものです。','<b>すべて、当てはまりました。</b><br>GROWTH PLUS+ が、いちばん力を発揮できる状態です。まずは無料の組織診断から。'];
   document.querySelectorAll('.ck').forEach(function(ck){var bs=ck.querySelectorAll('li button'),res=ck.querySelector('.res');
     bs.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));var n=ck.querySelectorAll('li button[aria-pressed=true]').length;res.style.opacity=0;setTimeout(function(){res.innerHTML=R[n];res.style.opacity=1},200)})})});
+})();
+</script>
+<script>
+(function(){
+  var card=document.getElementById('card'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var L={player:['SALESPERSON SIGHT','営業パーソンの一年'],manager:['MANAGEMENT SIGHT','マネージャーの一年'],executive:['EXECUTIVE SIGHT','経営者の一年']};
+  document.querySelectorAll('[data-other]').forEach(function(b){b.addEventListener('click',function(){
+    var side=b.getAttribute('data-side'),days=document.getElementById('days');
+    if(rm){days.scrollIntoView();return}
+    card.querySelector('#cardEn').textContent=L[side][0];card.querySelector('#cardJa').textContent=L[side][1];card.classList.add('on');
+    setTimeout(function(){window.scrollTo({top:days.getBoundingClientRect().top+window.scrollY,behavior:'instant'})},400);
+    setTimeout(function(){card.classList.remove('on')},1900)})});
 })();
 </script>
 </body>
