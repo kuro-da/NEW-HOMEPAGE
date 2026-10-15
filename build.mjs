@@ -24,7 +24,7 @@ const NAV = [
   ['vision.html', 'ビジョン', [['vision.html#philosophy', '経営理念'], ['vision.html#kokoroe', 'メディアブレインの心得'], ['vision.html#brand', 'ブランドビジョン'], ['company.html', '会社概要'], ['jindo.html', '人道（代表のブログ）']]],
   ['business.html', '事業案内', [['business-bp.html', 'ビジネスパートナー（OA卸）'], ['business-am.html', 'エリアマーケティング（直販）'], ['business-it.html', 'デジタルソリューション（ICT）'], ['business-food.html', '飲食事業部'], ['partner.html', 'ご販売店様へ（お取引のご案内）']]],
   ['group.html', 'MBグループ', [['group.html#mediabrain', 'メディアブレイン'], ['group.html#sanshido', '山紫堂'], ['group.html#medicos', 'メディコス'], ['group.html#okuda', '奥田商会'], ['group.html#oakfield', 'オークフィールド'], ['group.html#taskraiz', 'タスクライズ'], ['group.html#agriyell', 'メディアブレインアグリエール'], ['group.html#senyo', 'センヨフーズ'], ['group.html#academy', 'メディアブレインユナイテッドアカデミー']]],
-  ['service.html', 'サービス', [['sites/concierge/index.html', 'MBコンシェル（HP・Web制作）'], ['sites/kintone/index.html', 'kintone 導入支援'], ['sites/pcs/index.html', 'COMMUNIA（人財育成）'], ['sites/growth-lab/index.html', 'Growth Lab（お店のデジタル支援）'], ['solutions.html', '課題から探す（課題解決）'], ['products.html', '取扱商品一覧'], ['branding.html', 'ブランディング（インナー・アウター）'], ['newsletter-service.html', '社内報制作'], ['consulting.html', '代表によるコンサルティング'], ['sites/growth-start/index.html', 'GROWTH PLUS+（営業にAIを）'], ['service.html#k-energy', '節電・アイグリーズ'], ['web.html', '売れるHP（ホームページ制作）'], ['service.html#k-people', 'カスハラ対策'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-ict', 'ICT・セキュリティ'], ['service.html#k-place', '場づくり']]],
+  ['service.html', 'サービス', [['sites/concierge/index.html', 'MBコンシェル（HP・Web制作）'], ['sites/kintone/index.html', 'kintone 導入支援'], ['sites/pcs/index.html', 'COMMUNIA（人財育成）'], ['sites/growth-lab/index.html', 'Growth Lab（お店のデジタル支援）'], ['solutions.html', '課題から探す（課題解決）'], ['products.html', '取扱商品一覧'], ['branding.html', 'ブランディング（インナー・アウター）'], ['newsletter-service.html', '社内報制作'], ['consulting.html', '代表によるコンサルティング'], ['sites/growth/index.html', 'GROWTH PLUS+（営業にAIを）'], ['service.html#k-energy', '節電・アイグリーズ'], ['web.html', '売れるHP（ホームページ制作）'], ['service.html#k-people', 'カスハラ対策'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-ict', 'ICT・セキュリティ'], ['service.html#k-place', '場づくり']]],
   ['works.html', '導入実績', []],
   ['news.html', 'お知らせ', [['news.html', 'お知らせ'], ['story/index.html', 'MB STORY（社内報）'], ['blog.html', 'ブログ']]],
   ['jindo.html', '人道', []],
@@ -465,7 +465,7 @@ ${todoBox(b.todo)}
 // ---------- Service: sell the "koto" (outcome), products are the means ----------
 // Source of the hook products: internal talk books (GROWTH PLUS+ / AIテレアポ / アイグリーズ / 売れるHP / カスハラ対策).
 
-const GROWTH_URL = 'sites/growth-start/index.html'; // GROWTH PLUS+ 専用サイト（本番の media-b.com/growth/ をこのHP内に移したもの）
+const GROWTH_URL = 'sites/growth/index.html'; // GROWTH PLUS+ 専用サイト（本番の media-b.com/growth/ をこのHP内に移したもの）
 const gpBlock = `<div class="gp rv" id="growth-plus">
 <div class="gp-top"><div class="gp-tx">
 <span class="gp-pill">「日本でいちばん大切にしたい会社」大賞 審査員特別賞 受賞企業がつくった。</span>

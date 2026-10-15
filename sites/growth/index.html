@@ -10,7 +10,7 @@
 <link rel="icon" href="../../assets/icon-mb.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Oswald:wght@600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=Noto+Serif+JP:wght@300;400&family=Montserrat:wght@600;700;800&family=Oswald:wght@600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -315,9 +315,74 @@ section{padding:96px 0}
 .wipe{position:fixed;inset:0;z-index:90;background:#0b0b0b;transform:scaleY(0);transform-origin:bottom;transition:transform .7s cubic-bezier(.7,0,.2,1);pointer-events:none}.wipe.on{transform:scaleY(1)}
 @media (max-width:760px){.modesw{left:auto;right:12px;bottom:12px}}
 @media (prefers-reduced-motion:reduce){.modesw .dot{animation:none}}
+
+/* ===== 入口（ページ最上部・視点を選ぶ） ===== */
+.gt{--gbk:#0b0b0b;--gwh:#f2efe9;--gmute:rgba(242,239,233,.55);--gline:rgba(242,239,233,.18);--gserif:'Noto Serif JP',serif;--gen:'EB Garamond',Georgia,serif;
+  position:relative;background:var(--gbk);color:var(--gwh);font-family:var(--gserif);font-weight:300;letter-spacing:.06em;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:26px 24px 24px;gap:24px;overflow:hidden}
+.gt-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.gt-top img{height:28px;width:auto;filter:brightness(0) invert(1)}
+.gt-top p{font-family:var(--en);font-size:11px;color:var(--gmute);letter-spacing:.12em;text-align:right;line-height:1.7}
+.gt-q{text-align:center;align-self:end}
+.gt-q small{font-family:var(--gen);font-style:italic;font-size:20px;color:var(--gmute)}
+.gt-q h1{font-weight:400;font-size:clamp(24px,3.6vw,40px);letter-spacing:.16em;margin-top:8px;line-height:1.6}
+.gt-q p{font-family:'Noto Sans JP',sans-serif;font-size:12px;color:var(--gmute);margin-top:10px;letter-spacing:.1em}
+.gt-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;min-height:50vh;margin-top:28px}
+.gc{position:relative;overflow:hidden;border:1px solid var(--gline);display:flex;flex-direction:column;justify-content:flex-end;padding:24px;isolation:isolate;text-decoration:none;color:var(--gwh);opacity:0;transform:translateY(30px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.8,.2,1),border-color .5s,flex .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d) * 140ms),calc(var(--d) * 140ms),0s,0s}
+.gt.ready .gc{opacity:1;transform:none}
+.gc .bg{position:absolute;inset:0;z-index:-1}
+.gc .bg img,.gc .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.36) grayscale(.6);transform:scale(1.04);transition:filter 1s,transform 2.4s ease}
+.gc:hover .bg img,.gc:hover .bg video,.gc:focus-visible .bg img,.gc:focus-visible .bg video{filter:brightness(.55) grayscale(0);transform:scale(1.12)}
+.gc:hover,.gc:focus-visible{border-color:var(--red);outline:none}
+.gc .n{position:absolute;top:20px;left:24px;font-family:var(--gen);font-style:italic;font-size:15px;color:var(--gmute)}
+.gc small{display:block;font-family:var(--gen);font-size:12px;letter-spacing:.24em;color:var(--red)}
+.gc b{display:block;font-weight:400;font-size:clamp(19px,1.9vw,24px);letter-spacing:.1em;margin:8px 0 8px}
+.gc .s{font-size:14px;line-height:2;color:rgba(242,239,233,.8)}
+.gc .vo{display:block;font-size:14px;line-height:1.9;color:var(--gwh);min-height:1.9em;margin-top:4px}
+.gc em{display:block;font-style:normal;font-family:'Noto Sans JP',sans-serif;font-size:13px;letter-spacing:.12em;margin-top:16px;padding-top:12px;border-top:1px solid var(--gline);transition:color .4s}
+.gc:hover em{color:#FF9C8F}
+.gc.std{background:#f7f2ec;color:var(--ink);border-color:transparent}
+.gc.std .n{color:var(--sub)}.gc.std .s{color:var(--sub)}.gc.std em{border-color:rgba(58,42,34,.2)}
+.gc.std .bg img{filter:none;opacity:.18}
+.gc.std:hover .bg img{opacity:.28;filter:none}
+@media (hover:hover) and (min-width:961px){.gt-cards{display:flex}.gc{flex:1 1 0}.gt-cards:hover .gc{flex-grow:.8}.gt-cards .gc:hover,.gt-cards .gc:focus-visible{flex-grow:2}}
+.gt-foot{display:flex;justify-content:center;font-family:var(--gen);font-style:italic;color:var(--gmute);font-size:14px}
+.gt-foot span{display:inline-block;animation:gtdn 2.4s ease-in-out infinite}
+@keyframes gtdn{50%{transform:translateY(6px)}}
+.gt-in{position:fixed;inset:0;z-index:100;background:#0b0b0b;color:#f2efe9;display:grid;place-items:center;text-align:center;padding:24px;font-family:'Noto Serif JP',serif;font-weight:300;letter-spacing:.06em;transition:opacity 1.2s ease,visibility 1.2s}
+.gt-in.done{opacity:0;visibility:hidden}
+.gt-in p{position:relative;font-size:clamp(17px,2.2vw,22px);line-height:2.6}
+.gt-in .c{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(.5em);transition:opacity .9s,filter .9s,transform .9s;transition-delay:calc(var(--i) * 60ms)}
+.gt-in.on .c{opacity:1;filter:none;transform:none}
+.gt-in .ck{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:'EB Garamond',serif;font-size:clamp(120px,24vw,320px);color:rgba(242,239,233,.05);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gt-in button{position:absolute;right:20px;bottom:20px;background:none;border:0;color:rgba(242,239,233,.55);font-family:'EB Garamond',serif;font-style:italic;font-size:15px;cursor:pointer;letter-spacing:.1em}
+.gzoom{position:fixed;z-index:95;overflow:hidden;transition:all .9s cubic-bezier(.7,0,.2,1);pointer-events:none;background:#0b0b0b}
+.gzoom img,.gzoom video{width:100%;height:100%;object-fit:cover;filter:brightness(.45)}
+.gzoom .zt{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#f2efe9;opacity:0;transition:opacity .6s .5s;font-family:'Noto Serif JP',serif}
+.gzoom.full .zt{opacity:1}
+.gzoom .zt small{font-family:'EB Garamond',serif;letter-spacing:.3em;color:var(--red);font-size:14px}
+.gzoom .zt b{font-weight:400;font-size:clamp(26px,4vw,48px);letter-spacing:.16em;margin-top:10px}
+body.at-gate .side,body.at-gate .modesw{opacity:0;pointer-events:none}
+.side,.modesw{transition:opacity .5s}
+@media (max-width:960px){.gt-cards{grid-template-columns:1fr 1fr;min-height:0}.gc{min-height:220px}}
+@media (max-width:560px){.gt-cards{grid-template-columns:1fr}.gc{min-height:170px}.gt-top p{display:none}}
+@media (prefers-reduced-motion:reduce){.gc,.gt-in .c{opacity:1;transform:none;filter:none;transition:none}.gt-foot span{animation:none}}
 </style>
 </head>
-<body>
+<body class="at-gate">
+<div class="gt-in" id="gtIn" aria-hidden="true"><div class="ck" id="gtCk">00:00</div><div><p class="gsp">営業が育つ会社と、育たない会社。<br>その違いは、才能ではなく<br>毎日の小さな仕組みにある。</p><p class="gsp" style="margin-top:2.2em">その毎日を、<br>あなたはどこから見ていますか。</p></div><button type="button" id="gtSkip">Skip</button></div>
+<section class="gt" id="gate" aria-label="GROWTH PLUS+ の入口">
+<div class="gt-top"><img src="../../assets/gp-logo-horizontal.png" alt="GROWTH PLUS+"><p>「日本でいちばん大切にしたい会社」大賞<br>審査員特別賞 受賞企業がつくった</p></div>
+<div>
+<div class="gt-q"><small>Choose your sight.</small><h1>どの視点で、見ますか。</h1><p>キーボードの 1〜4 でも選べます</p></div>
+<nav class="gt-cards" aria-label="見かたを選ぶ">
+<a class="gc" style="--d:0" href="../growth-pd/index.html" data-story><span class="bg"><video muted loop playsinline preload="none" poster="../../assets/stock/headset-smile.jpg" data-src="../../assets/video/pd-phone.mp4"></video></span><span class="n">i.</span><small>SALESPERSON SIGHT</small><b>営業パーソンの一日</b><span class="s" data-v="「結果が出るまで、自分の努力が誰にも見えていない気がする」">頑張っているのに、何を変えればいいのか分からない。</span><em>物語を見る →</em></a>
+<a class="gc" style="--d:1" href="../growth-pd/index.html?sight=management" data-story><span class="bg"><video muted loop playsinline preload="none" poster="../../assets/stock/gp-1on1.jpg" data-src="../../assets/video/mg-1on1.mp4"></video></span><span class="n">ii.</span><small>MANAGEMENT SIGHT</small><b>マネージャーの一日</b><span class="s" data-v="「強く言えば辞めてしまう。でも言わないと、数字が落ちる」">自分の数字で手一杯。部下と向き合う時間がない。</span><em>物語を見る →</em></a>
+<a class="gc" style="--d:2" href="../growth-pd/index.html?sight=executive" data-story><span class="bg"><video muted loop playsinline preload="none" poster="../../assets/stock/gp-exec-talk.jpg" data-src="../../assets/video/pd-sunrise.mp4"></video></span><span class="n">iii.</span><small>EXECUTIVE SIGHT</small><b>経営者の一日</b><span class="s" data-v="「想いを伝えているつもりでも、現場に届いている実感がない」">エースが辞めたら、売上はどうなるのか。</span><em>物語を見る →</em></a>
+<a class="gc std" style="--d:3" href="#hero" data-std><span class="bg"><img src="../../assets/stock/gp-team-talk.jpg" alt="" loading="lazy"></span><span class="n">iv.</span><small>OVERVIEW</small><b>まとめて見る</b><span class="s" data-v="「まずは、何ができるのかを知りたい」">機能・画面・現場の声・よくある質問を、このページで。</span><em>このまま下へ ↓</em></a>
+</nav>
+</div>
+<p class="gt-foot"><span>Scroll</span></p>
+</section>
 
 <header class="hd"><div class="in">
 <a class="lg" href="#top" aria-label="GROWTH PLUS+ トップ"><img src="../../assets/gp-logo-horizontal.png" alt="GROWTH PLUS+ AI MANAGEMENT PARTNER"></a>
@@ -330,7 +395,7 @@ section{padding:96px 0}
 
 <main id="top">
 
-<section class="hero"><div class="in">
+<section class="hero" id="hero"><div class="in">
 <div>
 <span class="pill"><b>「日本でいちばん大切にしたい会社」大賞</b> 審査員特別賞 受賞企業がつくった。</span>
 <h1>営業にAIを実装する仕組みで<br>企業の成長発展と社員の<em>しあわせ</em>が<br>両立する社会を実現する</h1>
@@ -574,5 +639,41 @@ section{padding:96px 0}
 })();
 </script>
 <script>(function(){var w=document.getElementById("wipe"),rm=matchMedia("(prefers-reduced-motion: reduce)").matches;document.querySelectorAll("[data-go]").forEach(function(a){a.addEventListener("click",function(e){if(rm||e.metaKey||e.ctrlKey)return;e.preventDefault();w.classList.add("on");setTimeout(function(){location.href=a.href},650)})});addEventListener("pageshow",function(){w.classList.remove("on")})})();</script>
+<script>
+(function(){
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,c=navigator.connection||{},body=document.body;
+  var noVideo=rm||matchMedia('(max-width:960px)').matches||c.saveData||/2g|3g/.test(c.effectiveType||'');
+  var gin=document.getElementById('gtIn'),gate=document.getElementById('gate'),ck=document.getElementById('gtCk'),cards=[].slice.call(gate.querySelectorAll('.gc'));
+  var k=0;gin.querySelectorAll('.gsp').forEach(function(p){p.innerHTML=p.innerHTML.split('<br>').map(function(t){return Array.from(t.trim()).map(function(ch){return '<span class="c" style="--i:'+(k++)+'">'+ch+'</span>'}).join('')}).join('<br>')});
+  var seen=false;try{seen=sessionStorage.getItem('gp-intro')==='1'}catch(e){}
+  var opened=false;
+  function open(){if(opened)return;opened=true;gin.classList.add('done');gate.classList.add('ready');try{sessionStorage.setItem('gp-intro','1')}catch(e){}
+    if(!noVideo){gate.querySelectorAll('video').forEach(function(v){v.src=v.dataset.src;v.preload='auto';v.play().catch(function(){})})}}
+  // 物語から戻ってきた・ページ内リンク付きのときは、書き出しを出さない
+  if(rm||seen||location.hash){open()}else{
+    requestAnimationFrame(function(){gin.classList.add('on')});var dur=k*60+2600,t0=performance.now();
+    (function tk(t){var p=Math.min(1,(t-t0)/dur),m=Math.round(525*p*p);ck.textContent=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');if(p<1&&!opened)requestAnimationFrame(tk)})(t0);
+    setTimeout(open,dur)}
+  document.getElementById('gtSkip').addEventListener('click',open);
+  // 入口が見えている間は、右の固定タブと左下のボタンを隠す
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){body.classList.toggle('at-gate',es[0].isIntersecting)},{threshold:.35}).observe(gate)}else{body.classList.remove('at-gate')}
+  // 本音のタイプ表示
+  cards.forEach(function(cd){var s=cd.querySelector('.s'),v=document.createElement('span');v.className='vo';s.after(v);var tm;
+    if(matchMedia('(hover:none)').matches||rm){v.textContent=s.dataset.v;return}
+    cd.addEventListener('mouseenter',function(){clearTimeout(tm);var f=s.dataset.v,i=0;(function st(){v.textContent=f.slice(0,++i);if(i<f.length)tm=setTimeout(st,50)})()});
+    cd.addEventListener('mouseleave',function(){clearTimeout(tm);v.textContent=''})});
+  // 選んだ物語のカードが全画面に広がってから移動
+  function go(a){if(a.hasAttribute('data-std')){document.getElementById('hero').scrollIntoView({behavior:rm?'auto':'smooth'});return}
+    if(rm){location.href=a.href;return}
+    var r=a.getBoundingClientRect(),z=document.createElement('div'),src=a.querySelector('.bg>*'),m=src.cloneNode(true);z.className='gzoom';z.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';
+    z.appendChild(m);var t=document.createElement('div');t.className='zt';t.innerHTML='<small>'+a.querySelector('small').textContent+'</small><b>'+a.querySelector('b').textContent+'</b>';z.appendChild(t);document.body.appendChild(z);
+    if(m.tagName==='VIDEO'&&src.currentSrc){m.src=src.currentSrc;m.muted=true;try{m.currentTime=src.currentTime}catch(e){}m.play().catch(function(){})}
+    requestAnimationFrame(function(){requestAnimationFrame(function(){z.style.cssText='left:0;top:0;width:100vw;height:100vh';z.classList.add('full')})});
+    setTimeout(function(){location.href=a.href},1400)}
+  cards.forEach(function(a){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey)return;e.preventDefault();go(a)})});
+  addEventListener('keydown',function(e){if(!opened){if(e.key==='Escape'||e.key===' '||e.key==='Enter')open();return}if(!body.classList.contains('at-gate'))return;var n=+e.key;if(n>=1&&n<=4&&!e.metaKey&&!e.ctrlKey&&!e.altKey)go(cards[n-1])});
+  addEventListener('pageshow',function(e){if(e.persisted)document.querySelectorAll('.gzoom').forEach(function(z){z.remove()})});
+})();
+</script>
 </body>
 </html>
