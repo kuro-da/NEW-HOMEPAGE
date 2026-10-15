@@ -33,3 +33,6 @@
 | G3 | YATcar191231389_TP_V.jpg | https://www.pakutaso.com/20200522146post-25056.html | 表記なし（風景） | 403,414 | 採用 → g-car.jpg |
 | G4 | takao313DSC_07442064_TP_V.jpg | https://www.pakutaso.com/20220302081post-39496.html | 表記なし（顔は写らない） | 239,424 | 採用 → g-care.jpg |
 | G5 | PK-PAUI9949_TP_V.jpg | https://www.pakutaso.com/20231005278post-48834.html | 表記なし（風景） | 129,938 | 採用 → g-school.jpg |
+
+## 追加（2026-10-15 GROWTH PLUS+ 専用サイト sites/growth/ で再利用）
+既存の縮小版を使用（新規取得なし）: walk-tablet / consult-terrace / team-docs / headset-smile / graph-think / sofa-docs / hands-table / meeting-listen / consult-outdoor / hands-laptops / handshake
