@@ -190,7 +190,7 @@ a{color:inherit}
 .prog{position:absolute;right:max(3vw,14px);top:50%;transform:translateY(-50%);z-index:2;display:grid;gap:14px}
 .prog i{display:block;width:6px;height:6px;border-radius:50%;background:rgba(242,239,233,.3);transition:background .6s,transform .6s}
 .prog i.on{background:var(--red);transform:scale(1.6)}
-@media (max-width:760px){.clock{bottom:auto;top:84px}.clock b{font-size:56px}.ch{padding-top:40vh}}
+@media (max-width:760px){.clock{bottom:auto;top:140px}.clock b{font-size:56px}.ch{padding-top:40vh}}
 .mq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;white-space:nowrap}
 .mq div{display:inline-block;animation:mq 40s linear infinite;font-family:var(--en);font-style:italic;font-size:clamp(28px,4vw,56px);color:rgba(242,239,233,.22)}
 .mq div span{margin:0 .6em}.mq div em{color:var(--red);font-style:normal}
@@ -236,13 +236,13 @@ a{color:inherit}
 .mq div{transition:transform .2s}
 .mq.sk{transform:skewX(var(--sk,0deg))}
 [data-side].chs{display:none}
-body[data-side=player] .chs[data-side=player],body[data-side=manager] .chs[data-side=manager]{display:block}
+body[data-side=player] .chs[data-side=player],body[data-side=manager] .chs[data-side=manager],body[data-side=executive] .chs[data-side=executive]{display:block}
 .pick{min-height:80vh;display:grid;place-content:center;text-align:center;padding:120px 20px;gap:10px}
 .pick .en{font-size:22px;color:var(--mute)}
 .pick h2{font-weight:400;font-size:clamp(24px,3.4vw,38px);letter-spacing:.14em;margin:10px 0 40px}
 .pk{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
 .pk button,.who2 button{font:inherit;cursor:pointer;color:var(--wh);background:transparent;border:1px solid var(--line)}
-.pk button{min-width:260px;padding:26px 28px;font-size:18px;letter-spacing:.14em;text-align:left;transition:border-color .4s,background .4s}
+.pk button{min-width:240px;padding:26px 28px;font-size:18px;letter-spacing:.14em;text-align:left;transition:border-color .4s,background .4s}
 .pk button small{display:block;font-family:var(--en);font-style:italic;font-size:15px;color:var(--mute);letter-spacing:.06em}
 .pk button:hover{border-color:var(--wh)}
 .pk button[aria-pressed=true]{border-color:var(--red);background:rgba(206,60,44,.12)}
@@ -250,7 +250,7 @@ body[data-side=player] .chs[data-side=player],body[data-side=manager] .chs[data-
 .who2{position:absolute;right:max(6vw,20px);bottom:9vh;z-index:3;display:flex;border:1px solid var(--line);font-family:var(--en)}
 .who2 button{border:0;padding:8px 16px;font-family:var(--en);font-size:15px;color:var(--mute)}
 .who2 button[aria-pressed=true]{background:var(--wh);color:var(--bk)}
-@media (max-width:760px){.who2{bottom:20px;right:auto;left:20px}}
+@media (max-width:760px){.who2{bottom:auto;top:84px;right:auto;left:50%;transform:translateX(-50%);white-space:nowrap}.who2 button{padding:8px 10px;font-size:13px}.pk button{min-width:0;width:100%}}
 .stage .m{pointer-events:none}
 .chs.swap{animation:swapin 1s ease}
 @keyframes swapin{0%{opacity:0}100%{opacity:1}}
@@ -259,7 +259,7 @@ body[data-side=player] .chs[data-side=player],body[data-side=manager] .chs[data-
 .modesw small{display:block;font-family:var(--en);font-style:italic;font-size:11px;letter-spacing:.1em;color:#CE3C2C;line-height:1.2}
 .modesw .dot{width:26px;height:26px;border-radius:50%;background:conic-gradient(#0b0b0b 0 50%,#CE3C2C 50% 100%);animation:spin 6s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media (max-width:760px){.modesw{left:auto;right:12px;bottom:12px}}
+@media (max-width:760px){.modesw{left:12px;bottom:12px;padding:8px 14px 8px 10px;font-size:12px}}
 .wipe{position:fixed;inset:0;z-index:90;background:#f7f2ec;transform:scaleY(0);transform-origin:bottom;transition:transform .7s cubic-bezier(.7,0,.2,1);pointer-events:none}
 .wipe.on{transform:scaleY(1)}
 .wipe.out{transform:scaleY(0);transform-origin:top}
@@ -303,6 +303,7 @@ body[data-side=player] .chs[data-side=player],body[data-side=manager] .chs[data-
 <div class="pk fade" role="group" aria-label="視点を選ぶ">
 <button type="button" data-side="player" aria-pressed="true"><small>SALESPERSON SIGHT</small>営業パーソンの一日</button>
 <button type="button" data-side="manager" aria-pressed="false"><small>MANAGEMENT SIGHT</small>マネージャーの一日</button>
+<button type="button" data-side="executive" aria-pressed="false"><small>EXECUTIVE SIGHT</small>経営者の一日</button>
 </div>
 </section>
 <section class="book" id="days" aria-label="一日の物語">
@@ -317,8 +318,13 @@ body[data-side=player] .chs[data-side=player],body[data-side=manager] .chs[data-
 <div class="m" data-side="manager" data-i="2"><video muted loop playsinline preload="metadata" poster="../../assets/stock/consult-terrace.jpg"><source src="../../assets/video/mg-prepare.mp4" type="video/mp4"></video></div>
 <div class="m" data-side="manager" data-i="3"><video muted loop playsinline preload="metadata" poster="../../assets/stock/gp-1on1.jpg"><source src="../../assets/video/mg-1on1.mp4" type="video/mp4"></video></div>
 <div class="m" data-side="manager" data-i="4"><video muted loop playsinline preload="metadata" poster="../../assets/stock/gp-exec-talk.jpg"><source src="../../assets/video/mg-celebrate.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="executive" data-i="0"><video muted loop playsinline preload="metadata" poster="../../assets/stock/walk-tablet.jpg"><source src="../../assets/video/pd-sunrise.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="executive" data-i="1"><img src="../../assets/stock/gp-exec-talk.jpg" alt="" style="object-position:55% 30%"></div>
+<div class="m" data-side="executive" data-i="2"><img src="../../assets/stock/team-docs.jpg" alt="" style="object-position:60% 30%"></div>
+<div class="m" data-side="executive" data-i="3"><video muted loop playsinline preload="metadata" poster="../../assets/stock/gp-team-talk.jpg"><source src="../../assets/video/pd-team.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="executive" data-i="4"><img src="../../assets/stock/hands-table.jpg" alt=""></div>
 <div class="clock"><b id="clk"><span>08:45</span></b><small id="clks">Morning</small></div>
-<div class="who2" id="who2"><button type="button" data-side="player" aria-pressed="true">Salesperson sight</button><button type="button" data-side="manager" aria-pressed="false">Management sight</button></div>
+<div class="who2" id="who2"><button type="button" data-side="player" aria-pressed="true">Salesperson sight</button><button type="button" data-side="manager" aria-pressed="false">Management sight</button><button type="button" data-side="executive" aria-pressed="false">Executive sight</button></div>
 <div class="prog"><i class="on"></i><i></i><i></i><i></i><i></i></div>
 </div>
 <div class="chs" data-side="player">
@@ -385,6 +391,39 @@ body[data-side=player] .chs[data-side=player],body[data-side=manager] .chs[data-
 <h2 class="chars">任せられる、<br>チームになった。</h2>
 <p class="lines">気づけば、メンバーが自分で振り返り、<br>自分で次の一手を決めている。</p>
 <p class="lines">空いた時間で、マネージャーはもう一度、<br>人を育てることに向き合える。</p>
+</div></article>
+</div>
+<div class="chs" data-side="executive">
+<article class="ch" data-i="0" data-t="07:30" data-s="Morning"><div class="box">
+<p class="lb fade">Morning<b>会社の今</b></p>
+<h2 class="chars">朝いちばんに、<br>会社の今が見える。</h2>
+<p class="lines">出社前に、ダッシュボードを開く。<br>部署ごとの目標に対する進み具合が、ひと目で分かる。</p>
+<p class="lines">報告を待たなくても、<br>どこが順調で、どこに手が必要かが見えている。</p>
+<p class="ai fade type"><small>AI analysis</small>営業2課は、今週の訪問の宣言が先週より増えています。</p>
+</div></article>
+<article class="ch" data-i="1" data-t="11:00" data-s="Noon"><div class="box">
+<p class="lb fade">Noon<b>人に頼らない売上</b></p>
+<h2 class="chars">エースが辞めても、<br>売上が消えない。</h2>
+<p class="lines">トップ営業の行動と成果のつながりが、<br>データとして会社に残っていく。</p>
+<p class="lines">「あの人だからできた」を、<br>「誰でも学べるやり方」に変えていく。</p>
+</div></article>
+<article class="ch" data-i="2" data-t="16:00" data-s="Afternoon"><div class="box">
+<p class="lb fade">Afternoon<b>想いをつなぐ</b></p>
+<h2 class="chars">想いが、<br>現場の一歩につながる。</h2>
+<p class="lines">年間の目標から、今月の指標、今日の行動までが<br>一本の線でつながっている。</p>
+<p class="lines">社長が語る言葉と、現場が毎日積み重ねる行動が、<br>同じ方向を向いていく。</p>
+</div></article>
+<article class="ch" data-i="3" data-t="MON" data-s="Monthly meeting"><div class="box">
+<p class="lb fade">Monthly<b>会議</b></p>
+<h2 class="chars">会議が、責める場から<br>考える場へ。</h2>
+<p class="lines">結果だけを並べる会議では、<br>言い訳と反省が増えるだけだった。</p>
+<p class="lines">行動の記録があるから、<br>「次にどうするか」を全員で考えられる。</p>
+</div></article>
+<article class="ch" data-i="4" data-t="365" data-s="Someday"><div class="box">
+<p class="lb fade">Someday<b>ある日</b></p>
+<h2 class="chars">人が育つ会社は、<br>強い。</h2>
+<p class="lines">社員が自分で考え、自分で動き、<br>自分で育っていく。</p>
+<p class="lines">社員の幸せと、会社の成長。<br>その両方を、あきらめなくていい。</p>
 </div></article>
 </div>
 </section>
@@ -569,10 +608,10 @@ body[data-side=player] .chs[data-side=player],body[data-side=manager] .chs[data-
     dots.forEach(function(d,k){d.classList.toggle('on',k===0)});
     var first=chs.querySelector('.ch');window.pdClock(first.getAttribute('data-t'),first.getAttribute('data-s'));
     chs.querySelectorAll('.lines,.chars,.fade').forEach(function(e){e.classList.add('on')});
-    try{history.replaceState(null,'',side==='manager'?'?sight=management#days':location.pathname+'#days')}catch(e){}
+    try{history.replaceState(null,'',side==='manager'?'?sight=management#days':side==='executive'?'?sight=executive#days':location.pathname+'#days')}catch(e){}
     if(jump){document.getElementById('days').scrollIntoView({behavior:rm?'auto':'smooth'})}}
   document.querySelectorAll('button[data-side]').forEach(function(b){b.addEventListener('click',function(){setSide(b.getAttribute('data-side'),!!b.closest('.pk'))})});
-  if(/sight=management/.test(location.search))setSide('manager',false);
+  if(/sight=management/.test(location.search))setSide('manager',false);if(/sight=executive/.test(location.search))setSide('executive',false);
   // モード切替：幕を下ろしてから移動
   var wipe=document.getElementById('wipe');
   document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(e){if(rm||e.metaKey||e.ctrlKey)return;e.preventDefault();wipe.classList.add('on');setTimeout(function(){location.href=a.href},650)})});
