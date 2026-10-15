@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<!-- GROWTH PLUS+ 専用サイト 別案（黒基調・読む構成）。前の案は仮名称「ide」= sites/growth/index.html -->
+<title>GROWTH PLUS+｜小さな一日を、積み重ねる。｜メディアブレイン</title>
+<meta name="description" content="朝、今日やることを決める。昼、少しだけ振り返る。夜、できたことを数える。GROWTH PLUS+ は、毎日の小さな行動を習慣に変え、一人ひとりの成長を支える営業の成長支援アプリケーションです。">
+<link rel="icon" href="../../assets/wp-content/uploads/2021/04/cropped-favicon-1-32x32.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bk:#0b0b0b;--bk2:#141414;--wh:#f2efe9;--mute:rgba(242,239,233,.55);--line:rgba(242,239,233,.16);--red:#CE3C2C;
+  --serif:'Noto Serif JP',serif;--en:'EB Garamond',Georgia,serif;--sans:'Noto Sans JP',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bk);color:var(--wh);font-family:var(--serif);font-weight:300;line-height:2.2;letter-spacing:.06em;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.in{width:min(1080px,100% - 40px);margin-inline:auto}
+.en{font-family:var(--en);font-style:italic;letter-spacing:.04em}
+.fade{opacity:0;transform:translateY(14px);transition:opacity 1.6s ease,transform 1.6s ease}
+.fade.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 24px;mix-blend-mode:difference}
+.hd .lg{font-family:var(--en);font-size:18px;letter-spacing:.12em;text-decoration:none}
+.hd .lg b{font-weight:500}
+.hd nav{display:flex;gap:22px;font-family:var(--en);font-size:15px}
+.hd nav a{text-decoration:none;opacity:.85}.hd nav a:hover{opacity:1}
+@media (max-width:760px){.hd nav a:not(.dl){display:none}}
+
+/* day counter */
+.day{position:fixed;right:24px;bottom:20px;z-index:40;font-family:var(--en);text-align:right;line-height:1.2;pointer-events:none;opacity:0;transition:opacity .8s}
+.day.on{opacity:1}
+.day b{display:block;font-size:44px;font-weight:400;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.day small{font-size:12px;letter-spacing:.2em;color:var(--mute)}
+@media (max-width:760px){.day b{font-size:30px}.day{right:16px;bottom:14px}}
+
+/* opening */
+.op{min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px 20px}
+.op p{font-size:clamp(16px,2vw,20px);line-height:2.6}
+.op p+p{margin-top:2.4em}
+.op .sub{margin-top:4em;font-size:12px;color:var(--mute);letter-spacing:.24em;font-family:var(--sans)}
+.op .scroll{display:block;margin:28px auto 0;width:1px;height:64px;background:linear-gradient(var(--wh),transparent);animation:sc 2.4s infinite}
+@keyframes sc{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* title */
+.tt{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden}
+.tt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.35) brightness(.55)}
+.tt .c{position:relative;padding:0 20px}
+.tt .awd{font-family:var(--sans);font-size:12px;letter-spacing:.18em;color:var(--mute);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0;display:inline-block}
+.tt h1{font-family:var(--en);font-weight:400;font-size:clamp(46px,9vw,120px);line-height:1.05;letter-spacing:.06em;margin:36px 0 20px}
+.tt h1 i{color:var(--red);font-style:normal}
+.tt .cp{font-size:clamp(17px,2.2vw,24px);letter-spacing:.2em}
+.tt .by{margin-top:18px;font-family:var(--en);font-style:italic;color:var(--mute);font-size:16px}
+
+/* book */
+.book{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;z-index:0}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.8s ease,transform 8s ease;filter:brightness(.42) saturate(.8)}
+.stage img.on{opacity:1;transform:scale(1)}
+.chs{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh}
+.ch{min-height:100vh;padding:28vh 20px 20vh;display:flex;flex-direction:column;align-items:flex-start}
+.ch .box{width:min(560px,100%);margin-left:max(6vw,0px)}
+.ch:nth-child(even) .box{margin-left:auto;margin-right:max(6vw,0px)}
+.ch .lb{font-family:var(--en);font-style:italic;font-size:15px;color:var(--mute);letter-spacing:.1em}
+.ch .lb b{font-style:normal;font-weight:400;color:var(--wh);font-size:13px;letter-spacing:.3em;margin-left:12px}
+.ch h2{font-weight:400;font-size:clamp(22px,3vw,32px);line-height:1.8;margin:18px 0 28px;letter-spacing:.1em}
+.ch p{font-size:clamp(15px,1.6vw,17px);line-height:2.5}
+.ch p+p{margin-top:1.8em}
+.ch .ai{margin-top:2em;border-left:1px solid var(--red);padding:4px 0 4px 18px;font-family:var(--sans);font-size:14px;line-height:2;color:var(--wh)}
+.ch .ai small{display:block;font-family:var(--en);font-style:italic;color:var(--red);font-size:13px;letter-spacing:.08em}
+
+/* statement */
+.st{min-height:90vh;display:grid;place-items:center;text-align:center;padding:120px 20px;background:var(--bk)}
+.st h2{font-weight:400;font-size:clamp(24px,3.6vw,40px);line-height:2;letter-spacing:.14em}
+.st h2 em{font-style:normal;color:var(--red)}
+.st p{margin-top:2.4em;color:var(--mute);font-size:15px}
+.st .en{display:block;margin-top:2.4em;font-size:20px;color:var(--wh)}
+
+/* section common */
+.sec{padding:140px 0;border-top:1px solid var(--line)}
+.hd2{display:flex;align-items:baseline;gap:24px;margin-bottom:64px}
+.hd2 .en{font-size:clamp(28px,4vw,44px);font-weight:400}
+.hd2 span{font-family:var(--sans);font-size:12px;letter-spacing:.24em;color:var(--mute)}
+
+/* people */
+.pp{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.pp figure{overflow:hidden}
+.pp img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(1) brightness(.8);transition:filter 1.2s,transform 1.6s}
+.pp article:hover img{filter:grayscale(0) brightness(.9);transform:scale(1.03)}
+.pp .rl{margin-top:22px;font-family:var(--en);font-style:italic;color:var(--mute);font-size:15px}
+.pp h3{font-weight:400;font-size:19px;line-height:1.9;margin:8px 0 14px}
+.pp p{font-size:14px;line-height:2.2;color:var(--mute)}
+.pp p b{color:var(--wh);font-weight:400}
+@media (max-width:860px){.pp{grid-template-columns:1fr;gap:64px}}
+
+/* about */
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.ab .lead{font-size:clamp(18px,2.2vw,22px);line-height:2.3}
+.ab .lead b{font-weight:600}
+.ab ol{list-style:none;border-top:1px solid var(--line)}
+.ab li{border-bottom:1px solid var(--line);padding:26px 0;display:grid;grid-template-columns:56px 1fr;gap:4px 10px}
+.ab li .en{font-size:26px;color:var(--red);grid-row:span 2;line-height:1.4}
+.ab li h3{font-weight:400;font-size:18px}
+.ab li p{font-size:14px;color:var(--mute);line-height:2.1}
+.fml{margin-top:48px;font-family:var(--sans);font-size:14px;color:var(--mute);line-height:2}
+.fml b{display:block;font-family:var(--serif);font-weight:400;color:var(--wh);font-size:clamp(17px,2vw,21px);letter-spacing:.12em;margin-bottom:8px}
+.fml b i{font-style:normal;color:var(--red)}
+.scr{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:96px}
+.scr figure{background:var(--bk2);padding:10px}
+.scr figcaption{font-family:var(--sans);font-size:13px;color:var(--mute);margin-top:14px;letter-spacing:.06em}
+.scr figcaption i{font-family:var(--en);font-style:italic;color:var(--wh);margin-right:12px;font-size:15px}
+@media (max-width:860px){.ab,.scr{grid-template-columns:1fr;gap:48px}}
+
+/* voice */
+.vo{display:grid;gap:110px}
+.vq{display:grid;grid-template-columns:200px 1fr;gap:48px}
+.vq .who{font-family:var(--sans);font-size:13px;color:var(--mute);line-height:1.9;border-top:1px solid var(--red);padding-top:14px}
+.vq .who b{display:block;font-family:var(--en);font-weight:400;font-style:italic;color:var(--wh);font-size:22px;letter-spacing:.06em}
+.vq blockquote{font-size:clamp(17px,2.1vw,22px);line-height:2.4}
+.vq .ba{margin-top:28px;font-family:var(--sans);font-size:13px;line-height:2;color:var(--mute);display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.vq .ba i{display:block;font-family:var(--en);font-style:italic;font-size:14px;color:var(--wh);margin-bottom:2px}
+.nums{display:flex;gap:64px;margin-bottom:28px;flex-wrap:wrap}
+.nums div{font-family:var(--en);font-size:clamp(48px,7vw,84px);line-height:1;color:var(--wh)}
+.nums small{display:block;font-family:var(--sans);font-size:12px;color:var(--mute);margin-top:12px;letter-spacing:.1em}
+.vnote{margin-top:72px;font-family:var(--sans);font-size:12px;color:var(--mute)}
+@media (max-width:760px){.vq{grid-template-columns:1fr;gap:20px}.vq .ba{grid-template-columns:1fr}}
+
+/* roots */
+.rt{position:relative;min-height:80vh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:120px 20px}
+.rt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.35) grayscale(.3)}
+.rt .c{position:relative;max-width:680px}
+.rt small{font-family:var(--sans);font-size:12px;letter-spacing:.2em;color:var(--mute)}
+.rt h2{font-weight:400;font-size:clamp(22px,3vw,32px);line-height:2;margin:24px 0}
+.rt p{font-size:15px;line-height:2.4;color:rgba(242,239,233,.8)}
+
+/* faq */
+.fq{max-width:820px}
+.fq details{border-bottom:1px solid var(--line)}
+.fq details:first-child{border-top:1px solid var(--line)}
+.fq summary{list-style:none;cursor:pointer;padding:24px 40px 24px 0;position:relative;font-size:16px}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary::after{content:"+";position:absolute;right:4px;top:18px;font-family:var(--en);font-size:24px;color:var(--mute)}
+.fq details[open] summary::after{content:"−"}
+.fq details p{padding:0 0 26px;font-family:var(--sans);font-size:14px;line-height:2.1;color:var(--mute)}
+
+/* end */
+.end{min-height:100vh;display:grid;place-items:center;text-align:center;padding:140px 20px;border-top:1px solid var(--line)}
+.end .en{font-size:clamp(20px,2.6vw,28px);color:var(--mute)}
+.end h2{font-weight:400;font-size:clamp(26px,4vw,44px);line-height:1.9;letter-spacing:.14em;margin:28px 0}
+.end p{font-size:15px;color:var(--mute);line-height:2.3}
+.cta{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:48px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 36px;font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:.12em;text-decoration:none;border:1px solid var(--wh);transition:background .4s,color .4s}
+.btn:hover{background:var(--wh);color:var(--bk)}
+.btn.r{background:var(--red);border-color:var(--red);color:#fff}.btn.r:hover{background:#fff;border-color:#fff;color:var(--red)}
+.end .alt{display:block;margin-top:40px;font-family:var(--sans);font-size:13px;color:var(--mute)}
+
+.ft{border-top:1px solid var(--line);padding:32px 24px;font-family:var(--sans);font-size:12px;color:var(--mute);display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+.ft a{text-decoration:none}.ft a:hover{color:var(--wh)}
+</style>
+</head>
+<body>
+
+<header class="hd">
+<a class="lg" href="#top"><b>GROWTH PLUS+</b></a>
+<nav aria-label="ページ内"><a href="#days">Days</a><a href="#people">People</a><a href="#about">About</a><a href="#voice">Voice</a><a class="dl" href="../../contact.html?kind=trial&amp;topic=sales">Contact</a></nav>
+</header>
+
+<div class="day" id="dayc" aria-hidden="true"><b id="dayn">001</b><small>DAYS OF GROWTH</small></div>
+
+<main id="top">
+
+<section class="op">
+<div>
+<p class="fade">朝、今日やることを決める。<br>昼、少しだけ立ち止まる。<br>夜、できたことを数える。</p>
+<p class="fade">特別なことは、何もしていない。<br>けれど、昨日と同じ一日は<br>一度もなかった。</p>
+<p class="sub fade">SCROLL<span class="scroll"></span></p>
+</div>
+</section>
+
+<section class="tt">
+<img src="../../assets/stock/walk-tablet.jpg" alt="" style="object-position:50% 30%">
+<div class="c">
+<span class="awd fade">「日本でいちばん大切にしたい会社」大賞 審査員特別賞 受賞企業がつくった</span>
+<h1 class="fade">GROWTH<br>PLUS<i>+</i></h1>
+<p class="cp fade">小さな一日を、積み重ねる。</p>
+<p class="by fade">Grow people. Grow business.</p>
+</div>
+</section>
+
+<section class="book" id="days" aria-label="ある営業担当の一日">
+<div class="stage" aria-hidden="true">
+<img src="../../assets/stock/headset-smile.jpg" alt="" data-i="0" class="on">
+<img src="../../assets/stock/gp-ojt-outdoor.jpg" alt="" data-i="1">
+<img src="../../assets/stock/graph-think.jpg" alt="" data-i="2">
+<img src="../../assets/stock/gp-1on1.jpg" alt="" data-i="3">
+<img src="../../assets/stock/gp-deal-smile.jpg" alt="" data-i="4">
+</div>
+<div class="chs">
+<article class="ch" data-i="0"><div class="box">
+<p class="lb fade">Morning<b>朝の宣言</b></p>
+<h2 class="fade">今日の自分に、<br>小さな約束をする。</h2>
+<p class="fade">始業前、今日の行動目標をアプリに打ち込む。<br>電話を20件。訪問を5件。提案書を3通。</p>
+<p class="fade">誰かに言われた数字ではない。<br>今月の目標から逆算した、自分で決めた数字だ。</p>
+<p class="ai fade"><small>AI coaching</small>今朝の宣言、いいですね。製造業のお客様への訪問は、あなたの得意な形です。</p>
+</div></article>
+<article class="ch" data-i="1"><div class="box">
+<p class="lb fade">Noon<b>昼の進捗</b></p>
+<h2 class="fade">あと、どれくらい。<br>それが分かるだけで、<br>午後は少し変わる。</h2>
+<p class="fade">移動の合間に、午前の行動をひとつ記録する。<br>かかる時間は30秒ほど。</p>
+<p class="fade">足りない分が見えれば、<br>残りの半日の動き方を、自分で選び直せる。</p>
+</div></article>
+<article class="ch" data-i="2"><div class="box">
+<p class="lb fade">Night<b>夜の振り返り</b></p>
+<h2 class="fade">詰められるためではなく、<br>明日の自分のために。</h2>
+<p class="fade">一日の終わりに、できたことと、できなかったことを並べる。</p>
+<p class="fade">積み重なった記録から、AIが行動と成果のつながりを見つけていく。<br>自分でも気づいていなかった「勝ちパターン」が、言葉になる。</p>
+</div></article>
+<article class="ch" data-i="3"><div class="box">
+<p class="lb fade">Weekly<b>1on1</b></p>
+<h2 class="fade">「最近どう？」から、<br>はじまる面談。</h2>
+<p class="fade">上司の手元には、直近3週間の宣言と実績、<br>そしてAIが下書きした準備メモがある。</p>
+<p class="fade">確認のための時間が減って、<br>「次にどうする？」を話す時間が増えた。</p>
+</div></article>
+<article class="ch" data-i="4"><div class="box">
+<p class="lb fade">Someday<b>ある日</b></p>
+<h2 class="fade">「これで、あっているんだ」</h2>
+<p class="fade">先月より、少しだけ数字が伸びていた。<br>理由は、自分で説明できる。</p>
+<p class="fade">特別な才能があったわけではない。<br>小さな一日を、毎日積み重ねただけだ。</p>
+</div></article>
+</div>
+</section>
+
+<section class="st">
+<div>
+<h2 class="fade">良いマネージャーがいる部署しか、<br>人が育たない。<br>だから、マネジメントを<br>“人の手腕”から<em>“仕組み”</em>へ。</h2>
+<p class="fade">面倒な管理は、仕組みで半自動化。<br>空いた時間で、マネージャーは人を育て、社員は自ら成長する。</p>
+<span class="en fade">— GROWTH PLUS+</span>
+</div>
+</section>
+
+<section class="sec" id="people"><div class="in">
+<div class="hd2 fade"><p class="en">People</p><span>それぞれの場所で、それぞれの悩み</span></div>
+<div class="pp">
+<article class="fade"><figure><img src="../../assets/stock/headset-smile.jpg" alt="ヘッドセットで電話をする営業担当" loading="lazy" style="object-position:70% 30%"></figure>
+<p class="rl">The salesperson</p><h3>頑張っているのに、<br>何を変えればいいのか分からない。</h3>
+<p>結果が出るまで、努力は誰にも見えない。GROWTH PLUS+ は、毎日の行動と成果のつながりを見える形にします。<b>自分の勝ちパターンが分かれば、迷わず動ける。</b></p></article>
+<article class="fade"><figure><img src="../../assets/stock/gp-1on1.jpg" alt="書類を見ながら部下と話し合う上司" loading="lazy" style="object-position:55% 40%"></figure>
+<p class="rl">The manager</p><h3>自分の数字で手一杯。<br>部下と向き合う時間がない。</h3>
+<p>強く言えば辞めてしまう。言わなければ数字が落ちる。進捗の確認は仕組みに任せ、AIが1on1の準備を手伝います。<b>空いた時間は、人のために。</b></p></article>
+<article class="fade"><figure><img src="../../assets/stock/gp-exec-talk.jpg" alt="オフィスで社員と話す経営者" loading="lazy" style="object-position:55% 30%"></figure>
+<p class="rl">The president</p><h3>エースが辞めたら、<br>売上はどうなるのか。</h3>
+<p>想いを伝えているつもりでも、現場に届いている実感がない。目標から日々の行動までが一本の線でつながれば、<b>社長の想いと現場の一歩が、同じ方向を向く。</b></p></article>
+</div>
+</div></section>
+
+<section class="sec" id="about"><div class="in">
+<div class="hd2 fade"><p class="en">About</p><span>GROWTH PLUS+ とは</span></div>
+<div class="ab">
+<div class="fade">
+<p class="lead">社員の幸せと営業成果を両立させる『成長支援アプリケーション』。<br>数字を管理するのではなく、一人ひとりの<b>成長を支える</b>アプリです。</p>
+<div class="fml"><b>売上 ＝ <i>商談数</i> × <i>受注率</i> × 単価</b>AIテレアポが一次架電を24時間代行し、見込みのある相手だけを人へつなぎます。GROWTH PLUS+ が行動を習慣に変え、受注率を育てます。AIテレアポは、メディアブレイン自身が日々のアポ獲得に使っているツールです。</div>
+</div>
+<ol class="fade">
+<li><span class="en">i.</span><h3>AI × 個性理解</h3><p>AIが社員の個性や価値観を理解し、その人に合った声をかける。人を変えるのではなく、人の可能性を引き出す。</p></li>
+<li><span class="en">ii.</span><h3>朝・昼・夜の高速PDCA</h3><p>朝の宣言、昼の進捗、夜の振り返り。日々の習慣が、小さな成長を積み重ねていく。</p></li>
+<li><span class="en">iii.</span><h3>人を大切にする経営思想</h3><p>従業員とその家族の幸せを願い、業績を伸ばしてきたメディアブレインのノウハウをシステムにしました。</p></li>
+<li><span class="en">iv.</span><h3>ランキングも、監視もしない</h3><p>「誰が1位か」ではなく、一人ひとりが自分の目標にどこまで近づいたかを見える形にします。</p></li>
+</ol>
+</div>
+<div class="scr">
+<figure class="fade"><img src="../../assets/gp-screen-dashboard.png" alt="GROWTH PLUS+ 売上ダッシュボードの画面" loading="lazy"><figcaption><i>Dashboard</i>チーム全員の進捗を、目標比で一目で。</figcaption></figure>
+<figure class="fade"><img src="../../assets/gp-screen-1on1.png" alt="GROWTH PLUS+ 1on1記録の画面" loading="lazy"><figcaption><i>1on1 support</i>AIが下書きする、納得できる1on1。</figcaption></figure>
+</div>
+</div></section>
+
+<section class="sec" id="voice"><div class="in">
+<div class="hd2 fade"><p class="en">Voice</p><span>現場の声</span></div>
+<div class="vo">
+<div class="vq fade">
+<div class="who"><b>Y.I.</b>営業マネージャー<br>管理職5年</div>
+<div>
+<div class="nums"><div>2.7<span style="font-size:.4em">倍</span><small>個人の案件創出額（先月比）</small></div><div>0→80<span style="font-size:.4em">%</span><small>1on1実施率</small></div></div>
+<blockquote>感覚や経験に頼っていたフィードバックを、共通の言葉とコーチングでそろえられました。結果だけを詰めるのではなく、『最近どう？』と雑談から入れるようになり、メンバーも身構えずに話を聞いてくれます。</blockquote>
+<div class="ba"><p><i>Before</i>メンバーとの向き合い方に決まったやり方がなく、行動量の変化に気づけず、フォローが遅れがちだった。</p><p><i>After</i>アプローチ件数の減少を前もって察知し、早めにフォローできるようになった。</p></div>
+</div>
+</div>
+<div class="vq fade">
+<div class="who"><b>T.Y.</b>営業職<br>入社3年目</div>
+<div>
+<blockquote>手軽で負担なく続けられています。見積獲得の数字が出ない時には、商談のトーク内容を変えるなど、次の一手につなげることができました。</blockquote>
+<div class="ba"><p><i>Before</i>リモートでの業務が多く、お互いの動きが見えにくかった。</p><p><i>After</i>日々の振り返りと数値比較が習慣になり、見積獲得などの成果につながった。</p></div>
+</div>
+</div>
+<div class="vq fade">
+<div class="who"><b>S.T.</b>営業職<br>入社2年目</div>
+<div>
+<blockquote>前月より数値が上がっていると実感できた時は、やる気につながりました。1on1で悩みや方向性を相談して、『これであっているんだ』と確かめながら歩めています。</blockquote>
+<div class="ba"><p><i>Before</i>件数を手作業でメモしていて、週・月単位での振り返りが難しかった。</p><p><i>After</i>「あとどれくらい必要か」を自分で確かめられるようになり、自信を持って動けている。</p></div>
+</div>
+</div>
+</div>
+<p class="vnote fade">導入現場の声より。効果は組織・運用により異なります。</p>
+</div></section>
+
+<section class="rt">
+<img src="../../assets/stock/gp-team-talk.jpg" alt="" loading="lazy">
+<div class="c">
+<small class="fade">OUR ROOTS</small>
+<h2 class="fade">「社員を大切にする」が、<br>このアプリの根本にある。</h2>
+<p class="fade">GROWTH PLUS+ は、2025年3月に「日本でいちばん大切にしたい会社」大賞 審査員特別賞を受賞したメディアブレインが開発しています。山梨から、地方の中小企業を元気に。人を大切にする経営を、日本中の営業組織へ。</p>
+</div>
+</section>
+
+<section class="sec" id="faq"><div class="in">
+<div class="hd2 fade"><p class="en">Questions</p><span>よくあるご質問</span></div>
+<div class="fq fade">
+<details><summary>導入までどのくらいかかりますか？</summary><p>最短2週間で運用を開始できます。目標（KGI・KPI・KAI）の初期設定は弊社が伴走しますので、専任担当者は不要です。</p></details>
+<details><summary>既存のSFA／CRMとは何が違いますか？</summary><p>SFA／CRMが「数値の管理」を目的とするのに対し、GROWTH PLUS+ は「行動習慣の形成と人の成長」が目的です。既存ツールとの併用も可能です。</p></details>
+<details><summary>ITに不慣れな社員でも使えますか？</summary><p>はい。日々の入力は1回30秒程度で完了するシンプルな設計です。スマートフォンからも利用できます。</p></details>
+<details><summary>社員から「監視される」と思われませんか？</summary><p>監視のためのシステムではありません。本人の目標・行動・成長を見える化し、1on1や改善支援につなげる仕組みです。「詰める」ためではなく、「育てる」ために使います。</p></details>
+<details><summary>マネージャーの仕事が増えませんか？</summary><p>確認のためのマネジメントを減らします。「どうなっている？」ではなく「次にどうする？」という前向きな対話に時間を使えるようになります。</p></details>
+<details><summary>料金体系を教えてください。</summary><p>ご利用人数・組織規模に応じたプランをご用意しています。詳細は資料をご覧いただくか、お気軽にお問い合わせください。</p></details>
+</div>
+</div></section>
+
+<section class="end">
+<div>
+<p class="en fade">Tomorrow is another day.</p>
+<h2 class="fade">あなたの会社の、<br>明日の一日から。</h2>
+<p class="fade">まずは資料と無料デモで、GROWTH PLUS+ を体験してください。<br>導入から最短2週間で運用を開始できます。<br>「組織診断」結果報告書と改善提案1点を、無償で48時間以内にお届けします。</p>
+<div class="cta fade"><a class="btn r" href="../../contact.html?kind=trial&amp;topic=sales">資料をダウンロード（無料）</a><a class="btn" href="../../contact.html?kind=trial&amp;topic=sales">無料デモを申し込む</a></div>
+<a class="alt fade" href="../growth/index.html">詳しい機能紹介のページはこちら →</a>
+</div>
+</section>
+
+</main>
+
+<footer class="ft">
+<span>GROWTH PLUS+ ― 社員の幸せと営業成果を両立させる成長支援アプリケーション</span>
+<span><a href="../../index.html">株式会社メディアブレイン</a>　<a href="../../privacy.html">プライバシーポリシー</a>　© 2026 MediaBrain Inc.</span>
+</footer>
+
+<script>
+(function(){
+  var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var f=document.querySelectorAll('.fade');
+  if(!('IntersectionObserver' in window)||rm){f.forEach(function(e){e.classList.add('on')})}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'});f.forEach(function(e){io.observe(e)})}
+  // 章ごとに背景写真を切り替える
+  var imgs=document.querySelectorAll('.stage img'),chs=document.querySelectorAll('.ch');
+  if('IntersectionObserver' in window){var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=e.target.getAttribute('data-i');imgs.forEach(function(m){m.classList.toggle('on',m.getAttribute('data-i')===i)})}})},{rootMargin:'-45% 0px -45% 0px'});chs.forEach(function(c){co.observe(c)})}
+  // 日数カウンター（物語の区間だけ 001→365）
+  var book=document.getElementById('days'),dc=document.getElementById('dayc'),dn=document.getElementById('dayn');
+  function tick(){var r=book.getBoundingClientRect(),h=window.innerHeight;var p=(h*.5-r.top)/(r.height);var show=p>0&&p<1.15;dc.classList.toggle('on',show);var d=Math.max(1,Math.min(365,Math.round(1+364*Math.min(1,Math.max(0,p)))));dn.textContent=String(d).padStart(3,'0')}
+  window.addEventListener('scroll',tick,{passive:true});tick();
+})();
+</script>
+</body>
+</html>
