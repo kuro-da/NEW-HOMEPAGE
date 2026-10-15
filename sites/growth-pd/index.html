@@ -234,7 +234,10 @@ a{color:inherit}
 .tt h1{animation:breathe 9s ease-in-out 3s infinite alternate}
 @keyframes breathe{0%{letter-spacing:.06em}100%{letter-spacing:.12em}}
 .mq div{transition:transform .2s}
-.mq.sk{transform:skewX(var(--sk,0deg))}
+.mq.sk{transform:skewX(var(--sk,0deg));contain:paint}
+html{overflow-x:hidden}
+@supports (overflow-x:clip){html{overflow-x:clip}}
+html{overflow-anchor:none}
 [data-side].chs{display:none}
 body[data-side=player] .chs[data-side=player],body[data-side=manager] .chs[data-side=manager],body[data-side=executive] .chs[data-side=executive]{display:block}
 .pick{min-height:80vh;display:grid;place-content:center;text-align:center;padding:120px 20px;gap:10px}
@@ -749,7 +752,7 @@ body[data-side=player] .ck[data-side=player],body[data-side=manager] .ck[data-si
   window.pdClock=function(t,l){if(clk.textContent===t&&clks.textContent===l)return;clk.innerHTML=t.split('').map(function(c,i){return '<span style="animation-delay:'+(i*60)+'ms">'+c+'</span>'}).join('');clks.textContent=l;clock.classList.remove('tick');void clock.offsetWidth;clock.classList.add('tick')};
   // 流れる帯：スクロールの速さで傾く
   var mqs=document.querySelectorAll('.mq'),ly=window.scrollY,sk=0;
-  if(!rm){mqs.forEach(function(m){m.classList.add('sk')});(function lp(){var y=window.scrollY,v=y-ly;ly=y;sk+=(Math.max(-12,Math.min(12,v*.4))-sk)*.1;mqs.forEach(function(m){m.style.setProperty('--sk',sk.toFixed(2)+'deg')});requestAnimationFrame(lp)})()}
+  if(!rm){mqs.forEach(function(m){m.classList.add('sk')});(function lp(){var y=window.scrollY,v=y-ly;ly=y;var de=document.documentElement,atEdge=y<=0||y>=de.scrollHeight-innerHeight-2;sk+=((atEdge?0:Math.max(-6,Math.min(6,v*.3)))-sk)*.1;mqs.forEach(function(m){m.style.setProperty('--sk',sk.toFixed(2)+'deg')});requestAnimationFrame(lp)})()}
   // 視点の切り替え（SALESPERSON SIGHT / MANAGEMENT SIGHT）
   var ms=document.querySelectorAll('.stage .m'),dots=document.querySelectorAll('.prog i');
   function setSide(side,jump){body.setAttribute('data-side',side);

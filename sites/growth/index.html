@@ -366,6 +366,8 @@ body.at-gate .side,body.at-gate .modesw{opacity:0;pointer-events:none}
 @media (max-width:960px){.gt-cards{grid-template-columns:1fr 1fr;min-height:0}.gc{min-height:220px}}
 @media (max-width:560px){.gt-cards{grid-template-columns:1fr}.gc{min-height:170px}.gt-top p{display:none}}
 @media (prefers-reduced-motion:reduce){.gc,.gt-in .c{opacity:1;transform:none;filter:none;transition:none}.gt-foot span{animation:none}}
+html{overflow-x:hidden}
+@supports (overflow-x:clip){html{overflow-x:clip}}
 </style>
 </head>
 <body class="at-gate">
