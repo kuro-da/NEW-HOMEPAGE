@@ -214,6 +214,8 @@ a{color:inherit}
 .cur.big{width:80px;height:80px;margin:-40px 0 0 -40px;background:rgba(255,255,255,.9)}
 @media (hover:none){.cur{display:none}}
 @media (prefers-reduced-motion:reduce){.grain,.mq div,.tt .media>*,.stage .m>*{animation:none}.chars .c,.tt h1 .w>span{opacity:1;transform:none;filter:none;transition:none}.reveal{clip-path:none}.lit .w2{color:var(--wh)}}
+.rt .media>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.35) grayscale(.3)}
+.stage .m>video{display:block}
 </style>
 </head>
 <body>
@@ -237,7 +239,7 @@ a{color:inherit}
 </section>
 
 <section class="tt">
-<div class="media"><img src="../../assets/stock/walk-tablet.jpg" alt="" style="object-position:50% 30%"></div>
+<div class="media"><video muted loop playsinline preload="metadata" poster="../../assets/stock/walk-tablet.jpg" autoplay><source src="../../assets/video/pd-sunrise.mp4" type="video/mp4"></video></div>
 <div class="c">
 <span class="awd fade">「日本でいちばん大切にしたい会社」大賞 審査員特別賞 受賞企業がつくった</span>
 <h1 class="split">GROWTH<br>PLUS<i>+</i></h1>
@@ -249,11 +251,11 @@ a{color:inherit}
 
 <section class="book" id="days" aria-label="ある営業担当の一日">
 <div class="stage" aria-hidden="true">
-<div class="m on" data-i="0"><img src="../../assets/stock/headset-smile.jpg" alt=""></div>
-<div class="m" data-i="1"><img src="../../assets/stock/gp-ojt-outdoor.jpg" alt=""></div>
-<div class="m" data-i="2"><img src="../../assets/stock/graph-think.jpg" alt=""></div>
-<div class="m" data-i="3"><img src="../../assets/stock/gp-1on1.jpg" alt=""></div>
-<div class="m" data-i="4"><img src="../../assets/stock/gp-deal-smile.jpg" alt=""></div>
+<div class="m on" data-i="0"><video muted loop playsinline preload="metadata" poster="../../assets/stock/headset-smile.jpg"><source src="../../assets/video/pd-phone.mp4" type="video/mp4"></video></div>
+<div class="m" data-i="1"><video muted loop playsinline preload="metadata" poster="../../assets/stock/gp-ojt-outdoor.jpg"><source src="../../assets/video/pd-crossing.mp4" type="video/mp4"></video></div>
+<div class="m" data-i="2"><video muted loop playsinline preload="metadata" poster="../../assets/stock/graph-think.jpg"><source src="../../assets/video/pd-night.mp4" type="video/mp4"></video></div>
+<div class="m" data-i="3"><video muted loop playsinline preload="metadata" poster="../../assets/stock/gp-1on1.jpg"><source src="../../assets/video/pd-meeting.mp4" type="video/mp4"></video></div>
+<div class="m" data-i="4"><video muted loop playsinline preload="metadata" poster="../../assets/stock/gp-deal-smile.jpg"><source src="../../assets/video/pd-clap.mp4" type="video/mp4"></video></div>
 <div class="clock"><b id="clk">08:45</b><small id="clks">Morning</small></div>
 <div class="prog"><i class="on"></i><i></i><i></i><i></i><i></i></div>
 </div>
@@ -367,7 +369,7 @@ a{color:inherit}
 
 <div class="mq" aria-hidden="true"><div><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em></div></div>
 <section class="rt">
-<div class="media"><img src="../../assets/stock/gp-team-talk.jpg" alt="" loading="lazy" class="par" data-sp="-.12" style="height:120%;top:-10%"></div>
+<div class="media"><video muted loop playsinline preload="metadata" poster="../../assets/stock/gp-team-talk.jpg"><source src="../../assets/video/pd-team.mp4" type="video/mp4"></video></div>
 <div class="c">
 <small class="fade">OUR ROOTS</small>
 <h2 class="fade">「社員を大切にする」が、<br>このアプリの根本にある。</h2>
@@ -417,8 +419,9 @@ a{color:inherit}
   // 物語：背景・時刻・進捗
   var ms=document.querySelectorAll('.stage .m'),dots=document.querySelectorAll('.prog i'),clk=document.getElementById('clk'),clks=document.getElementById('clks');
   if('IntersectionObserver' in window){var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var i=e.target.getAttribute('data-i');ms.forEach(function(m){var on=m.getAttribute('data-i')===i;m.classList.toggle('on',on);var v=m.querySelector('video');if(v){if(on){v.play().catch(function(){})}else{v.pause()}}});dots.forEach(function(d,k){d.classList.toggle('on',String(k)===i)});clk.textContent=e.target.getAttribute('data-t');clks.textContent=e.target.getAttribute('data-s')})},{rootMargin:'-45% 0px -45% 0px'});document.querySelectorAll('.ch').forEach(function(c){co.observe(c)})}
-  // 画面外の動画は止める
-  if('IntersectionObserver' in window){var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(v.closest('.stage'))return;if(e.isIntersecting){v.play().catch(function(){})}else{v.pause()}})});document.querySelectorAll('video').forEach(function(v){if(rm){v.removeAttribute('autoplay');v.pause()}else{vo.observe(v)}})}
+  // 物語の外の動画は、画面に入っている間だけ再生
+  var fvs=[].slice.call(document.querySelectorAll('video')).filter(function(v){return !v.closest('.stage')});
+  function vids(){fvs.forEach(function(v){var r=v.parentNode.getBoundingClientRect(),inv=r.bottom>0&&r.top<window.innerHeight;if(inv&&!rm){if(v.paused)v.play().catch(function(){})}else if(!v.paused){v.pause()}})}
   // 数字のカウントアップ
   var cs=document.querySelectorAll('.count');
   if('IntersectionObserver' in window&&!rm){cs.forEach(function(c){c.textContent=(0).toFixed(+c.dataset.dec)});var ko=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;ko.unobserve(e.target);var el=e.target,to=parseFloat(el.dataset.to),dec=+el.dataset.dec,t0=null;function st(t){t0=t0||t;var p=Math.min(1,(t-t0)/1800);p=1-Math.pow(1-p,3);el.textContent=(to*p).toFixed(dec);if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)})},{threshold:.6});cs.forEach(function(c){ko.observe(c)})}
@@ -427,9 +430,9 @@ a{color:inherit}
   var lits=document.querySelectorAll('.lit'),pars=document.querySelectorAll('.par');
   function tick(){var h=window.innerHeight,de=document.documentElement;bar.style.transform='scaleX('+(de.scrollTop/Math.max(1,de.scrollHeight-h))+')';
     var r=book.getBoundingClientRect(),p=(h*.5-r.top)/r.height;dc.classList.toggle('on',p>0&&p<1.15);dn.textContent=String(Math.max(1,Math.min(365,Math.round(1+364*Math.min(1,Math.max(0,p)))))).padStart(3,'0');
-    if(rm){lits.forEach(function(l){l.querySelectorAll('.w2').forEach(function(w){w.classList.add('on')})});return}
+    vids();if(rm){lits.forEach(function(l){l.querySelectorAll('.w2').forEach(function(w){w.classList.add('on')})});return}
     lits.forEach(function(l){var lr=l.getBoundingClientRect(),q=(h*.85-lr.top)/(lr.height+h*.35),ws=l.querySelectorAll('.w2'),n=Math.round(ws.length*Math.max(0,Math.min(1,q)));ws.forEach(function(w,k){w.classList.toggle('on',k<n)})});
-    pars.forEach(function(el){var pr=el.getBoundingClientRect(),c=pr.top+pr.height/2-h/2,sp=parseFloat(el.dataset.sp||'-.06');el.style.transform='translateY('+(c*sp)+'px)'})}
+    vids();pars.forEach(function(el){var pr=el.getBoundingClientRect(),c=pr.top+pr.height/2-h/2,sp=parseFloat(el.dataset.sp||'-.06');el.style.transform='translateY('+(c*sp)+'px)'})}
   var tk=false;window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){tick();tk=false})}},{passive:true});window.addEventListener('resize',tick);tick();
   // カーソル
   var cur=document.getElementById('cur');
