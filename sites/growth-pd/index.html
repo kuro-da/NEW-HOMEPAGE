@@ -216,9 +216,57 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){.grain,.mq div,.tt .media>*,.stage .m>*{animation:none}.chars .c,.tt h1 .w>span{opacity:1;transform:none;filter:none;transition:none}.reveal{clip-path:none}.lit .w2{color:var(--wh)}}
 .rt .media>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.35) grayscale(.3)}
 .stage .m>video{display:block}
+
+/* ===== v3: 文字の動き・主人公切替・モード切替 ===== */
+.lines .ln{display:block;overflow:hidden}
+.lines .ln>span{display:block;transform:translateY(110%);opacity:0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity 1.2s;transition-delay:calc(var(--i) * 160ms + .2s)}
+.lines.on .ln>span{transform:none;opacity:1}
+.chars .c{transform:translateY(.6em) rotate(4deg)}
+.ch h2.chars .c{transition-duration:1.1s;transition-delay:calc(var(--i) * 55ms)}
+.type .tx::after{content:"";display:inline-block;width:1px;height:1em;background:var(--red);margin-left:3px;vertical-align:-2px;animation:blink .9s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.clock b{display:block;overflow:hidden}
+.clock b span{display:inline-block}
+.clock.tick b span{animation:roll .7s cubic-bezier(.2,.8,.2,1)}
+.clock.tick small{animation:fin .9s ease}
+@keyframes roll{0%{transform:translateY(100%);opacity:0;filter:blur(6px)}100%{transform:none;opacity:1;filter:none}}
+@keyframes fin{0%{opacity:0;letter-spacing:.5em}100%{opacity:1}}
+.tt h1{animation:breathe 9s ease-in-out 3s infinite alternate}
+@keyframes breathe{0%{letter-spacing:.06em}100%{letter-spacing:.12em}}
+.mq div{transition:transform .2s}
+.mq.sk{transform:skewX(var(--sk,0deg))}
+[data-side].chs{display:none}
+body[data-side=player] .chs[data-side=player],body[data-side=manager] .chs[data-side=manager]{display:block}
+.pick{min-height:80vh;display:grid;place-content:center;text-align:center;padding:120px 20px;gap:10px}
+.pick .en{font-size:22px;color:var(--mute)}
+.pick h2{font-weight:400;font-size:clamp(24px,3.4vw,38px);letter-spacing:.14em;margin:10px 0 40px}
+.pk{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+.pk button,.who2 button{font:inherit;cursor:pointer;color:var(--wh);background:transparent;border:1px solid var(--line)}
+.pk button{min-width:260px;padding:26px 28px;font-size:18px;letter-spacing:.14em;text-align:left;transition:border-color .4s,background .4s}
+.pk button small{display:block;font-family:var(--en);font-style:italic;font-size:15px;color:var(--mute);letter-spacing:.06em}
+.pk button:hover{border-color:var(--wh)}
+.pk button[aria-pressed=true]{border-color:var(--red);background:rgba(206,60,44,.12)}
+.pk button[aria-pressed=true] small{color:var(--red)}
+.who2{position:absolute;right:max(6vw,20px);bottom:9vh;z-index:3;display:flex;border:1px solid var(--line);font-family:var(--en)}
+.who2 button{border:0;padding:8px 16px;font-family:var(--en);font-size:15px;color:var(--mute)}
+.who2 button[aria-pressed=true]{background:var(--wh);color:var(--bk)}
+@media (max-width:760px){.who2{bottom:20px;right:auto;left:20px}}
+.stage .m{pointer-events:none}
+.chs.swap{animation:swapin 1s ease}
+@keyframes swapin{0%{opacity:0}100%{opacity:1}}
+.modesw{position:fixed;left:20px;bottom:20px;z-index:65;display:flex;align-items:center;gap:12px;padding:10px 18px 10px 14px;background:rgba(242,239,233,.94);color:#0b0b0b;text-decoration:none;font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.06em;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .3s}
+.modesw:hover{transform:translateY(-2px)}
+.modesw small{display:block;font-family:var(--en);font-style:italic;font-size:11px;letter-spacing:.1em;color:#CE3C2C;line-height:1.2}
+.modesw .dot{width:26px;height:26px;border-radius:50%;background:conic-gradient(#0b0b0b 0 50%,#CE3C2C 50% 100%);animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:760px){.modesw{left:auto;right:12px;bottom:12px}}
+.wipe{position:fixed;inset:0;z-index:90;background:#f7f2ec;transform:scaleY(0);transform-origin:bottom;transition:transform .7s cubic-bezier(.7,0,.2,1);pointer-events:none}
+.wipe.on{transform:scaleY(1)}
+.wipe.out{transform:scaleY(0);transform-origin:top}
+@media (prefers-reduced-motion:reduce){.lines .ln>span{transform:none;opacity:1;transition:none}.tt h1,.modesw .dot{animation:none}.clock.tick b span,.clock.tick small{animation:none}}
 </style>
 </head>
-<body>
+<body data-side="player">
 <div class="grain" aria-hidden="true"></div><div class="bar" id="bar" aria-hidden="true"></div><div class="cur" id="cur" aria-hidden="true"></div>
 
 <header class="hd">
@@ -249,47 +297,94 @@ a{color:inherit}
 </div>
 </section>
 
-<section class="book" id="days" aria-label="ある営業担当の一日">
-<div class="stage" aria-hidden="true">
-<div class="m on" data-i="0"><video muted loop playsinline preload="metadata" poster="../../assets/stock/headset-smile.jpg"><source src="../../assets/video/pd-phone.mp4" type="video/mp4"></video></div>
-<div class="m" data-i="1"><video muted loop playsinline preload="metadata" poster="../../assets/stock/gp-ojt-outdoor.jpg"><source src="../../assets/video/pd-crossing.mp4" type="video/mp4"></video></div>
-<div class="m" data-i="2"><video muted loop playsinline preload="metadata" poster="../../assets/stock/graph-think.jpg"><source src="../../assets/video/pd-night.mp4" type="video/mp4"></video></div>
-<div class="m" data-i="3"><video muted loop playsinline preload="metadata" poster="../../assets/stock/gp-1on1.jpg"><source src="../../assets/video/pd-meeting.mp4" type="video/mp4"></video></div>
-<div class="m" data-i="4"><video muted loop playsinline preload="metadata" poster="../../assets/stock/gp-deal-smile.jpg"><source src="../../assets/video/pd-clap.mp4" type="video/mp4"></video></div>
-<div class="clock"><b id="clk">08:45</b><small id="clks">Morning</small></div>
+<section class="pick" id="pick">
+<p class="en fade">Choose your sight.</p>
+<h2 class="chars">どちらの視点で、見ますか。</h2>
+<div class="pk fade" role="group" aria-label="視点を選ぶ">
+<button type="button" data-side="player" aria-pressed="true"><small>SALESPERSON SIGHT</small>営業パーソンの一日</button>
+<button type="button" data-side="manager" aria-pressed="false"><small>MANAGEMENT SIGHT</small>マネージャーの一日</button>
+</div>
+</section>
+<section class="book" id="days" aria-label="一日の物語">
+<div class="stage">
+<div class="m on" data-side="player" data-i="0"><video muted loop playsinline preload="metadata" poster="../../assets/stock/headset-smile.jpg"><source src="../../assets/video/pd-phone.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="player" data-i="1"><video muted loop playsinline preload="metadata" poster="../../assets/stock/gp-ojt-outdoor.jpg"><source src="../../assets/video/pd-crossing.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="player" data-i="2"><video muted loop playsinline preload="metadata" poster="../../assets/stock/graph-think.jpg"><source src="../../assets/video/pd-night.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="player" data-i="3"><video muted loop playsinline preload="metadata" poster="../../assets/stock/gp-1on1.jpg"><source src="../../assets/video/pd-meeting.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="player" data-i="4"><video muted loop playsinline preload="metadata" poster="../../assets/stock/gp-deal-smile.jpg"><source src="../../assets/video/pd-clap.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="manager" data-i="0"><video muted loop playsinline preload="metadata" poster="../../assets/stock/gp-team-talk.jpg"><source src="../../assets/video/mg-team-morning.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="manager" data-i="1"><img src="../../assets/stock/graph-think.jpg" alt="" style="object-position:70% 30%"></div>
+<div class="m" data-side="manager" data-i="2"><video muted loop playsinline preload="metadata" poster="../../assets/stock/consult-terrace.jpg"><source src="../../assets/video/mg-prepare.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="manager" data-i="3"><video muted loop playsinline preload="metadata" poster="../../assets/stock/gp-1on1.jpg"><source src="../../assets/video/mg-1on1.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="manager" data-i="4"><video muted loop playsinline preload="metadata" poster="../../assets/stock/gp-exec-talk.jpg"><source src="../../assets/video/mg-celebrate.mp4" type="video/mp4"></video></div>
+<div class="clock"><b id="clk"><span>08:45</span></b><small id="clks">Morning</small></div>
+<div class="who2" id="who2"><button type="button" data-side="player" aria-pressed="true">Salesperson sight</button><button type="button" data-side="manager" aria-pressed="false">Management sight</button></div>
 <div class="prog"><i class="on"></i><i></i><i></i><i></i><i></i></div>
 </div>
-<div class="chs">
+<div class="chs" data-side="player">
 <article class="ch" data-i="0" data-t="08:45" data-s="Morning"><div class="box">
 <p class="lb fade">Morning<b>朝の宣言</b></p>
-<h2 class="fade">今日の自分に、<br>小さな約束をする。</h2>
-<p class="fade">始業前、今日の行動目標をアプリに打ち込む。<br>電話を20件。訪問を5件。提案書を3通。</p>
-<p class="fade">誰かに言われた数字ではない。<br>今月の目標から逆算した、自分で決めた数字だ。</p>
-<p class="ai fade"><small>AI coaching</small>今朝の宣言、いいですね。製造業のお客様への訪問は、あなたの得意な形です。</p>
+<h2 class="chars">今日の自分に、<br>小さな約束をする。</h2>
+<p class="lines">始業前、今日の行動目標をアプリに打ち込む。<br>電話を20件。訪問を5件。提案書を3通。</p>
+<p class="lines">誰かに言われた数字ではない。<br>今月の目標から逆算した、自分で決めた数字だ。</p>
+<p class="ai fade type"><small>AI coaching</small>今朝の宣言、いいですね。製造業のお客様への訪問は、あなたの得意な形です。</p>
 </div></article>
 <article class="ch" data-i="1" data-t="12:30" data-s="Noon"><div class="box">
 <p class="lb fade">Noon<b>昼の進捗</b></p>
-<h2 class="fade">あと、どれくらい。<br>それが分かるだけで、<br>午後は少し変わる。</h2>
-<p class="fade">移動の合間に、午前の行動をひとつ記録する。<br>かかる時間は30秒ほど。</p>
-<p class="fade">足りない分が見えれば、<br>残りの半日の動き方を、自分で選び直せる。</p>
+<h2 class="chars">あと、どれくらい。<br>それが分かるだけで、<br>午後は少し変わる。</h2>
+<p class="lines">移動の合間に、午前の行動をひとつ記録する。<br>かかる時間は30秒ほど。</p>
+<p class="lines">足りない分が見えれば、<br>残りの半日の動き方を、自分で選び直せる。</p>
 </div></article>
 <article class="ch" data-i="2" data-t="19:10" data-s="Night"><div class="box">
 <p class="lb fade">Night<b>夜の振り返り</b></p>
-<h2 class="fade">詰められるためではなく、<br>明日の自分のために。</h2>
-<p class="fade">一日の終わりに、できたことと、できなかったことを並べる。</p>
-<p class="fade">積み重なった記録から、AIが行動と成果のつながりを見つけていく。<br>自分でも気づいていなかった「勝ちパターン」が、言葉になる。</p>
+<h2 class="chars">詰められるためではなく、<br>明日の自分のために。</h2>
+<p class="lines">一日の終わりに、できたことと、できなかったことを並べる。</p>
+<p class="lines">積み重なった記録から、AIが行動と成果のつながりを見つけていく。<br>自分でも気づいていなかった「勝ちパターン」が、言葉になる。</p>
 </div></article>
 <article class="ch" data-i="3" data-t="FRI" data-s="Weekly 1on1"><div class="box">
 <p class="lb fade">Weekly<b>1on1</b></p>
-<h2 class="fade">「最近どう？」から、<br>はじまる面談。</h2>
-<p class="fade">上司の手元には、直近3週間の宣言と実績、<br>そしてAIが下書きした準備メモがある。</p>
-<p class="fade">確認のための時間が減って、<br>「次にどうする？」を話す時間が増えた。</p>
+<h2 class="chars">「最近どう？」から、<br>はじまる面談。</h2>
+<p class="lines">上司の手元には、直近3週間の宣言と実績、<br>そしてAIが下書きした準備メモがある。</p>
+<p class="lines">確認のための時間が減って、<br>「次にどうする？」を話す時間が増えた。</p>
 </div></article>
 <article class="ch" data-i="4" data-t="365" data-s="Someday"><div class="box">
 <p class="lb fade">Someday<b>ある日</b></p>
-<h2 class="fade">「これで、あっているんだ」</h2>
-<p class="fade">先月より、少しだけ数字が伸びていた。<br>理由は、自分で説明できる。</p>
-<p class="fade">特別な才能があったわけではない。<br>小さな一日を、毎日積み重ねただけだ。</p>
+<h2 class="chars">「これで、あっているんだ」</h2>
+<p class="lines">先月より、少しだけ数字が伸びていた。<br>理由は、自分で説明できる。</p>
+<p class="lines">特別な才能があったわけではない。<br>小さな一日を、毎日積み重ねただけだ。</p>
+</div></article>
+</div>
+<div class="chs" data-side="manager">
+<article class="ch" data-i="0" data-t="08:30" data-s="Morning"><div class="box">
+<p class="lb fade">Morning<b>チームの朝</b></p>
+<h2 class="chars">チームの宣言が、<br>届く。</h2>
+<p class="lines">始業前、メンバーそれぞれの今日の宣言が並ぶ。<br>電話の件数、訪問の予定、提案書の数。</p>
+<p class="lines">一人ずつ聞いて回らなくても、<br>チームの一日が見えている。</p>
+<p class="ai fade type"><small>AI coaching</small>Aさんは今週、訪問の宣言が少なめです。昼に一言かけてみませんか。</p>
+</div></article>
+<article class="ch" data-i="1" data-t="13:00" data-s="Noon"><div class="box">
+<p class="lb fade">Noon<b>早めのひと声</b></p>
+<h2 class="chars">数字が落ちる前に、<br>気づける。</h2>
+<p class="lines">月末に結果を見て、慌てて声をかける。<br>そんな毎月を、繰り返さなくていい。</p>
+<p class="lines">行動量の変化は、日々の記録にあらわれる。<br>小さな変化のうちに、そっと声をかけられる。</p>
+</div></article>
+<article class="ch" data-i="2" data-t="18:30" data-s="Evening"><div class="box">
+<p class="lb fade">Evening<b>1on1の準備</b></p>
+<h2 class="chars">準備に追われない、<br>1on1。</h2>
+<p class="lines">面談の前に、AIが直近3週間の宣言と実績を読み、<br>準備メモを下書きする。</p>
+<p class="lines">メンバーの気質に合わせた「話の入り方」のヒントもある。<br>自分の経験だけに頼らなくていい。</p>
+</div></article>
+<article class="ch" data-i="3" data-t="FRI" data-s="Weekly 1on1"><div class="box">
+<p class="lb fade">Weekly<b>面談</b></p>
+<h2 class="chars">詰めない。<br>でも、ごまかさない。</h2>
+<p class="lines">「どうなっている？」ではなく、<br>「次にどうする？」から話す。</p>
+<p class="lines">数字という共通の言葉があるから、<br>責めずに、まっすぐ向き合える。</p>
+</div></article>
+<article class="ch" data-i="4" data-t="365" data-s="Someday"><div class="box">
+<p class="lb fade">Someday<b>ある日</b></p>
+<h2 class="chars">任せられる、<br>チームになった。</h2>
+<p class="lines">気づけば、メンバーが自分で振り返り、<br>自分で次の一手を決めている。</p>
+<p class="lines">空いた時間で、マネージャーはもう一度、<br>人を育てることに向き合える。</p>
 </div></article>
 </div>
 </section>
@@ -304,22 +399,22 @@ a{color:inherit}
 </section>
 
 <section class="sec" id="people"><div class="in">
-<div class="hd2 fade"><p class="en">People</p><span>それぞれの場所で、それぞれの悩み</span></div>
+<div class="hd2 fade"><p class="en scr">People</p><span>それぞれの場所で、それぞれの悩み</span></div>
 <div class="pp">
 <article class="fade"><figure class="reveal"><img src="../../assets/stock/headset-smile.jpg" alt="ヘッドセットで電話をする営業担当" loading="lazy" style="object-position:70% 30%"></figure>
-<p class="rl">The salesperson</p><h3>頑張っているのに、<br>何を変えればいいのか分からない。</h3>
+<p class="rl">The salesperson</p><h3 class="chars">頑張っているのに、<br>何を変えればいいのか分からない。</h3>
 <p>結果が出るまで、努力は誰にも見えない。GROWTH PLUS+ は、毎日の行動と成果のつながりを見える形にします。<b>自分の勝ちパターンが分かれば、迷わず動ける。</b></p></article>
 <article class="fade"><figure class="reveal"><img src="../../assets/stock/gp-1on1.jpg" alt="書類を見ながら部下と話し合う上司" loading="lazy" style="object-position:55% 40%"></figure>
-<p class="rl">The manager</p><h3>自分の数字で手一杯。<br>部下と向き合う時間がない。</h3>
+<p class="rl">The manager</p><h3 class="chars">自分の数字で手一杯。<br>部下と向き合う時間がない。</h3>
 <p>強く言えば辞めてしまう。言わなければ数字が落ちる。進捗の確認は仕組みに任せ、AIが1on1の準備を手伝います。<b>空いた時間は、人のために。</b></p></article>
 <article class="fade"><figure class="reveal"><img src="../../assets/stock/gp-exec-talk.jpg" alt="オフィスで社員と話す経営者" loading="lazy" style="object-position:55% 30%"></figure>
-<p class="rl">The president</p><h3>エースが辞めたら、<br>売上はどうなるのか。</h3>
+<p class="rl">The president</p><h3 class="chars">エースが辞めたら、<br>売上はどうなるのか。</h3>
 <p>想いを伝えているつもりでも、現場に届いている実感がない。目標から日々の行動までが一本の線でつながれば、<b>社長の想いと現場の一歩が、同じ方向を向く。</b></p></article>
 </div>
 </div></section>
 
 <section class="sec" id="about"><div class="in">
-<div class="hd2 fade"><p class="en">About</p><span>GROWTH PLUS+ とは</span></div>
+<div class="hd2 fade"><p class="en scr">About</p><span>GROWTH PLUS+ とは</span></div>
 <div class="ab">
 <div class="fade">
 <p class="lead">社員の幸せと営業成果を両立させる『成長支援アプリケーション』。<br>数字を管理するのではなく、一人ひとりの<b>成長を支える</b>アプリです。</p>
@@ -339,7 +434,7 @@ a{color:inherit}
 </div></section>
 
 <section class="sec" id="voice"><div class="in">
-<div class="hd2 fade"><p class="en">Voice</p><span>現場の声</span></div>
+<div class="hd2 fade"><p class="en scr">Voice</p><span>現場の声</span></div>
 <div class="vo">
 <div class="vq fade">
 <div class="who"><b>Y.I.</b>営業マネージャー<br>管理職5年</div>
@@ -372,13 +467,13 @@ a{color:inherit}
 <div class="media"><video muted loop playsinline preload="metadata" poster="../../assets/stock/gp-team-talk.jpg"><source src="../../assets/video/pd-team.mp4" type="video/mp4"></video></div>
 <div class="c">
 <small class="fade">OUR ROOTS</small>
-<h2 class="fade">「社員を大切にする」が、<br>このアプリの根本にある。</h2>
+<h2 class="chars">「社員を大切にする」が、<br>このアプリの根本にある。</h2>
 <p class="fade">GROWTH PLUS+ は、2025年3月に「日本でいちばん大切にしたい会社」大賞 審査員特別賞を受賞したメディアブレインが開発しています。山梨から、地方の中小企業を元気に。人を大切にする経営を、日本中の営業組織へ。</p>
 </div>
 </section>
 
 <section class="sec" id="faq"><div class="in">
-<div class="hd2 fade"><p class="en">Questions</p><span>よくあるご質問</span></div>
+<div class="hd2 fade"><p class="en scr">Questions</p><span>よくあるご質問</span></div>
 <div class="fq fade">
 <details><summary>導入までどのくらいかかりますか？</summary><p>最短2週間で運用を開始できます。目標（KGI・KPI・KAI）の初期設定は弊社が伴走しますので、専任担当者は不要です。</p></details>
 <details><summary>既存のSFA／CRMとは何が違いますか？</summary><p>SFA／CRMが「数値の管理」を目的とするのに対し、GROWTH PLUS+ は「行動習慣の形成と人の成長」が目的です。既存ツールとの併用も可能です。</p></details>
@@ -392,7 +487,7 @@ a{color:inherit}
 <section class="end">
 <div>
 <p class="en fade">Tomorrow is another day.</p>
-<h2 class="fade">あなたの会社の、<br>明日の一日から。</h2>
+<h2 class="chars">あなたの会社の、<br>明日の一日から。</h2>
 <p class="fade">まずは資料と無料デモで、GROWTH PLUS+ を体験してください。<br>導入から最短2週間で運用を開始できます。<br>「組織診断」結果報告書と改善提案1点を、無償で48時間以内にお届けします。</p>
 <div class="cta fade"><a class="btn r" href="../../contact.html?kind=trial&amp;topic=sales">資料をダウンロード（無料）</a><a class="btn" href="../../contact.html?kind=trial&amp;topic=sales">無料デモを申し込む</a></div>
 <a class="alt fade" href="../growth/index.html">詳しい機能紹介のページはこちら →</a>
@@ -400,6 +495,8 @@ a{color:inherit}
 </section>
 
 </main>
+<a class="modesw" href="../growth/index.html" data-go><span class="dot"></span><span><small>STANDARD MODE</small>通常ページで見る</span></a>
+<div class="wipe" id="wipe" aria-hidden="true"></div>
 
 <footer class="ft">
 <span>GROWTH PLUS+ ― 社員の幸せと営業成果を両立させる成長支援アプリケーション</span>
@@ -418,7 +515,7 @@ a{color:inherit}
   else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'});obs.forEach(function(e){io.observe(e)})}
   // 物語：背景・時刻・進捗
   var ms=document.querySelectorAll('.stage .m'),dots=document.querySelectorAll('.prog i'),clk=document.getElementById('clk'),clks=document.getElementById('clks');
-  if('IntersectionObserver' in window){var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var i=e.target.getAttribute('data-i');ms.forEach(function(m){var on=m.getAttribute('data-i')===i;m.classList.toggle('on',on);var v=m.querySelector('video');if(v){if(on){v.play().catch(function(){})}else{v.pause()}}});dots.forEach(function(d,k){d.classList.toggle('on',String(k)===i)});clk.textContent=e.target.getAttribute('data-t');clks.textContent=e.target.getAttribute('data-s')})},{rootMargin:'-45% 0px -45% 0px'});document.querySelectorAll('.ch').forEach(function(c){co.observe(c)})}
+  if('IntersectionObserver' in window){var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var i=e.target.getAttribute('data-i');ms.forEach(function(m){var on=m.getAttribute('data-i')===i&&m.getAttribute('data-side')===document.body.getAttribute('data-side');m.classList.toggle('on',on);var v=m.querySelector('video');if(v){if(on){v.play().catch(function(){})}else{v.pause()}}});dots.forEach(function(d,k){d.classList.toggle('on',String(k)===i)});if(window.pdClock){window.pdClock(e.target.getAttribute('data-t'),e.target.getAttribute('data-s'))}})},{rootMargin:'-45% 0px -45% 0px'});document.querySelectorAll('.ch').forEach(function(c){co.observe(c)})}
   // 物語の外の動画は、画面に入っている間だけ再生
   var fvs=[].slice.call(document.querySelectorAll('video')).filter(function(v){return !v.closest('.stage')});
   function vids(){fvs.forEach(function(v){var r=v.parentNode.getBoundingClientRect(),inv=r.bottom>0&&r.top<window.innerHeight;if(inv&&!rm){if(v.paused)v.play().catch(function(){})}else if(!v.paused){v.pause()}})}
@@ -437,6 +534,49 @@ a{color:inherit}
   // カーソル
   var cur=document.getElementById('cur');
   if(cur&&window.matchMedia('(hover:hover)').matches&&!rm){var x=-100,y=-100,cx=-100,cy=-100;addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY});(function lp(){cx+=(x-cx)*.18;cy+=(y-cy)*.18;cur.style.transform='translate('+cx+'px,'+cy+'px)';requestAnimationFrame(lp)})();document.querySelectorAll('a,summary,button').forEach(function(a){a.addEventListener('mouseenter',function(){cur.classList.add('big')});a.addEventListener('mouseleave',function(){cur.classList.remove('big')})})}else if(cur){cur.remove()}
+})();
+</script>
+<script>
+(function(){
+  var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches,body=document.body;
+  var IO='IntersectionObserver' in window;
+  function watch(els,fn,opt){if(!IO||rm){els.forEach(function(e){fn(e)});return}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){o.unobserve(e.target);fn(e.target)}})},opt||{rootMargin:'0px 0px -12% 0px'});els.forEach(function(e){o.observe(e)})}
+  // 本文を一行ずつ
+  var ls=[].slice.call(document.querySelectorAll('.lines'));
+  ls.forEach(function(p){p.innerHTML=p.innerHTML.split('<br>').map(function(t,i){return '<span class="ln"><span style="--i:'+i+'">'+t+'</span></span>'}).join('')});
+  watch(ls,function(e){e.classList.add('on')});
+  // AIの声かけをタイプ表示
+  var ts=[].slice.call(document.querySelectorAll('.type'));
+  ts.forEach(function(p){var sm=p.querySelector('small'),txt=p.textContent.replace(sm.textContent,'');p.dataset.full=txt;p.innerHTML='';p.appendChild(sm);var sp=document.createElement('span');sp.className='tx';p.appendChild(sp);if(rm)sp.textContent=txt});
+  if(!rm)watch(ts,function(p){var sp=p.querySelector('.tx'),full=p.dataset.full,i=0;(function step(){sp.textContent=full.slice(0,++i);if(i<full.length)setTimeout(step,45)})()},{rootMargin:'0px 0px -30% 0px'});
+  // 英字見出しのスクランブル
+  var G='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+';
+  function scramble(el){var f=el.dataset.t||(el.dataset.t=el.textContent),n=0,max=f.length*3;(function st(){el.textContent=f.split('').map(function(c,k){return k<n/3||c===' '?c:G[Math.floor(Math.random()*G.length)]}).join('');if(++n<=max)requestAnimationFrame(st);else el.textContent=f})()}
+  var scs=[].slice.call(document.querySelectorAll('.scr'));
+  if(!rm){watch(scs,scramble);scs.forEach(function(e){e.parentNode.addEventListener('mouseenter',function(){scramble(e)})});document.querySelectorAll('.hd nav a').forEach(function(a){a.addEventListener('mouseenter',function(){scramble(a)})})}
+  // 時計：数字が転がる
+  var clock=document.querySelector('.clock'),clk=document.getElementById('clk'),clks=document.getElementById('clks');
+  window.pdClock=function(t,l){if(clk.textContent===t&&clks.textContent===l)return;clk.innerHTML=t.split('').map(function(c,i){return '<span style="animation-delay:'+(i*60)+'ms">'+c+'</span>'}).join('');clks.textContent=l;clock.classList.remove('tick');void clock.offsetWidth;clock.classList.add('tick')};
+  // 流れる帯：スクロールの速さで傾く
+  var mqs=document.querySelectorAll('.mq'),ly=window.scrollY,sk=0;
+  if(!rm){mqs.forEach(function(m){m.classList.add('sk')});(function lp(){var y=window.scrollY,v=y-ly;ly=y;sk+=(Math.max(-12,Math.min(12,v*.4))-sk)*.1;mqs.forEach(function(m){m.style.setProperty('--sk',sk.toFixed(2)+'deg')});requestAnimationFrame(lp)})()}
+  // 視点の切り替え（SALESPERSON SIGHT / MANAGEMENT SIGHT）
+  var ms=document.querySelectorAll('.stage .m'),dots=document.querySelectorAll('.prog i');
+  function setSide(side,jump){body.setAttribute('data-side',side);
+    document.querySelectorAll('button[data-side]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-side')===side))});
+    var chs=document.querySelector('.chs[data-side='+side+']');chs.classList.remove('swap');void chs.offsetWidth;chs.classList.add('swap');
+    ms.forEach(function(m){var on=m.getAttribute('data-side')===side&&m.getAttribute('data-i')==='0';m.classList.toggle('on',on);var v=m.querySelector('video');if(v){if(on){v.play().catch(function(){})}else{v.pause()}}});
+    dots.forEach(function(d,k){d.classList.toggle('on',k===0)});
+    var first=chs.querySelector('.ch');window.pdClock(first.getAttribute('data-t'),first.getAttribute('data-s'));
+    chs.querySelectorAll('.lines,.chars,.fade').forEach(function(e){e.classList.add('on')});
+    try{history.replaceState(null,'',side==='manager'?'?sight=management#days':location.pathname+'#days')}catch(e){}
+    if(jump){document.getElementById('days').scrollIntoView({behavior:rm?'auto':'smooth'})}}
+  document.querySelectorAll('button[data-side]').forEach(function(b){b.addEventListener('click',function(){setSide(b.getAttribute('data-side'),!!b.closest('.pk'))})});
+  if(/sight=management/.test(location.search))setSide('manager',false);
+  // モード切替：幕を下ろしてから移動
+  var wipe=document.getElementById('wipe');
+  document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(e){if(rm||e.metaKey||e.ctrlKey)return;e.preventDefault();wipe.classList.add('on');setTimeout(function(){location.href=a.href},650)})});
+  addEventListener('pageshow',function(){wipe.classList.remove('on')});
 })();
 </script>
 </body>
