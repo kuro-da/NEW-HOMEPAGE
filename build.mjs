@@ -24,7 +24,7 @@ const NAV = [
   ['vision.html', 'ビジョン', [['vision.html#philosophy', '経営理念'], ['vision.html#kokoroe', 'メディアブレインの心得'], ['vision.html#brand', 'ブランドビジョン'], ['company.html', '会社概要'], ['jindo.html', '人道（代表のブログ）']]],
   ['business.html', '事業案内', [['business-bp.html', 'ビジネスパートナー（OA卸）'], ['business-am.html', 'エリアマーケティング（直販）'], ['business-it.html', 'デジタルソリューション（ICT）'], ['business-food.html', '飲食事業部'], ['partner.html', 'ご販売店様へ（お取引のご案内）']]],
   ['group.html', 'MBグループ', [['group.html#mediabrain', 'メディアブレイン'], ['group.html#sanshido', '山紫堂'], ['group.html#medicos', 'メディコス'], ['group.html#okuda', '奥田商会'], ['group.html#oakfield', 'オークフィールド'], ['group.html#taskraiz', 'タスクライズ'], ['group.html#agriyell', 'メディアブレインアグリエール'], ['group.html#senyo', 'センヨフーズ'], ['group.html#academy', 'メディアブレインユナイテッドアカデミー']]],
-  ['service.html', 'サービス', [['sites/concierge/index.html', 'MBコンシェル（HP・Web制作）'], ['sites/kintone/index.html', 'kintone 導入支援'], ['sites/pcs/index.html', 'COMMUNIA（人財育成）'], ['sites/growth-lab/index.html', 'Growth Lab（お店のデジタル支援）'], ['solutions.html', '課題から探す（課題解決）'], ['products.html', '取扱商品一覧'], ['branding.html', 'ブランディング（インナー・アウター）'], ['newsletter-service.html', '社内報制作'], ['consulting.html', '代表によるコンサルティング'], ['service.html#k-sales', 'GROWTH PLUS+（営業にAIを）'], ['service.html#k-energy', '節電・アイグリーズ'], ['web.html', '売れるHP（ホームページ制作）'], ['service.html#k-people', 'カスハラ対策'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-ict', 'ICT・セキュリティ'], ['service.html#k-place', '場づくり']]],
+  ['service.html', 'サービス', [['sites/concierge/index.html', 'MBコンシェル（HP・Web制作）'], ['sites/kintone/index.html', 'kintone 導入支援'], ['sites/pcs/index.html', 'COMMUNIA（人財育成）'], ['sites/growth-lab/index.html', 'Growth Lab（お店のデジタル支援）'], ['solutions.html', '課題から探す（課題解決）'], ['products.html', '取扱商品一覧'], ['branding.html', 'ブランディング（インナー・アウター）'], ['newsletter-service.html', '社内報制作'], ['consulting.html', '代表によるコンサルティング'], ['sites/growth/index.html', 'GROWTH PLUS+（営業にAIを）'], ['service.html#k-energy', '節電・アイグリーズ'], ['web.html', '売れるHP（ホームページ制作）'], ['service.html#k-people', 'カスハラ対策'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-ict', 'ICT・セキュリティ'], ['service.html#k-place', '場づくり']]],
   ['works.html', '導入実績', []],
   ['news.html', 'お知らせ', [['news.html', 'お知らせ'], ['story/index.html', 'MB STORY（社内報）'], ['blog.html', 'ブログ']]],
   ['jindo.html', '人道', []],
@@ -465,14 +465,14 @@ ${todoBox(b.todo)}
 // ---------- Service: sell the "koto" (outcome), products are the means ----------
 // Source of the hook products: internal talk books (GROWTH PLUS+ / AIテレアポ / アイグリーズ / 売れるHP / カスハラ対策).
 
-const GROWTH_URL = 'https://www.media-b.com/growth/';
+const GROWTH_URL = 'sites/growth/index.html'; // GROWTH PLUS+ 専用サイト（本番の media-b.com/growth/ をこのHP内に移したもの）
 const gpBlock = `<div class="gp rv" id="growth-plus">
 <div class="gp-top"><div class="gp-tx">
-<span class="gp-pill">「日本でいちばん大切にしたい会社」がつくった。</span>
+<span class="gp-pill">「日本でいちばん大切にしたい会社」大賞 審査員特別賞 受賞企業がつくった。</span>
 <h3>営業にAIを実装する仕組みで<br>企業の成長発展と社員の<em>しあわせ</em>が<br>両立する社会を実現する</h3>
 <p class="gp-en">GROW PEOPLE. GROW BUSINESS.</p>
-<p class="gp-lead">社員の幸せと営業成果を両立させる『成長支援アプリケーション』。<span class="gp-tag">GROWTH PLUS+</span> は、数字を管理するのではなく、一人ひとりの<b>成長を支える</b>アプリです。</p>
-<div class="gp-cta"><a class="gb1" href="https://www.media-b.com/growth/" target="_blank" rel="noopener">資料をダウンロード（無料）</a><a class="gb2" href="https://www.media-b.com/growth/" target="_blank" rel="noopener">無料デモを申し込む</a></div></div>
+<p class="gp-lead">社員の幸せと営業成果を両立させる『成長支援アプリケーション』。<span class="gp-tag">GROWTH PLUS+</span> は、数字を管理するのではなく、一人ひとりの<b>成長を支える</b>アプリです。<br>面倒な管理は仕組みで半自動化。空いた時間で、マネージャーは人を育て、社員は自ら成長する。</p>
+<div class="gp-cta"><a class="gb1" href="contact.html?kind=trial&amp;topic=sales">資料をダウンロード（無料）</a><a class="gb2" href="contact.html?kind=trial&amp;topic=sales">無料デモを申し込む</a></div></div>
 <div class="gp-ph"><img src="${A('gp-photo-hero.png')}" alt="手でハートを作り微笑む社員" loading="lazy"></div></div>
 <div class="gp-lg"><img src="${A('gp-logo-horizontal.png')}" alt="GROWTH PLUS+ AI MANAGEMENT PARTNER" loading="lazy"></div>
 <div class="gp-3">
@@ -484,7 +484,7 @@ const gpBlock = `<div class="gp rv" id="growth-plus">
 <figure><img src="${A('gp-screen-1on1.png')}" alt="GROWTH PLUS+ 1on1記録" loading="lazy"><figcaption><i>1on1 SUPPORT</i>AIが下書きする、納得できる1on1。</figcaption></figure></div>
 <p class="gp-note">SFA／CRMが「数値の管理」を目的とするのに対し、GROWTH PLUS+ は「行動習慣の形成と人の成長」が目的。ランキングや監視ではなく、「詰める」ためではなく「育てる」ために使います。</p>
 <div class="gp-r"><div><b>2.7倍</b><span>個人の案件創出額（先月比）</span></div><div><b>0→80%</b><span>1on1実施率</span></div><small>導入現場の声より。効果は組織・運用により異なります。</small></div>
-<div class="gp-cta"><a class="gb1" href="https://www.media-b.com/growth/" target="_blank" rel="noopener">GROWTH PLUS+ の詳細ページへ →</a><span>最短2週間で運用開始。目標の初期設定は弊社が伴走します。</span></div>
+<div class="gp-cta"><a class="gb1" href="${GROWTH_URL}">GROWTH PLUS+ 専用サイトへ →</a><span>最短2週間で運用開始。目標の初期設定は弊社が伴走します。</span></div>
 </div>`;
 const kotos = [
   { n: '01', id: 'sales', en: 'SALES GROWTH', short: '営業が育たない', koto: '営業が育ち、<br>売上が伸びる会社をつくる。',
@@ -492,7 +492,7 @@ const kotos = [
     trend: ['人手不足と、AIの「入れただけ」問題', '人手不足が続くなか、営業や事務に生成AIを取り入れる会社が増えています。一方で中小企業では「導入したが使われない」「使い方が人によって違う」という声も多く聞かれます。ツールを入れるだけでは成果は出ません。毎日の行動に組み込む仕組みが必要です。'], 
     how: '「GROWTH PLUS+」は、数字を管理するのではなく、一人ひとりの成長を支える営業の成長支援アプリケーション。AIが個性に合わせて声をかけ、朝・昼・夜の短いサイクルで行動を習慣に変えます。さらに「AIテレアポ」が一次架電を24時間代行し、見込みのある相手だけを人につなぎます。入口（商談数）と出口（受注率）を、まとめて整えます。',
     formula: ['売上', '商談数', '受注率', '単価'], proof: 'AIテレアポは、メディアブレイン自身が日々のアポ獲得に使っているツールです。',
-    first: '「組織診断」結果報告書＋改善提案1点を、無償で48時間以内にお届け', tags: ['GROWTH PLUS+', 'AIテレアポ'], img: 'p-two.webp', feature: true },
+    first: '「組織診断」結果報告書＋改善提案1点を、無償で48時間以内にお届け', tags: ['GROWTH PLUS+', 'AIテレアポ'], img: 'p-two.webp', feature: true, site: GROWTH_URL, page: [GROWTH_URL, 'GROWTH PLUS+ 専用サイトを見る'] },
   { n: '02', id: 'energy', en: 'COST DOWN', short: '電気代がかさむ', koto: '一番大きな固定費、<br>電気代を止めずに減らす。',
     pain: ['電気代が年々重くなっている', '空調は止められない。我慢もさせたくない', '大がかりな工事は避けたい', '節電を呼びかけても、現場の我慢に頼るだけで続かない', '基本料金がなぜ高いのか、説明できる人がいない'],
     trend: ['電気料金は、高い水準が続いています', '燃料価格や為替、再エネ賦課金の影響で、電気料金は高い水準が続いています。国の負担軽減策も期間限定のため、終わるたびに請求額は上がります。料金単価は自社では決められません。確実に効くのは、自社で変えられる「使い方」、とくに一番電気を使う空調の制御です。'], 
@@ -547,7 +547,7 @@ page('service.html', 'サービス一覧｜営業支援AI・節電・HP・OA・I
 <p class="rv" style="margin-top:20px"><a class="btn line" href="solutions.html">もっと詳しく、課題から探す（${solutions.length}の課題）→</a> <a class="btn line" href="products.html">商品一覧へ →</a></p></div></section>
 
 ${kotos.map((k, i) => `<section class="kz${i % 2 ? ' soft' : ''}" id="k-${k.id}"><div class="wrap kz-g">
-<div class="kz-n rv"><b>${k.n}</b><span>${k.en}</span></div>
+${k.site ? `<a class="kz-n rv" href="${k.site}" aria-label="${k.n} ${k.en}（専用サイトを見る）"><b>${k.n}</b><span>${k.en}</span><em>専用サイト →</em></a>` : `<div class="kz-n rv"><b>${k.n}</b><span>${k.en}</span></div>`}
 <div class="kz-b">
 <h2 class="rv">${k.koto}</h2>
 <div class="kz-c">
@@ -1099,7 +1099,7 @@ page('index.html', '山梨のOA機器・ICT総合商社（甲府市）', '山梨
 <div class="h1-b"><a class="btn white" href="contact.html">お問い合わせ</a><a class="btn line-w" href="recruit.html">採用情報</a></div></div>
 <div class="h1-mid" aria-hidden="true"><b>オルタナティブカンパニー</b><img src="${A('logo.png')}" alt="" width="320" height="55"></div></div>
 <script>(()=>{const h=document.querySelector('.hero1');if(!h||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let p=0;try{p=sessionStorage.getItem('mb-splash')}catch(e){}const d=document.getElementById('splash')&&!p?2700:150;h.classList.add('pre');h.dataset.hold=d+11200;setTimeout(()=>h.classList.add('play'),d);addEventListener('pageshow',e=>{if(e.persisted){h.classList.remove('play');void h.offsetWidth;h.classList.add('play')}})})()</script>
-<a class="slide gp-s" href="service.html#k-sales" data-label="GROWTH PLUS+ ― 営業にAIを実装する仕組みで、企業の成長発展と社員のしあわせが両立する社会を実現する"><div class="wrap gp-in"><div class="gp-in-t"><img class="gl" src="${A('gp-logo-horizontal.png')}" alt="GROWTH PLUS+ AI MANAGEMENT PARTNER"><span class="gp-pill">「日本でいちばん大切にしたい会社」がつくった。</span><b class="t">営業にAIを実装する仕組みで<br>企業の成長発展と社員の<em>しあわせ</em>が<br>両立する社会を実現する</b><span class="en">GROW PEOPLE. GROW BUSINESS.</span><span class="go">サービスの詳細はこちら →</span></div><img class="ph" src="${A('gp-photo-hero.png')}" alt=""></div></a>
+<a class="slide gp-s" href="service.html#k-sales" data-label="GROWTH PLUS+ ― 営業にAIを実装する仕組みで、企業の成長発展と社員のしあわせが両立する社会を実現する"><div class="wrap gp-in"><div class="gp-in-t"><img class="gl" src="${A('gp-logo-horizontal.png')}" alt="GROWTH PLUS+ AI MANAGEMENT PARTNER"><span class="gp-pill">「日本でいちばん大切にしたい会社」大賞 審査員特別賞 受賞企業がつくった。</span><b class="t">営業にAIを実装する仕組みで<br>企業の成長発展と社員の<em>しあわせ</em>が<br>両立する社会を実現する</b><span class="en">GROW PEOPLE. GROW BUSINESS.</span><span class="go">サービスの詳細はこちら →</span></div><img class="ph" src="${A('gp-photo-hero.png')}" alt=""></div></a>
 <a class="slide bk-s" href="book.html" data-label="『「人生」も「会社」も一度ぜんぶ失ったからズバ抜けて働きがいのある職場を作ってみた』絶賛発売中"><div class="bk-l"><small>ダイヤモンド社刊　著：黒田 啓彰（メディアブレイン代表）</small><b>「人生」も「会社」も<br>一度ぜんぶ失ったから<br><span>ズバ抜けて</span>働きがいのある<br>職場を作ってみた</b><p>信頼度マイナス200%からのリスタート。<br>どん底を経験したからこそ語れる、本物の職場改革。</p></div><div class="bk-r"><em>絶賛発売中！</em><img src="${A('book-cover.webp')}" alt="書籍の表紙" width="640" height="925"><span class="go">詳細はこちら →</span></div></a>
 <a class="slide dark" href="company.html" data-label="仲間と共に、同じ方向へ。">${ofi(4, 'オフィスで笑顔で話す社員', '50% 40%', '100vw', false)}<div class="cap"><span>OUR TEAM</span><b>仲間と共に、同じ方向へ。</b></div></a>
 </div></div>

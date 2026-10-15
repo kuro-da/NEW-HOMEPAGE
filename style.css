@@ -290,6 +290,7 @@ nav>ul>li:first-child>a::before{content:"";display:inline-block;width:7px;height
 .kz-n{position:sticky;top:calc(var(--hd) + 24px)}
 .kz-n b{display:block;font-family:var(--en);font-weight:500;font-size:clamp(64px,9vw,120px);line-height:.9;letter-spacing:-.05em;color:var(--red)}
 .kz-n span{display:block;margin-top:10px;font-family:var(--en);font-size:10px;font-weight:700;letter-spacing:.24em;color:var(--mute)}
+a.kz-n{text-decoration:none;color:inherit}a.kz-n em{display:inline-block;margin-top:10px;font-style:normal;font-size:12px;font-weight:700;color:var(--red);border-bottom:1px solid currentColor}a.kz-n:hover b{opacity:.8}
 .kz-b>*+*{margin-top:32px}
 .kz h2{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(26px,3.8vw,52px);line-height:1.4;letter-spacing:.01em}
 .kz h4{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--red);margin-bottom:12px}
