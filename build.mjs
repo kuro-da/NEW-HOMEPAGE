@@ -273,7 +273,7 @@ page('vision.html', 'ビジョン｜経営理念・心得・ブランドビジ�
 <div class="ob-r">
 <h2 class="ob-t rv">しあわせの好循環<br>スパイラルの構築</h2>
 <div class="pv-g">
-<div class="pv-i rv"><img src="${A('p-riren-1200.jpg')}" alt="経営理念：しあわせの好循環スパイラル。01 社員とその家族のしあわせの追求、02 お客様のしあわせの追求、03 持続可能な地域社会の実現、04 事業の永続性と発展性" loading="lazy"></div>
+<div class="pv-i rv"><img src="${A('p-riren-red-1200.jpg')}" alt="経営理念：しあわせの好循環スパイラル。01 社員とその家族のしあわせの追求、02 お客様のしあわせの追求、03 持続可能な地域社会の実現、04 事業の永続性と発展性" loading="lazy"></div>
 <div class="pv-p">
 <p class="phr rv">しあわせの好循環スパイラルとは、私たちが働く【なぜ？】が凝縮されています。私たちが定義する企業における社員のしあわせの土台は、<b>【社員一人一人が志をもち、その志事に情熱を燃やし、人生を輝かせること】</b>です。そのような企業を作っていく覚悟を持ち、そこから様々なしあわせが派生していくと考えております。</p>
 <p class="phr rv">しかしながら、私【個人】と、私たち【企業】がより良くなっていくためには、私たちを取り巻く方々・お客様・環境・地域など（ステークホルダー）も共に良くなっていくことが必要不可欠です。何故なら私たちはそれらステークホルダーと繋がり存在しているからです。時代の大転換期において、これから求められる企業の意義は、目に見えない多くの価値をリソースとして社会貢献・社会の課題を解決することにあると考えます。</p>
@@ -823,7 +823,7 @@ const careerSec = `<section class="cr-hero" id="career"><div class="cr-bg">${ofi
 <p class="rv" style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px 24px;font-size:13.5px;font-weight:700"><a class="cr-ln" href="book.html">著書を見る →</a><a class="cr-ln" href="jindo.html">人道を読む →</a><a class="cr-ln" href="vision.html">経営理念・心得を見る →</a></p></div></div>
 <div class="cr-qs">
 ${crQ('社員一人一人が志をもち、その志事に情熱を燃やし、人生を輝かせること', '経営理念「しあわせの好循環スパイラルの構築」', 'vision.html#philosophy')}
-${crQ('行政に期待する前に、自分たちが、この街の当事者になる。', 'ENTREPRENEURSHIP 1000', 'e1000.html')}
+${crQ('誰かに期待する前に、自分たちが、この街の当事者になる。', 'ENTREPRENEURSHIP 1000', 'e1000.html')}
 ${crQ('大きなことをなすには、自分がもっと高いところに到達し、実践しなければなりません。そして、その高みに多くの人を連れていきたい。', '人道「人のためにやるほうが、人は力を出せる」', 'jindo/hito-no-tame.html')}
 ${crQ('最大限の努力をして、あとは天命を待つ', '人道「我の力にあらず」', 'jindo/ware-no-chikara-ni-arazu.html')}
 </div></div></section>
@@ -1039,7 +1039,7 @@ ${ln('「この街をこうしたい」「こんな未来を残したい」そ�
 
 <section class="ch ph grp" style="--bg:url(assets/office-2026/office-11-1600.webp);--bg-sp:url(assets/office-2026/office-11-800.webp)"><div class="wrap">
 <div class="no rv">02 ／ 当事者</div>
-<h2 class="rv">行政に期待する前に、<br>自分たちが、<em>この街の当事者</em>になる。</h2>
+<h2 class="rv">誰かに期待する前に、<br>自分たちが、<em>この街の当事者</em>になる。</h2>
 <p class="rv">それが、私たちの考えるまちづくりだ。私たちは、行政に不平不満を言う側には立たない。「誰かがやるだろう」ではなく、自分たちが、この街の当事者になる。</p></div></section>
 
 <section class="ch ph" style="--bg:url(assets/c-medicos.jpg)"><div class="wrap">
