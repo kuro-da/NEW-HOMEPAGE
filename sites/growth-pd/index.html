@@ -61,8 +61,6 @@ a{color:inherit}
 /* book */
 .book{position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;z-index:0}
-.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.8s ease,transform 8s ease;filter:brightness(.42) saturate(.8)}
-.stage img.on{opacity:1;transform:scale(1)}
 .chs{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh}
 .ch{min-height:100vh;padding:28vh 20px 20vh;display:flex;flex-direction:column;align-items:flex-start}
 .ch .box{width:min(560px,100%);margin-left:max(6vw,0px)}
@@ -133,7 +131,7 @@ a{color:inherit}
 
 /* roots */
 .rt{position:relative;min-height:80vh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:120px 20px}
-.rt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.35) grayscale(.3)}
+.rt img{position:absolute;left:0;width:100%;object-fit:cover;filter:brightness(.35) grayscale(.3)}
 .rt .c{position:relative;max-width:680px}
 .rt small{font-family:var(--sans);font-size:12px;letter-spacing:.2em;color:var(--mute)}
 .rt h2{font-weight:400;font-size:clamp(22px,3vw,32px);line-height:2;margin:24px 0}
@@ -162,9 +160,64 @@ a{color:inherit}
 
 .ft{border-top:1px solid var(--line);padding:32px 24px;font-family:var(--sans);font-size:12px;color:var(--mute);display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 .ft a{text-decoration:none}.ft a:hover{color:var(--wh)}
+
+/* ===== motion (v2) ===== */
+.grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
+.bar{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:left;transform:scaleX(0);background:var(--red);z-index:70}
+.chars .c{display:inline-block;opacity:0;transform:translateY(.6em);filter:blur(6px);transition:opacity 1s ease,transform 1s ease,filter 1s ease;transition-delay:calc(var(--i) * 45ms)}
+.chars.on .c{opacity:1;transform:none;filter:none}
+.fade{filter:blur(4px)}.fade.on{filter:none}
+.tt .media,.rt .media{position:absolute;inset:0;overflow:hidden}
+.tt .media>*{animation:kb 24s ease-in-out infinite alternate}
+.tt .media>img,.tt .media>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.35) brightness(.55)}
+@keyframes kb{0%{transform:scale(1.02) translate(0,0)}100%{transform:scale(1.16) translate(-2%,-3%)}}
+.tt h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom}
+.tt h1 .w>span{display:inline-block;transform:translateY(105%);transition:transform 1.4s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i) * 90ms)}
+.tt h1.on .w>span{transform:none}
+.tt .line{display:block;width:0;height:1px;background:var(--red);margin:28px auto 0;transition:width 2s ease .6s}
+.tt .line.on{width:120px}
+.stage .m{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease}
+.stage .m.on{opacity:1}
+.stage .m>img,.stage .m>video{width:100%;height:100%;object-fit:cover;filter:brightness(.4) saturate(.8);animation:kb2 18s ease-in-out infinite alternate}
+.stage .m:nth-child(even)>*{animation-name:kb3}
+@keyframes kb2{0%{transform:scale(1.05) translate(1%,0)}100%{transform:scale(1.18) translate(-2%,-2%)}}
+@keyframes kb3{0%{transform:scale(1.18) translate(-2%,1%)}100%{transform:scale(1.05) translate(1%,-1%)}}
+.stage::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.6) 100%)}
+.clock{position:absolute;left:max(6vw,20px);bottom:9vh;z-index:2;font-family:var(--en);line-height:1;color:rgba(242,239,233,.9)}
+.clock b{display:block;font-weight:400;font-size:clamp(56px,10vw,140px);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.clock small{display:block;font-style:italic;font-size:16px;color:var(--mute);margin-top:10px;letter-spacing:.1em}
+.prog{position:absolute;right:max(3vw,14px);top:50%;transform:translateY(-50%);z-index:2;display:grid;gap:14px}
+.prog i{display:block;width:6px;height:6px;border-radius:50%;background:rgba(242,239,233,.3);transition:background .6s,transform .6s}
+.prog i.on{background:var(--red);transform:scale(1.6)}
+@media (max-width:760px){.clock{bottom:auto;top:84px}.clock b{font-size:56px}.ch{padding-top:40vh}}
+.mq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;white-space:nowrap}
+.mq div{display:inline-block;animation:mq 40s linear infinite;font-family:var(--en);font-style:italic;font-size:clamp(28px,4vw,56px);color:rgba(242,239,233,.22)}
+.mq div span{margin:0 .6em}.mq div em{color:var(--red);font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+.lit .w2{color:rgba(242,239,233,.16);transition:color .5s}
+.lit .w2.on{color:var(--wh)}
+.lit em .w2.on{color:var(--red)}
+.reveal{clip-path:inset(100% 0 0 0);transition:clip-path 1.6s cubic-bezier(.7,0,.2,1)}
+.reveal.on{clip-path:inset(0 0 0 0)}
+.pp article:nth-child(2) .reveal{transition-delay:.2s}.pp article:nth-child(3) .reveal{transition-delay:.4s}
+.par{will-change:transform}
+.hd2 .en{position:relative}
+.hd2 .en::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:0;background:var(--red);transition:width 1.4s ease .3s}
+.hd2.on .en::after{width:100%}
+.count{font-variant-numeric:tabular-nums}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::before{content:"";position:absolute;inset:0;background:var(--wh);transform:scaleX(0);transform-origin:right;transition:transform .6s cubic-bezier(.7,0,.2,1);z-index:-1}
+.btn:hover{background:transparent}.btn:hover::before{transform:scaleX(1);transform-origin:left}
+.btn.r:hover{background:var(--red)}
+.cur{position:fixed;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;border:1px solid rgba(242,239,233,.6);border-radius:50%;pointer-events:none;z-index:80;transition:width .3s,height .3s,margin .3s,background .3s;mix-blend-mode:difference}
+.cur.big{width:80px;height:80px;margin:-40px 0 0 -40px;background:rgba(255,255,255,.9)}
+@media (hover:none){.cur{display:none}}
+@media (prefers-reduced-motion:reduce){.grain,.mq div,.tt .media>*,.stage .m>*{animation:none}.chars .c,.tt h1 .w>span{opacity:1;transform:none;filter:none;transition:none}.reveal{clip-path:none}.lit .w2{color:var(--wh)}}
 </style>
 </head>
 <body>
+<div class="grain" aria-hidden="true"></div><div class="bar" id="bar" aria-hidden="true"></div><div class="cur" id="cur" aria-hidden="true"></div>
 
 <header class="hd">
 <a class="lg" href="#top"><b>GROWTH PLUS+</b></a>
@@ -177,57 +230,60 @@ a{color:inherit}
 
 <section class="op">
 <div>
-<p class="fade">朝、今日やることを決める。<br>昼、少しだけ立ち止まる。<br>夜、できたことを数える。</p>
-<p class="fade">特別なことは、何もしていない。<br>けれど、昨日と同じ一日は<br>一度もなかった。</p>
+<p class="chars">朝、今日やることを決める。<br>昼、少しだけ立ち止まる。<br>夜、できたことを数える。</p>
+<p class="chars">特別なことは、何もしていない。<br>けれど、昨日と同じ一日は<br>一度もなかった。</p>
 <p class="sub fade">SCROLL<span class="scroll"></span></p>
 </div>
 </section>
 
 <section class="tt">
-<img src="../../assets/stock/walk-tablet.jpg" alt="" style="object-position:50% 30%">
+<div class="media"><img src="../../assets/stock/walk-tablet.jpg" alt="" style="object-position:50% 30%"></div>
 <div class="c">
 <span class="awd fade">「日本でいちばん大切にしたい会社」大賞 審査員特別賞 受賞企業がつくった</span>
-<h1 class="fade">GROWTH<br>PLUS<i>+</i></h1>
+<h1 class="split">GROWTH<br>PLUS<i>+</i></h1>
 <p class="cp fade">小さな一日を、積み重ねる。</p>
 <p class="by fade">Grow people. Grow business.</p>
+<span class="line fade"></span>
 </div>
 </section>
 
 <section class="book" id="days" aria-label="ある営業担当の一日">
 <div class="stage" aria-hidden="true">
-<img src="../../assets/stock/headset-smile.jpg" alt="" data-i="0" class="on">
-<img src="../../assets/stock/gp-ojt-outdoor.jpg" alt="" data-i="1">
-<img src="../../assets/stock/graph-think.jpg" alt="" data-i="2">
-<img src="../../assets/stock/gp-1on1.jpg" alt="" data-i="3">
-<img src="../../assets/stock/gp-deal-smile.jpg" alt="" data-i="4">
+<div class="m on" data-i="0"><img src="../../assets/stock/headset-smile.jpg" alt=""></div>
+<div class="m" data-i="1"><img src="../../assets/stock/gp-ojt-outdoor.jpg" alt=""></div>
+<div class="m" data-i="2"><img src="../../assets/stock/graph-think.jpg" alt=""></div>
+<div class="m" data-i="3"><img src="../../assets/stock/gp-1on1.jpg" alt=""></div>
+<div class="m" data-i="4"><img src="../../assets/stock/gp-deal-smile.jpg" alt=""></div>
+<div class="clock"><b id="clk">08:45</b><small id="clks">Morning</small></div>
+<div class="prog"><i class="on"></i><i></i><i></i><i></i><i></i></div>
 </div>
 <div class="chs">
-<article class="ch" data-i="0"><div class="box">
+<article class="ch" data-i="0" data-t="08:45" data-s="Morning"><div class="box">
 <p class="lb fade">Morning<b>朝の宣言</b></p>
 <h2 class="fade">今日の自分に、<br>小さな約束をする。</h2>
 <p class="fade">始業前、今日の行動目標をアプリに打ち込む。<br>電話を20件。訪問を5件。提案書を3通。</p>
 <p class="fade">誰かに言われた数字ではない。<br>今月の目標から逆算した、自分で決めた数字だ。</p>
 <p class="ai fade"><small>AI coaching</small>今朝の宣言、いいですね。製造業のお客様への訪問は、あなたの得意な形です。</p>
 </div></article>
-<article class="ch" data-i="1"><div class="box">
+<article class="ch" data-i="1" data-t="12:30" data-s="Noon"><div class="box">
 <p class="lb fade">Noon<b>昼の進捗</b></p>
 <h2 class="fade">あと、どれくらい。<br>それが分かるだけで、<br>午後は少し変わる。</h2>
 <p class="fade">移動の合間に、午前の行動をひとつ記録する。<br>かかる時間は30秒ほど。</p>
 <p class="fade">足りない分が見えれば、<br>残りの半日の動き方を、自分で選び直せる。</p>
 </div></article>
-<article class="ch" data-i="2"><div class="box">
+<article class="ch" data-i="2" data-t="19:10" data-s="Night"><div class="box">
 <p class="lb fade">Night<b>夜の振り返り</b></p>
 <h2 class="fade">詰められるためではなく、<br>明日の自分のために。</h2>
 <p class="fade">一日の終わりに、できたことと、できなかったことを並べる。</p>
 <p class="fade">積み重なった記録から、AIが行動と成果のつながりを見つけていく。<br>自分でも気づいていなかった「勝ちパターン」が、言葉になる。</p>
 </div></article>
-<article class="ch" data-i="3"><div class="box">
+<article class="ch" data-i="3" data-t="FRI" data-s="Weekly 1on1"><div class="box">
 <p class="lb fade">Weekly<b>1on1</b></p>
 <h2 class="fade">「最近どう？」から、<br>はじまる面談。</h2>
 <p class="fade">上司の手元には、直近3週間の宣言と実績、<br>そしてAIが下書きした準備メモがある。</p>
 <p class="fade">確認のための時間が減って、<br>「次にどうする？」を話す時間が増えた。</p>
 </div></article>
-<article class="ch" data-i="4"><div class="box">
+<article class="ch" data-i="4" data-t="365" data-s="Someday"><div class="box">
 <p class="lb fade">Someday<b>ある日</b></p>
 <h2 class="fade">「これで、あっているんだ」</h2>
 <p class="fade">先月より、少しだけ数字が伸びていた。<br>理由は、自分で説明できる。</p>
@@ -236,9 +292,10 @@ a{color:inherit}
 </div>
 </section>
 
+<div class="mq" aria-hidden="true"><div><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em></div></div>
 <section class="st">
 <div>
-<h2 class="fade">良いマネージャーがいる部署しか、<br>人が育たない。<br>だから、マネジメントを<br>“人の手腕”から<em>“仕組み”</em>へ。</h2>
+<h2 class="lit">良いマネージャーがいる部署しか、<br>人が育たない。<br>だから、マネジメントを<br>“人の手腕”から<em>“仕組み”</em>へ。</h2>
 <p class="fade">面倒な管理は、仕組みで半自動化。<br>空いた時間で、マネージャーは人を育て、社員は自ら成長する。</p>
 <span class="en fade">— GROWTH PLUS+</span>
 </div>
@@ -247,13 +304,13 @@ a{color:inherit}
 <section class="sec" id="people"><div class="in">
 <div class="hd2 fade"><p class="en">People</p><span>それぞれの場所で、それぞれの悩み</span></div>
 <div class="pp">
-<article class="fade"><figure><img src="../../assets/stock/headset-smile.jpg" alt="ヘッドセットで電話をする営業担当" loading="lazy" style="object-position:70% 30%"></figure>
+<article class="fade"><figure class="reveal"><img src="../../assets/stock/headset-smile.jpg" alt="ヘッドセットで電話をする営業担当" loading="lazy" style="object-position:70% 30%"></figure>
 <p class="rl">The salesperson</p><h3>頑張っているのに、<br>何を変えればいいのか分からない。</h3>
 <p>結果が出るまで、努力は誰にも見えない。GROWTH PLUS+ は、毎日の行動と成果のつながりを見える形にします。<b>自分の勝ちパターンが分かれば、迷わず動ける。</b></p></article>
-<article class="fade"><figure><img src="../../assets/stock/gp-1on1.jpg" alt="書類を見ながら部下と話し合う上司" loading="lazy" style="object-position:55% 40%"></figure>
+<article class="fade"><figure class="reveal"><img src="../../assets/stock/gp-1on1.jpg" alt="書類を見ながら部下と話し合う上司" loading="lazy" style="object-position:55% 40%"></figure>
 <p class="rl">The manager</p><h3>自分の数字で手一杯。<br>部下と向き合う時間がない。</h3>
 <p>強く言えば辞めてしまう。言わなければ数字が落ちる。進捗の確認は仕組みに任せ、AIが1on1の準備を手伝います。<b>空いた時間は、人のために。</b></p></article>
-<article class="fade"><figure><img src="../../assets/stock/gp-exec-talk.jpg" alt="オフィスで社員と話す経営者" loading="lazy" style="object-position:55% 30%"></figure>
+<article class="fade"><figure class="reveal"><img src="../../assets/stock/gp-exec-talk.jpg" alt="オフィスで社員と話す経営者" loading="lazy" style="object-position:55% 30%"></figure>
 <p class="rl">The president</p><h3>エースが辞めたら、<br>売上はどうなるのか。</h3>
 <p>想いを伝えているつもりでも、現場に届いている実感がない。目標から日々の行動までが一本の線でつながれば、<b>社長の想いと現場の一歩が、同じ方向を向く。</b></p></article>
 </div>
@@ -274,8 +331,8 @@ a{color:inherit}
 </ol>
 </div>
 <div class="scr">
-<figure class="fade"><img src="../../assets/gp-screen-dashboard.png" alt="GROWTH PLUS+ 売上ダッシュボードの画面" loading="lazy"><figcaption><i>Dashboard</i>チーム全員の進捗を、目標比で一目で。</figcaption></figure>
-<figure class="fade"><img src="../../assets/gp-screen-1on1.png" alt="GROWTH PLUS+ 1on1記録の画面" loading="lazy"><figcaption><i>1on1 support</i>AIが下書きする、納得できる1on1。</figcaption></figure>
+<figure class="fade par"><img src="../../assets/gp-screen-dashboard.png" alt="GROWTH PLUS+ 売上ダッシュボードの画面" loading="lazy"><figcaption><i>Dashboard</i>チーム全員の進捗を、目標比で一目で。</figcaption></figure>
+<figure class="fade par"><img src="../../assets/gp-screen-1on1.png" alt="GROWTH PLUS+ 1on1記録の画面" loading="lazy"><figcaption><i>1on1 support</i>AIが下書きする、納得できる1on1。</figcaption></figure>
 </div>
 </div></section>
 
@@ -285,7 +342,7 @@ a{color:inherit}
 <div class="vq fade">
 <div class="who"><b>Y.I.</b>営業マネージャー<br>管理職5年</div>
 <div>
-<div class="nums"><div>2.7<span style="font-size:.4em">倍</span><small>個人の案件創出額（先月比）</small></div><div>0→80<span style="font-size:.4em">%</span><small>1on1実施率</small></div></div>
+<div class="nums"><div><span class="count" data-to="2.7" data-dec="1">2.7</span><span style="font-size:.4em">倍</span><small>個人の案件創出額（先月比）</small></div><div>0→<span class="count" data-to="80" data-dec="0">80</span><span style="font-size:.4em">%</span><small>1on1実施率</small></div></div>
 <blockquote>感覚や経験に頼っていたフィードバックを、共通の言葉とコーチングでそろえられました。結果だけを詰めるのではなく、『最近どう？』と雑談から入れるようになり、メンバーも身構えずに話を聞いてくれます。</blockquote>
 <div class="ba"><p><i>Before</i>メンバーとの向き合い方に決まったやり方がなく、行動量の変化に気づけず、フォローが遅れがちだった。</p><p><i>After</i>アプローチ件数の減少を前もって察知し、早めにフォローできるようになった。</p></div>
 </div>
@@ -308,8 +365,9 @@ a{color:inherit}
 <p class="vnote fade">導入現場の声より。効果は組織・運用により異なります。</p>
 </div></section>
 
+<div class="mq" aria-hidden="true"><div><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em></div></div>
 <section class="rt">
-<img src="../../assets/stock/gp-team-talk.jpg" alt="" loading="lazy">
+<div class="media"><img src="../../assets/stock/gp-team-talk.jpg" alt="" loading="lazy" class="par" data-sp="-.12" style="height:120%;top:-10%"></div>
 <div class="c">
 <small class="fade">OUR ROOTS</small>
 <h2 class="fade">「社員を大切にする」が、<br>このアプリの根本にある。</h2>
@@ -349,16 +407,33 @@ a{color:inherit}
 <script>
 (function(){
   var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var f=document.querySelectorAll('.fade');
-  if(!('IntersectionObserver' in window)||rm){f.forEach(function(e){e.classList.add('on')})}
-  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'});f.forEach(function(e){io.observe(e)})}
-  // 章ごとに背景写真を切り替える
-  var imgs=document.querySelectorAll('.stage img'),chs=document.querySelectorAll('.ch');
-  if('IntersectionObserver' in window){var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=e.target.getAttribute('data-i');imgs.forEach(function(m){m.classList.toggle('on',m.getAttribute('data-i')===i)})}})},{rootMargin:'-45% 0px -45% 0px'});chs.forEach(function(c){co.observe(c)})}
-  // 日数カウンター（物語の区間だけ 001→365）
-  var book=document.getElementById('days'),dc=document.getElementById('dayc'),dn=document.getElementById('dayn');
-  function tick(){var r=book.getBoundingClientRect(),h=window.innerHeight;var p=(h*.5-r.top)/(r.height);var show=p>0&&p<1.15;dc.classList.toggle('on',show);var d=Math.max(1,Math.min(365,Math.round(1+364*Math.min(1,Math.max(0,p)))));dn.textContent=String(d).padStart(3,'0')}
-  window.addEventListener('scroll',tick,{passive:true});tick();
+  // 一文字ずつ・単語ごとに分割
+  document.querySelectorAll('.chars').forEach(function(p){var i=0;p.innerHTML=p.innerHTML.split(/(<br>)/).map(function(t){return t==='<br>'?t:Array.from(t.trim()).map(function(c){return '<span class="c" style="--i:'+(i++)+'">'+c+'</span>'}).join('')}).join('')});
+  document.querySelectorAll('.split').forEach(function(h){var i=0;h.innerHTML=h.innerHTML.split(/(<br>|<i>\+<\/i>)/).map(function(t){if(t==='<br>')return t;if(t.indexOf('<i>')===0)return '<span class="w"><span style="--i:'+(i++)+'"><i>+</i></span></span>';return Array.from(t).map(function(c){return '<span class="w"><span style="--i:'+(i++)+'">'+c+'</span></span>'}).join('')}).join('')});
+  document.querySelectorAll('.lit').forEach(function(h){h.innerHTML=h.innerHTML.replace(/([^<>\s])(?![^<]*>)/g,'<span class="w2">$1</span>')});
+  var obs=document.querySelectorAll('.fade,.chars,.split,.reveal,.hd2');
+  if(!('IntersectionObserver' in window)||rm){obs.forEach(function(e){e.classList.add('on')})}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'});obs.forEach(function(e){io.observe(e)})}
+  // 物語：背景・時刻・進捗
+  var ms=document.querySelectorAll('.stage .m'),dots=document.querySelectorAll('.prog i'),clk=document.getElementById('clk'),clks=document.getElementById('clks');
+  if('IntersectionObserver' in window){var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var i=e.target.getAttribute('data-i');ms.forEach(function(m){var on=m.getAttribute('data-i')===i;m.classList.toggle('on',on);var v=m.querySelector('video');if(v){if(on){v.play().catch(function(){})}else{v.pause()}}});dots.forEach(function(d,k){d.classList.toggle('on',String(k)===i)});clk.textContent=e.target.getAttribute('data-t');clks.textContent=e.target.getAttribute('data-s')})},{rootMargin:'-45% 0px -45% 0px'});document.querySelectorAll('.ch').forEach(function(c){co.observe(c)})}
+  // 画面外の動画は止める
+  if('IntersectionObserver' in window){var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(v.closest('.stage'))return;if(e.isIntersecting){v.play().catch(function(){})}else{v.pause()}})});document.querySelectorAll('video').forEach(function(v){if(rm){v.removeAttribute('autoplay');v.pause()}else{vo.observe(v)}})}
+  // 数字のカウントアップ
+  var cs=document.querySelectorAll('.count');
+  if('IntersectionObserver' in window&&!rm){cs.forEach(function(c){c.textContent=(0).toFixed(+c.dataset.dec)});var ko=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;ko.unobserve(e.target);var el=e.target,to=parseFloat(el.dataset.to),dec=+el.dataset.dec,t0=null;function st(t){t0=t0||t;var p=Math.min(1,(t-t0)/1800);p=1-Math.pow(1-p,3);el.textContent=(to*p).toFixed(dec);if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)})},{threshold:.6});cs.forEach(function(c){ko.observe(c)})}
+  // スクロール連動（進捗バー・日数・灯る文字・視差）
+  var book=document.getElementById('days'),dc=document.getElementById('dayc'),dn=document.getElementById('dayn'),bar=document.getElementById('bar');
+  var lits=document.querySelectorAll('.lit'),pars=document.querySelectorAll('.par');
+  function tick(){var h=window.innerHeight,de=document.documentElement;bar.style.transform='scaleX('+(de.scrollTop/Math.max(1,de.scrollHeight-h))+')';
+    var r=book.getBoundingClientRect(),p=(h*.5-r.top)/r.height;dc.classList.toggle('on',p>0&&p<1.15);dn.textContent=String(Math.max(1,Math.min(365,Math.round(1+364*Math.min(1,Math.max(0,p)))))).padStart(3,'0');
+    if(rm){lits.forEach(function(l){l.querySelectorAll('.w2').forEach(function(w){w.classList.add('on')})});return}
+    lits.forEach(function(l){var lr=l.getBoundingClientRect(),q=(h*.85-lr.top)/(lr.height+h*.35),ws=l.querySelectorAll('.w2'),n=Math.round(ws.length*Math.max(0,Math.min(1,q)));ws.forEach(function(w,k){w.classList.toggle('on',k<n)})});
+    pars.forEach(function(el){var pr=el.getBoundingClientRect(),c=pr.top+pr.height/2-h/2,sp=parseFloat(el.dataset.sp||'-.06');el.style.transform='translateY('+(c*sp)+'px)'})}
+  var tk=false;window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){tick();tk=false})}},{passive:true});window.addEventListener('resize',tick);tick();
+  // カーソル
+  var cur=document.getElementById('cur');
+  if(cur&&window.matchMedia('(hover:hover)').matches&&!rm){var x=-100,y=-100,cx=-100,cy=-100;addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY});(function lp(){cx+=(x-cx)*.18;cy+=(y-cy)*.18;cur.style.transform='translate('+cx+'px,'+cy+'px)';requestAnimationFrame(lp)})();document.querySelectorAll('a,summary,button').forEach(function(a){a.addEventListener('mouseenter',function(){cur.classList.add('big')});a.addEventListener('mouseleave',function(){cur.classList.remove('big')})})}else if(cur){cur.remove()}
 })();
 </script>
 </body>
