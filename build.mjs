@@ -10,6 +10,9 @@ import { products } from './data/products.mjs';
 import { blog } from './data/blog.mjs';
 import { solutions } from './data/solutions.mjs';
 import { SCATS, PCATS, lineup, services as svcList } from './data/catalog.mjs';
+import { stories } from './data/stories.mjs';
+// 追加課題のストーリー（data/stories.mjs）を合わせる。src のない photo（写真の条件メモだけ）は表示しない
+solutions.forEach((s) => { const st = stories[s.slug]; if (!s.story && st) s.story = { ...st, chapters: st.chapters.map((c) => (c.photo && !c.photo.src ? { ...c, photo: undefined } : c)) }; });
 import { jindo, JINDO_CATCH } from './data/jindo.mjs';
 import { nlIssues } from './data/newsletter.mjs';
 const OUT = dirname(fileURLToPath(import.meta.url));
