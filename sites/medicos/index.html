@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>株式会社メディコス｜忍者ナイン・リズムジャンプ・体力測定・パーソナルトレーニング</title>
+<meta name="description" content="山梨県南アルプス市の株式会社メディコス。忍者ナイン、リズムジャンプ、体力測定、パーソナルトレーニングのご案内。">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website"><meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="株式会社メディコス">
+<link rel="icon" href="../../assets/icon-mb.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--red:#DB1D16;--ink:#161616;--mute:#6b6b6b;--line:#e6e6e6;--soft:#f6f5f3;--w:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans JP",sans-serif;color:var(--ink);background:var(--w);line-height:1.8;font-size:16px}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+/* header */
+header{position:sticky;top:0;z-index:10;background:var(--w);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.logo{font-weight:900;letter-spacing:.04em;text-decoration:none;font-size:18px}
+.logo span{color:var(--red)}
+nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+nav a{font-size:13px;text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid var(--ink)}
+nav a.hot{background:var(--red);border-color:var(--red);color:#fff}
+/* hero */
+.hero{position:relative;color:#fff;background:#111 center/cover no-repeat;min-height:72vh;display:flex;align-items:flex-end}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.75),rgba(0,0,0,.2))}
+.hero .wrap{position:relative;padding-top:120px;padding-bottom:56px}
+.hero small{display:inline-block;font-size:12px;letter-spacing:.2em;background:var(--red);padding:4px 10px;margin-bottom:16px}
+.hero h1{font-size:clamp(30px,6vw,60px);line-height:1.25;font-weight:900;margin-bottom:16px}
+.hero p{max-width:560px;font-size:16px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;padding:14px 22px;font-weight:700;text-decoration:none;border-radius:4px;border:2px solid var(--red);background:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.btn.dark{background:var(--ink);border-color:var(--ink)}
+/* programs (shiki-like cards with two actions) */
+section{padding:72px 0}
+section.soft{background:var(--soft)}
+h2{font-size:clamp(24px,4vw,34px);font-weight:900;margin-bottom:8px}
+.lead{color:var(--mute);margin-bottom:32px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{background:var(--w);border:1px solid var(--line);display:flex;flex-direction:column}
+.card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.card .b{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;color:var(--red);border:1px solid var(--red);padding:2px 8px}
+.card h3{font-size:20px;font-weight:900}
+.card p{font-size:14px;color:var(--mute)}
+.card .acts{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:12px}
+.card .acts a{flex:1;text-align:center;font-size:14px;font-weight:700;padding:11px 8px;text-decoration:none;border:1px solid var(--ink);min-width:120px}
+.card .acts a.p{background:var(--red);border-color:var(--red);color:#fff}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:s;list-style:none}
+.steps li{counter-increment:s;border-top:3px solid var(--red);padding-top:14px}
+.steps li::before{content:"0" counter(s);display:block;font-weight:900;color:var(--red);font-size:22px}
+.steps b{display:block;margin-bottom:4px}
+.steps span{font-size:14px;color:var(--mute)}
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.split img{width:100%;aspect-ratio:4/3;object-fit:cover}
+@media (max-width:760px){.split{grid-template-columns:1fr}nav a{font-size:12px;padding:6px 9px}}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:700;list-style:none}
+summary::after{content:"+";float:right;color:var(--red);font-weight:900}
+details[open] summary::after{content:"−"}
+details p{margin-top:10px;color:var(--mute)}
+/* contact band */
+.band{background:var(--ink);color:#fff;text-align:center}
+.band h2{color:#fff}
+.band p{color:#cfcfcf;margin-bottom:24px}
+.band .btn.ghost{border-color:#fff}
+.tel{font-size:28px;font-weight:900;margin-top:20px;display:block;text-decoration:none}
+footer{padding:32px 0;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.ph-note{font-size:12px;color:var(--mute);margin-top:12px}
+</style></head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="#top">MEDI<span>COS</span></a>
+  <nav>
+    <a href="#programs">プログラム</a>
+    <a href="#personal">パーソナル</a>
+    <a href="#corp">法人様向け</a>
+    <a href="#access">アクセス</a>
+    <a class="hot" href="https://mb-medicos.com/" target="_blank" rel="noopener">体験申込み</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<section class="hero" style="background-image:url(../../assets/works/medicos-1-1200.jpg)">
+  <div class="wrap">
+    <small>山梨県南アルプス市</small>
+    <h1>動く楽しさを、<br>家族みんなに。</h1>
+    <p>忍者ナイン、リズムジャンプ、体力測定、パーソナルトレーニング。子どもから大人まで、目的に合わせて体を動かせる場所です。</p>
+    <div class="btns">
+      <a class="btn" href="https://mb-medicos.com/" target="_blank" rel="noopener">体験を申し込む</a>
+      <a class="btn ghost" href="#programs">プログラムを見る</a>
+    </div>
+  </div>
+</section>
+
+<section id="programs">
+  <div class="wrap">
+    <h2>プログラム</h2>
+    <p class="lead">目的に合わせて選べます。詳しくは各ページをご覧ください。</p>
+    <div class="cards">
+      <article class="card">
+        <img src="../../assets/works/medicos-2-1200.jpg" alt="忍者ナインの様子" loading="lazy">
+        <div class="b">
+          <span class="tag">子ども向け</span>
+          <h3>忍者ナイン</h3>
+          <p>遊びを通して、からだ・ことば・考える力を育てる運動教室です。 <!-- 【要確認】内容・対象年齢・料金 --></p>
+          <div class="acts"><a href="https://mb-medicos.com/" target="_blank" rel="noopener">詳しく見る</a><a class="p" href="https://mb-medicos.com/" target="_blank" rel="noopener">無料体験に申し込む</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="../../assets/c-medicos.jpg" alt="リズムジャンプの様子" loading="lazy">
+        <div class="b">
+          <span class="tag">リズムに合わせて</span>
+          <h3>リズムジャンプ</h3>
+          <p>音楽のリズムに合わせて体を動かすプログラムです。 <!-- 【要確認】内容・対象・料金 --></p>
+          <div class="acts"><a href="https://mb-medicos.com/" target="_blank" rel="noopener">詳しく見る</a><a class="p" href="https://mb-medicos.com/" target="_blank" rel="noopener">体験に申し込む</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="../../assets/works/medicos-3-1200.jpg" alt="体力測定の様子" loading="lazy">
+        <div class="b">
+          <span class="tag">測って、知る</span>
+          <h3>体力測定</h3>
+          <p>今のからだの状態を数値で確認できます。結果をもとに、次の一歩をご提案します。 <!-- 【要確認】測定項目・料金・予約方法 --></p>
+          <div class="acts"><a href="#corp">法人様の場合</a><a class="p" href="#contact">測定を申し込む</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="personal">
+  <div class="wrap split">
+    <img src="../../assets/works/medicos-4.jpg" alt="パーソナルトレーニングの様子" loading="lazy">
+    <div>
+      <span class="tag">マンツーマン</span>
+      <h2 style="margin-top:12px">パーソナルトレーニング</h2>
+      <p class="lead">目標に合わせて、一人ひとりにメニューを組みます。 <!-- 【要確認】具体的な内容・料金 --></p>
+      <div class="btns"><a class="btn dark" href="#contact">問い合わせる</a><a class="btn ghost" style="color:var(--ink);border-color:var(--ink)" href="tel:0552698153">電話で相談</a></div>
+      <p class="ph-note"><!-- 【要確認】料金・回数・対象（現行サイトに記載のない内容は載せない） --></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>はじめての流れ</h2>
+    <p class="lead">お申し込みから体験まで、3ステップです。</p>
+    <ol class="steps">
+      <li><b>問い合わせ・申込</b><span>電話、または下のフォームからご連絡ください。</span></li>
+      <li><b>ご希望の確認</b><span>目的や体の状態をお伺いし、プログラムを案内します。</span></li>
+      <li><b>体験</b><span>実際に体を動かして、雰囲気を確かめてください。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="soft" id="corp">
+  <div class="wrap split">
+    <div>
+      <span class="tag">法人様向け</span>
+      <h2 style="margin-top:12px">法人様向け体力測定</h2>
+      <p class="lead">社員の健康づくりや健康経営の取り組みとして、体力測定をご利用いただけます。 <!-- 【要確認】実施場所・人数・料金・報告書の有無 --></p>
+      <div class="btns"><a class="btn dark" href="#contact">法人のお問い合わせ</a></div>
+    </div>
+    <img src="../../assets/works/medicos-1-1200.jpg" alt="施設の様子" loading="lazy">
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:820px">
+    <h2>よくあるご質問</h2>
+    <p class="lead">&nbsp;</p>
+    <details><summary>体験だけでも申し込めますか。</summary><p><!-- 【要確認】体験の条件・料金（メディコス本人の回答待ち） --></p></details>
+    <details><summary>運動が苦手でも大丈夫ですか。</summary><p><!-- 【要確認】対象者・初心者向けの内容（メディコス本人の回答待ち） --></p></details>
+    <details><summary>服装や持ち物は何が必要ですか。</summary><p>動きやすい服装でお越しください。 <!-- 【要確認】室内履き・タオルなど --></p></details>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap">
+    <h2>まずはお気軽にご相談ください</h2>
+    <p>体験・パーソナルトレーニング・体力測定のご相談を受け付けています。</p>
+    <div class="btns" style="justify-content:center">
+      <a class="btn" href="https://mb-medicos.com/" target="_blank" rel="noopener">体験を申し込む</a>
+      <a class="btn ghost" href="https://mb-medicos.com/" target="_blank" rel="noopener">お問い合わせ</a>
+    </div>
+    <a class="tel" href="tel:0552698153">055-269-8153</a>
+    <p style="font-size:13px;margin-top:6px">受付 10:00〜20:00</p>
+  </div>
+</section>
+
+<section id="access">
+  <div class="wrap split">
+    <div>
+      <h2>アクセス</h2>
+      <p class="lead">山梨県南アルプス市桃園1717-1</p>
+      <p>電話受付 10:00〜20:00（お盆・年末年始は休業）</p>
+    </div>
+    <img src="../../assets/c-medicos.jpg" alt="施設の外観" loading="lazy">
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>株式会社メディコス（メディアブレイン グループ）</span>
+  <span><a href="../../index.html">メディアブレイン</a></span>
+</div></footer>
+
+</body></html>
