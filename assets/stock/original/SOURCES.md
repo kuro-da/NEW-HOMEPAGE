@@ -52,3 +52,5 @@
 | pexels-36356065-office-blur.jpg | https://www.pexels.com/photo/blurred-abstract-business-office-interior-36356065/ | 代表写真の背景（人道・コンサルティング） ceo-office-1/2.jpg |
 | pexels-37108473-green-bokeh.jpg | https://www.pexels.com/photo/abstract-nature-bokeh-background-with-light-37108473/ | 代表写真の背景（書籍） ceo-green-1.jpg |
 人物は黒田さん提供の写真を背景除去（顔・肌の補正なし）。背景の色温度・彩度を人物に合わせ、輪郭に背景色をごく薄く重ねた。
+| （合成）ceo-team-1.jpg | 自社の写真 office-2026/11-group.jpg をぼかして背景に | 人道トップ（我の力に、あらず＝社員の力） |
+| （合成）ceo-client-1.jpg | ぱくたそ consult-terrace.jpg（既存素材）をぼかして背景に | コンサルティング（お客様の力） |
