@@ -45,3 +45,10 @@
 | GP3 | yurisanIMG_7967_TP_V.jpg | https://www.pakutaso.com/20240208033post-50459.html | 111,399 | 採用 → gp-deal-smile.jpg（現場の声） |
 | GP4 | takagiIMG_7517_TP_V.jpg | https://www.pakutaso.com/20240905257post-51969.html | 134,458 | 採用 → gp-ojt-outdoor.jpg（1日の背景） |
 | GP5 | minnadewaiwaiHFKE1900_TP_V.jpg | https://www.pakutaso.com/20240534144post-51319.html | 159,982 | 採用 → gp-team-talk.jpg（写真の帯） |
+
+## 追加（2026-10-16 代表写真の背景・Pexels 商用無料・クレジット不要）
+| ファイル | 素材ページ | 使い方 |
+|---|---|---|
+| pexels-36356065-office-blur.jpg | https://www.pexels.com/photo/blurred-abstract-business-office-interior-36356065/ | 代表写真の背景（人道・コンサルティング） ceo-office-1/2.jpg |
+| pexels-37108473-green-bokeh.jpg | https://www.pexels.com/photo/abstract-nature-bokeh-background-with-light-37108473/ | 代表写真の背景（書籍） ceo-green-1.jpg |
+人物は黒田さん提供の写真を背景除去（顔・肌の補正なし）。背景の色温度・彩度を人物に合わせ、輪郭に背景色をごく薄く重ねた。
