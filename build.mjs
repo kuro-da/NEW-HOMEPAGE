@@ -11,6 +11,7 @@ import { blog } from './data/blog.mjs';
 import { solutions } from './data/solutions.mjs';
 import { SCATS, PCATS, lineup, services as svcList, SITES } from './data/catalog.mjs';
 import { stories } from './data/stories.mjs';
+import { storyModes } from './data/story-mode.mjs';
 // 追加課題のストーリー（data/stories.mjs）を合わせる。src のない photo（写真の条件メモだけ）は表示しない
 solutions.forEach((s) => { const st = stories[s.slug]; if (!s.story && st) s.story = { ...st, chapters: st.chapters.map((c) => (c.photo && !c.photo.src ? { ...c, photo: undefined } : c)) }; });
 import { jindo, JINDO_CATCH } from './data/jindo.mjs';
@@ -1398,6 +1399,8 @@ ${pcs.length ? `<div class="cat-sol rv"><b>この分野の商品・サービス<
     return '';
   };
 
+  const SMODE = Object.fromEntries(storyModes.map((m) => [m.sol, m]));
+  const smBand = (s) => { const m = SMODE[s.slug]; return `<section class="smb"><a class="smb-in rv" href="solutions/story/${m.slug}.html"><span class="smb-im"><img src="assets/video/poster/${m.scenes[0].v}.jpg" alt="" loading="lazy"></span><span class="smb-tx"><small>STORY MODE</small><b>${esc(m.title)}</b><span>${esc(m.catch)} 映像と一緒に、ある会社の一年を物語で読めます。</span><em>物語で読む →</em></span></a></section>`; };
   const st2Html = (s) => `<section class="st2" aria-label="よくあるケース"><div class="wrap">
 <div class="st2-top rv"><div class="en-l">STORY</div><h2>ある会社の、よくあるケース</h2><p class="st2-note">${esc(s.story.note)}</p>
 <ol class="st2-toc">${s.story.chapters.map((c, j) => `<li><a href="solutions/${s.slug}.html#st2-${j + 1}"><b>${String(j + 1).padStart(2, '0')}</b>${esc(c.h)}</a></li>`).join('')}</ol></div>
@@ -1414,8 +1417,8 @@ ${c.ba ? `<div class="st2-ba"><div class="st2-b"><small>BEFORE</small><ul>${c.ba
     const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: s.title, description: s.lead, url: `${SITE}solutions/${s.slug}.html`, author: { '@type': 'Organization', name: '株式会社メディアブレイン', url: SITE }, publisher: { '@type': 'Organization', name: '株式会社メディアブレイン' } });
     page(`solutions/${s.slug}.html`, `${s.title}｜課題から探す`, esc(s.lead), `<div class="phero" data-en="Solutions"><div class="wrap">
 <div class="crumb"><a href="index.html">HOME</a> / <a href="solutions.html">課題から探す</a> / <a href="solutions.html#sc-${s.cat}">${esc(SCAT[s.cat].ja)}</a></div><div class="en-l">${s.n} ${s.en}</div><h1 style="font-size:clamp(24px,3.4vw,42px)">${esc(s.title)}</h1><p>${esc(s.lead)}</p>
-<nav class="sol-jump" aria-label="このページの内容">${s.story ? `<a href="solutions/${s.slug}.html#st2-1"><small>STORY</small>よくあるケースを読む</a>` : ''}<a href="solutions/${s.slug}.html#means"><small>MEANS</small>使える商品・サービス<i>${means.length}</i></a>${sts.length ? `<a href="solutions/${s.slug}.html#site"><small>SITES</small>専門サイト<i>${sts.length}</i></a>` : ''}<a class="on" href="contact.html?kind=${s.kind}&amp;topic=${s.topic}"><small>CONTACT</small>この課題を相談する</a></nav></div></div>
-${s.story ? st2Html(s) : ''}<section class="kz"><div class="wrap kz-g"><div class="kz-n rv"><b>${s.n}</b><span>${s.en}</span></div><div class="kz-b">
+<nav class="sol-jump" aria-label="このページの内容">${SMODE[s.slug] ? `<a class="sm" href="solutions/story/${s.slug}.html"><small>STORY MODE</small>物語で読む</a>` : ''}${s.story ? `<a href="solutions/${s.slug}.html#st2-1"><small>STORY</small>よくあるケースを読む</a>` : ''}<a href="solutions/${s.slug}.html#means"><small>MEANS</small>使える商品・サービス<i>${means.length}</i></a>${sts.length ? `<a href="solutions/${s.slug}.html#site"><small>SITES</small>専門サイト<i>${sts.length}</i></a>` : ''}<a class="on" href="contact.html?kind=${s.kind}&amp;topic=${s.topic}"><small>CONTACT</small>この課題を相談する</a></nav></div></div>
+${SMODE[s.slug] ? smBand(s) : ''}${s.story ? st2Html(s) : ''}<section class="kz"><div class="wrap kz-g"><div class="kz-n rv"><b>${s.n}</b><span>${s.en}</span></div><div class="kz-b">
 <div class="rv"><h4>こんなお悩みはありませんか</h4><ul class="pain">${s.pain.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>
 <div class="rv"><h4>なぜ起きるのか</h4><p class="how">${esc(s.cause)}</p></div>
 <div class="rv"><h4>解決の進め方</h4><ol class="flow">${s.steps.map(([b, p], j) => `<li><b>${String(j + 1).padStart(2, '0')}</b><span>${esc(b)}<small style="display:block;font-weight:400;margin-top:4px">${esc(p)}</small></span></li>`).join('')}</ol></div>
@@ -2071,6 +2074,107 @@ page('search.html', 'サイト内検索', '株式会社メディアブレイン�
 <ol class="sr-list" id="sr-list"></ol>
 <noscript><p>検索には JavaScript を有効にしてください。</p></noscript>
 </div></section>`, { noCta: true, noindex: true });
+
+// ---------- solutions/story/<slug>.html（課題の物語版。GROWTH PLUS+ 物語版と同じ見た目。データは data/story-mode.mjs、CSS/JS は assets/story-mode.*） ----------
+{
+  const R2 = '../../';
+  const br = (t) => t.split('/').join('<br>');
+  const TV = { 'sales-team': 'pd-sunrise', hiring: 'pd-crossing', 'inner-branding': 'pd-crossing' };
+  const rel = (h) => (/^[a-z]+:/.test(h) ? h : R2 + h);
+  const vid = (v) => `<video muted loop playsinline preload="none" data-poster="${R2}assets/video/poster/${v}.jpg"><source data-src="${R2}assets/video/${v}.mp4" type="video/mp4"></video>`;
+  storyModes.forEach((m) => {
+    const s = SOLN[m.sol]; const file = `solutions/story/${m.slug}.html`;
+    const items = [...s.means.map((x) => [x, ITEM(x)]).filter(([, it]) => it), ...(s.extra || []).map((e) => [null, e])].filter(([, it], i, a) => a.findIndex(([, y]) => y[0] === it[0]) === i);
+    const sts = sitesForSols([s.slug]);
+    const cta = `${R2}contact.html?kind=${s.kind}&amp;topic=${s.topic}`;
+    const title = `${m.title}｜物語で読む「${s.title}」｜株式会社メディアブレイン`;
+    const html = `<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(`${m.catch} ${s.lead}`)}">
+<link rel="canonical" href="${SITE}${file}">
+<meta property="og:title" content="${esc(title)}"><meta property="og:type" content="article"><meta property="og:url" content="${SITE}${file}"><meta property="og:image" content="${SITE}assets/video/poster/${m.scenes[0].v}.jpg">
+<link rel="icon" href="${R2}assets/icon-mb.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${R2}assets/story-mode.css">
+</head>
+<body data-side="player">
+<div class="grain" aria-hidden="true"></div><div class="bar" id="bar" aria-hidden="true"></div><div class="cur" id="cur" aria-hidden="true"></div>
+<header class="hd">
+<a class="lg" href="${R2}index.html"><b>MEDIA BRAIN</b></a>
+<nav aria-label="ページ内"><a href="#days">Story</a><a href="#check">Check</a><a href="#how">How</a><a class="dl" href="${cta}">Contact</a></nav>
+</header>
+<div class="day" id="dayc" aria-hidden="true"><b id="dayn">001</b><small>DAYS OF CHANGE</small></div>
+<main id="top">
+<section class="op"><div>
+${m.op.map((p) => `<p class="chars">${br(p)}</p>`).join('\n')}
+<p class="sub fade">SCROLL<span class="scroll"></span></p>
+</div></section>
+<section class="tt">
+<div class="media">${vid(TV[m.slug] || 'pd-crossing')}</div>
+<div class="c">
+<span class="awd fade">課題から探す ／ ${esc(SCAT[s.cat].ja)}</span>
+<h1 class="split">${m.en}</h1>
+<p class="cp fade">${esc(m.title)}</p>
+<p class="by fade">${esc(m.catch)}</p>
+<span class="line fade"></span>
+</div>
+</section>
+<section class="book" id="days" aria-label="物語">
+<div class="stage">
+${m.scenes.map((c, i) => `<div class="m${i ? '' : ' on'}" data-side="player" data-i="${i}">${vid(c.v)}</div>`).join('\n')}
+<div class="clock"><b id="clk"><span>${m.scenes[0].t}</span></b><small id="clks">${m.scenes[0].s}</small></div>
+<div class="prog">${m.scenes.map((c, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>
+</div>
+<div class="chs" data-side="player">
+<p class="cast fade"><small>Main character</small>${esc(m.cast)}</p>
+${m.scenes.map((c, i) => `<article class="ch" data-i="${i}" data-t="${c.t}" data-s="${c.s}"><div class="box">
+<p class="lb fade">${c.lb[0]}<b>${esc(c.lb[1])}</b></p>
+<h2 class="chars">${br(esc(c.h))}</h2>
+${c.lines.map((l) => `<p class="lines">${br(esc(l))}</p>`).join('\n')}
+${c.mono ? `<p class="mono fade">「${esc(c.mono)}」</p>` : ''}${c.mb ? `<p class="mbn fade"><small>Media Brain</small>${esc(c.mb)}</p>` : ''}
+</div></article>`).join('\n')}
+<p class="fic">※よくあるご相談をもとにした物語です。登場する会社・人物は架空です。</p>
+</div>
+</section>
+<section class="chk" id="check"><div class="ck" data-r="${esc(JSON.stringify(m.check.r))}">
+<p class="en">Self check</p>
+<h2>${br(m.check.h)}</h2>
+<ul>${s.pain.map((p, i) => `<li><button type="button" aria-pressed="false"><i>0${i + 1}</i>${esc(p)}</button></li>`).join('')}</ul>
+<p class="res" aria-live="polite">${m.check.r[0]}</p>
+</div></section>
+<section class="st"><div><h2 class="lit">${br(m.stmt)}</h2><p>${esc(s.cause)}</p></div></section>
+<section class="sec how" id="how"><div class="in">
+<div class="hd2"><span class="en">How we help</span><span>解決の進め方</span></div>
+<ol>${s.steps.map(([b, p], i) => `<li><span class="en">0${i + 1}</span><h3>${esc(b)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>
+<div class="means">${items.map(([x, [h, n, d]]) => `<a href="${rel(h)}"><small>${kindTag(x, h) || 'Media Brain'}</small>${esc(n)}</a>`).join('')}</div>
+</div></section>
+<section class="end" id="contact"><div>
+<p class="en">Next step</p>
+<h2>まずは、<br>今の状況を<br>聞かせてください。</h2>
+<p>${esc(s.first)}から始められます。ご相談の内容は外部に出しません。<br>お電話（${TEL}）でも受け付けています。</p>
+<div class="cta"><a class="btn r" href="${cta}">${esc(s.ctaLabel || 'この課題を相談する')}</a><a class="btn" href="${R2}solutions/${s.slug}.html">課題の解説を読む</a></div>
+${sts.length ? `<div class="sitec">${sts.map((x) => `<a href="${rel(x.href)}"><img src="${rel(x.img)}" alt="" loading="lazy"><small>${x.en}</small><b>${esc(x.name)}</b><span>${esc(x.desc)}</span></a>`).join('')}</div>` : ''}
+<a class="alt" href="${R2}solutions.html">ほかの課題を見る →</a>
+</div></section>
+</main>
+<footer class="ft"><span>株式会社メディアブレイン ／ 課題から探す</span><a href="${R2}index.html">トップページ</a><a href="${R2}solutions.html">課題から探す</a><a href="${R2}products.html">取り扱い商品・サービス</a><a href="${R2}privacy.html">プライバシーポリシー</a><small>© MediaBrain Inc.</small></footer>
+<a class="modesw" href="${R2}solutions/${s.slug}.html" data-go><span class="dot"></span><span><small>STANDARD</small>通常版で読む</span></a>
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+<script src="${R2}assets/story-mode.js"></script>
+</body>
+</html>
+`;
+    mkdirSync(join(OUT, 'solutions/story'), { recursive: true });
+    writeFileSync(join(OUT, file), html);
+    sitemap.push(file);
+  });
+}
 
 console.log('built');
 

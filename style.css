@@ -2064,3 +2064,17 @@ body.e nav .hs-list .hs-all a,body.e nav.open .hs-list .hs-all a{color:var(--red
 .jd-hero-top .jd-ph{position:relative;z-index:3;border-radius:0;max-width:400px;filter:drop-shadow(0 24px 40px rgba(0,0,0,.28))}
 @media (max-width:860px){.jd-wall{width:100%;opacity:.55}.jd-wall::after{background:linear-gradient(180deg,rgba(246,244,241,.95) 0%,rgba(246,244,241,.7) 45%,rgba(246,244,241,.2) 100%)}.jd-hero-top .jd-ph{max-width:260px}}
 @media (prefers-reduced-motion:reduce){.jd-col{animation:none}}
+
+/* 課題の物語版への入口（2026-10-16） */
+.sol-jump a.sm{background:#0b0b0b;border-color:#0b0b0b;color:#f2efe9}.sol-jump a.sm small{color:#ff7a73}.sol-jump a.sm:hover{background:var(--red);border-color:var(--red);color:#fff}.sol-jump a.sm:hover small{color:#fff}
+.smb{padding:clamp(28px,4vw,48px) 0 0}
+.smb-in{position:relative;display:flex;align-items:flex-end;width:min(1180px,100% - 32px);margin:0 auto;min-height:clamp(260px,34vw,380px);overflow:hidden;isolation:isolate;background:#0b0b0b;color:#f2efe9}
+.smb-im{position:absolute;inset:0;z-index:-1}
+.smb-im img{width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(.8);transform:scale(1.04);transition:transform 2.4s ease,filter 1s}
+.smb-in:hover .smb-im img{transform:scale(1.1);filter:brightness(.55)}
+.smb-tx{display:flex;flex-direction:column;gap:8px;padding:clamp(22px,3.4vw,44px);max-width:640px}
+.smb-tx small{font-family:var(--en);font-size:12px;letter-spacing:.3em;color:#ff7a73}
+.smb-tx b{font-family:'Noto Serif JP',serif;font-weight:400;font-size:clamp(24px,3.4vw,40px);letter-spacing:.12em;line-height:1.5}
+.smb-tx>span{font-size:14px;line-height:1.9;color:rgba(242,239,233,.8)}
+.smb-tx em{font-style:normal;font-weight:700;font-size:14px;letter-spacing:.1em;margin-top:8px;padding-top:12px;border-top:1px solid rgba(242,239,233,.25);align-self:flex-start}
+.smb-in:hover em{color:#ff7a73}
