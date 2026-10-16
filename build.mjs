@@ -9,6 +9,7 @@ import { cases } from './data/works.mjs';
 import { products } from './data/products.mjs';
 import { blog } from './data/blog.mjs';
 import { solutions } from './data/solutions.mjs';
+import { SCATS, PCATS, lineup, services as svcList } from './data/catalog.mjs';
 import { jindo, JINDO_CATCH } from './data/jindo.mjs';
 import { nlIssues } from './data/newsletter.mjs';
 const OUT = dirname(fileURLToPath(import.meta.url));
@@ -24,7 +25,7 @@ const NAV = [
   ['vision.html', 'ビジョン', [['vision.html#philosophy', '経営理念'], ['vision.html#kokoroe', 'メディアブレインの心得'], ['vision.html#brand', 'ブランドビジョン'], ['company.html', '会社概要'], ['jindo.html', '人道（代表のブログ）']]],
   ['business.html', '事業案内', [['business-bp.html', 'ビジネスパートナー（OA卸）'], ['business-am.html', 'エリアマーケティング（直販）'], ['business-it.html', 'デジタルソリューション（ICT）'], ['business-food.html', '飲食事業部'], ['partner.html', 'ご販売店様へ（お取引のご案内）']]],
   ['group.html', 'MBグループ', [['group.html#mediabrain', 'メディアブレイン'], ['group.html#sanshido', '山紫堂'], ['group.html#medicos', 'メディコス'], ['group.html#okuda', '奥田商会'], ['group.html#oakfield', 'オークフィールド'], ['group.html#taskraiz', 'タスクライズ'], ['group.html#agriyell', 'メディアブレインアグリエール'], ['group.html#senyo', 'センヨフーズ'], ['group.html#academy', 'メディアブレインユナイテッドアカデミー']]],
-  ['service.html', 'サービス', [['sites/concierge/index.html', 'MBコンシェル（HP・Web制作）'], ['sites/kintone/index.html', 'kintone 導入支援'], ['sites/pcs/index.html', 'COMMUNIA（人財育成）'], ['sites/growth-lab/index.html', 'Growth Lab（お店のデジタル支援）'], ['solutions.html', '課題から探す（課題解決）'], ['products.html', '取扱商品一覧'], ['branding.html', 'ブランディング（インナー・アウター）'], ['newsletter-service.html', '社内報制作'], ['consulting.html', '代表によるコンサルティング'], ['sites/growth/index.html', 'GROWTH PLUS+（営業にAIを）'], ['service.html#k-energy', '節電・アイグリーズ'], ['web.html', '売れるHP（ホームページ制作）'], ['service.html#k-people', 'カスハラ対策'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-ict', 'ICT・セキュリティ'], ['service.html#k-place', '場づくり']]],
+  ['service.html', 'サービス', [['sites/concierge/index.html', 'MBコンシェル（HP・Web制作）'], ['sites/kintone/index.html', 'kintone 導入支援'], ['sites/pcs/index.html', 'COMMUNIA（人財育成）'], ['sites/growth-lab/index.html', 'Growth Lab（お店のデジタル支援）'], ['solutions.html', '課題から探す（課題解決）'], ['products.html', '取り扱い商品・サービス'], ['branding.html', 'ブランディング（インナー・アウター）'], ['newsletter-service.html', '社内報制作'], ['consulting.html', '代表によるコンサルティング'], ['sites/growth/index.html', 'GROWTH PLUS+（営業にAIを）'], ['service.html#k-energy', '節電・アイグリーズ'], ['web.html', '売れるHP（ホームページ制作）'], ['service.html#k-people', 'カスハラ対策'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-ict', 'ICT・セキュリティ'], ['service.html#k-place', '場づくり']]],
   ['works.html', '導入実績', []],
   ['news.html', 'お知らせ', [['news.html', 'お知らせ'], ['story/index.html', 'MB STORY（社内報）'], ['blog.html', 'ブログ']]],
   ['jindo.html', '人道', []],
@@ -110,7 +111,7 @@ const footer = `</main><footer><div class="wrap">
 <div class="sns">${[['Facebook', 'f'], ['X', 'X'], ['Instagram', 'ig'], ['YouTube', 'yt']].map(([n, s]) => `<a href="${SNS[n]}" target="_blank" rel="noopener" aria-label="${n}">${s}</a>`).join('')}</div></div>
 <div><h4>ABOUT</h4><ul><li><a href="e1000.html">アントレプレナーシップ1000</a></li><li><a href="vision.html">ビジョン</a></li><li><a href="jindo.html">人道（代表のブログ）</a></li><li><a href="company.html">会社概要</a></li><li><a href="recruit.html">採用情報</a></li></ul></div>
 <div><h4>BUSINESS</h4><ul><li><a href="business-bp.html">ビジネスパートナー</a></li><li><a href="business-am.html">エリアマーケティング</a></li><li><a href="business-it.html">デジタルソリューション</a></li><li><a href="business-food.html">飲食事業部</a></li><li><a href="partner.html">ご販売店様へ</a></li></ul></div>
-<div><h4>SERVICE</h4><ul><li><a href="service.html">取扱商品・サービス</a></li><li><a href="solutions.html">課題から探す</a></li><li><a href="products.html">取扱商品一覧</a></li><li><a href="branding.html">ブランディング（インナー・アウター）</a></li><li><a href="newsletter-service.html">社内報制作</a></li><li><a href="inner-branding.html">インナーブランディング</a></li><li><a href="consulting.html">代表によるコンサルティング</a></li><li><a href="web.html">売れるHP（ホームページ制作）</a></li><li><a href="works.html">導入実績</a></li></ul></div>
+<div><h4>SERVICE</h4><ul><li><a href="service.html">サービス一覧</a></li><li><a href="solutions.html">課題から探す</a></li><li><a href="products.html">取り扱い商品・サービス</a></li><li><a href="branding.html">ブランディング（インナー・アウター）</a></li><li><a href="newsletter-service.html">社内報制作</a></li><li><a href="inner-branding.html">インナーブランディング</a></li><li><a href="consulting.html">代表によるコンサルティング</a></li><li><a href="web.html">売れるHP（ホームページ制作）</a></li><li><a href="works.html">導入実績</a></li></ul></div>
 <div><h4>INFORMATION</h4><ul><li><a href="news.html">お知らせ</a></li><li><a href="story/index.html">MB STORY（社内報）</a></li><li><a href="starlight/index.html">MB STARLIGHT（読みもの）</a></li><li><a href="blog.html">ブログ</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="${PRIVACY}">個人情報の取扱いについて</a></li></ul></div></div>
 <div class="copy"><span>© Media Brain Inc. All rights reserved.</span><span>幸福の好循環スパイラル</span></div></div></footer>
 <nav class="dock" aria-label="お問い合わせ・採用"><a href="tel:${TEL}"><small>TEL</small>電話</a><a href="recruit.html"><small>RECRUIT</small>採用情報</a><a class="on" href="contact.html"><small>CONTACT</small>お問い合わせ</a></nav>
@@ -619,14 +620,24 @@ const PD_WIN = { oc: '株式会社メディアブレイン OCチーム', am: '�
 const KOTO_LINK = { office: ['service.html#k-office', 'OA・複合機', '毎日の業務を止めずに回し、ムダを減らす'], ict: ['service.html#k-ict', 'ICT・セキュリティ', 'ICTを安心して使える状態に'], place: ['service.html#k-place', '場づくり', '人が集まり、伝わる「場」をつくる'] };
 // products は data/products.mjs にある
 const PDN = Object.fromEntries(products.map((p) => [p.slug, p]));
+// カテゴリと相互リンク（data/catalog.mjs）。ITEM: 商品・シャープ商品・自社サービスの slug → [リンク先, 名前, 説明]
+const LUN = Object.fromEntries(lineup.map((p) => [p.slug, p]));
+const SVN = Object.fromEntries(svcList.map((v) => [v.slug, v]));
+const SOLN = Object.fromEntries(solutions.map((s) => [s.slug, s]));
+const SCAT = Object.fromEntries(SCATS.map(([id, ja, en, d]) => [id, { id, ja, en, d }]));
+const ITEM = (s) => PDN[s] ? [`products/${s}.html`, PDN[s].name, PDN[s].catch.replace(/<[^>]+>/g, '')] : LUN[s] ? [`products/${s}.html`, LUN[s].name, LUN[s].desc] : SVN[s] ? [SVN[s].href, SVN[s].name, SVN[s].desc] : null;
+const solsFor = (slug) => solutions.filter((s) => s.means.includes(slug) || (SVN[slug] && (s.extra || []).some(([h]) => h === SVN[slug].href)));
+const solLink = (s) => `<a href="solutions/${s.slug}.html" class="bz-link rv"><small class="sol-k">${esc(SCAT[s.cat]?.ja || '')}</small><b>${esc(s.title)}</b><span>${esc(s.lead)}</span><i>VIEW</i></a>`;
+const itemLink = ([h, n, d], tag) => `<a href="${h}" class="bz-link rv">${tag ? `<small class="sol-k">${tag}</small>` : ''}<b>${esc(n)}</b><span>${esc(d)}</span><i>VIEW</i></a>`;
+const solSec = (ss, ja = 'この商品で解決できる課題') => ss.length ? `<section><div class="wrap">${sh('Solutions', ja, 'solutions.html')}<div class="grid3">${ss.map(solLink).join('')}</div></div></section>` : '';
 products.forEach((p) => {
   const rel = (p.cases || []).map((s) => cases.find((c) => c.slug === s)).filter(Boolean);
   const nw = (p.news || []).map((s) => newsList.find((n) => n.slug === s)).filter(Boolean);
   const kl = KOTO_LINK[p.koto];
   const btns = (cls = '') => p.cta.map(([t, k], i) => `<a class="btn${i ? ' line' : ''}${cls}" href="contact.html?kind=${k}&amp;topic=${p.koto}">${t} →</a>`).join('');
-  const ld = JSON.stringify([{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ホーム', SITE], ['サービス', SITE + 'service.html'], ['取扱商品一覧', SITE + 'products.html'], [p.name, `${SITE}products/${p.slug}.html`]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }, { '@context': 'https://schema.org', '@type': 'Service', name: p.name, description: decEnt(`${p.catch}`.replace(/<[^>]+>/g, '')), url: `${SITE}products/${p.slug}.html`, areaServed: '山梨県', provider: { '@type': 'Organization', name: '株式会社メディアブレイン', url: SITE } }]);
+  const ld = JSON.stringify([{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ホーム', SITE], ['サービス', SITE + 'service.html'], ['取り扱い商品・サービス', SITE + 'products.html'], [p.name, `${SITE}products/${p.slug}.html`]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }, { '@context': 'https://schema.org', '@type': 'Service', name: p.name, description: decEnt(`${p.catch}`.replace(/<[^>]+>/g, '')), url: `${SITE}products/${p.slug}.html`, areaServed: '山梨県', provider: { '@type': 'Organization', name: '株式会社メディアブレイン', url: SITE } }]);
   page(`products/${p.slug}.html`, `${p.name}｜取扱商品・サービス`, esc(`${p.name}。${p.catch} 山梨県甲府市のメディアブレイン。お見積り・資料請求はお気軽に。`), `<div class="phero" data-en="${p.en}"><div class="wrap">
-<div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / <a href="products.html">取扱商品一覧</a> / ${esc(p.name)}</div><div class="en-l">${p.en.toUpperCase()}</div><h1>${esc(p.name)}</h1>${p.flag ? `<p class="pd-flag">${p.flag}</p>` : ''}<p class="lead" style="margin-top:16px">${p.catch}</p></div></div>
+<div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / <a href="products.html">取り扱い商品・サービス</a> / ${esc(p.name)}</div><div class="en-l">${p.en.toUpperCase()}</div><h1>${esc(p.name)}</h1>${p.flag ? `<p class="pd-flag">${p.flag}</p>` : ''}<p class="lead" style="margin-top:16px">${p.catch}</p></div></div>
 <section><div class="wrap split"><div class="im pd-im rv"><img src="${PD(p.img)}" alt="${esc(p.name)}"></div><div class="rv">${sh('About', '商品・サービスについて')}${p.lead.map((t) => `<p class="bz-p">${t}</p>`).join('')}
 <div class="pd-cta">${btns()}</div></div></div></section>
 <section class="soft"><div class="wrap">${sh('Feature', '特長')}
@@ -641,6 +652,7 @@ ${p.links ? `<div class="pd-lk rv">${p.links.map(([u, t]) => `<a href="${u}" tar
 <section${p.makers || p.models || p.table || p.links ? ' class="soft"' : ''}><div class="wrap split" style="align-items:start"><div class="pd-for rv"><h3>こんな方に</h3><ul class="pain">${p.forWho.map((t) => `<li>${t}</li>`).join('')}</ul></div>
 <div class="rv">${sh('Contact', 'お問い合わせ窓口')}<dl class="co"><dt>窓口</dt><dd>${PD_WIN[p.win]}</dd><dt>電話</dt><dd><a href="tel:${TEL}">${TEL}</a>（FAX 055-268-2961）</dd><dt>受付時間</dt><dd>月〜金 9:30〜18:00</dd>${(p.info || []).map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>${p.note ? `<p class="note">${p.note}</p>` : ''}</div></div></section>
 ${rel.length ? `<section><div class="wrap">${sh('Case Study', '関連する導入実績', 'works.html')}<div class="grid3">${rel.map(wcard).join('')}</div></div></section>` : ''}
+${solSec(solsFor(p.slug))}
 <section class="soft"><div class="wrap">${sh('Related', '関連するサービス・商品', 'service.html')}
 <div class="grid4"><a href="${kl[0]}" class="bz-link rv"><b>${kl[1]}</b><span>${kl[2]}</span><i>VIEW</i></a>${p.related.map((s) => PDN[s]).filter(Boolean).map((r) => `<a href="products/${r.slug}.html" class="bz-link rv"><b>${esc(r.name)}</b><span>${r.catch}</span><i>VIEW</i></a>`).join('')}</div></div></section>
 ${nw.length ? `<section><div class="wrap">${sh('News', '関連するお知らせ', 'news.html')}<div class="ncards">${nw.map(ncard).join('')}</div></div></section>` : ''}
@@ -649,13 +661,46 @@ ${todoBox(p.todo || [])}
 <script type="application/ld+json">${ld}</script></div></section>`);
 });
 
-// ---------- products.html（取扱商品の一覧。データは data/products.mjs。見出しごとに分けて表示） ----------
-page('products.html', '取扱商品一覧｜複合機・ICT・オフィス機器', `複合機、プリンター、トナー、ビジネスフォン、パソコン、セキュリティ、サイネージ、ビッグパッドなど、メディアブレインの取扱商品${products.length}点の一覧です。`, phero('Products', '取扱商品一覧', '複合機・プリンターなどのOA機器から、ICT・セキュリティ、場づくりの機器まで。商品ごとの詳しいご案内ページへ進めます。') + `
-<section><div class="wrap">
-${Object.entries(KOTO_LINK).map(([k, [h, t, d]]) => { const ps = products.filter((p) => p.koto === k); return ps.length ? `<div class="sh rv"><h2>${t}<small>${d}</small></h2></div>
-<div class="grid4" style="margin-bottom:48px">${ps.map((p) => card(esc(p.name), p.catch, [esc(p.en)], PD(p.img).replace(/^assets\//, ''), `products/${p.slug}.html`)).join('')}</div>` : ''; }).join('')}
-<p class="rv"><a class="btn line" href="solutions.html">お困りごとから探す →</a> <a class="btn line" href="service.html">サービス一覧へ</a></p></div></section>
-<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ホーム', SITE], ['サービス', SITE + 'service.html'], ['取扱商品一覧', SITE + 'products.html']].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) })}</script>`);
+// ---------- products/<slug>.html（シャープ法人向け商品の簡易版。データは data/catalog.mjs の lineup。型番・価格・性能値は書かない） ----------
+const PCAT_OF = (slug) => PCATS.find((c) => c.items.includes(slug));
+const PL_BC = (c, n, u) => JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ホーム', SITE], ['サービス', SITE + 'service.html'], ['取り扱い商品・サービス', SITE + 'products.html'], ...(n ? [[n, u]] : [])].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
+lineup.forEach((p) => {
+  const pc = PCAT_OF(p.slug);
+  const own = solsFor(p.slug);
+  const ss = own.length ? own : pc.sol.map((s) => SOLN[s]).filter(Boolean);
+  const sib = pc.items.filter((x) => x !== p.slug).map(ITEM).filter(Boolean);
+  const btns = `<a class="btn" href="contact.html?kind=quote&amp;topic=${p.koto}">お見積り・導入のご相談 →</a><a class="btn line" href="contact.html?kind=docs&amp;topic=${p.koto}">カタログ・資料を請求する →</a>`;
+  const url = `${SITE}products/${p.slug}.html`;
+  page(`products/${p.slug}.html`, `${p.name}（シャープ）｜取り扱い商品・サービス`, esc(`${p.name}（シャープの法人向け商品）。${p.desc} 山梨県甲府市のメディアブレインが、導入のご相談・お見積りを承ります。`), `<div class="phero" data-en="${p.en}"><div class="wrap">
+<div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / <a href="products.html">取り扱い商品・サービス</a> / <a href="products.html#pc-${pc.id}">${esc(pc.ja)}</a> / ${esc(p.name)}</div><div class="en-l">${p.en.toUpperCase()}</div><h1>${esc(p.name)}</h1><p class="pd-flag">シャープの法人向け商品</p><p class="lead" style="margin-top:16px">${esc(p.desc)}</p></div></div>
+<section><div class="wrap split" style="align-items:start"><div class="rv">${sh('About', '商品について')}
+<p class="bz-p">メディアブレインでは、${esc(p.name)}を、シャープの法人向け商品として取り扱っています。機種・仕様・最新の情報は、シャープ公式サイトでご確認ください。</p>
+<p class="bz-p">導入の目的、ご予算、設置する場所や使う人数などをお聞きし、機種選びからお見積りまでご案内します。ほかの機器やサービスとあわせてのご相談もお受けします。</p>
+<div class="pd-lk"><a href="${p.url}" target="_blank" rel="noopener">${esc(p.name)}（${p.srcName}） ↗</a>${p.url2 ? `<a href="${p.url2[0]}" target="_blank" rel="noopener">${esc(p.url2[1])} ↗</a>` : ''}</div>
+<div class="pd-cta">${btns}</div></div>
+<div class="pd-for rv"><h3>こんな課題に</h3><ul class="pain">${ss.map((s) => `<li><a href="solutions/${s.slug}.html">${esc(s.title)}</a></li>`).join('')}</ul>
+<dl class="co" style="margin-top:22px"><dt>窓口</dt><dd>${PD_WIN.oc}</dd><dt>電話</dt><dd><a href="tel:${TEL}">${TEL}</a></dd><dt>受付時間</dt><dd>月〜金 9:30〜18:00</dd></dl></div></div></section>
+${solSec(ss, own.length ? 'この商品で解決できる課題' : 'この分野の課題')}
+<section class="soft"><div class="wrap">${sh('Related', `${pc.ja}の商品・サービス`, `products.html#pc-${pc.id}`)}
+<div class="grid4">${sib.map((it) => itemLink(it)).join('')}</div></div></section>
+<section><div class="wrap"><div class="post-cta" style="max-width:none"><p>価格は、機種・台数・ご契約の方式によって変わるため、掲載していません。${esc(p.name)}のお見積り・資料請求は、お問い合わせフォームまたはお電話（${TEL}）でどうぞ。</p>${btns}<a class="btn line" href="products.html">取り扱い商品・サービスの一覧へ</a></div>
+<script type="application/ld+json">${JSON.stringify([JSON.parse(PL_BC(pc, p.name, url)), { '@context': 'https://schema.org', '@type': 'Service', name: p.name, description: p.desc, url, brand: { '@type': 'Brand', name: 'SHARP' }, areaServed: '山梨県', provider: { '@type': 'Organization', name: '株式会社メディアブレイン', url: SITE } }])}</script></div></section>`);
+});
+
+// ---------- products.html（取り扱い商品・サービスの一覧。カテゴリは data/catalog.mjs の PCATS） ----------
+{
+  const nItems = new Set(PCATS.flatMap((c) => c.items)).size;
+  const tagOf = (s) => (LUN[s] ? 'SHARP' : SVN[s] ? 'メディアブレインのサービス' : '');
+  page('products.html', '取り扱い商品・サービス｜複合機・ICT・シャープ法人向け商品', `複合機・プリンター、パソコン・電話、セキュリティ、会議・DX、サイネージ、店舗・流通、製造・物流、空調・オフィス環境、ヘルスケア、エネルギー、Web・ブランディング、営業・人材育成まで。メディアブレインの取り扱い商品・サービス${nItems}点を${PCATS.length}のカテゴリでご紹介します。`, phero('Products', '取り扱い商品・サービス', `OA機器やICTから、シャープの法人向け商品、ホームページ・人と組織づくりのサービスまで。${PCATS.length}のカテゴリに分けてご紹介します。`) + `
+<section><div class="wrap"><nav class="cat-nav rv" aria-label="カテゴリ">${PCATS.map((c) => `<a href="products.html#pc-${c.id}"><small>${c.en}</small>${esc(c.ja)}<i>${c.items.length}</i></a>`).join('')}</nav>
+${PCATS.map((c) => { const big = c.items.filter((s) => PDN[s]); const sm = c.items.filter((s) => !PDN[s]); return `<div class="cat-sec" id="pc-${c.id}"><div class="sh rv"><h2>${c.en}<small>${esc(c.ja)}</small></h2></div><p class="cat-lead rv">${esc(c.lead)}</p>
+${big.length ? `<div class="grid4">${big.map((s) => { const p = PDN[s]; return card(esc(p.name), p.catch, [esc(p.en)], PD(p.img).replace(/^assets\//, ''), `products/${p.slug}.html`); }).join('')}</div>` : ''}
+${sm.length ? `<div class="grid4"${big.length ? ' style="margin-top:20px"' : ''}>${sm.map((s) => itemLink(ITEM(s), tagOf(s))).join('')}</div>` : ''}
+<div class="cat-sol rv"><b>この分野の課題</b>${c.sol.map((s) => SOLN[s]).filter(Boolean).map((s) => `<a href="solutions/${s.slug}.html">${esc(s.title)}</a>`).join('')}</div></div>`; }).join('')}
+<p class="note rv" style="margin-top:40px">シャープの法人向け商品は、ここに載せていないものも含めて取り扱っています。各商品の説明はシャープ公式サイトの情報をもとにしています。機種・仕様・最新の情報は <a href="https://jp.sharp/business/products/" target="_blank" rel="noopener">シャープ 法人向け製品情報一覧 ↗</a> でご確認ください。価格はすべてお見積りです。</p>
+<p class="rv" style="margin-top:24px"><a class="btn line" href="solutions.html">課題から探す →</a> <a class="btn line" href="service.html">サービス一覧へ</a></p></div></section>
+<script type="application/ld+json">${PL_BC()}</script>`);
+}
 
 // ご販売店様向けの窓口ページ。事業の説明は business-bp.html にまとめ、ここはお取引の流れと窓口の案内に絞る。
 page('partner.html', 'ご販売店様へ｜お取引のご案内', '全国のOAディーラー様・販売店様向け。メディアブレイン ビジネスパートナーグループとのお取引の流れと窓口のご案内。', phero('Business Partner', 'ご販売店様へ', '全国のOAディーラー様・販売店様との、お取引のご案内です。') + `
@@ -1309,12 +1354,15 @@ ${nextMark(`blog/${p.slug}.html`)}
 
 // ---------- solutions.html + solutions/<slug>.html（企業の課題 × 商品・サービス。データは data/solutions.mjs） ----------
 {
-  const SOL_CATS = [...new Set(solutions.map((s) => s.cat))];
-  const solCard = (s) => `<a href="solutions/${s.slug}.html" class="bz-link rv" data-c="${esc(s.cat)}"><small style="font-family:var(--en);font-size:11px;letter-spacing:.2em;color:var(--red)">${s.n} ／ ${esc(s.cat)}</small><b>${esc(s.title)}</b><span>${esc(s.lead)}</span><i>VIEW</i></a>`;
-  page('solutions.html', '課題から探す｜企業のお困りごとと解決策', 'コスト削減、業務効率、セキュリティ、集客、採用、営業組織、インナーブランディング、経営の立て直しまで。企業の課題ごとに、メディアブレインの解決策をまとめました。', phero('Solutions', '課題から探す', 'OA・ICT・ホームページ・人と組織づくりまで。お困りごとから、解決の進め方と使える手段をご紹介します。') + `
-<section><div class="wrap"><div class="tabs">${['ALL', ...SOL_CATS].map((t, i) => `<button data-f="${esc(t)}"${i ? '' : ' class="on"'}>${esc(t)}</button>`).join('')}</div>
-<div class="grid3">${solutions.map(solCard).join('')}</div>
-<p class="rv" style="margin-top:40px"><a class="btn line" href="products.html">取扱商品の一覧へ →</a></p>
+  // カテゴリは data/catalog.mjs の SCATS。一覧・前後の課題はカテゴリ順に並べる（solutions の配列順は story の写真の割り当てに使うので並べ替えない）
+  const SOL_ORDER = SCATS.flatMap(([id]) => solutions.filter((s) => s.cat === id));
+  const solCard = (s) => { const ms = s.means.map(ITEM).filter(Boolean).slice(0, 4).map(([, n]) => n); return `<a href="solutions/${s.slug}.html" class="bz-link rv"><b>${esc(s.title)}</b><span>${esc(s.lead)}</span>${ms.length ? `<em class="sol-m">${ms.map((n) => `<u>${esc(n)}</u>`).join('')}</em>` : ''}<i>VIEW</i></a>`; };
+  page('solutions.html', '課題から探す｜企業のお困りごとと解決策', `${SCATS.map((c) => c[1]).join('、')}。企業の課題${solutions.length}件を${SCATS.length}のカテゴリに分け、解決の進め方と使える商品・サービスをまとめました。`, phero('Solutions', '課題から探す', `経営の課題を${SCATS.length}つのカテゴリに分けました。お困りごとから、解決の進め方と、使える商品・サービスをご紹介します。`) + `
+<section><div class="wrap"><nav class="cat-nav rv" aria-label="カテゴリ">${SCATS.map(([id, ja, en]) => `<a href="solutions.html#sc-${id}"><small>${en}</small>${esc(ja)}<i>${solutions.filter((s) => s.cat === id).length}</i></a>`).join('')}</nav>
+${SCATS.map(([id, ja, en, d]) => { const ss = SOL_ORDER.filter((s) => s.cat === id); const pcs = PCATS.filter((c) => c.sol.some((x) => ss.some((s) => s.slug === x))); return `<div class="cat-sec" id="sc-${id}"><div class="sh rv"><h2>${en}<small>${esc(ja)}</small></h2></div><p class="cat-lead rv">${esc(d)}</p>
+<div class="grid3">${ss.map(solCard).join('')}</div>
+${pcs.length ? `<div class="cat-sol rv"><b>この分野の商品・サービス</b>${pcs.map((c) => `<a href="products.html#pc-${c.id}">${esc(c.ja)}</a>`).join('')}</div>` : ''}</div>`; }).join('')}
+<p class="rv" style="margin-top:40px"><a class="btn line" href="products.html">取り扱い商品・サービスの一覧へ →</a></p>
 <p class="rv" style="margin-top:24px">当てはまる課題がない場合も、お気軽にご相談ください。<a href="consulting.html">代表・黒田によるコンサルティング</a>もお受けしています。</p></div></section>`);
 
   // ストーリー版（data/solutions.mjs の story があるページだけ。CSS は st2-）
@@ -1343,11 +1391,11 @@ ${fig}</div>
 ${c.ba ? `<div class="st2-ba"><div class="st2-b"><small>BEFORE</small><ul>${c.ba.before.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div><div class="st2-arw" aria-hidden="true"></div><div class="st2-a"><small>AFTER</small><ul>${c.ba.after.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div></div>` : ''}</article>`; }).join('\n')}
 <p class="st2-next rv">ここからは、この課題の要点と解決の進め方をまとめています。</p></div></section>`;
   solutions.forEach((s, i) => {
-    const means =[...s.means.map((m) => PDN[m]).filter(Boolean).map((r) => [`products/${r.slug}.html`, r.name, r.catch]), ...(s.extra || [])];
-    const nb = [solutions[i - 1], solutions[i + 1]];
+    const means0 = s.means.map(ITEM).filter(Boolean); const means = [...means0, ...(s.extra || []).filter(([h]) => !means0.some(([h0]) => h0 === h))];
+    const oi = SOL_ORDER.indexOf(s), nb = [SOL_ORDER[oi - 1], SOL_ORDER[oi + 1]];
     const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: s.title, description: s.lead, url: `${SITE}solutions/${s.slug}.html`, author: { '@type': 'Organization', name: '株式会社メディアブレイン', url: SITE }, publisher: { '@type': 'Organization', name: '株式会社メディアブレイン' } });
     page(`solutions/${s.slug}.html`, `${s.title}｜課題から探す`, esc(s.lead), `<div class="phero" data-en="Solutions"><div class="wrap">
-<div class="crumb"><a href="index.html">HOME</a> / <a href="solutions.html">課題から探す</a></div><div class="en-l">${s.n} ${s.en}</div><h1 style="font-size:clamp(24px,3.4vw,42px)">${esc(s.title)}</h1><p>${esc(s.lead)}</p></div></div>
+<div class="crumb"><a href="index.html">HOME</a> / <a href="solutions.html">課題から探す</a> / <a href="solutions.html#sc-${s.cat}">${esc(SCAT[s.cat].ja)}</a></div><div class="en-l">${s.n} ${s.en}</div><h1 style="font-size:clamp(24px,3.4vw,42px)">${esc(s.title)}</h1><p>${esc(s.lead)}</p></div></div>
 ${s.story ? st2Html(s) : ''}<section class="kz"><div class="wrap kz-g"><div class="kz-n rv"><b>${s.n}</b><span>${s.en}</span></div><div class="kz-b">
 <div class="rv"><h4>こんなお悩みはありませんか</h4><ul class="pain">${s.pain.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>
 <div class="rv"><h4>なぜ起きるのか</h4><p class="how">${esc(s.cause)}</p></div>

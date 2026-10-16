@@ -2008,3 +2008,21 @@ body.e nav .hs-list .hs-all a,body.e nav.open .hs-list .hs-all a{color:var(--red
 .soft .cr-cards .cr-wc{background:#fff}section:not(.soft) .cr-cards .cr-wc{background:var(--soft)}
 @media (max-width:900px){.cr-pos{grid-template-columns:1fr}.cr-pos a{min-height:0}}
 @media (max-width:760px){.cr-cards{grid-template-columns:1fr}}
+
+/* 課題から探す・取り扱い商品・サービスのカテゴリ一覧（2026-10-16） */
+.cat-nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-bottom:56px}
+.cat-nav a{position:relative;display:flex;flex-direction:column;gap:2px;padding:14px 44px 14px 16px;background:#fff;border:1px solid var(--line);font-weight:900;font-size:14px;line-height:1.5;transition:.2s}
+.cat-nav a small{font-family:var(--en);font-size:10px;letter-spacing:.18em;color:var(--red);font-weight:700}
+.cat-nav a i{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;font-family:var(--en);font-size:13px;color:var(--mute)}
+.cat-nav a:hover{border-color:var(--red);color:var(--red)}
+.cat-sec{margin-bottom:72px;scroll-margin-top:90px}
+.cat-lead{margin:-8px 0 22px;color:var(--mute);font-size:14px}
+.cat-sol{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:22px;padding:16px 18px;background:var(--soft,#f6f5f4);font-size:13px}
+.cat-sol b{font-size:12px;font-weight:900;margin-right:6px}
+.cat-sol a{padding:3px 12px;border:1px solid var(--red);color:var(--red);background:#fff;font-weight:700;transition:.2s}
+.cat-sol a:hover{background:var(--red);color:#fff}
+.sol-k{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--red)}
+.sol-m{display:flex;flex-wrap:wrap;gap:4px 6px;font-style:normal}
+.sol-m u{text-decoration:none;font-size:11px;padding:1px 8px;border:1px solid var(--line);color:var(--mute)}
+.pd-for .pain a{color:inherit;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}
+@media (max-width:600px){.cat-nav{grid-template-columns:1fr 1fr}.cat-nav a{font-size:13px;padding:12px 34px 12px 12px}.cat-sec{margin-bottom:56px}}
