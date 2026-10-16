@@ -2047,3 +2047,20 @@ body.e nav .hs-list .hs-all a,body.e nav.open .hs-list .hs-all a{color:var(--red
 #means,#site{scroll-margin-top:90px}
 @media (max-width:900px){.spx-g.spx-n3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.spx-g.spx-n1 .spx-c{flex-direction:column}.spx-g.spx-n1 .spx-im{min-height:0;aspect-ratio:16/10}.spx-g.spx-n1 .spx-tx{border-left:0;border-top:3px solid var(--red);padding:14px 16px 16px}.spx-g.spx-n2,.spx-g.spx-n3{grid-template-columns:1fr}.sol-jump a{font-size:12px;padding:8px 10px}}
+
+/* 人道トップ: 社員・お客様の写真の壁の前に代表（2026-10-16） */
+.jd-hero-top{position:relative;background:#f6f4f1;color:var(--ink,#111);overflow:hidden}
+.jd-hero-top .wrap{position:relative;z-index:2}
+.jd-hero-top .crumb,.jd-hero-top .crumb a{color:rgba(0,0,0,.55)}
+.jd-hero-top h1,.jd-hero-top h2,.jd-hero-top p{color:inherit}
+.jd-thx{margin-top:22px;font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--red)!important}
+.jd-wall{position:absolute;z-index:0;top:0;right:0;bottom:0;width:62%;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 10px;transform:rotate(-4deg) scale(1.15);transform-origin:70% 50%}
+.jd-wall::after{content:"";position:absolute;inset:-20%;background:linear-gradient(90deg,#f6f4f1 0%,rgba(246,244,241,.85) 18%,rgba(246,244,241,.25) 55%,rgba(246,244,241,.1) 100%)}
+.jd-col{display:flex;flex-direction:column;gap:10px;animation:jdUp 60s linear infinite}
+.jd-col:nth-child(even){animation-name:jdDown;animation-duration:70s}
+.jd-col img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;filter:saturate(.9)}
+@keyframes jdUp{to{transform:translateY(-50%)}}
+@keyframes jdDown{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+.jd-hero-top .jd-ph{position:relative;z-index:3;border-radius:0;max-width:400px;filter:drop-shadow(0 24px 40px rgba(0,0,0,.28))}
+@media (max-width:860px){.jd-wall{width:100%;opacity:.55}.jd-wall::after{background:linear-gradient(180deg,rgba(246,244,241,.95) 0%,rgba(246,244,241,.7) 45%,rgba(246,244,241,.2) 100%)}.jd-hero-top .jd-ph{max-width:260px}}
+@media (prefers-reduced-motion:reduce){.jd-col{animation:none}}
