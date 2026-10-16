@@ -707,7 +707,7 @@ ${siteSec(sitesForPcat(pc.id), 'あわせて見たい専門サイト')}
   const tagOf = (s) => kindTag(s, ITEM(s)?.[0]);
   page('products.html', '取り扱い商品・サービス｜複合機・ICT・シャープ法人向け商品', `複合機・プリンター、パソコン・電話、セキュリティ、会議・DX、サイネージ、店舗・流通、製造・物流、空調・オフィス環境、ヘルスケア、エネルギー、Web・ブランディング、営業・人材育成まで。メディアブレインの取り扱い商品・サービス${nItems}点を${PCATS.length}のカテゴリでご紹介します。`, phero('Products', '取り扱い商品・サービス', `OA機器やICTから、シャープの法人向け商品、ホームページ・人と組織づくりのサービスまで。${PCATS.length}のカテゴリに分けてご紹介します。`) + `
 <section><div class="wrap"><nav class="cat-nav rv" aria-label="カテゴリ">${PCATS.map((c) => `<a href="products.html#pc-${c.id}"><small>${c.en}</small>${esc(c.ja)}<i>${c.items.length}</i></a>`).join('')}</nav>
-${PCATS.map((c) => { const big = c.items.filter((s) => PDN[s]); const sm = c.items.filter((s) => !PDN[s]); return `<div class="cat-sec" id="pc-${c.id}"><div class="sh rv"><h2>${c.en}<small>${esc(c.ja)}</small></h2></div><p class="cat-lead rv">${esc(c.lead)}</p>
+${PCATS.map((c) => { const big = c.items.filter((s) => PDN[s]); const sh0 = sitesForPcat(c.id).map((x) => siteHref(x.href)); const sm = c.items.filter((s) => !PDN[s] && !(SVN[s] && sh0.includes(siteHref(SVN[s].href)))); return `<div class="cat-sec" id="pc-${c.id}"><div class="sh rv"><h2>${c.en}<small>${esc(c.ja)}</small></h2></div><p class="cat-lead rv">${esc(c.lead)}</p>
 ${big.length ? `<div class="grid4">${big.map((s) => { const p = PDN[s]; return card(esc(p.name), p.catch, [esc(p.en)], PD(p.img).replace(/^assets\//, ''), `products/${p.slug}.html`); }).join('')}</div>` : ''}
 ${sm.length ? `<div class="grid4"${big.length ? ' style="margin-top:20px"' : ''}>${sm.map((s) => itemLink(ITEM(s), tagOf(s))).join('')}</div>` : ''}
 ${sitesForPcat(c.id).length ? `<div class="spx-g spx-mini">${sitesForPcat(c.id).map(siteCard).join('')}</div>` : ''}

@@ -101,3 +101,14 @@ export const PCATS = [
   { id: 'web', ja: 'Web・集客・ブランディング', en: 'WEB & BRANDING', lead: 'ホームページ、ブランディング、社内報まで', items: ['svc-web', 'svc-concierge', 'svc-branding', 'svc-newsletter', 'svc-growthlab'], sol: ['no-inquiry', 'brand-message', 'restaurant', 'info-share'] },
   { id: 'people', ja: '営業・人材育成・組織づくり', en: 'SALES & PEOPLE', lead: '営業の仕組み、人財育成、理念浸透、カスハラ対策まで', items: ['svc-growth', 'svc-teleapo', 'svc-communia', 'svc-inner', 'svc-consulting', 'svc-kasuhara'], sol: ['sales-team', 'new-clients', 'hiring', 'training', 'management', 'inner-branding', 'customer-harassment'] },
 ];
+
+// 専門サイト（課題・商品カテゴリとの対応。課題ページ・一覧ページの「専門サイトで詳しく」に出す）。img は assets からのパス（sites/ で始まるものはそのまま）
+export const SITES = [
+  { href: 'sites/growth/index.html', name: 'GROWTH PLUS+', en: 'SALES GROWTH', desc: '営業の成長を支えるアプリケーション。行動を習慣にし、人が育つ営業組織へ。', img: 'assets/gp-photo-hero.jpg', sols: ['sales-team', 'new-clients', 'training'], pcats: ['people'] },
+  { href: 'sites/concierge/index.html', name: 'MBコンシェル', en: 'WEB', desc: 'ホームページ制作・ネットショップ構築・システム構築・Webマーケティングのご相談。', img: 'sites/concierge/chara/12-800.webp', sols: ['no-inquiry', 'brand-message', 'hiring'], pcats: ['web'] },
+  { href: 'sites/kintone/index.html', name: 'kintone 導入支援', en: 'KINTONE', desc: '紙やExcelの業務を、専門家と一緒に進める「支援型導入」で仕組みに。', img: 'assets/office-2026/office-1-800.webp', sols: ['paperwork', 'info-share', 'inventory'], pcats: ['meeting'] },
+  { href: 'sites/pcs/index.html', name: 'COMMUNIA', en: 'HUMAN DEVELOPMENT', desc: '人と組織の可能性をひらく、メディアブレインの人財育成プロジェクト。', img: 'sites/pcs/img/trainer-a.webp', sols: ['training', 'hiring', 'management'], pcats: ['people'] },
+  { href: 'sites/growth-lab/index.html', name: 'Growth Lab', en: 'DIGITAL FOR SHOPS', desc: '山梨のお店を、デジタルで育てる。集客とお店のデジタル化を支援します。', img: 'assets/business/food-marimo-1200.jpg', sols: ['restaurant', 'store-checkout', 'storefront', 'waiting-line'], pcats: ['store', 'web'] },
+  { href: 'sites/medicos/index.html#corp', name: 'メディコス 法人様向け体力測定', en: 'GROUP · HEALTH', desc: 'グループ会社メディコスの体力測定。社員の健康づくりや健康経営の取り組みに。', img: 'assets/works/medicos-2-1200.jpg', sols: ['health-care'], pcats: ['health'] },
+  { href: 'sites/book/index.html', name: '代表・黒田の著書', en: 'BOOK', desc: '倒産の危機から、働きがいのある職場をつくるまで。代表が自社で実践してきたこと。', img: 'assets/book-cover.webp', sols: ['management', 'inner-branding'], pcats: ['people'] },
+];
