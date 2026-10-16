@@ -2075,19 +2075,24 @@ page('search.html', 'サイト内検索', '株式会社メディアブレイン�
 <noscript><p>検索には JavaScript を有効にしてください。</p></noscript>
 </div></section>`, { noCta: true, noindex: true });
 
-// ---------- solutions/story/<slug>.html（課題の物語版。GROWTH PLUS+ 物語版と同じ見た目。データは data/story-mode.mjs、CSS/JS は assets/story-mode.*） ----------
+// ---------- solutions/story/<slug>.html（課題の物語版。映画の公式サイトの作りを手本にした版。データは data/story-mode.mjs、CSS/JS は assets/story-film.*） ----------
 {
   const R2 = '../../';
   const br = (t) => t.split('/').join('<br>');
+  const TH = { 'sales-team': 't-sales', hiring: 't-hire', 'inner-branding': 't-ib' };
   const TV = { 'sales-team': 'pd-sunrise', hiring: 'pd-crossing', 'inner-branding': 'pd-crossing' };
   const rel = (h) => (/^[a-z]+:/.test(h) ? h : R2 + h);
-  const vid = (v) => `<video muted loop playsinline preload="none" data-poster="${R2}assets/video/poster/${v}.jpg"><source data-src="${R2}assets/video/${v}.mp4" type="video/mp4"></video>`;
+  const PO = (v) => `${R2}assets/video/poster/${v}.jpg`, MV = (v) => `${R2}assets/video/${v}.mp4`;
+  const vid = (v, cls = '') => `<video${cls} muted loop playsinline preload="none" poster="${PO(v)}" data-auto><source data-src="${MV(v)}" type="video/mp4"></video>`;
   storyModes.forEach((m) => {
     const s = SOLN[m.sol]; const file = `solutions/story/${m.slug}.html`;
     const items = [...s.means.map((x) => [x, ITEM(x)]).filter(([, it]) => it), ...(s.extra || []).map((e) => [null, e])].filter(([, it], i, a) => a.findIndex(([, y]) => y[0] === it[0]) === i);
     const sts = sitesForSols([s.slug]);
+    const others = storyModes.filter((x) => x !== m);
     const cta = `${R2}contact.html?kind=${s.kind}&amp;topic=${s.topic}`;
     const title = `${m.title}｜物語で読む「${s.title}」｜株式会社メディアブレイン`;
+    const tv = TV[m.slug] || 'pd-crossing';
+    const cuts = m.scenes.map((c) => ({ v: MV(c.v), poster: PO(c.v), t: c.h.split('/').join('') }));
     const html = `<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -2100,73 +2105,90 @@ page('search.html', 'サイト内検索', '株式会社メディアブレイン�
 <link rel="icon" href="${R2}assets/icon-mb.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${R2}assets/story-mode.css">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+JP:wght@400;600&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${R2}assets/story-film.css">
 </head>
-<body data-side="player">
-<div class="grain" aria-hidden="true"></div><div class="bar" id="bar" aria-hidden="true"></div><div class="cur" id="cur" aria-hidden="true"></div>
+<body class="${TH[m.slug] || 't-sales'}">
 <header class="hd">
-<a class="lg" href="${R2}index.html"><b>MEDIA BRAIN</b></a>
-<nav aria-label="ページ内"><a href="#days">Story</a><a href="#check">Check</a><a href="#how">How</a><a class="dl" href="${cta}">Contact</a></nav>
+<a class="lg" href="${R2}index.html">MEDIA BRAIN</a>
+<nav aria-label="ページ内"><a href="#intro">INTRODUCTION</a><a href="#trailer">TRAILER</a><a href="#story">STORY</a><a href="#character">CHARACTER</a><a href="#check">CHECK</a><a href="#solution">SOLUTION</a></nav>
+<a class="ct" href="${cta}">相談する</a>
 </header>
-<div class="day" id="dayc" aria-hidden="true"><b id="dayn">001</b><small>DAYS OF CHANGE</small></div>
-<main id="top">
-<section class="op"><div>
-${m.op.map((p) => `<p class="chars">${br(p)}</p>`).join('\n')}
-<p class="sub fade">SCROLL<span class="scroll"></span></p>
-</div></section>
-<section class="tt">
-<div class="media">${vid(TV[m.slug] || 'pd-crossing')}</div>
+<main>
+<section class="kv" aria-label="${esc(m.title)}">
+<div class="bg">${vid(tv)}</div>
 <div class="c">
-<span class="awd fade">課題から探す ／ ${esc(SCAT[s.cat].ja)}</span>
-<h1 class="split">${m.en}</h1>
-<p class="cp fade">${esc(m.title)}</p>
-<p class="by fade">${esc(m.catch)}</p>
-<span class="line fade"></span>
+<span class="badge"><i></i>STORY MODE ／ 課題から探す・${esc(SCAT[s.cat].ja)}</span>
+<h1>${esc(m.title)}</h1>
+<p class="cp">${esc(m.catch)}</p>
+<div class="meta"><span><b>${String(m.scenes.length).padStart(2, '0')}</b>SCENES</span><button class="play" type="button" data-trailer><span></span>予告を見る</button></div>
 </div>
+<span class="scroll">SCROLL</span>
 </section>
-<section class="book" id="days" aria-label="物語">
-<div class="stage">
-${m.scenes.map((c, i) => `<div class="m${i ? '' : ' on'}" data-side="player" data-i="${i}">${vid(c.v)}</div>`).join('\n')}
-<div class="clock"><b id="clk"><span>${m.scenes[0].t}</span></b><small id="clks">${m.scenes[0].s}</small></div>
-<div class="prog">${m.scenes.map((c, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>
+
+<section class="sec intro" id="intro"><div class="in">
+<div class="hd2 rv"><span class="en">INTRODUCTION</span><small>はじめに</small></div>
+${m.op.map((p) => `<p class="rv">${br(esc(p))}</p>`).join('\n')}
+<p class="lead rv">${esc(s.lead)}<br>${esc(m.cast)}を主人公にした、よくあるご相談をもとにした物語です。</p>
+</div></section>
+
+<section class="sec" id="trailer"><div class="in">
+<div class="hd2 rv"><span class="en">TRAILER</span><small>予告</small></div>
+<div class="tr rv" role="button" tabindex="0" aria-label="予告を再生する" data-poster="${PO(m.scenes[0].v)}" data-cuts="${esc(JSON.stringify(cuts))}">
+<div class="p"><img src="${PO(m.scenes[0].v)}" alt="" loading="lazy"></div>
+<div class="pb"><i></i>PLAY TRAILER</div>
+<span class="no"></span><p class="sub" aria-live="polite"></p><span class="bar"></span>
 </div>
-<div class="chs" data-side="player">
-<p class="cast fade"><small>Main character</small>${esc(m.cast)}</p>
-${m.scenes.map((c, i) => `<article class="ch" data-i="${i}" data-t="${c.t}" data-s="${c.s}"><div class="box">
-<p class="lb fade">${c.lb[0]}<b>${esc(c.lb[1])}</b></p>
-<h2 class="chars">${br(esc(c.h))}</h2>
-${c.lines.map((l) => `<p class="lines">${br(esc(l))}</p>`).join('\n')}
-${c.mono ? `<p class="mono fade">「${esc(c.mono)}」</p>` : ''}${c.mb ? `<p class="mbn fade"><small>Media Brain</small>${esc(c.mb)}</p>` : ''}
+<p class="trn rv">場面の映像と見出しを、順にお見せします（音は出ません）。</p>
+</div></section>
+
+<section class="sec" id="story"><div class="in">
+<div class="hd2 rv"><span class="en">STORY</span><small>物語</small></div>
+${m.scenes.map((c, i) => `<article class="sc">
+<div class="fig clip"><span class="n">${String(i + 1).padStart(2, '0')}</span>${vid(c.v)}<span class="t">${c.t}</span></div>
+<div class="tx rv"><p class="lb">${c.lb[0]}<b>${esc(c.lb[1])}</b></p>
+<h3>${br(esc(c.h))}</h3>
+${c.lines.map((l) => `<p>${br(esc(l))}</p>`).join('\n')}
+${c.mono ? `<p class="mono">「${esc(c.mono)}」</p>` : ''}${c.mb ? `<p class="mbn"><small>Media Brain</small>${esc(c.mb)}</p>` : ''}
 </div></article>`).join('\n')}
-<p class="fic">※よくあるご相談をもとにした物語です。登場する会社・人物は架空です。</p>
-</div>
-</section>
-<section class="chk" id="check"><div class="ck" data-r="${esc(JSON.stringify(m.check.r))}">
-<p class="en">Self check</p>
-<h2>${br(m.check.h)}</h2>
-<ul>${s.pain.map((p, i) => `<li><button type="button" aria-pressed="false"><i>0${i + 1}</i>${esc(p)}</button></li>`).join('')}</ul>
-<p class="res" aria-live="polite">${m.check.r[0]}</p>
+<p class="fic">※よくあるご相談をもとにした物語です。登場する会社・人物は架空です。映像はフリー素材で、登場人物とは関係ありません。</p>
 </div></section>
-<section class="st"><div><h2 class="lit">${br(m.stmt)}</h2><p>${esc(s.cause)}</p></div></section>
-<section class="sec how" id="how"><div class="in">
-<div class="hd2"><span class="en">How we help</span><span>解決の進め方</span></div>
-<ol>${s.steps.map(([b, p], i) => `<li><span class="en">0${i + 1}</span><h3>${esc(b)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>
-<div class="means">${items.map(([x, [h, n, d]]) => `<a href="${rel(h)}"><small>${kindTag(x, h) || 'Media Brain'}</small>${esc(n)}</a>`).join('')}</div>
+
+<section class="sec" id="character"><div class="in">
+<div class="hd2 rv"><span class="en">CHARACTER</span><small>登場人物</small></div>
+<div class="cs">${m.chars.map(([r, n, d, q, v]) => `<article class="cc rv"><div class="im"><img src="${PO(v)}" alt="" loading="lazy"></div><div class="tx"><small>${esc(r)}</small><b>${esc(n)}</b><p>${esc(d)}</p><q>${esc(q)}</q></div></article>`).join('')}<article class="cc mb rv"><div class="im"><span>MEDIA<br>BRAIN</span></div><div class="tx"><small>相談相手</small><b>メディアブレイン</b><p>山梨のメディアブレイン。原因を一緒に整理し、解決の手段を選ぶところから伴走します。</p><q>${esc((m.scenes.find((c) => c.mb) || {}).mb || 'まず、今の状態を一緒に見てみましょう。')}</q></div></article></div>
 </div></section>
-<section class="end" id="contact"><div>
-<p class="en">Next step</p>
-<h2>まずは、<br>今の状況を<br>聞かせてください。</h2>
-<p>${esc(s.first)}から始められます。ご相談の内容は外部に出しません。<br>お電話（${TEL}）でも受け付けています。</p>
-<div class="cta"><a class="btn r" href="${cta}">${esc(s.ctaLabel || 'この課題を相談する')}</a><a class="btn" href="${R2}solutions/${s.slug}.html">課題の解説を読む</a></div>
-${sts.length ? `<div class="sitec">${sts.map((x) => `<a href="${rel(x.href)}"><img src="${rel(x.img)}" alt="" loading="lazy"><small>${x.en}</small><b>${esc(x.name)}</b><span>${esc(x.desc)}</span></a>`).join('')}</div>` : ''}
-<a class="alt" href="${R2}solutions.html">ほかの課題を見る →</a>
+
+<section class="sec" id="check"><div class="in">
+<div class="hd2 rv"><span class="en">SELF CHECK</span><small>${br(m.check.h).replace(/<br>/g, '')}</small></div>
+<div class="ck rv" data-r="${esc(JSON.stringify(m.check.r))}"><ul>${s.pain.map((p, i) => `<li><button type="button" aria-pressed="false"><i>0${i + 1}</i>${esc(p)}</button></li>`).join('')}</ul><p class="res" aria-live="polite">${m.check.r[0]}</p></div>
 </div></section>
+
+<section class="st"><h2 class="rv">${br(m.stmt)}</h2><p class="rv">${esc(s.cause)}</p></section>
+
+<section class="sec how" id="solution"><div class="in">
+<div class="hd2 rv"><span class="en">SOLUTION</span><small>解決の進め方</small></div>
+<ol>${s.steps.map(([b, p], i) => `<li class="rv"><span class="en">0${i + 1}</span><h3>${esc(b)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>
+<div class="means rv">${items.map(([x, [h, n]]) => `<a href="${rel(h)}"><small>${kindTag(x, h) || 'メディアブレイン'}</small>${esc(n)}</a>`).join('')}</div>
+</div></section>
+
+<section class="sec ct2" id="contact"><div class="in">
+<div class="hd2 rv"><span class="en">CONTACT</span><small>ご相談の窓口</small></div>
+<h2 class="rv">まずは、今の状況を<br>聞かせてください。</h2>
+<p class="rv">${esc(s.first)}から始められます。ご相談の内容は外部に出しません。<br>受付時間 月〜金 9:30〜18:00</p>
+<a class="tel rv" href="tel:${TEL}">${TEL}</a>
+<div class="cta rv"><a class="btn r" href="${cta}">${esc(s.ctaLabel || 'この課題を相談する')}</a><a class="btn" href="${R2}solutions/${s.slug}.html">課題の解説を読む</a></div>
+</div></section>
+
+<section class="bn"><div class="in"><h2>RELATED</h2><div class="bns">
+${sts.map((x) => `<a href="${rel(x.href)}"><img src="${rel(x.img)}" alt="" loading="lazy"><small>SPECIALTY SITE</small><b>${esc(x.name)}</b><span>${esc(x.desc)}</span></a>`).join('')}
+${others.map((x) => `<a href="${x.slug}.html"><img src="${PO(x.scenes[0].v)}" alt="" loading="lazy"><small>STORY MODE</small><b>${esc(x.title)}</b><span>${esc(x.catch)}</span></a>`).join('')}
+<a href="${R2}solutions.html"><img src="${R2}assets/office-2026/office-10-800.webp" alt="" loading="lazy"><small>SOLUTIONS</small><b>課題から探す</b><span>${solutions.length}件の課題と、解決の進め方</span></a>
+</div></div></section>
 </main>
-<footer class="ft"><span>株式会社メディアブレイン ／ 課題から探す</span><a href="${R2}index.html">トップページ</a><a href="${R2}solutions.html">課題から探す</a><a href="${R2}products.html">取り扱い商品・サービス</a><a href="${R2}privacy.html">プライバシーポリシー</a><small>© MediaBrain Inc.</small></footer>
-<a class="modesw" href="${R2}solutions/${s.slug}.html" data-go><span class="dot"></span><span><small>STANDARD</small>通常版で読む</span></a>
-<div class="wipe" id="wipe" aria-hidden="true"></div>
-<script src="${R2}assets/story-mode.js"></script>
+<footer class="ft"><span>株式会社メディアブレイン</span><a href="${R2}index.html">トップページ</a><a href="${R2}solutions.html">課題から探す</a><a href="${R2}products.html">取り扱い商品・サービス</a><a href="${R2}privacy.html">プライバシーポリシー</a><small>© MediaBrain Inc.</small></footer>
+<a class="back" href="${R2}solutions/${s.slug}.html"><small>STANDARD</small>通常版で読む</a>
+<script src="${R2}assets/story-film.js"></script>
 </body>
 </html>
 `;
