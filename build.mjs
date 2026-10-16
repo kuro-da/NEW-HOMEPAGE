@@ -766,7 +766,7 @@ ${(() => { const nw = newsList.filter((p) => /休業|休暇|遅延/.test(p.title
 <div class="btns" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px"><a class="btn" href="${AMZ}" target="_blank" rel="noopener">Amazonで購入する ↗</a></div>
 <p class="bk-note">紀伊國屋書店・有隣堂をはじめ、全国の書店でも販売中です。</p></div></div></section>
 
-<section><div class="wrap bk-au"><div class="rv"><img src="${A('book-author.webp')}" alt="著者 黒田啓彰" loading="lazy" width="900" height="1020"></div><div class="rv">${sh('About The Author', '著者紹介')}
+<section><div class="wrap bk-au"><div class="rv"><img src="${A('ceo-cut-3.webp')}" alt="著者 黒田啓彰" loading="lazy" width="754" height="1600"></div><div class="rv">${sh('About The Author', '著者紹介')}
 <b>黒田 啓彰</b><small>株式会社メディアブレイン 代表取締役社長</small>
 <p>10期連続黒字を達成したのち、経営の失敗で倒産の危機に直面。銀行からの毎日の催促、社員からの信頼の喪失、さらに不治の病による緊急入院を経験し、すべてを失う寸前まで追い込まれる。そこで出会ったある言葉をきっかけに、「人を大切にする経営」へと大きく舵を切る。離職率ほぼゼロ・週休3日・副業兼業OKを実現しながら業績も回復し、2025年3月に「日本でいちばん大切にしたい会社」大賞 審査員特別賞を受賞。</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><a class="btn line" href="company.html">会社概要</a><a class="btn line" href="e1000.html">ENTREPRENEURSHIP 1000</a></div></div></div></section>
@@ -1413,7 +1413,7 @@ ${SL_SOL[s.slug] ? storyMark(SL_SOL[s.slug], 3, 'MB STARLIGHT', 'あわせて読
 
 // ---------- consulting.html（代表・黒田によるコンサルティング。2026-10-11 黒田さん談: 中小企業のコンサルティングを多数。料金・社数は載せない） ----------
 page('consulting.html', '代表によるコンサルティング｜経営・組織づくり', 'メディアブレイン代表・黒田啓彰が、経営の立て直し、人を大切にする職場づくり、営業組織、インナーブランディングを直接ご支援します。', phero('Consulting', '代表・黒田が、直接関わります。', '倒産寸前からの立て直しと、働きがいのある職場づくり。自社で実践してきたことをもとに、経営と組織づくりをご支援します。') + `
-<section><div class="wrap bk-au"><div class="rv"><img src="${A('book-author.webp')}" alt="代表取締役社長 黒田啓彰" loading="lazy" width="900" height="1020"></div><div class="rv">${sh('Profile', 'コンサルタント')}
+<section><div class="wrap bk-au"><div class="rv"><img src="${A('ceo-cut-1.webp')}" alt="代表取締役社長 黒田啓彰" loading="lazy" width="1066" height="1600"></div><div class="rv">${sh('Profile', 'コンサルタント')}
 <b>黒田 啓彰</b><small>株式会社メディアブレイン 代表取締役社長</small>
 <p>経営の失敗で倒産の危機に直面したのち、「人を大切にする経営」へと舵を切り、会社を立て直す。2025年3月、「日本でいちばん大切にしたい会社」大賞 審査員特別賞を受賞。著書に『「人生」も「会社」も一度ぜんぶ失ったからズバ抜けて働きがいのある職場を作ってみた』（ダイヤモンド社）。</p>
 <p>これまでに、多くの中小企業で経営と組織づくりのコンサルティングを手がけてきました。</p>
@@ -1947,7 +1947,7 @@ ${card('is-gl', 'sites/growth-lab/index.html', 'assets/business/food-marimo-1200
 {
   const jp = jindo.filter((p) => !p.draft).sort((a, b) => b.date.localeCompare(a.date));
   const jcats = [...new Set(jp.map((p) => p.cat))];
-  const jhero = (inner, ph) => `<div class="jd-hero${ph ? ' jd-hero-top' : ''}"><div class="wrap${ph ? ' jd-hg' : ''}">${ph ? `<div>${inner}</div><img class="jd-ph" src="${A('book-author.webp')}" alt="株式会社メディアブレイン 代表取締役社長 黒田 啓彰" width="900" height="1020">` : inner}</div></div>`;
+  const jhero = (inner, ph) => `<div class="jd-hero${ph ? ' jd-hero-top' : ''}"><div class="wrap${ph ? ' jd-hg' : ''}">${ph ? `<div>${inner}</div><img class="jd-ph" src="${A('ceo-cut-2.webp')}" alt="株式会社メディアブレイン 代表取締役社長 黒田 啓彰" width="900" height="1020">` : inner}</div></div>`;
   const jcard = (p) => `<a href="jindo/${p.slug}.html" class="jd-item ncard rv" data-c="${esc(p.cat)}"><div class="meta"><time datetime="${p.date}">${p.date.replace(/-/g, '.')}</time><span class="ct">${esc(p.cat)}</span></div><h3>${esc(p.title)}</h3><p>${esc(plain(p))}</p></a>`;
   page('jindo.html', '人道｜代表・黒田啓彰の考え方', 'メディアブレイン代表・黒田啓彰が、毎朝社員に送っている「気付き」をもとに、経営や仕事、人との向き合い方について綴るブログ「人道」。', jhero(`<div class="crumb"><a href="index.html">HOME</a> / 人道</div><div class="en-l">JINDO ／ 人道</div>
 <h1 class="jd-catch">${JINDO_CATCH[0]}</h1><p class="jd-lead">${JINDO_CATCH[1]}</p><p class="jd-by">株式会社メディアブレイン 代表取締役社長　黒田 啓彰</p>`, true) + `
