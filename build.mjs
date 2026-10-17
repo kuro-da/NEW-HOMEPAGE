@@ -32,7 +32,7 @@ const NAV = [
   ['vision.html', 'ビジョン', [['vision.html#philosophy', '経営理念'], ['vision.html#kokoroe', 'メディアブレインの心得'], ['vision.html#brand', 'ブランドビジョン'], ['company.html', '会社概要'], ['jindo.html', '人道（代表のブログ）']]],
   ['business.html', '事業案内', [['business-bp.html', 'ビジネスパートナー（OA卸）'], ['business-am.html', 'オフィスコンサルティング（法人直販）'], ['business-it.html', 'デジタルソリューション（ICT）'], ['business-food.html', '飲食事業部'], ['partner.html', 'ご販売店様へ（お取引のご案内）']]],
   ['group.html', 'MBグループ', [['group.html#mediabrain', 'メディアブレイン'], ['group.html#sanshido', '山紫堂'], ['group.html#medicos', 'メディコス'], ['group.html#okuda', '奥田商会'], ['group.html#oakfield', 'オークフィールド'], ['group.html#taskraiz', 'タスクライズ'], ['group.html#agriyell', 'メディアブレインアグリエール'], ['group.html#senyo', 'センヨフーズ'], ['group.html#academy', 'メディアブレインユナイテッドアカデミー']]],
-  ['service.html', 'サービス', [['sites/concierge/index.html', 'MBコンシェル（HP・Web制作）'], ['ai-dev.html', 'AIアプリ開発'], ['ai-teleapo.html', 'AIテレアポ'], ['sites/kintone/index.html', 'kintone 導入支援'], ['sites/pcs/index.html', 'COMMUNIA（人財育成）'], ['sites/growth-lab/index.html', 'Growth Lab（お店のデジタル支援）'], ['solutions.html', '課題から探す（課題解決）'], ['solutions.html#industry', '業種から探す'], ['selfcheck.html', 'かんたんセルフチェック'], ['products.html', '取り扱い商品・サービス'], ['branding.html', 'ブランディング（インナー・アウター）'], ['newsletter-service.html', '社内報制作'], ['consulting.html', '代表によるコンサルティング'], ['sites/growth/index.html', 'GROWTH PLUS+（営業にAIを）'], ['service.html#k-energy', '節電・アイグリーズ'], ['web.html', '売れるHP（ホームページ制作）'], ['service.html#k-people', 'カスハラ対策'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-ict', 'ICT・セキュリティ'], ['service.html#k-place', '場づくり']]],
+  ['service.html', 'サービス', [['#h', '探す'], ['service.html', 'サービス一覧'], ['solutions.html', '課題から探す'], ['products.html', '商品・サービスから探す'], ['solutions.html#industry', '業種から探す'], ['selfcheck.html', 'かんたんセルフチェック'], ['#h', 'GROWTH 360'], ['growth360.html', 'GROWTH 360 シリーズ'], ['sites/growth/index.html', 'GROWTH PLUS+'], ['sites/growth-lab/index.html', 'GROWTH LAB'], ['products/gift-printer.html', 'GROWTH PRINTER（Gプリ）'], ['newsletter-service.html', 'GROWTH MEDIA（社内報）'], ['#h', 'AI・DX'], ['ai-dev.html', 'AIアプリ開発'], ['ai-teleapo.html', 'AIテレアポ'], ['sites/kintone/index.html', 'kintone 導入支援'], ['service.html#k-ict', 'ICT・セキュリティ'], ['#h', 'Web・ブランディング'], ['web.html', '売れるHP'], ['sites/concierge/index.html', 'MBコンシェル（HP・Web制作）'], ['branding.html', 'ブランディング'], ['#h', '人と組織'], ['sites/pcs/index.html', 'COMMUNIA（人財育成）'], ['consulting.html', '代表によるコンサルティング'], ['service.html#k-people', 'カスハラ対策'], ['#h', 'オフィス・環境'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-energy', '節電・アイグリーズ'], ['service.html#k-place', '場づくり']]],
   ['works.html', '導入実績', []],
   ['news.html', 'お知らせ', [['news.html', 'お知らせ'], ['story/index.html', 'MB STORY（社内報）'], ['blog.html', 'ブログ']]],
   ['jindo.html', '人道', []],
@@ -101,9 +101,11 @@ const splash = `<div id="splash" aria-hidden="true"><div class="in"><img class="
 // サイト内検索（assets/search.js・assets/search-index.json。検索語は外部に送らない。2026-10-14 黒田さん依頼）
 const HS_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const HS = `<form class="hs" role="search" action="search.html" method="get" autocomplete="off"><button class="hs-tg" type="button" aria-label="サイト内検索を開く" aria-expanded="false" aria-controls="hs-f">${HS_ICON}</button><div class="hs-f" id="hs-f"><label class="vh" for="hs-q">サイト内検索</label><span class="hs-i">${HS_ICON}</span><input id="hs-q" class="hs-q" type="search" name="q" placeholder="サイト内検索" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hs-list" enterkeyhint="search"><ul class="hs-list" id="hs-list" role="listbox" aria-label="検索候補" hidden></ul></div></form>`;
+// サブメニュー: ['#h', '見出し'] で区切ると、見出しつきの段組み（メガメニュー）になる
+const subHtml = (sub) => { if (!sub.some(([h]) => h === '#h')) return `<div class="sub">${sub.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>`; const cols = []; sub.forEach(([sh, st]) => { if (sh === '#h') cols.push([st, []]); else cols[cols.length - 1][1].push([sh, st]); }); return `<div class="sub mega">${cols.map(([h, xs]) => `<div class="sub-col"><b class="sub-h">${h}</b>${xs.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>`).join('')}</div>`; };
 const header = (cur) => `<header><div class="wrap bar">
 <a href="index.html" class="logo" aria-label="株式会社メディアブレイン"><img src="${A('logo.png')}" alt="mediaBRAIN Grit For The Customer"></a>
-<nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'works.html' && cur.startsWith('works/')) || (h === 'service.html' && /^(products[\/.]|solutions|inner-branding|branding|consulting|ai-dev|ai-teleapo|industry|selfcheck)/.test(cur)) || (h === 'jindo.html' && cur.startsWith('jindo/')) || (h === 'recruit.html' && cur.startsWith('recruit-career-')) ? ' class="on"' : ''}>${t}</a>${sub.length ? `<div class="sub">${sub.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>` : ''}</li>`).join('')}</ul>${HS}</nav>
+<nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'works.html' && cur.startsWith('works/')) || (h === 'service.html' && /^(products[\/.]|solutions|inner-branding|branding|consulting|ai-dev|ai-teleapo|industry|selfcheck)/.test(cur)) || (h === 'jindo.html' && cur.startsWith('jindo/')) || (h === 'recruit.html' && cur.startsWith('recruit-career-')) ? ' class="on"' : ''}>${t}</a>${sub.length ? subHtml(sub) : ''}</li>`).join('')}</ul>${HS}</nav>
 <div class="hr"><a class="tel h" href="tel:${TEL}">${TEL}</a><a class="btn s" href="contact.html">お問い合わせ</a><button class="menu" id="menu" aria-label="メニュー" aria-controls="nav" aria-expanded="false">MENU</button></div></div></header><main>`;
 
 const cta = `<section class="cta-band"><div class="wrap">
@@ -139,6 +141,13 @@ const AI_IMG = (d) => { const pk = { 'pkg-care': ['jp-care.jpg', 'svc-care.jpg']
 const AI_GRP_OF = (sl) => { const k = String(sl).replace(/^ai-/, ''); const m = AI_MORE.find((d) => d.slug === k); return m ? m.group : AI_GOF[k]; };
 const AI_GOF = { knowledge: 'docs', document: 'docs', reading: 'docs', chat: 'customer', sales: 'sales', app: 'app', custom: 'app', literacy: 'app' };
 const faqSec = (faq, cls = '') => faq?.length ? `<section${cls}><div class="wrap">${sh('FAQ', 'よくあるご質問')}<div class="faq">${faq.map(([q, an]) => `<details class="rv"><summary>${esc(q)}</summary><p>${esc(an)}</p></details>`).join('')}</div><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, an]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: an } })) })}</script></div></section>` : '';
+const G360 = [
+  { n: 'GROWTH PLUS+', en: 'SALES', h: '営業が育ち、売上が伸びる', p: '一人ひとりの成長を支える、営業の成長支援アプリケーション。AIが個性に合わせて声をかけ、朝・昼・夜の短いサイクルで行動を習慣に変えます。', href: 'sites/growth/index.html', img: 'jp-manager.jpg' },
+  { n: 'GROWTH LAB', en: 'SHOP', h: '山梨のお店を、デジタルで育てる', p: '飲食店・小売店などのお店の集客とデジタル化を支援します。お店の現場を知る私たちが、一緒に考えます。', href: 'sites/growth-lab/index.html', img: 'jp-store.jpg' },
+  { n: 'GROWTH PRINTER', en: 'PRINT', sub: 'Gプリ', h: '初期費用0円で、プリンターを', p: '本体費用と導入費用が無料で、初期費用0円で導入できるプリンターのサービス（導入には一部条件があります）。', href: 'products/gift-printer.html', img: 'jp-docs.jpg' },
+  { n: 'GROWTH CYBER PROTECT', en: 'SECURITY', h: '会社の情報を、守り続ける', p: '中小企業の情報を守るためのセキュリティサービスを準備しています。今のセキュリティ対策のご相談は、ICT・セキュリティでお受けしています。', href: 'service.html#k-ict', soon: true, img: 'svc-security.jpg' },
+  { n: 'GROWTH MEDIA', en: 'MEDIA', sub: '社内報', h: '会社の想いを、伝わる形に', p: '紙の社内報、デジタルブック、Webまで。会社の考え方と社員の様子を伝える社内報を、企画から制作します。', href: 'newsletter-service.html', img: 'jp-meeting.jpg' },
+];
 const phero = (en, ja, lead) => `<div class="phero" data-en="${en}"><div class="wrap">
 <div class="crumb"><a href="index.html">HOME</a> / ${ja}</div><div class="en-l">${en.toUpperCase()}</div><h1>${ja}</h1>${lead ? `<p class="lead" style="margin-top:16px">${lead}</p>` : ''}</div></div>`;
 
@@ -1279,10 +1288,12 @@ ${ofStrip([[2, '', '84% 40%'], [9, '', '62% 45%'], [6, '', '54% 40%'], [1, '', '
 <section class="soft"><div class="wrap">
 ${sh('Pick up', '注目のコンテンツ')}
 <div class="pick">
-<a class="pcard hotc rv" href="e1000.html"><div class="hn" aria-hidden="true">1000</div><div class="tx"><small>ENTREPRENEURSHIP 1000</small><b>1000社。1000人のアントレプレナー。<br>私たちが本気でやろうとしていること。</b></div></a>
+<a class="pcard hotc rv" href="e1000.html"><div class="hn" aria-hidden="true"><span>1</span><span>0</span><span>0</span><span>0</span></div><div class="tx"><small>ENTREPRENEURSHIP 1000</small><b>1000社。1000人のアントレプレナー。<br>私たちが本気でやろうとしていること。</b></div></a>
 <div class="pcol"><a class="pcard gpc rv" href="service.html#k-sales"><img class="gl" src="${A('gp-logo-horizontal.png')}" alt="GROWTH PLUS+"><div class="tx"><small>NEW SERVICE</small><b>営業にAIを実装する。<br><span>社員の幸せと営業成果を、両立させる。</span></b></div></a>
 <a class="pcard rv" href="book.html">${ofi(10, '', '60% 40%')}<div class="tx"><small>BOOK</small><b>「人生」も「会社」も一度ぜんぶ失ったからズバ抜けて働きがいのある職場を作ってみた</b></div></a></div>
-</div></div></section>
+</div>
+<a class="g360-ban rv" href="growth360.html"><div class="g360-ban-h"><small>SERIES</small><b>GROWTH <span>360</span></b><p>会社の成長を、360度から。</p></div><ul>${G360.map((g) => `<li${g.soon ? ' class="is-soon"' : ''}><b>${esc(g.n)}</b><span>${g.soon ? 'COMING SOON' : esc(g.h)}</span></li>`).join('')}</ul><i>VIEW SERIES →</i></a>
+</div></section>
 
 <section class="mf"><div class="wrap"><div class="mf-grid">
 <div class="mf-n rv" aria-hidden="true">1000</div>
@@ -2447,6 +2458,12 @@ ${STK('jp-young.jpg') ? `<figure class="ad-fig rv" style="margin-top:36px"><img 
 <section id="faq"><div class="wrap">${sh('FAQ', 'よくあるご質問')}<div class="faq">${t.faq.map(([q, a]) => `<details class="rv"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></div></section>
 <section class="tl-end"><div class="wrap rv"><p class="tl-q">新しいお客様との、<br>最初の一本から。</p>${cta()}</div></section>`, { noCta: true });
 }
+
+// ---------- growth360.html（GROWTH 360 シリーズ。2026-10-17 黒田さん指示。名称はすべて大文字） ----------
+page('growth360.html', 'GROWTH 360｜会社の成長を、360度から支えるシリーズ', 'GROWTH PLUS+、GROWTH LAB、GROWTH PRINTER、GROWTH CYBER PROTECT、GROWTH MEDIA。営業・お店・印刷・セキュリティ・社内報まで、会社の成長を360度から支えるメディアブレインのシリーズです。', bigHero('GROWTH 360', 'GROWTH <span class="g360-n">360</span>', '営業、お店、印刷、セキュリティ、社内報。会社の成長を、360度から支えるメディアブレインのシリーズです。', STK('jp-handshake.jpg', 'svc-hero2.jpg')) + `
+<section><div class="wrap"><div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / GROWTH 360</div>
+<div class="g360-list">${G360.map((g, i) => `<a class="g360-c rv${g.soon ? ' is-soon' : ''}" href="${g.href}"><span class="g360-im">${STK(g.img) ? `<img src="assets/stock/${STK(g.img)}" alt="" loading="lazy">` : ''}<em>${String(i + 1).padStart(2, '0')}</em>${g.soon ? '<i class="g360-soon">COMING SOON</i>' : ''}</span><span class="g360-tx"><small>${g.en}</small><b>${esc(g.n)}${g.sub ? `<span>（${esc(g.sub)}）</span>` : ''}</b><strong>${esc(g.h)}</strong><span class="g360-p">${esc(g.p)}</span><u>${g.soon ? 'いまのセキュリティ対策を見る →' : '詳しく見る →'}</u></span></a>`).join('')}</div>
+<div class="post-cta rv" style="max-width:none;margin-top:48px"><p>どのサービスから始めればいいか分からない場合も、お気軽にご相談ください。会社の状況をうかがって、合う組み合わせをご提案します。</p><a class="btn" href="contact.html?kind=consult&amp;ref=${encodeURIComponent('GROWTH 360 の相談')}">GROWTH 360 を相談する →</a></div></div></section>`);
 
 // ---------- sitemap.xml (every indexable page; lab.html and thanks.html are excluded) ----------
 const today = new Date().toISOString().slice(0, 10);
