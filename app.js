@@ -270,3 +270,16 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   const sel = () => { const m = { '#find-issue': 'svf-i', '#find-product': 'svf-p' }[location.hash]; const r = m && document.getElementById(m); if (r) r.checked = true; };
   sel(); addEventListener('hashchange', sel);
 })();
+
+// service.html: クイックファインダー（業種×分野で課題を絞り込む）
+(() => {
+  const box = document.getElementById('svq'); if (!box) return;
+  const f = { ind: '', cat: '' }; const items = [...box.querySelectorAll('.svq-l li')]; const n = box.querySelector('.svq-n b');
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    f[b.dataset.k] = b.dataset.v;
+    box.querySelectorAll(`button[data-k="${b.dataset.k}"]`).forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    let c = 0; items.forEach((li) => { const ok = (!f.cat || li.dataset.cat === f.cat) && (!f.ind || li.dataset.ind.split(' ').includes(f.ind)); li.hidden = !ok; if (ok) c++; });
+    n.textContent = c;
+  });
+})();

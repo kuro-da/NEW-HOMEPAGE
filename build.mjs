@@ -29,7 +29,7 @@ const NAV = [
   ['vision.html', 'ビジョン', [['vision.html#philosophy', '経営理念'], ['vision.html#kokoroe', 'メディアブレインの心得'], ['vision.html#brand', 'ブランドビジョン'], ['company.html', '会社概要'], ['jindo.html', '人道（代表のブログ）']]],
   ['business.html', '事業案内', [['business-bp.html', 'ビジネスパートナー（OA卸）'], ['business-am.html', 'エリアマーケティング（直販）'], ['business-it.html', 'デジタルソリューション（ICT）'], ['business-food.html', '飲食事業部'], ['partner.html', 'ご販売店様へ（お取引のご案内）']]],
   ['group.html', 'MBグループ', [['group.html#mediabrain', 'メディアブレイン'], ['group.html#sanshido', '山紫堂'], ['group.html#medicos', 'メディコス'], ['group.html#okuda', '奥田商会'], ['group.html#oakfield', 'オークフィールド'], ['group.html#taskraiz', 'タスクライズ'], ['group.html#agriyell', 'メディアブレインアグリエール'], ['group.html#senyo', 'センヨフーズ'], ['group.html#academy', 'メディアブレインユナイテッドアカデミー']]],
-  ['service.html', 'サービス', [['sites/concierge/index.html', 'MBコンシェル（HP・Web制作）'], ['sites/kintone/index.html', 'kintone 導入支援'], ['sites/pcs/index.html', 'COMMUNIA（人財育成）'], ['sites/growth-lab/index.html', 'Growth Lab（お店のデジタル支援）'], ['solutions.html', '課題から探す（課題解決）'], ['products.html', '取り扱い商品・サービス'], ['branding.html', 'ブランディング（インナー・アウター）'], ['newsletter-service.html', '社内報制作'], ['consulting.html', '代表によるコンサルティング'], ['sites/growth/index.html', 'GROWTH PLUS+（営業にAIを）'], ['service.html#k-energy', '節電・アイグリーズ'], ['web.html', '売れるHP（ホームページ制作）'], ['service.html#k-people', 'カスハラ対策'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-ict', 'ICT・セキュリティ'], ['service.html#k-place', '場づくり']]],
+  ['service.html', 'サービス', [['sites/concierge/index.html', 'MBコンシェル（HP・Web制作）'], ['sites/kintone/index.html', 'kintone 導入支援'], ['sites/pcs/index.html', 'COMMUNIA（人財育成）'], ['sites/growth-lab/index.html', 'Growth Lab（お店のデジタル支援）'], ['solutions.html', '課題から探す（課題解決）'], ['solutions.html#industry', '業種から探す'], ['products.html', '取り扱い商品・サービス'], ['branding.html', 'ブランディング（インナー・アウター）'], ['newsletter-service.html', '社内報制作'], ['consulting.html', '代表によるコンサルティング'], ['sites/growth/index.html', 'GROWTH PLUS+（営業にAIを）'], ['service.html#k-energy', '節電・アイグリーズ'], ['web.html', '売れるHP（ホームページ制作）'], ['service.html#k-people', 'カスハラ対策'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-ict', 'ICT・セキュリティ'], ['service.html#k-place', '場づくり']]],
   ['works.html', '導入実績', []],
   ['news.html', 'お知らせ', [['news.html', 'お知らせ'], ['story/index.html', 'MB STORY（社内報）'], ['blog.html', 'ブログ']]],
   ['jindo.html', '人道', []],
@@ -547,6 +547,8 @@ const kotos = [
 
 // ---------- service.html の入口（課題から探す／商品・サービスから探す の2軸。2026-10-17 黒田さん指示。博報堂サイトを見本に大きな文字と写真で） ----------
 const INDS = [['office', '一般オフィス', 'OFFICE', 'svc-office.jpg'], ['build', '建設・不動産', 'CONSTRUCTION', 'svc-build.jpg'], ['maker', '製造・物流', 'FACTORY', 'svc-maker.jpg'], ['retail', '小売・飲食', 'RETAIL', 'svc-retail.jpg'], ['care', '医療・介護・福祉', 'CARE', 'svc-care.jpg'], ['edu', '学校・教育', 'EDUCATION', 'svc-edu.jpg'], ['public', '自治体・公共', 'PUBLIC', 'svc-public.jpg']];
+const { industries = [] } = existsSync(join(OUT, 'data/industries.mjs')) ? await import('./data/industries.mjs') : {};
+const indHref = (id) => industries.some((d) => d.id === id) ? `industry/${id}.html` : `solutions.html#ind-${id}`;
 const SVF_IMG = (f, alt) => existsSync(join(OUT, 'assets/stock', f)) ? `<img src="assets/stock/${f}" alt="${alt}" loading="lazy">` : '';
 const svfItem = (s) => { const p = products.find((x) => x.slug === s); if (p) return [`products/${s}.html`, p.name]; const l = lineup.find((x) => x.slug === s); if (l) return [`products/${s}.html`, l.name]; const v = svcList.find((x) => x.slug === s); return v ? [v.href, v.name] : null; };
 const svcHero = () => { const vid = existsSync(join(OUT, 'assets/stock/svc-hero.mp4')); const img = existsSync(join(OUT, 'assets/stock/svc-hero.jpg')) ? 'assets/stock/svc-hero.jpg' : A('office1f.jpg'); return `<section class="svh"><div class="svh-bg"><img src="${img}" alt="" aria-hidden="true">${vid ? `<video src="assets/stock/svc-hero.mp4" poster="${img}" autoplay muted loop playsinline aria-hidden="true"></video>` : ''}</div>
@@ -557,9 +559,14 @@ const svcFinder = () => `<section class="svf" id="find"><div class="wrap">
 <div class="svf-tabs" role="tablist"><input type="radio" name="svf" id="svf-i" checked><label for="svf-i" id="find-issue">課題から探す<small>BY ISSUE</small></label><input type="radio" name="svf" id="svf-p"><label for="svf-p" id="find-product">商品・サービスから探す<small>BY PRODUCT</small></label>
 <div class="svf-pn svf-pi">
 <p class="svf-lead">経営の課題を${SCATS.length}つの分野、${solutions.length}のお困りごとに分けました。当てはまるものを選ぶと、原因・解決の進め方・使える商品がわかります。</p>
+<div class="svq rv" id="svq"><div class="svq-h"><small>QUICK FINDER</small><b>2つ選ぶだけで、当てはまる課題がわかります</b></div>
+<div class="svq-r"><span>業種</span><div>${[['', 'すべて'], ...INDS.map(([id, ja]) => [id, ja])].map(([id, ja], i) => `<button type="button" data-k="ind" data-v="${id}"${i ? '' : ' aria-pressed="true"'}>${esc(ja)}</button>`).join('')}</div></div>
+<div class="svq-r"><span>分野</span><div>${[['', 'すべて'], ...SCATS.map(([id, ja]) => [id, ja])].map(([id, ja], i) => `<button type="button" data-k="cat" data-v="${id}"${i ? '' : ' aria-pressed="true"'}>${esc(ja)}</button>`).join('')}</div></div>
+<p class="svq-n" aria-live="polite"><b>${solutions.length}</b>件の課題</p>
+<ul class="ind-l svq-l">${SCATS.flatMap(([c]) => solutions.filter((s) => s.cat === c)).map((s) => `<li data-cat="${s.cat}" data-ind="${(s.ind || []).join(' ')}"><a href="solutions/${s.slug}.html"><small>${esc((SCATS.find((c) => c[0] === s.cat) || [])[1] || '')}</small>${esc(s.title)}</a></li>`).join('')}</ul></div>
 <div class="svf-g">${SCATS.map(([id, ja, en, d], i) => { const ss = solutions.filter((s) => s.cat === id); return `<div class="svf-c rv"><a class="svf-ch" href="solutions.html#sc-${id}"><b>${String(i + 1).padStart(2, '0')}</b><small>${en}</small><h3>${esc(ja)}</h3><p>${esc(d)}</p><i>${ss.length}の課題</i></a><ul>${ss.map((s) => `<li><a href="solutions/${s.slug}.html">${esc(s.title)}</a></li>`).join('')}</ul></div>`; }).join('')}</div>
 <div class="svf-ind"><div class="sh rv"><h2>Industry<small>業種から探す</small></h2></div>
-<div class="svf-ig">${INDS.map(([id, ja, en, img]) => { const n = solutions.filter((s) => (s.ind || []).includes(id)).length; return `<a class="rv" href="solutions.html#ind-${id}">${SVF_IMG(img, '')}<span><small>${en}</small><b>${esc(ja)}</b>${n ? `<i>${n}の課題</i>` : ''}</span></a>`; }).join('')}</div></div>
+<div class="svf-ig">${INDS.map(([id, ja, en, img]) => { const n = solutions.filter((s) => (s.ind || []).includes(id)).length; return `<a class="rv" href="${indHref(id)}">${SVF_IMG(img, '')}<span><small>${en}</small><b>${esc(ja)}</b>${n ? `<i>${n}の課題</i>` : ''}</span></a>`; }).join('')}</div></div>
 </div>
 <div class="svf-pn svf-pp">
 <p class="svf-lead">OA機器やICTから、シャープの法人向け商品、ホームページ・人と組織づくりのサービスまで。${PCATS.length}のカテゴリに分けてご紹介します。</p>
@@ -1401,7 +1408,7 @@ ${(() => { const st = sitesForSols(ss.map((s) => s.slug)); return st.length ? `<
 ${pcs.length ? `<div class="cat-sol rv"><b>この分野の商品・サービス</b>${pcs.map((c) => `<a href="products.html#pc-${c.id}">${esc(c.ja)}</a>`).join('')}</div>` : ''}</div>`; }).join('')}
 ${solutions.some((s) => s.ind) ? `<div class="cat-sec sol-ind" id="industry"><div class="sh rv"><h2>Industry<small>業種から探す</small></h2></div><p class="cat-lead rv">業種ごとに、よくあるお困りごとをまとめました。</p>
 <nav class="cat-nav rv" aria-label="業種">${INDS.map(([id, ja, en]) => `<a href="solutions.html#ind-${id}"><small>${en}</small>${esc(ja)}<i>${solutions.filter((s) => (s.ind || []).includes(id)).length}</i></a>`).join('')}</nav>
-${INDS.map(([id, ja, en, img]) => { const ss = SOL_ORDER.filter((s) => (s.ind || []).includes(id)); return ss.length ? `<div class="ind-sec" id="ind-${id}"><div class="ind-h rv">${SVF_IMG(img, '')}<h3><small>${en}</small>${esc(ja)}</h3></div><ul class="ind-l">${ss.map((s) => `<li><a href="solutions/${s.slug}.html"><small>${esc(SCAT[s.cat]?.ja || '')}</small>${esc(s.title)}</a></li>`).join('')}</ul></div>` : ''; }).join('')}</div>` : ''}
+${INDS.map(([id, ja, en, img]) => { const ss = SOL_ORDER.filter((s) => (s.ind || []).includes(id)); return ss.length ? `<div class="ind-sec" id="ind-${id}"><div class="ind-h rv">${SVF_IMG(img, '')}<h3><small>${en}</small>${esc(ja)}</h3>${industries.some((d) => d.id === id) ? `<a class="ind-go" href="industry/${id}.html">${esc(ja)}のページへ →</a>` : ''}</div><ul class="ind-l">${ss.map((s) => `<li><a href="solutions/${s.slug}.html"><small>${esc(SCAT[s.cat]?.ja || '')}</small>${esc(s.title)}</a></li>`).join('')}</ul></div>` : ''; }).join('')}</div>` : ''}
 <p class="rv" style="margin-top:40px"><a class="btn line" href="products.html">取り扱い商品・サービスの一覧へ →</a></p>
 <p class="rv" style="margin-top:24px">当てはまる課題がない場合も、お気軽にご相談ください。<a href="consulting.html">代表・黒田によるコンサルティング</a>もお受けしています。</p></div></section>`);
 
@@ -2222,6 +2229,29 @@ ${others.map((x) => `<a href="${x.slug}.html"><img src="${PO(x.scenes[0].v)}" al
 }
 
 console.log('built');
+
+// ---------- industry/<id>.html（業種から探す。データは data/industries.mjs、課題は data/solutions.mjs の ind。2026-10-17） ----------
+{
+  const indSols = (id) => SCATS.flatMap(([c]) => solutions.filter((s) => s.cat === c && (s.ind || []).includes(id)));
+  for (const d of industries) {
+    const ss = indSols(d.id); const picks = (d.picks || []).map((s) => [s, ITEM(s)]).filter(([, it]) => it);
+    const others = industries.filter((x) => x.id !== d.id);
+    const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ホーム', SITE], ['サービス', SITE + 'service.html'], [`${d.ja}のお困りごと`, `${SITE}industry/${d.id}.html`]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
+    page(`industry/${d.id}.html`, `${d.ja}のお困りごと・課題解決｜業種から探す`, esc(`${d.ja}向け。${d.lead}`.slice(0, 120)), `<section class="svh ind-hero"><div class="svh-bg">${SVF_IMG(d.img, '').replace(' loading="lazy"', '')}</div><div class="wrap svh-in"><p class="svh-en">INDUSTRY ／ ${esc(d.en)}</p><h1 class="svh-h ind-hh">${esc(d.ja)}</h1><p class="ind-catch">${esc(d.catch)}</p><p class="svh-l">${esc(d.lead)}</p>
+<div class="svh-q"><a href="#ind-issues"><small>ISSUES</small>この業種の課題<i>${ss.length}</i></a><a href="#ind-picks"><small>PRODUCTS</small>おすすめの商品・サービス<i>${picks.length}</i></a></div></div></section>
+<script type="application/ld+json">${ld}</script>
+<section><div class="wrap">${sh('Scenes', '現場で、よくあること')}
+<div class="ind-sc">${d.scenes.map(([h, p], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div>
+${d.trend ? `<div class="kz-tr rv" style="margin-top:48px"><small>TREND ／ いま起きていること</small><h4>${esc(d.trend[0])}</h4><p>${esc(d.trend[1])}</p></div>` : ''}</div></section>
+<section class="soft" id="ind-issues"><div class="wrap">${sh('Issues', `${d.ja}の課題から探す`, 'solutions.html')}
+<ul class="ind-l">${ss.map((s) => `<li><a href="solutions/${s.slug}.html"><small>${esc(SCAT[s.cat]?.ja || '')}</small>${esc(s.title)}</a></li>`).join('')}</ul></div></section>
+<section id="ind-picks"><div class="wrap">${sh('Products', 'おすすめの商品・サービス', 'products.html')}
+<div class="grid4">${picks.map(([s, it]) => itemLink(it, kindTag(s, it[0]))).join('')}</div>
+<div class="svf-more rv"><a class="btn" href="contact.html?kind=consult&amp;topic=${esc(d.topic || 'other')}">${esc(d.ja)}のお困りごとを相談する →</a><a class="btn line" href="service.html#find">ほかの探し方を見る →</a></div></div></section>
+<section class="soft"><div class="wrap">${sh('Other industries', 'ほかの業種')}
+<div class="svf-ig">${others.map((x) => `<a class="rv" href="industry/${x.id}.html">${SVF_IMG(x.img, '')}<span><small>${esc(x.en)}</small><b>${esc(x.ja)}</b></span></a>`).join('')}</div></div></section>`);
+  }
+}
 
 // ---------- sitemap.xml (every indexable page; lab.html and thanks.html are excluded) ----------
 const today = new Date().toISOString().slice(0, 10);

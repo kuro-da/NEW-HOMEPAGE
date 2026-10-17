@@ -2143,3 +2143,25 @@ body.e nav .hs-list .hs-all a,body.e nav.open .hs-list .hs-all a{color:var(--red
 .ind-l a small{display:block;font-size:11px;font-weight:700;color:var(--red);margin-bottom:2px}
 .ind-l a::after{content:"→";position:absolute;right:4px;top:50%;transform:translateY(-50%);color:var(--red)}
 .ind-l a:hover{color:var(--red);padding-left:6px}
+.ind-go{position:absolute;right:20px;bottom:20px;color:#fff;font-weight:700;font-size:13px;border-bottom:1px solid #fff}
+.ind-go:hover{color:#fff;opacity:.8}
+.ind-hh{font-size:clamp(44px,7.4vw,100px)}
+.ind-catch{font-size:clamp(18px,2.4vw,28px);font-weight:900;margin:-4px 0 18px}
+.ind-sc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:clamp(16px,2vw,28px)}
+.ind-sc>div{border-top:3px solid var(--red);padding-top:18px}
+.ind-sc b{font-family:var(--en);font-weight:500;font-size:40px;line-height:1;color:var(--red)}
+.ind-sc h3{font-size:18px;font-weight:900;line-height:1.5;margin:10px 0 8px}
+.ind-sc p{font-size:14px;line-height:1.9;color:#444}
+.svq{background:var(--soft);padding:clamp(24px,4vw,44px);margin-bottom:clamp(40px,6vw,72px)}
+.svq-h small{display:block;font-family:var(--en);font-size:11px;font-weight:700;letter-spacing:.24em;color:var(--red)}
+.svq-h b{display:block;font-size:clamp(18px,2.2vw,24px);font-weight:900;margin:6px 0 20px}
+.svq-r{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:start;margin-bottom:12px}
+.svq-r>span{font-weight:900;font-size:13px;padding-top:9px}
+.svq-r>div{display:flex;flex-wrap:wrap;gap:8px}
+.svq-r button{font:inherit;font-size:13px;font-weight:700;padding:8px 14px;min-height:40px;border:1px solid #bbb;background:#fff;color:var(--ink);cursor:pointer;transition:.2s}
+.svq-r button:hover{border-color:var(--red);color:var(--red)}
+.svq-r button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.svq-n{margin:20px 0 12px;font-weight:700}.svq-n b{font-family:var(--en);font-size:32px;color:var(--red);margin-right:4px}
+.svq-l{max-height:520px;overflow:auto;background:#fff;padding:0 16px}
+.svq-l li[hidden]{display:none}
+@media (max-width:640px){.svq-r{grid-template-columns:1fr;gap:6px}.svq-r>span{padding-top:0}}
