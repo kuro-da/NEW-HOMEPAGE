@@ -554,6 +554,7 @@ const SVF_IMG = (f, alt) => existsSync(join(OUT, 'assets/stock', f)) ? `<img src
 const svfItem = (s) => { const p = products.find((x) => x.slug === s); if (p) return [`products/${s}.html`, p.name]; const l = lineup.find((x) => x.slug === s); if (l) return [`products/${s}.html`, l.name]; const v = svcList.find((x) => x.slug === s); return v ? [v.href, v.name] : null; };
 const bigHero = (en, h, lead, img, q) => `<section class="svh svh-s"><div class="svh-bg"><img src="assets/stock/${img}" alt="" aria-hidden="true"></div><div class="wrap svh-in"><p class="svh-en">${en}</p><h1 class="svh-h">${h}</h1><p class="svh-l">${lead}</p>${q ? `<div class="svh-q">${q.map(([hh, sm, t, n]) => `<a href="${hh}"><small>${sm}</small>${t}<i>${n}</i></a>`).join('')}</div>` : ''}</div></section>`;
 const SOL_BAN = { sales: 'svc-sales2.jpg', people: 'svc-people.jpg', org: 'svc-office.jpg', cost: 'svc-maker.jpg', dx: 'svc-dx.jpg', security: 'svc-security.jpg', env: 'svc-office.jpg', brand: 'svc-retail.jpg' };
+const indFor = (slug) => { const xs = industries.filter((d) => (d.picks || []).includes(slug)); return xs.length ? `<div class="cat-sol rv" style="margin-top:0"><b>この商品が役立つ業種</b>${xs.map((d) => `<a href="industry/${d.id}.html">${esc(d.ja)}</a>`).join('')}</div>` : ''; };
 const svcHero = () => { const vid = existsSync(join(OUT, 'assets/stock/svc-hero2.mp4')); const img = existsSync(join(OUT, 'assets/stock/svc-hero2.jpg')) ? 'assets/stock/svc-hero2.jpg' : A('office1f.jpg'); return `<section class="svh"><div class="svh-bg"><img src="${img}" alt="" aria-hidden="true">${vid ? `<video src="assets/stock/svc-hero2.mp4" poster="${img}" autoplay muted loop playsinline aria-hidden="true"></video>` : ''}</div>
 <div class="wrap svh-in"><p class="svh-en">SERVICE</p><h1 class="svh-h">課題から、<br>つくる。</h1>
 <p class="svh-l">私たちは「モノ」を売る会社ではありません。営業が育つ、固定費が減る、問い合わせが来る、人が辞めない。そんな「コト」を実現する会社です。商品は、そのための手段にすぎません。</p>
@@ -697,6 +698,7 @@ ${p.links ? `<div class="pd-lk rv">${p.links.map(([u, t]) => `<a href="${u}" tar
 ${rel.length ? `<section><div class="wrap">${sh('Case Study', '関連する導入実績', 'works.html')}<div class="grid3">${rel.map(wcard).join('')}</div></div></section>` : ''}
 ${solSec(solsFor(p.slug))}
 ${siteSec(sitesForPcat((PCATS.find((c) => c.items.includes(p.slug)) || {}).id), 'あわせて見たい専門サイト', ' soft')}
+${indFor(p.slug) ? `<section style="padding-block:32px 0"><div class="wrap">${indFor(p.slug)}</div></section>` : ''}
 ${faqSec(p.faq)}
 <section class="soft"><div class="wrap">${sh('Related', '関連するサービス・商品', 'service.html')}
 <div class="grid4"><a href="${kl[0]}" class="bz-link rv"><b>${kl[1]}</b><span>${kl[2]}</span><i>VIEW</i></a>${p.related.map((s) => PDN[s]).filter(Boolean).map((r) => `<a href="products/${r.slug}.html" class="bz-link rv"><b>${esc(r.name)}</b><span>${r.catch}</span><i>VIEW</i></a>`).join('')}</div></div></section>
@@ -726,6 +728,7 @@ lineup.forEach((p) => {
 <div class="pd-for rv"><h3>こんな課題に</h3><ul class="pain">${ss.map((s) => `<li><a href="solutions/${s.slug}.html">${esc(s.title)}</a></li>`).join('')}</ul>
 <dl class="co" style="margin-top:22px"><dt>窓口</dt><dd>${PD_WIN.oc}</dd><dt>電話</dt><dd><a href="tel:${TEL}">${TEL}</a></dd><dt>受付時間</dt><dd>月〜金 9:30〜18:00</dd></dl></div></div></section>
 ${p.uses?.length ? `<section class="soft"><div class="wrap">${sh('Scenes', 'こんな場面に')}<div class="ind-sc">${p.uses.map(([h, d], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${esc(h)}</h3><p>${esc(d)}</p></div>`).join('')}</div></div></section>` : ''}
+${indFor(p.slug) ? `<section style="padding-block:32px 0"><div class="wrap">${indFor(p.slug)}</div></section>` : ''}
 ${solSec(ss, own.length ? 'この商品で解決できる課題' : 'この分野の課題')}
 ${siteSec(sitesForPcat(pc.id), 'あわせて見たい専門サイト')}
 <section class="soft"><div class="wrap">${sh('Related', `${pc.ja}の商品・サービス`, `products.html#pc-${pc.id}`)}
