@@ -546,7 +546,7 @@ const kotos = [
 ];
 
 // ---------- service.html の入口（課題から探す／商品・サービスから探す の2軸。2026-10-17 黒田さん指示。博報堂サイトを見本に大きな文字と写真で） ----------
-const INDS = [['office', '一般オフィス', 'OFFICE', 'svc-office.jpg'], ['build', '建設・不動産', 'CONSTRUCTION', 'svc-build.jpg'], ['maker', '製造・物流', 'FACTORY', 'svc-maker.jpg'], ['retail', '小売・飲食', 'RETAIL', 'svc-retail.jpg'], ['care', '医療・介護・福祉', 'CARE', 'svc-care.jpg'], ['edu', '学校・教育', 'EDUCATION', 'svc-edu.jpg'], ['public', '自治体・公共', 'PUBLIC', 'svc-public2.jpg']];
+const INDS = [['office', '一般オフィス', 'OFFICE', 'svc-office.jpg'], ['build', '建設・不動産', 'CONSTRUCTION', 'svc-build.jpg'], ['maker', '製造・物流', 'FACTORY', 'svc-maker.jpg'], ['retail', '小売・飲食', 'RETAIL', 'svc-retail.jpg'], ['care', '医療・介護・福祉', 'CARE', 'svc-care.jpg'], ['edu', '学校・教育', 'EDUCATION', 'svc-edu.jpg'], ['public', '自治体・公共', 'PUBLIC', 'svc-public2.jpg'], ['tourism', '宿泊・観光', 'TOURISM', 'svc-tourism.jpg'], ['agri', '農業・食品', 'AGRI & FOOD', 'svc-agri.jpg']];
 const { industries = [] } = existsSync(join(OUT, 'data/industries.mjs')) ? await import('./data/industries.mjs') : {};
 const indHref = (id) => industries.some((d) => d.id === id) ? `industry/${id}.html` : `solutions.html#ind-${id}`;
 const faqSec = (faq, cls = '') => faq?.length ? `<section${cls}><div class="wrap">${sh('FAQ', 'よくあるご質問')}<div class="faq">${faq.map(([q, an]) => `<details class="rv"><summary>${esc(q)}</summary><p>${esc(an)}</p></details>`).join('')}</div><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, an]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: an } })) })}</script></div></section>` : '';
@@ -1259,7 +1259,7 @@ ${sh('Case Study', 'コトの実績（導入実績）', 'works.html')}
 <section class="soft"><div class="wrap">
 ${sh('Service', 'お客様のコトから選ぶ', 'service.html')}
 <p class="lead rv" style="margin:-16px 0 32px">私たちが売るのは「モノ」ではなく、お客様が「こうなる」コトです。</p>
-<div class="ix3 rv"><a href="service.html#find-issue"><small>BY ISSUE</small><b>課題から探す</b><span>${SCATS.length}分野・${solutions.length}のお困りごとから</span><i>${solutions.length}</i></a><a href="service.html#find-product"><small>BY PRODUCT</small><b>商品・サービスから探す</b><span>${PCATS.length}カテゴリの商品・サービスから</span><i>${new Set(PCATS.flatMap((c) => c.items)).size}</i></a><a href="solutions.html#industry"><small>BY INDUSTRY</small><b>業種から探す</b><span>オフィス・建設・製造・店舗・介護・学校・自治体</span><i>${INDS.length}</i></a></div>
+<div class="ix3 rv"><a href="service.html#find-issue"><small>BY ISSUE</small><b>課題から探す</b><span>${SCATS.length}分野・${solutions.length}のお困りごとから</span><i>${solutions.length}</i></a><a href="service.html#find-product"><small>BY PRODUCT</small><b>商品・サービスから探す</b><span>${PCATS.length}カテゴリの商品・サービスから</span><i>${new Set(PCATS.flatMap((c) => c.items)).size}</i></a><a href="solutions.html#industry"><small>BY INDUSTRY</small><b>業種から探す</b><span>オフィス・建設・製造・店舗・介護・学校・自治体・観光・農業</span><i>${INDS.length}</i></a></div>
 <div class="hs">${kotos.map((k) => `<a href="service.html#k-${k.id}" class="card kc rv"><span class="kn">${k.n}</span><h3>${k.koto}</h3><div class="chips">${k.tags.slice(0, 3).map((t) => `<span>${t}</span>`).join('')}</div><span class="more">MORE</span></a>`).join('')}</div></div></section>
 
 <section class="gate"><div class="gate-c">

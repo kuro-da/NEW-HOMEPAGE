@@ -20,3 +20,5 @@
 | svc-public2.jpg | https://www.pexels.com/photo/colleagues-gathered-around-front-desk-8465063/ (Pexels License。受付カウンター。元: original/svc-public2.jpg) |
 | svc-sales2.jpg | https://www.pexels.com/photo/a-group-of-people-having-a-meeting-in-the-office-7845319/ (Pexels License。元: original/svc-sales2.jpg) |
 | svc-hero2.mp4 / svc-hero2.jpg | https://mixkit.co/free-stock-video/mount-fuji-and-houses-landscape-28665/ (Mixkit License 商用可・クレジット不要 https://mixkit.co/license/ 。元: original/svc-hero2-src.mp4 720p。無音・1280px・約6秒。jpgはポスター用フレーム) |
+| svc-tourism.jpg | https://www.pexels.com/photo/wooden-table-near-windows-13129824/ (Pexels License。和室と山の眺め・人物なし。元: original/svc-tourism.jpg) |
+| svc-agri.jpg | https://www.pexels.com/photo/29777733/ (Pexels License。段々畑のぶどう畑。海外(欧州)撮影の可能性あり。元: original/svc-agri.jpg) |
