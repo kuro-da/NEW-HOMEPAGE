@@ -13,6 +13,8 @@ import { SCATS, PCATS, lineup, services as svcList, SITES } from './data/catalog
 import { stories } from './data/stories.mjs';
 import { storyModes } from './data/story-mode.mjs';
 // 追加課題のストーリー（data/stories.mjs）を合わせる。src のない photo（写真の条件メモだけ）は表示しない
+// 2026-10-17 追加課題27件の物語（data/stories2.mjs・stories3.mjs。無ければ読まない）
+for (const [f, k] of [['stories2', 'stories2'], ['stories3', 'stories3']]) if (existsSync(join(dirname(fileURLToPath(import.meta.url)), `data/${f}.mjs`))) Object.assign(stories, (await import(`./data/${f}.mjs`))[k] || {});
 solutions.forEach((s) => { const st = stories[s.slug]; if (!s.story && st) s.story = { ...st, chapters: st.chapters.map((c) => (c.photo && !c.photo.src ? { ...c, photo: undefined } : c)) }; });
 import { jindo, JINDO_CATCH } from './data/jindo.mjs';
 import { nlIssues } from './data/newsletter.mjs';
@@ -29,7 +31,7 @@ const NAV = [
   ['vision.html', 'ビジョン', [['vision.html#philosophy', '経営理念'], ['vision.html#kokoroe', 'メディアブレインの心得'], ['vision.html#brand', 'ブランドビジョン'], ['company.html', '会社概要'], ['jindo.html', '人道（代表のブログ）']]],
   ['business.html', '事業案内', [['business-bp.html', 'ビジネスパートナー（OA卸）'], ['business-am.html', 'エリアマーケティング（直販）'], ['business-it.html', 'デジタルソリューション（ICT）'], ['business-food.html', '飲食事業部'], ['partner.html', 'ご販売店様へ（お取引のご案内）']]],
   ['group.html', 'MBグループ', [['group.html#mediabrain', 'メディアブレイン'], ['group.html#sanshido', '山紫堂'], ['group.html#medicos', 'メディコス'], ['group.html#okuda', '奥田商会'], ['group.html#oakfield', 'オークフィールド'], ['group.html#taskraiz', 'タスクライズ'], ['group.html#agriyell', 'メディアブレインアグリエール'], ['group.html#senyo', 'センヨフーズ'], ['group.html#academy', 'メディアブレインユナイテッドアカデミー']]],
-  ['service.html', 'サービス', [['sites/concierge/index.html', 'MBコンシェル（HP・Web制作）'], ['sites/kintone/index.html', 'kintone 導入支援'], ['sites/pcs/index.html', 'COMMUNIA（人財育成）'], ['sites/growth-lab/index.html', 'Growth Lab（お店のデジタル支援）'], ['solutions.html', '課題から探す（課題解決）'], ['solutions.html#industry', '業種から探す'], ['selfcheck.html', 'かんたんセルフチェック'], ['products.html', '取り扱い商品・サービス'], ['branding.html', 'ブランディング（インナー・アウター）'], ['newsletter-service.html', '社内報制作'], ['consulting.html', '代表によるコンサルティング'], ['sites/growth/index.html', 'GROWTH PLUS+（営業にAIを）'], ['service.html#k-energy', '節電・アイグリーズ'], ['web.html', '売れるHP（ホームページ制作）'], ['service.html#k-people', 'カスハラ対策'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-ict', 'ICT・セキュリティ'], ['service.html#k-place', '場づくり']]],
+  ['service.html', 'サービス', [['sites/concierge/index.html', 'MBコンシェル（HP・Web制作）'], ['ai-dev.html', 'AIアプリ開発'], ['sites/kintone/index.html', 'kintone 導入支援'], ['sites/pcs/index.html', 'COMMUNIA（人財育成）'], ['sites/growth-lab/index.html', 'Growth Lab（お店のデジタル支援）'], ['solutions.html', '課題から探す（課題解決）'], ['solutions.html#industry', '業種から探す'], ['selfcheck.html', 'かんたんセルフチェック'], ['products.html', '取り扱い商品・サービス'], ['branding.html', 'ブランディング（インナー・アウター）'], ['newsletter-service.html', '社内報制作'], ['consulting.html', '代表によるコンサルティング'], ['sites/growth/index.html', 'GROWTH PLUS+（営業にAIを）'], ['service.html#k-energy', '節電・アイグリーズ'], ['web.html', '売れるHP（ホームページ制作）'], ['service.html#k-people', 'カスハラ対策'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-ict', 'ICT・セキュリティ'], ['service.html#k-place', '場づくり']]],
   ['works.html', '導入実績', []],
   ['news.html', 'お知らせ', [['news.html', 'お知らせ'], ['story/index.html', 'MB STORY（社内報）'], ['blog.html', 'ブログ']]],
   ['jindo.html', '人道', []],
@@ -78,7 +80,7 @@ const CTA = {
 };
 
 // OGP image per page (vision.html included: approved 2026-10-11)
-const ogKind = (f) => /^(recruit|entry)\.html$|^recruit-career-/.test(f) ? 'recruit' : /^(service|web|solutions|selfcheck|products)\.html$|^(products|solutions|industry)\//.test(f) ? 'service' : /^works/.test(f) ? 'works' : /^(news|blog)/.test(f) ? 'news' : f === 'e1000.html' ? 'e1000' : 'default';
+const ogKind = (f) => /^(recruit|entry)\.html$|^recruit-career-/.test(f) ? 'recruit' : /^(service|web|solutions|selfcheck|products|ai-dev)\.html$|^(products|solutions|industry)\//.test(f) ? 'service' : /^works/.test(f) ? 'works' : /^(news|blog)/.test(f) ? 'news' : f === 'e1000.html' ? 'e1000' : 'default';
 const ogImg = (f) => `<meta property="og:image" content="${SITE}assets/og/og-${ogKind(f)}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">`;
 
 const head = (title, desc, css = '', cls = '', file = '', noindex = false) => `<!doctype html>
@@ -100,7 +102,7 @@ const HS_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="tr
 const HS = `<form class="hs" role="search" action="search.html" method="get" autocomplete="off"><button class="hs-tg" type="button" aria-label="サイト内検索を開く" aria-expanded="false" aria-controls="hs-f">${HS_ICON}</button><div class="hs-f" id="hs-f"><label class="vh" for="hs-q">サイト内検索</label><span class="hs-i">${HS_ICON}</span><input id="hs-q" class="hs-q" type="search" name="q" placeholder="サイト内検索" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hs-list" enterkeyhint="search"><ul class="hs-list" id="hs-list" role="listbox" aria-label="検索候補" hidden></ul></div></form>`;
 const header = (cur) => `<header><div class="wrap bar">
 <a href="index.html" class="logo" aria-label="株式会社メディアブレイン"><img src="${A('logo.png')}" alt="mediaBRAIN Grit For The Customer"></a>
-<nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'works.html' && cur.startsWith('works/')) || (h === 'service.html' && /^(products[\/.]|solutions|inner-branding|branding|consulting)/.test(cur)) || (h === 'jindo.html' && cur.startsWith('jindo/')) || (h === 'recruit.html' && cur.startsWith('recruit-career-')) ? ' class="on"' : ''}>${t}</a>${sub.length ? `<div class="sub">${sub.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>` : ''}</li>`).join('')}</ul>${HS}</nav>
+<nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'works.html' && cur.startsWith('works/')) || (h === 'service.html' && /^(products[\/.]|solutions|inner-branding|branding|consulting|ai-dev|industry|selfcheck)/.test(cur)) || (h === 'jindo.html' && cur.startsWith('jindo/')) || (h === 'recruit.html' && cur.startsWith('recruit-career-')) ? ' class="on"' : ''}>${t}</a>${sub.length ? `<div class="sub">${sub.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>` : ''}</li>`).join('')}</ul>${HS}</nav>
 <div class="hr"><a class="tel h" href="tel:${TEL}">${TEL}</a><a class="btn s" href="contact.html">お問い合わせ</a><button class="menu" id="menu" aria-label="メニュー" aria-controls="nav" aria-expanded="false">MENU</button></div></div></header><main>`;
 
 const cta = `<section class="cta-band"><div class="wrap">
@@ -588,6 +590,7 @@ const svcFinder = () => `<section class="svf" id="find"><div class="wrap">
 <div class="svf-more rv"><a class="btn" href="solutions.html">課題の一覧を見る →</a><a class="btn line" href="products.html">商品・サービスの一覧を見る →</a><a class="btn line" href="selfcheck.html">かんたんセルフチェック →</a><a class="btn line" href="contact.html?kind=consult">どれに当てはまるか分からない方はご相談を →</a></div></div></section>`;
 
 page('service.html', 'サービス｜課題から探す・商品サービスから探す', 'メディアブレインのサービスを「課題から探す」「商品・サービスから探す」「業種から探す」の3つの入口からご紹介します。営業・採用・コスト削減・DX・セキュリティ・オフィス環境まで、山梨の企業のお困りごとに。', svcHero() + svcFinder() + `
+<section class="svai"><div class="wrap svr-in rv"><div><small>NEW ／ AI APP DEVELOPMENT</small><h2>AIを、現場の道具に。</h2><p>社内ナレッジAI、問い合わせ対応AI、文書づくり、kintone×AI、自社専用アプリまで。小さく試して、根づくまで伴走します。</p></div><a class="btn" href="ai-dev.html">AIアプリ開発を見る →</a></div></section>
 <section class="svk-h"><div class="wrap"><div class="sh rv"><h2>Focus<small>いま、特に力を入れているコト</small></h2></div>
 <div class="qchips rv">${kotos.map((k) => `<a href="#k-${k.id}"><b>${k.n}</b>${k.short}</a>`).join('')}</div></div></section>
 
@@ -1099,7 +1102,7 @@ page('contact.html', 'お問い合わせ｜OA機器・ICT・HPのご相談', 'OA
 <p class="note">受付時間 月～金 9:30～18:00。土日祝日・年末年始・夏期休暇中は、翌営業日以降の対応となります。内容によっては、メール以外の方法でご回答する場合があります。法人のお客様向けのフォームです（個人のお客様への直接販売は行っておりません）。</p>
 <form data-form="contact" novalidate>
 <label>お問い合わせ種別<small>必須</small><select name="kind" required><option value="">選択してください</option>${opt([['docs', '資料請求'], ['trial', '無料診断・無料試算・無料デモの申し込み'], ['quote', 'お見積り依頼'], ['consult', '導入のご相談'], ['partner', 'ご販売店様（卸）のご相談'], ['other', 'その他']])}</select></label>
-<label>ご関心のあるコト<select name="topic" data-l="関心分野"><option value="">選択してください</option>${opt([['sales', '営業が育ち、売上が伸びる（GROWTH PLUS+・AIテレアポ）'], ['energy', '電気代を減らしたい（節電・アイグリーズ）'], ['web', '問い合わせ・応募が来るHP'], ['people', 'カスハラ対策'], ['office', '複合機・プリンター・OA機器'], ['ict', 'ビジネスフォン・PC・セキュリティ'], ['place', 'デジタルサイネージ・ビッグパッド・オフィス家具'], ['brand', 'インナーブランディング'], ['outer', 'アウターブランディング（ロゴ・会社案内・HP・動画・イベント）'], ['newsletter', '社内報制作'], ['training', '人財育成・研修（COMMUNIA）'], ['consulting', '経営・組織づくり（代表によるコンサルティング）'], ['food', '飲食事業（キッチンカー・店舗）'], ['other', 'その他']])}</select></label>
+<label>ご関心のあるコト<select name="topic" data-l="関心分野"><option value="">選択してください</option>${opt([['sales', '営業が育ち、売上が伸びる（GROWTH PLUS+・AIテレアポ）'], ['energy', '電気代を減らしたい（節電・アイグリーズ）'], ['web', '問い合わせ・応募が来るHP'], ['people', 'カスハラ対策'], ['office', '複合機・プリンター・OA機器'], ['ict', 'ビジネスフォン・PC・セキュリティ'], ['place', 'デジタルサイネージ・ビッグパッド・オフィス家具'], ['brand', 'インナーブランディング'], ['outer', 'アウターブランディング（ロゴ・会社案内・HP・動画・イベント）'], ['newsletter', '社内報制作'], ['ai', 'AI活用・AIアプリ開発'], ['training', '人財育成・研修（COMMUNIA）'], ['consulting', '経営・組織づくり（代表によるコンサルティング）'], ['food', '飲食事業（キッチンカー・店舗）'], ['other', 'その他']])}</select></label>
 <label>会社名<small>必須</small><input name="company" data-l="会社名" autocomplete="organization" required></label>
 <label>ご担当者名<small>必須</small><input name="name" data-l="お名前" autocomplete="name" required></label>
 <label>メールアドレス<small>必須</small><input name="email" data-l="メール" type="email" autocomplete="email" required></label>
@@ -1475,7 +1478,7 @@ ${c.ba ? `<div class="st2-ba"><div class="st2-b"><small>BEFORE</small><ul>${c.ba
     const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: s.title, description: s.lead, url: `${SITE}solutions/${s.slug}.html`, author: { '@type': 'Organization', name: '株式会社メディアブレイン', url: SITE }, publisher: { '@type': 'Organization', name: '株式会社メディアブレイン' } });
     page(`solutions/${s.slug}.html`, `${s.title}｜課題から探す`, esc(s.lead), `<div class="phero" data-en="Solutions"><div class="wrap">
 <div class="crumb"><a href="index.html">HOME</a> / <a href="solutions.html">課題から探す</a> / <a href="solutions.html#sc-${s.cat}">${esc(SCAT[s.cat].ja)}</a></div><div class="en-l">${s.n} ${s.en}</div><h1 style="font-size:clamp(24px,3.4vw,42px)">${esc(s.title)}</h1><p>${esc(s.lead)}</p>
-${!s.story && SOL_BAN[s.cat] ? `<div class="sol-ban"><img src="assets/stock/${SOL_BAN[s.cat]}" alt="" width="1600" height="900"></div>` : ''}<nav class="sol-jump" aria-label="このページの内容">${SMODE[s.slug] ? `<a class="sm" href="solutions/story/${s.slug}.html"><small>STORY MODE</small>物語で読む</a>` : ''}${s.story ? `<a href="solutions/${s.slug}.html#st2-1"><small>STORY</small>よくあるケースを読む</a>` : ''}<a href="solutions/${s.slug}.html#means"><small>MEANS</small>使える商品・サービス<i>${means.length}</i></a>${sts.length ? `<a href="solutions/${s.slug}.html#site"><small>SITES</small>専門サイト<i>${sts.length}</i></a>` : ''}<a class="on" href="contact.html?kind=${s.kind}&amp;topic=${s.topic}&amp;ref=${encodeURIComponent(s.title)}"><small>CONTACT</small>この課題を相談する</a></nav></div></div>
+${!(s.story?.chapters || []).some((c) => c.photo || c.img) && SOL_BAN[s.cat] ? `<div class="sol-ban"><img src="assets/stock/${SOL_BAN[s.cat]}" alt="" width="1600" height="900"></div>` : ''}<nav class="sol-jump" aria-label="このページの内容">${SMODE[s.slug] ? `<a class="sm" href="solutions/story/${s.slug}.html"><small>STORY MODE</small>物語で読む</a>` : ''}${s.story ? `<a href="solutions/${s.slug}.html#st2-1"><small>STORY</small>よくあるケースを読む</a>` : ''}<a href="solutions/${s.slug}.html#means"><small>MEANS</small>使える商品・サービス<i>${means.length}</i></a>${sts.length ? `<a href="solutions/${s.slug}.html#site"><small>SITES</small>専門サイト<i>${sts.length}</i></a>` : ''}<a class="on" href="contact.html?kind=${s.kind}&amp;topic=${s.topic}&amp;ref=${encodeURIComponent(s.title)}"><small>CONTACT</small>この課題を相談する</a></nav></div></div>
 ${SMODE[s.slug] ? smBand(s) : ''}${s.story ? st2Html(s) : ''}<section class="kz"><div class="wrap kz-g"><div class="kz-n rv"><b>${s.n}</b><span>${s.en}</span></div><div class="kz-b">
 <div class="rv"><h4>こんなお悩みはありませんか</h4><ul class="pain">${s.pain.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>
 <div class="rv"><h4>なぜ起きるのか</h4><p class="how">${esc(s.cause)}</p></div>
@@ -2306,6 +2309,28 @@ ${SCATS.map(([id, ja, en]) => { const ss = ord.filter((s) => s.cat === id); retu
     '', '## 業種から探す（自動生成）', ...industries.map((d) => `- [${d.ja}](${SITE}industry/${d.id}.html): ${d.catch}`),
     '', '## 取り扱い商品・サービス（自動生成）', ...PCATS.map((c) => `- [${c.ja}](${SITE}products.html#pc-${c.id}): ${c.lead}`)].join('\n');
   writeFileSync(join(OUT, 'llms.txt'), `${base}\n\n${auto}\n`);
+}
+
+// ---------- ai-dev.html（AIアプリ開発。データは data/aidev.mjs。2026-10-17） ----------
+{
+  const { aidev: d } = await import('./data/aidev.mjs');
+  const ss = d.sols.map((x) => solutions.find((s) => s.slug === x)).filter(Boolean);
+  const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Service', name: 'AIアプリ開発・業務支援AIの導入', serviceType: 'AIを活用した業務支援アプリケーションの導入・開発支援', description: d.lead, url: `${SITE}ai-dev.html`, areaServed: '山梨県', provider: { '@type': 'Organization', name: '株式会社メディアブレイン', url: SITE } });
+  page('ai-dev.html', 'AIアプリ開発｜生成AI・業務支援AIの導入と開発', esc(`生成AIを、現場の道具に。社内ナレッジAI、問い合わせ対応AI、文書づくり、営業支援、kintone×AI、自社専用アプリまで。山梨のメディアブレインが、小さく試して根づくまで伴走します。`), bigHero('AI APP DEVELOPMENT', 'AIを、<br>現場の道具に。', esc(d.lead), 'svc-dx.jpg', [['#ai-menu', 'SERVICE MENU', 'できること', d.menu.length], ['#ai-flow', 'HOW WE WORK', '進め方', d.steps.length]]) + `
+<script type="application/ld+json">${ld}</script>
+<section><div class="wrap">${sh('Issues', 'こんなお悩みはありませんか')}
+<div class="ind-sc">${d.pains.map(([h, p], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div></div></section>
+<section class="soft" id="ai-menu"><div class="wrap">${sh('Service Menu', 'メディアブレインのAIでできること')}
+<div class="aim">${d.menu.map((m, i) => `<div class="aim-c rv"><small>${String(i + 1).padStart(2, '0')} ／ ${m.en}</small><h3>${esc(m.h)}</h3><p>${esc(m.p)}</p><div class="chips">${m.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>${m.link ? `<a class="more-l" href="${m.link[0]}">${esc(m.link[1])} →</a>` : ''}</div>`).join('')}</div></div></section>
+<section id="ai-flow"><div class="wrap">${sh('How we work', '進め方 ── 小さく試して、根づかせる')}
+<ol class="aif">${d.steps.map(([h, p], i) => `<li class="rv"><b>STEP ${i + 1}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol></div></section>
+<section class="band"><div class="wrap">${sh('Why mediaBRAIN', '選ばれる理由')}
+<div class="quad">${d.why.map(([h, p], i) => `<div class="rv"><b>0${i + 1}</b><h4>${esc(h)}</h4><p>${esc(p)}</p></div>`).join('')}</div></div></section>
+<section><div class="wrap">${sh('Security', '安心して使うために')}
+<ul class="pain aisec rv">${d.security.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div></section>
+${ss.length ? `<section class="soft"><div class="wrap">${sh('Solutions', 'AIで取り組める課題', 'solutions.html')}<div class="grid3">${ss.map(solLink).join('')}</div></div></section>` : ''}
+${faqSec(d.faq)}
+<section><div class="wrap"><div class="post-cta" style="max-width:none"><p>「この仕事、AIでどうにかならない？」という段階でも大丈夫です。今の業務をうかがって、使えそうなところから一緒に考えます。</p><a class="btn" href="contact.html?kind=consult&amp;topic=ai&amp;ref=${encodeURIComponent('AIアプリ開発・AI活用の相談')}">AI活用を相談する →</a> <a class="btn line" href="contact.html?kind=docs&amp;topic=ai&amp;ref=${encodeURIComponent('AIアプリ開発の資料')}">資料を請求する →</a></div></div></section>`);
 }
 
 // ---------- sitemap.xml (every indexable page; lab.html and thanks.html are excluded) ----------

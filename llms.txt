@@ -62,7 +62,7 @@
 - [印刷・複合機・OA機器](https://www.media-b.com/products.html#pc-print): 複合機・プリンターから、消耗品・修理・レンタルまで
 - [パソコン・電話・通信](https://www.media-b.com/products.html#pc-ict): パソコン、ビジネスフォン、法人向けスマートフォンまで
 - [セキュリティ・安全管理](https://www.media-b.com/products.html#pc-security): サイバー攻撃への備えから、防犯カメラ、アルコールチェックまで
-- [会議・オフィスDX](https://www.media-b.com/products.html#pc-meeting): 電子黒板、Web会議、議事録づくり、業務アプリまで
+- [会議・オフィスDX](https://www.media-b.com/products.html#pc-meeting): 電子黒板、Web会議、議事録づくり、業務アプリ、AIまで
 - [ディスプレイ・サイネージ](https://www.media-b.com/products.html#pc-display): 店頭・受付・施設で、伝えたいことを映す
 - [店舗・流通](https://www.media-b.com/products.html#pc-store): レジ・POSから、呼び出し、厨房、駐車場まで
 - [製造・物流の現場](https://www.media-b.com/products.html#pc-factory): 生産管理、設備点検、搬送・ピッキングの自動化まで
