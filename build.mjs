@@ -1222,6 +1222,12 @@ page('index.html', '山梨のOA機器・ICT総合商社（甲府市）', '山梨
 ${sh('News', 'お知らせ', 'news.html')}
 <div class="tabs rv">${['ALL', 'お知らせ', 'プレスリリース', 'メディア掲載'].map((t, i) => `<button data-f="${t}"${i ? '' : ' class="on"'}>${t}</button>`).join('')}</div>
 <div class="ncards feat">${newsList.slice(0, 9).map(ncard).join('')}</div></div></section>
+<section class="soft"><div class="wrap">
+${sh('Service', 'お客様のコトから選ぶ', 'service.html')}
+<p class="lead rv" style="margin:-16px 0 32px">私たちが売るのは「モノ」ではなく、お客様が「こうなる」コトです。</p>
+<div class="ix3 rv"><a href="service.html#find-issue"><small>BY ISSUE</small><b>課題から探す</b><span>${SCATS.length}分野・${solutions.length}のお困りごとから</span><i>${solutions.length}</i></a><a href="service.html#find-product"><small>BY PRODUCT</small><b>商品・サービスから探す</b><span>${PCATS.length}カテゴリの商品・サービスから</span><i>${new Set(PCATS.flatMap((c) => c.items)).size}</i></a><a href="solutions.html#industry"><small>BY INDUSTRY</small><b>業種から探す</b><span>オフィス・建設・製造・店舗・介護・学校・自治体・観光・農業</span><i>${INDS.length}</i></a></div>
+<div class="hs">${kotos.map((k) => `<a href="service.html#k-${k.id}" class="card kc rv"><span class="kn">${k.n}</span><h3>${k.koto}</h3><div class="chips">${k.tags.slice(0, 3).map((t) => `<span>${t}</span>`).join('')}</div><span class="more">MORE</span></a>`).join('')}</div></div></section>
+
 ${storyMark('@media', 0, 'OUR MEDIA', '')}
 <section class="spx"><div class="wrap">${sh('Specialty Sites', '専門サイト')}
 <div class="spx-g">${[...SPEC_SITES, ['sites/senyo/index.html', '肉処 千与', '大切な人と過ごす、特別なひととき'], ['sites/marimo/index.html', 'marimo café &amp; dining', 'あなたにとって、ちょうどいい居心地を'], ['sites/book/index.html', 'BOOK', '代表・黒田啓彰の著書']].map(([h, t, p], i) => `<a href="${h}" class="spx-c rv"><span class="spx-im"><img src="${SPEC_IMG[h] || ''}" alt="" loading="lazy"></span><span class="spx-tx"><i>${String(i + 1).padStart(2, '0')}</i><b>${t}</b><span>${p}</span><em>サイトを見る →</em></span></a>`).join('')}</div></div></section>
@@ -1272,12 +1278,6 @@ ${sh('Case Study', 'コトの実績（導入実績）', 'works.html')}
 <div class="num rv"><strong data-to="12">0<small>事業</small></strong><span>グループ会社とあわせて</span></div>
 <div class="num rv"><strong data-to="1000">0<small>社</small></strong><span>目指す、アントレプレナーの数</span></div>
 <div class="num rv"><strong data-to="1">0<small>冊</small></strong><span>ダイヤモンド社より発売</span></div></div></div></div></section>
-
-<section class="soft"><div class="wrap">
-${sh('Service', 'お客様のコトから選ぶ', 'service.html')}
-<p class="lead rv" style="margin:-16px 0 32px">私たちが売るのは「モノ」ではなく、お客様が「こうなる」コトです。</p>
-<div class="ix3 rv"><a href="service.html#find-issue"><small>BY ISSUE</small><b>課題から探す</b><span>${SCATS.length}分野・${solutions.length}のお困りごとから</span><i>${solutions.length}</i></a><a href="service.html#find-product"><small>BY PRODUCT</small><b>商品・サービスから探す</b><span>${PCATS.length}カテゴリの商品・サービスから</span><i>${new Set(PCATS.flatMap((c) => c.items)).size}</i></a><a href="solutions.html#industry"><small>BY INDUSTRY</small><b>業種から探す</b><span>オフィス・建設・製造・店舗・介護・学校・自治体・観光・農業</span><i>${INDS.length}</i></a></div>
-<div class="hs">${kotos.map((k) => `<a href="service.html#k-${k.id}" class="card kc rv"><span class="kn">${k.n}</span><h3>${k.koto}</h3><div class="chips">${k.tags.slice(0, 3).map((t) => `<span>${t}</span>`).join('')}</div><span class="more">MORE</span></a>`).join('')}</div></div></section>
 
 <section class="gate"><div class="gate-c">
 <div class="gate-in"><small class="rv">CONTACT ／ お問い合わせ</small><h2 class="rv">その挑戦、<br>一緒に楽しみましょう。</h2>
