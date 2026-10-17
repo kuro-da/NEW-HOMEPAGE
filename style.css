@@ -2192,3 +2192,5 @@ body:has(.mbar) footer{padding-bottom:72px}
 .pguide li span{display:block;font-size:13px;line-height:1.8;color:#555;margin-top:6px}
 .svh-s{min-height:min(70vh,620px)}.svh-s .svh-h{font-size:clamp(44px,7vw,96px)}
 @media (max-width:640px){.svh-s{min-height:auto}.svh-s .svh-in{padding-block:72px 32px}.svh-s .svh-l{font-size:13px;line-height:1.85}}
+.sol-ban{height:clamp(160px,26vw,340px);overflow:hidden;background:var(--ink)}.sol-ban img{width:100%;height:100%;object-fit:cover;display:block}
+.phero .sol-ban{margin:28px 0 20px;position:relative;z-index:1}
