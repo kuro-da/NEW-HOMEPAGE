@@ -2209,3 +2209,10 @@ body:has(.mbar) footer{padding-bottom:72px}
 .sck-n{font-weight:700;margin-bottom:8px}.sck-n b{font-family:var(--en);font-size:28px;color:var(--red);margin-right:4px}
 @media (max-width:760px){body:has(.mbar) .sck-r{bottom:56px}}
 .svq-sc{margin-top:14px;font-size:13px}.svq-sc a{color:var(--red);font-weight:700;border-bottom:1px solid}
+.svr{background:var(--red);color:#fff;padding-block:clamp(48px,7vw,80px)}
+.svr-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.svr small{font-family:var(--en);font-size:11px;font-weight:700;letter-spacing:.24em;opacity:.85}
+.svr h2{font-size:clamp(22px,3.2vw,36px);font-weight:900;line-height:1.45;margin:8px 0 10px}
+.svr p{font-size:14px;opacity:.92}
+.svr .btn{background:#fff;color:var(--red);border-color:#fff}
+.svr .btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}

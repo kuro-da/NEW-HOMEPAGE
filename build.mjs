@@ -607,6 +607,8 @@ ${sh('How we work', '進め方')}
 <div class="rv"><b>03</b><h4>やり切る</h4><p>導入して終わりにしません。「実行支援」と「現場関与」で、成果が出るまで伴走します。</p></div></div>
 ${ofStrip([[3, 'ご相談をうかがう打合せ', '60% 35%'], [5, '資料を見ながらの確認', '58% 40%'], [9, '電話での対応', '62% 45%']], 'cap on-dark')}</div></section>
 
+<section class="svr"><div class="wrap svr-in rv"><div><small>RECRUIT</small><h2>お客様の課題を、<br>一緒に解決する仲間を募集しています。</h2><p>ここに並んだ課題の一つひとつに、現場で向き合うのが私たちの仕事です。</p></div><a class="btn" href="recruit.html">採用情報を見る →</a></div></section>
+
 <section id="means"><div class="wrap">
 ${sh('Means', 'コトを支える、モノ・サービス一覧')}
 <p class="lead rv" style="margin:-16px 0 32px">お客様のコトを実現するための「手段」として、取り扱う商品・サービスの一覧です。</p>
