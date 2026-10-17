@@ -545,11 +545,31 @@ const kotos = [
     first: 'まずは現状のご相談（MB STORYを見本にご説明します）', tags: ['社内報', 'デジタル社内報', 'インナーブランディング'], img: 'news/2025-08-newsletter-2.webp', page: ['newsletter-service.html', '社内報制作を詳しく見る'], page2: ['story/index.html', '見本：MB STORYを読む'] },
 ];
 
-page('service.html', 'サービス一覧｜営業支援AI・節電・HP・OA・ICT', 'GROWTH PLUS+（営業にAI）、節電、売れるHP、カスハラ対策、複合機・OA、ICTセキュリティなど、お客様の課題から選べる山梨のサービス。', phero('Service', 'お客様の「こうなりたい」から、つくる。', '私たちは「モノ」を売る会社ではありません。営業が育つ、固定費が減る、問い合わせが来る、人が辞めない。そんな「コト」を実現する会社です。商品は、そのための手段にすぎません。') + `
-<section style="padding-block:56px 0"><div class="wrap">
-<div class="sh rv"><h2>Find<small>お困りごとから探す</small></h2></div>
-<div class="qchips rv">${kotos.map((k) => `<a href="#k-${k.id}"><b>${k.n}</b>${k.short}</a>`).join('')}</div>
-<p class="rv" style="margin-top:20px"><a class="btn line" href="solutions.html">もっと詳しく、課題から探す（${solutions.length}の課題）→</a> <a class="btn line" href="products.html">商品一覧へ →</a></p></div></section>
+// ---------- service.html の入口（課題から探す／商品・サービスから探す の2軸。2026-10-17 黒田さん指示。博報堂サイトを見本に大きな文字と写真で） ----------
+const INDS = [['office', '一般オフィス', 'OFFICE', 'svc-office.jpg'], ['build', '建設・不動産', 'CONSTRUCTION', 'svc-build.jpg'], ['maker', '製造・物流', 'FACTORY', 'svc-maker.jpg'], ['retail', '小売・飲食', 'RETAIL', 'svc-retail.jpg'], ['care', '医療・介護・福祉', 'CARE', 'svc-care.jpg'], ['edu', '学校・教育', 'EDUCATION', 'svc-edu.jpg'], ['public', '自治体・公共', 'PUBLIC', 'svc-public.jpg']];
+const SVF_IMG = (f, alt) => existsSync(join(OUT, 'assets/stock', f)) ? `<img src="assets/stock/${f}" alt="${alt}" loading="lazy">` : '';
+const svfItem = (s) => { const p = products.find((x) => x.slug === s); if (p) return [`products/${s}.html`, p.name]; const l = lineup.find((x) => x.slug === s); if (l) return [`products/${s}.html`, l.name]; const v = svcList.find((x) => x.slug === s); return v ? [v.href, v.name] : null; };
+const svcHero = () => { const vid = existsSync(join(OUT, 'assets/stock/svc-hero.mp4')); const img = existsSync(join(OUT, 'assets/stock/svc-hero.jpg')) ? 'assets/stock/svc-hero.jpg' : A('office1f.jpg'); return `<section class="svh"><div class="svh-bg"><img src="${img}" alt="" aria-hidden="true">${vid ? `<video src="assets/stock/svc-hero.mp4" poster="${img}" autoplay muted loop playsinline aria-hidden="true"></video>` : ''}</div>
+<div class="wrap svh-in"><p class="svh-en">SERVICE</p><h1 class="svh-h">課題から、<br>つくる。</h1>
+<p class="svh-l">私たちは「モノ」を売る会社ではありません。営業が育つ、固定費が減る、問い合わせが来る、人が辞めない。そんな「コト」を実現する会社です。商品は、そのための手段にすぎません。</p>
+<div class="svh-q"><a href="#find-issue"><small>BY ISSUE</small>課題から探す<i>${solutions.length}</i></a><a href="#find-product"><small>BY PRODUCT</small>商品・サービスから探す<i>${new Set(PCATS.flatMap((c) => c.items)).size}</i></a></div></div></section>`; };
+const svcFinder = () => `<section class="svf" id="find"><div class="wrap">
+<div class="svf-tabs" role="tablist"><input type="radio" name="svf" id="svf-i" checked><label for="svf-i" id="find-issue">課題から探す<small>BY ISSUE</small></label><input type="radio" name="svf" id="svf-p"><label for="svf-p" id="find-product">商品・サービスから探す<small>BY PRODUCT</small></label>
+<div class="svf-pn svf-pi">
+<p class="svf-lead">経営の課題を${SCATS.length}つの分野、${solutions.length}のお困りごとに分けました。当てはまるものを選ぶと、原因・解決の進め方・使える商品がわかります。</p>
+<div class="svf-g">${SCATS.map(([id, ja, en, d], i) => { const ss = solutions.filter((s) => s.cat === id); return `<div class="svf-c rv"><a class="svf-ch" href="solutions.html#sc-${id}"><b>${String(i + 1).padStart(2, '0')}</b><small>${en}</small><h3>${esc(ja)}</h3><p>${esc(d)}</p><i>${ss.length}の課題</i></a><ul>${ss.map((s) => `<li><a href="solutions/${s.slug}.html">${esc(s.title)}</a></li>`).join('')}</ul></div>`; }).join('')}</div>
+<div class="svf-ind"><div class="sh rv"><h2>Industry<small>業種から探す</small></h2></div>
+<div class="svf-ig">${INDS.map(([id, ja, en, img]) => { const n = solutions.filter((s) => (s.ind || []).includes(id)).length; return `<a class="rv" href="solutions.html#ind-${id}">${SVF_IMG(img, '')}<span><small>${en}</small><b>${esc(ja)}</b>${n ? `<i>${n}の課題</i>` : ''}</span></a>`; }).join('')}</div></div>
+</div>
+<div class="svf-pn svf-pp">
+<p class="svf-lead">OA機器やICTから、シャープの法人向け商品、ホームページ・人と組織づくりのサービスまで。${PCATS.length}のカテゴリに分けてご紹介します。</p>
+<div class="svf-g">${PCATS.map((c, i) => { const it = c.items.map(svfItem).filter(Boolean); return `<div class="svf-c rv"><a class="svf-ch" href="products.html#pc-${c.id}"><b>${String(i + 1).padStart(2, '0')}</b><small>${c.en}</small><h3>${esc(c.ja)}</h3><p>${esc(c.lead)}</p><i>${it.length}の商品・サービス</i></a><ul>${it.map(([h, n]) => `<li><a href="${h}">${esc(n)}</a></li>`).join('')}</ul></div>`; }).join('')}</div>
+</div></div>
+<div class="svf-more rv"><a class="btn" href="solutions.html">課題の一覧を見る →</a><a class="btn line" href="products.html">商品・サービスの一覧を見る →</a><a class="btn line" href="contact.html?kind=consult">どれに当てはまるか分からない方はご相談を →</a></div></div></section>`;
+
+page('service.html', 'サービス｜課題から探す・商品サービスから探す', 'メディアブレインのサービスを「課題から探す」「商品・サービスから探す」「業種から探す」の3つの入口からご紹介します。営業・採用・コスト削減・DX・セキュリティ・オフィス環境まで、山梨の企業のお困りごとに。', svcHero() + svcFinder() + `
+<section class="svk-h"><div class="wrap"><div class="sh rv"><h2>Focus<small>いま、特に力を入れているコト</small></h2></div>
+<div class="qchips rv">${kotos.map((k) => `<a href="#k-${k.id}"><b>${k.n}</b>${k.short}</a>`).join('')}</div></div></section>
 
 ${kotos.map((k, i) => `<section class="kz${i % 2 ? ' soft' : ''}" id="k-${k.id}"><div class="wrap kz-g">
 ${k.site ? `<a class="kz-n rv" href="${k.site}" aria-label="${k.n} ${k.en}（専用サイトを見る）"><b>${k.n}</b><span>${k.en}</span><em>専用サイト →</em></a>` : `<div class="kz-n rv"><b>${k.n}</b><span>${k.en}</span></div>`}
@@ -1379,6 +1399,9 @@ ${SCATS.map(([id, ja, en, d]) => { const ss = SOL_ORDER.filter((s) => s.cat === 
 <div class="grid3">${ss.map(solCard).join('')}</div>
 ${(() => { const st = sitesForSols(ss.map((s) => s.slug)); return st.length ? `<div class="spx-g spx-mini">${st.map(siteCard).join('')}</div>` : ''; })()}
 ${pcs.length ? `<div class="cat-sol rv"><b>この分野の商品・サービス</b>${pcs.map((c) => `<a href="products.html#pc-${c.id}">${esc(c.ja)}</a>`).join('')}</div>` : ''}</div>`; }).join('')}
+${solutions.some((s) => s.ind) ? `<div class="cat-sec sol-ind" id="industry"><div class="sh rv"><h2>Industry<small>業種から探す</small></h2></div><p class="cat-lead rv">業種ごとに、よくあるお困りごとをまとめました。</p>
+<nav class="cat-nav rv" aria-label="業種">${INDS.map(([id, ja, en]) => `<a href="solutions.html#ind-${id}"><small>${en}</small>${esc(ja)}<i>${solutions.filter((s) => (s.ind || []).includes(id)).length}</i></a>`).join('')}</nav>
+${INDS.map(([id, ja, en, img]) => { const ss = SOL_ORDER.filter((s) => (s.ind || []).includes(id)); return ss.length ? `<div class="ind-sec" id="ind-${id}"><div class="ind-h rv">${SVF_IMG(img, '')}<h3><small>${en}</small>${esc(ja)}</h3></div><ul class="ind-l">${ss.map((s) => `<li><a href="solutions/${s.slug}.html"><small>${esc(SCAT[s.cat]?.ja || '')}</small>${esc(s.title)}</a></li>`).join('')}</ul></div>` : ''; }).join('')}</div>` : ''}
 <p class="rv" style="margin-top:40px"><a class="btn line" href="products.html">取り扱い商品・サービスの一覧へ →</a></p>
 <p class="rv" style="margin-top:24px">当てはまる課題がない場合も、お気軽にご相談ください。<a href="consulting.html">代表・黒田によるコンサルティング</a>もお受けしています。</p></div></section>`);
 

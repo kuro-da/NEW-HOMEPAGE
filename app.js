@@ -264,3 +264,9 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
   addEventListener('load',fit);
 })();
+
+// service.html: 「課題から探す」「商品・サービスから探す」へのリンクでタブを切り替える
+(() => {
+  const sel = () => { const m = { '#find-issue': 'svf-i', '#find-product': 'svf-p' }[location.hash]; const r = m && document.getElementById(m); if (r) r.checked = true; };
+  sel(); addEventListener('hashchange', sel);
+})();
