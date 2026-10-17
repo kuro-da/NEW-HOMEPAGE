@@ -47,6 +47,17 @@
 - 働く環境・オフィス: [移転・増床・レイアウト変更を控えている](https://www.media-b.com/solutions/office-move.html) / [人が集まる場所の空気が気になる](https://www.media-b.com/solutions/air-quality.html) / [夏の暑さ・熱中症が心配](https://www.media-b.com/solutions/heat-stroke.html) / [女性がもっと働きやすい職場にしたい](https://www.media-b.com/solutions/women-workplace.html) / [介護・医療施設の見守りと衛生を整えたい](https://www.media-b.com/solutions/care-watch.html) / [飲食店の厨房の負担を軽くしたい](https://www.media-b.com/solutions/kitchen-load.html) / [医療・介護の呼び出しや連絡が行き違う](https://www.media-b.com/solutions/care-call.html)
 - 顧客対応・ブランディング: [店頭・受付で、伝えたいことが伝わらない](https://www.media-b.com/solutions/storefront.html) / [窓口・電話対応で従業員が疲弊している](https://www.media-b.com/solutions/customer-harassment.html) / [会社の魅力・強みが外に伝わらない](https://www.media-b.com/solutions/brand-message.html) / [窓口・店頭の待ち時間や混雑が気になる](https://www.media-b.com/solutions/waiting-line.html) / [自治体・公共窓口の案内が分かりにくい](https://www.media-b.com/solutions/public-guide.html) / [来客・受付の対応に人が取られる](https://www.media-b.com/solutions/reception.html)
 
+## AIアプリ開発（自動生成）
+- [AIアプリ開発](https://www.media-b.com/ai-dev.html): 生成AI・業務支援AIの導入と開発
+- [社内ナレッジAI](https://www.media-b.com/ai-dev/knowledge.html): 「あの資料どこ？」を、なくす。
+- [問い合わせ対応AI](https://www.media-b.com/ai-dev/chat.html): 一次回答はAIに、判断は人に。
+- [文書づくり・要約](https://www.media-b.com/ai-dev/document.html): 書く時間を、考える時間に。
+- [営業支援AI](https://www.media-b.com/ai-dev/sales.html): 営業の行動を、AIで支える。
+- [業務アプリ × AI](https://www.media-b.com/ai-dev/app.html): 紙とExcelの業務を、アプリに。
+- [帳票・データの読み取り](https://www.media-b.com/ai-dev/reading.html): 紙の入力を、減らす。
+- [自社専用のAIアプリ](https://www.media-b.com/ai-dev/custom.html): 合うものがないなら、一緒につくる。
+- [AI活用のルールと研修](https://www.media-b.com/ai-dev/literacy.html): 安心して使える、土台づくり。
+
 ## 業種から探す（自動生成）
 - [一般オフィス](https://www.media-b.com/industry/office.html): 毎日使うオフィス環境を、ひとつの窓口で
 - [建設・不動産](https://www.media-b.com/industry/build.html): 現場と事務所を、無理なくつなぐ

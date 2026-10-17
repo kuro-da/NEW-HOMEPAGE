@@ -80,7 +80,7 @@ const CTA = {
 };
 
 // OGP image per page (vision.html included: approved 2026-10-11)
-const ogKind = (f) => /^(recruit|entry)\.html$|^recruit-career-/.test(f) ? 'recruit' : /^(service|web|solutions|selfcheck|products|ai-dev)\.html$|^(products|solutions|industry)\//.test(f) ? 'service' : /^works/.test(f) ? 'works' : /^(news|blog)/.test(f) ? 'news' : f === 'e1000.html' ? 'e1000' : 'default';
+const ogKind = (f) => /^(recruit|entry)\.html$|^recruit-career-/.test(f) ? 'recruit' : /^(service|web|solutions|selfcheck|products|ai-dev)\.html$|^(products|solutions|industry|ai-dev)\//.test(f) ? 'service' : /^works/.test(f) ? 'works' : /^(news|blog)/.test(f) ? 'news' : f === 'e1000.html' ? 'e1000' : 'default';
 const ogImg = (f) => `<meta property="og:image" content="${SITE}assets/og/og-${ogKind(f)}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">`;
 
 const head = (title, desc, css = '', cls = '', file = '', noindex = false) => `<!doctype html>
@@ -2306,9 +2306,32 @@ ${SCATS.map(([id, ja, en]) => { const ss = ord.filter((s) => s.cat === id); retu
   const base = readFileSync(join(OUT, 'llms.txt'), 'utf8').split(MK)[0].trimEnd();
   const auto = [MK, `- [サービス（課題・商品・業種から探す）](${SITE}service.html) / [かんたんセルフチェック](${SITE}selfcheck.html)`,
     ...SCATS.map(([id, ja]) => `- ${ja}: ` + solutions.filter((s) => s.cat === id).map((s) => `[${s.title}](${SITE}solutions/${s.slug}.html)`).join(' / ')),
-    '', '## 業種から探す（自動生成）', ...industries.map((d) => `- [${d.ja}](${SITE}industry/${d.id}.html): ${d.catch}`),
+    '', '## AIアプリ開発（自動生成）', `- [AIアプリ開発](${SITE}ai-dev.html): 生成AI・業務支援AIの導入と開発`, ...(existsSync(join(OUT, 'data/aidev-detail.mjs')) ? (await import('./data/aidev-detail.mjs')).aidevDetail.map((d) => `- [${d.h}](${SITE}ai-dev/${d.slug}.html): ${d.catch}`) : []), '', '## 業種から探す（自動生成）', ...industries.map((d) => `- [${d.ja}](${SITE}industry/${d.id}.html): ${d.catch}`),
     '', '## 取り扱い商品・サービス（自動生成）', ...PCATS.map((c) => `- [${c.ja}](${SITE}products.html#pc-${c.id}): ${c.lead}`)].join('\n');
   writeFileSync(join(OUT, 'llms.txt'), `${base}\n\n${auto}\n`);
+}
+
+// ---------- ai-dev/<slug>.html（AIアプリ開発の各サービス。データは data/aidev-detail.mjs。2026-10-17） ----------
+{
+  const { aidevDetail = [] } = existsSync(join(OUT, 'data/aidev-detail.mjs')) ? await import('./data/aidev-detail.mjs') : {};
+  aidevDetail.forEach((d, i) => {
+    const nb = [aidevDetail[i - 1], aidevDetail[i + 1]];
+    const ld = JSON.stringify([{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ホーム', SITE], ['サービス', SITE + 'service.html'], ['AIアプリ開発', SITE + 'ai-dev.html'], [d.h, `${SITE}ai-dev/${d.slug}.html`]].map(([name, item], k) => ({ '@type': 'ListItem', position: k + 1, name, item })) }, { '@context': 'https://schema.org', '@type': 'Service', name: d.h, description: d.lead, url: `${SITE}ai-dev/${d.slug}.html`, areaServed: '山梨県', provider: { '@type': 'Organization', name: '株式会社メディアブレイン', url: SITE } }]);
+    const card = ([h, p], k) => `<div class="rv"><b>${String(k + 1).padStart(2, '0')}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`;
+    page(`ai-dev/${d.slug}.html`, `${d.h}｜AIアプリ開発`, esc(`${d.h}。${d.lead}`.slice(0, 120)), bigHero(`AI ／ ${esc(d.en)}`, esc(d.h), esc(d.lead), 'svc-dx.jpg', [['#ad-what', 'WHAT', 'できること', d.what.length], ['#ad-phase', 'PHASE', '進め方', d.phases.length]]) + `
+<script type="application/ld+json">${ld}</script>
+<section style="padding-block:28px 0"><div class="wrap"><div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / <a href="ai-dev.html">AIアプリ開発</a> / ${esc(d.h)}</div><p class="ad-catch rv">${esc(d.catch)}</p></div></section>
+<section><div class="wrap">${sh('Issues', 'こんな課題に')}<div class="ind-sc">${d.pains.map(card).join('')}</div></div></section>
+<section class="soft" id="ad-what"><div class="wrap">${sh('What we do', 'できること')}<div class="aim">${d.what.map(([h, p], k) => `<div class="aim-c rv"><small>${String(k + 1).padStart(2, '0')}</small><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div></div></section>
+<section><div class="wrap">${sh('Use cases', '使いどころの例')}<div class="ind-sc">${d.scenes.map(card).join('')}</div><p class="note rv" style="margin-top:20px">※ 使いどころの例です。AIの回答は、人が確認してから使うことを前提にしています。</p></div></section>
+<section class="soft" id="ad-phase"><div class="wrap">${sh('Phase', '進め方')}<ol class="aif">${d.phases.map(([h, p], k) => `<li class="rv"><b>PHASE ${k + 1}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol></div></section>
+<section><div class="wrap split" style="align-items:start"><div class="rv">${sh('Prepare', 'ご用意いただくもの')}<ul class="pain">${d.prepare.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div><div class="rv">${sh('Caution', '気をつけていること')}<ul class="pain">${d.cautions.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div></div></section>
+${(d.related || []).length ? `<section class="soft"><div class="wrap">${sh('Related', '関連するページ')}<div class="cat-sol rv" style="margin-top:0">${d.related.map(([h, n]) => `<a href="${h}">${esc(n)}</a>`).join('')}</div></div></section>` : ''}
+${faqSec(d.faq)}
+<section><div class="wrap"><div class="ix3 rv" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">${aidevDetail.filter((x) => x !== d).map((x) => `<a href="ai-dev/${x.slug}.html"><small>${esc(x.en)}</small><b>${esc(x.h)}</b><span>${esc(x.catch)}</span></a>`).join('')}</div>
+<nav class="pnav" aria-label="前後のサービス">${nb[0] ? `<a href="ai-dev/${nb[0].slug}.html">← ${esc(nb[0].h)}</a>` : '<span></span>'}<a href="ai-dev.html">AIアプリ開発へ</a>${nb[1] ? `<a href="ai-dev/${nb[1].slug}.html">${esc(nb[1].h)} →</a>` : '<span></span>'}</nav>
+<div class="post-cta" style="max-width:none;margin-top:32px"><p>「${esc(d.h)}」について、今の業務をうかがったうえで、進め方をご提案します。</p><a class="btn" href="contact.html?kind=consult&amp;topic=ai&amp;ref=${encodeURIComponent(d.h + 'の相談')}">${esc(d.h)}を相談する →</a></div></div></section>`);
+  });
 }
 
 // ---------- ai-dev.html（AIアプリ開発。データは data/aidev.mjs。2026-10-17） ----------
@@ -2321,7 +2344,7 @@ ${SCATS.map(([id, ja, en]) => { const ss = ord.filter((s) => s.cat === id); retu
 <section><div class="wrap">${sh('Issues', 'こんなお悩みはありませんか')}
 <div class="ind-sc">${d.pains.map(([h, p], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div></div></section>
 <section class="soft" id="ai-menu"><div class="wrap">${sh('Service Menu', 'メディアブレインのAIでできること')}
-<div class="aim">${d.menu.map((m, i) => `<div class="aim-c rv"><small>${String(i + 1).padStart(2, '0')} ／ ${m.en}</small><h3>${esc(m.h)}</h3><p>${esc(m.p)}</p><div class="chips">${m.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>${m.link ? `<a class="more-l" href="${m.link[0]}">${esc(m.link[1])} →</a>` : ''}</div>`).join('')}</div></div></section>
+<div class="aim">${d.menu.map((m, i) => `<div class="aim-c rv"><small>${String(i + 1).padStart(2, '0')} ／ ${m.en}</small><h3>${esc(m.h)}</h3><p>${esc(m.p)}</p><div class="chips">${m.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div><a class="more-l" href="ai-dev/${['knowledge', 'chat', 'document', 'sales', 'app', 'reading', 'custom', 'literacy'][i]}.html">詳しく見る →</a>${m.link ? `<a class="more-l" href="${m.link[0]}">${esc(m.link[1])} →</a>` : ''}</div>`).join('')}</div></div></section>
 ${d.scenes?.length ? `<section><div class="wrap">${sh('Use cases', '部署・業種ごとの使いどころ')}<div class="ind-sc">${d.scenes.map(([h, p], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div><p class="note rv" style="margin-top:24px">※ 使いどころの例です。AIの回答は、人が確認してから使うことを前提にしています。</p></div></section>` : ''}
 <section class="soft" id="ai-flow"><div class="wrap">${sh('How we work', '進め方 ── 小さく試して、根づかせる')}
 <ol class="aif">${d.steps.map(([h, p], i) => `<li class="rv"><b>STEP ${i + 1}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol></div></section>
