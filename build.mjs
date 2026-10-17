@@ -2333,6 +2333,7 @@ ${SCATS.map(([id, ja, en]) => { const ss = ord.filter((s) => s.cat === id); retu
 <script type="application/ld+json">${ld}</script>
 <section style="padding-block:28px 0"><div class="wrap"><div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / <a href="ai-dev.html">AIアプリ開発</a> / ${esc(d.h)}</div><p class="ad-catch rv">${esc(d.catch)}</p></div></section>
 <section><div class="wrap">${sh('Issues', 'こんな課題に')}<div class="ind-sc">${d.pains.map(card).join('')}</div></div></section>
+${(() => { const xs = INDS.filter(([id]) => (AI_IND[id] || []).includes(d.slug)); return xs.length ? `<section style="padding-block:0 32px"><div class="wrap"><div class="cat-sol rv" style="margin-top:0"><b>向いている業種</b>${xs.map(([id, ja]) => `<a href="${indHref(id)}">${esc(ja)}</a>`).join('')}</div></div></section>` : ''; })()}
 <section class="soft" id="ad-what"><div class="wrap">${sh('What we do', 'できること')}<div class="aim">${d.what.map(([h, p], k) => `<div class="aim-c rv"><small>${String(k + 1).padStart(2, '0')}</small><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div></div></section>
 <section><div class="wrap">${sh('Use cases', '使いどころの例')}<div class="ind-sc">${d.scenes.map(card).join('')}</div><p class="note rv" style="margin-top:20px">※ 使いどころの例です。AIの回答は、人が確認してから使うことを前提にしています。</p></div></section>
 <section class="soft" id="ad-phase"><div class="wrap">${sh('Phase', '進め方')}<ol class="aif">${d.phases.map(([h, p], k) => `<li class="rv"><b>PHASE ${k + 1}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol></div></section>
