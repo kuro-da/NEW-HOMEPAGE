@@ -2210,3 +2210,6 @@ body.e nav .hs-list .hs-all a,body.e nav.open .hs-list .hs-all a{color:var(--red
 .svr .btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 .wk-i{display:contents}.wk-i[hidden]{display:none!important}
 .wk-f{padding:20px 24px;margin-bottom:32px}.wk-f .svq-n{margin:8px 0 0}
+.acc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px}
+.acc h3{font-size:18px;font-weight:900;border-left:4px solid var(--red);padding-left:12px;margin-bottom:12px}
+.acc p{line-height:1.9;margin-bottom:12px}
