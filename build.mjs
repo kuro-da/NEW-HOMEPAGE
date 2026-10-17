@@ -727,7 +727,7 @@ lineup.forEach((p) => {
   const own = solsFor(p.slug);
   const ss = own.length ? own : pc.sol.map((s) => SOLN[s]).filter(Boolean);
   const sib = pc.items.filter((x) => x !== p.slug).map(ITEM).filter(Boolean);
-  const btns = `<a class="btn" href="contact.html?kind=quote&amp;topic=${p.koto}">お見積り・導入のご相談 →</a><a class="btn line" href="contact.html?kind=docs&amp;topic=${p.koto}">カタログ・資料を請求する →</a>`;
+  const btns = `<a class="btn" href="contact.html?kind=quote&amp;topic=${p.koto}&amp;ref=${encodeURIComponent(p.name + "のお見積り")}">お見積り・導入のご相談 →</a><a class="btn line" href="contact.html?kind=docs&amp;topic=${p.koto}&amp;ref=${encodeURIComponent(p.name + "の資料")}">カタログ・資料を請求する →</a>`;
   const url = `${SITE}products/${p.slug}.html`;
   page(`products/${p.slug}.html`, `${p.name}（シャープ）｜取り扱い商品・サービス`, esc(`${p.name}（シャープの法人向け商品）。${p.desc} 山梨県甲府市のメディアブレインが、導入のご相談・お見積りを承ります。`), `<div class="phero" data-en="${p.en}"><div class="wrap">
 <div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / <a href="products.html">取り扱い商品・サービス</a> / <a href="products.html#pc-${pc.id}">${esc(pc.ja)}</a> / ${esc(p.name)}</div><div class="en-l">${p.en.toUpperCase()}</div><h1>${esc(p.name)}</h1><p class="pd-flag">シャープの法人向け商品</p><p class="lead" style="margin-top:16px">${esc(p.desc)}</p></div></div>
