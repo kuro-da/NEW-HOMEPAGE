@@ -22,3 +22,29 @@
 | svc-hero2.mp4 / svc-hero2.jpg | https://mixkit.co/free-stock-video/mount-fuji-and-houses-landscape-28665/ (Mixkit License 商用可・クレジット不要 https://mixkit.co/license/ 。元: original/svc-hero2-src.mp4 720p。無音・1280px・約6秒。jpgはポスター用フレーム) |
 | svc-tourism.jpg | https://www.pexels.com/photo/wooden-table-near-windows-13129824/ (Pexels License。和室と山の眺め・人物なし。元: original/svc-tourism.jpg) |
 | svc-agri.jpg | https://www.pexels.com/photo/29777733/ (Pexels License。段々畑のぶどう畑。海外(欧州)撮影の可能性あり。元: original/svc-agri.jpg) |
+
+## 日本人写真 jp-*（2026-10-17 追加。各 .jpg/.webp、元は original/）
+| ファイル | 出典URL | サイト | ライセンス |
+|---|---|---|---|
+| jp-ai-hero | https://www.pexels.com/photo/woman-in-white-long-sleeve-shirt-standing-beside-woman-in-brown-long-sleeve-shirt-7653768/ （元: original/jp-src-px7653768.jpg。東アジア系モデル。日本人と明記なし） | Pexels（Pexels License、商用可） | Pexels License |
+| jp-docs | https://www.pakutaso.com/20240227045post-50519.html（元: original/jp-src-pk50519.jpg） | ぱくたそ（ぱくたそ利用規約、商用可） | ぱくたそ規約 |
+| jp-customer | https://www.pakutaso.com/20240445094post-42813.html（pk42813） | ぱくたそ（ぱくたそ利用規約、商用可） | ぱくたそ規約 |
+| jp-sales | https://www.pakutaso.com/20240805242post-51950.html（pk51950） | ぱくたそ（ぱくたそ利用規約、商用可） | ぱくたそ規約 |
+| jp-field | https://www.pexels.com/photo/busy-warehouse-scene-with-workers-in-japan-34002079/（px34002079。遠景・白黒） | Pexels（Pexels License、商用可） | Pexels License |
+| jp-app | https://www.pakutaso.com/20240345065post-50818.html（pk50818） | ぱくたそ（ぱくたそ利用規約、商用可） | ぱくたそ規約 |
+| jp-industry | https://www.pexels.com/photo/traditional-shopfront-in-kyoto-japan-37937041/（px37937041） | Pexels（Pexels License、商用可） | Pexels License |
+| jp-meeting | https://www.pakutaso.com/20210435106post-34403.html（pk34403） | ぱくたそ（ぱくたそ利用規約、商用可） | ぱくたそ規約 |
+| jp-training | https://www.pakutaso.com/20240349075post-50840.html（pk50840） | ぱくたそ（ぱくたそ利用規約、商用可） | ぱくたそ規約 |
+| jp-callcenter | https://www.pakutaso.com/20220938264post-42803.html（pk42803） | ぱくたそ（ぱくたそ利用規約、商用可） | ぱくたそ規約 |
+| jp-accounting | https://www.pakutaso.com/20240110019post-42618.html（pk42618） | ぱくたそ（ぱくたそ利用規約、商用可） | ぱくたそ規約 |
+| jp-store | https://www.pexels.com/photo/japanese-market-vendor-in-traditional-stall-37718035/（px37718035。店内に小さな看板文字あり） | Pexels（Pexels License、商用可） | Pexels License |
+| jp-kitchen | https://www.pakutaso.com/20211020284post-37160.html（pk37160） | ぱくたそ（ぱくたそ利用規約、商用可） | ぱくたそ規約 |
+| jp-care | https://www.pakutaso.com/20180952262post-17576.html（pk17576） | ぱくたそ（ぱくたそ利用規約、商用可） | ぱくたそ規約 |
+| jp-school | https://www.pexels.com/photo/focused-group-study-session-in-tokyo-classroom-31861700/（px31861700。先生は写らず学生の学習風景で代替） | Pexels（Pexels License、商用可） | Pexels License |
+| jp-farm | https://www.pexels.com/photo/machine-on-a-cropland-16824439/（px16824439。新潟の稲刈り・遠景） | Pexels（Pexels License、商用可） | Pexels License |
+| jp-hotel | https://www.pakutaso.com/20220156001post-38680.html（pk38680。着物姿の女将・縦長。旅館スタッフの代替） | ぱくたそ（ぱくたそ利用規約、商用可） | ぱくたそ規約 |
+| jp-construction | https://www.pexels.com/photo/construction-workers-with-cement-truck-in-shibuya-tokyo-35027175/（px35027175。縦長） | Pexels（Pexels License、商用可） | Pexels License |
+| jp-city | https://www.pexels.com/photo/people-inside-the-office-7845232/（px7845232。アジア系の職場。窓口風の代替） | Pexels（Pexels License、商用可） | Pexels License |
+| jp-manager | https://www.pakutaso.com/20240819229post-51953.html（pk51953） | ぱくたそ（ぱくたそ利用規約、商用可） | ぱくたそ規約 |
+| jp-young | https://www.pakutaso.com/20230238044post-42614.html（pk42614） | ぱくたそ（ぱくたそ利用規約、商用可） | ぱくたそ規約 |
+| jp-handshake | https://www.pakutaso.com/20240551144post-51314.html（pk51314） | ぱくたそ（ぱくたそ利用規約、商用可） | ぱくたそ規約 |

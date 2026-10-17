@@ -155,7 +155,7 @@ const page = (file, title, desc, body, { noCta = false, splashOn = false, css = 
   if (body.includes('<!--STORY:')) STORY_PENDING.push(file);
   let html = head(`${title} | 株式会社メディアブレイン`, desc, css, cls, file, noindex) + (splashOn ? splash : '') + header(file) + body + (noCta ? '' : cta) + footer;
   // フリー素材の写真は WebP 版があればそちらを使う（OGP の絶対URLはJPGのまま）
-  html = html.replace(/(?<!\.com\/)assets\/stock\/(svc-[a-z0-9-]+)\.jpg/g, (m, n) => existsSync(join(OUT, 'assets/stock', n + '.webp')) ? `assets/stock/${n}.webp` : m);
+  html = html.replace(/(?<!\.com\/)assets\/stock\/((?:svc|jp)-[a-z0-9-]+)\.jpg/g, (m, n) => existsSync(join(OUT, 'assets/stock', n + '.webp')) ? `assets/stock/${n}.webp` : m);
   // 採用のページはスマホ下部のボタンをエントリー優先に
   if (/^(recruit|entry)/.test(file)) html = html.replace('<a href="recruit.html"><small>RECRUIT</small>採用情報</a><a class="on" href="contact.html"><small>CONTACT</small>お問い合わせ</a>', `<a href="recruit.html#jobs"><small>JOBS</small>募集職種</a><a class="on" href="${RU('entry')}"><small>ENTRY</small>エントリー</a>`);
   // pages in a subfolder (e.g. blog/<slug>.html): prefix relative links with ../
@@ -578,8 +578,8 @@ const indFor = (slug) => { const xs = industries.filter((d) => (d.picks || []).i
 const WORK_IND = { fortis: ['retail'], 'iris-ryuo': ['care', 'retail'], 'tokyo-fukko': ['build', 'maker'], rehabilidou: ['care'], tsukada: ['retail'], yamamoto: ['care'], 'shirane-nas': ['maker'], 'shirane-bigpad': ['maker'], medicos: ['care', 'office'], sakakikai: ['care'], 'kiyosato-jam': ['agri', 'retail'] };
 // 写真の候補から、存在する最初のものを返す（assets/stock）。2026-10-17 字ばかりの所に写真を入れる
 const STK = (...fs) => fs.find((f) => existsSync(join(OUT, 'assets/stock', f))) || '';
-const SCAT_IMG = { sales: ['jp-sales.jpg', 'svc-sales2.jpg'], people: ['jp-training.jpg', 'svc-people.jpg'], org: ['jp-manager.jpg', 'gp-1on1.jpg'], cost: ['jp-accounting.jpg', 'graph-think.jpg'], dx: ['jp-app.jpg', 'walk-tablet.jpg'], security: ['svc-security.jpg'], env: ['jp-meeting.jpg', 'team-docs.jpg'], brand: ['jp-customer.jpg', 'headset-smile.jpg'], ai: ['jp-ai-hero.jpg', 'svc-dx.jpg'] };
-const PCAT_IMG = { print: ['copy-hero.jpg'], ict: ['jp-young.jpg'], security: ['svc-security.jpg'], meeting: ['jp-meeting.jpg'], display: ['jp-city.jpg'], store: ['jp-store.jpg'], factory: ['jp-field.jpg', 'svc-maker.jpg'], env: ['svc-office.jpg'], health: ['jp-care.jpg', 'svc-care.jpg'], energy: ['jp-construction.jpg'], web: ['jp-young.jpg'], people: ['jp-training.jpg'], ai: ['jp-ai-hero.jpg'] };
+const SCAT_IMG = { sales: ['jp-sales.jpg', 'svc-sales2.jpg'], people: ['jp-training.jpg', 'svc-people.jpg'], org: ['jp-manager.jpg', 'gp-1on1.jpg'], cost: ['jp-accounting.jpg', 'graph-think.jpg'], dx: ['jp-app.jpg', 'walk-tablet.jpg'], security: ['svc-security.jpg'], env: ['team-docs.jpg'], brand: ['jp-customer.jpg', 'headset-smile.jpg'], ai: ['jp-ai-hero.jpg', 'svc-dx.jpg'] };
+const PCAT_IMG = { print: ['jp-docs.jpg'], ict: ['jp-young.jpg'], security: ['hands-laptops.jpg'], meeting: ['jp-meeting.jpg'], display: ['jp-city.jpg'], store: ['jp-store.jpg'], factory: ['jp-field.jpg', 'svc-maker.jpg'], env: ['svc-office.jpg'], health: ['jp-care.jpg', 'svc-care.jpg'], energy: ['jp-construction.jpg'], web: ['graph-think.jpg'], people: ['gp-team-talk.jpg'], ai: ['jp-handshake.jpg'] };
 const svcHero = () => { const vid = existsSync(join(OUT, 'assets/stock/svc-hero2.mp4')); const img = existsSync(join(OUT, 'assets/stock/svc-hero2.jpg')) ? 'assets/stock/svc-hero2.jpg' : A('office1f.jpg'); return `<section class="svh"><div class="svh-bg"><img fetchpriority="high" src="${img}" alt="" aria-hidden="true">${vid ? `<video src="assets/stock/svc-hero2.mp4" poster="${img}" autoplay muted loop playsinline aria-hidden="true"></video>` : ''}</div>
 <div class="wrap svh-in"><p class="svh-en">SERVICE</p><h1 class="svh-h">課題から、<br>つくる。</h1>
 <p class="svh-l">私たちは「モノ」を売る会社ではありません。営業が育つ、固定費が減る、問い合わせが来る、人が辞めない。そんな「コト」を実現する会社です。商品は、そのための手段にすぎません。</p>
