@@ -89,7 +89,15 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     if(ds[1]&&!sl.hidden&&need()&&v.length<2&&!ds.some(x=>x.validationMessage))(ds[v.length?1:0]).setCustomValidity('候補日を2つ以上お選びください')};
   if(sl){const t=new Date();t.setDate(t.getDate()+1);const m=new Date();m.setDate(m.getDate()+90);ds.forEach(x=>{x.min=ymd(t);x.max=ymd(m)});
     const sync=()=>{sl.hidden=f.elements.kind?.value==='docs';sl.querySelector('[data-slot-req]').textContent=need()?'2つ以上':'任意';slotCheck()};
-    f.elements.kind?.addEventListener('change',sync);ds.forEach(x=>x.addEventListener('change',slotCheck));sync()}
+    f.elements.kind?.addEventListener('change',sync);ds.forEach(x=>x.addEventListener('change',slotCheck));sync();
+    // 時間帯 → 1時間ごとの開始時刻 → その他の時刻（自由入力）。お打ち合わせは1時間
+    const BD={am:[10,12],pm:[13,15],late:[15,17]},hm=h=>String(h).padStart(2,'0')+':00';
+    sl.querySelectorAll('.slot').forEach(r=>{const b=r.querySelector('select[name$=_time]'),s=r.querySelector('[data-start]'),c=r.querySelector('[data-custom]');
+      const cust=()=>{c.hidden=s.value!=='custom';c.required=!c.hidden;if(c.hidden)c.value=''};
+      const fill=()=>{const z=BD[b.value],keep=s.value;s.hidden=!z;s.length=1;
+        if(z){for(let h=z[0];h<z[1];h++)s.add(new Option(hm(h)+'〜'+hm(h+1),hm(h)));s.add(new Option('その他の時刻','custom'));c.min=hm(z[0]);c.max=hm(z[1]-1)}
+        s.value=z&&[...s.options].some(o=>o.value===keep)?keep:'';cust()};
+      b.addEventListener('change',fill);s.addEventListener('change',cust);fill()})}
   // 声で伝える（任意）: ブラウザで録音し、送信時にいっしょに送る。録音できない端末では出さない
   const vm=f.querySelector('[data-voice]');let voice=null;
   if(vm&&window.MediaRecorder&&navigator.mediaDevices?.getUserMedia){
@@ -122,7 +130,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     btn.disabled=true;st.className='fs';st.textContent='送信しています…';
     try{
       const fd=new FormData(f);
-      if(sl?.hidden)for(const i of[1,2,3]){fd.delete('slot'+i+'_date');fd.delete('slot'+i+'_time')}
+      if(sl?.hidden)for(const i of[1,2,3]){for(const k of['date','time','start','custom'])fd.delete('slot'+i+'_'+k)}
       if(voice){fd.append('voice',voice.blob,'voice.'+({'audio/mp4':'m4a','audio/ogg':'ogg'}[voice.blob.type]||'webm'));fd.append('voice_sec',voice.sec)}
       const r=await fetch('send.php',{method:'POST',body:fd});
       const j=await r.json();
@@ -131,7 +139,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
       location.href='thanks.html?t='+type;
     }catch(_){
       // never lose a lead silently: offer the phone number and a ready-made e-mail
-      const lines=[...f.elements].filter(x=>x.name&&!['website','ts','agree'].includes(x.name)&&!/^slot\d_time$/.test(x.name)&&x.value).map(x=>{const t=/^slot(\d)_date$/.exec(x.name);return t?`${x.dataset.l}: ${x.value} ${f.elements['slot'+t[1]+'_time'].selectedOptions[0].text}`:`${x.dataset.l||x.name}: ${x.value}`});
+      const lines=[...f.elements].filter(x=>x.name&&!['website','ts','agree'].includes(x.name)&&!/^slot\d_(time|start|custom)$/.test(x.name)&&x.value).map(x=>{const t=/^slot(\d)_date$/.exec(x.name),E=k=>f.elements['slot'+t[1]+'_'+k],st=t&&(E('start').value==='custom'?E('custom').value:E('start').value);return t?`${x.dataset.l}: ${x.value} ${E('time').selectedOptions[0].text}${st?` ${st}開始（1時間）`:''}`:`${x.dataset.l||x.name}: ${x.value}`});
       const a=document.createElement('a');
       a.href='mailto:info@media-b.com?subject='+encodeURIComponent(type==='entry'?'【HPエントリー】':'【HPお問い合わせ】')+'&body='+encodeURIComponent(lines.join('\n'));
       a.textContent='メールソフトで送る';

@@ -69,6 +69,7 @@ $vias = ['mail' => 'メール', 'tel' => '電話', 'online' => 'オンライン'
 
 // preferred dates for the proposal meeting (weekdays, tomorrow .. 90 days ahead). 2 or more are required for consult / trial / quote
 $times = ['am' => '午前（10:00〜12:00）', 'pm' => '午後（13:00〜15:00）', 'late' => '夕方（15:00〜17:00）', 'any' => '時間はいつでも'];
+$bands = ['am' => [10, 12], 'pm' => [13, 15], 'late' => [15, 17]];
 $week = ['日', '月', '火', '水', '木', '金', '土'];
 $slots = [];
 if ($type === 'contact') {
@@ -85,7 +86,15 @@ if ($type === 'contact') {
         }
         $t = field("slot{$i}_time", 5);
         $t = isset($times[$t]) ? $t : 'any';
-        $slots[$d . $t] ??= ['date' => $d, 'time' => $t, 'label' => $dt->format('n月j日') . '（' . $week[(int) $dt->format('w')] . '）' . $times[$t]];
+        // start time inside the band (1-hour slot or free entry like 10:30). The meeting is 1 hour
+        $s = field("slot{$i}_start", 6);
+        $s = $s === 'custom' ? field("slot{$i}_custom", 5) : $s;
+        [$bf, $bt] = $bands[$t] ?? [0, 0];
+        $m = preg_match('/^([01]\d|2[0-3]):([0-5]\d)$/', $s, $hm) ? $hm[1] * 60 + $hm[2] : -1;
+        $s = ($m >= $bf * 60 && $m + 60 <= $bt * 60) ? $s : '';
+        $day = $dt->format('n月j日') . '（' . $week[(int) $dt->format('w')] . '）';
+        $slotLabel = $s !== '' ? $day . $s . '〜' . sprintf('%02d:%02d', intdiv($m + 60, 60), ($m + 60) % 60) : $day . $times[$t];
+        $slots[$d . $t . $s] ??= ['date' => $d, 'time' => $t, 'start' => $s, 'label' => $slotLabel];
     }
     $slots = array_values($slots);
     if (in_array($kind, ['consult', 'trial', 'quote'], true) && count($slots) < 2) {

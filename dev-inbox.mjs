@@ -17,6 +17,7 @@ const DIR = process.env.MB_DEV_INBOX_DIR || join(tmpdir(), 'mb-dev-inbox');
 const TOKEN = process.env.MB_DEV_INBOX_TOKEN || randomBytes(18).toString('hex');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.mp4': 'video/mp4', '.json': 'application/json' };
 const AUDIO = { 'audio/webm': 'webm', 'video/webm': 'webm', 'audio/ogg': 'ogg', 'audio/mp4': 'm4a', 'video/mp4': 'm4a', 'audio/x-m4a': 'm4a', 'audio/aac': 'aac', 'audio/mpeg': 'mp3', 'audio/wav': 'wav', 'audio/x-wav': 'wav' };
+const BANDS = { am: [10, 12], pm: [13, 15], late: [15, 17] };
 const TIMES = { am: '午前（10:00〜12:00）', pm: '午後（13:00〜15:00）', late: '夕方（15:00〜17:00）', any: '時間はいつでも' };
 const KINDS = { docs: '資料請求', trial: '無料診断・無料試算・無料デモの申し込み', quote: 'お見積り依頼', consult: '導入のご相談', partner: 'ご販売店様（卸）のご相談', other: 'その他' };
 const TOPICS = { sales: '営業AI（GROWTH PLUS+・AIテレアポ）', energy: '節電（アイグリーズ）', web: 'ホームページ', people: 'カスハラ対策', ai: 'AI活用・AIアプリ開発', training: '人財育成・研修（COMMUNIA）', brand: 'インナーブランディング', outer: 'アウターブランディング', newsletter: '社内報制作', consulting: '経営・組織づくり（コンサルティング）', office: '複合機・OA機器', ict: 'ICT・セキュリティ', place: '場づくり（サイネージ・ビッグパッド・家具）', food: '飲食事業', other: 'その他' };
@@ -47,7 +48,15 @@ async function send(req, res) {
     const dt = new Date(d + 'T00:00');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || Number.isNaN(dt.getTime()) || d < ymd(t) || d > ymd(m) || dt.getDay() % 6 === 0) return json(res, 400, { ok: false });
     const tm = TIMES[f(`slot${i}_time`, 5)] ? f(`slot${i}_time`, 5) : 'any';
-    if (!slots.some((s) => s.date === d && s.time === tm)) slots.push({ date: d, time: tm, label: `${dt.getMonth() + 1}月${dt.getDate()}日（${WEEK[dt.getDay()]}）${TIMES[tm]}` });
+    // 時間帯の中の開始時刻（1時間ごと or 10:30 などの自由入力）。お打ち合わせは1時間
+    let st = f(`slot${i}_start`, 6);
+    st = st === 'custom' ? f(`slot${i}_custom`, 5) : st;
+    const [bf, bt] = BANDS[tm] || [0, 0];
+    const mm = /^([01]\d|2[0-3]):([0-5]\d)$/.test(st) ? +st.slice(0, 2) * 60 + +st.slice(3) : -1;
+    if (!(mm >= bf * 60 && mm + 60 <= bt * 60)) st = '';
+    const day = `${dt.getMonth() + 1}月${dt.getDate()}日（${WEEK[dt.getDay()]}）`;
+    const hm = (n) => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
+    if (!slots.some((s) => s.date === d && s.time === tm && s.start === st)) slots.push({ date: d, time: tm, start: st, label: st ? `${day}${st}〜${hm(mm + 60)}` : `${day}${TIMES[tm]}` });
   }
   if (['consult', 'trial', 'quote'].includes(kind) && slots.length < 2) return json(res, 400, { ok: false });
   let voice = null;

@@ -541,8 +541,10 @@ a[href="#"]{pointer-events:none;cursor:default}
 .slots[hidden]{display:none}
 .slots legend{font-weight:700;font-size:13px;padding:0 6px}
 .slots legend small{color:var(--red);margin-left:6px}
-.slot{display:grid;grid-template-columns:5em minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;font-size:13px;font-weight:700}
-@media (max-width:520px){.slot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.slot span{grid-column:1/-1}}
+.slot{display:grid;grid-template-columns:5em repeat(2,minmax(0,1fr));gap:10px;align-items:center;font-size:13px;font-weight:700}
+.slot [hidden]{display:none}
+.slot [data-start]{grid-column:2}
+@media (max-width:520px){.slot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.slot span{grid-column:1/-1}.slot [data-start]{grid-column:1}}
 .vm{border-left:3px solid var(--red);padding:4px 0 4px 16px;display:grid;gap:8px}
 .vm[hidden]{display:none}
 .vm-h{font-weight:700;font-size:14px}
