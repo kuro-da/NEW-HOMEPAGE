@@ -12,6 +12,7 @@
 	<script src="assets/wp-content/themes/habakiri/js/html5shiv.min.js"></script>
 	<![endif]-->
     <title>採用情報（募集中の職種） &#8211; メディアブレイン採用サイト</title>
+<meta property="og:type" content="website"><meta property="og:site_name" content="メディアブレイン採用サイト"><meta property="og:locale" content="ja_JP"><meta property="og:title" content="採用情報（募集中の職種） &#8211; メディアブレイン採用サイト"><meta property="og:description" content="メディアブレイン（山梨県甲府市）の採用情報。内勤営業（ディーラー営業）、オフィスコンサルティング、AI開発、セールスサポートの4職種を募集しています。"><meta property="og:image" content="https://mb-recruit.com/assets/wp-content/themes/mb-recruit/images/opt/mv--top-2.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="メディアブレイン（山梨県甲府市）の採用情報。内勤営業（ディーラー営業）、オフィスコンサルティング、AI開発、セールスサポートの4職種を募集しています。">
 <style>img:is([sizes="auto" i], [sizes^="auto," i]) { contain-intrinsic-size: 3000px 1500px }</style>
 	<link rel='stylesheet' id='wp-block-library-css' href='assets/wp-includes/css/dist/block-library/style.min.css' type='text/css' media='all' />
@@ -156,7 +157,7 @@
             <a id="form"></a>
             <div class="formWrap animated inviewfadeInUp">
                 <h2>エントリーフォーム</h2>
-<p class="rb-lead" style="margin-bottom:10px">応募はこのフォームで受け付けています。職種が決まっていない方は「まずは話を聞いてみたい」を選んでください。</p>
+<p class="rb-lead" style="margin-bottom:10px">応募はこのフォームで受け付けています。必須は「種別・お名前・電話番号・メールアドレス」の4つです（フリガナ・住所は任意）。職種が決まっていない方は「まずは話を聞いてみたい」を選んでください。</p>
                 
 <div class="wpcf7 no-js" id="wpcf7-f30-p105-o1" lang="ja" dir="ltr" data-wpcf7-id="30">
 <div class="screen-reader-response"><p role="status" aria-live="polite" aria-atomic="true"></p> <ul></ul></div>
@@ -180,27 +181,27 @@
 			</p>
 		</th>
 		<td>
-			<p><span class="wpcf7-form-control-wrap" data-name="your-name"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" aria-required="true" aria-invalid="false" placeholder="（全角）" value="" type="text" name="your-name" /></span>
+			<p><span class="wpcf7-form-control-wrap" data-name="your-name"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" aria-required="true" aria-invalid="false" placeholder="（全角）" value="" autocomplete="name" type="text" name="your-name" /></span>
 			</p>
 		</td>
 	</tr>
 	<tr>
 		<th>
-			<p>フリガナ<span class="required">必須<span></span></span>
+			<p>フリガナ<span class="any">任意<span></span></span>
 			</p>
 		</th>
 		<td>
-			<p><span class="wpcf7-form-control-wrap" data-name="your-kana"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" aria-required="true" aria-invalid="false" placeholder="（全角）" value="" type="text" name="your-kana" /></span>
+			<p><span class="wpcf7-form-control-wrap" data-name="your-kana"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-text " aria-required="false" aria-invalid="false" placeholder="（全角）" value="" type="text" name="your-kana" /></span>
 			</p>
 		</td>
 	</tr>
 	<tr>
 		<th>
-			<p>住所<span class="required">必須<span></span></span>
+			<p>住所<span class="any">任意<span></span></span>
 			</p>
 		</th>
 		<td>
-			<p><span class="wpcf7-form-control-wrap" data-name="your-ad"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" aria-required="true" aria-invalid="false" placeholder="（全角）" value="" type="text" name="your-ad" /></span>
+			<p><span class="wpcf7-form-control-wrap" data-name="your-ad"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-text " aria-required="false" aria-invalid="false" placeholder="（全角）" value="" type="text" name="your-ad" /></span>
 			</p>
 		</td>
 	</tr>
@@ -210,7 +211,7 @@
 			</p>
 		</th>
 		<td>
-			<p><span class="wpcf7-form-control-wrap" data-name="your-tel"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" aria-required="true" aria-invalid="false" placeholder="（半角）" value="" type="text" name="your-tel" /></span>
+			<p><span class="wpcf7-form-control-wrap" data-name="your-tel"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" aria-required="true" aria-invalid="false" placeholder="（半角）" value="" autocomplete="tel" inputmode="tel" type="text" name="your-tel" /></span>
 			</p>
 		</td>
 	</tr>
@@ -220,7 +221,7 @@
 			</p>
 		</th>
 		<td>
-			<p><span class="wpcf7-form-control-wrap" data-name="your-email"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-email wpcf7-validates-as-required wpcf7-text wpcf7-validates-as-email" aria-required="true" aria-invalid="false" placeholder="（半角英数字）" value="" type="email" name="your-email" /></span>
+			<p><span class="wpcf7-form-control-wrap" data-name="your-email"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-email wpcf7-validates-as-required wpcf7-text wpcf7-validates-as-email" aria-required="true" aria-invalid="false" placeholder="（半角英数字）" value="" autocomplete="email" inputmode="email" type="email" name="your-email" /></span>
 			</p>
 		</td>
 	</tr>

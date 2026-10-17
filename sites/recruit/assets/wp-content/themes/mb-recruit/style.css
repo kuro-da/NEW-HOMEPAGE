@@ -1565,7 +1565,7 @@ mainImg
 --------------------------------------------------------- */
 #mainImg {
     position: relative;
-    background: url(images/mainimg.jpg) no-repeat center center;
+    background: url(images/opt/mainimg.jpg) no-repeat center center;
     background-size: cover;
     height: 850px;
 }
@@ -1692,7 +1692,7 @@ mainImg
 
 @media only screen and (max-width: 599px) {
     #mainImg {
-        background: url(images/mainimg.jpg) no-repeat 45% center;
+        background: url(images/opt/mainimg.jpg) no-repeat 45% center;
         background-size: cover;
         height: 600px;
     }

@@ -105,3 +105,6 @@
 .job_recruit .mv_box.rb-mv-short { position: relative; background-size: cover; }
 .job_recruit .mv_box.rb-mv-short::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.4); pointer-events: none; }
 .job_recruit .mv_box.rb-mv-short h1 { position: relative; z-index: 1; }
+
+/* 職種ページはスマホで下部バーが1つだけになるよう、共通フローティングを隠す */
+@media (max-width: 768px) { body.rb-has-bar .pb-float { display: none !important; } }
