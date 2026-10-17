@@ -121,6 +121,8 @@ const footer = `</main><footer><div class="wrap">
 <nav class="dock" aria-label="お問い合わせ・採用"><a href="tel:${TEL}"><small>TEL</small>電話</a><a href="recruit.html"><small>RECRUIT</small>採用情報</a><a class="on" href="contact.html"><small>CONTACT</small>お問い合わせ</a></nav>
 <script src="app.js"></script><script src="assets/search.js" defer></script></body></html>`;
 
+const bigHero = (en, h, lead, img, q) => `<section class="svh svh-s"><div class="svh-bg"><img src="assets/${img.includes('/') ? img : 'stock/' + img}" alt="" aria-hidden="true"></div><div class="wrap svh-in"><p class="svh-en">${en}</p><h1 class="svh-h">${h}</h1><p class="svh-l">${lead}</p>${q ? `<div class="svh-q">${q.map(([hh, sm, t, n]) => `<a href="${hh}"><small>${sm}</small>${t}<i>${n}</i></a>`).join('')}</div>` : ''}</div></section>`;
+const heroImg = (img, en, ja, lead) => bigHero(en.toUpperCase(), ja, lead, img);
 const phero = (en, ja, lead) => `<div class="phero" data-en="${en}"><div class="wrap">
 <div class="crumb"><a href="index.html">HOME</a> / ${ja}</div><div class="en-l">${en.toUpperCase()}</div><h1>${ja}</h1>${lead ? `<p class="lead" style="margin-top:16px">${lead}</p>` : ''}</div></div>`;
 
@@ -372,7 +374,7 @@ const bizLink = ([n, p, h]) => (h ? `<a href="${h}"${extA(h)} class="bz-link rv"
 // 文字だけのグループ会社カード（partner.html）
 const grpCard = (c, i) => { const tag = c.href ? 'a' : 'div'; return `<${tag} class="grp-c rv"${c.href ? ` href="${c.href}"${extA(c.href)}` : ''}><i>${String(i + 1).padStart(2, '0')}</i><h3>${c.name}</h3><p>${c.desc}</p>${c.href ? `<span>${/^https?:/.test(c.href) ? c.href.replace(/^https?:\/\//, '').replace(/\/$/, '') + ' ↗' : c.link || 'VIEW →'}</span>` : ''}</${tag}>`; };
 
-page('business.html', '事業案内｜OA機器卸・ICT・飲食', 'グループ会社とメディアブレインの事業をあわせて12事業。主な事業として、OA機器卸売（ビジネスパートナー）、エリアマーケティング（直販）、デジタルソリューション（ICT）、飲食事業部。', phero('Business', '事業案内', 'モノを売る会社ではなく、お客様のコトを起こす会社として。グループ会社とメディアブレインの事業をあわせて12事業で、挑戦する人と地域を支えます。') + `
+page('business.html', '事業案内｜OA機器卸・ICT・飲食', 'グループ会社とメディアブレインの事業をあわせて12事業。主な事業として、OA機器卸売（ビジネスパートナー）、エリアマーケティング（直販）、デジタルソリューション（ICT）、飲食事業部。', heroImg('office-2026/office-10-1600.webp', 'Business', '事業案内', 'モノを売る会社ではなく、お客様のコトを起こす会社として。グループ会社とメディアブレインの事業をあわせて12事業で、挑戦する人と地域を支えます。') + `
 <section><div class="wrap">${tiles}</div></section>
 <section class="soft" id="group"><div class="wrap">${sh('12 Businesses', 'グループ会社とメディアブレインの12事業')}
 <div class="grid4">${GROUP_BIZ.map(bizLink).join('')}</div></div></section>
@@ -552,7 +554,6 @@ const indHref = (id) => industries.some((d) => d.id === id) ? `industry/${id}.ht
 const faqSec = (faq, cls = '') => faq?.length ? `<section${cls}><div class="wrap">${sh('FAQ', 'よくあるご質問')}<div class="faq">${faq.map(([q, an]) => `<details class="rv"><summary>${esc(q)}</summary><p>${esc(an)}</p></details>`).join('')}</div><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, an]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: an } })) })}</script></div></section>` : '';
 const SVF_IMG = (f, alt) => existsSync(join(OUT, 'assets/stock', f)) ? `<img src="assets/stock/${f}" alt="${alt}" loading="lazy">` : '';
 const svfItem = (s) => { const p = products.find((x) => x.slug === s); if (p) return [`products/${s}.html`, p.name]; const l = lineup.find((x) => x.slug === s); if (l) return [`products/${s}.html`, l.name]; const v = svcList.find((x) => x.slug === s); return v ? [v.href, v.name] : null; };
-const bigHero = (en, h, lead, img, q) => `<section class="svh svh-s"><div class="svh-bg"><img src="assets/stock/${img}" alt="" aria-hidden="true"></div><div class="wrap svh-in"><p class="svh-en">${en}</p><h1 class="svh-h">${h}</h1><p class="svh-l">${lead}</p>${q ? `<div class="svh-q">${q.map(([hh, sm, t, n]) => `<a href="${hh}"><small>${sm}</small>${t}<i>${n}</i></a>`).join('')}</div>` : ''}</div></section>`;
 const SOL_BAN = { sales: 'svc-sales2.jpg', people: 'svc-people.jpg', org: 'svc-office.jpg', cost: 'svc-maker.jpg', dx: 'svc-dx.jpg', security: 'svc-security.jpg', env: 'svc-office.jpg', brand: 'svc-retail.jpg' };
 const indFor = (slug) => { const xs = industries.filter((d) => (d.picks || []).includes(slug)); return xs.length ? `<div class="cat-sol rv" style="margin-top:0"><b>この商品が役立つ業種</b>${xs.map((d) => `<a href="industry/${d.id}.html">${esc(d.ja)}</a>`).join('')}</div>` : ''; };
 // 導入実績（data/works.mjs）と業種の対応
@@ -616,7 +617,7 @@ ${sh('Means', 'コトを支える、モノ・サービス一覧')}
 <p class="lead rv" style="margin:-16px 0 32px">お客様のコトを実現するための「手段」として、取り扱う商品・サービスの一覧です。</p>
 <div class="grid4">${services.map(([h, p, c, img, href]) => card(h, p, [c], img, href)).join('')}</div></div></section>`);
 
-page('works.html', '導入実績｜山梨の企業・店舗の事例', 'OA機器、ICT、ホームページ、サイネージなどの導入事例。導入いただいた山梨の企業・店舗の取り組みを紹介します。', phero('Case Study', '導入実績（コトの実績）', 'お客さまとともに、パートナーシップの精神をもって取り組んだ事例をご紹介します。') + `
+page('works.html', '導入実績｜山梨の企業・店舗の事例', 'OA機器、ICT、ホームページ、サイネージなどの導入事例。導入いただいた山梨の企業・店舗の取り組みを紹介します。', heroImg('./c-shirane1.jpg', 'Case Study', '導入実績（コトの実績）', 'お客さまとともに、パートナーシップの精神をもって取り組んだ事例をご紹介します。') + `
 <section><div class="wrap"><div class="grid3">${cases.map(wcard).join('')}</div>
 <p class="note rv" style="margin-top:40px">掲載している内容は、取材当時のものです。</p></div></section>`);
 
@@ -761,7 +762,7 @@ ${c.guide?.length ? `<div class="pguide rv"><h3><small>HOW TO CHOOSE</small>選�
 }
 
 // ご販売店様向けの窓口ページ。事業の説明は business-bp.html にまとめ、ここはお取引の流れと窓口の案内に絞る。
-page('partner.html', 'ご販売店様へ｜お取引のご案内', '全国のOAディーラー様・販売店様向け。メディアブレイン ビジネスパートナーグループとのお取引の流れと窓口のご案内。', phero('Business Partner', 'ご販売店様へ', '全国のOAディーラー様・販売店様との、お取引のご案内です。') + `
+page('partner.html', 'ご販売店様へ｜お取引のご案内', '全国のOAディーラー様・販売店様向け。メディアブレイン ビジネスパートナーグループとのお取引の流れと窓口のご案内。', heroImg('./biz-bp-1200.jpg', 'Business Partner', 'ご販売店様へ', '全国のOAディーラー様・販売店様との、お取引のご案内です。') + `
 <section><div class="wrap split"><div class="im rv"><img src="${BZ('bp-team.jpg')}" alt="ビジネスパートナーグループのメンバー" loading="lazy" style="aspect-ratio:1"></div><div class="rv">${sh('Flow', 'お取引の流れ')}
 <p class="bz-p">お客様ごとに専属のチームを組み、ご依頼ごとに専属のスタッフが営業と連携して、納品完了までサポートします。</p>
 <ol class="flow">${['お見積りのご依頼', '在庫の確認', '商品の確保', '発送日の確定', '納品日のご連絡・納品'].map((t, i) => `<li><b>${String(i + 1).padStart(2, '0')}</b>${t}</li>`).join('')}</ol>
@@ -855,7 +856,7 @@ ${GROUP_FIELDS.map(([id, en, ja, photos]) => `<div class="grp-f rv" id="f-${id}"
 <p class="more-l"><a href="business.html">メディアブレインの事業案内を見る →</a></p></div></section>`);
 }
 
-page('company.html', '会社概要', '山梨県甲府市下石田に本社を置く株式会社メディアブレインの会社概要。代表者、創立2008年、事業内容、2025健康優良法人認定、グループ会社を掲載。', phero('Company', '会社概要', '') + vtrioSec + `
+page('company.html', '会社概要', '山梨県甲府市下石田に本社を置く株式会社メディアブレインの会社概要。代表者、創立2008年、事業内容、2025健康優良法人認定、グループ会社を掲載。', heroImg('./office1f.jpg', 'Company', '会社概要', '') + vtrioSec + `
 <section><div class="wrap"><dl class="co rv">
 <dt>会社名</dt><dd>株式会社メディアブレイン（mediaBRAIN）</dd>
 <dt>所在地</dt><dd>〒400-0046 山梨県甲府市下石田2-14-8</dd>
@@ -868,7 +869,7 @@ page('company.html', '会社概要', '山梨県甲府市下石田に本社を置
 <dt>グループ会社</dt><dd>${GROUP_COS.filter((c) => c.id !== 'mediabrain').map((c) => c.name).join('、')}（<a href="group.html">MBグループ</a>）</dd></dl>
 <div class="grid3" style="margin-top:56px"><div class="im rv"><img src="${A('office1f.jpg')}" alt="本社1F" loading="lazy" style="aspect-ratio:3/4;object-fit:cover;width:100%"></div><div class="im rv" style="grid-column:span 2"><img src="${A('team-1200.jpg')}" alt="" loading="lazy" style="aspect-ratio:16/10;object-fit:cover;width:100%"></div></div></div></section>`);
 
-page('news.html', 'お知らせ', 'お知らせ・プレスリリース・メディア掲載。', phero('News', 'お知らせ', '') + `
+page('news.html', 'お知らせ', 'お知らせ・プレスリリース・メディア掲載。', heroImg('office-2026/office-3-1600.webp', 'News', 'お知らせ', '') + `
 <section><div class="wrap"><div class="tabs">${['ALL', 'お知らせ', 'プレスリリース', 'メディア掲載'].map((t, i) => `<button data-f="${t}"${i ? '' : ' class="on"'}>${t}</button>`).join('')}</div>
 <div class="ncards">${newsList.map(ncard).join('')}</div></div></section>`);
 
@@ -1391,7 +1392,7 @@ ${sh('Blog', 'お役立ちブログ', 'blog.html')}
 
 // ---------- blog.html + blog/<slug>.html ----------
 const cats = [...new Set(posts.map((p) => p.cat))];
-page('blog.html', 'ブログ｜ホームページ・ITのお役立ち情報', 'ホームページの運用、ITツール、パソコンの困りごとなど、山梨の中小企業に役立つ情報をメディアブレインがお届けします。', phero('Blog', 'ブログ', 'ホームページの運用やITツールなど、仕事に役立つ情報をお届けします。') + `
+page('blog.html', 'ブログ｜ホームページ・ITのお役立ち情報', 'ホームページの運用、ITツール、パソコンの困りごとなど、山梨の中小企業に役立つ情報をメディアブレインがお届けします。', heroImg('svc-office.jpg', 'Blog', 'ブログ', 'ホームページの運用やITツールなど、仕事に役立つ情報をお届けします。') + `
 <section><div class="wrap"><div class="tabs">${['ALL', ...cats].map((t, i) => `<button data-f="${esc(t)}"${i ? '' : ' class="on"'}>${esc(t)}</button>`).join('')}</div>
 <div class="ncards">${posts.map(bcard).join('')}</div></div></section>`);
 
@@ -1484,7 +1485,7 @@ ${SL_SOL[s.slug] ? storyMark(SL_SOL[s.slug], 3, 'MB STARLIGHT', 'あわせて読
 }
 
 // ---------- consulting.html（代表・黒田によるコンサルティング。2026-10-11 黒田さん談: 中小企業のコンサルティングを多数。料金・社数は載せない） ----------
-page('consulting.html', '代表によるコンサルティング｜経営・組織づくり', 'メディアブレイン代表・黒田啓彰が、経営の立て直し、人を大切にする職場づくり、営業組織、インナーブランディングを直接ご支援します。', phero('Consulting', '代表・黒田が、直接関わります。', '倒産寸前からの立て直しと、働きがいのある職場づくり。自社で実践してきたことをもとに、経営と組織づくりをご支援します。') + `
+page('consulting.html', '代表によるコンサルティング｜経営・組織づくり', 'メディアブレイン代表・黒田啓彰が、経営の立て直し、人を大切にする職場づくり、営業組織、インナーブランディングを直接ご支援します。', heroImg('./ceo-office-1.jpg', 'Consulting', '代表・黒田が、直接関わります。', '倒産寸前からの立て直しと、働きがいのある職場づくり。自社で実践してきたことをもとに、経営と組織づくりをご支援します。') + `
 <section><div class="wrap bk-au"><div class="rv"><img src="${A('ceo-client-1.jpg')}" alt="代表取締役社長 黒田啓彰" loading="lazy" width="900" height="1020"></div><div class="rv">${sh('Profile', 'コンサルタント')}
 <b>黒田 啓彰</b><small>株式会社メディアブレイン 代表取締役社長</small>
 <p>経営の失敗で倒産の危機に直面したのち、「人を大切にする経営」へと舵を切り、会社を立て直す。2025年3月、「日本でいちばん大切にしたい会社」大賞 審査員特別賞を受賞。著書に『「人生」も「会社」も一度ぜんぶ失ったからズバ抜けて働きがいのある職場を作ってみた』（ダイヤモンド社）。</p>
@@ -1500,7 +1501,7 @@ page('consulting.html', '代表によるコンサルティング｜経営・組�
 <section><div class="wrap"><div class="post-cta" style="max-width:none"><p>まずは現状をお聞かせください。ご相談の内容は外部に出しません。</p><a class="btn" href="contact.html?kind=consult&amp;topic=consulting">コンサルティングを相談する →</a><a class="btn line" href="solutions.html">課題から探す</a></div></div></section>`);
 
 // ---------- inner-branding.html（インナーブランディング。2026-10-11 黒田さん指示でサービスに追加。自社の取り組みを根拠にする） ----------
-page('inner-branding.html', 'インナーブランディング｜理念を社員の言葉に', '理念づくりから仕組みづくり、組織づくり、実装支援、社内報の導入まで。インナーからアウターへ広がるブランドづくりを、メディアブレインのチームがご支援します。', phero('Inner Branding', '理念を、社員が自分の言葉で語れる会社に。', '社外に伝わるブランドは、社内からつくられます。メディアブレインが自社で取り組んできたインナーブランディングを、お客様の会社に合わせて一緒につくります。') + `
+page('inner-branding.html', 'インナーブランディング｜理念を社員の言葉に', '理念づくりから仕組みづくり、組織づくり、実装支援、社内報の導入まで。インナーからアウターへ広がるブランドづくりを、メディアブレインのチームがご支援します。', heroImg('./ceo-team-1.jpg', 'Inner Branding', '理念を、社員が自分の言葉で語れる会社に。', '社外に伝わるブランドは、社内からつくられます。メディアブレインが自社で取り組んできたインナーブランディングを、お客様の会社に合わせて一緒につくります。') + `
 <section class="kz"><div class="wrap kz-g"><div class="kz-n rv"><b>IB</b><span>INNER BRANDING</span></div><div class="kz-b">
 <div class="kz-c"><div class="rv"><h4>こんなお悩みはありませんか</h4><ul class="pain"><li>経営理念はあるが、社員が覚えていない</li><li>会社の考え方が、現場の行動につながっていない</li><li>社員が会社に誇りを持てていない</li><li>採用ページで、会社らしさを伝えられていない</li></ul></div>
 <div class="kz-im rv"><img src="${A('bv-illustrat_vision.webp')}" alt="" loading="lazy"></div></div>
@@ -1517,7 +1518,7 @@ page('inner-branding.html', 'インナーブランディング｜理念を社員
 <section><div class="wrap"><div class="post-cta" style="max-width:none"><p>まずは会社の今の状態をお聞かせください（お電話 ${TEL}）。</p><a class="btn" href="contact.html?kind=consult&amp;topic=brand">インナーブランディングを相談する →</a><a class="btn line" href="consulting.html">代表によるコンサルティング</a></div></div></section>`);
 
 // ---------- branding.html（インナーとアウターの違い・インナーから始める理由。2026-10-12 黒田さん指示） ----------
-page('branding.html', 'インナーブランディングとアウターブランディング｜なぜインナーから始めるのか', 'インナーブランディングとアウターブランディングの違いと、社内（インナー）から始めるとブランドが強くなる理由。理念づくりから社内報、ロゴ・会社案内・ホームページまで、メディアブレインがご支援します。', phero('Branding', 'ブランドは、社内から育つ。', '会社の魅力を社外に伝える「アウターブランディング」。その前に、社員が会社の考え方を自分の言葉で語れる「インナーブランディング」から。メディアブレインが自社で実践してきた順番です。') + `
+page('branding.html', 'インナーブランディングとアウターブランディング｜なぜインナーから始めるのか', 'インナーブランディングとアウターブランディングの違いと、社内（インナー）から始めるとブランドが強くなる理由。理念づくりから社内報、ロゴ・会社案内・ホームページまで、メディアブレインがご支援します。', heroImg('office-2026/office-5-1600.webp', 'Branding', 'ブランドは、社内から育つ。', '会社の魅力を社外に伝える「アウターブランディング」。その前に、社員が会社の考え方を自分の言葉で語れる「インナーブランディング」から。メディアブレインが自社で実践してきた順番です。') + `
 <section><div class="wrap">${sh('Difference', 'インナーとアウター、2つのブランディング')}
 <div class="br-vs">
 <div class="rv"><small>INNER BRANDING</small><h3>インナーブランディング</h3><p class="br-who">伝える相手：社員</p><p>会社の理念や大切にしていることを、社員が理解し、共感し、毎日の行動で表せる状態をつくる取り組みです。</p><ul class="pain"><li>理念・心得・ビジョンの言葉づくり</li><li>評価や会議など、社内の仕組みへの落とし込み</li><li>研修・ワークショップ</li><li>社内報で、社員の声と取り組みを届け続ける</li></ul><a class="btn line" href="inner-branding.html">インナーブランディングを見る →</a></div>
