@@ -29,7 +29,7 @@ const NAV = [
   ['vision.html', 'ビジョン', [['vision.html#philosophy', '経営理念'], ['vision.html#kokoroe', 'メディアブレインの心得'], ['vision.html#brand', 'ブランドビジョン'], ['company.html', '会社概要'], ['jindo.html', '人道（代表のブログ）']]],
   ['business.html', '事業案内', [['business-bp.html', 'ビジネスパートナー（OA卸）'], ['business-am.html', 'エリアマーケティング（直販）'], ['business-it.html', 'デジタルソリューション（ICT）'], ['business-food.html', '飲食事業部'], ['partner.html', 'ご販売店様へ（お取引のご案内）']]],
   ['group.html', 'MBグループ', [['group.html#mediabrain', 'メディアブレイン'], ['group.html#sanshido', '山紫堂'], ['group.html#medicos', 'メディコス'], ['group.html#okuda', '奥田商会'], ['group.html#oakfield', 'オークフィールド'], ['group.html#taskraiz', 'タスクライズ'], ['group.html#agriyell', 'メディアブレインアグリエール'], ['group.html#senyo', 'センヨフーズ'], ['group.html#academy', 'メディアブレインユナイテッドアカデミー']]],
-  ['service.html', 'サービス', [['sites/concierge/index.html', 'MBコンシェル（HP・Web制作）'], ['sites/kintone/index.html', 'kintone 導入支援'], ['sites/pcs/index.html', 'COMMUNIA（人財育成）'], ['sites/growth-lab/index.html', 'Growth Lab（お店のデジタル支援）'], ['solutions.html', '課題から探す（課題解決）'], ['solutions.html#industry', '業種から探す'], ['products.html', '取り扱い商品・サービス'], ['branding.html', 'ブランディング（インナー・アウター）'], ['newsletter-service.html', '社内報制作'], ['consulting.html', '代表によるコンサルティング'], ['sites/growth/index.html', 'GROWTH PLUS+（営業にAIを）'], ['service.html#k-energy', '節電・アイグリーズ'], ['web.html', '売れるHP（ホームページ制作）'], ['service.html#k-people', 'カスハラ対策'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-ict', 'ICT・セキュリティ'], ['service.html#k-place', '場づくり']]],
+  ['service.html', 'サービス', [['sites/concierge/index.html', 'MBコンシェル（HP・Web制作）'], ['sites/kintone/index.html', 'kintone 導入支援'], ['sites/pcs/index.html', 'COMMUNIA（人財育成）'], ['sites/growth-lab/index.html', 'Growth Lab（お店のデジタル支援）'], ['solutions.html', '課題から探す（課題解決）'], ['solutions.html#industry', '業種から探す'], ['selfcheck.html', 'かんたんセルフチェック'], ['products.html', '取り扱い商品・サービス'], ['branding.html', 'ブランディング（インナー・アウター）'], ['newsletter-service.html', '社内報制作'], ['consulting.html', '代表によるコンサルティング'], ['sites/growth/index.html', 'GROWTH PLUS+（営業にAIを）'], ['service.html#k-energy', '節電・アイグリーズ'], ['web.html', '売れるHP（ホームページ制作）'], ['service.html#k-people', 'カスハラ対策'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-ict', 'ICT・セキュリティ'], ['service.html#k-place', '場づくり']]],
   ['works.html', '導入実績', []],
   ['news.html', 'お知らせ', [['news.html', 'お知らせ'], ['story/index.html', 'MB STORY（社内報）'], ['blog.html', 'ブログ']]],
   ['jindo.html', '人道', []],
@@ -137,7 +137,7 @@ const SL_SOL = { 'cyber-security': 'ai-it', 'office-move': 'ai-it', 'no-inquiry'
 const page = (file, title, desc, body, { noCta = false, splashOn = false, css = '', cls = '', noindex = false } = {}) => {
   if (!noindex) sitemap.push(file);
   if (body.includes('<!--STORY:')) STORY_PENDING.push(file);
-  let html = head(`${title} | 株式会社メディアブレイン`, desc, css, cls, file, noindex) + (splashOn ? splash : '') + header(file) + body + (noCta ? '' : cta) + (/^(service\.html|products|solutions\/(?!story)|industry\/)/.test(file) ? `<div class="mbar" role="region" aria-label="お問い合わせ"><a href="contact.html?kind=consult">お問い合わせ・ご相談</a><a href="tel:${TEL}">電話する</a></div>` : '') + footer;
+  let html = head(`${title} | 株式会社メディアブレイン`, desc, css, cls, file, noindex) + (splashOn ? splash : '') + header(file) + body + (noCta ? '' : cta) + (/^(service\.html|selfcheck|products|solutions\/(?!story)|industry\/)/.test(file) ? `<div class="mbar" role="region" aria-label="お問い合わせ"><a href="contact.html?kind=consult">お問い合わせ・ご相談</a><a href="tel:${TEL}">電話する</a></div>` : '') + footer;
   // pages in a subfolder (e.g. blog/<slug>.html): prefix relative links with ../
   const up = '../'.repeat(file.split('/').length - 1);
   if (up) {
@@ -565,7 +565,7 @@ const svcFinder = () => `<section class="svf" id="find"><div class="wrap">
 <div class="svq rv" id="svq"><div class="svq-h"><small>QUICK FINDER</small><b>2つ選ぶだけで、当てはまる課題がわかります</b></div>
 <div class="svq-r"><span>業種</span><div>${[['', 'すべて'], ...INDS.map(([id, ja]) => [id, ja])].map(([id, ja], i) => `<button type="button" data-k="ind" data-v="${id}"${i ? '' : ' aria-pressed="true"'}>${esc(ja)}</button>`).join('')}</div></div>
 <div class="svq-r"><span>分野</span><div>${[['', 'すべて'], ...SCATS.map(([id, ja]) => [id, ja])].map(([id, ja], i) => `<button type="button" data-k="cat" data-v="${id}"${i ? '' : ' aria-pressed="true"'}>${esc(ja)}</button>`).join('')}</div></div>
-<p class="svq-n" aria-live="polite"><b>${solutions.length}</b>件の課題</p>
+<p class="svq-sc">いくつも当てはまりそうなら <a href="selfcheck.html">かんたんセルフチェック →</a></p><p class="svq-n" aria-live="polite"><b>${solutions.length}</b>件の課題</p>
 <ul class="ind-l svq-l">${SCATS.flatMap(([c]) => solutions.filter((s) => s.cat === c)).map((s) => `<li data-cat="${s.cat}" data-ind="${(s.ind || []).join(' ')}"><a href="solutions/${s.slug}.html"><small>${esc((SCATS.find((c) => c[0] === s.cat) || [])[1] || '')}</small>${esc(s.title)}</a></li>`).join('')}</ul></div>
 <div class="svf-g">${SCATS.map(([id, ja, en, d], i) => { const ss = solutions.filter((s) => s.cat === id); return `<div class="svf-c rv"><a class="svf-ch" href="solutions.html#sc-${id}"><b>${String(i + 1).padStart(2, '0')}</b><small>${en}</small><h3>${esc(ja)}</h3><p>${esc(d)}</p><i>${ss.length}の課題</i></a><ul>${ss.map((s) => `<li><a href="solutions/${s.slug}.html">${esc(s.title)}</a></li>`).join('')}</ul></div>`; }).join('')}</div>
 <div class="svf-ind"><div class="sh rv"><h2>Industry<small>業種から探す</small></h2></div>
@@ -575,7 +575,7 @@ const svcFinder = () => `<section class="svf" id="find"><div class="wrap">
 <p class="svf-lead">OA機器やICTから、シャープの法人向け商品、ホームページ・人と組織づくりのサービスまで。${PCATS.length}のカテゴリに分けてご紹介します。</p>
 <div class="svf-g">${PCATS.map((c, i) => { const it = c.items.map(svfItem).filter(Boolean); return `<div class="svf-c rv"><a class="svf-ch" href="products.html#pc-${c.id}"><b>${String(i + 1).padStart(2, '0')}</b><small>${c.en}</small><h3>${esc(c.ja)}</h3><p>${esc(c.lead)}</p><i>${it.length}の商品・サービス</i></a><ul>${it.map(([h, n]) => `<li><a href="${h}">${esc(n)}</a></li>`).join('')}</ul></div>`; }).join('')}</div>
 </div></div>
-<div class="svf-more rv"><a class="btn" href="solutions.html">課題の一覧を見る →</a><a class="btn line" href="products.html">商品・サービスの一覧を見る →</a><a class="btn line" href="contact.html?kind=consult">どれに当てはまるか分からない方はご相談を →</a></div></div></section>`;
+<div class="svf-more rv"><a class="btn" href="solutions.html">課題の一覧を見る →</a><a class="btn line" href="products.html">商品・サービスの一覧を見る →</a><a class="btn line" href="selfcheck.html">かんたんセルフチェック →</a><a class="btn line" href="contact.html?kind=consult">どれに当てはまるか分からない方はご相談を →</a></div></div></section>`;
 
 page('service.html', 'サービス｜課題から探す・商品サービスから探す', 'メディアブレインのサービスを「課題から探す」「商品・サービスから探す」「業種から探す」の3つの入口からご紹介します。営業・採用・コスト削減・DX・セキュリティ・オフィス環境まで、山梨の企業のお困りごとに。', svcHero() + svcFinder() + `
 <section class="svk-h"><div class="wrap"><div class="sh rv"><h2>Focus<small>いま、特に力を入れているコト</small></h2></div>
@@ -2262,6 +2262,17 @@ ${faqSec(d.faq)}
 <section class="soft"><div class="wrap">${sh('Other industries', 'ほかの業種')}
 <div class="svf-ig">${others.map((x) => `<a class="rv" href="industry/${x.id}.html">${SVF_IMG(x.img, '')}<span><small>${esc(x.en)}</small><b>${esc(x.ja)}</b></span></a>`).join('')}</div></div></section>`);
   }
+}
+
+// ---------- check.html（かんたんセルフチェック。課題ごとの「よくあるお悩み」1つを選ぶと、当てはまる課題ページを表示。2026-10-17） ----------
+{
+  const ord = SCATS.flatMap(([c]) => solutions.filter((s) => s.cat === c));
+  page('selfcheck.html', 'かんたんセルフチェック｜会社のお困りごとを整理する', `当てはまるものを選ぶだけで、${solutions.length}の課題から御社に近いものと解決の進め方がわかります。営業・採用・コスト・DX・セキュリティ・オフィス環境まで。`, bigHero('SELF CHECK', 'かんたん<br>セルフチェック', `当てはまるものにチェックを入れてください。${solutions.length}の課題の中から、御社に近いものと、解決の進め方・使える商品をご案内します。入力した内容は外部に送信されません。`, 'svc-office.jpg') + `
+<section class="svf"><div class="wrap"><form class="sck" id="sck" onsubmit="return false">
+${SCATS.map(([id, ja, en]) => { const ss = ord.filter((s) => s.cat === id); return `<fieldset class="sck-g rv"><legend><small>${en}</small>${esc(ja)}</legend>${ss.map((s) => `<label><input type="checkbox" value="${s.slug}" data-t="${esc(s.title)}" data-c="${esc(ja)}"><span>${esc(s.pain[0])}</span></label>`).join('')}</fieldset>`; }).join('')}
+<div class="sck-r" id="sck-r" aria-live="polite"><p class="sck-n"><b>0</b>件 選択中</p><ul class="ind-l"></ul>
+<div class="svf-more"><a class="btn" href="contact.html?kind=consult">チェックした内容で相談する →</a><a class="btn line" href="service.html#find">ほかの探し方を見る →</a></div></div>
+</form></div></section>`);
 }
 
 // ---------- sitemap.xml (every indexable page; lab.html and thanks.html are excluded) ----------
