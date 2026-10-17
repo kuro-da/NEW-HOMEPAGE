@@ -1308,8 +1308,8 @@ ${sh('Pick up', '注目のコンテンツ')}
 <a class="btn rv" href="e1000.html" style="margin-top:32px">マニフェストを読む →</a></div></div></div></section>
 
 <section><div class="wrap">
-${sh('Our Business', '私たちが届けるコト', 'service.html')}
-${tiles}</div></section>
+${sh('Our Service', '私たちが届けるコト', 'service.html')}
+<div class="tiles">${['sales', 'people', 'cost', 'ai'].map((id) => { const [, ja, en, d] = SCATS.find((c) => c[0] === id), ss = solutions.filter((s) => s.cat === id), im = STK(...(SCAT_IMG[id] || [])); return `<a href="solutions.html#sc-${id}" class="tile rv"><div class="im">${im ? `<img src="assets/stock/${im}" alt="${esc(ja)}" loading="lazy">` : ''}</div><small>${en} ／ ${esc(ja)}</small><h3>${esc(d)}</h3><p>${ss.slice(0, 2).map((s) => `「${esc(s.title)}」`).join('')}など、${ss.length}の課題から解決の進め方をご案内します。</p><span class="more">MORE</span></a>`; }).join('')}</div></div></section>
 
 ${vtrioSec}
 
