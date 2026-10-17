@@ -81,7 +81,7 @@ export const aidevMore1 = [
       ['今の電話番号や回線のまま使えますか？', '電話機や回線の契約によって方法が変わります。現在の設備を確認したうえで、可能な形をご案内します。'],
       ['営業の電話にも使えますか？', '自社でもAIテレアポに取り組んでいます。目的や相手先によって注意点が変わるため、まずはご要望をうかがい、進め方をご相談します。'],
     ],
-    related: [['solutions/inquiry-miss.html', '問い合わせを逃している'], ['solutions/reception.html', '受付・来客対応'], ['sites/growth/index.html', 'GROWTH PLUS+']],
+    related: [['solutions/inquiry-miss.html', '問い合わせを逃している'], ['solutions/reception.html', '受付・来客対応'], ['sites/growth/index.html', 'GROWTH PLUS+'], ['ai-teleapo.html', 'AIテレアポ（営業の一次架電）']],
   },
   {
     slug: 'vision', en: 'VISION AI', h: '画像認識AI', topic: 'ai', group: 'field',

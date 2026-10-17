@@ -18,7 +18,7 @@ export const SCATS = [
 // 自社サービス（既存ページへのリンク）
 export const services = [
   { slug: 'svc-growth', name: 'GROWTH PLUS+', desc: '営業の成長を支えるアプリケーション。AIが一人ひとりに合わせて声をかけ、行動を習慣にします。', href: 'sites/growth/index.html' },
-  { slug: 'svc-teleapo', name: 'AIテレアポ', desc: '一次架電をAIが代行し、見込みのある相手だけを営業担当につなぎます。', href: 'service.html#k-sales' },
+  { slug: 'svc-teleapo', name: 'AIテレアポ', desc: '一次架電をAIが代行し、見込みのある相手だけを営業担当につなぎます。', href: 'ai-teleapo.html' },
   { slug: 'svc-web', name: '売れるHP（ホームページ制作）', desc: '問い合わせと応募を目的に設計する、ホームページの制作・運用です。', href: 'web.html' },
   { slug: 'svc-concierge', name: 'MBコンシェル（HP・Web制作）', desc: 'ホームページ・Web制作の専門サイトです。', href: 'sites/concierge/index.html' },
   { slug: 'svc-growthlab', name: 'Growth Lab（お店のデジタル支援）', desc: '飲食店・小売店などのお店の集客とデジタル化を支援します。', href: 'sites/growth-lab/index.html' },

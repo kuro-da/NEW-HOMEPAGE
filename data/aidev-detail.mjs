@@ -155,7 +155,7 @@ export const aidevDetail = [
       ['今のExcel管理から移行できますか？', '移行を前提に、必要な項目と運用を一緒に整理します。現在のデータの状態をうかがったうえで、進め方をご案内します。'],
       ['営業担当者が入力を嫌がらないでしょうか。', '入力の手間をできるだけ減らす設計を考えます。記録が自分の仕事の役に立つ形にして、定着を目指します。'],
     ],
-    related: [['sites/growth/index.html', 'GROWTH PLUS+'], ['solutions/new-clients.html', '新規顧客を増やしたい'], ['solutions/sales-team.html', '営業チームの強化']],
+    related: [['sites/growth/index.html', 'GROWTH PLUS+'], ['solutions/new-clients.html', '新規顧客を増やしたい'], ['solutions/sales-team.html', '営業チームの強化'], ['ai-teleapo.html', 'AIテレアポ']],
   },
   {
     slug: 'app', en: 'APP × AI', h: '業務アプリ × AI', topic: 'ai',

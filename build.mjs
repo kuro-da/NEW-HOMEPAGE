@@ -31,7 +31,7 @@ const NAV = [
   ['vision.html', 'ビジョン', [['vision.html#philosophy', '経営理念'], ['vision.html#kokoroe', 'メディアブレインの心得'], ['vision.html#brand', 'ブランドビジョン'], ['company.html', '会社概要'], ['jindo.html', '人道（代表のブログ）']]],
   ['business.html', '事業案内', [['business-bp.html', 'ビジネスパートナー（OA卸）'], ['business-am.html', 'エリアマーケティング（直販）'], ['business-it.html', 'デジタルソリューション（ICT）'], ['business-food.html', '飲食事業部'], ['partner.html', 'ご販売店様へ（お取引のご案内）']]],
   ['group.html', 'MBグループ', [['group.html#mediabrain', 'メディアブレイン'], ['group.html#sanshido', '山紫堂'], ['group.html#medicos', 'メディコス'], ['group.html#okuda', '奥田商会'], ['group.html#oakfield', 'オークフィールド'], ['group.html#taskraiz', 'タスクライズ'], ['group.html#agriyell', 'メディアブレインアグリエール'], ['group.html#senyo', 'センヨフーズ'], ['group.html#academy', 'メディアブレインユナイテッドアカデミー']]],
-  ['service.html', 'サービス', [['sites/concierge/index.html', 'MBコンシェル（HP・Web制作）'], ['ai-dev.html', 'AIアプリ開発'], ['sites/kintone/index.html', 'kintone 導入支援'], ['sites/pcs/index.html', 'COMMUNIA（人財育成）'], ['sites/growth-lab/index.html', 'Growth Lab（お店のデジタル支援）'], ['solutions.html', '課題から探す（課題解決）'], ['solutions.html#industry', '業種から探す'], ['selfcheck.html', 'かんたんセルフチェック'], ['products.html', '取り扱い商品・サービス'], ['branding.html', 'ブランディング（インナー・アウター）'], ['newsletter-service.html', '社内報制作'], ['consulting.html', '代表によるコンサルティング'], ['sites/growth/index.html', 'GROWTH PLUS+（営業にAIを）'], ['service.html#k-energy', '節電・アイグリーズ'], ['web.html', '売れるHP（ホームページ制作）'], ['service.html#k-people', 'カスハラ対策'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-ict', 'ICT・セキュリティ'], ['service.html#k-place', '場づくり']]],
+  ['service.html', 'サービス', [['sites/concierge/index.html', 'MBコンシェル（HP・Web制作）'], ['ai-dev.html', 'AIアプリ開発'], ['ai-teleapo.html', 'AIテレアポ'], ['sites/kintone/index.html', 'kintone 導入支援'], ['sites/pcs/index.html', 'COMMUNIA（人財育成）'], ['sites/growth-lab/index.html', 'Growth Lab（お店のデジタル支援）'], ['solutions.html', '課題から探す（課題解決）'], ['solutions.html#industry', '業種から探す'], ['selfcheck.html', 'かんたんセルフチェック'], ['products.html', '取り扱い商品・サービス'], ['branding.html', 'ブランディング（インナー・アウター）'], ['newsletter-service.html', '社内報制作'], ['consulting.html', '代表によるコンサルティング'], ['sites/growth/index.html', 'GROWTH PLUS+（営業にAIを）'], ['service.html#k-energy', '節電・アイグリーズ'], ['web.html', '売れるHP（ホームページ制作）'], ['service.html#k-people', 'カスハラ対策'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-ict', 'ICT・セキュリティ'], ['service.html#k-place', '場づくり']]],
   ['works.html', '導入実績', []],
   ['news.html', 'お知らせ', [['news.html', 'お知らせ'], ['story/index.html', 'MB STORY（社内報）'], ['blog.html', 'ブログ']]],
   ['jindo.html', '人道', []],
@@ -80,7 +80,7 @@ const CTA = {
 };
 
 // OGP image per page (vision.html included: approved 2026-10-11)
-const ogKind = (f) => /^(recruit|entry)\.html$|^recruit-career-/.test(f) ? 'recruit' : /^(service|web|solutions|selfcheck|products|ai-dev)\.html$|^(products|solutions|industry|ai-dev)\//.test(f) ? 'service' : /^works/.test(f) ? 'works' : /^(news|blog)/.test(f) ? 'news' : f === 'e1000.html' ? 'e1000' : 'default';
+const ogKind = (f) => /^(recruit|entry)\.html$|^recruit-career-/.test(f) ? 'recruit' : /^(service|web|solutions|selfcheck|products|ai-dev|ai-teleapo)\.html$|^(products|solutions|industry|ai-dev)\//.test(f) ? 'service' : /^works/.test(f) ? 'works' : /^(news|blog)/.test(f) ? 'news' : f === 'e1000.html' ? 'e1000' : 'default';
 const ogImg = (f) => `<meta property="og:image" content="${SITE}assets/og/og-${ogKind(f)}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">`;
 
 const head = (title, desc, css = '', cls = '', file = '', noindex = false) => `<!doctype html>
@@ -102,7 +102,7 @@ const HS_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="tr
 const HS = `<form class="hs" role="search" action="search.html" method="get" autocomplete="off"><button class="hs-tg" type="button" aria-label="サイト内検索を開く" aria-expanded="false" aria-controls="hs-f">${HS_ICON}</button><div class="hs-f" id="hs-f"><label class="vh" for="hs-q">サイト内検索</label><span class="hs-i">${HS_ICON}</span><input id="hs-q" class="hs-q" type="search" name="q" placeholder="サイト内検索" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hs-list" enterkeyhint="search"><ul class="hs-list" id="hs-list" role="listbox" aria-label="検索候補" hidden></ul></div></form>`;
 const header = (cur) => `<header><div class="wrap bar">
 <a href="index.html" class="logo" aria-label="株式会社メディアブレイン"><img src="${A('logo.png')}" alt="mediaBRAIN Grit For The Customer"></a>
-<nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'works.html' && cur.startsWith('works/')) || (h === 'service.html' && /^(products[\/.]|solutions|inner-branding|branding|consulting|ai-dev|industry|selfcheck)/.test(cur)) || (h === 'jindo.html' && cur.startsWith('jindo/')) || (h === 'recruit.html' && cur.startsWith('recruit-career-')) ? ' class="on"' : ''}>${t}</a>${sub.length ? `<div class="sub">${sub.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>` : ''}</li>`).join('')}</ul>${HS}</nav>
+<nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'works.html' && cur.startsWith('works/')) || (h === 'service.html' && /^(products[\/.]|solutions|inner-branding|branding|consulting|ai-dev|ai-teleapo|industry|selfcheck)/.test(cur)) || (h === 'jindo.html' && cur.startsWith('jindo/')) || (h === 'recruit.html' && cur.startsWith('recruit-career-')) ? ' class="on"' : ''}>${t}</a>${sub.length ? `<div class="sub">${sub.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>` : ''}</li>`).join('')}</ul>${HS}</nav>
 <div class="hr"><a class="tel h" href="tel:${TEL}">${TEL}</a><a class="btn s" href="contact.html">お問い合わせ</a><button class="menu" id="menu" aria-label="メニュー" aria-controls="nav" aria-expanded="false">MENU</button></div></div></header><main>`;
 
 const cta = `<section class="cta-band"><div class="wrap">
@@ -518,7 +518,7 @@ const kotos = [
     trend: ['人手不足と、AIの「入れただけ」問題', '人手不足が続くなか、営業や事務に生成AIを取り入れる会社が増えています。一方で中小企業では「導入したが使われない」「使い方が人によって違う」という声も多く聞かれます。ツールを入れるだけでは成果は出ません。毎日の行動に組み込む仕組みが必要です。'], 
     how: '「GROWTH PLUS+」は、数字を管理するのではなく、一人ひとりの成長を支える営業の成長支援アプリケーション。AIが個性に合わせて声をかけ、朝・昼・夜の短いサイクルで行動を習慣に変えます。さらに「AIテレアポ」が一次架電を24時間代行し、見込みのある相手だけを人につなぎます。入口（商談数）と出口（受注率）を、まとめて整えます。',
     formula: ['売上', '商談数', '受注率', '単価'], proof: 'AIテレアポは、メディアブレイン自身が日々のアポ獲得に使っているツールです。',
-    first: '「組織診断」結果報告書＋改善提案1点を、無償で48時間以内にお届け', tags: ['GROWTH PLUS+', 'AIテレアポ'], img: 'p-two.webp', feature: true, site: GROWTH_URL, page: [GROWTH_URL, 'GROWTH PLUS+ 専用サイトを見る'] },
+    first: '「組織診断」結果報告書＋改善提案1点を、無償で48時間以内にお届け', tags: ['GROWTH PLUS+', 'AIテレアポ'], img: 'p-two.webp', feature: true, site: GROWTH_URL, page: [GROWTH_URL, 'GROWTH PLUS+ 専用サイトを見る'], page2: ['ai-teleapo.html', 'AIテレアポを見る'] },
   { n: '02', id: 'energy', en: 'COST DOWN', short: '電気代がかさむ', koto: '一番大きな固定費、<br>電気代を止めずに減らす。',
     pain: ['電気代が年々重くなっている', '空調は止められない。我慢もさせたくない', '大がかりな工事は避けたい', '節電を呼びかけても、現場の我慢に頼るだけで続かない', '基本料金がなぜ高いのか、説明できる人がいない'],
     trend: ['電気料金は、高い水準が続いています', '燃料価格や為替、再エネ賦課金の影響で、電気料金は高い水準が続いています。国の負担軽減策も期間限定のため、終わるたびに請求額は上がります。料金単価は自社では決められません。確実に効くのは、自社で変えられる「使い方」、とくに一番電気を使う空調の制御です。'], 
@@ -2415,6 +2415,27 @@ ${ss.length ? `<section class="soft"><div class="wrap">${sh('Solutions', 'AIで�
 ${(() => { const bl = posts.filter((p) => p.body.includes('ai-dev.html')); return bl.length ? `<section><div class="wrap">${sh('Column', 'AI活用のお役立ち情報', 'blog.html')}<div class="ncards">${bl.map(bcard).join('')}</div></div></section>` : ''; })()}
 ${faqSec(d.faq)}
 <section><div class="wrap"><div class="post-cta" style="max-width:none"><p>「この仕事、AIでどうにかならない？」という段階でも大丈夫です。今の業務をうかがって、使えそうなところから一緒に考えます。</p><a class="btn" href="contact.html?kind=consult&amp;topic=ai&amp;ref=${encodeURIComponent('AIアプリ開発・AI活用の相談')}">AI活用を相談する →</a> <a class="btn line" href="ai-dev/map.html">AIサービス早見表 →</a> <a class="btn line" href="ai-dev/faq.html">よくあるご質問 →</a> ${existsSync(join(OUT, 'data/aiglossary.mjs')) ? `<a class="btn line" href="ai-dev/glossary.html">AI用語集を見る →</a> ` : ''}<a class="btn line" href="contact.html?kind=docs&amp;topic=ai&amp;ref=${encodeURIComponent('AIアプリ開発の資料')}">資料を請求する →</a></div></div></section>`);
+}
+
+// ---------- ai-teleapo.html（AIテレアポの当社LP。データは data/teleapo.mjs。2026-10-17） ----------
+{
+  const { teleapo: t } = await import('./data/teleapo.mjs');
+  const ref = encodeURIComponent('AIテレアポの相談');
+  const cta = (cls = '') => `<div class="tl-cta${cls}"><a class="btn" href="contact.html?kind=consult&amp;topic=sales&amp;ref=${ref}">AIテレアポを相談する →</a><a class="btn line" href="contact.html?kind=docs&amp;topic=sales&amp;ref=${encodeURIComponent('AIテレアポの資料')}">資料を請求する →</a><a class="tl-tel" href="tel:${TEL}">TEL ${TEL}</a></div>`;
+  const ld = JSON.stringify([{ '@context': 'https://schema.org', '@type': 'Service', name: 'AIテレアポ', serviceType: '新規開拓の一次架電の自動化', description: t.lead, url: `${SITE}ai-teleapo.html`, areaServed: '山梨県', provider: { '@type': 'Organization', name: '株式会社メディアブレイン', url: SITE } }, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }]);
+  page('ai-teleapo.html', 'AIテレアポ｜最初の電話はAIに。新規開拓の一次架電を自動化', esc(`${t.catch}${t.sub}営業リストへの最初の電話をAIが受け持ち、担当者につながりそうな通話だけを人に引き継ぐ「AIテレアポ」。山梨のメディアブレインが導入から運用まで伴走します。`), bigHero('AI TELEAPO', `${esc(t.catch)}<br><span class="tl-sub">${esc(t.sub)}</span>`, esc(t.lead), STK('jp-callcenter.jpg', 'headset-smile.jpg'), [['#tl-flow', 'HOW IT WORKS', 'しくみ', t.flow.length], ['#tl-fn', 'FUNCTIONS', 'できること', t.functions.length]]) + `
+<script type="application/ld+json">${ld}</script>
+<section style="padding-block:24px 0"><div class="wrap"><div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / AIテレアポ</div>${cta(' rv')}</div></section>
+<section><div class="wrap">${sh('Issues', '新規開拓で、こんなことはありませんか')}<div class="ind-sc">${t.pains.map(([h, p], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div></div></section>
+<section class="tl-band"><div class="wrap rv"><p class="tl-q">断られ続ける電話に、<br>人の時間と気力を使わない。</p><div class="fml"><span>売上</span><i>＝</i><span class="hl">商談数</span><i>×</i><span class="hl">受注率</span><i>×</i><span>単価</span><small>AIテレアポで「数」を、GROWTH PLUS+で「率」を。</small></div></div></section>
+<section id="tl-flow"><div class="wrap">${sh('How it works', 'AIテレアポのしくみ')}<ol class="tl-flow">${t.flow.map(([h, p], i) => `<li class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>
+${STK('jp-young.jpg') ? `<figure class="ad-fig rv" style="margin-top:36px"><img src="assets/stock/${STK('jp-young.jpg')}" alt="" loading="lazy"></figure>` : ''}</div></section>
+<section class="soft" id="tl-fn"><div class="wrap">${sh('Functions', 'できること')}<div class="aim">${t.functions.map(([h, p], i) => `<div class="aim-c rv"><small>${String(i + 1).padStart(2, '0')}</small><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div></div></section>
+<section class="band"><div class="wrap">${sh('Why mediaBRAIN', 'メディアブレインが扱う理由')}<div class="quad">${t.why.map(([h, p], i) => `<div class="rv"><b>0${i + 1}</b><h4>${esc(h)}</h4><p>${esc(p)}</p></div>`).join('')}</div></div></section>
+<section><div class="wrap">${sh('Steps', '導入までの流れ')}<ol class="aif">${t.steps.map(([h, p], i) => `<li class="rv"><b>STEP ${i + 1}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol></div></section>
+<section class="soft"><div class="wrap split" style="align-items:start"><div class="rv">${sh('Caution', '安心して使うために')}<ul class="pain">${t.cautions.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="rv">${sh('Related', 'あわせて見たい')}<div class="cat-sol" style="margin-top:0"><a href="sites/growth/index.html">GROWTH PLUS+（営業の成長支援）</a><a href="solutions/new-clients.html">新規開拓のアポが取れない</a><a href="ai-dev/phone.html">電話応対AI</a><a href="ai-dev/roleplay.html">商談ロールプレイAI</a><a href="ai-dev.html">AIアプリ開発</a></div></div></div></section>
+<section id="faq"><div class="wrap">${sh('FAQ', 'よくあるご質問')}<div class="faq">${t.faq.map(([q, a]) => `<details class="rv"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></div></section>
+<section class="tl-end"><div class="wrap rv"><p class="tl-q">新しいお客様との、<br>最初の一本から。</p>${cta()}</div></section>`, { noCta: true });
 }
 
 // ---------- sitemap.xml (every indexable page; lab.html and thanks.html are excluded) ----------

@@ -2276,3 +2276,18 @@ body.e nav .hs-list .hs-all a,body.e nav.open .hs-list .hs-all a{color:var(--red
 .ag-ban h3{position:relative;padding:18px 22px;font-size:clamp(20px,2.6vw,28px);font-weight:900}
 .ag-ban h3 small{display:block;font-family:var(--en);font-size:11px;letter-spacing:.22em;color:#fff;opacity:.85}
 .ad-fig{margin:0 0 28px;height:clamp(160px,24vw,300px);overflow:hidden;background:var(--soft)}.ad-fig img{width:100%;height:100%;object-fit:cover}
+/* ai-teleapo.html */
+.tl-sub{display:block;font-size:.42em;font-weight:700;letter-spacing:0;margin-top:14px}
+.tl-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px}
+.tl-tel{font-family:var(--en);font-weight:700;font-size:18px;color:var(--red)}
+.tl-band{background:var(--red);color:#fff;padding-block:clamp(56px,8vw,96px);text-align:center}
+.tl-q{font-size:clamp(24px,3.8vw,44px);font-weight:900;line-height:1.5;margin-bottom:28px}
+.tl-band .fml{justify-content:center;color:#fff}.tl-band .fml span{border-color:#fff}.tl-band .fml .hl{background:#fff;color:var(--red)}
+.tl-flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;counter-reset:f}
+.tl-flow li{position:relative;background:var(--soft);padding:22px 18px}
+.tl-flow li:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--red);font-weight:900;z-index:1}
+.tl-flow b{font-family:var(--en);font-size:30px;font-weight:500;color:var(--red);line-height:1}
+.tl-flow h3{font-size:17px;font-weight:900;margin:8px 0 6px}.tl-flow p{font-size:13px;line-height:1.8;color:#444}
+.tl-end{background:var(--ink);color:#fff;padding-block:clamp(56px,8vw,96px);text-align:center}
+.tl-end .tl-cta{justify-content:center}.tl-end .btn.line{color:#fff;border-color:#fff}
+@media (max-width:640px){.tl-flow li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-14px;transform:translateX(-50%)}}
