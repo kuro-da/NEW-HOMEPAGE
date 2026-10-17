@@ -2361,6 +2361,15 @@ ${cats.map((c) => `<div class="cat-sec" id="gc-${encodeURIComponent(c)}"><div cl
 <p class="rv" style="margin-top:40px"><a class="btn" href="ai-dev.html">AIアプリ開発のサービス一覧へ →</a> <a class="btn line" href="contact.html?kind=consult&amp;topic=ai">AI活用を相談する →</a></p></div></section>`);
 }
 
+// ---------- ai-dev/map.html（AIサービス早見表: 分野×サービス×向いている業種） ----------
+{
+  const all = [...AI_DETAIL0.map((d) => ({ ...d, group: AI_GOF[d.slug] })), ...AI_MORE];
+  if (all.length) page('ai-dev/map.html', 'AIサービス早見表｜目的と業種から選ぶ', esc(`メディアブレインのAIサービス${all.length}種を、分野と向いている業種で一覧にしました。`), bigHero('AI SERVICE MAP', 'AIサービス<br>早見表', esc(`${all.length}のAIサービスを、分野と向いている業種で一覧にしました。気になるサービスから詳しいページへ進めます。`), 'svc-office.jpg') + `
+<section><div class="wrap"><div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / <a href="ai-dev.html">AIアプリ開発</a> / 早見表</div>
+${AI_GROUP.map(([g, ja, en]) => { const ms = all.filter((m) => m.group === g); return ms.length ? `<div class="cat-sec"><div class="sh rv"><h2>${en}<small>${esc(ja)}</small></h2></div><div class="aimap rv"><table><thead><tr><th>サービス</th><th>こんなときに</th><th>向いている業種</th></tr></thead><tbody>${ms.map((m) => `<tr><td><a href="ai-dev/${m.slug}.html">${esc(m.h)}</a></td><td>${esc(m.catch)}</td><td>${INDS.filter(([id]) => (AI_IND[id] || []).includes(m.slug)).map(([id, j]) => `<a class="aimap-i" href="${indHref(id)}">${esc(j)}</a>`).join('') || '業種を問わず'}</td></tr>`).join('')}</tbody></table></div></div>` : ''; }).join('')}
+<p class="rv" style="margin-top:40px"><a class="btn" href="ai-dev.html#ai-check">合うAIをチェックする →</a> <a class="btn line" href="contact.html?kind=consult&amp;topic=ai">AI活用を相談する →</a></p></div></section>`);
+}
+
 // ---------- ai-dev.html（AIアプリ開発。データは data/aidev.mjs。2026-10-17） ----------
 {
   const { aidev: d } = await import('./data/aidev.mjs');
@@ -2384,7 +2393,7 @@ ${d.plans?.length ? `<section id="ai-plan"><div class="wrap">${sh('Plans', 'ご�
 ${ss.length ? `<section class="soft"><div class="wrap">${sh('Solutions', 'AIで取り組める課題', 'solutions.html')}<div class="grid3">${ss.map(solLink).join('')}</div></div></section>` : ''}
 ${(() => { const bl = posts.filter((p) => p.body.includes('ai-dev.html')); return bl.length ? `<section><div class="wrap">${sh('Column', 'AI活用のお役立ち情報', 'blog.html')}<div class="ncards">${bl.map(bcard).join('')}</div></div></section>` : ''; })()}
 ${faqSec(d.faq)}
-<section><div class="wrap"><div class="post-cta" style="max-width:none"><p>「この仕事、AIでどうにかならない？」という段階でも大丈夫です。今の業務をうかがって、使えそうなところから一緒に考えます。</p><a class="btn" href="contact.html?kind=consult&amp;topic=ai&amp;ref=${encodeURIComponent('AIアプリ開発・AI活用の相談')}">AI活用を相談する →</a> ${existsSync(join(OUT, 'data/aiglossary.mjs')) ? `<a class="btn line" href="ai-dev/glossary.html">AI用語集を見る →</a> ` : ''}<a class="btn line" href="contact.html?kind=docs&amp;topic=ai&amp;ref=${encodeURIComponent('AIアプリ開発の資料')}">資料を請求する →</a></div></div></section>`);
+<section><div class="wrap"><div class="post-cta" style="max-width:none"><p>「この仕事、AIでどうにかならない？」という段階でも大丈夫です。今の業務をうかがって、使えそうなところから一緒に考えます。</p><a class="btn" href="contact.html?kind=consult&amp;topic=ai&amp;ref=${encodeURIComponent('AIアプリ開発・AI活用の相談')}">AI活用を相談する →</a> <a class="btn line" href="ai-dev/map.html">AIサービス早見表 →</a> ${existsSync(join(OUT, 'data/aiglossary.mjs')) ? `<a class="btn line" href="ai-dev/glossary.html">AI用語集を見る →</a> ` : ''}<a class="btn line" href="contact.html?kind=docs&amp;topic=ai&amp;ref=${encodeURIComponent('AIアプリ開発の資料')}">資料を請求する →</a></div></div></section>`);
 }
 
 // ---------- sitemap.xml (every indexable page; lab.html and thanks.html are excluded) ----------
