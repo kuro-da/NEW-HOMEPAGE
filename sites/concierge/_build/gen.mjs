@@ -83,6 +83,9 @@ const page = ({ file, title, desc, cur, theme = RED, body, hero = '' }) => {
 <meta property="og:type" content="website">
 <meta property="og:title" content="${title}">
 <meta property="og:site_name" content="MBコンシェル">
+<meta property="og:description" content="${desc}">
+<meta property="og:image" content="${R}chara/18-1600.webp">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${R}assets/wp-content/uploads/2018/08/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
