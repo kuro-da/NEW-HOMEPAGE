@@ -11,6 +11,7 @@ import { blog } from './data/blog.mjs';
 import { solutions } from './data/solutions.mjs';
 import { SCATS, PCATS, lineup, services as svcList, SITES } from './data/catalog.mjs';
 import { stories } from './data/stories.mjs';
+import { dealerLineup, bizPlus } from './data/bizplus.mjs';
 import { storyModes } from './data/story-mode.mjs';
 // 追加課題のストーリー（data/stories.mjs）を合わせる。src のない photo（写真の条件メモだけ）は表示しない
 // 2026-10-17 追加課題27件の物語（data/stories2.mjs・stories3.mjs。無ければ読まない）
@@ -29,7 +30,7 @@ const ofStrip = (list, cls = '') => `<div class="ofs rv${cls ? ' ' + cls : ''}">
 const NAV = [
   ['e1000.html', 'ENTRE 1000', []],
   ['vision.html', 'ビジョン', [['vision.html#philosophy', '経営理念'], ['vision.html#kokoroe', 'メディアブレインの心得'], ['vision.html#brand', 'ブランドビジョン'], ['company.html', '会社概要'], ['jindo.html', '人道（代表のブログ）']]],
-  ['business.html', '事業案内', [['business-bp.html', 'ビジネスパートナー（OA卸）'], ['business-am.html', 'エリアマーケティング（直販）'], ['business-it.html', 'デジタルソリューション（ICT）'], ['business-food.html', '飲食事業部'], ['partner.html', 'ご販売店様へ（お取引のご案内）']]],
+  ['business.html', '事業案内', [['business-bp.html', 'ビジネスパートナー（OA卸）'], ['business-am.html', 'オフィスコンサルティング（法人直販）'], ['business-it.html', 'デジタルソリューション（ICT）'], ['business-food.html', '飲食事業部'], ['partner.html', 'ご販売店様へ（お取引のご案内）']]],
   ['group.html', 'MBグループ', [['group.html#mediabrain', 'メディアブレイン'], ['group.html#sanshido', '山紫堂'], ['group.html#medicos', 'メディコス'], ['group.html#okuda', '奥田商会'], ['group.html#oakfield', 'オークフィールド'], ['group.html#taskraiz', 'タスクライズ'], ['group.html#agriyell', 'メディアブレインアグリエール'], ['group.html#senyo', 'センヨフーズ'], ['group.html#academy', 'メディアブレインユナイテッドアカデミー']]],
   ['service.html', 'サービス', [['sites/concierge/index.html', 'MBコンシェル（HP・Web制作）'], ['ai-dev.html', 'AIアプリ開発'], ['ai-teleapo.html', 'AIテレアポ'], ['sites/kintone/index.html', 'kintone 導入支援'], ['sites/pcs/index.html', 'COMMUNIA（人財育成）'], ['sites/growth-lab/index.html', 'Growth Lab（お店のデジタル支援）'], ['solutions.html', '課題から探す（課題解決）'], ['solutions.html#industry', '業種から探す'], ['selfcheck.html', 'かんたんセルフチェック'], ['products.html', '取り扱い商品・サービス'], ['branding.html', 'ブランディング（インナー・アウター）'], ['newsletter-service.html', '社内報制作'], ['consulting.html', '代表によるコンサルティング'], ['sites/growth/index.html', 'GROWTH PLUS+（営業にAIを）'], ['service.html#k-energy', '節電・アイグリーズ'], ['web.html', '売れるHP（ホームページ制作）'], ['service.html#k-people', 'カスハラ対策'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-ict', 'ICT・セキュリティ'], ['service.html#k-place', '場づくり']]],
   ['works.html', '導入実績', []],
@@ -117,7 +118,7 @@ const footer = `</main><footer><div class="wrap">
 <p>株式会社メディアブレイン<br>〒400-0046 山梨県甲府市下石田2-14-8<br>TEL ${TEL}</p>
 <div class="sns">${[['Facebook', 'f'], ['X', 'X'], ['Instagram', 'ig'], ['YouTube', 'yt']].map(([n, s]) => `<a href="${SNS[n]}" target="_blank" rel="noopener" aria-label="${n}">${s}</a>`).join('')}</div></div>
 <div><h4>ABOUT</h4><ul><li><a href="e1000.html">アントレプレナーシップ1000</a></li><li><a href="vision.html">ビジョン</a></li><li><a href="jindo.html">人道（代表のブログ）</a></li><li><a href="company.html">会社概要</a></li><li><a href="recruit.html">採用情報</a></li></ul></div>
-<div><h4>BUSINESS</h4><ul><li><a href="business-bp.html">ビジネスパートナー</a></li><li><a href="business-am.html">エリアマーケティング</a></li><li><a href="business-it.html">デジタルソリューション</a></li><li><a href="business-food.html">飲食事業部</a></li><li><a href="partner.html">ご販売店様へ</a></li></ul></div>
+<div><h4>BUSINESS</h4><ul><li><a href="business-bp.html">ビジネスパートナー</a></li><li><a href="business-am.html">オフィスコンサルティング</a></li><li><a href="business-it.html">デジタルソリューション</a></li><li><a href="business-food.html">飲食事業部</a></li><li><a href="partner.html">ご販売店様へ</a></li></ul></div>
 <div><h4>SERVICE</h4><ul><li><a href="service.html">サービス一覧</a></li><li><a href="solutions.html">課題から探す</a></li><li><a href="products.html">取り扱い商品・サービス</a></li><li><a href="branding.html">ブランディング（インナー・アウター）</a></li><li><a href="newsletter-service.html">社内報制作</a></li><li><a href="inner-branding.html">インナーブランディング</a></li><li><a href="consulting.html">代表によるコンサルティング</a></li><li><a href="web.html">売れるHP（ホームページ制作）</a></li><li><a href="works.html">導入実績</a></li></ul></div>
 <div><h4>INFORMATION</h4><ul><li><a href="news.html">お知らせ</a></li><li><a href="story/index.html">MB STORY（社内報）</a></li><li><a href="starlight/index.html">MB STARLIGHT（読みもの）</a></li><li><a href="blog.html">ブログ</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="${PRIVACY}">個人情報の取扱いについて</a></li></ul></div></div>
 <div class="copy"><span>© Media Brain Inc. All rights reserved.</span><span>幸福の好循環スパイラル</span></div></div></footer>
@@ -137,6 +138,7 @@ const AI_CARD = Object.fromEntries([...AI_DETAIL0, ...AI_MORE].map((d) => [d.slu
 const AI_IMG = (d) => { const pk = { 'pkg-care': ['jp-care.jpg', 'svc-care.jpg'], 'pkg-build': ['jp-construction.jpg', 'svc-build.jpg'], 'pkg-retail': ['jp-store.jpg', 'svc-retail.jpg'], 'pkg-tourism': ['jp-hotel.jpg', 'svc-tourism.jpg'], 'pkg-school': ['jp-school.jpg', 'svc-edu.jpg'], 'pkg-maker': ['jp-field.jpg', 'svc-maker.jpg'], 'pkg-office': ['jp-young.jpg', 'svc-office.jpg'], 'pkg-public': ['jp-city.jpg', 'svc-public2.jpg'], 'pkg-agri': ['jp-farm.jpg', 'svc-agri.jpg'] }; if (pk[d.slug]) return STK(...pk[d.slug]); const g = d.group || AI_GOF[d.slug]; const pool = { docs: ['jp-docs.jpg', 'jp-accounting.jpg', 'jp-young.jpg', 'jp-training.jpg'], customer: ['jp-customer.jpg', 'jp-callcenter.jpg', 'jp-hotel.jpg'], sales: ['jp-sales.jpg', 'jp-handshake.jpg', 'jp-manager.jpg', 'jp-meeting.jpg'], field: ['jp-field.jpg', 'jp-construction.jpg', 'jp-kitchen.jpg', 'jp-store.jpg'], app: ['jp-app.jpg', 'jp-young.jpg', 'jp-meeting.jpg'] }[g] || ['jp-app.jpg']; const sib = [...AI_DETAIL0.map((x) => ({ ...x, group: AI_GOF[x.slug] })), ...AI_MORE].filter((x) => x.group === g).map((x) => x.slug); const ok = pool.filter((f) => existsSync(join(OUT, 'assets/stock', f))); return ok.length ? ok[Math.max(0, sib.indexOf(d.slug)) % ok.length] : 'svc-dx.jpg'; };
 const AI_GRP_OF = (sl) => { const k = String(sl).replace(/^ai-/, ''); const m = AI_MORE.find((d) => d.slug === k); return m ? m.group : AI_GOF[k]; };
 const AI_GOF = { knowledge: 'docs', document: 'docs', reading: 'docs', chat: 'customer', sales: 'sales', app: 'app', custom: 'app', literacy: 'app' };
+const faqSec = (faq, cls = '') => faq?.length ? `<section${cls}><div class="wrap">${sh('FAQ', 'よくあるご質問')}<div class="faq">${faq.map(([q, an]) => `<details class="rv"><summary>${esc(q)}</summary><p>${esc(an)}</p></details>`).join('')}</div><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, an]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: an } })) })}</script></div></section>` : '';
 const phero = (en, ja, lead) => `<div class="phero" data-en="${en}"><div class="wrap">
 <div class="crumb"><a href="index.html">HOME</a> / ${ja}</div><div class="en-l">${en.toUpperCase()}</div><h1>${ja}</h1>${lead ? `<p class="lead" style="margin-top:16px">${lead}</p>` : ''}</div></div>`;
 
@@ -251,8 +253,8 @@ const wcard = (c) => `<a href="works/${c.slug}.html" class="card rv"><div class=
 const card = (h, p, chips, img, href = '#') => `<a href="${href}" class="card rv"><div class="im"><img src="${A(img)}" alt="${h}" loading="lazy"></div><h3>${h}</h3><p>${p}</p><div class="chips">${chips.map((c) => `<span>${c}</span>`).join('')}</div></a>`;
 
 const biz = [
-  ['BUSINESS PARTNER', 'OA機器卸売販売事業', 'オフィスサプライ品を幅広く取り揃え、独自の販売管理システムを構築。南アルプス市の物流センターから全国へ発送します。', 'business-bp.html', 'biz-bp-1200.jpg', '全国の販売店様の「売れる」を、支える。'],
-  ['AREA MARKETING', 'OA機器・IT直販事業', '「売る」のではなく「お客様の役に立つ」を一番に。今必要な商品・サービスを的確に提案します。', 'business-am.html', 'biz-am-1200.jpg', 'お客様の「役に立つ」を、形にする。'],
+  ['BUSINESS PARTNER', 'オフィス機器・サプライ卸売事業', 'オフィスサプライ品を幅広く取り揃え、独自の販売管理システムを構築。南アルプス市の物流センターから全国へ発送します。', 'business-bp.html', 'biz-bp-1200.jpg', '全国の販売店様の「売れる」を、支える。'],
+  ['OFFICE CONSULTING', 'オフィスコンサルティング事業（法人直販）', '「売る」のではなく「お客様の役に立つ」を一番に。今必要な商品・サービスを的確に提案します。', 'business-am.html', 'biz-am-1200.jpg', 'お客様の「役に立つ」を、形にする。'],
   ['DIGITAL SOLUTION', 'ICTソリューション・ベンダー事業', 'ITをフル活用し、「実行支援」「現場関与」の高い施策でお客様の問題解決を支援します。', 'business-it.html', 'biz-it-1200.jpg', 'お客様の課題を、実行まで伴走する。'],
   ['FOOD SERVICE', '飲食事業部', 'キッチンカー、焼肉店、カフェ＆ダイニング。食を通じて、人と地域をつなぎます。', 'business-food.html', 'biz-food-1200.jpg', '人が集まり、地域がつながる場をつくる。'],
 ];
@@ -360,7 +362,7 @@ page('vision.html', 'ビジョン｜経営理念・心得・ブランドビジ�
 // ---------- MBグループのデータ（business.html・group.html・partner.html・company.html・NAV で共用） ----------
 // 法人9社。more は各社の公開サイトの事業内容を短くまとめたもの（出典: sanshido.net / mb-medicos.com / taskraiz.net / tokoton871.jp / erfolg-yamanashi.com、2026-10-14 閲覧）。数字・所在地・設立年は書かない
 const GROUP_COS = [
-  { id: 'mediabrain', name: '株式会社メディアブレイン', short: 'メディアブレイン', en: 'mediaBRAIN', href: 'business.html', link: '事業案内を見る', desc: 'OA機器卸・直販・ICT・Web・飲食', more: 'OA機器卸売（ビジネスパートナー）、エリアマーケティング（直販）、デジタルソリューション（ICT）、飲食事業部。モノを売る会社ではなく、お客様のコトを起こす会社として。', img: [OF(9, 800), '電話とパソコンで対応する社員'] },
+  { id: 'mediabrain', name: '株式会社メディアブレイン', short: 'メディアブレイン', en: 'mediaBRAIN', href: 'business.html', link: '事業案内を見る', desc: 'OA機器卸・直販・ICT・Web・飲食', more: 'オフィス機器・サプライ卸売（ビジネスパートナー）、オフィスコンサルティング（法人直販）、デジタルソリューション（ICT）、飲食事業部。モノを売る会社ではなく、お客様のコトを起こす会社として。', img: [OF(9, 800), '電話とパソコンで対応する社員'] },
   { id: 'sanshido', name: '株式会社山紫堂', short: '山紫堂', en: 'SANSHIDO', href: 'https://sanshido.net/', desc: '小中学校の教材などで教育を支える', more: '進路対策テキスト、修学旅行向けの教材、夏休み用のワークなど、学校で使う教材を扱っています。' },
   { id: 'medicos', name: '株式会社メディコス', short: 'メディコス', en: 'mediCos', href: 'https://mb-medicos.com/', desc: 'スポーツ施設・健康増進施設の運営', more: '忍者ナイン、ダンススクール、サッカークラブ・スクール、レンタルスタジオなどを通じて、家族みんなの健康づくりと学びを支えています。', img: [A('c-medicos.jpg'), 'メディコスの施設の外観'] },
   { id: 'okuda', name: '株式会社奥田商会', short: '奥田商会', en: 'OKUDA SHOKAI', href: 'http://www.okuda-shokai.co.jp/', desc: '家電・パソコン・サプライ・オフィス用品などの総合商社' },
@@ -392,7 +394,7 @@ const bizLink = ([n, p, h]) => (h ? `<a href="${h}"${extA(h)} class="bz-link rv"
 // 文字だけのグループ会社カード（partner.html）
 const grpCard = (c, i) => { const tag = c.href ? 'a' : 'div'; return `<${tag} class="grp-c rv"${c.href ? ` href="${c.href}"${extA(c.href)}` : ''}><i>${String(i + 1).padStart(2, '0')}</i><h3>${c.name}</h3><p>${c.desc}</p>${c.href ? `<span>${/^https?:/.test(c.href) ? c.href.replace(/^https?:\/\//, '').replace(/\/$/, '') + ' ↗' : c.link || 'VIEW →'}</span>` : ''}</${tag}>`; };
 
-page('business.html', '事業案内｜OA機器卸・ICT・飲食', 'グループ会社とメディアブレインの事業をあわせて12事業。主な事業として、OA機器卸売（ビジネスパートナー）、エリアマーケティング（直販）、デジタルソリューション（ICT）、飲食事業部。', heroImg('office-2026/office-10-1600.webp', 'Business', '事業案内', 'モノを売る会社ではなく、お客様のコトを起こす会社として。グループ会社とメディアブレインの事業をあわせて12事業で、挑戦する人と地域を支えます。') + `
+page('business.html', '事業案内｜OA機器卸・ICT・飲食', 'グループ会社とメディアブレインの事業をあわせて12事業。主な事業として、オフィス機器・サプライ卸売（ビジネスパートナー）、オフィスコンサルティング（法人直販）、デジタルソリューション（ICT）、飲食事業部。', heroImg('office-2026/office-10-1600.webp', 'Business', '事業案内', 'モノを売る会社ではなく、お客様のコトを起こす会社として。グループ会社とメディアブレインの事業をあわせて12事業で、挑戦する人と地域を支えます。') + `
 <section><div class="wrap">${tiles}</div></section>
 <section class="soft" id="group"><div class="wrap">${sh('12 Businesses', 'グループ会社とメディアブレインの12事業')}
 <div class="grid4">${GROUP_BIZ.map(bizLink).join('')}</div></div></section>
@@ -408,7 +410,7 @@ const todoBox = (items) => (items.length ? `<section class="soft"><div class="wr
 const SPEC_IMG = {"sites/concierge/index.html":"sites/concierge/chara/12-800.webp","sites/kintone/index.html":"assets/office-2026/office-1-800.webp","sites/pcs/index.html":"sites/pcs/img/trainer-a.webp","sites/growth-lab/index.html":"assets/business/food-marimo-1200.jpg","sites/senyo/index.html":"assets/business/food-hero-1200.jpg","sites/marimo/index.html":"assets/business/food-marimo-3-1200.jpg","sites/book/index.html":"assets/book-cover.webp"}; // トップの専門サイト欄の写真
 const SPEC_SITES = [['sites/concierge/index.html', 'MBコンシェル', 'ホームページ制作・ネットショップ構築・システム構築・Webマーケティングのご相談'], ['sites/kintone/index.html', 'kintone 導入支援', '専門家と一緒に進める「支援型導入」で、はじめてでも安心'], ['sites/pcs/index.html', 'COMMUNIA', '人と組織の可能性をひらく人財育成プロジェクト'], ['sites/growth-lab/index.html', 'Growth Lab', '山梨のお店を、デジタルで育てる']];
 const bizPages = [
-  { id: 'bp', file: 'business-bp.html', en: 'Business Partner', short: 'ビジネスパートナー', ja: 'OA機器卸売販売事業<br>（ビジネスパートナー）', title: 'ビジネスパートナー｜OA機器・サプライ品の卸売', desc: '全国のOAディーラー様・販売店様向けのOA機器・オフィスサプライ品の卸売。独自の受発注・販売管理システムと、山梨県南アルプス市の自社物流センターから全国へ発送します。',
+  { id: 'bp', file: 'business-bp.html', en: 'Business Partner', short: 'ビジネスパートナー', ja: 'オフィス機器・サプライ卸売事業<br>（ビジネスパートナー）', title: 'ビジネスパートナー｜OA機器・サプライ品の卸売', desc: '全国のOAディーラー様・販売店様向けのOA機器・オフィスサプライ品の卸売。独自の受発注・販売管理システムと、山梨県南アルプス市の自社物流センターから全国へ発送します。',
     img: 'biz-bp-1200.jpg', office: [9, '電話とパソコンで対応する社員', '50% 45%'], team: 'bp-team.jpg', catch: '全国の販売店様の「売れる」を、支える。',
     lead: ['メディアブレインは、OA機器・オフィスサプライ・デジタル・ICTの総合商社です。ビジネスパートナーグループでは、全国の事務機器系販売店様（OAディーラー様）、商社様、量販店様、官公庁などに向けて、OA機器やオフィスサプライ品を卸売販売しています。', '事務機器系販売店様にとって必要な、安定したOAマーケットの構築を「市場」「供給」「物流」の面からサポートします。オフィスサプライ品を幅広く取り揃えて独自の販売管理システムを構築し、山梨県南アルプス市の自社物流センターから全国へ発送しています。'],
     offers: [['OA機器', '複合機／レーザープリンター／インクジェットプリンター 等'], ['OAサプライ品', 'トナーカートリッジ／ドラムカートリッジ／インクカートリッジ 等'], ['オフィス機器', 'パソコン（ノートPC・デスクトップPC）／液晶モニター／ネットワーク機器（Wi-Fiルーター等）'], ['その他のOA関連商品', 'オフィス家電・家具（空気清浄機など）／セキュリティー機器（UTMなど）／情報家電（プロジェクターなど）']],
@@ -422,9 +424,9 @@ const bizPages = [
     cta: ['ご販売店様のお取引・お見積りを相談する', 'partner', 'office'],
     todo: ['主要納品先（官公庁名など）は、現行サイトの事業ページ（2024年10月更新）の記載です。掲載可否をご確認ください。', '主要取引先のシャープの社名が、現行の事業ページ（シャープマーケティングジャパン）と会社概要（シャープビジネスソリューション）で違います。今回は会社概要（2025年10月更新）に合わせました。', '2021年の旧ページにあった東京支店の記載は載せていません。現在も拠点がある場合はお知らせください。', 'チーム写真は2021年ごろの撮影です。差し替えの要否をご確認ください。', 'ご販売店様向けの導入事例・お客様の声で、掲載できるものがあれば追加します。'] },
 
-  { id: 'am', file: 'business-am.html', en: 'Area Marketing', short: 'エリアマーケティング', ja: 'OA機器・IT直販事業<br>（エリアマーケティング）', title: 'エリアマーケティング｜山梨のOA機器・IT直販', desc: '山梨県を中心に、複合機・OA機器・Gプリ・ホームページ制作などを直接ご提案するエリアマーケティングチーム。「売る」のではなく「お客様の役に立つ」を一番に。',
+  { id: 'am', file: 'business-am.html', en: 'Office Consulting', short: 'オフィスコンサルティング', ja: 'オフィスコンサルティング事業（法人直販）<br>（オフィスコンサルティング）', title: 'オフィスコンサルティング｜山梨の法人向けオフィス・ICT・AIのご提案', desc: '山梨県を中心に、複合機・OA機器・Gプリ・ホームページ制作などを直接ご提案するオフィスコンサルティングチーム。「売る」のではなく「お客様の役に立つ」を一番に。',
     img: 'biz-am-1200.jpg', office: [6, '打合せで話す社員', '50% 35%'], team: 'am-team.jpg', catch: 'お客様の「役に立つ」を、形にする。',
-    lead: ['メディアブレインの業績の多くを担っているのが、営業グループのエリアマーケティングチームです。主な仕事は、お客様が今必要としている商品やサービスを把握し、的確に提案していくこと。「売る」のではなく「お客様の役に立つ」ことを一番に考えて行動しています。', '山梨県を中心に、様々な業種の会社様にご提案しています。複合機の販売・修理、オフィス機器をはじめ、Webサイト・ECサイトの制作やDTPのデザイン制作、マーケティングなど、多岐にわたってお客様のお役に立てるよう活動しています。'],
+    lead: ['メディアブレインの業績の多くを担っているのが、営業グループのオフィスコンサルティングチームです。主な仕事は、お客様が今必要としている商品やサービスを把握し、的確に提案していくこと。「売る」のではなく「お客様の役に立つ」ことを一番に考えて行動しています。', '山梨県を中心に、様々な業種の会社様にご提案しています。複合機の販売・修理、オフィス機器をはじめ、Webサイト・ECサイトの制作やDTPのデザイン制作、マーケティングなど、多岐にわたってお客様のお役に立てるよう活動しています。'],
     offers: [['OA機器', 'レーザープリンターやビジネスフォンなど、会社のオフィスに欠かせないものはなんでも取り扱っています。その中から、お客様に合ったものをご提案します。', 'am-oa.jpg', 'service.html#k-office'], ['Gプリ（GiftPrinter）', '本体費用と導入費用が無料で、初期費用0円で導入できる「Gプリ」（導入には一部条件があります）。複数のマシンメーカーから認定を受けたエンジニアが在籍しているため、トラブルにも迅速に対応できます。用途に合わせて、オフィスにぴったりの機種をご提案します。', 'am-gprint.jpg', 'service.html#k-office'], ['ホームページ・DTPデザイン', '専門のチームが、Webデザインやホームページ・ECサイト等を制作しています。テンプレートではなく、お客様のイメージに合わせて1から制作。ヒアリングを重ね、ご要望を形にします。', 'am-web.jpg', 'web.html']],
     items: true,
     strengths: [['幅広い提案力', 'コピー機・パソコンなどのオフィス商品から、ホームページ制作・広告制作まで、お客様の目的に合った商材をご提案します。お客様の日常がよりよいものになるよう、お客様の目線に立つことを忘れずに取り組んでいます。', 'am-s1.png'], ['お客様対応力', '迅速で丁寧な対応を心がけています。営業（AM）チームだけでなく、業務・IT・修理など社内の様々なチームが協力して問題を解決します。同じ問題が起きないよう、会社全体で共有して事前の対策もしています。', 'am-s2.webp'], ['問題解決力', 'お客様との会話から問題を見つけ、チームで共有し、解決案をつくってご提案し、実際に解決する。段階を踏みながら、チーム全員で迅速な問題解決に取り組みます。', 'am-s3.webp']],
@@ -463,6 +465,11 @@ ${[
     todo: ['キッチンカーの出店予定（日程・場所）は、現行サイトに情報がないため載せていません。今は Instagram へのリンクで案内しています。', 'キッチンカー「肉処 千代」と marimo café &amp; dining の運営会社の表記（メディアブレイン飲食事業部か、グループ会社か）をご確認ください。焼肉店「肉処 千与」は、公式サイトの記載どおり「運営：株式会社メディアブレイン」としています。', 'marimo café &amp; dining のメニュー・価格は、公式サイトに載っていないため載せていません。載せる場合は、おすすめメニューと価格をご提供ください。', '焼肉店の「2025年1月オープン」は現行サイトの記載で、公式サイトには記載がないため、今回は載せていません。載せる場合はご確認ください。', '焼肉店のコース・ランチの価格は、公式サイト（2026年10月時点）の記載です。価格が変わったときは、このページも更新が必要です。', '「公式サイトのコピー（確認用）」のリンクは社内確認用です。公開前に外すか、本番の公式サイトへのリンクだけにします。', '今後の出店・新店舗の予定があれば、載せるかどうかをご指示ください。'] },
 ];
 
+// 事業案内の追加セクション（data/bizplus.mjs）。販売店様に展開いただけるサービスは BP と partner で共用
+const dealerSec = (title = '販売店様に展開いただける、選りすぐりのサービス') => `<section id="lineup"><div class="wrap">${sh('Lineup', title, 'service.html')}${dealerLineup.map((g) => `<div class="dl-g rv"><p class="svf-sg">${esc(g.g)}<i>${g.items.length}</i></p><div class="dl-items">${g.items.map(([n, d, h]) => `<a href="${h}"><b>${esc(n)}</b><span>${esc(d)}</span></a>`).join('')}</div></div>`).join('')}</div></section>`;
+const bizPlusSec = (id) => { const x = bizPlus[id]; if (!x) return ''; return `<section class="bzp-msg"><div class="wrap rv">${x.msg.map((p, i) => i ? `<p>${esc(p)}</p>` : `<p class="bzp-lead">${esc(p)}</p>`).join('')}</div></section>
+<section class="soft"><div class="wrap">${sh('Value', id === 'bp' ? '販売店様にとってのメリット' : '私たちの仕事の進め方')}<div class="ind-sc">${x.merits.map(([h, p], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div></div></section>
+${id === 'bp' ? dealerSec() : ''}${x.menu ? `<section><div class="wrap">${sh('Menu', 'ご相談いただけること', 'service.html')}<div class="cat-sol rv" style="margin-top:0">${x.menu.map(([n, h]) => `<a href="${h}">${esc(n)}</a>`).join('')}</div></div></section>` : ''}${x.flow ? `<section class="soft"><div class="wrap">${sh('Flow', 'サービスのお取り扱いの流れ')}<ol class="aif">${x.flow.map(([h, p], i) => `<li class="rv"><b>STEP ${i + 1}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol></div></section>` : ''}${faqSec(x.faq)}`; };
 bizPages.forEach((b) => {
   const rel = cases.filter((c) => c.biz.includes(b.id));
   const nw = newsList.filter(b.news).slice(0, 4);
@@ -479,6 +486,7 @@ ${b.items ? `<div class="chips rv" style="margin-top:32px">${services.map((s) =>
 <div class="bz-st">${b.strengths.map(([h, p, img], i) => `<div class="rv">${img ? `<img src="${BZ(img)}" alt="" loading="lazy">` : ''}<b>${String(i + 1).padStart(2, '0')}</b><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>
 ${b.team ? `<div class="bz-team rv"><img src="${BZ(b.team)}" alt="${b.short}のメンバー" loading="lazy"></div>` : ''}</div></section>
 ${b.extra || ''}
+${bizPlusSec(b.id)}
 <section class="soft"><div class="wrap">${sh('Service', '関連サービス', 'service.html')}
 <div class="grid4">${b.services.map(([h, t, p]) => `<a href="${h}" class="bz-link rv"><b>${t}</b><span>${p}</span><i>VIEW</i></a>`).join('')}</div></div></section>
 <section><div class="wrap">${sh('Case Study', '関連する導入実績', 'works.html')}
@@ -569,7 +577,6 @@ const kotos = [
 // ---------- service.html の入口（課題から探す／商品・サービスから探す の2軸。2026-10-17 黒田さん指示。博報堂サイトを見本に大きな文字と写真で） ----------
 const { industries = [] } = existsSync(join(OUT, 'data/industries.mjs')) ? await import('./data/industries.mjs') : {};
 const indHref = (id) => industries.some((d) => d.id === id) ? `industry/${id}.html` : `solutions.html#ind-${id}`;
-const faqSec = (faq, cls = '') => faq?.length ? `<section${cls}><div class="wrap">${sh('FAQ', 'よくあるご質問')}<div class="faq">${faq.map(([q, an]) => `<details class="rv"><summary>${esc(q)}</summary><p>${esc(an)}</p></details>`).join('')}</div><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, an]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: an } })) })}</script></div></section>` : '';
 const SVF_IMG = (f, alt) => existsSync(join(OUT, 'assets/stock', f)) ? `<img src="assets/stock/${f}" alt="${alt}" loading="lazy">` : '';
 const svfItem = (s) => { const p = products.find((x) => x.slug === s); if (p) return [`products/${s}.html`, p.name]; const l = lineup.find((x) => x.slug === s); if (l) return [`products/${s}.html`, l.name]; const v = svcList.find((x) => x.slug === s); return v ? [v.href, v.name] : null; };
 const SOL_BAN = { sales: 'svc-sales2.jpg', people: 'svc-people.jpg', org: 'svc-office.jpg', cost: 'svc-maker.jpg', dx: 'svc-dx.jpg', security: 'svc-security.jpg', env: 'svc-office.jpg', brand: 'svc-retail.jpg', ai: 'svc-dx.jpg' };
@@ -647,7 +654,7 @@ page('works.html', '導入実績｜山梨の企業・店舗の事例', 'OA機器
 <p class="note rv" style="margin-top:40px">掲載している内容は、取材当時のものです。</p></div></section>`);
 
 // ---------- works/<slug>.html（導入実績の詳細） ----------
-const BIZ_NAME = { bp: ['business-bp.html', 'ビジネスパートナー（OA卸）'], am: ['business-am.html', 'エリアマーケティング（直販）'], it: ['business-it.html', 'デジタルソリューション（ICT）'], food: ['business-food.html', '飲食事業部'] };
+const BIZ_NAME = { bp: ['business-bp.html', 'ビジネスパートナー（OA卸）'], am: ['business-am.html', 'オフィスコンサルティング（法人直販）'], it: ['business-it.html', 'デジタルソリューション（ICT）'], food: ['business-food.html', '飲食事業部'] };
 const TOPIC_PAGE = { web: ['web.html', '売れるHP（ホームページ制作）'], place: ['service.html#k-place', '場づくり（サイネージ・ビッグパッド・空気清浄機）'], ict: ['service.html#k-ict', 'ICT・セキュリティ'], office: ['service.html#k-office', 'OA・複合機'] };
 cases.forEach((c, i) => {
   const [l1, l2, l3] = c.labels || ['お客様について', '課題と導入の経緯', '導入後の効果'];
@@ -790,7 +797,10 @@ ${c.guide?.length ? `<div class="pguide rv"><h3><small>HOW TO CHOOSE</small>選�
 }
 
 // ご販売店様向けの窓口ページ。事業の説明は business-bp.html にまとめ、ここはお取引の流れと窓口の案内に絞る。
-page('partner.html', 'ご販売店様へ｜お取引のご案内', '全国のOAディーラー様・販売店様向け。メディアブレイン ビジネスパートナーグループとのお取引の流れと窓口のご案内。', heroImg('./biz-bp-1200.jpg', 'Business Partner', 'ご販売店様へ', '全国のOAディーラー様・販売店様との、お取引のご案内です。') + `
+page('partner.html', 'ご販売店様へ｜お取引のご案内', '全国のOAディーラー様・販売店様向け。メディアブレイン ビジネスパートナーグループとのお取引の流れと窓口のご案内。', heroImg('./biz-bp-1200.jpg', 'Business Partner', 'ご販売店様へ', '全国のOAディーラー様・販売店様との、お取引のご案内です。オフィス機器・消耗品に加えて、メディアブレインのあらゆるサービスをお取り扱いいただけます。') + `
+<section class="bzp-msg"><div class="wrap rv"><p class="bzp-lead">${esc(bizPlus.bp.msg[0])}</p><p>${esc(bizPlus.bp.msg[1])}</p><div class="tl-cta"><a class="btn" href="#lineup">展開いただけるサービスを見る →</a><a class="btn line" href="contact.html?kind=partner&amp;topic=office">お取り扱いを相談する →</a></div></div></section>
+${dealerSec()}
+<section class="soft"><div class="wrap">${sh('Value', '販売店様にとってのメリット')}<div class="ind-sc">${bizPlus.bp.merits.map(([h, p], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div></div></section>
 <section><div class="wrap split"><div class="im rv"><img src="${BZ('bp-team.jpg')}" alt="ビジネスパートナーグループのメンバー" loading="lazy" style="aspect-ratio:1"></div><div class="rv">${sh('Flow', 'お取引の流れ')}
 <p class="bz-p">お客様ごとに専属のチームを組み、ご依頼ごとに専属のスタッフが営業と連携して、納品完了までサポートします。</p>
 <ol class="flow">${['お見積りのご依頼', '在庫の確認', '商品の確保', '発送日の確定', '納品日のご連絡・納品'].map((t, i) => `<li><b>${String(i + 1).padStart(2, '0')}</b>${t}</li>`).join('')}</ol>
@@ -891,7 +901,7 @@ page('company.html', '会社概要', '山梨県甲府市下石田に本社を置
 <dt>TEL</dt><dd>${TEL}</dd>
 <dt>代表者</dt><dd>代表取締役　黒田 啓彰</dd>
 <dt>創立</dt><dd>2008年5月12日（2026年5月で創立18周年、第19期）</dd>
-<dt>事業内容</dt><dd>OA機器卸売販売事業（BP）／OA機器・IT直販事業（AM）／ICTソリューション・デジタルサービス／飲食事業</dd>
+<dt>事業内容</dt><dd>オフィス機器・サプライ卸売事業（BP）／オフィスコンサルティング事業（法人直販）（AM）／ICTソリューション・デジタルサービス／飲食事業</dd>
 <dt>物流センター</dt><dd>山梨県南アルプス市</dd>
 <dt>認定</dt><dd>2025 健康優良法人</dd>
 <dt>グループ会社</dt><dd>${GROUP_COS.filter((c) => c.id !== 'mediabrain').map((c) => c.name).join('、')}（<a href="group.html">MBグループ</a>）</dd></dl>
@@ -905,7 +915,7 @@ page('news.html', 'お知らせ', 'お知らせ・プレスリリース・メデ
 
 // 募集中の職種（採用情報とトップで共用）
 const JOBS = [
-  ['dealer', '内勤営業（ディーラー営業）', '全国のOA機器販売店へ、消耗品やSHARP製品、IT商材を提案する内勤の法人営業です。', ['正社員', '未経験歓迎'], 'office-2026/office-2-800.webp'],
+  ['dealer', '内勤営業（ディーラー営業）', '全国のオフィス機器の販売店へ、消耗品やSHARP製品、IT商材を提案する内勤の法人営業です。', ['正社員', '未経験歓迎'], 'office-2026/office-2-800.webp'],
   ['consulting', 'オフィスコンサルティング', '仕事内容・待遇は、採用サイトの募集要項でご覧いただけます。', ['募集中'], 'office-2026/office-3-800.webp'],
   ['ai', 'AI開発', '仕事内容・待遇は、採用サイトの募集要項でご覧いただけます。', ['募集中'], 'office-2026/office-1-800.webp'],
   ['support', 'セールスサポート', '受注・発注、見積書の作成、営業アシスタントで営業チームを支える仕事です。', ['募集中'], 'office-2026/office-9-800.webp'],
@@ -975,8 +985,8 @@ ${crQ('最大限の努力をして、あとは天命を待つ', '人道「我の
 
 <section><div class="wrap">${sh('Your Career', 'キャリアを生かせる仕事', 'business.html')}
 <div class="grid3 cr-biz">${[
-  ['business-bp.html', 'OA機器卸売（ビジネスパートナー）', '全国のOAディーラー様へ、OA機器・オフィスサプライ品を卸売。法人営業と、受発注・配送管理のチームがあります。'],
-  ['business-am.html', 'OA機器・IT直販（エリアマーケティング）', '山梨県を中心に、複合機・OA機器・ホームページ制作などを直接ご提案します。「売る」のではなく「お客様の役に立つ」を一番に。'],
+  ['business-bp.html', 'オフィス機器・サプライ卸売（ビジネスパートナー）', '全国のOAディーラー様へ、OA機器・オフィスサプライ品を卸売。法人営業と、受発注・配送管理のチームがあります。'],
+  ['business-am.html', 'オフィスコンサルティング（法人直販）', '山梨県を中心に、複合機・OA機器・ホームページ制作などを直接ご提案します。「売る」のではなく「お客様の役に立つ」を一番に。'],
   ['business-it.html', 'ICT（デジタルソリューション）', 'ITツール導入、SFA・CRM・MA、AI活用、デジタルサイネージなどで、お客様の問題解決に伴走します。'],
   ['sites/concierge/index.html', 'Web（MBコンシェル）', 'ホームページ制作・ネットショップ構築・システム構築・Webマーケティングのご相談を受けています。'],
   ['business-food.html', '飲食事業部', 'キッチンカー「肉処 千代」、焼肉店「肉処 千与」、marimo café & dining。食を通じて、人と人、人と地域をつなぎます。'],
@@ -1027,7 +1037,7 @@ const CR_PAGES = [
     big: ['チームのトップは、それでも全体を勝利に導かなければなりません。', '人道「欠点を直すより、必殺技で戦う」', 'jindo/hissatsu-waza.html'],
     msg: '営業の現場で結果を出してきた方に、次はチーム全体を勝たせる側に立ってほしい。代表・黒田が毎朝社員に送っている言葉から、営業を率いる方に届けたいものを選びました。',
     quotes: [['自分の欠点や苦手なことは、それが得意な誰かに担ってもらう。これがチームで成功するためのセオリーです。', '人道「欠点を直すより、必殺技で戦う」', 'jindo/hissatsu-waza.html'], ['まず動かなければ、何も変わりません。', '人道「優先すべきを優先する。スピードは最大の武器」', 'jindo/yusen-subeki-wo-yusen.html'], ['これからの会社に必要なのは、倫理観と事業性の両方です。', '人道「会社は、一人の意識から変わる」', 'jindo/hitori-no-ishiki.html'], ['失敗や困難を恐れずに挑み、うまくいかない日も、一歩ずつ進み続けること。', 'ブランドビジョン「不屈と挑戦」', 'vision.html#brand']],
-    roles: [['営業チームを率いる', '全国のOAディーラー様への提案型の法人営業（ビジネスパートナー）と、山梨県を中心とした直販（エリアマーケティング）。営業チームを、全体の勝利に導く役割です。'], ['営業が育つ組織をつくる', '個人技に頼らず、営業が育つ組織へ。メンバーそれぞれの得意を生かせるチームをつくります。'], ['お客様の役に立つ営業を広げる', 'エリアマーケティングが大切にしているのは、「売る」のではなく「お客様の役に立つ」を一番にすること。その考え方を、営業部門全体に広げます。'], ['部門をこえて連携する', '受発注・配送管理のCSチーム、ICT・Webの担当と連携し、見積りから納品完了までお客様を支えます。']],
+    roles: [['営業チームを率いる', '全国のOAディーラー様への提案型の法人営業（ビジネスパートナー）と、山梨県を中心とした直販（オフィスコンサルティング）。営業チームを、全体の勝利に導く役割です。'], ['営業が育つ組織をつくる', '個人技に頼らず、営業が育つ組織へ。メンバーそれぞれの得意を生かせるチームをつくります。'], ['お客様の役に立つ営業を広げる', 'オフィスコンサルティングが大切にしているのは、「売る」のではなく「お客様の役に立つ」を一番にすること。その考え方を、営業部門全体に広げます。'], ['部門をこえて連携する', '受発注・配送管理のCSチーム、ICT・Webの担当と連携し、見積りから納品完了までお客様を支えます。']],
     who: [['法人営業の経験がある方', '扱ってきた商材や業界は問いません。お客様に提案してきた経験を生かせます。'], ['チームをまとめた経験がある方', 'メンバーを育て、チームで成果を出すことに向き合ってきた方。'], ['数字にも、人にも向き合える方', '倫理観と事業性の両方を大切にできる方。'], ['まず動ける方', '心得の「まずやってみる」「やりぬく」を、自分の行動で示せる方。']],
     merit: [['business-bp.html', '扱う領域が広い', 'OA機器・オフィスサプライ・デジタル・ICTの総合商社。複合機からネットワーク機器、Webまで提案できます。'], ['business-am.html', '全国と地域の両方', '全国のOAディーラー様への卸売と、山梨の企業への直販。二つの営業の形があります。'], ['partner.html', '支える仕組みがある', '独自の受発注・販売管理システムと、山梨県南アルプス市の自社物流センターがあります。'], ['recruit.html#why', '休みを取りやすい', '完全週休2日制（土・日）と祝日に加え、5連休制度・バースデー休暇があります。転勤はありません。']] },
   { file: 'recruit-career-leader.html', en: 'Team Leader', ja: '各部門・各事業のリーダー候補',
@@ -1075,7 +1085,7 @@ for (const c of CR_PAGES) {
 ${crCards(c.roles)}</div></section>
 ${c.fields ? `
 <section><div class="wrap">${sh('Fields', '活躍の場（事業・グループ会社）', 'group.html')}
-<div class="grid3 cr-biz">${[['business-bp.html', 'OA機器卸売（ビジネスパートナー）'], ['business-am.html', 'OA機器・IT直販（エリアマーケティング）'], ['business-it.html', 'ICT（デジタルソリューション）'], ['sites/concierge/index.html', 'Web（MBコンシェル）'], ['business-food.html', '飲食事業部'], ['group.html', `MBグループ（${GROUP_COS.filter((g) => g.id !== 'mediabrain').map((g) => g.short || g.name).join('・')}）`]].map(([h, b]) => `<a href="${h}" class="bz-link rv"><b>${b}</b><i>VIEW</i></a>`).join('')}</div></div></section>` : ''}
+<div class="grid3 cr-biz">${[['business-bp.html', 'オフィス機器・サプライ卸売（ビジネスパートナー）'], ['business-am.html', 'オフィスコンサルティング（法人直販）'], ['business-it.html', 'ICT（デジタルソリューション）'], ['sites/concierge/index.html', 'Web（MBコンシェル）'], ['business-food.html', '飲食事業部'], ['group.html', `MBグループ（${GROUP_COS.filter((g) => g.id !== 'mediabrain').map((g) => g.short || g.name).join('・')}）`]].map(([h, b]) => `<a href="${h}" class="bz-link rv"><b>${b}</b><i>VIEW</i></a>`).join('')}</div></div></section>` : ''}
 
 <section${c.fields ? ' class="soft"' : ''}><div class="wrap">${sh('Who We Want', '求める経験・人物像')}
 ${crCards(c.who)}

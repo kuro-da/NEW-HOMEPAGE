@@ -2291,3 +2291,13 @@ body.e nav .hs-list .hs-all a,body.e nav.open .hs-list .hs-all a{color:var(--red
 .tl-end{background:var(--ink);color:#fff;padding-block:clamp(56px,8vw,96px);text-align:center}
 .tl-end .tl-cta{justify-content:center}.tl-end .btn.line{color:#fff;border-color:#fff}
 @media (max-width:640px){.tl-flow li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-14px;transform:translateX(-50%)}}
+/* 事業案内の追加（bizplus） */
+.bzp-msg{padding-block:clamp(48px,7vw,80px)}
+.bzp-msg .bzp-lead{font-size:clamp(20px,2.8vw,30px);font-weight:900;line-height:1.6;margin-bottom:16px}
+.bzp-msg p{font-size:15px;line-height:2;max-width:860px}
+.dl-g{margin-top:28px}
+.dl-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:2px;background:var(--line)}
+.dl-items a{display:block;background:#fff;padding:18px 20px;transition:.2s}
+.dl-items b{display:block;font-size:16px;font-weight:900;margin-bottom:6px}
+.dl-items span{font-size:13px;line-height:1.8;color:#555}
+.dl-items a:hover{background:var(--pink)}.dl-items a:hover b{color:var(--red)}
