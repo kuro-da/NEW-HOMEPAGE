@@ -122,7 +122,7 @@ const footer = `</main><footer><div class="wrap">
 <nav class="dock" aria-label="お問い合わせ・採用"><a href="tel:${TEL}"><small>TEL</small>電話</a><a href="recruit.html"><small>RECRUIT</small>採用情報</a><a class="on" href="contact.html"><small>CONTACT</small>お問い合わせ</a></nav>
 <script src="app.js"></script><script src="assets/search.js" defer></script></body></html>`;
 
-const bigHero = (en, h, lead, img, q) => `<section class="svh svh-s"><div class="svh-bg"><img src="assets/${img.includes('/') ? img : 'stock/' + img}" alt="" aria-hidden="true"></div><div class="wrap svh-in"><p class="svh-en">${en}</p><h1 class="svh-h">${h}</h1><p class="svh-l">${lead}</p>${q ? `<div class="svh-q">${q.map(([hh, sm, t, n]) => `<a href="${hh}"><small>${sm}</small>${t}<i>${n}</i></a>`).join('')}</div>` : ''}</div></section>`;
+const bigHero = (en, h, lead, img, q) => `<section class="svh svh-s"><div class="svh-bg"><img fetchpriority="high" src="assets/${img.includes('/') ? img : 'stock/' + img}" alt="" aria-hidden="true"></div><div class="wrap svh-in"><p class="svh-en">${en}</p><h1 class="svh-h">${h}</h1><p class="svh-l">${lead}</p>${q ? `<div class="svh-q">${q.map(([hh, sm, t, n]) => `<a href="${hh}"><small>${sm}</small>${t}<i>${n}</i></a>`).join('')}</div>` : ''}</div></section>`;
 const heroImg = (img, en, ja, lead) => bigHero(en.toUpperCase(), ja, lead, img);
 const INDS = [['office', '一般オフィス', 'OFFICE', 'svc-office.jpg'], ['build', '建設・不動産', 'CONSTRUCTION', 'svc-build.jpg'], ['maker', '製造・物流', 'FACTORY', 'svc-maker.jpg'], ['retail', '小売・飲食', 'RETAIL', 'svc-retail.jpg'], ['care', '医療・介護・福祉', 'CARE', 'svc-care.jpg'], ['edu', '学校・教育', 'EDUCATION', 'svc-edu.jpg'], ['public', '自治体・公共', 'PUBLIC', 'svc-public2.jpg'], ['tourism', '宿泊・観光', 'TOURISM', 'svc-tourism.jpg'], ['agri', '農業・食品', 'AGRI & FOOD', 'svc-agri.jpg']];
 const phero = (en, ja, lead) => `<div class="phero" data-en="${en}"><div class="wrap">
@@ -142,6 +142,8 @@ const page = (file, title, desc, body, { noCta = false, splashOn = false, css = 
   if (!noindex) sitemap.push(file);
   if (body.includes('<!--STORY:')) STORY_PENDING.push(file);
   let html = head(`${title} | 株式会社メディアブレイン`, desc, css, cls, file, noindex) + (splashOn ? splash : '') + header(file) + body + (noCta ? '' : cta) + footer;
+  // フリー素材の写真は WebP 版があればそちらを使う（OGP の絶対URLはJPGのまま）
+  html = html.replace(/(?<!\.com\/)assets\/stock\/(svc-[a-z0-9-]+)\.jpg/g, (m, n) => existsSync(join(OUT, 'assets/stock', n + '.webp')) ? `assets/stock/${n}.webp` : m);
   // 採用のページはスマホ下部のボタンをエントリー優先に
   if (/^(recruit|entry)/.test(file)) html = html.replace('<a href="recruit.html"><small>RECRUIT</small>採用情報</a><a class="on" href="contact.html"><small>CONTACT</small>お問い合わせ</a>', `<a href="recruit.html#jobs"><small>JOBS</small>募集職種</a><a class="on" href="${RU('entry')}"><small>ENTRY</small>エントリー</a>`);
   // pages in a subfolder (e.g. blog/<slug>.html): prefix relative links with ../
@@ -562,7 +564,7 @@ const SOL_BAN = { sales: 'svc-sales2.jpg', people: 'svc-people.jpg', org: 'svc-o
 const indFor = (slug) => { const xs = industries.filter((d) => (d.picks || []).includes(slug)); return xs.length ? `<div class="cat-sol rv" style="margin-top:0"><b>この商品が役立つ業種</b>${xs.map((d) => `<a href="industry/${d.id}.html">${esc(d.ja)}</a>`).join('')}</div>` : ''; };
 // 導入実績（data/works.mjs）と業種の対応
 const WORK_IND = { fortis: ['retail'], 'iris-ryuo': ['care', 'retail'], 'tokyo-fukko': ['build', 'maker'], rehabilidou: ['care'], tsukada: ['retail'], yamamoto: ['care'], 'shirane-nas': ['maker'], 'shirane-bigpad': ['maker'], medicos: ['care', 'office'], sakakikai: ['care'], 'kiyosato-jam': ['agri', 'retail'] };
-const svcHero = () => { const vid = existsSync(join(OUT, 'assets/stock/svc-hero2.mp4')); const img = existsSync(join(OUT, 'assets/stock/svc-hero2.jpg')) ? 'assets/stock/svc-hero2.jpg' : A('office1f.jpg'); return `<section class="svh"><div class="svh-bg"><img src="${img}" alt="" aria-hidden="true">${vid ? `<video src="assets/stock/svc-hero2.mp4" poster="${img}" autoplay muted loop playsinline aria-hidden="true"></video>` : ''}</div>
+const svcHero = () => { const vid = existsSync(join(OUT, 'assets/stock/svc-hero2.mp4')); const img = existsSync(join(OUT, 'assets/stock/svc-hero2.jpg')) ? 'assets/stock/svc-hero2.jpg' : A('office1f.jpg'); return `<section class="svh"><div class="svh-bg"><img fetchpriority="high" src="${img}" alt="" aria-hidden="true">${vid ? `<video src="assets/stock/svc-hero2.mp4" poster="${img}" autoplay muted loop playsinline aria-hidden="true"></video>` : ''}</div>
 <div class="wrap svh-in"><p class="svh-en">SERVICE</p><h1 class="svh-h">課題から、<br>つくる。</h1>
 <p class="svh-l">私たちは「モノ」を売る会社ではありません。営業が育つ、固定費が減る、問い合わせが来る、人が辞めない。そんな「コト」を実現する会社です。商品は、そのための手段にすぎません。</p>
 <div class="svh-q"><a href="#find-issue"><small>BY ISSUE</small>課題から探す<i>${solutions.length}</i></a><a href="#find-product"><small>BY PRODUCT</small>商品・サービスから探す<i>${new Set(PCATS.flatMap((c) => c.items)).size}</i></a></div></div></section>`; };
