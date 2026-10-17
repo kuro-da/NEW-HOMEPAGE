@@ -48,3 +48,27 @@
 | jp-manager | https://www.pakutaso.com/20240819229post-51953.html（pk51953） | ぱくたそ（ぱくたそ利用規約、商用可） | ぱくたそ規約 |
 | jp-young | https://www.pakutaso.com/20230238044post-42614.html（pk42614） | ぱくたそ（ぱくたそ利用規約、商用可） | ぱくたそ規約 |
 | jp-handshake | https://www.pakutaso.com/20240551144post-51314.html（pk51314） | ぱくたそ（ぱくたそ利用規約、商用可） | ぱくたそ規約 |
+
+## blog-* (ブログのサムネ。Pexels・取得日 2026-10-17・幅1600px版)
+
+| ファイル | 出典URL |
+|---|---|
+| blog-print-cost-check.jpg | https://www.pexels.com/photo/person-using-a-photocopier-9301887/ |
+| blog-office-trouble-prepare.jpg | https://www.pexels.com/photo/technician-repairing-electronic-device-at-workshop-38264265/ |
+| blog-security-basics.jpg | https://www.pexels.com/photo/grayscale-photography-of-combination-lock-411227/ |
+| blog-data-backup-basics.jpg | https://www.pexels.com/photo/modern-office-desk-with-laptop-and-external-drives-28729682/ |
+| blog-succession-prepare.jpg | https://www.pexels.com/photo/senior-businessman-looking-at-documents-6285117/ |
+| blog-why-employees-leave.jpg | https://www.pexels.com/photo/black-and-gray-office-chair-beside-the-table-5483245/ |
+| blog-exhibition-to-deals.jpg | https://www.pexels.com/photo/modern-trade-show-exhibition-with-busy-attendees-35138560/ |
+| blog-manager-habits.jpg | https://www.pexels.com/photo/people-on-meeting-at-work-4872018/ |
+| blog-sns-review-basics.jpg | https://www.pexels.com/photo/delighted-woman-with-cup-of-beverage-browsing-smartphone-in-cafe-3783527/ |
+| blog-school-ict-steps.jpg | https://www.pexels.com/photo/a-female-professor-teaching-her-students-5306431/ |
+| blog-data-forecast-start.jpg | https://www.pexels.com/photo/person-using-black-laptop-on-table-7948012/ |
+| blog-ai-voice-analysis.jpg | https://www.pexels.com/photo/a-person-filling-up-a-form-on-a-clipboard-6169648/ |
+| blog-ai-guide-care.jpg | https://www.pexels.com/photo/caregiver-helping-elderly-people-in-nursing-home-18459198/ |
+| blog-ai-guide-maker.jpg | https://www.pexels.com/photo/close-up-shot-of-a-person-doing-a-checklist-12234106/ |
+| blog-ai-office-search.jpg | https://www.pexels.com/photo/organized-blue-office-binders-on-shelf-34293528/ |
+| blog-women-voice-listen.jpg | https://www.pexels.com/photo/two-women-having-a-conversation-7433930/ |
+| blog-women-facility-check.jpg | https://www.pexels.com/photo/office-with-counter-and-chairs-near-open-kitchen-and-shelves-6899398/ |
+| blog-women-manager-role.jpg | https://www.pexels.com/photo/two-female-employees-sitting-down-facing-each-other-during-work-meeting-in-relaxing-office-environment-18955789/ |
+| blog-women-career-delegate.jpg | https://www.pexels.com/photo/woman-presenting-in-a-meeting-8171214/ |
