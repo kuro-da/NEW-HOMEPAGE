@@ -17,3 +17,6 @@
 | svc-dx.jpg | https://www.pexels.com/photo/industrial-worker-using-tablet-in-factory-32845692/ |
 | svc-security.jpg | https://www.pexels.com/photo/server-racks-on-data-center-5480781/ |
 | svc-hero.mp4 | https://www.pexels.com/video/time-lapse-video-of-the-busy-famous-shibuya-crossing-4200101/ (元: original/svc-hero-src.mp4。無音・1024px・約20秒に圧縮) |
+| svc-public2.jpg | https://www.pexels.com/photo/colleagues-gathered-around-front-desk-8465063/ (Pexels License。受付カウンター。元: original/svc-public2.jpg) |
+| svc-sales2.jpg | https://www.pexels.com/photo/a-group-of-people-having-a-meeting-in-the-office-7845319/ (Pexels License。元: original/svc-sales2.jpg) |
+| svc-hero2.mp4 / svc-hero2.jpg | https://mixkit.co/free-stock-video/mount-fuji-and-houses-landscape-28665/ (Mixkit License 商用可・クレジット不要 https://mixkit.co/license/ 。元: original/svc-hero2-src.mp4 720p。無音・1280px・約6秒。jpgはポスター用フレーム) |

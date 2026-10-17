@@ -115,7 +115,7 @@ export const industries = [
     ]
   },
   {
-    id: 'public', ja: '自治体・公共', en: 'PUBLIC', img: 'svc-public.jpg',
+    id: 'public', ja: '自治体・公共', en: 'PUBLIC', img: 'svc-public2.jpg',
     catch: '窓口も庁内も、わかりやすく安心に',
     lead: '自治体や公共施設では、来庁される方への案内、庁内の事務、情報の管理など、幅広い業務があります。住民の方にわかりやすく、職員の方が使いやすい環境を、地域の窓口として一緒に考えます。',
     scenes: [

@@ -2190,3 +2190,5 @@ body:has(.mbar) footer{padding-bottom:72px}
 .pguide li b{display:block;font-size:15px;line-height:1.5}
 .pguide li b::before{content:counter(pg,decimal-leading-zero) " ";font-family:var(--en);color:var(--red)}
 .pguide li span{display:block;font-size:13px;line-height:1.8;color:#555;margin-top:6px}
+.svh-s{min-height:min(70vh,620px)}.svh-s .svh-h{font-size:clamp(44px,7vw,96px)}
+@media (max-width:640px){.svh-s{min-height:auto}.svh-s .svh-in{padding-block:72px 32px}.svh-s .svh-l{font-size:13px;line-height:1.85}}
