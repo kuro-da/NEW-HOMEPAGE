@@ -66,6 +66,7 @@ export const services = [
   { slug: 'ai-roleplay', name: '商談ロールプレイAI', desc: '商談の練習相手を、いつでも。', href: 'ai-dev/roleplay.html' },
   { slug: 'ai-email', name: 'メール返信AI', desc: 'メールの返信を、早く、ていねいに。', href: 'ai-dev/email.html' },
   { slug: 'ai-onboarding', name: '新人オンボーディングAI', desc: '入社直後の「聞きにくい」を、なくす。', href: 'ai-dev/onboarding.html' },
+  { slug: 'svc-medicos-fitness', name: '出張訪問体力測定（メディコス）', desc: 'グループ会社メディコスが職場にうかがい、従業員の体力測定を行う法人向けの福利厚生メニューです。', href: 'https://mb-medicos.com/houjin/' },
   { slug: 'svc-kintone', name: 'kintone 導入支援', desc: '紙やExcelで回している業務を、kintone で仕組みにする導入支援です。', href: 'sites/kintone/index.html' },
   { slug: 'svc-communia', name: 'COMMUNIA（人財育成）', desc: '社員の成長を支える、人財育成のプロジェクトです。', href: 'sites/pcs/index.html' },
   { slug: 'svc-consulting', name: '代表によるコンサルティング', desc: '代表・黒田が、経営の立て直しと人を大切にする職場づくりを直接ご支援します。', href: 'consulting.html' },
