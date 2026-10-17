@@ -549,6 +549,7 @@ const kotos = [
 const INDS = [['office', '一般オフィス', 'OFFICE', 'svc-office.jpg'], ['build', '建設・不動産', 'CONSTRUCTION', 'svc-build.jpg'], ['maker', '製造・物流', 'FACTORY', 'svc-maker.jpg'], ['retail', '小売・飲食', 'RETAIL', 'svc-retail.jpg'], ['care', '医療・介護・福祉', 'CARE', 'svc-care.jpg'], ['edu', '学校・教育', 'EDUCATION', 'svc-edu.jpg'], ['public', '自治体・公共', 'PUBLIC', 'svc-public.jpg']];
 const { industries = [] } = existsSync(join(OUT, 'data/industries.mjs')) ? await import('./data/industries.mjs') : {};
 const indHref = (id) => industries.some((d) => d.id === id) ? `industry/${id}.html` : `solutions.html#ind-${id}`;
+const faqSec = (faq, cls = '') => faq?.length ? `<section${cls}><div class="wrap">${sh('FAQ', 'よくあるご質問')}<div class="faq">${faq.map(([q, an]) => `<details class="rv"><summary>${esc(q)}</summary><p>${esc(an)}</p></details>`).join('')}</div><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, an]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: an } })) })}</script></div></section>` : '';
 const SVF_IMG = (f, alt) => existsSync(join(OUT, 'assets/stock', f)) ? `<img src="assets/stock/${f}" alt="${alt}" loading="lazy">` : '';
 const svfItem = (s) => { const p = products.find((x) => x.slug === s); if (p) return [`products/${s}.html`, p.name]; const l = lineup.find((x) => x.slug === s); if (l) return [`products/${s}.html`, l.name]; const v = svcList.find((x) => x.slug === s); return v ? [v.href, v.name] : null; };
 const svcHero = () => { const vid = existsSync(join(OUT, 'assets/stock/svc-hero.mp4')); const img = existsSync(join(OUT, 'assets/stock/svc-hero.jpg')) ? 'assets/stock/svc-hero.jpg' : A('office1f.jpg'); return `<section class="svh"><div class="svh-bg"><img src="${img}" alt="" aria-hidden="true">${vid ? `<video src="assets/stock/svc-hero.mp4" poster="${img}" autoplay muted loop playsinline aria-hidden="true"></video>` : ''}</div>
@@ -694,6 +695,7 @@ ${p.links ? `<div class="pd-lk rv">${p.links.map(([u, t]) => `<a href="${u}" tar
 ${rel.length ? `<section><div class="wrap">${sh('Case Study', '関連する導入実績', 'works.html')}<div class="grid3">${rel.map(wcard).join('')}</div></div></section>` : ''}
 ${solSec(solsFor(p.slug))}
 ${siteSec(sitesForPcat((PCATS.find((c) => c.items.includes(p.slug)) || {}).id), 'あわせて見たい専門サイト', ' soft')}
+${faqSec(p.faq)}
 <section class="soft"><div class="wrap">${sh('Related', '関連するサービス・商品', 'service.html')}
 <div class="grid4"><a href="${kl[0]}" class="bz-link rv"><b>${kl[1]}</b><span>${kl[2]}</span><i>VIEW</i></a>${p.related.map((s) => PDN[s]).filter(Boolean).map((r) => `<a href="products/${r.slug}.html" class="bz-link rv"><b>${esc(r.name)}</b><span>${r.catch}</span><i>VIEW</i></a>`).join('')}</div></div></section>
 ${nw.length ? `<section><div class="wrap">${sh('News', '関連するお知らせ', 'news.html')}<div class="ncards">${nw.map(ncard).join('')}</div></div></section>` : ''}
@@ -1457,7 +1459,8 @@ ${SMODE[s.slug] ? smBand(s) : ''}${s.story ? st2Html(s) : ''}<section class="kz"
 <div class="rv"><h4>解決の進め方</h4><ol class="flow">${s.steps.map(([b, p], j) => `<li><b>${String(j + 1).padStart(2, '0')}</b><span>${esc(b)}<small style="display:block;font-weight:400;margin-top:4px">${esc(p)}</small></span></li>`).join('')}</ol></div>
 <div class="kz-f rv"><div class="first"><small>最初の一歩</small><b>${esc(s.first)}</b></div><a class="btn" href="contact.html?kind=${s.kind}&amp;topic=${s.topic}">この課題を相談する →</a></div>
 </div></div></section>
-${s.faq?.length ? `<section id="faq"><div class="wrap">${sh('FAQ', 'よくあるご質問')}<div class="faq">${s.faq.map(([q, an]) => `<details class="rv"><summary>${esc(q)}</summary><p>${esc(an)}</p></details>`).join('')}</div><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faq.map(([q, an]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: an } })) })}</script></div></section>` : ''}
+${faqSec(s.faq, ' id="faq"')}
+${(() => { const bl = posts.filter((p) => p.body.includes(`solutions/${s.slug}.html`)); return bl.length ? `<section><div class="wrap">${sh('Column', 'この課題に関するお役立ち情報', 'blog.html')}<div class="ncards">${bl.map(bcard).join('')}</div></div></section>` : ''; })()}
 <section class="soft" id="means"><div class="wrap">${sh('Means', '解決に使える商品・サービス', 'products.html')}
 <div class="grid4">${meansTag.map(([m, it]) => itemLink(it, kindTag(m, it[0]))).join('')}</div></div></section>
 ${siteSec(sts)}
@@ -2252,6 +2255,7 @@ ${d.trend ? `<div class="kz-tr rv" style="margin-top:48px"><small>TREND ／ い�
 <section id="ind-picks"><div class="wrap">${sh('Products', 'おすすめの商品・サービス', 'products.html')}
 <div class="grid4">${picks.map(([s, it]) => itemLink(it, kindTag(s, it[0]))).join('')}</div>
 <div class="svf-more rv"><a class="btn" href="contact.html?kind=consult&amp;topic=${esc(d.topic || 'other')}">${esc(d.ja)}のお困りごとを相談する →</a><a class="btn line" href="service.html#find">ほかの探し方を見る →</a></div></div></section>
+${faqSec(d.faq)}
 <section class="soft"><div class="wrap">${sh('Other industries', 'ほかの業種')}
 <div class="svf-ig">${others.map((x) => `<a class="rv" href="industry/${x.id}.html">${SVF_IMG(x.img, '')}<span><small>${esc(x.en)}</small><b>${esc(x.ja)}</b></span></a>`).join('')}</div></div></section>`);
   }
