@@ -2165,3 +2165,11 @@ body.e nav .hs-list .hs-all a,body.e nav.open .hs-list .hs-all a{color:var(--red
 .svq-l{max-height:520px;overflow:auto;background:#fff;padding:0 16px}
 .svq-l li[hidden]{display:none}
 @media (max-width:640px){.svq-r{grid-template-columns:1fr;gap:6px}.svq-r>span{padding-top:0}}
+.ix3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-bottom:40px;background:var(--line)}
+.ix3 a{position:relative;display:block;background:#fff;padding:28px 80px 28px 24px;transition:.3s}
+.ix3 small{display:block;font-family:var(--en);font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--red)}
+.ix3 b{display:block;font-size:clamp(18px,2vw,24px);font-weight:900;margin:6px 0 4px}
+.ix3 span{font-size:13px;color:#666}
+.ix3 i{position:absolute;right:24px;top:50%;transform:translateY(-50%);font-style:normal;font-family:var(--en);font-weight:500;font-size:clamp(32px,4vw,48px);color:var(--red);letter-spacing:-.04em}
+.ix3 a:hover{background:var(--red);color:#fff}.ix3 a:hover small,.ix3 a:hover span,.ix3 a:hover i{color:#fff}
+@media (max-width:760px){.ix3{grid-template-columns:1fr}}
