@@ -2370,6 +2370,19 @@ ${AI_GROUP.map(([g, ja, en]) => { const ms = all.filter((m) => m.group === g); r
 <p class="rv" style="margin-top:40px"><a class="btn" href="ai-dev.html#ai-check">合うAIをチェックする →</a> <a class="btn line" href="contact.html?kind=consult&amp;topic=ai">AI活用を相談する →</a></p></div></section>`);
 }
 
+// ---------- ai-dev/faq.html（AIのよくあるご質問をまとめて。全サービスのFAQ） ----------
+{
+  const all = [...AI_DETAIL0.map((d) => ({ ...d, group: AI_GOF[d.slug] })), ...AI_MORE];
+  if (all.length) {
+    const { aidev: base } = await import('./data/aidev.mjs');
+    page('ai-dev/faq.html', 'AI活用のよくあるご質問｜AIアプリ開発', esc(`AIの導入・費用・情報の扱い・進め方など、AI活用のよくあるご質問を${all.reduce((n, d) => n + (d.faq || []).length, base.faq.length)}問まとめました。`), bigHero('AI FAQ', 'AI活用の<br>よくあるご質問', esc('はじめての方からよくいただくご質問と、サービスごとのご質問をまとめました。'), 'svc-office.jpg') + `
+<section style="padding-block:28px 0"><div class="wrap"><div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / <a href="ai-dev.html">AIアプリ開発</a> / よくあるご質問</div></div></section>
+${faqSec(base.faq, ' id="faq-base"').replace('よくあるご質問</small>', 'はじめての方から</small>')}
+${AI_GROUP.map(([g, ja, en]) => { const ms = all.filter((m) => m.group === g && (m.faq || []).length); return ms.length ? `<section class="soft"><div class="wrap">${sh(en, ja)}${ms.map((m) => `<h3 class="ag-h rv" style="margin-top:28px"><small>${esc(m.en)}</small><a href="ai-dev/${m.slug}.html">${esc(m.h)}</a></h3><div class="faq">${m.faq.map(([q, a]) => `<details class="rv"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>`).join('')}</div></section>` : ''; }).join('')}
+<section><div class="wrap"><div class="post-cta" style="max-width:none"><p>ここにないご質問も、お気軽にどうぞ。今の業務をうかがったうえでお答えします。</p><a class="btn" href="contact.html?kind=consult&amp;topic=ai">AI活用を相談する →</a></div></div></section>`);
+  }
+}
+
 // ---------- ai-dev.html（AIアプリ開発。データは data/aidev.mjs。2026-10-17） ----------
 {
   const { aidev: d } = await import('./data/aidev.mjs');
@@ -2393,7 +2406,7 @@ ${d.plans?.length ? `<section id="ai-plan"><div class="wrap">${sh('Plans', 'ご�
 ${ss.length ? `<section class="soft"><div class="wrap">${sh('Solutions', 'AIで取り組める課題', 'solutions.html')}<div class="grid3">${ss.map(solLink).join('')}</div></div></section>` : ''}
 ${(() => { const bl = posts.filter((p) => p.body.includes('ai-dev.html')); return bl.length ? `<section><div class="wrap">${sh('Column', 'AI活用のお役立ち情報', 'blog.html')}<div class="ncards">${bl.map(bcard).join('')}</div></div></section>` : ''; })()}
 ${faqSec(d.faq)}
-<section><div class="wrap"><div class="post-cta" style="max-width:none"><p>「この仕事、AIでどうにかならない？」という段階でも大丈夫です。今の業務をうかがって、使えそうなところから一緒に考えます。</p><a class="btn" href="contact.html?kind=consult&amp;topic=ai&amp;ref=${encodeURIComponent('AIアプリ開発・AI活用の相談')}">AI活用を相談する →</a> <a class="btn line" href="ai-dev/map.html">AIサービス早見表 →</a> ${existsSync(join(OUT, 'data/aiglossary.mjs')) ? `<a class="btn line" href="ai-dev/glossary.html">AI用語集を見る →</a> ` : ''}<a class="btn line" href="contact.html?kind=docs&amp;topic=ai&amp;ref=${encodeURIComponent('AIアプリ開発の資料')}">資料を請求する →</a></div></div></section>`);
+<section><div class="wrap"><div class="post-cta" style="max-width:none"><p>「この仕事、AIでどうにかならない？」という段階でも大丈夫です。今の業務をうかがって、使えそうなところから一緒に考えます。</p><a class="btn" href="contact.html?kind=consult&amp;topic=ai&amp;ref=${encodeURIComponent('AIアプリ開発・AI活用の相談')}">AI活用を相談する →</a> <a class="btn line" href="ai-dev/map.html">AIサービス早見表 →</a> <a class="btn line" href="ai-dev/faq.html">よくあるご質問 →</a> ${existsSync(join(OUT, 'data/aiglossary.mjs')) ? `<a class="btn line" href="ai-dev/glossary.html">AI用語集を見る →</a> ` : ''}<a class="btn line" href="contact.html?kind=docs&amp;topic=ai&amp;ref=${encodeURIComponent('AIアプリ開発の資料')}">資料を請求する →</a></div></div></section>`);
 }
 
 // ---------- sitemap.xml (every indexable page; lab.html and thanks.html are excluded) ----------
