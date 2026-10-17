@@ -2267,6 +2267,7 @@ ${d.trend ? `<div class="kz-tr rv" style="margin-top:48px"><small>TREND ／ い�
 <div class="grid4">${picks.map(([s, it]) => itemLink(it, kindTag(s, it[0]))).join('')}</div>
 <div class="svf-more rv"><a class="btn" href="contact.html?kind=consult&amp;topic=${esc(d.topic || 'other')}">${esc(d.ja)}のお困りごとを相談する →</a><a class="btn line" href="service.html#find">ほかの探し方を見る →</a></div></div></section>
 ${(() => { const ws = cases.filter((c) => (WORK_IND[c.slug] || []).includes(d.id)); return ws.length ? `<section class="soft"><div class="wrap">${sh('Case Study', 'この業種の導入実績', 'works.html')}<div class="grid3">${ws.map(wcard).join('')}</div></div></section>` : ''; })()}
+${(() => { const bl = posts.filter((p) => p.body.includes(`industry/${d.id}.html`)); return bl.length ? `<section><div class="wrap">${sh('Column', 'この業種のお役立ち情報', 'blog.html')}<div class="ncards">${bl.map(bcard).join('')}</div></div></section>` : ''; })()}
 ${faqSec(d.faq)}
 <section class="soft"><div class="wrap">${sh('Other industries', 'ほかの業種')}
 <div class="svf-ig">${others.map((x) => `<a class="rv" href="industry/${x.id}.html">${SVF_IMG(x.img, '')}<span><small>${esc(x.en)}</small><b>${esc(x.ja)}</b></span></a>`).join('')}</div></div></section>`);
