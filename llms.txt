@@ -87,6 +87,12 @@
 - [宿泊・観光向けAIパッケージ](https://www.media-b.com/ai-dev/pkg-tourism.html): おもてなしの時間を、案内の手間から取り戻す。
 - [学校・教育向けAIパッケージ](https://www.media-b.com/ai-dev/pkg-school.html): 子どもと向き合う時間のために、文書の手間を軽く。
 - [製造・物流向けAIパッケージ](https://www.media-b.com/ai-dev/pkg-maker.html): 現場の確認と記録を、続けやすい形に。
+- [一般オフィス向けAIパッケージ](https://www.media-b.com/ai-dev/pkg-office.html): 「あの資料どこ？」を、社内で探しやすく。
+- [自治体・公共向けAIパッケージ](https://www.media-b.com/ai-dev/pkg-public.html): 住民への案内を、わかりやすく、公平に。
+- [農業・食品向けAIパッケージ](https://www.media-b.com/ai-dev/pkg-agri.html): 育てる時間を守りながら、伝える・届ける手間を軽く。
+- [商談ロールプレイAI](https://www.media-b.com/ai-dev/roleplay.html): 商談の練習相手を、いつでも。
+- [メール返信AI](https://www.media-b.com/ai-dev/email.html): メールの返信を、早く、ていねいに。
+- [新人オンボーディングAI](https://www.media-b.com/ai-dev/onboarding.html): 入社直後の「聞きにくい」を、なくす。
 
 ## 業種から探す（自動生成）
 - [一般オフィス](https://www.media-b.com/industry/office.html): 毎日使うオフィス環境を、ひとつの窓口で
