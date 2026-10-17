@@ -29,8 +29,7 @@ const ofStrip = (list, cls = '') => `<div class="ofs rv${cls ? ' ' + cls : ''}">
 
 const NAV = [
   ['e1000.html', 'ENTRE 1000', []],
-  ['vision.html', 'ビジョン', [['vision.html#philosophy', '経営理念'], ['vision.html#kokoroe', 'メディアブレインの心得'], ['vision.html#brand', 'ブランドビジョン'], ['company.html', '会社概要'], ['jindo.html', '人道（代表のブログ）']]],
-  ['business.html', '事業案内', [['business-bp.html', 'ビジネスパートナー（OA卸）'], ['business-am.html', 'オフィスコンサルティング（法人直販）'], ['business-it.html', 'デジタルソリューション（ICT）'], ['business-food.html', '飲食事業部'], ['partner.html', 'ご販売店様へ（お取引のご案内）']]],
+  ['vision.html', 'ビジョン', [['vision.html#philosophy', '経営理念'], ['vision.html#kokoroe', 'メディアブレインの心得'], ['vision.html#brand', 'ブランドビジョン'], ['company.html', '会社概要'], ['jindo.html', '人道（代表のブログ）'], ['partner.html', 'ご販売店様へ']]],
   ['group.html', 'MBグループ', [['group.html#mediabrain', 'メディアブレイン'], ['group.html#sanshido', '山紫堂'], ['group.html#medicos', 'メディコス'], ['group.html#okuda', '奥田商会'], ['group.html#oakfield', 'オークフィールド'], ['group.html#taskraiz', 'タスクライズ'], ['group.html#agriyell', 'メディアブレインアグリエール'], ['group.html#senyo', 'センヨフーズ'], ['group.html#academy', 'メディアブレインユナイテッドアカデミー']]],
   ['service.html', 'サービス', [['#h', '探す'], ['service.html', 'サービス一覧'], ['solutions.html', '課題から探す'], ['products.html', '商品・サービスから探す'], ['solutions.html#industry', '業種から探す'], ['selfcheck.html', 'かんたんセルフチェック'], ['#h', 'GROWTH 360'], ['growth360.html', 'GROWTH 360 シリーズ'], ['sites/growth/index.html', 'GROWTH PLUS+'], ['sites/growth-lab/index.html', 'GROWTH LAB'], ['products/gift-printer.html', 'GROWTH PRINTER（Gプリ）'], ['newsletter-service.html', 'GROWTH MEDIA（社内報）'], ['#h', 'AI・DX'], ['ai-dev.html', 'AIアプリ開発'], ['ai-teleapo.html', 'AIテレアポ'], ['sites/kintone/index.html', 'kintone 導入支援'], ['service.html#k-ict', 'ICT・セキュリティ'], ['#h', 'Web・ブランディング'], ['web.html', '売れるHP'], ['sites/concierge/index.html', 'MBコンシェル（HP・Web制作）'], ['branding.html', 'ブランディング'], ['#h', '人と組織'], ['sites/pcs/index.html', 'COMMUNIA（人財育成）'], ['consulting.html', '代表によるコンサルティング'], ['service.html#k-people', 'カスハラ対策'], ['#h', 'オフィス・環境'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-energy', '節電・アイグリーズ'], ['service.html#k-place', '場づくり']]],
   ['works.html', '導入実績', []],
@@ -119,8 +118,7 @@ const footer = `</main><footer><div class="wrap">
 <div class="cols"><div><a href="index.html" class="logo"><img src="${A('logo.png')}" alt="mediaBRAIN"></a>
 <p>株式会社メディアブレイン<br>〒400-0046 山梨県甲府市下石田2-14-8<br>TEL ${TEL}</p>
 <div class="sns">${[['Facebook', 'f'], ['X', 'X'], ['Instagram', 'ig'], ['YouTube', 'yt']].map(([n, s]) => `<a href="${SNS[n]}" target="_blank" rel="noopener" aria-label="${n}">${s}</a>`).join('')}</div></div>
-<div><h4>ABOUT</h4><ul><li><a href="e1000.html">アントレプレナーシップ1000</a></li><li><a href="vision.html">ビジョン</a></li><li><a href="jindo.html">人道（代表のブログ）</a></li><li><a href="company.html">会社概要</a></li><li><a href="recruit.html">採用情報</a></li></ul></div>
-<div><h4>BUSINESS</h4><ul><li><a href="business-bp.html">ビジネスパートナー</a></li><li><a href="business-am.html">オフィスコンサルティング</a></li><li><a href="business-it.html">デジタルソリューション</a></li><li><a href="business-food.html">飲食事業部</a></li><li><a href="partner.html">ご販売店様へ</a></li></ul></div>
+<div><h4>ABOUT</h4><ul><li><a href="e1000.html">アントレプレナーシップ1000</a></li><li><a href="vision.html">ビジョン</a></li><li><a href="jindo.html">人道（代表のブログ）</a></li><li><a href="company.html">会社概要</a></li><li><a href="group.html">MBグループ</a></li><li><a href="recruit.html">採用情報</a></li><li><a href="partner.html">ご販売店様へ（お取引のご案内）</a></li></ul></div>
 <div><h4>SERVICE</h4><ul><li><a href="service.html">サービス一覧</a></li><li><a href="solutions.html">課題から探す</a></li><li><a href="products.html">取り扱い商品・サービス</a></li><li><a href="branding.html">ブランディング（インナー・アウター）</a></li><li><a href="newsletter-service.html">社内報制作</a></li><li><a href="inner-branding.html">インナーブランディング</a></li><li><a href="consulting.html">代表によるコンサルティング</a></li><li><a href="web.html">売れるHP（ホームページ制作）</a></li><li><a href="works.html">導入実績</a></li></ul></div>
 <div><h4>INFORMATION</h4><ul><li><a href="news.html">お知らせ</a></li><li><a href="story/index.html">MB STORY（社内報）</a></li><li><a href="starlight/index.html">MB STARLIGHT（読みもの）</a></li><li><a href="blog.html">ブログ</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="${PRIVACY}">個人情報の取扱いについて</a></li></ul></div></div>
 <div class="copy"><span>© Media Brain Inc. All rights reserved.</span><span>幸福の好循環スパイラル</span></div></div></footer>
@@ -223,7 +221,7 @@ const nrel = (p) => {
   if (/GROW|飲食|marimo|キッチンカー/i.test(t)) r.push(['sites/growth-lab/index.html', 'Growth Lab（お店のデジタル支援）'], ['business-food.html', '飲食事業部']);
   if (/社内報|MB STORY/.test(t)) r.push([NEWSLETTER, 'デジタル社内報 MB STORY']);
   if (/書籍|著書|講演|講話/.test(t)) r.push(['e1000.html', 'アントレプレナーシップ1000']);
-  if (/休業|休暇|遅延|ご注文/.test(t)) r.push(['business-bp.html', 'ビジネスパートナー（OA卸）']);
+  if (/休業|休暇|遅延|ご注文/.test(t)) r.push(['partner.html', 'ご販売店様へ']);
   if (/BIGPAD|ビッグパッド|Solution|セミナー|ブランディング|アイススラリー/i.test(t)) r.push(['service.html', '取扱商品・サービス']);
   if (/ユースエール|健康優良|大切にしたい会社|採用/.test(t)) r.push(['recruit.html', '採用情報']);
   const u = [...new Map(r.map((x) => [x[0], x])).values()].slice(0, 3);
@@ -371,7 +369,7 @@ page('vision.html', 'ビジョン｜経営理念・心得・ブランドビジ�
 // ---------- MBグループのデータ（business.html・group.html・partner.html・company.html・NAV で共用） ----------
 // 法人9社。more は各社の公開サイトの事業内容を短くまとめたもの（出典: sanshido.net / mb-medicos.com / taskraiz.net / tokoton871.jp / erfolg-yamanashi.com、2026-10-14 閲覧）。数字・所在地・設立年は書かない
 const GROUP_COS = [
-  { id: 'mediabrain', name: '株式会社メディアブレイン', short: 'メディアブレイン', en: 'mediaBRAIN', href: 'business.html', link: '事業案内を見る', desc: 'OA機器卸・直販・ICT・Web・飲食', more: 'オフィス機器・サプライ卸売（ビジネスパートナー）、オフィスコンサルティング（法人直販）、デジタルソリューション（ICT）、飲食事業部。モノを売る会社ではなく、お客様のコトを起こす会社として。', img: [OF(9, 800), '電話とパソコンで対応する社員'] },
+  { id: 'mediabrain', name: '株式会社メディアブレイン', short: 'メディアブレイン', en: 'mediaBRAIN', href: 'service.html', link: 'サービスを見る', desc: 'OA機器卸・直販・ICT・Web・飲食', more: 'オフィス機器・サプライ卸売（ビジネスパートナー）、オフィスコンサルティング（法人直販）、デジタルソリューション（ICT）、飲食事業部。モノを売る会社ではなく、お客様のコトを起こす会社として。', img: [OF(9, 800), '電話とパソコンで対応する社員'] },
   { id: 'sanshido', name: '株式会社山紫堂', short: '山紫堂', en: 'SANSHIDO', href: 'https://sanshido.net/', desc: '小中学校の教材などで教育を支える', more: '進路対策テキスト、修学旅行向けの教材、夏休み用のワークなど、学校で使う教材を扱っています。' },
   { id: 'medicos', name: '株式会社メディコス', short: 'メディコス', en: 'mediCos', href: 'https://mb-medicos.com/', desc: 'スポーツ施設・健康増進施設の運営', more: '忍者ナイン、ダンススクール、サッカークラブ・スクール、レンタルスタジオなどを通じて、家族みんなの健康づくりと学びを支えています。', img: [A('c-medicos.jpg'), 'メディコスの施設の外観'] },
   { id: 'okuda', name: '株式会社奥田商会', short: '奥田商会', en: 'OKUDA SHOKAI', href: 'http://www.okuda-shokai.co.jp/', desc: '家電・パソコン・サプライ・オフィス用品などの総合商社' },
@@ -805,15 +803,19 @@ ${c.guide?.length ? `<div class="pguide rv"><h3><small>HOW TO CHOOSE</small>選�
 <script type="application/ld+json">${PL_BC()}</script>`);
 }
 
-// ご販売店様向けの窓口ページ。事業の説明は business-bp.html にまとめ、ここはお取引の流れと窓口の案内に絞る。
+// ご販売店様向けのページ。卸売の中身（取扱品・強み・取引先）も business-bp.html からここへ集め、販売店様はこの1ページで完結させる。
+const BP = bizPages.find((b) => b.id === 'bp');
 page('partner.html', 'ご販売店様へ｜お取引のご案内', '全国のOAディーラー様・販売店様向け。メディアブレイン ビジネスパートナーグループとのお取引の流れと窓口のご案内。', heroImg('./biz-bp-1200.jpg', 'Business Partner', 'ご販売店様へ', '全国のOAディーラー様・販売店様との、お取引のご案内です。オフィス機器・消耗品に加えて、メディアブレインのあらゆるサービスをお取り扱いいただけます。') + `
 <section class="bzp-msg"><div class="wrap rv"><p class="bzp-lead">${esc(bizPlus.bp.msg[0])}</p><p>${esc(bizPlus.bp.msg[1])}</p><div class="tl-cta"><a class="btn" href="#lineup">展開いただけるサービスを見る →</a><a class="btn line" href="contact.html?kind=partner&amp;topic=office">お取り扱いを相談する →</a></div></div></section>
+<section class="soft"><div class="wrap">${sh('What we do', '卸売でお取り扱いできる商品')}<p class="bz-p rv" style="max-width:860px">${BP.lead[1]}</p><div class="bz-offers">${BP.offers.map(([h, p]) => `<div class="bz-of rv"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></div></section>
+<section><div class="wrap">${sh('Strength', '私たちの強み')}<div class="bz-st">${BP.strengths.map(([h, p], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></div></section>
+${BP.extra.replace(/<h3 class="bz-h">法人営業窓口[\s\S]*?<\/p>/, '')}
 ${dealerSec()}
 <section class="soft"><div class="wrap">${sh('Value', '販売店様にとってのメリット')}<div class="ind-sc">${bizPlus.bp.merits.map(([h, p], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div></div></section>
 <section><div class="wrap split"><div class="im rv"><img src="${BZ('bp-team.jpg')}" alt="ビジネスパートナーグループのメンバー" loading="lazy" style="aspect-ratio:1"></div><div class="rv">${sh('Flow', 'お取引の流れ')}
 <p class="bz-p">お客様ごとに専属のチームを組み、ご依頼ごとに専属のスタッフが営業と連携して、納品完了までサポートします。</p>
 <ol class="flow">${['お見積りのご依頼', '在庫の確認', '商品の確保', '発送日の確定', '納品日のご連絡・納品'].map((t, i) => `<li><b>${String(i + 1).padStart(2, '0')}</b>${t}</li>`).join('')}</ol>
-<div class="gp-cta" style="margin-top:28px"><a class="btn" href="contact.html?kind=partner&amp;topic=office">お取引・お見積りを相談する →</a><a class="btn line" href="business-bp.html">事業の詳細を見る</a></div></div></div></section>
+<div class="gp-cta" style="margin-top:28px"><a class="btn" href="contact.html?kind=partner&amp;topic=office">お取引・お見積りを相談する →</a></div></div></div></section>
 <section class="soft"><div class="wrap">${sh('Contact', 'ビジネスパートナーグループ 法人営業窓口')}
 <dl class="co rv"><dt>山梨本社</dt><dd>〒400-0046 山梨県甲府市下石田2-14-8</dd><dt>TEL / FAX</dt><dd>TEL <a href="tel:${TEL}">${TEL}</a>／FAX 055-268-2961</dd><dt>物流センター</dt><dd>山梨県南アルプス市</dd><dt>受付時間</dt><dd>月～金 9:30～18:00（土日祝日・年末年始・夏期休暇を除く）</dd></dl></div></section>
 ${(() => { const nw = newsList.filter((p) => /休業|休暇|遅延/.test(p.title)).slice(0, 4); return nw.length ? `<section><div class="wrap">${sh('Notice', '休業・納期のお知らせ', 'news.html')}<div class="ncards">${nw.map(ncard).join('')}</div></div></section>` : ''; })()}
@@ -916,7 +918,7 @@ page('company.html', '会社概要', '山梨県甲府市下石田に本社を置
 <dt>グループ会社</dt><dd>${GROUP_COS.filter((c) => c.id !== 'mediabrain').map((c) => c.name).join('、')}（<a href="group.html">MBグループ</a>）</dd></dl>
 <div class="grid3" style="margin-top:56px"><div class="im rv"><img src="${A('office1f.jpg')}" alt="本社1F" loading="lazy" style="aspect-ratio:3/4;object-fit:cover;width:100%"></div><div class="im rv" style="grid-column:span 2"><img src="${A('team-1200.jpg')}" alt="" loading="lazy" style="aspect-ratio:16/10;object-fit:cover;width:100%"></div></div></div></section>
 <section class="soft" id="access"><div class="wrap">${sh('Access', 'アクセス')}<div class="acc rv"><div><h3>本社</h3><p>〒400-0046<br>山梨県甲府市下石田2-14-8</p><p>TEL <a href="tel:${TEL}">${TEL}</a>（FAX 055-268-2961）<br>受付時間 月〜金 9:30〜18:00</p><a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E7%94%B2%E5%BA%9C%E5%B8%82%E4%B8%8B%E7%9F%B3%E7%94%B02-14-8" target="_blank" rel="noopener">Googleマップで見る ↗</a></div><div><h3>物流センター</h3><p>山梨県南アルプス市</p></div></div></div></section>
-<section><div class="wrap">${sh('Explore', 'メディアブレインを知る')}<div class="ix3 rv" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))"><a href="vision.html"><small>VISION</small><b>経営理念・ビジョン</b><span>しあわせの好循環スパイラル</span></a><a href="business.html"><small>BUSINESS</small><b>事業案内</b><span>グループあわせて12事業</span></a><a href="service.html"><small>SERVICE</small><b>サービス</b><span>課題・商品・業種から探す</span></a><a href="works.html"><small>CASE STUDY</small><b>導入実績</b><span>山梨の企業・店舗の事例</span></a><a href="group.html"><small>GROUP</small><b>MBグループ</b><span>グループ会社のご紹介</span></a><a href="recruit.html"><small>RECRUIT</small><b>採用情報</b><span>一緒に挑戦する仲間を募集中</span></a></div></div></section>`);
+<section><div class="wrap">${sh('Explore', 'メディアブレインを知る')}<div class="ix3 rv" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))"><a href="vision.html"><small>VISION</small><b>経営理念・ビジョン</b><span>しあわせの好循環スパイラル</span></a><a href="service.html"><small>SERVICE</small><b>サービス</b><span>課題・商品・業種から探す</span></a><a href="service.html"><small>SERVICE</small><b>サービス</b><span>課題・商品・業種から探す</span></a><a href="works.html"><small>CASE STUDY</small><b>導入実績</b><span>山梨の企業・店舗の事例</span></a><a href="group.html"><small>GROUP</small><b>MBグループ</b><span>グループ会社のご紹介</span></a><a href="recruit.html"><small>RECRUIT</small><b>採用情報</b><span>一緒に挑戦する仲間を募集中</span></a></div></div></section>`);
 
 page('news.html', 'お知らせ', 'お知らせ・プレスリリース・メディア掲載。', heroImg('office-2026/office-3-1600.webp', 'News', 'お知らせ', '') + `
 <section><div class="wrap"><div class="tabs">${['ALL', 'お知らせ', 'プレスリリース', 'メディア掲載'].map((t, i) => `<button data-f="${t}"${i ? '' : ' class="on"'}>${t}</button>`).join('')}</div>
@@ -1283,7 +1285,7 @@ ${storyMark('@media', 0, 'OUR MEDIA', '')}
 <p class="rv">人と想いを輝く未来へ共に創造する挑戦者。</p>
 <a class="more rv" href="vision.html#brand">VIEW</a></div>
 <img class="tband-i rv" src="${A('bv-illustrat_vision.webp')}" alt="" loading="lazy"></div>
-<div class="wrap"><nav class="tband-nav" aria-label="主なページ">${[['business.html', 'BUSINESS', '事業案内'], ['service.html', 'SERVICE', 'サービス'], ['works.html', 'CASE STUDY', '導入実績'], ['recruit.html', 'RECRUIT', '採用情報'], ['contact.html', 'CONTACT', 'お問い合わせ']].map(([h, en, ja]) => `<a class="rv" href="${h}"><b>${en}</b><small>${ja}</small></a>`).join('')}</nav></div></section>
+<div class="wrap"><nav class="tband-nav" aria-label="主なページ">${[['service.html', 'SERVICE', 'サービス'], ['solutions.html', 'SOLUTIONS', '課題から探す'], ['works.html', 'CASE STUDY', '導入実績'], ['recruit.html', 'RECRUIT', '採用情報'], ['contact.html', 'CONTACT', 'お問い合わせ']].map(([h, en, ja]) => `<a class="rv" href="${h}"><b>${en}</b><small>${ja}</small></a>`).join('')}</nav></div></section>
 
 <section class="ofp"><div class="wrap">${sh('People', 'はたらく人', 'recruit.html')}
 ${ofStrip([[2, '', '84% 40%'], [9, '', '62% 45%'], [6, '', '54% 40%'], [1, '', '55% 55%'], [5, '', '58% 40%']])}</div></section>
@@ -1306,7 +1308,7 @@ ${sh('Pick up', '注目のコンテンツ')}
 <a class="btn rv" href="e1000.html" style="margin-top:32px">マニフェストを読む →</a></div></div></div></section>
 
 <section><div class="wrap">
-${sh('Our Business', '私たちが届けるコト', 'business.html')}
+${sh('Our Business', '私たちが届けるコト', 'service.html')}
 ${tiles}</div></section>
 
 ${vtrioSec}
