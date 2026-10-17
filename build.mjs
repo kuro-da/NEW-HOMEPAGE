@@ -123,6 +123,7 @@ const footer = `</main><footer><div class="wrap">
 
 const bigHero = (en, h, lead, img, q) => `<section class="svh svh-s"><div class="svh-bg"><img src="assets/${img.includes('/') ? img : 'stock/' + img}" alt="" aria-hidden="true"></div><div class="wrap svh-in"><p class="svh-en">${en}</p><h1 class="svh-h">${h}</h1><p class="svh-l">${lead}</p>${q ? `<div class="svh-q">${q.map(([hh, sm, t, n]) => `<a href="${hh}"><small>${sm}</small>${t}<i>${n}</i></a>`).join('')}</div>` : ''}</div></section>`;
 const heroImg = (img, en, ja, lead) => bigHero(en.toUpperCase(), ja, lead, img);
+const INDS = [['office', '一般オフィス', 'OFFICE', 'svc-office.jpg'], ['build', '建設・不動産', 'CONSTRUCTION', 'svc-build.jpg'], ['maker', '製造・物流', 'FACTORY', 'svc-maker.jpg'], ['retail', '小売・飲食', 'RETAIL', 'svc-retail.jpg'], ['care', '医療・介護・福祉', 'CARE', 'svc-care.jpg'], ['edu', '学校・教育', 'EDUCATION', 'svc-edu.jpg'], ['public', '自治体・公共', 'PUBLIC', 'svc-public2.jpg'], ['tourism', '宿泊・観光', 'TOURISM', 'svc-tourism.jpg'], ['agri', '農業・食品', 'AGRI & FOOD', 'svc-agri.jpg']];
 const phero = (en, ja, lead) => `<div class="phero" data-en="${en}"><div class="wrap">
 <div class="crumb"><a href="index.html">HOME</a> / ${ja}</div><div class="en-l">${en.toUpperCase()}</div><h1>${ja}</h1>${lead ? `<p class="lead" style="margin-top:16px">${lead}</p>` : ''}</div></div>`;
 
@@ -380,7 +381,8 @@ page('business.html', '事業案内｜OA機器卸・ICT・飲食', 'グループ
 <section><div class="wrap">${tiles}</div></section>
 <section class="soft" id="group"><div class="wrap">${sh('12 Businesses', 'グループ会社とメディアブレインの12事業')}
 <div class="grid4">${GROUP_BIZ.map(bizLink).join('')}</div></div></section>
-${biz.map(([en, ja, p, h, img], i) => `<section${i % 2 ? '' : ' class="soft"'} id="${['bp', 'am', 'it', 'food'][i]}"><div class="wrap split"><div class="im rv"><img src="${A(img)}" alt="${ja}" loading="lazy" style="aspect-ratio:1;max-height:520px"></div><div class="rv"><div class="en-l" style="font-family:var(--en);color:var(--red);font-weight:700;letter-spacing:.24em;font-size:12px">${en}</div><h2 style="font-size:clamp(24px,3vw,38px);font-weight:900;margin:8px 0 16px">${ja}</h2><p class="lead">${p}</p><a class="btn" style="margin-top:28px" href="${h}">${ja}を詳しく見る →</a></div></div></section>`).join('')}`);
+${biz.map(([en, ja, p, h, img], i) => `<section${i % 2 ? '' : ' class="soft"'} id="${['bp', 'am', 'it', 'food'][i]}"><div class="wrap split"><div class="im rv"><img src="${A(img)}" alt="${ja}" loading="lazy" style="aspect-ratio:1;max-height:520px"></div><div class="rv"><div class="en-l" style="font-family:var(--en);color:var(--red);font-weight:700;letter-spacing:.24em;font-size:12px">${en}</div><h2 style="font-size:clamp(24px,3vw,38px);font-weight:900;margin:8px 0 16px">${ja}</h2><p class="lead">${p}</p><a class="btn" style="margin-top:28px" href="${h}">${ja}を詳しく見る →</a></div></div></section>`).join('')}
+<section><div class="wrap">${sh('Find', 'お困りごとから、サービスを探す', 'service.html')}<div class="ix3 rv"><a href="service.html#find-issue"><small>BY ISSUE</small><b>課題から探す</b><span>${SCATS.length}分野・${solutions.length}のお困りごとから</span><i>${solutions.length}</i></a><a href="service.html#find-product"><small>BY PRODUCT</small><b>商品・サービスから探す</b><span>${PCATS.length}カテゴリの商品・サービスから</span><i>${new Set(PCATS.flatMap((c) => c.items)).size}</i></a><a href="solutions.html#industry"><small>BY INDUSTRY</small><b>業種から探す</b><span>オフィス・建設・製造・店舗・介護・学校・自治体・観光・農業</span><i>${INDS.length}</i></a></div></div></section>`);
 
 // ---------- 事業の詳細ページ（business-*.html） ----------
 // 内容の根拠: 現行 media-b.com の /works/（BP）、/area-marketing-team/（AM）、/business/ と /outline/（ICT）、/事業案内-飲食事業部/（飲食）。
@@ -550,7 +552,6 @@ const kotos = [
 ];
 
 // ---------- service.html の入口（課題から探す／商品・サービスから探す の2軸。2026-10-17 黒田さん指示。博報堂サイトを見本に大きな文字と写真で） ----------
-const INDS = [['office', '一般オフィス', 'OFFICE', 'svc-office.jpg'], ['build', '建設・不動産', 'CONSTRUCTION', 'svc-build.jpg'], ['maker', '製造・物流', 'FACTORY', 'svc-maker.jpg'], ['retail', '小売・飲食', 'RETAIL', 'svc-retail.jpg'], ['care', '医療・介護・福祉', 'CARE', 'svc-care.jpg'], ['edu', '学校・教育', 'EDUCATION', 'svc-edu.jpg'], ['public', '自治体・公共', 'PUBLIC', 'svc-public2.jpg'], ['tourism', '宿泊・観光', 'TOURISM', 'svc-tourism.jpg'], ['agri', '農業・食品', 'AGRI & FOOD', 'svc-agri.jpg']];
 const { industries = [] } = existsSync(join(OUT, 'data/industries.mjs')) ? await import('./data/industries.mjs') : {};
 const indHref = (id) => industries.some((d) => d.id === id) ? `industry/${id}.html` : `solutions.html#ind-${id}`;
 const faqSec = (faq, cls = '') => faq?.length ? `<section${cls}><div class="wrap">${sh('FAQ', 'よくあるご質問')}<div class="faq">${faq.map(([q, an]) => `<details class="rv"><summary>${esc(q)}</summary><p>${esc(an)}</p></details>`).join('')}</div><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, an]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: an } })) })}</script></div></section>` : '';
