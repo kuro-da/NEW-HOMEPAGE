@@ -35,3 +35,39 @@
 - [ブログ](https://www.media-b.com/blog.html): ホームページ運用・ITツール・パソコンの困りごとなどの情報
 - [ご販売店様へ（お取引のご案内）](https://www.media-b.com/partner.html)
 - [お問い合わせ](https://www.media-b.com/contact.html)
+
+## 課題から探す（自動生成）
+- [サービス（課題・商品・業種から探す）](https://www.media-b.com/service.html) / [かんたんセルフチェック](https://www.media-b.com/selfcheck.html)
+- 売上・営業・集客: [ホームページから問い合わせが来ない](https://www.media-b.com/solutions/no-inquiry.html) / [営業が育たず、売上が伸び悩んでいる](https://www.media-b.com/solutions/sales-team.html) / [飲食店の集客・リピーターを増やしたい](https://www.media-b.com/solutions/restaurant.html) / [新規開拓のアポが取れない](https://www.media-b.com/solutions/new-clients.html) / [レジ・会計に時間がかかり、売上の集計も手間](https://www.media-b.com/solutions/store-checkout.html) / [問い合わせ対応の取りこぼしを減らしたい](https://www.media-b.com/solutions/inquiry-miss.html) / [SNS・口コミへの対応が追いつかない](https://www.media-b.com/solutions/sns-review.html) / [展示会・イベントで集めた名刺が成果につながらない](https://www.media-b.com/solutions/event-lead.html) / [来店客・来場者の動きが分からない](https://www.media-b.com/solutions/visitor-analysis.html)
+- 人材・採用・育成: [採用に苦戦している・人が定着しない](https://www.media-b.com/solutions/hiring.html) / [新人・若手が育たない](https://www.media-b.com/solutions/training.html) / [従業員の健康を、会社として守りたい](https://www.media-b.com/solutions/health-care.html) / [評価制度や面談が形だけになっている](https://www.media-b.com/solutions/evaluation.html) / [社員が辞める理由が分からない](https://www.media-b.com/solutions/turnover.html) / [管理職が育たず、現場任せになっている](https://www.media-b.com/solutions/manager-growth.html)
+- 組織・マネジメント: [経営を立て直したい・組織に活気がない](https://www.media-b.com/solutions/management.html) / [経営理念が社員に浸透しない](https://www.media-b.com/solutions/inner-branding.html) / [社内の情報共有がうまくいかない](https://www.media-b.com/solutions/info-share.html) / [事業承継・後継者の育成が進まない](https://www.media-b.com/solutions/succession.html) / [会議以外の社内コミュニケーションが足りない](https://www.media-b.com/solutions/internal-comm.html)
+- コスト削減: [印刷・コピーのコストが読めない](https://www.media-b.com/solutions/paper-cost.html) / [電気代がかさむ](https://www.media-b.com/solutions/energy-cost.html) / [電話・通信の契約と費用を見直したい](https://www.media-b.com/solutions/phone-cost.html) / [脱炭素・省エネへの取り組みを求められている](https://www.media-b.com/solutions/decarbon.html)
+- DX・業務効率化: [機器が止まると仕事が止まる](https://www.media-b.com/solutions/downtime.html) / [会議が長く、資料ばかり増える](https://www.media-b.com/solutions/meeting.html) / [紙と手作業の事務が多い](https://www.media-b.com/solutions/paperwork.html) / [拠点間・外出先とのやりとりがスムーズでない](https://www.media-b.com/solutions/remote-work.html) / [製造・物流の現場の手間を減らしたい](https://www.media-b.com/solutions/factory.html) / [在庫管理・棚卸に時間がかかる](https://www.media-b.com/solutions/inventory.html) / [Excel管理が属人化している](https://www.media-b.com/solutions/excel-person.html) / [学校・教室のICT環境を整えたい](https://www.media-b.com/solutions/school-ict.html) / [建設現場の情報共有・写真管理が大変](https://www.media-b.com/solutions/construction-share.html) / [工場の設備点検の記録が紙で、属人的](https://www.media-b.com/solutions/equipment-check.html) / [倉庫のピッキング・在庫のミスが減らない](https://www.media-b.com/solutions/picking-error.html) / [店舗の人手不足を、省人化で補いたい](https://www.media-b.com/solutions/store-staff.html) / [介護記録の手間が大きく、残業につながる](https://www.media-b.com/solutions/care-record.html) / [学校の連絡・配布物の手間を減らしたい](https://www.media-b.com/solutions/school-notice.html) / [社用車・移動の管理が人頼り](https://www.media-b.com/solutions/vehicle-manage.html) / [会議の資料印刷・配布・議事録の手間](https://www.media-b.com/solutions/paperless-meeting.html) / [書類が探せない・保管場所が足りない](https://www.media-b.com/solutions/document-find.html)
+- 情報セキュリティ・安全管理: [サイバー攻撃・情報漏えいが心配](https://www.media-b.com/solutions/cyber-security.html) / [社用スマホの管理が行き届かない](https://www.media-b.com/solutions/mobile-manage.html) / [防犯・夜間や離れた場所の様子が心配](https://www.media-b.com/solutions/surveillance.html) / [アルコールチェックの記録と管理が負担](https://www.media-b.com/solutions/alcohol-check.html) / [災害時・緊急時の備えが決まっていない](https://www.media-b.com/solutions/bcp.html) / [データのバックアップが取れているか不安](https://www.media-b.com/solutions/backup.html)
+- 働く環境・オフィス: [移転・増床・レイアウト変更を控えている](https://www.media-b.com/solutions/office-move.html) / [人が集まる場所の空気が気になる](https://www.media-b.com/solutions/air-quality.html) / [夏の暑さ・熱中症が心配](https://www.media-b.com/solutions/heat-stroke.html) / [女性がもっと働きやすい職場にしたい](https://www.media-b.com/solutions/women-workplace.html) / [介護・医療施設の見守りと衛生を整えたい](https://www.media-b.com/solutions/care-watch.html) / [飲食店の厨房の負担を軽くしたい](https://www.media-b.com/solutions/kitchen-load.html) / [医療・介護の呼び出しや連絡が行き違う](https://www.media-b.com/solutions/care-call.html)
+- 顧客対応・ブランディング: [店頭・受付で、伝えたいことが伝わらない](https://www.media-b.com/solutions/storefront.html) / [窓口・電話対応で従業員が疲弊している](https://www.media-b.com/solutions/customer-harassment.html) / [会社の魅力・強みが外に伝わらない](https://www.media-b.com/solutions/brand-message.html) / [窓口・店頭の待ち時間や混雑が気になる](https://www.media-b.com/solutions/waiting-line.html) / [自治体・公共窓口の案内が分かりにくい](https://www.media-b.com/solutions/public-guide.html) / [来客・受付の対応に人が取られる](https://www.media-b.com/solutions/reception.html)
+
+## 業種から探す（自動生成）
+- [一般オフィス](https://www.media-b.com/industry/office.html): 毎日使うオフィス環境を、ひとつの窓口で
+- [建設・不動産](https://www.media-b.com/industry/build.html): 現場と事務所を、無理なくつなぐ
+- [製造・物流](https://www.media-b.com/industry/maker.html): 現場のムダを見つけて、減らしていく
+- [小売・飲食](https://www.media-b.com/industry/retail.html): お店の「もっと伝わる」を増やす
+- [医療・介護・福祉](https://www.media-b.com/industry/care.html): 現場の手間を減らし、人に向き合う時間を
+- [学校・教育](https://www.media-b.com/industry/edu.html): 学びの場を、使いやすく整える
+- [自治体・公共](https://www.media-b.com/industry/public.html): 窓口も庁内も、わかりやすく安心に
+- [宿泊・観光](https://www.media-b.com/industry/tourism.html): お客様を迎える現場を、無理なく支える
+- [農業・食品](https://www.media-b.com/industry/agri.html): 育てる、つくる、届ける仕事を、一緒に整える
+
+## 取り扱い商品・サービス（自動生成）
+- [印刷・複合機・OA機器](https://www.media-b.com/products.html#pc-print): 複合機・プリンターから、消耗品・修理・レンタルまで
+- [パソコン・電話・通信](https://www.media-b.com/products.html#pc-ict): パソコン、ビジネスフォン、法人向けスマートフォンまで
+- [セキュリティ・安全管理](https://www.media-b.com/products.html#pc-security): サイバー攻撃への備えから、防犯カメラ、アルコールチェックまで
+- [会議・オフィスDX](https://www.media-b.com/products.html#pc-meeting): 電子黒板、Web会議、議事録づくり、業務アプリまで
+- [ディスプレイ・サイネージ](https://www.media-b.com/products.html#pc-display): 店頭・受付・施設で、伝えたいことを映す
+- [店舗・流通](https://www.media-b.com/products.html#pc-store): レジ・POSから、呼び出し、厨房、駐車場まで
+- [製造・物流の現場](https://www.media-b.com/products.html#pc-factory): 生産管理、設備点検、搬送・ピッキングの自動化まで
+- [空気・空調・オフィス環境](https://www.media-b.com/products.html#pc-env): 空気清浄機、空調管理、オフィス家具まで
+- [働く人の健康・ヘルスケア](https://www.media-b.com/products.html#pc-health): 暑さ対策や健康管理、女性が働きやすい職場づくりに
+- [エネルギー・節電](https://www.media-b.com/products.html#pc-energy): 空調の節電、太陽光発電、LED照明まで
+- [Web・集客・ブランディング](https://www.media-b.com/products.html#pc-web): ホームページ、ブランディング、社内報まで
+- [営業・人材育成・組織づくり](https://www.media-b.com/products.html#pc-people): 営業の仕組み、人財育成、理念浸透、カスハラ対策まで

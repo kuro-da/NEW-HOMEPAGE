@@ -2293,6 +2293,17 @@ ${SCATS.map(([id, ja, en]) => { const ss = ord.filter((s) => s.cat === id); retu
 </form></div></section>`);
 }
 
+// ---------- llms.txt の後半（課題・業種・商品の一覧）を自動で書き足す。手書き部分は「## 課題から探す（自動生成）」より前 ----------
+{
+  const MK = '## 課題から探す（自動生成）';
+  const base = readFileSync(join(OUT, 'llms.txt'), 'utf8').split(MK)[0].trimEnd();
+  const auto = [MK, `- [サービス（課題・商品・業種から探す）](${SITE}service.html) / [かんたんセルフチェック](${SITE}selfcheck.html)`,
+    ...SCATS.map(([id, ja]) => `- ${ja}: ` + solutions.filter((s) => s.cat === id).map((s) => `[${s.title}](${SITE}solutions/${s.slug}.html)`).join(' / ')),
+    '', '## 業種から探す（自動生成）', ...industries.map((d) => `- [${d.ja}](${SITE}industry/${d.id}.html): ${d.catch}`),
+    '', '## 取り扱い商品・サービス（自動生成）', ...PCATS.map((c) => `- [${c.ja}](${SITE}products.html#pc-${c.id}): ${c.lead}`)].join('\n');
+  writeFileSync(join(OUT, 'llms.txt'), `${base}\n\n${auto}\n`);
+}
+
 // ---------- sitemap.xml (every indexable page; lab.html and thanks.html are excluded) ----------
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
