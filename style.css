@@ -536,6 +536,23 @@ a[href="#"]{pointer-events:none;cursor:default}
 .fs{min-height:1.6em;font-size:14px;font-weight:700}
 .fs.err{color:var(--red)}
 .fs a{text-decoration:underline}
+/* contact: preferred dates for the proposal meeting + voice message */
+.slots{border:1px solid var(--line,#ddd);border-radius:6px;padding:18px 18px 20px;margin:0;display:grid;gap:12px;min-width:0}
+.slots[hidden]{display:none}
+.slots legend{font-weight:700;font-size:13px;padding:0 6px}
+.slots legend small{color:var(--red);margin-left:6px}
+.slot{display:grid;grid-template-columns:5em minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;font-size:13px;font-weight:700}
+@media (max-width:520px){.slot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.slot span{grid-column:1/-1}}
+.vm{border-left:3px solid var(--red);padding:4px 0 4px 16px;display:grid;gap:8px}
+.vm[hidden]{display:none}
+.vm-h{font-weight:700;font-size:14px}
+.vm-h small{color:var(--mute);font-weight:500;margin-left:8px}
+.vm-n{font-size:13px;color:var(--mute);line-height:1.8}
+.vm-c{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.vm-rec.on{background:var(--red);color:#fff;border-color:var(--red)}
+.vm-t{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.vm-a{max-width:100%;height:40px}
+.vm-x{background:none;border:0;text-decoration:underline;font-size:13px;cursor:pointer;min-height:44px}
 
 /* ---------- web.html (売れるHP) / blog ---------- */
 .faq{display:grid;gap:12px;max-width:880px}

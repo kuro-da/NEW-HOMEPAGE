@@ -81,21 +81,57 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   // セルフチェックから来たときは、選んだ項目を内容欄に入れ、課題の番号を社内用に添える
   const sc=(q.get('sc')||'').replace(/[^a-z0-9,-]/g,'').slice(0,300);if(sc&&f.elements.sc){f.elements.sc.value=sc;let t='';try{t=sessionStorage.getItem('sck')||''}catch(_){}if(t&&f.elements.msg&&!f.elements.msg.value)f.elements.msg.value='【セルフチェックで当てはまったこと】\n'+t+'\n\n【いちばん困っていること・ご希望の時期】\n'}
   if(f.elements.ts)f.elements.ts.value=Date.now();
+  // 提案のお打ち合わせ 希望日: 平日・明日〜90日後。相談・見積・無料診断は2つ以上、資料請求では出さない
+  const sl=f.querySelector('[data-slots]'),ds=sl?[...sl.querySelectorAll('input[type=date]')]:[];
+  const ymd=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  const need=()=>['consult','trial','quote'].includes(f.elements.kind?.value);
+  const slotCheck=()=>{const v=ds.filter(x=>x.value);ds.forEach(x=>{const d=x.value&&new Date(x.value+'T00:00');x.setCustomValidity(d&&(d.getDay()%6===0)?'土日・祝日以外の平日をお選びください':'')});
+    if(ds[1]&&!sl.hidden&&need()&&v.length<2&&!ds.some(x=>x.validationMessage))(ds[v.length?1:0]).setCustomValidity('候補日を2つ以上お選びください')};
+  if(sl){const t=new Date();t.setDate(t.getDate()+1);const m=new Date();m.setDate(m.getDate()+90);ds.forEach(x=>{x.min=ymd(t);x.max=ymd(m)});
+    const sync=()=>{sl.hidden=f.elements.kind?.value==='docs';sl.querySelector('[data-slot-req]').textContent=need()?'2つ以上':'任意';slotCheck()};
+    f.elements.kind?.addEventListener('change',sync);ds.forEach(x=>x.addEventListener('change',slotCheck));sync()}
+  // 声で伝える（任意）: ブラウザで録音し、送信時にいっしょに送る。録音できない端末では出さない
+  const vm=f.querySelector('[data-voice]');let voice=null;
+  if(vm&&window.MediaRecorder&&navigator.mediaDevices?.getUserMedia){
+    vm.hidden=false;
+    const rb=vm.querySelector('.vm-rec'),vt=vm.querySelector('.vm-t'),au=vm.querySelector('.vm-a'),vx=vm.querySelector('.vm-x');
+    const mt=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported?.(t))||'';
+    let rec=null,t0=0,tick=0;
+    const sec=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+    const stop=()=>{if(rec&&rec.state!=='inactive')rec.stop()};
+    rb.addEventListener('click',async()=>{
+      if(rec&&rec.state==='recording')return stop();
+      let ms;try{ms=await navigator.mediaDevices.getUserMedia({audio:true})}catch(_){vt.textContent='マイクが使えませんでした。文章でお書きください。';return}
+      const ch=[];rec=new MediaRecorder(ms,mt?{mimeType:mt,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000});
+      rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
+      rec.onstop=()=>{clearInterval(tick);ms.getTracks().forEach(x=>x.stop());const s=(Date.now()-t0)/1000;
+        voice={blob:new Blob(ch,{type:(rec.mimeType||mt||'audio/webm').split(';')[0]}),sec:Math.round(s)};
+        au.src=URL.createObjectURL(voice.blob);au.hidden=false;vx.hidden=false;rb.classList.remove('on');rb.textContent='● 録音する';rb.hidden=true;vt.textContent='録音しました（'+sec(s)+'）'};
+      rec.start(1000);t0=Date.now();rb.classList.add('on');rb.textContent='■ 止める';
+      tick=setInterval(()=>{const s=(Date.now()-t0)/1000;vt.textContent='録音中 '+sec(s)+' / 3:00';if(s>=180)stop()},250);
+      if(!started){started=true;dl('form_start',{form:type})}
+    });
+    vx.addEventListener('click',()=>{voice=null;au.removeAttribute('src');au.hidden=true;vx.hidden=true;rb.hidden=false;vt.textContent=''});
+  }
   let started=false;
   f.addEventListener('input',()=>{if(!started){started=true;dl('form_start',{form:type})}});
   f.addEventListener('submit',async e=>{
     e.preventDefault();
+    if(sl)slotCheck();
     if(!f.reportValidity())return;
     btn.disabled=true;st.className='fs';st.textContent='送信しています…';
     try{
-      const r=await fetch('send.php',{method:'POST',body:new FormData(f)});
+      const fd=new FormData(f);
+      if(sl?.hidden)for(const i of[1,2,3]){fd.delete('slot'+i+'_date');fd.delete('slot'+i+'_time')}
+      if(voice){fd.append('voice',voice.blob,'voice.'+({'audio/mp4':'m4a','audio/ogg':'ogg'}[voice.blob.type]||'webm'));fd.append('voice_sec',voice.sec)}
+      const r=await fetch('send.php',{method:'POST',body:fd});
       const j=await r.json();
       if(!r.ok||!j.ok)throw new Error('send failed');
       dl('form_submit',{form:type,kind:f.elements.kind?.value||'',topic:f.elements.topic?.value||''});
       location.href='thanks.html?t='+type;
     }catch(_){
       // never lose a lead silently: offer the phone number and a ready-made e-mail
-      const lines=[...f.elements].filter(x=>x.name&&!['website','ts','agree'].includes(x.name)&&x.value).map(x=>`${x.dataset.l||x.name}: ${x.value}`);
+      const lines=[...f.elements].filter(x=>x.name&&!['website','ts','agree'].includes(x.name)&&!/^slot\d_time$/.test(x.name)&&x.value).map(x=>{const t=/^slot(\d)_date$/.exec(x.name);return t?`${x.dataset.l}: ${x.value} ${f.elements['slot'+t[1]+'_time'].selectedOptions[0].text}`:`${x.dataset.l||x.name}: ${x.value}`});
       const a=document.createElement('a');
       a.href='mailto:info@media-b.com?subject='+encodeURIComponent(type==='entry'?'【HPエントリー】':'【HPお問い合わせ】')+'&body='+encodeURIComponent(lines.join('\n'));
       a.textContent='メールソフトで送る';

@@ -1146,7 +1146,9 @@ page('contact.html', 'お問い合わせ｜OA機器・ICT・HPのご相談', 'OA
 <label>電話番号<input name="tel" data-l="電話" type="tel" autocomplete="tel"></label>
 <label>当社とのお取引<select name="client" data-l="お取引"><option value="">選択してください</option>${opt([['yes', 'あり（担当者がいる）'], ['no', 'はじめて'], ['unknown', '分からない']])}</select></label>
 <label>ご希望の連絡方法<select name="via" data-l="連絡方法"><option value="">選択してください</option>${opt([['mail', 'メール'], ['tel', '電話'], ['online', 'オンラインで話したい'], ['visit', '来てほしい']])}</select></label>
-<label>お問い合わせ内容<textarea name="msg" data-l="内容" placeholder="困っていること、対象の業務、ご希望の時期などをお書きください"></textarea></label><input type="hidden" name="sc">
+<label>お問い合わせ内容（いま困っていること）<textarea name="msg" data-l="内容" placeholder="困っていること、対象の業務、ご希望の時期などをお書きください"></textarea></label><input type="hidden" name="sc">
+<div class="vm" data-voice hidden><p class="vm-h">文章にしにくいときは、声でお伝えください<small>任意・3分まで</small></p><p class="vm-n">ボタンを押して話し、終わったら「止める」。聞き直してから送信できます。録音はこのフォームの送信時に、ほかの内容と一緒に当社へ届きます。</p><div class="vm-c"><button type="button" class="btn line vm-rec">● 録音する</button><span class="vm-t" aria-live="polite"></span><audio class="vm-a" controls hidden></audio><button type="button" class="vm-x" hidden>録り直す</button></div></div>
+<fieldset class="slots" data-slots><legend>ご提案のお打ち合わせ 希望日<small data-slot-req>2つ以上</small></legend><p class="note" style="margin-top:0">平日の候補を2〜3つお選びください。担当者が日程を決めて、メールでご連絡します（オンライン・ご訪問のどちらでも）。</p>${[1, 2, 3].map((i) => `<div class="slot"><span>第${i}希望</span><input type="date" name="slot${i}_date" data-l="第${i}希望" aria-label="第${i}希望の日付"><select name="slot${i}_time" aria-label="第${i}希望の時間帯">${opt([['any', '時間はいつでも'], ['am', '午前（10:00〜12:00）'], ['pm', '午後（13:00〜15:00）'], ['late', '夕方（15:00〜17:00）']])}</select></div>`).join('')}</fieldset>
 ${consent}${hp}
 <button class="btn" type="submit" style="justify-self:start">送信する →</button><p class="fs" role="status" aria-live="polite"></p></form></div></section>`, { noCta: true });
 

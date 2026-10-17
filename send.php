@@ -1,7 +1,10 @@
 <?php
 // Receives the contact / entry forms and mails them to info@media-b.com.
 // Needs a PHP server with mail() configured (e.g. the existing media-b.com hosting). No third-party service is used.
+// Contact form: up to 3 preferred dates for the proposal meeting and an optional voice message (attached to the mail).
+// Each contact inquiry also waits in the queue (inbox-lib.php) until AI案件ナビ picks it up and registers the deal.
 declare(strict_types=1);
+require __DIR__ . '/inbox-lib.php';
 
 const TO = 'info@media-b.com';
 const FROM = 'info@media-b.com';
@@ -61,24 +64,79 @@ $topics = [
     'office' => '複合機・OA機器', 'ict' => 'ICT・セキュリティ', 'place' => '場づくり（サイネージ・ビッグパッド・家具）', 'food' => '飲食事業', 'other' => 'その他',
 ];
 $statuses = ['student' => '在学中', 'working' => '在職中', 'off' => '離職中', 'other' => 'その他'];
+$clients = ['yes' => 'あり', 'no' => 'はじめて', 'unknown' => '分からない'];
+$vias = ['mail' => 'メール', 'tel' => '電話', 'online' => 'オンライン', 'visit' => '訪問'];
 
+// preferred dates for the proposal meeting (weekdays, tomorrow .. 90 days ahead). 2 or more are required for consult / trial / quote
+$times = ['am' => '午前（10:00〜12:00）', 'pm' => '午後（13:00〜15:00）', 'late' => '夕方（15:00〜17:00）', 'any' => '時間はいつでも'];
+$week = ['日', '月', '火', '水', '木', '金', '土'];
+$slots = [];
+if ($type === 'contact') {
+    $min = (new DateTimeImmutable('tomorrow'))->format('Y-m-d');
+    $max = (new DateTimeImmutable('+90 days'))->format('Y-m-d');
+    for ($i = 1; $i <= 3; $i++) {
+        $d = field("slot{$i}_date", 10);
+        if ($d === '') {
+            continue;
+        }
+        $dt = DateTimeImmutable::createFromFormat('!Y-m-d', $d);
+        if (!$dt || $dt->format('Y-m-d') !== $d || $d < $min || $d > $max || (int) $dt->format('N') > 5) {
+            done(false, 400);
+        }
+        $t = field("slot{$i}_time", 5);
+        $t = isset($times[$t]) ? $t : 'any';
+        $slots[$d . $t] ??= ['date' => $d, 'time' => $t, 'label' => $dt->format('n月j日') . '（' . $week[(int) $dt->format('w')] . '）' . $times[$t]];
+    }
+    $slots = array_values($slots);
+    if (in_array($kind, ['consult', 'trial', 'quote'], true) && count($slots) < 2) {
+        done(false, 400);
+    }
+}
+
+// optional voice message (recorded in the browser, up to about 3 minutes)
+$voice = null;
+$up = $_FILES['voice'] ?? null;
+if ($type === 'contact' && is_array($up) && ($up['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK && is_uploaded_file($up['tmp_name'])) {
+    if ($up['size'] <= 0 || $up['size'] > 5 * 1024 * 1024) {
+        done(false, 400);
+    }
+    $mime = '';
+    if (function_exists('finfo_open')) {
+        $fi = finfo_open(FILEINFO_MIME_TYPE);
+        $mime = (string) finfo_file($fi, $up['tmp_name']);
+        finfo_close($fi);
+    }
+    if (!isset(INBOX_AUDIO[$mime])) {
+        $mime = strtolower(trim(explode(';', (string) ($up['type'] ?? ''))[0])); // some hosts report webm/opus as octet-stream
+    }
+    if (!isset(INBOX_AUDIO[$mime])) {
+        done(false, 400);
+    }
+    $voice = ['tmp' => $up['tmp_name'], 'type' => $mime, 'ext' => INBOX_AUDIO[$mime], 'bytes' => (int) $up['size'], 'seconds' => min(600, max(0, (int) field('voice_sec', 5)))];
+}
+
+$id = 'HP-' . date('Ymd') . '-' . bin2hex(random_bytes(3));
 $label = $kinds[$kind] ?? $kind;
+$company = $type === 'contact' ? str_replace(["\r", "\n"], ' ', field('company', 200)) : '';
+$topic = field('topic', 20);
+$client = field('client', 10);
+$via = field('via', 10);
+$sc = preg_replace('/[^a-z0-9,-]/', '', field('sc', 300));
+$msgText = field('msg', 4000);
+
 $lines = [
     $type === 'entry' ? '【HPエントリー】' : '【HPお問い合わせ】',
+    '受付番号: ' . $id,
     '区分: ' . $label,
 ];
 if ($type === 'contact') {
-    $topic = field('topic', 20);
     $lines[] = '関心分野: ' . ($topics[$topic] ?? $topic);
-    $clients = ['yes' => 'あり', 'no' => 'はじめて', 'unknown' => '分からない'];
-    $vias = ['mail' => 'メール', 'tel' => '電話', 'online' => 'オンライン', 'visit' => '訪問'];
-    $lines[] = 'お取引: ' . ($clients[field('client', 10)] ?? '未回答');
-    $lines[] = '希望の連絡方法: ' . ($vias[field('via', 10)] ?? '未回答');
-    $sc = preg_replace('/[^a-z0-9,-]/', '', field('sc', 300));
+    $lines[] = 'お取引: ' . ($clients[$client] ?? '未回答');
+    $lines[] = '希望の連絡方法: ' . ($vias[$via] ?? '未回答');
     if ($sc !== '') {
         $lines[] = 'セルフチェックの課題: ' . $sc;
     }
-    $lines[] = '会社名: ' . field('company', 200);
+    $lines[] = '会社名: ' . $company;
 } else {
     $lines[] = 'フリガナ: ' . field('kana', 100);
     $status = field('status', 20);
@@ -88,27 +146,78 @@ $lines[] = 'お名前: ' . $name;
 $lines[] = 'メール: ' . $email;
 $lines[] = '電話: ' . field('tel', 40);
 $lines[] = '';
-$lines[] = field('msg', 4000);
+if ($type === 'contact') {
+    $lines[] = '■ ご提案のお打ち合わせ 希望日時';
+    foreach ($slots as $i => $s) {
+        $lines[] = '  第' . ($i + 1) . '希望: ' . $s['label'];
+    }
+    if (!$slots) {
+        $lines[] = '  （指定なし）';
+    }
+    $lines[] = '■ 音声メッセージ: ' . ($voice ? 'あり（約' . $voice['seconds'] . '秒）' : 'なし');
+    $lines[] = '';
+    $lines[] = '■ お問い合わせ内容';
+}
+$lines[] = $msgText;
 $lines[] = '';
 $lines[] = '--';
 $lines[] = '送信日時: ' . date('Y-m-d H:i:s');
 $body = implode("\n", $lines);
 
-$subject = ($type === 'entry' ? '【HPエントリー】' : '【HPお問い合わせ】') . $label . '（' . $name . ' 様）';
-$headers = 'From: ' . FROM . "\r\n" . 'Reply-To: ' . $email;
+$subject = ($type === 'entry' ? '【HPエントリー】' : '【HPお問い合わせ】') . $label . '（' . ($company !== '' ? $company . ' ' : '') . $name . ' 様）'
+    . ($slots ? '［候補日' . count($slots) . '件］' : '') . ' ' . $id;
 
-$sent = mb_send_mail(TO, $subject, $body, $headers, '-f' . FROM);
+// the sales team's copy gets a short how-to (not included in the auto-reply)
+$staff = $body;
+if ($type === 'contact') {
+    $staff .= "\n\n----------\n担当営業の方へ\n"
+        . ($voice ? "※ お客様の音声メッセージを添付しています。\n" : '')
+        . "1. 上の候補日から日程を決め、このメールに返信してお客様にお知らせください（返信先はお客様のメールアドレスです）。\n"
+        . "2. この問い合わせは数分後に AI案件ナビ に自動で登録されます（受付番号 {$id}・担当未定）。担当を選び、「HPからのお問い合わせ」で決めた日時を押すと次回予定に入ります。\n";
+}
+
+if ($voice) {
+    $b = 'mb-' . bin2hex(random_bytes(12));
+    $fname = 'voice-' . $id . '.' . $voice['ext'];
+    $mail = "--$b\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($staff))
+        . "--$b\r\nContent-Type: {$voice['type']}; name=\"$fname\"\r\nContent-Transfer-Encoding: base64\r\nContent-Disposition: attachment; filename=\"$fname\"\r\n\r\n"
+        . chunk_split(base64_encode((string) file_get_contents($voice['tmp']))) . "--$b--\r\n";
+    $headers = 'From: ' . FROM . "\r\nReply-To: " . $email . "\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"$b\"";
+    $sent = mail(TO, mb_encode_mimeheader($subject, 'UTF-8', 'B'), $mail, $headers, '-f' . FROM);
+} else {
+    $sent = mb_send_mail(TO, $subject, $staff, 'From: ' . FROM . "\r\n" . 'Reply-To: ' . $email, '-f' . FROM);
+}
 if (!$sent) {
     done(false, 500);
+}
+
+// queue for AI案件ナビ (best effort: the mail above is the source of truth)
+if ($type === 'contact') {
+    $dir = inbox_dir();
+    $item = [
+        'id' => $id, 'receivedAt' => date('c'), 'kind' => $kind, 'kindLabel' => $label, 'topic' => $topic, 'topicLabel' => $topics[$topic] ?? '',
+        'company' => $company, 'name' => $name, 'email' => $email, 'tel' => field('tel', 40),
+        'clientLabel' => $clients[$client] ?? '', 'viaLabel' => $vias[$via] ?? '', 'msg' => $msgText, 'sc' => $sc, 'slots' => $slots,
+        'audio' => $voice ? ['name' => 'voice-' . $id . '.' . $voice['ext'], 'type' => $voice['type'], 'bytes' => $voice['bytes'], 'seconds' => $voice['seconds']] : null,
+    ];
+    if ($dir === '') {
+        error_log('send.php: inbox queue is not writable; ' . $id . ' was mailed only');
+    } else {
+        if ($voice) {
+            @move_uploaded_file($voice['tmp'], "$dir/new/$id.audio." . $voice['ext']);
+        }
+        @file_put_contents("$dir/new/$id.json", json_encode($item, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX);
+    }
 }
 
 // auto-reply to the sender (best effort)
 $reply = $name . " 様\n\nこのたびは株式会社メディアブレインへご連絡いただき、ありがとうございます。\n"
     . "以下の内容で受け付けました。担当者より、営業日にあわせてご連絡いたします。\n"
+    . ($slots ? "お打ち合わせの日時は、ご希望の候補をもとに担当者からご連絡します（この時点ではまだ確定していません）。\n" : '')
     . "（土日祝日・年末年始・夏期休暇中は、翌営業日以降のご連絡となります）\n\n"
     . "----------\n" . $body . "\n----------\n\n"
     . "※このメールは自動送信です。お急ぎの場合は 055-268-2960 までお電話ください。\n\n"
     . "株式会社メディアブレイン\n〒400-0046 山梨県甲府市下石田2-14-8\n";
-@mb_send_mail($email, '【メディアブレイン】' . ($type === 'entry' ? 'エントリー' : 'お問い合わせ') . 'を受け付けました', $reply, 'From: ' . FROM, '-f' . FROM);
+@mb_send_mail($email, '【メディアブレイン】' . ($type === 'entry' ? 'エントリー' : 'お問い合わせ') . 'を受け付けました（受付番号 ' . $id . '）', $reply, 'From: ' . FROM, '-f' . FROM);
 
 done(true);
