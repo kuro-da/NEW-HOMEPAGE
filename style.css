@@ -2182,3 +2182,11 @@ body.e nav .hs-list .hs-all a,body.e nav.open .hs-list .hs-all a{color:var(--red
 .mbar a:last-child{color:var(--ink);border-top:1px solid var(--line)}
 body:has(.mbar) footer{padding-bottom:72px}
 }
+.pguide{margin-top:28px;background:var(--soft);padding:clamp(20px,3vw,32px)}
+.pguide h3{font-size:18px;font-weight:900;margin-bottom:14px}
+.pguide h3 small{display:block;font-family:var(--en);font-size:11px;letter-spacing:.22em;color:var(--red)}
+.pguide ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px;counter-reset:pg}
+.pguide li{counter-increment:pg;border-top:2px solid var(--red);padding-top:12px}
+.pguide li b{display:block;font-size:15px;line-height:1.5}
+.pguide li b::before{content:counter(pg,decimal-leading-zero) " ";font-family:var(--en);color:var(--red)}
+.pguide li span{display:block;font-size:13px;line-height:1.8;color:#555;margin-top:6px}

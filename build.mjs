@@ -743,6 +743,7 @@ ${PCATS.map((c) => { const big = c.items.filter((s) => PDN[s]); const sh0 = site
 ${big.length ? `<div class="grid4">${big.map((s) => { const p = PDN[s]; return card(esc(p.name), p.catch, [esc(p.en)], PD(p.img).replace(/^assets\//, ''), `products/${p.slug}.html`); }).join('')}</div>` : ''}
 ${sm.length ? `<div class="grid4"${big.length ? ' style="margin-top:20px"' : ''}>${sm.map((s) => itemLink(ITEM(s), tagOf(s))).join('')}</div>` : ''}
 ${sitesForPcat(c.id).length ? `<div class="spx-g spx-mini">${sitesForPcat(c.id).map(siteCard).join('')}</div>` : ''}
+${c.guide?.length ? `<div class="pguide rv"><h3><small>HOW TO CHOOSE</small>選ぶときに確認したいこと</h3><ol>${c.guide.map(([h, d]) => `<li><b>${esc(h)}</b><span>${esc(d)}</span></li>`).join('')}</ol></div>` : ''}
 <div class="cat-sol rv"><b>この分野の課題</b>${c.sol.map((s) => SOLN[s]).filter(Boolean).map((s) => `<a href="solutions/${s.slug}.html">${esc(s.title)}</a>`).join('')}</div></div>`; }).join('')}
 <p class="note rv" style="margin-top:40px">シャープの法人向け商品は、ここに載せていないものも含めて取り扱っています。各商品の説明はシャープ公式サイトの情報をもとにしています。機種・仕様・最新の情報は <a href="https://jp.sharp/business/products/" target="_blank" rel="noopener">シャープ 法人向け製品情報一覧 ↗</a> でご確認ください。価格はすべてお見積りです。</p>
 <p class="rv" style="margin-top:24px"><a class="btn line" href="solutions.html">課題から探す →</a> <a class="btn line" href="service.html">サービス一覧へ</a></p></div></section>
