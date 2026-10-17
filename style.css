@@ -2173,3 +2173,12 @@ body.e nav .hs-list .hs-all a,body.e nav.open .hs-list .hs-all a{color:var(--red
 .ix3 i{position:absolute;right:24px;top:50%;transform:translateY(-50%);font-style:normal;font-family:var(--en);font-weight:500;font-size:clamp(32px,4vw,48px);color:var(--red);letter-spacing:-.04em}
 .ix3 a:hover{background:var(--red);color:#fff}.ix3 a:hover small,.ix3 a:hover span,.ix3 a:hover i{color:#fff}
 @media (max-width:760px){.ix3{grid-template-columns:1fr}}
+/* スマホの下部固定ボタン（サービス・商品・課題・業種のページ） */
+.mbar{display:none}
+@media (max-width:760px){
+.mbar{display:grid;grid-template-columns:2fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:90;box-shadow:0 -4px 16px rgba(0,0,0,.12);padding-bottom:env(safe-area-inset-bottom);background:#fff}
+.mbar a{display:flex;align-items:center;justify-content:center;min-height:56px;font-weight:900;font-size:15px}
+.mbar a:first-child{background:var(--red);color:#fff}
+.mbar a:last-child{color:var(--ink);border-top:1px solid var(--line)}
+body:has(.mbar) footer{padding-bottom:72px}
+}

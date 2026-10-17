@@ -137,7 +137,7 @@ const SL_SOL = { 'cyber-security': 'ai-it', 'office-move': 'ai-it', 'no-inquiry'
 const page = (file, title, desc, body, { noCta = false, splashOn = false, css = '', cls = '', noindex = false } = {}) => {
   if (!noindex) sitemap.push(file);
   if (body.includes('<!--STORY:')) STORY_PENDING.push(file);
-  let html = head(`${title} | 株式会社メディアブレイン`, desc, css, cls, file, noindex) + (splashOn ? splash : '') + header(file) + body + (noCta ? '' : cta) + footer;
+  let html = head(`${title} | 株式会社メディアブレイン`, desc, css, cls, file, noindex) + (splashOn ? splash : '') + header(file) + body + (noCta ? '' : cta) + (/^(service\.html|products|solutions\/(?!story)|industry\/)/.test(file) ? `<div class="mbar" role="region" aria-label="お問い合わせ"><a href="contact.html?kind=consult">お問い合わせ・ご相談</a><a href="tel:${TEL}">電話する</a></div>` : '') + footer;
   // pages in a subfolder (e.g. blog/<slug>.html): prefix relative links with ../
   const up = '../'.repeat(file.split('/').length - 1);
   if (up) {
