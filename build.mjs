@@ -2306,14 +2306,20 @@ ${SCATS.map(([id, ja, en]) => { const ss = ord.filter((s) => s.cat === id); retu
   const base = readFileSync(join(OUT, 'llms.txt'), 'utf8').split(MK)[0].trimEnd();
   const auto = [MK, `- [サービス（課題・商品・業種から探す）](${SITE}service.html) / [かんたんセルフチェック](${SITE}selfcheck.html)`,
     ...SCATS.map(([id, ja]) => `- ${ja}: ` + solutions.filter((s) => s.cat === id).map((s) => `[${s.title}](${SITE}solutions/${s.slug}.html)`).join(' / ')),
-    '', '## AIアプリ開発（自動生成）', `- [AIアプリ開発](${SITE}ai-dev.html): 生成AI・業務支援AIの導入と開発`, ...(existsSync(join(OUT, 'data/aidev-detail.mjs')) ? (await import('./data/aidev-detail.mjs')).aidevDetail.map((d) => `- [${d.h}](${SITE}ai-dev/${d.slug}.html): ${d.catch}`) : []), '', '## 業種から探す（自動生成）', ...industries.map((d) => `- [${d.ja}](${SITE}industry/${d.id}.html): ${d.catch}`),
+    '', '## AIアプリ開発（自動生成）', `- [AIアプリ開発](${SITE}ai-dev.html): 生成AI・業務支援AIの導入と開発`, ...(existsSync(join(OUT, 'data/aidev-detail.mjs')) ? [...(await import('./data/aidev-detail.mjs')).aidevDetail, ...AI_MORE].map((d) => `- [${d.h}](${SITE}ai-dev/${d.slug}.html): ${d.catch}`) : []), '', '## 業種から探す（自動生成）', ...industries.map((d) => `- [${d.ja}](${SITE}industry/${d.id}.html): ${d.catch}`),
     '', '## 取り扱い商品・サービス（自動生成）', ...PCATS.map((c) => `- [${c.ja}](${SITE}products.html#pc-${c.id}): ${c.lead}`)].join('\n');
   writeFileSync(join(OUT, 'llms.txt'), `${base}\n\n${auto}\n`);
 }
 
+// AIサービスの追加分（data/aidev-more1.mjs・aidev-more2.mjs）とグループ
+const AI_MORE = [];
+for (const [f, n] of [['aidev-more1', 'aidevMore1'], ['aidev-more2', 'aidevMore2']]) if (existsSync(join(OUT, `data/${f}.mjs`))) AI_MORE.push(...((await import(`./data/${f}.mjs`))[n] || []));
+const AI_GROUP = [['docs', '社内の情報と文書', 'KNOWLEDGE & DOCUMENT'], ['customer', 'お客様対応', 'CUSTOMER'], ['sales', '営業・採用・マーケティング', 'SALES & MARKETING'], ['field', '現場とデータ', 'FIELD & DATA'], ['app', '業務アプリと定着', 'APP & ADOPTION']];
+const AI_GOF = { knowledge: 'docs', document: 'docs', reading: 'docs', chat: 'customer', sales: 'sales', app: 'app', custom: 'app', literacy: 'app' };
 // ---------- ai-dev/<slug>.html（AIアプリ開発の各サービス。データは data/aidev-detail.mjs。2026-10-17） ----------
 {
-  const { aidevDetail = [] } = existsSync(join(OUT, 'data/aidev-detail.mjs')) ? await import('./data/aidev-detail.mjs') : {};
+  const { aidevDetail: AD0 = [] } = existsSync(join(OUT, 'data/aidev-detail.mjs')) ? await import('./data/aidev-detail.mjs') : {};
+  const aidevDetail = [...AD0, ...AI_MORE];
   aidevDetail.forEach((d, i) => {
     const nb = [aidevDetail[i - 1], aidevDetail[i + 1]];
     const ld = JSON.stringify([{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ホーム', SITE], ['サービス', SITE + 'service.html'], ['AIアプリ開発', SITE + 'ai-dev.html'], [d.h, `${SITE}ai-dev/${d.slug}.html`]].map(([name, item], k) => ({ '@type': 'ListItem', position: k + 1, name, item })) }, { '@context': 'https://schema.org', '@type': 'Service', name: d.h, description: d.lead, url: `${SITE}ai-dev/${d.slug}.html`, areaServed: '山梨県', provider: { '@type': 'Organization', name: '株式会社メディアブレイン', url: SITE } }]);
@@ -2339,12 +2345,12 @@ ${faqSec(d.faq)}
   const { aidev: d } = await import('./data/aidev.mjs');
   const ss = d.sols.map((x) => solutions.find((s) => s.slug === x)).filter(Boolean);
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Service', name: 'AIアプリ開発・業務支援AIの導入', serviceType: 'AIを活用した業務支援アプリケーションの導入・開発支援', description: d.lead, url: `${SITE}ai-dev.html`, areaServed: '山梨県', provider: { '@type': 'Organization', name: '株式会社メディアブレイン', url: SITE } });
-  page('ai-dev.html', 'AIアプリ開発｜生成AI・業務支援AIの導入と開発', esc(`生成AIを、現場の道具に。社内ナレッジAI、問い合わせ対応AI、文書づくり、営業支援、kintone×AI、自社専用アプリまで。山梨のメディアブレインが、小さく試して根づくまで伴走します。`), bigHero('AI APP DEVELOPMENT', 'AIを、<br>現場の道具に。', esc(d.lead), 'svc-dx.jpg', [['#ai-menu', 'SERVICE MENU', 'できること', d.menu.length], ['#ai-flow', 'HOW WE WORK', '進め方', d.steps.length]]) + `
+  page('ai-dev.html', 'AIアプリ開発｜生成AI・業務支援AIの導入と開発', esc(`生成AIを、現場の道具に。社内ナレッジAI、問い合わせ対応AI、文書づくり、営業支援、kintone×AI、自社専用アプリまで。山梨のメディアブレインが、小さく試して根づくまで伴走します。`), bigHero('AI APP DEVELOPMENT', 'AIを、<br>現場の道具に。', esc(d.lead), 'svc-dx.jpg', [['#ai-menu', 'SERVICE MENU', 'できること', d.menu.length + AI_MORE.length], ['#ai-flow', 'HOW WE WORK', '進め方', d.steps.length]]) + `
 <script type="application/ld+json">${ld}</script>
 <section><div class="wrap">${sh('Issues', 'こんなお悩みはありませんか')}
 <div class="ind-sc">${d.pains.map(([h, p], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div></div></section>
 <section class="soft" id="ai-menu"><div class="wrap">${sh('Service Menu', 'メディアブレインのAIでできること')}
-<div class="aim">${d.menu.map((m, i) => `<div class="aim-c rv"><small>${String(i + 1).padStart(2, '0')} ／ ${m.en}</small><h3>${esc(m.h)}</h3><p>${esc(m.p)}</p><div class="chips">${m.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div><a class="more-l" href="ai-dev/${['knowledge', 'chat', 'document', 'sales', 'app', 'reading', 'custom', 'literacy'][i]}.html">詳しく見る →</a>${m.link ? `<a class="more-l" href="${m.link[0]}">${esc(m.link[1])} →</a>` : ''}</div>`).join('')}</div></div></section>
+${(() => { const all = [...d.menu.map((m) => ({ ...m, group: AI_GOF[m.slug] })), ...AI_MORE]; let n = 0; return `<nav class="cat-nav rv" aria-label="AIサービスの分野">${AI_GROUP.map(([g, ja, en]) => `<a href="ai-dev.html#ag-${g}"><small>${en}</small>${esc(ja)}<i>${all.filter((m) => m.group === g).length}</i></a>`).join('')}</nav>` + AI_GROUP.map(([g, ja, en]) => { const ms = all.filter((m) => m.group === g); return ms.length ? `<div class="ag" id="ag-${g}"><h3 class="ag-h rv"><small>${en}</small>${esc(ja)}</h3><div class="aim">${ms.map((m) => `<div class="aim-c rv"><small>${String(++n).padStart(2, '0')} ／ ${esc(m.en)}</small><h3>${esc(m.h)}</h3><p>${esc(m.p)}</p><div class="chips">${(m.tags || []).map((t) => `<span>${esc(t)}</span>`).join('')}</div><a class="more-l" href="ai-dev/${m.slug}.html">詳しく見る →</a>${m.link ? `<a class="more-l" href="${m.link[0]}">${esc(m.link[1])} →</a>` : ''}</div>`).join('')}</div></div>` : ''; }).join(''); })()}</div></section>
 ${d.scenes?.length ? `<section><div class="wrap">${sh('Use cases', '部署・業種ごとの使いどころ')}<div class="ind-sc">${d.scenes.map(([h, p], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div><p class="note rv" style="margin-top:24px">※ 使いどころの例です。AIの回答は、人が確認してから使うことを前提にしています。</p></div></section>` : ''}
 <section class="soft" id="ai-flow"><div class="wrap">${sh('How we work', '進め方 ── 小さく試して、根づかせる')}
 <ol class="aif">${d.steps.map(([h, p], i) => `<li class="rv"><b>STEP ${i + 1}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol></div></section>
