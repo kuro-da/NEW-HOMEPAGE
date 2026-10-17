@@ -2246,7 +2246,7 @@ body.e nav .hs-list .hs-all a,body.e nav.open .hs-list .hs-all a{color:var(--red
 .glo{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:2px;background:var(--line);margin:0}
 .glo>div{background:#fff;padding:20px 22px}
 .glo dt{font-size:18px;font-weight:900}.glo dt small{display:block;font-size:11px;color:#888;font-weight:400}
-.glo dd{margin:8px 0 0;font-size:14px;line-height:1.9;color:#444}.glo dd a{color:var(--red);font-weight:700;font-size:13px;white-space:nowrap}
+.glo dd{margin:8px 0 0;font-size:14px;line-height:1.9;color:#444}.glo dd a{color:var(--red);font-weight:700;font-size:13px;display:inline-block;max-width:100%}
 .aipl{display:flex;align-items:stretch;gap:10px}
 .aipl>i{align-self:center;font-style:normal;color:var(--red);font-weight:900;font-size:20px}
 .aipl-c{flex:1;border:1px solid var(--line);border-top:4px solid var(--red);padding:22px 20px;display:flex;flex-direction:column;gap:8px;background:#fff}
