@@ -2351,3 +2351,36 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
 .g360-ban li.is-soon{border-top-color:#777}
 .g360-ban>i{position:absolute;right:20px;top:16px;font-style:normal;font-family:var(--en);font-size:11px;letter-spacing:.2em;opacity:.8}
 @media (max-width:760px){.g360-ban{grid-template-columns:1fr}.g360-ban>i{position:static}}
+/* 課題ページ: 問い合わせにつながる構成（2026-10-17） */
+.sol-qcta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:20px;position:relative;z-index:1}
+.sol-tel{font-family:var(--en);font-weight:700;font-size:17px;color:var(--red);white-space:nowrap}
+.sol-chk li{position:relative;padding:12px 14px 12px 44px;background:#fff;border:1px solid var(--line);margin-bottom:8px;list-style:none;font-weight:700}
+.sol-chk li::before{content:"✓";position:absolute;left:14px;top:50%;width:20px;height:20px;margin-top:-10px;border:2px solid var(--red);border-radius:3px;color:var(--red);font-size:13px;font-weight:900;line-height:16px;text-align:center}
+.sol-chk{padding:0}
+.sol-why{background:var(--soft);padding:18px 20px;border-left:4px solid var(--red)}
+.sol-why .how{font-size:14px;line-height:1.9;margin:0}
+.sol-mid{background:var(--red);color:#fff;padding-block:clamp(40px,6vw,64px);text-align:center}
+.sol-mid-h{font-size:clamp(20px,3vw,30px);font-weight:900;line-height:1.5;margin-bottom:10px}
+.sol-mid p{font-size:14px;opacity:.92}
+.sol-mid .sol-qcta{justify-content:center}
+.sol-mid .sol-tel{color:#fff}
+.sol-mid small{display:block;margin-top:14px;font-size:12px;opacity:.85}
+.st2-fold details>summary{list-style:none;cursor:pointer;background:var(--ink);color:#fff;padding:22px 0}
+.st2-fold details>summary::-webkit-details-marker{display:none}
+.st2-fold summary .wrap{display:flex;align-items:center;gap:14px;font-weight:900;font-size:clamp(16px,2vw,20px)}
+.st2-fold summary small{font-family:var(--en);font-size:11px;letter-spacing:.22em;color:var(--red)}
+.st2-fold summary i{margin-left:auto;font-style:normal;font-size:24px;transition:transform .3s}
+.st2-fold details[open] summary i{transform:rotate(45deg)}
+.fcta{position:fixed;right:20px;bottom:20px;z-index:80;background:var(--red);color:#fff;font-weight:900;font-size:14px;padding:14px 22px;box-shadow:0 8px 24px rgba(0,0,0,.18);opacity:0;transform:translateY(16px);pointer-events:none;transition:.3s}
+.fcta.on{opacity:1;transform:none;pointer-events:auto}
+.fcta:hover{background:#b3150f;color:#fff}
+@media (max-width:900px){.fcta{display:none}}
+/* 一覧のカード: 説明は3行までにして、読みやすく */
+.bz-link span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* 読みやすさ: 長い段落の幅をおさえる・折りたたみ */
+.bz-p,.how,.cat-lead,.svf-lead,.lead,.bzp-msg p{max-width:44em}
+.kz-trd summary{list-style:none;cursor:pointer;position:relative;padding-right:28px}
+.kz-trd summary::-webkit-details-marker{display:none}
+.kz-trd summary::after{content:"＋";position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--red);font-weight:900}
+.kz-trd[open] summary::after{content:"－"}
+.kz-trd p{margin-top:10px}

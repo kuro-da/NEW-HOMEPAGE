@@ -309,3 +309,14 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     n.textContent = c;
   });
 })();
+
+// 課題ページ: 物語の折りたたみを、リンクで開く ／ 右下の「相談する」ボタンをスクロール後に出す
+(() => {
+  const det = document.querySelector('.st2-fold details');
+  const openIfInside = () => { if (det && location.hash) { const t = document.querySelector(location.hash); if (t && det.contains(t)) { det.open = true; t.scrollIntoView(); } } };
+  openIfInside(); addEventListener('hashchange', openIfInside);
+  const f = document.querySelector('.fcta'); if (!f) return;
+  const end = document.querySelector('.cta-band, footer');
+  const up = () => { const nearEnd = end && end.getBoundingClientRect().top < innerHeight; f.classList.toggle('on', scrollY > 500 && !nearEnd); };
+  addEventListener('scroll', up, { passive: true }); up();
+})();
