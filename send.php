@@ -57,7 +57,7 @@ $kinds = [
     'new' => '新卒', 'mid' => '中途', 'intern' => 'インターン', 'talk' => 'まずは話を聞いてみたい',
 ];
 $topics = [
-    'sales' => '営業AI（GROWTH PLUS+・AIテレアポ）', 'energy' => '節電（アイグリーズ）', 'web' => 'ホームページ', 'people' => 'カスハラ対策',
+    'sales' => '営業AI（GROWTH PLUS+・AIテレアポ）', 'energy' => '節電（アイグリーズ）', 'web' => 'ホームページ', 'people' => 'カスハラ対策', 'training' => '人財育成・研修（COMMUNIA）', 'brand' => 'インナーブランディング', 'outer' => 'アウターブランディング', 'newsletter' => '社内報制作', 'consulting' => '経営・組織づくり（コンサルティング）',
     'office' => '複合機・OA機器', 'ict' => 'ICT・セキュリティ', 'place' => '場づくり（サイネージ・ビッグパッド・家具）', 'food' => '飲食事業', 'other' => 'その他',
 ];
 $statuses = ['student' => '在学中', 'working' => '在職中', 'off' => '離職中', 'other' => 'その他'];

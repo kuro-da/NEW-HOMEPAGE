@@ -1095,7 +1095,7 @@ page('contact.html', 'お問い合わせ｜OA機器・ICT・HPのご相談', 'OA
 <p class="note">受付時間 月～金 9:30～18:00。土日祝日・年末年始・夏期休暇中は、翌営業日以降の対応となります。内容によっては、メール以外の方法でご回答する場合があります。法人のお客様向けのフォームです（個人のお客様への直接販売は行っておりません）。</p>
 <form data-form="contact" novalidate>
 <label>お問い合わせ種別<small>必須</small><select name="kind" required><option value="">選択してください</option>${opt([['docs', '資料請求'], ['trial', '無料診断・無料試算・無料デモの申し込み'], ['quote', 'お見積り依頼'], ['consult', '導入のご相談'], ['partner', 'ご販売店様（卸）のご相談'], ['other', 'その他']])}</select></label>
-<label>ご関心のあるコト<select name="topic" data-l="関心分野"><option value="">選択してください</option>${opt([['sales', '営業が育ち、売上が伸びる（GROWTH PLUS+・AIテレアポ）'], ['energy', '電気代を減らしたい（節電・アイグリーズ）'], ['web', '問い合わせ・応募が来るHP'], ['people', 'カスハラ対策'], ['office', '複合機・プリンター・OA機器'], ['ict', 'ビジネスフォン・PC・セキュリティ'], ['place', 'デジタルサイネージ・ビッグパッド・オフィス家具'], ['brand', 'インナーブランディング'], ['outer', 'アウターブランディング（ロゴ・会社案内・HP・動画・イベント）'], ['newsletter', '社内報制作'], ['consulting', '経営・組織づくり（代表によるコンサルティング）'], ['food', '飲食事業（キッチンカー・店舗）'], ['other', 'その他']])}</select></label>
+<label>ご関心のあるコト<select name="topic" data-l="関心分野"><option value="">選択してください</option>${opt([['sales', '営業が育ち、売上が伸びる（GROWTH PLUS+・AIテレアポ）'], ['energy', '電気代を減らしたい（節電・アイグリーズ）'], ['web', '問い合わせ・応募が来るHP'], ['people', 'カスハラ対策'], ['office', '複合機・プリンター・OA機器'], ['ict', 'ビジネスフォン・PC・セキュリティ'], ['place', 'デジタルサイネージ・ビッグパッド・オフィス家具'], ['brand', 'インナーブランディング'], ['outer', 'アウターブランディング（ロゴ・会社案内・HP・動画・イベント）'], ['newsletter', '社内報制作'], ['training', '人財育成・研修（COMMUNIA）'], ['consulting', '経営・組織づくり（代表によるコンサルティング）'], ['food', '飲食事業（キッチンカー・店舗）'], ['other', 'その他']])}</select></label>
 <label>会社名<small>必須</small><input name="company" data-l="会社名" autocomplete="organization" required></label>
 <label>ご担当者名<small>必須</small><input name="name" data-l="お名前" autocomplete="name" required></label>
 <label>メールアドレス<small>必須</small><input name="email" data-l="メール" type="email" autocomplete="email" required></label>
@@ -1268,7 +1268,7 @@ ${vtrioSec}
 
 <section class="soft"><div class="wrap">
 ${sh('Case Study', 'コトの実績（導入実績）', 'works.html')}
-<div class="grid3">${cases.slice(0, 6).map(wcard).join('')}</div></div></section>
+<div class="grid3 wk-feat">${cases.slice(0, 7).map(wcard).join('')}</div></div></section>
 
 <section><div class="wrap split">
 <div class="im rv"><img src="${A('office1f.jpg')}" alt="メディアブレイン本社 1F" loading="lazy" style="aspect-ratio:3/4;max-height:620px"></div>
