@@ -81,6 +81,12 @@
 - [在庫・発注の補助AI](https://www.media-b.com/ai-dev/inventory.html): 発注の迷いに、目安を添える。
 - [書類チェックの補助AI](https://www.media-b.com/ai-dev/contract.html): 確認作業の見落としを、減らす。
 - [経営ダッシュボード×AI](https://www.media-b.com/ai-dev/dashboard.html): 数字の変化に、気づける画面を。
+- [介護・福祉向けAIパッケージ](https://www.media-b.com/ai-dev/pkg-care.html): 記録の時間を、ご利用者と向き合う時間に。
+- [建設・不動産向けAIパッケージ](https://www.media-b.com/ai-dev/pkg-build.html): 現場の記録を、事務所で迷わない形に。
+- [小売・飲食向けAIパッケージ](https://www.media-b.com/ai-dev/pkg-retail.html): 店の仕事を、少しずつ手放せる形に。
+- [宿泊・観光向けAIパッケージ](https://www.media-b.com/ai-dev/pkg-tourism.html): おもてなしの時間を、案内の手間から取り戻す。
+- [学校・教育向けAIパッケージ](https://www.media-b.com/ai-dev/pkg-school.html): 子どもと向き合う時間のために、文書の手間を軽く。
+- [製造・物流向けAIパッケージ](https://www.media-b.com/ai-dev/pkg-maker.html): 現場の確認と記録を、続けやすい形に。
 
 ## 業種から探す（自動生成）
 - [一般オフィス](https://www.media-b.com/industry/office.html): 毎日使うオフィス環境を、ひとつの窓口で
