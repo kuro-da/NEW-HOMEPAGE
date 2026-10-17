@@ -712,6 +712,7 @@ ${p.links ? `<div class="pd-lk rv">${p.links.map(([u, t]) => `<a href="${u}" tar
 ${rel.length ? `<section><div class="wrap">${sh('Case Study', '関連する導入実績', 'works.html')}<div class="grid3">${rel.map(wcard).join('')}</div></div></section>` : ''}
 ${solSec(solsFor(p.slug))}
 ${siteSec(sitesForPcat((PCATS.find((c) => c.items.includes(p.slug)) || {}).id), 'あわせて見たい専門サイト', ' soft')}
+${p.uses?.length ? `<section class="soft"><div class="wrap">${sh('Scenes', 'こんな場面に')}<div class="ind-sc">${p.uses.map(([h, d], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${esc(h)}</h3><p>${esc(d)}</p></div>`).join('')}</div></div></section>` : ''}
 ${indFor(p.slug) ? `<section style="padding-block:32px 0"><div class="wrap">${indFor(p.slug)}</div></section>` : ''}
 ${faqSec(p.faq)}
 <section class="soft"><div class="wrap">${sh('Related', '関連するサービス・商品', 'service.html')}
