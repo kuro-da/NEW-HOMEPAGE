@@ -560,7 +560,7 @@ const svcHero = () => { const vid = existsSync(join(OUT, 'assets/stock/svc-hero2
 <p class="svh-l">私たちは「モノ」を売る会社ではありません。営業が育つ、固定費が減る、問い合わせが来る、人が辞めない。そんな「コト」を実現する会社です。商品は、そのための手段にすぎません。</p>
 <div class="svh-q"><a href="#find-issue"><small>BY ISSUE</small>課題から探す<i>${solutions.length}</i></a><a href="#find-product"><small>BY PRODUCT</small>商品・サービスから探す<i>${new Set(PCATS.flatMap((c) => c.items)).size}</i></a></div></div></section>`; };
 const svcFinder = () => `<section class="svf" id="find"><div class="wrap">
-<div class="svf-tabs" role="tablist"><input type="radio" name="svf" id="svf-i" checked><label for="svf-i" id="find-issue">課題から探す<small>BY ISSUE</small></label><input type="radio" name="svf" id="svf-p"><label for="svf-p" id="find-product">商品・サービスから探す<small>BY PRODUCT</small></label>
+<div class="svf-tabs"><input type="radio" name="svf" id="svf-i" checked aria-label="課題から探す"><label for="svf-i" id="find-issue">課題から探す<small>BY ISSUE</small></label><input type="radio" name="svf" id="svf-p" aria-label="商品・サービスから探す"><label for="svf-p" id="find-product">商品・サービスから探す<small>BY PRODUCT</small></label>
 <div class="svf-pn svf-pi">
 <p class="svf-lead">経営の課題を${SCATS.length}つの分野、${solutions.length}のお困りごとに分けました。当てはまるものを選ぶと、原因・解決の進め方・使える商品がわかります。</p>
 <div class="svq rv" id="svq"><div class="svq-h"><small>QUICK FINDER</small><b>2つ選ぶだけで、当てはまる課題がわかります</b></div>
