@@ -2396,3 +2396,8 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
 .kz-trd summary::after{content:"＋";position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--red);font-weight:900}
 .kz-trd[open] summary::after{content:"－"}
 .kz-trd p{margin-top:10px}
+/* ブログのカテゴリ絞り込み（件数つき）と特集 women.html（2026-10-17） */
+.tabs button i{font-style:normal;font-family:var(--en);font-size:11px;margin-left:6px;color:var(--red)}
+@media (max-width:760px){.tabs.bcat{gap:8px}.tabs.bcat button{padding:10px 14px;border:1px solid var(--line);font-size:13px}.tabs.bcat button.on{border-color:var(--red);background:var(--pink)}}
+.w-th{margin-top:clamp(32px,5vw,56px)}.w-th:first-of-type{margin-top:8px}
+.w-th-l{font-size:14px;line-height:1.9;color:var(--mute);margin:6px 0 20px;max-width:44em}

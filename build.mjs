@@ -31,7 +31,7 @@ const NAV = [
   ['e1000.html', 'ENTRE 1000', []],
   ['vision.html', 'ビジョン', [['vision.html#philosophy', '経営理念'], ['vision.html#kokoroe', 'メディアブレインの心得'], ['vision.html#brand', 'ブランドビジョン'], ['company.html', '会社概要'], ['jindo.html', '人道（代表のブログ）'], ['partner.html', 'ご販売店様へ']]],
   ['group.html', 'MBグループ', [['group.html#mediabrain', 'メディアブレイン'], ['group.html#sanshido', '山紫堂'], ['group.html#medicos', 'メディコス'], ['group.html#okuda', '奥田商会'], ['group.html#oakfield', 'オークフィールド'], ['group.html#taskraiz', 'タスクライズ'], ['group.html#agriyell', 'メディアブレインアグリエール'], ['group.html#senyo', 'センヨフーズ'], ['group.html#academy', 'メディアブレインユナイテッドアカデミー']]],
-  ['service.html', 'サービス', [['#h', '探す'], ['service.html', 'サービス一覧'], ['solutions.html', '課題から探す'], ['products.html', '商品・サービスから探す'], ['solutions.html#industry', '業種から探す'], ['selfcheck.html', 'かんたんセルフチェック'], ['#h', 'GROWTH 360'], ['growth360.html', 'GROWTH 360 シリーズ'], ['sites/growth/index.html', 'GROWTH PLUS+'], ['sites/growth-lab/index.html', 'GROWTH LAB'], ['products/gift-printer.html', 'GROWTH PRINTER（Gプリ）'], ['newsletter-service.html', 'GROWTH MEDIA（社内報）'], ['#h', 'AI・DX'], ['ai-dev.html', 'AIアプリ開発'], ['ai-teleapo.html', 'AIテレアポ'], ['sites/kintone/index.html', 'kintone 導入支援'], ['service.html#k-ict', 'ICT・セキュリティ'], ['#h', 'Web・ブランディング'], ['web.html', '売れるHP'], ['sites/concierge/index.html', 'MBコンシェル（HP・Web制作）'], ['branding.html', 'ブランディング'], ['#h', '人と組織'], ['sites/pcs/index.html', 'COMMUNIA（人財育成）'], ['consulting.html', '代表によるコンサルティング'], ['service.html#k-people', 'カスハラ対策'], ['#h', 'オフィス・環境'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-energy', '節電・アイグリーズ'], ['service.html#k-place', '場づくり']]],
+  ['service.html', 'サービス', [['#h', '探す'], ['service.html', 'サービス一覧'], ['solutions.html', '課題から探す'], ['products.html', '商品・サービスから探す'], ['solutions.html#industry', '業種から探す'], ['selfcheck.html', 'かんたんセルフチェック'], ['#h', 'GROWTH 360'], ['growth360.html', 'GROWTH 360 シリーズ'], ['sites/growth/index.html', 'GROWTH PLUS+'], ['sites/growth-lab/index.html', 'GROWTH LAB'], ['products/gift-printer.html', 'GROWTH PRINTER（Gプリ）'], ['newsletter-service.html', 'GROWTH MEDIA（社内報）'], ['#h', 'AI・DX'], ['ai-dev.html', 'AIアプリ開発'], ['ai-teleapo.html', 'AIテレアポ'], ['sites/kintone/index.html', 'kintone 導入支援'], ['service.html#k-ict', 'ICT・セキュリティ'], ['#h', 'Web・ブランディング'], ['web.html', '売れるHP'], ['sites/concierge/index.html', 'MBコンシェル（HP・Web制作）'], ['branding.html', 'ブランディング'], ['#h', '人と組織'], ['sites/pcs/index.html', 'COMMUNIA（人財育成）'], ['consulting.html', '代表によるコンサルティング'], ['women.html', '特集：女性が活躍する職場'], ['service.html#k-people', 'カスハラ対策'], ['#h', 'オフィス・環境'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-energy', '節電・アイグリーズ'], ['service.html#k-place', '場づくり']]],
   ['works.html', '導入実績', []],
   ['news.html', 'お知らせ', [['news.html', 'お知らせ'], ['story/index.html', 'MB STORY（社内報）'], ['blog.html', 'ブログ']]],
   ['jindo.html', '人道', []],
@@ -1348,6 +1348,13 @@ ${sh('Case Study', 'コトの実績（導入実績）', 'works.html')}
 //   書き方のルール: 現代の自然な日本語で。古めかしい・大げさな言い回しは使わない。料金・社内の数字・個人情報・お客様の非公開情報は書かない。
 // blog は data/blog.mjs にある
 const posts = blog.filter((p) => !p.draft).sort((a, b) => b.date.localeCompare(a.date));
+// ブログのカテゴリ（2026-10-17 整理）。並び順＝一覧のタブの順。id は blog.html#cat-<id> で直接開ける
+const BCAT = [['AI活用', 'ai'], ['業種別のヒント', 'industry'], ['人と組織', 'people'], ['オフィス・IT・セキュリティ', 'office'], ['集客・Web', 'web'], ['お知らせ', 'news'], ['地方共創', 'local']];
+const bcatId = (c) => 'cat-' + ((BCAT.find(([n]) => n === c) || [])[1] || 'other');
+// 特集「女性が活躍する職場」（women.html）。記事は data/blog.mjs の feature: 'women'、theme で束ねる
+const WOMEN_REF = 'contact.html?kind=consult&amp;topic=consulting&amp;ref=' + encodeURIComponent('女性が活躍する職場');
+const womenPosts = posts.filter((p) => p.feature === 'women');
+const featBand = (lead) => `<section class="smb"><a class="smb-in rv" href="women.html"><span class="smb-im"><img src="assets/stock/jp-meeting.jpg" alt="" loading="lazy"></span><span class="smb-tx"><small>SPECIAL FEATURE</small><b>女性が活躍する職場</b><span>${lead}</span><em>特集を読む →</em></span></a></section>`;
 const bcard = (p) => `<a href="blog/${p.slug}.html" class="ncard rv" data-c="${esc(p.cat)}"><div class="im">${p.thumb ? `<img src="${BA(p.thumb)}" alt="" loading="lazy">` : `<img class="logo-ph" src="${A('logo.png')}" alt="" loading="lazy">`}</div><div class="meta"><time>${p.date.replace(/-/g, '.').slice(2)}</time><span class="ct">${esc(p.cat)}</span></div><h3>${esc(p.title)}</h3></a>`;
 
 // ---------- 売れるHP (web.html): MBコンシェル (mb-concierge.com) merged into the corporate site. No prices on this page. ----------
@@ -1447,22 +1454,24 @@ ${sh('Blog', 'お役立ちブログ', 'blog.html')}
 <a class="tel rv" href="tel:${TEL}">TEL ${TEL}</a></div></section>`, { noCta: true });
 
 // ---------- blog.html + blog/<slug>.html ----------
-const cats = [...new Set(posts.map((p) => p.cat))];
-page('blog.html', 'ブログ｜ホームページ・ITのお役立ち情報', 'ホームページの運用、ITツール、パソコンの困りごとなど、山梨の中小企業に役立つ情報をメディアブレインがお届けします。', heroImg('svc-office.jpg', 'Blog', 'ブログ', 'ホームページの運用やITツールなど、仕事に役立つ情報をお届けします。') + `
-<section><div class="wrap"><div class="tabs">${['ALL', ...cats].map((t, i) => `<button data-f="${esc(t)}"${i ? '' : ' class="on"'}>${esc(t)}</button>`).join('')}</div>
+const cats = [...BCAT.map(([n]) => n).filter((n) => posts.some((p) => p.cat === n)), ...new Set(posts.map((p) => p.cat).filter((c) => !BCAT.some(([n]) => n === c)))];
+page('blog.html', 'ブログ｜仕事に役立つお役立ち情報', 'AI活用、業種別のヒント、人と組織づくり、オフィス・IT・セキュリティ、集客・Webなど、山梨の中小企業に役立つ情報をメディアブレインがお届けします。', heroImg('svc-office.jpg', 'Blog', 'ブログ', 'AI活用、人と組織、オフィス・IT、集客・Webなど、仕事に役立つ情報をカテゴリ別にお届けします。') + `
+${featBand('話を聞く場のつくり方、設備の見直し、制度を使いやすくする工夫など。職場づくりのヒントを特集にまとめました。')}
+<section><div class="wrap"><div class="tabs bcat" role="tablist" aria-label="カテゴリで絞り込む"><button data-f="ALL" id="cat-all" class="on">すべて<i>${posts.length}</i></button>${cats.map((t) => `<button data-f="${esc(t)}" id="${bcatId(t)}">${esc(t)}<i>${posts.filter((p) => p.cat === t).length}</i></button>`).join('')}</div>
 <div class="ncards">${posts.map(bcard).join('')}</div></div></section>`);
 
 posts.forEach((p, i) => {
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, datePublished: p.date, url: `${SITE}blog/${p.slug}.html`, author: { '@type': 'Organization', name: '株式会社メディアブレイン' }, publisher: { '@type': 'Organization', name: '株式会社メディアブレイン' } });
   const nb = [posts[i + 1], posts[i - 1]];
   page(`blog/${p.slug}.html`, `${p.title}｜ブログ`, esc(plain(p)), `<div class="phero" data-en="Blog"><div class="wrap">
-<div class="crumb"><a href="index.html">HOME</a> / <a href="blog.html">ブログ</a></div><div class="en-l">BLOG</div><h1 style="font-size:clamp(24px,3.4vw,40px)">${esc(p.title)}</h1>
-<p class="bmeta"><time datetime="${p.date}">${p.date.replace(/-/g, '.')}</time><span>${esc(p.cat)}</span></p></div></div>
+<div class="crumb"><a href="index.html">HOME</a> / <a href="blog.html">ブログ</a> / <a href="blog.html#${bcatId(p.cat)}">${esc(p.cat)}</a></div><div class="en-l">BLOG</div><h1 style="font-size:clamp(24px,3.4vw,40px)">${esc(p.title)}</h1>
+<p class="bmeta"><time datetime="${p.date}">${p.date.replace(/-/g, '.')}</time><a href="blog.html#${bcatId(p.cat)}"><span>${esc(p.cat)}</span></a>${p.feature === 'women' ? '<a href="women.html"><span>特集：女性が活躍する職場</span></a>' : ''}</p></div></div>
 <section><div class="wrap"><article class="post">
 ${p.thumb && !p.body.includes(`(${p.thumb})`) ? `<figure><img src="${BA(p.thumb)}" alt="" loading="lazy"></figure>` : ''}
 ${md(p.body)}
 </article>
-<div class="post-cta"><p>ホームページの集客・採用・スマホ対応が気になったら、無料診断をご利用ください。</p><a class="btn" href="${WEB_CTA}">HP無料診断を申し込む →</a><a class="btn line" href="web.html">売れるHPについて</a></div>
+${p.feature === 'women' ? `<div class="post-cta"><p>職場づくりのことは、今の状況をうかがうところから一緒に考えます。設備・制度・社内の雰囲気づくりまで、まとめてご相談ください。</p><a class="btn" href="${WOMEN_REF}">職場づくりを相談する →</a><a class="btn line" href="women.html">特集「女性が活躍する職場」へ</a></div>
+<section class="soft" style="margin-top:56px"><div class="wrap">${sh('Special Feature', '特集「女性が活躍する職場」のほかの記事', 'women.html')}<div class="ncards">${womenPosts.filter((x) => x !== p).map(bcard).join('')}</div></div></section>` : `<div class="post-cta"><p>ホームページの集客・採用・スマホ対応が気になったら、無料診断をご利用ください。</p><a class="btn" href="${WEB_CTA}">HP無料診断を申し込む →</a><a class="btn line" href="web.html">売れるHPについて</a></div>`}
 ${nextMark(`blog/${p.slug}.html`)}
 <nav class="pnav" aria-label="前後の記事">${nb[0] ? `<a href="blog/${nb[0].slug}.html">← ${esc(nb[0].title)}</a>` : '<span></span>'}<a href="blog.html">一覧へ</a>${nb[1] ? `<a href="blog/${nb[1].slug}.html">${esc(nb[1].title)} →</a>` : '<span></span>'}</nav>
 <script type="application/ld+json">${ld}</script></div></section>`);
@@ -1521,7 +1530,7 @@ ${c.ba ? `<div class="st2-ba"><div class="st2-b"><small>BEFORE</small><ul>${c.ba
     page(`solutions/${s.slug}.html`, `${s.title}｜課題から探す`, esc(s.lead), `<div class="phero" data-en="Solutions"><div class="wrap">
 <div class="crumb"><a href="index.html">HOME</a> / <a href="solutions.html">課題から探す</a> / <a href="solutions.html#sc-${s.cat}">${esc(SCAT[s.cat].ja)}</a></div><div class="en-l">${s.n} ${s.en}</div><h1 style="font-size:clamp(24px,3.4vw,42px)">${esc(s.title)}</h1><p>${esc(s.lead)}</p><div class="sol-qcta"><a class="btn" href="contact.html?kind=${s.kind}&amp;topic=${s.topic}&amp;ref=${encodeURIComponent(s.title)}">この課題を相談する →</a><a class="btn line" href="contact.html?kind=docs&amp;topic=${s.topic}&amp;ref=${encodeURIComponent(s.title + 'の資料')}">資料を請求する</a><a class="sol-tel" href="tel:${TEL}">TEL ${TEL}</a></div>
 ${!(s.story?.chapters || []).some((c) => c.photo || c.img) && SOL_BAN[s.cat] ? `<div class="sol-ban"><img src="assets/stock/${SOL_BAN[s.cat]}" alt="" width="1600" height="900"></div>` : ''}<nav class="sol-jump" aria-label="このページの内容">${SMODE[s.slug] ? `<a class="sm" href="solutions/story/${s.slug}.html"><small>STORY MODE</small>物語で読む</a>` : ''}${s.story ? `<a href="solutions/${s.slug}.html#st2-1"><small>STORY</small>よくあるケースを読む</a>` : ''}<a href="solutions/${s.slug}.html#means"><small>MEANS</small>使える商品・サービス<i>${means.length}</i></a>${sts.length ? `<a href="solutions/${s.slug}.html#site"><small>SITES</small>専門サイト<i>${sts.length}</i></a>` : ''}<a class="on" href="contact.html?kind=${s.kind}&amp;topic=${s.topic}&amp;ref=${encodeURIComponent(s.title)}"><small>CONTACT</small>この課題を相談する</a></nav></div></div>
-${SMODE[s.slug] ? smBand(s) : ''}<section class="kz"><div class="wrap kz-g"><div class="kz-n rv"><b>${s.n}</b><span>${s.en}</span></div><div class="kz-b">
+${SMODE[s.slug] ? smBand(s) : ''}${s.slug === 'women-workplace' ? featBand('声の聞き方、設備の見直し、制度を使いやすくする工夫、仕事の任せ方。実務のヒントを読みものにまとめました。') : ''}<section class="kz"><div class="wrap kz-g"><div class="kz-n rv"><b>${s.n}</b><span>${s.en}</span></div><div class="kz-b">
 <div class="rv"><h4>こんなお悩みはありませんか</h4><ul class="pain sol-chk">${s.pain.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>
 <div class="rv sol-why"><h4>なぜ起きるのか</h4><p class="how">${esc(s.cause)}</p></div>
 <div class="rv"><h4>解決の進め方</h4><ol class="flow">${s.steps.map(([b, p], j) => `<li><b>${String(j + 1).padStart(2, '0')}</b><span>${esc(b)}<small style="display:block;font-weight:400;margin-top:4px">${esc(p)}</small></span></li>`).join('')}</ol></div>
@@ -1541,6 +1550,31 @@ ${SL_SOL[s.slug] ? storyMark(SL_SOL[s.slug], 3, 'MB STARLIGHT', 'あわせて読
 <nav class="pnav" aria-label="前後の課題">${nb[0] ? `<a href="solutions/${nb[0].slug}.html">← ${esc(nb[0].title)}</a>` : '<span></span>'}<a href="solutions.html">一覧へ</a>${nb[1] ? `<a href="solutions/${nb[1].slug}.html">${esc(nb[1].title)} →</a>` : '<span></span>'}</nav>
 <a class="fcta" href="contact.html?kind=${s.kind}&amp;topic=${s.topic}&amp;ref=${encodeURIComponent(s.title)}">この課題を相談する</a><script type="application/ld+json">${ld}</script></div></section>`);
   });
+}
+
+// ---------- 特集：女性が活躍する職場（women.html）。記事は data/blog.mjs の feature: 'women'（theme で束ねる） ----------
+{
+  const W_THEMES = [
+    ['listen', 'LISTEN', '声を聞く', '困りごとは、聞く場がないと表に出てきません。話しやすい場のつくり方から始めます。'],
+    ['facility', 'FACILITY', '設備を見直す', 'トイレ、更衣室、休憩スペース、空調。毎日使う場所の小さな不便は、言い出しにくいまま残りがちです。'],
+    ['culture', 'CULTURE', '制度と雰囲気', '制度があっても、使いにくい雰囲気では使われません。使っても大丈夫だと思える職場にするために。'],
+    ['grow', 'GROW', '育てる・任せる', '管理職の関わり方と、仕事の任せ方。ライフイベントがあっても、キャリアを止めないために。'],
+  ].map(([id, en, ja, lead]) => ({ id, en, ja, lead, items: womenPosts.filter((p) => p.theme === id) })).filter((t) => t.items.length);
+  const ws = solutions.find((x) => x.slug === 'women-workplace');
+  const wMeans = ws ? ws.means.map((m) => [m, ITEM(m)]).filter(([, it]) => it) : [];
+  const wStory = ws?.story?.chapters?.[0];
+  page('women.html', '特集：女性が活躍する職場', '女性の社員の声を聞く、設備を見直す、制度を使いやすくする、仕事を任せて育てる。経営者・総務・人事の方に向けて、女性が活躍する職場づくりの実務のヒントをまとめた特集です。',
+    bigHero('SPECIAL FEATURE', '女性が活躍する職場', '女性の社員が増えてきた。でも、職場の設備や仕組みは昔のまま。そんな会社のための、職場づくりの読みものです。', 'jp-meeting.jpg', W_THEMES.map((t, i) => [`women.html#w-${t.id}`, t.en, t.ja, String(i + 1).padStart(2, '0')])) + `
+<section class="bzp-msg"><div class="wrap rv"><p class="svf-sg" style="display:inline-flex">この特集について</p>
+<p class="bzp-lead">特別なことより、毎日の小さなことから。</p>
+<p>女性が働きやすい職場は、大きな制度改革だけでできるものではありません。話を聞く場があるか、毎日使う設備に不便がないか、休みや時短を遠慮なく使えるか、仕事を任せてもらえるか。日々の小さなことの積み重ねで決まります。</p>
+<p>この特集では、経営者・総務・人事の方に向けて、明日から始められる実務のヒントをテーマごとにまとめました。女性だけでなく、誰もが働きやすくなる見直しとして読んでいただけたらうれしいです。</p></div></section>
+<section class="soft" id="articles"><div class="wrap">${sh('Articles', 'テーマ別に読む')}
+${W_THEMES.map((t, i) => `<div class="w-th rv" id="w-${t.id}"><p class="svf-sg">${String(i + 1).padStart(2, '0')}　${esc(t.ja)}<i>${t.en}</i></p><p class="w-th-l">${esc(t.lead)}</p><div class="ncards">${t.items.map(bcard).join('')}</div></div>`).join('\n')}
+</div></section>
+${ws ? `<section><div class="wrap">${sh('Solutions', '課題と、よくあるケースから考える', `solutions/${ws.slug}.html`)}<div class="grid3">${solLink(ws)}${wStory ? `<a href="solutions/${ws.slug}.html#st2-1" class="bz-link rv"><small class="sol-k">STORY</small><b>${esc(wStory.h)}</b><span>${esc(ws.story.note)} ある会社が、職場を少しずつ見直していく物語です。</span><i>VIEW</i></a>` : ''}</div></div></section>` : ''}
+${wMeans.length ? `<section class="soft"><div class="wrap">${sh('Means', '職場づくりに使える商品・サービス', 'products.html')}<div class="grid4">${wMeans.map(([m, it]) => itemLink(it, kindTag(m, it[0]))).join('')}</div></div></section>` : ''}
+<section><div class="wrap"><div class="post-cta" style="max-width:none"><p>「何から手をつければいいか分からない」という段階からで大丈夫です。今の職場の様子をうかがいながら、設備・制度・社内の雰囲気づくりまで、一緒に整理します（お電話 ${TEL}）。</p><a class="btn" href="${WOMEN_REF}">職場づくりを相談する →</a><a class="btn line" href="solutions/women-workplace.html">課題のページを見る</a></div></div></section>`);
 }
 
 // ---------- consulting.html（代表・黒田によるコンサルティング。2026-10-11 黒田さん談: 中小企業のコンサルティングを多数。料金・社数は載せない） ----------
@@ -1957,7 +1991,7 @@ ${same.length ? sec('MORE', `ほかの「${esc(a.cat)}」の記事`, `<div class
       series: [['山梨に来た人', 'COME TO YAMANASHI', '県外から山梨に来て働く社員を紹介します。'], ['山梨の外で働く人', 'WORK OUTSIDE', '山梨の外で働く社員を紹介します。']],
       slots: 3, cta: [RU('entry'), 'エントリーする', 'メディアブレインで働くことに興味を持った方は、採用サイトからエントリーできます。'], items: [] },
     { key: 'ai-it', no: '04', type: 'pull', name: 'AI・ITのギモン', short: 'AI・ITのギモン', en: 'AI & IT QUESTIONS', desc: 'AI・IT・Web・セキュリティの、よくある疑問に答えます。',
-      cta: [CONSULT, 'ITのことを相談する', 'パソコン・ネットワーク・ホームページ・セキュリティのことは、まとめてご相談ください。'], items: live.filter((p) => !isTool(p)).map(blogItem) },
+      cta: [CONSULT, 'ITのことを相談する', 'パソコン・ネットワーク・ホームページ・セキュリティのことは、まとめてご相談ください。'], items: live.filter((p) => !isTool(p) && p.feature !== 'women').map(blogItem) },
     { key: 'food', no: '05', type: 'pull', name: '食と店づくり', short: '食と店づくり', en: 'FOOD & SHOPS', desc: '千与・marimo・キッチンカーの取り組みと、店を続ける工夫を紹介します。',
       points: ['メディアブレインの飲食事業（千与・marimo・キッチンカー）の取り組みを紹介します。', 'お店を続けていくための工夫を、現場の目線でお伝えします。'],
       slots: 3, cta: [CONSULT, '飲食店のことを相談する', '集客・予約・店づくりのことは、お気軽にご相談ください。'], items: [] },

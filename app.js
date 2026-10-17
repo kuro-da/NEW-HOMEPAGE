@@ -55,7 +55,11 @@ tabs?.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.ncard,.st-card,.bz-link[data-c]').forEach(a=>{a.hidden=b.dataset.f!=='ALL'&&a.dataset.c!==b.dataset.f});
+  if(b.id)history.replaceState(null,'',b.id==='cat-all'?location.pathname:'#'+b.id);
 });
+// blog.html#cat-xxx / ?cat=xxx でカテゴリを開く
+const catOpen=()=>{if(!tabs)return;const q=new URLSearchParams(location.search).get('cat');const id=q?'cat-'+q:location.hash.slice(1);const b=id&&/^cat-/.test(id)&&tabs.querySelector('#'+CSS.escape(id));if(b)b.click();};
+catOpen();addEventListener('hashchange',catOpen);
 
 // measurement events (GTM / GA4 read window.dataLayer once a container is added to the pages)
 const dl=(event,p={})=>{(window.dataLayer=window.dataLayer||[]).push({event,...p})};
