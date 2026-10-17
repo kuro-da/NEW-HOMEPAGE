@@ -73,6 +73,12 @@
 - [現場の安全管理AI（危険予知・ヒヤリハットの整理）](https://www.media-b.com/ai-dev/safety.html): 現場の気づきを、次の安全につなげる。
 - [AIエージェント（複数の手順をまたぐ業務の補助）](https://www.media-b.com/ai-dev/agent.html): 手順の多い業務を、確認しながら任せる。
 - [社内ITヘルプデスクAI（パソコン・複合機・ネットワーク）](https://www.media-b.com/ai-dev/helpdesk.html): 「これ、どうすれば？」にまず答える。
+- [シフト作成AI（勤務表のたたき台づくり）](https://www.media-b.com/ai-dev/shift.html): シフトの組み合わせ探しを、任せる。
+- [口コミ・アンケート分析AI（お客様の声を整理）](https://www.media-b.com/ai-dev/survey.html): 集まった声を、次の一手に。
+- [電力・空調の見える化AI（節電の打ち手を考える補助）](https://www.media-b.com/ai-dev/energy-ai.html): 電気の使い方を、見えるところから。
+- [在庫・発注の補助AI](https://www.media-b.com/ai-dev/inventory.html): 発注の迷いに、目安を添える。
+- [書類チェックの補助AI](https://www.media-b.com/ai-dev/contract.html): 確認作業の見落としを、減らす。
+- [経営ダッシュボード×AI](https://www.media-b.com/ai-dev/dashboard.html): 数字の変化に、気づける画面を。
 
 ## 業種から探す（自動生成）
 - [一般オフィス](https://www.media-b.com/industry/office.html): 毎日使うオフィス環境を、ひとつの窓口で
