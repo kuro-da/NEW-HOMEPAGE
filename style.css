@@ -2220,3 +2220,4 @@ body.e nav .hs-list .hs-all a,body.e nav.open .hs-list .hs-all a{color:var(--red
 .wk-feat>a:first-child .im img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
 .wk-feat>a:first-child h3{font-size:24px}
 }
+.cta-alt{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:22px;font-size:13px}.cta-alt a{color:#fff;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:2px}.cta-alt a:hover{border-color:#fff}
