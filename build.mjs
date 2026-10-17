@@ -2316,7 +2316,7 @@ ${SCATS.map(([id, ja, en]) => { const ss = ord.filter((s) => s.cat === id); retu
   const base = readFileSync(join(OUT, 'llms.txt'), 'utf8').split(MK)[0].trimEnd();
   const auto = [MK, `- [サービス（課題・商品・業種から探す）](${SITE}service.html) / [かんたんセルフチェック](${SITE}selfcheck.html)`,
     ...SCATS.map(([id, ja]) => `- ${ja}: ` + solutions.filter((s) => s.cat === id).map((s) => `[${s.title}](${SITE}solutions/${s.slug}.html)`).join(' / ')),
-    '', '## AIアプリ開発（自動生成）', `- [AIアプリ開発](${SITE}ai-dev.html): 生成AI・業務支援AIの導入と開発`, ...(existsSync(join(OUT, 'data/aidev-detail.mjs')) ? [...(await import('./data/aidev-detail.mjs')).aidevDetail, ...AI_MORE].map((d) => `- [${d.h}](${SITE}ai-dev/${d.slug}.html): ${d.catch}`) : []), '', '## 業種から探す（自動生成）', ...industries.map((d) => `- [${d.ja}](${SITE}industry/${d.id}.html): ${d.catch}`),
+    '', '## AIアプリ開発（自動生成）', `- [AIアプリ開発](${SITE}ai-dev.html): 生成AI・業務支援AIの導入と開発`, `- [AIサービス早見表](${SITE}ai-dev/map.html) / [AI活用のよくあるご質問](${SITE}ai-dev/faq.html) / [AI用語集](${SITE}ai-dev/glossary.html)`, ...(existsSync(join(OUT, 'data/aidev-detail.mjs')) ? [...(await import('./data/aidev-detail.mjs')).aidevDetail, ...AI_MORE].map((d) => `- [${d.h}](${SITE}ai-dev/${d.slug}.html): ${d.catch}`) : []), '', '## 業種から探す（自動生成）', ...industries.map((d) => `- [${d.ja}](${SITE}industry/${d.id}.html): ${d.catch}`),
     '', '## 取り扱い商品・サービス（自動生成）', ...PCATS.map((c) => `- [${c.ja}](${SITE}products.html#pc-${c.id}): ${c.lead}`)].join('\n');
   writeFileSync(join(OUT, 'llms.txt'), `${base}\n\n${auto}\n`);
 }

@@ -50,6 +50,7 @@
 
 ## AIアプリ開発（自動生成）
 - [AIアプリ開発](https://www.media-b.com/ai-dev.html): 生成AI・業務支援AIの導入と開発
+- [AIサービス早見表](https://www.media-b.com/ai-dev/map.html) / [AI活用のよくあるご質問](https://www.media-b.com/ai-dev/faq.html) / [AI用語集](https://www.media-b.com/ai-dev/glossary.html)
 - [社内ナレッジAI](https://www.media-b.com/ai-dev/knowledge.html): 「あの資料どこ？」を、なくす。
 - [問い合わせ対応AI](https://www.media-b.com/ai-dev/chat.html): 一次回答はAIに、判断は人に。
 - [文書づくり・要約](https://www.media-b.com/ai-dev/document.html): 書く時間を、考える時間に。
