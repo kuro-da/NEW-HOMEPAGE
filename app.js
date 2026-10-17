@@ -72,6 +72,8 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   const type=f.dataset.form,st=f.querySelector('.fs'),btn=f.querySelector('button[type=submit]');
   const q=new URLSearchParams(location.search);
   f.querySelectorAll('select[name]').forEach(s=>{const v=q.get(s.name);if(v&&[...s.options].some(o=>o.value===v))s.value=v});
+  // 課題・業種・商品のページから来たときは、相談内容の書き出しを入れておく（本人が自由に書き換えられる）
+  const ref=(q.get('ref')||'').slice(0,80);if(ref&&f.elements.msg&&!f.elements.msg.value)f.elements.msg.value='【ご相談の内容】'+ref+String.fromCharCode(10);
   if(f.elements.ts)f.elements.ts.value=Date.now();
   let started=false;
   f.addEventListener('input',()=>{if(!started){started=true;dl('form_start',{form:type})}});
