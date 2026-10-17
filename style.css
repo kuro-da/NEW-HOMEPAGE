@@ -2173,15 +2173,7 @@ body.e nav .hs-list .hs-all a,body.e nav.open .hs-list .hs-all a{color:var(--red
 .ix3 i{position:absolute;right:24px;top:50%;transform:translateY(-50%);font-style:normal;font-family:var(--en);font-weight:500;font-size:clamp(32px,4vw,48px);color:var(--red);letter-spacing:-.04em}
 .ix3 a:hover{background:var(--red);color:#fff}.ix3 a:hover small,.ix3 a:hover span,.ix3 a:hover i{color:#fff}
 @media (max-width:760px){.ix3{grid-template-columns:1fr}}
-/* スマホの下部固定ボタン（サービス・商品・課題・業種のページ） */
-.mbar{display:none}
-@media (max-width:760px){
-.mbar{display:grid;grid-template-columns:2fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:90;box-shadow:0 -4px 16px rgba(0,0,0,.12);padding-bottom:env(safe-area-inset-bottom);background:#fff}
-.mbar a{display:flex;align-items:center;justify-content:center;min-height:56px;font-weight:900;font-size:15px}
-.mbar a:first-child{background:var(--red);color:#fff}
-.mbar a:last-child{color:var(--ink);border-top:1px solid var(--line)}
-body:has(.mbar) footer{padding-bottom:72px}
-}
+
 .pguide{margin-top:28px;background:var(--soft);padding:clamp(20px,3vw,32px)}
 .pguide h3{font-size:18px;font-weight:900;margin-bottom:14px}
 .pguide h3 small{display:block;font-family:var(--en);font-size:11px;letter-spacing:.22em;color:var(--red)}
@@ -2207,7 +2199,7 @@ body:has(.mbar) footer{padding-bottom:72px}
 .sck-r{position:sticky;bottom:0;background:#fff;border-top:3px solid var(--red);padding:16px 0;box-shadow:0 -8px 20px rgba(0,0,0,.06)}
 .sck-r .ind-l{max-height:40vh;overflow:auto;display:none}.sck-r.on .ind-l{display:grid}
 .sck-n{font-weight:700;margin-bottom:8px}.sck-n b{font-family:var(--en);font-size:28px;color:var(--red);margin-right:4px}
-@media (max-width:760px){body:has(.mbar) .sck-r{bottom:56px}}
+@media (max-width:760px){body.sc .sck-r{bottom:56px}}
 .svq-sc{margin-top:14px;font-size:13px}.svq-sc a{color:var(--red);font-weight:700;border-bottom:1px solid}
 .svr{background:var(--red);color:#fff;padding-block:clamp(48px,7vw,80px)}
 .svr-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
