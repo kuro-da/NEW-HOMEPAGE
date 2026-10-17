@@ -74,6 +74,8 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   f.querySelectorAll('select[name]').forEach(s=>{const v=q.get(s.name);if(v&&[...s.options].some(o=>o.value===v))s.value=v});
   // 課題・業種・商品のページから来たときは、相談内容の書き出しを入れておく（本人が自由に書き換えられる）
   const ref=(q.get('ref')||'').slice(0,80);if(ref&&f.elements.msg&&!f.elements.msg.value)f.elements.msg.value='【ご相談の内容】'+ref+String.fromCharCode(10);
+  // セルフチェックから来たときは、選んだ項目を内容欄に入れ、課題の番号を社内用に添える
+  const sc=(q.get('sc')||'').replace(/[^a-z0-9,-]/g,'').slice(0,300);if(sc&&f.elements.sc){f.elements.sc.value=sc;let t='';try{t=sessionStorage.getItem('sck')||''}catch(_){}if(t&&f.elements.msg&&!f.elements.msg.value)f.elements.msg.value='【セルフチェックで当てはまったこと】\n'+t+'\n\n【いちばん困っていること・ご希望の時期】\n'}
   if(f.elements.ts)f.elements.ts.value=Date.now();
   let started=false;
   f.addEventListener('input',()=>{if(!started){started=true;dl('form_start',{form:type})}});
@@ -289,13 +291,19 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
 // selfcheck.html: チェックした課題を一覧に出す（入力内容は送信しない）
 (() => {
   const f = document.getElementById('sck'); if (!f) return;
-  const r = document.getElementById('sck-r'), ul = r.querySelector('ul'), n = r.querySelector('.sck-n b');
+  const r = document.getElementById('sck-r'), ul = r.querySelector('ol'), n = r.querySelector('.sck-n b'), go = document.getElementById('sck-go');
+  const top = (a) => { const m = {}; a.forEach((v) => { m[v] = (m[v] || 0) + 1; }); return Object.keys(m).sort((x, y) => m[y] - m[x])[0] || ''; };
   const up = () => {
     const c = [...f.querySelectorAll('input:checked')]; n.textContent = c.length;
-    ul.innerHTML = ''; c.forEach((i) => { const li = document.createElement('li'), a = document.createElement('a'), sm = document.createElement('small'); a.href = i.dataset.href || `solutions/${i.value}.html`; sm.textContent = i.dataset.c; a.append(sm, i.dataset.t); li.append(a); ul.append(li); });
+    ul.innerHTML = ''; c.forEach((i) => { const li = document.createElement('li'), a = document.createElement('a'), sm = document.createElement('small'); a.href = `solutions/${i.value}.html`; sm.textContent = i.dataset.c; a.append(sm, i.dataset.t); li.append(a); if (i.dataset.f) { const p = document.createElement('p'); p.textContent = '最初の一歩：' + i.dataset.f; li.append(p); } ul.append(li); });
     r.classList.toggle('on', c.length > 0);
+    // 相談フォームへ: 種別・関心分野は選んだ課題で一番多いもの。選んだ項目（8件まで）は内容欄の書き出しに使う
+    const kinds = c.map((i) => i.dataset.k), q = new URLSearchParams({ kind: !c.length || kinds.includes('consult') ? 'consult' : top(kinds), topic: top(c.map((i) => i.dataset.tp)) });
+    if (c.length) q.set('sc', c.slice(0, 8).map((i) => i.value).join(','));
+    go.href = 'contact.html?' + q;
+    try { sessionStorage.setItem('sck', c.slice(0, 8).map((i) => `・${i.dataset.p}（${i.dataset.c}）`).join('\n')); } catch (_) {}
   };
-  f.addEventListener('change', up);
+  f.addEventListener('change', up); up();
 })();
 
 // works.html: 業種で導入実績を絞り込む

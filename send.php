@@ -70,6 +70,14 @@ $lines = [
 if ($type === 'contact') {
     $topic = field('topic', 20);
     $lines[] = '関心分野: ' . ($topics[$topic] ?? $topic);
+    $clients = ['yes' => 'あり', 'no' => 'はじめて', 'unknown' => '分からない'];
+    $vias = ['mail' => 'メール', 'tel' => '電話', 'online' => 'オンライン', 'visit' => '訪問'];
+    $lines[] = 'お取引: ' . ($clients[field('client', 10)] ?? '未回答');
+    $lines[] = '希望の連絡方法: ' . ($vias[field('via', 10)] ?? '未回答');
+    $sc = preg_replace('/[^a-z0-9,-]/', '', field('sc', 300));
+    if ($sc !== '') {
+        $lines[] = 'セルフチェックの課題: ' . $sc;
+    }
     $lines[] = '会社名: ' . field('company', 200);
 } else {
     $lines[] = 'フリガナ: ' . field('kana', 100);

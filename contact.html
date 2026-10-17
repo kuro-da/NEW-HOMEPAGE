@@ -21,7 +21,9 @@
 <label>ご担当者名<small>必須</small><input name="name" data-l="お名前" autocomplete="name" required></label>
 <label>メールアドレス<small>必須</small><input name="email" data-l="メール" type="email" autocomplete="email" required></label>
 <label>電話番号<input name="tel" data-l="電話" type="tel" autocomplete="tel"></label>
-<label>お問い合わせ内容<textarea name="msg" data-l="内容"></textarea></label>
+<label>当社とのお取引<select name="client" data-l="お取引"><option value="">選択してください</option><option value="yes">あり（担当者がいる）</option><option value="no">はじめて</option><option value="unknown">分からない</option></select></label>
+<label>ご希望の連絡方法<select name="via" data-l="連絡方法"><option value="">選択してください</option><option value="mail">メール</option><option value="tel">電話</option><option value="online">オンラインで話したい</option><option value="visit">来てほしい</option></select></label>
+<label>お問い合わせ内容<textarea name="msg" data-l="内容" placeholder="困っていること、対象の業務、ご希望の時期などをお書きください"></textarea></label><input type="hidden" name="sc">
 <label class="agree"><input type="checkbox" name="agree" value="1" required><span><a href="privacy.html" target="_blank" rel="noopener">個人情報の取扱いについて</a>に同意します<small>必須</small></span></label><div class="hp" aria-hidden="true"><label>website<input name="website" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="ts" value="">
 <button class="btn" type="submit" style="justify-self:start">送信する →</button><p class="fs" role="status" aria-live="polite"></p></form></div></section></main><footer><div class="wrap">
 <div class="cols"><div><a href="index.html" class="logo"><img src="assets/logo.png" alt="mediaBRAIN"></a>

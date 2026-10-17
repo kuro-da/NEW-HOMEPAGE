@@ -1142,7 +1142,9 @@ page('contact.html', 'お問い合わせ｜OA機器・ICT・HPのご相談', 'OA
 <label>ご担当者名<small>必須</small><input name="name" data-l="お名前" autocomplete="name" required></label>
 <label>メールアドレス<small>必須</small><input name="email" data-l="メール" type="email" autocomplete="email" required></label>
 <label>電話番号<input name="tel" data-l="電話" type="tel" autocomplete="tel"></label>
-<label>お問い合わせ内容<textarea name="msg" data-l="内容"></textarea></label>
+<label>当社とのお取引<select name="client" data-l="お取引"><option value="">選択してください</option>${opt([['yes', 'あり（担当者がいる）'], ['no', 'はじめて'], ['unknown', '分からない']])}</select></label>
+<label>ご希望の連絡方法<select name="via" data-l="連絡方法"><option value="">選択してください</option>${opt([['mail', 'メール'], ['tel', '電話'], ['online', 'オンラインで話したい'], ['visit', '来てほしい']])}</select></label>
+<label>お問い合わせ内容<textarea name="msg" data-l="内容" placeholder="困っていること、対象の業務、ご希望の時期などをお書きください"></textarea></label><input type="hidden" name="sc">
 ${consent}${hp}
 <button class="btn" type="submit" style="justify-self:start">送信する →</button><p class="fs" role="status" aria-live="polite"></p></form></div></section>`, { noCta: true });
 
@@ -2337,10 +2339,11 @@ ${faqSec(d.faq)}
 {
   const ord = SCATS.flatMap(([c]) => solutions.filter((s) => s.cat === c));
   page('selfcheck.html', 'かんたんセルフチェック｜会社のお困りごとを整理する', `当てはまるものを選ぶだけで、${solutions.length}の課題から御社に近いものと解決の進め方がわかります。営業・採用・コスト・DX・セキュリティ・オフィス環境まで。`, bigHero('SELF CHECK', 'かんたん<br>セルフチェック', `当てはまるものにチェックを入れてください。${solutions.length}の課題の中から、御社に近いものと、解決の進め方・使える商品をご案内します。入力した内容は外部に送信されません。`, 'svc-office.jpg') + `
-<section class="svf"><div class="wrap"><form class="sck" id="sck" onsubmit="return false">
-${SCATS.map(([id, ja, en]) => { const ss = ord.filter((s) => s.cat === id); return `<fieldset class="sck-g rv"><legend><small>${en}</small>${esc(ja)}</legend>${ss.map((s) => `<label><input type="checkbox" value="${s.slug}" data-t="${esc(s.title)}" data-c="${esc(ja)}"><span>${esc(s.pain[0])}</span></label>`).join('')}</fieldset>`; }).join('')}
-<div class="sck-r" id="sck-r" aria-live="polite"><p class="sck-n"><b>0</b>件 選択中</p><ul class="ind-l"></ul>
-<div class="svf-more"><a class="btn" href="contact.html?kind=consult">チェックした内容で相談する →</a><a class="btn line" href="service.html#find">ほかの探し方を見る →</a></div></div>
+<section class="svf"><div class="wrap sck-w"><form class="sck" id="sck" onsubmit="return false">
+<nav class="sck-nav" aria-label="分野">${SCATS.map(([id, ja]) => `<a href="#sk-${id}">${esc(ja)}</a>`).join('')}</nav>
+<div class="sck-q">${SCATS.map(([id, ja, en]) => { const ss = ord.filter((s) => s.cat === id); return `<fieldset class="sck-g" id="sk-${id}"><legend><small>${en}</small>${esc(ja)}</legend>${ss.map((s) => `<label><input type="checkbox" value="${s.slug}" data-t="${esc(s.title)}" data-c="${esc(ja)}" data-p="${esc(s.pain[0])}" data-f="${esc(s.first || '')}" data-k="${s.kind}" data-tp="${s.topic}"><span>${esc(s.pain[0])}</span></label>`).join('')}</fieldset>`; }).join('')}</div>
+<aside class="sck-r" id="sck-r" aria-live="polite"><p class="sck-n"><b>0</b>件 選択中</p><p class="sck-e">当てはまるものを選ぶと、近い課題と最初の一歩がここに出ます。</p><ol class="sck-l"></ol>
+<div class="sck-a"><a class="btn" id="sck-go" href="contact.html?kind=consult">選んだ内容で相談する →</a><p class="note">選んだ項目は、相談フォームの内容欄に入ります（送信前に書き換えられます）。</p><a class="sck-x" href="service.html#find">ほかの探し方を見る →</a></div></aside>
 </form></div></section>`);
 }
 
