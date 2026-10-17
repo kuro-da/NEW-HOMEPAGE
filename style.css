@@ -2261,3 +2261,12 @@ body.e nav .hs-list .hs-all a,body.e nav.open .hs-list .hs-all a{color:var(--red
 .aimap td:first-child a{font-weight:900;color:var(--ink)}.aimap td:first-child a:hover{color:var(--red)}
 .aimap-i{display:inline-block;font-size:12px;border:1px solid var(--line);padding:2px 8px;margin:0 4px 4px 0}
 .aimap-i:hover{border-color:var(--red);color:var(--red)}
+/* 商品・サービスから探す: 多いカテゴリは横幅いっぱい・段組み、AIは分野ごとの階層 */
+.svf-c.is-wide{grid-column:1/-1}
+.svf-cols{columns:3 220px;column-gap:28px}.svf-cols li{break-inside:avoid}
+.svf-sgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px 28px}
+.svf-sg{font-weight:900;font-size:14px;margin:14px 0 4px;padding-left:10px;border-left:3px solid var(--red);display:flex;justify-content:space-between}
+.svf-sg i{font-style:normal;font-family:var(--en);color:var(--red)}
+.solg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px 28px}
+.solg .ind-l{grid-template-columns:1fr;border-top:0}
+.solg .ind-l a{padding:11px 26px 11px 0;font-size:14px}

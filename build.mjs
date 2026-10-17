@@ -135,6 +135,7 @@ const AI_IND = {'office': ['pkg-office', 'knowledge', 'helpdesk', 'document', 'a
 const AI_DETAIL0 = existsSync(join(OUT, 'data/aidev-detail.mjs')) ? (await import('./data/aidev-detail.mjs')).aidevDetail : [];
 const AI_CARD = Object.fromEntries([...AI_DETAIL0, ...AI_MORE].map((d) => [d.slug, [d.slug, d.h, d.en, d.catch]]));
 const AI_IMG = (d) => { const g = d.group || AI_GOF[d.slug]; const pk = { 'pkg-care': 'svc-care.jpg', 'pkg-build': 'svc-build.jpg', 'pkg-retail': 'svc-retail.jpg', 'pkg-tourism': 'svc-tourism.jpg', 'pkg-school': 'svc-edu.jpg', 'pkg-maker': 'svc-maker.jpg', 'pkg-office': 'svc-office.jpg', 'pkg-public': 'svc-public2.jpg', 'pkg-agri': 'svc-agri.jpg' }; return pk[d.slug] || { docs: 'svc-office.jpg', customer: 'svc-public2.jpg', sales: 'svc-sales2.jpg', field: 'svc-maker.jpg', app: 'svc-dx.jpg' }[g] || 'svc-dx.jpg'; };
+const AI_GRP_OF = (sl) => { const k = String(sl).replace(/^ai-/, ''); const m = AI_MORE.find((d) => d.slug === k); return m ? m.group : AI_GOF[k]; };
 const AI_GOF = { knowledge: 'docs', document: 'docs', reading: 'docs', chat: 'customer', sales: 'sales', app: 'app', custom: 'app', literacy: 'app' };
 const phero = (en, ja, lead) => `<div class="phero" data-en="${en}"><div class="wrap">
 <div class="crumb"><a href="index.html">HOME</a> / ${ja}</div><div class="en-l">${en.toUpperCase()}</div><h1>${ja}</h1>${lead ? `<p class="lead" style="margin-top:16px">${lead}</p>` : ''}</div></div>`;
@@ -594,7 +595,7 @@ const svcFinder = () => `<section class="svf" id="find"><div class="wrap">
 </div>
 <div class="svf-pn svf-pp">
 <p class="svf-lead">OA機器やICTから、シャープの法人向け商品、ホームページ・人と組織づくりのサービスまで。${PCATS.length}のカテゴリに分けてご紹介します。</p>
-<div class="svf-g">${PCATS.map((c, i) => { const it = c.items.map(svfItem).filter(Boolean); return `<div class="svf-c rv"><a class="svf-ch" href="products.html#pc-${c.id}"><b>${String(i + 1).padStart(2, '0')}</b><small>${c.en}</small><h3>${esc(c.ja)}</h3><p>${esc(c.lead)}</p><i>${it.length}の商品・サービス</i></a><ul>${it.map(([h, n]) => `<li><a href="${h}">${esc(n)}</a></li>`).join('')}</ul></div>`; }).join('')}</div>
+<div class="svf-g">${PCATS.map((c, i) => { const it = c.items.map(svfItem).filter(Boolean); return `<div class="svf-c rv${it.length > 12 ? ' is-wide' : ''}"><a class="svf-ch" href="products.html#pc-${c.id}"><b>${String(i + 1).padStart(2, '0')}</b><small>${c.en}</small><h3>${esc(c.ja)}</h3><p>${esc(c.lead)}</p><i>${it.length}の商品・サービス</i></a>${c.id === 'ai' ? `<div class="svf-sgs">${AI_GROUP.map(([g, ja]) => { const gi = c.items.filter((x) => AI_GRP_OF(x) === g).map(svfItem).filter(Boolean); return gi.length ? `<div><p class="svf-sg">${esc(ja)}<i>${gi.length}</i></p><ul>${gi.map(([h, n]) => `<li><a href="${h}">${esc(n)}</a></li>`).join('')}</ul></div>` : ''; }).join('')}</div>` : `<ul${it.length > 12 ? ' class="svf-cols"' : ''}>${it.map(([h, n]) => `<li><a href="${h}">${esc(n)}</a></li>`).join('')}</ul>`}</div>`; }).join('')}</div>
 </div></div>
 <div class="svf-more rv"><a class="btn" href="solutions.html">課題の一覧を見る →</a><a class="btn line" href="products.html">商品・サービスの一覧を見る →</a><a class="btn line" href="selfcheck.html">かんたんセルフチェック →</a><a class="btn line" href="contact.html?kind=consult">どれに当てはまるか分からない方はご相談を →</a></div></div></section>`;
 
@@ -686,6 +687,8 @@ const LUN = Object.fromEntries(lineup.map((p) => [p.slug, p]));
 const SVN = Object.fromEntries(svcList.map((v) => [v.slug, v]));
 const SOLN = Object.fromEntries(solutions.map((s) => [s.slug, s]));
 const SCAT = Object.fromEntries(SCATS.map(([id, ja, en, d]) => [id, { id, ja, en, d }]));
+// 課題の一覧を分野ごとの小見出しつきで出す（業種ページ・課題一覧の業種別で使う。件数が多いと字ばかりになるため）
+const solGrouped = (ss) => `<div class="solg">${SCATS.map(([c, ja]) => { const xs = ss.filter((s) => s.cat === c); return xs.length ? `<div class="solg-c rv"><p class="svf-sg">${esc(ja)}<i>${xs.length}</i></p><ul class="ind-l">${xs.map((s) => `<li><a href="solutions/${s.slug}.html">${esc(s.title)}</a></li>`).join('')}</ul></div>` : ''; }).join('')}</div>`;
 const ITEM = (s) => PDN[s] ? [`products/${s}.html`, PDN[s].name, PDN[s].catch.replace(/<[^>]+>/g, '')] : LUN[s] ? [`products/${s}.html`, LUN[s].name, LUN[s].desc] : SVN[s] ? [SVN[s].href, SVN[s].name, SVN[s].desc] : null;
 const solsFor = (slug) => solutions.filter((s) => s.means.includes(slug) || (SVN[slug] && (s.extra || []).some(([h]) => h === SVN[slug].href)));
 const solLink = (s) => `<a href="solutions/${s.slug}.html" class="bz-link rv"><small class="sol-k">${esc(SCAT[s.cat]?.ja || '')}</small><b>${esc(s.title)}</b><span>${esc(s.lead)}</span><i>VIEW</i></a>`;
@@ -773,7 +776,7 @@ ${siteSec(sitesForPcat(pc.id), 'あわせて見たい専門サイト')}
 <section><div class="wrap"><nav class="cat-nav rv" aria-label="カテゴリ">${PCATS.map((c) => `<a href="products.html#pc-${c.id}"><small>${c.en}</small>${esc(c.ja)}<i>${c.items.length}</i></a>`).join('')}</nav>
 ${PCATS.map((c) => { const big = c.items.filter((s) => PDN[s]); const sh0 = sitesForPcat(c.id).map((x) => siteHref(x.href)); const sm = c.items.filter((s) => !PDN[s] && !(SVN[s] && sh0.includes(siteHref(SVN[s].href)))); return `<div class="cat-sec" id="pc-${c.id}"><div class="sh rv"><h2>${c.en}<small>${esc(c.ja)}</small></h2></div><p class="cat-lead rv">${esc(c.lead)}</p>
 ${big.length ? `<div class="grid4">${big.map((s) => { const p = PDN[s]; return card(esc(p.name), p.catch, [esc(p.en)], PD(p.img).replace(/^assets\//, ''), `products/${p.slug}.html`); }).join('')}</div>` : ''}
-${sm.length ? `<div class="grid4"${big.length ? ' style="margin-top:20px"' : ''}>${sm.map((s) => itemLink(ITEM(s), tagOf(s))).join('')}</div>` : ''}
+${c.id === 'ai' ? `<div class="grid4">${sm.filter((x) => !x.startsWith('ai-')).map((x) => itemLink(ITEM(x), tagOf(x))).join('')}</div>${AI_GROUP.map(([g, ja, en]) => { const gi = sm.filter((x) => x.startsWith('ai-') && AI_GRP_OF(x) === g); return gi.length ? `<h3 class="ag-h rv" style="margin-top:32px"><small>${en}</small>${esc(ja)}</h3><div class="grid4">${gi.map((x) => itemLink(ITEM(x), tagOf(x))).join('')}</div>` : ''; }).join('')}` : (sm.length ? `<div class="grid4"${big.length ? ' style="margin-top:20px"' : ''}>${sm.map((s) => itemLink(ITEM(s), tagOf(s))).join('')}</div>` : '')}
 ${sitesForPcat(c.id).length ? `<div class="spx-g spx-mini">${sitesForPcat(c.id).map(siteCard).join('')}</div>` : ''}
 ${c.guide?.length ? `<div class="pguide rv"><h3><small>HOW TO CHOOSE</small>選ぶときに確認したいこと</h3><ol>${c.guide.map(([h, d]) => `<li><b>${esc(h)}</b><span>${esc(d)}</span></li>`).join('')}</ol></div>` : ''}
 <div class="cat-sol rv"><b>この分野の課題</b>${c.sol.map((s) => SOLN[s]).filter(Boolean).map((s) => `<a href="solutions/${s.slug}.html">${esc(s.title)}</a>`).join('')}</div></div>`; }).join('')}
@@ -1449,7 +1452,7 @@ ${(() => { const st = sitesForSols(ss.map((s) => s.slug)); return st.length ? `<
 ${pcs.length ? `<div class="cat-sol rv"><b>この分野の商品・サービス</b>${pcs.map((c) => `<a href="products.html#pc-${c.id}">${esc(c.ja)}</a>`).join('')}</div>` : ''}</div>`; }).join('')}
 ${solutions.some((s) => s.ind) ? `<div class="cat-sec sol-ind" id="industry"><div class="sh rv"><h2>Industry<small>業種から探す</small></h2></div><p class="cat-lead rv">業種ごとに、よくあるお困りごとをまとめました。</p>
 <nav class="cat-nav rv" aria-label="業種">${INDS.map(([id, ja, en]) => `<a href="solutions.html#ind-${id}"><small>${en}</small>${esc(ja)}<i>${solutions.filter((s) => (s.ind || []).includes(id)).length}</i></a>`).join('')}</nav>
-${INDS.map(([id, ja, en, img]) => { const ss = SOL_ORDER.filter((s) => (s.ind || []).includes(id)); return ss.length ? `<div class="ind-sec" id="ind-${id}"><div class="ind-h rv">${SVF_IMG(img, '')}<h3><small>${en}</small>${esc(ja)}</h3>${industries.some((d) => d.id === id) ? `<a class="ind-go" href="industry/${id}.html">${esc(ja)}のページへ →</a>` : ''}</div><ul class="ind-l">${ss.map((s) => `<li><a href="solutions/${s.slug}.html"><small>${esc(SCAT[s.cat]?.ja || '')}</small>${esc(s.title)}</a></li>`).join('')}</ul></div>` : ''; }).join('')}</div>` : ''}
+${INDS.map(([id, ja, en, img]) => { const ss = SOL_ORDER.filter((s) => (s.ind || []).includes(id)); return ss.length ? `<div class="ind-sec" id="ind-${id}"><div class="ind-h rv">${SVF_IMG(img, '')}<h3><small>${en}</small>${esc(ja)}</h3>${industries.some((d) => d.id === id) ? `<a class="ind-go" href="industry/${id}.html">${esc(ja)}のページへ →</a>` : ''}</div>${solGrouped(ss)}</div>` : ''; }).join('')}</div>` : ''}
 <p class="rv" style="margin-top:40px"><a class="btn line" href="products.html">取り扱い商品・サービスの一覧へ →</a></p>
 <p class="rv" style="margin-top:24px">当てはまる課題がない場合も、お気軽にご相談ください。<a href="consulting.html">代表・黒田によるコンサルティング</a>もお受けしています。</p></div></section>`);
 
@@ -2287,7 +2290,7 @@ console.log('built');
 <div class="ind-sc">${d.scenes.map(([h, p], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div>
 ${d.trend ? `<div class="kz-tr rv" style="margin-top:48px"><small>TREND ／ いま起きていること</small><h4>${esc(d.trend[0])}</h4><p>${esc(d.trend[1])}</p></div>` : ''}</div></section>
 <section class="soft" id="ind-issues"><div class="wrap">${sh('Issues', `${d.ja}の課題から探す`, 'solutions.html')}
-<ul class="ind-l">${ss.map((s) => `<li><a href="solutions/${s.slug}.html"><small>${esc(SCAT[s.cat]?.ja || '')}</small>${esc(s.title)}</a></li>`).join('')}</ul></div></section>
+${solGrouped(ss)}</div></section>
 <section id="ind-picks"><div class="wrap">${sh('Products', 'おすすめの商品・サービス', 'products.html')}
 <div class="grid4">${picks.map(([s, it]) => itemLink(it, kindTag(s, it[0]))).join('')}</div>
 <div class="svf-more rv"><a class="btn" href="contact.html?kind=consult&amp;topic=${esc(d.topic || 'other')}&amp;ref=${encodeURIComponent(d.ja + 'のお困りごと')}">${esc(d.ja)}のお困りごとを相談する →</a><a class="btn line" href="service.html#find">ほかの探し方を見る →</a></div></div></section>
