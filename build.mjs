@@ -127,6 +127,11 @@ const footer = `</main><footer><div class="wrap">
 const bigHero = (en, h, lead, img, q) => `<section class="svh svh-s"><div class="svh-bg"><img fetchpriority="high" src="assets/${img.includes('/') ? img : 'stock/' + img}" alt="" aria-hidden="true"></div><div class="wrap svh-in"><p class="svh-en">${en}</p><h1 class="svh-h">${h}</h1><p class="svh-l">${lead}</p>${q ? `<div class="svh-q">${q.map(([hh, sm, t, n]) => `<a href="${hh}"><small>${sm}</small>${t}<i>${n}</i></a>`).join('')}</div>` : ''}</div></section>`;
 const heroImg = (img, en, ja, lead) => bigHero(en.toUpperCase(), ja, lead, img);
 const INDS = [['office', '一般オフィス', 'OFFICE', 'svc-office.jpg'], ['build', '建設・不動産', 'CONSTRUCTION', 'svc-build.jpg'], ['maker', '製造・物流', 'FACTORY', 'svc-maker.jpg'], ['retail', '小売・飲食', 'RETAIL', 'svc-retail.jpg'], ['care', '医療・介護・福祉', 'CARE', 'svc-care.jpg'], ['edu', '学校・教育', 'EDUCATION', 'svc-edu.jpg'], ['public', '自治体・公共', 'PUBLIC', 'svc-public2.jpg'], ['tourism', '宿泊・観光', 'TOURISM', 'svc-tourism.jpg'], ['agri', '農業・食品', 'AGRI & FOOD', 'svc-agri.jpg']];
+// AIサービスの追加分（data/aidev-more1.mjs・aidev-more2.mjs）とグループ
+const AI_MORE = [];
+for (const [f, n] of [['aidev-more1', 'aidevMore1'], ['aidev-more2', 'aidevMore2']]) if (existsSync(join(OUT, `data/${f}.mjs`))) AI_MORE.push(...((await import(`./data/${f}.mjs`))[n] || []));
+const AI_GROUP = [['docs', '社内の情報と文書', 'KNOWLEDGE & DOCUMENT'], ['customer', 'お客様対応', 'CUSTOMER'], ['sales', '営業・採用・マーケティング', 'SALES & MARKETING'], ['field', '現場とデータ', 'FIELD & DATA'], ['app', '業務アプリと定着', 'APP & ADOPTION']];
+const AI_GOF = { knowledge: 'docs', document: 'docs', reading: 'docs', chat: 'customer', sales: 'sales', app: 'app', custom: 'app', literacy: 'app' };
 const phero = (en, ja, lead) => `<div class="phero" data-en="${en}"><div class="wrap">
 <div class="crumb"><a href="index.html">HOME</a> / ${ja}</div><div class="en-l">${en.toUpperCase()}</div><h1>${ja}</h1>${lead ? `<p class="lead" style="margin-top:16px">${lead}</p>` : ''}</div></div>`;
 
@@ -2311,11 +2316,6 @@ ${SCATS.map(([id, ja, en]) => { const ss = ord.filter((s) => s.cat === id); retu
   writeFileSync(join(OUT, 'llms.txt'), `${base}\n\n${auto}\n`);
 }
 
-// AIサービスの追加分（data/aidev-more1.mjs・aidev-more2.mjs）とグループ
-const AI_MORE = [];
-for (const [f, n] of [['aidev-more1', 'aidevMore1'], ['aidev-more2', 'aidevMore2']]) if (existsSync(join(OUT, `data/${f}.mjs`))) AI_MORE.push(...((await import(`./data/${f}.mjs`))[n] || []));
-const AI_GROUP = [['docs', '社内の情報と文書', 'KNOWLEDGE & DOCUMENT'], ['customer', 'お客様対応', 'CUSTOMER'], ['sales', '営業・採用・マーケティング', 'SALES & MARKETING'], ['field', '現場とデータ', 'FIELD & DATA'], ['app', '業務アプリと定着', 'APP & ADOPTION']];
-const AI_GOF = { knowledge: 'docs', document: 'docs', reading: 'docs', chat: 'customer', sales: 'sales', app: 'app', custom: 'app', literacy: 'app' };
 // ---------- ai-dev/<slug>.html（AIアプリ開発の各サービス。データは data/aidev-detail.mjs。2026-10-17） ----------
 {
   const { aidevDetail: AD0 = [] } = existsSync(join(OUT, 'data/aidev-detail.mjs')) ? await import('./data/aidev-detail.mjs') : {};

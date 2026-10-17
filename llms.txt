@@ -57,6 +57,16 @@
 - [帳票・データの読み取り](https://www.media-b.com/ai-dev/reading.html): 紙の入力を、減らす。
 - [自社専用のAIアプリ](https://www.media-b.com/ai-dev/custom.html): 合うものがないなら、一緒につくる。
 - [AI活用のルールと研修](https://www.media-b.com/ai-dev/literacy.html): 安心して使える、土台づくり。
+- [音声AI（会議・電話の文字起こしと要約）](https://www.media-b.com/ai-dev/voice.html): 話した内容を、すぐ使える文章に。
+- [電話応対AI](https://www.media-b.com/ai-dev/phone.html): 出られない電話を、取りこぼさない。
+- [画像認識AI](https://www.media-b.com/ai-dev/vision.html): 目で見る確認を、AIが手伝う。
+- [データ分析・需要予測AI](https://www.media-b.com/ai-dev/forecast.html): 勘と経験に、データの裏づけを。
+- [業務自動化（RPA×AI）](https://www.media-b.com/ai-dev/rpa.html): 繰り返しの作業は、ロボットとAIに。
+- [マーケティングAI](https://www.media-b.com/ai-dev/marketing.html): 発信のたたき台を、すばやく。
+- [採用支援AI](https://www.media-b.com/ai-dev/hiring.html): 採用の手間を減らし、人が向き合う時間を増やす。
+- [翻訳・多言語対応AI](https://www.media-b.com/ai-dev/translate.html): 言葉の壁を、やさしく越える。
+- [研修・教育コンテンツAI](https://www.media-b.com/ai-dev/training-ai.html): マニュアルを、使える研修に。
+- [AIカメラ・サイネージ連携](https://www.media-b.com/ai-dev/signage-ai.html): 人の流れを知り、伝え方を変える。
 
 ## 業種から探す（自動生成）
 - [一般オフィス](https://www.media-b.com/industry/office.html): 毎日使うオフィス環境を、ひとつの窓口で
