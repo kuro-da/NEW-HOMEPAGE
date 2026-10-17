@@ -2322,13 +2322,15 @@ ${SCATS.map(([id, ja, en]) => { const ss = ord.filter((s) => s.cat === id); retu
 <div class="ind-sc">${d.pains.map(([h, p], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div></div></section>
 <section class="soft" id="ai-menu"><div class="wrap">${sh('Service Menu', 'メディアブレインのAIでできること')}
 <div class="aim">${d.menu.map((m, i) => `<div class="aim-c rv"><small>${String(i + 1).padStart(2, '0')} ／ ${m.en}</small><h3>${esc(m.h)}</h3><p>${esc(m.p)}</p><div class="chips">${m.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>${m.link ? `<a class="more-l" href="${m.link[0]}">${esc(m.link[1])} →</a>` : ''}</div>`).join('')}</div></div></section>
-<section id="ai-flow"><div class="wrap">${sh('How we work', '進め方 ── 小さく試して、根づかせる')}
+${d.scenes?.length ? `<section><div class="wrap">${sh('Use cases', '部署・業種ごとの使いどころ')}<div class="ind-sc">${d.scenes.map(([h, p], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div><p class="note rv" style="margin-top:24px">※ 使いどころの例です。AIの回答は、人が確認してから使うことを前提にしています。</p></div></section>` : ''}
+<section class="soft" id="ai-flow"><div class="wrap">${sh('How we work', '進め方 ── 小さく試して、根づかせる')}
 <ol class="aif">${d.steps.map(([h, p], i) => `<li class="rv"><b>STEP ${i + 1}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol></div></section>
 <section class="band"><div class="wrap">${sh('Why mediaBRAIN', '選ばれる理由')}
 <div class="quad">${d.why.map(([h, p], i) => `<div class="rv"><b>0${i + 1}</b><h4>${esc(h)}</h4><p>${esc(p)}</p></div>`).join('')}</div></div></section>
 <section><div class="wrap">${sh('Security', '安心して使うために')}
 <ul class="pain aisec rv">${d.security.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div></section>
 ${ss.length ? `<section class="soft"><div class="wrap">${sh('Solutions', 'AIで取り組める課題', 'solutions.html')}<div class="grid3">${ss.map(solLink).join('')}</div></div></section>` : ''}
+${(() => { const bl = posts.filter((p) => p.body.includes('ai-dev.html')); return bl.length ? `<section><div class="wrap">${sh('Column', 'AI活用のお役立ち情報', 'blog.html')}<div class="ncards">${bl.map(bcard).join('')}</div></div></section>` : ''; })()}
 ${faqSec(d.faq)}
 <section><div class="wrap"><div class="post-cta" style="max-width:none"><p>「この仕事、AIでどうにかならない？」という段階でも大丈夫です。今の業務をうかがって、使えそうなところから一緒に考えます。</p><a class="btn" href="contact.html?kind=consult&amp;topic=ai&amp;ref=${encodeURIComponent('AIアプリ開発・AI活用の相談')}">AI活用を相談する →</a> <a class="btn line" href="contact.html?kind=docs&amp;topic=ai&amp;ref=${encodeURIComponent('AIアプリ開発の資料')}">資料を請求する →</a></div></div></section>`);
 }
