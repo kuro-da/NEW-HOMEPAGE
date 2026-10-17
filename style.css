@@ -2216,3 +2216,5 @@ body:has(.mbar) footer{padding-bottom:72px}
 .svr p{font-size:14px;opacity:.92}
 .svr .btn{background:#fff;color:var(--red);border-color:#fff}
 .svr .btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.wk-i{display:contents}.wk-i[hidden]{display:none!important}
+.wk-f{padding:20px 24px;margin-bottom:32px}.wk-f .svq-n{margin:8px 0 0}

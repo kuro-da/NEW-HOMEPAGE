@@ -618,7 +618,9 @@ ${sh('Means', 'コトを支える、モノ・サービス一覧')}
 <div class="grid4">${services.map(([h, p, c, img, href]) => card(h, p, [c], img, href)).join('')}</div></div></section>`);
 
 page('works.html', '導入実績｜山梨の企業・店舗の事例', 'OA機器、ICT、ホームページ、サイネージなどの導入事例。導入いただいた山梨の企業・店舗の取り組みを紹介します。', heroImg('./c-shirane1.jpg', 'Case Study', '導入実績（コトの実績）', 'お客さまとともに、パートナーシップの精神をもって取り組んだ事例をご紹介します。') + `
-<section><div class="wrap"><div class="grid3">${cases.map(wcard).join('')}</div>
+<section><div class="wrap"><div class="svq wk-f rv" id="wkf"><div class="svq-r"><span>業種</span><div>${[['', 'すべて'], ...INDS.filter(([id]) => cases.some((c) => (WORK_IND[c.slug] || []).includes(id))).map(([id, ja]) => [id, ja])].map(([id, ja], i) => `<button type="button" data-v="${id}"${i ? '' : ' aria-pressed="true"'}>${esc(ja)}</button>`).join('')}</div></div><p class="svq-n" aria-live="polite"><b>${cases.length}</b>件の導入実績</p></div>
+<div class="grid3">${cases.map((c) => `<div class="wk-i" data-ind="${(WORK_IND[c.slug] || []).join(' ')}">${wcard(c)}</div>`).join('')}</div>
+<div class="cat-sol rv"><b>業種ごとのお困りごと</b>${INDS.map(([id, ja]) => `<a href="${indHref(id)}">${esc(ja)}</a>`).join('')}</div>
 <p class="note rv" style="margin-top:40px">掲載している内容は、取材当時のものです。</p></div></section>`);
 
 // ---------- works/<slug>.html（導入実績の詳細） ----------

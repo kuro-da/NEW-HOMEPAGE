@@ -295,3 +295,15 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   };
   f.addEventListener('change', up);
 })();
+
+// works.html: 業種で導入実績を絞り込む
+(() => {
+  const box = document.getElementById('wkf'); if (!box) return;
+  const items = [...document.querySelectorAll('.wk-i')], n = box.querySelector('.svq-n b');
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-v]'); if (!b) return;
+    box.querySelectorAll('button[data-v]').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    let c = 0; items.forEach((it) => { const ok = !b.dataset.v || it.dataset.ind.split(' ').includes(b.dataset.v); it.hidden = !ok; if (ok) c++; });
+    n.textContent = c;
+  });
+})();
