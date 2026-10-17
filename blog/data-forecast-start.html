@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>売上・在庫の「傾向」をつかむ、データ分析AIのはじめ方｜ブログ | 株式会社メディアブレイン</title><meta name="description" content="売上や在庫の傾向をつかむための、データ分析AIのはじめ方。まず整えるデータと、予測を使うときの心構えをまとめました。">
+<link rel="canonical" href="https://www.media-b.com/blog/data-forecast-start.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="株式会社メディアブレイン"><meta property="og:locale" content="ja_JP"><meta property="og:title" content="売上・在庫の「傾向」をつかむ、データ分析AIのはじめ方｜ブログ | 株式会社メディアブレイン"><meta property="og:description" content="売上や在庫の傾向をつかむための、データ分析AIのはじめ方。まず整えるデータと、予測を使うときの心構えをまとめました。"><meta property="og:url" content="https://www.media-b.com/blog/data-forecast-start.html"><meta property="og:image" content="https://www.media-b.com/assets/og/og-news.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.media-b.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://www.media-b.com/blog.html"},{"@type":"ListItem","position":3,"name":"売上・在庫の「傾向」をつかむ、データ分析AIのはじめ方","item":"https://www.media-b.com/blog/data-forecast-start.html"}]}</script>
+<link rel="icon" href="../assets/icon-mb.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Montserrat:wght@600;700&family=Shippori+Mincho+B1:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"></head><body><header><div class="wrap bar">
+<a href="../index.html" class="logo" aria-label="株式会社メディアブレイン"><img src="../assets/logo.png" alt="mediaBRAIN Grit For The Customer"></a>
+<nav id="nav"><ul><li><a href="../e1000.html">ENTRE 1000</a></li><li><a href="../vision.html">ビジョン</a><div class="sub"><a href="../vision.html#philosophy">経営理念</a><a href="../vision.html#kokoroe">メディアブレインの心得</a><a href="../vision.html#brand">ブランドビジョン</a><a href="../company.html">会社概要</a><a href="../jindo.html">人道（代表のブログ）</a></div></li><li><a href="../business.html">事業案内</a><div class="sub"><a href="../business-bp.html">ビジネスパートナー（OA卸）</a><a href="../business-am.html">エリアマーケティング（直販）</a><a href="../business-it.html">デジタルソリューション（ICT）</a><a href="../business-food.html">飲食事業部</a><a href="../partner.html">ご販売店様へ（お取引のご案内）</a></div></li><li><a href="../group.html">MBグループ</a><div class="sub"><a href="../group.html#mediabrain">メディアブレイン</a><a href="../group.html#sanshido">山紫堂</a><a href="../group.html#medicos">メディコス</a><a href="../group.html#okuda">奥田商会</a><a href="../group.html#oakfield">オークフィールド</a><a href="../group.html#taskraiz">タスクライズ</a><a href="../group.html#agriyell">メディアブレインアグリエール</a><a href="../group.html#senyo">センヨフーズ</a><a href="../group.html#academy">メディアブレインユナイテッドアカデミー</a></div></li><li><a href="../service.html">サービス</a><div class="sub"><a href="../sites/concierge/index.html">MBコンシェル（HP・Web制作）</a><a href="../ai-dev.html">AIアプリ開発</a><a href="../sites/kintone/index.html">kintone 導入支援</a><a href="../sites/pcs/index.html">COMMUNIA（人財育成）</a><a href="../sites/growth-lab/index.html">Growth Lab（お店のデジタル支援）</a><a href="../solutions.html">課題から探す（課題解決）</a><a href="../solutions.html#industry">業種から探す</a><a href="../selfcheck.html">かんたんセルフチェック</a><a href="../products.html">取り扱い商品・サービス</a><a href="../branding.html">ブランディング（インナー・アウター）</a><a href="../newsletter-service.html">社内報制作</a><a href="../consulting.html">代表によるコンサルティング</a><a href="../sites/growth/index.html">GROWTH PLUS+（営業にAIを）</a><a href="../service.html#k-energy">節電・アイグリーズ</a><a href="../web.html">売れるHP（ホームページ制作）</a><a href="../service.html#k-people">カスハラ対策</a><a href="../service.html#k-office">OA・複合機</a><a href="../service.html#k-ict">ICT・セキュリティ</a><a href="../service.html#k-place">場づくり</a></div></li><li><a href="../works.html">導入実績</a></li><li><a href="../news.html">お知らせ</a><div class="sub"><a href="../news.html">お知らせ</a><a href="../story/index.html">MB STORY（社内報）</a><a href="../blog.html">ブログ</a></div></li><li><a href="../jindo.html">人道</a></li><li><a href="../recruit.html">採用情報</a></li></ul><form class="hs" role="search" action="search.html" method="get" autocomplete="off"><button class="hs-tg" type="button" aria-label="サイト内検索を開く" aria-expanded="false" aria-controls="hs-f"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="hs-f" id="hs-f"><label class="vh" for="hs-q">サイト内検索</label><span class="hs-i"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><input id="hs-q" class="hs-q" type="search" name="q" placeholder="サイト内検索" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hs-list" enterkeyhint="search"><ul class="hs-list" id="hs-list" role="listbox" aria-label="検索候補" hidden></ul></div></form></nav>
+<div class="hr"><a class="tel h" href="tel:055-268-2960">055-268-2960</a><a class="btn s" href="../contact.html">お問い合わせ</a><button class="menu" id="menu" aria-label="メニュー" aria-controls="nav" aria-expanded="false">MENU</button></div></div></header><main><div class="phero" data-en="Blog"><div class="wrap">
+<div class="crumb"><a href="../index.html">HOME</a> / <a href="../blog.html">ブログ</a></div><div class="en-l">BLOG</div><h1 style="font-size:clamp(24px,3.4vw,40px)">売上・在庫の「傾向」をつかむ、データ分析AIのはじめ方</h1>
+<p class="bmeta"><time datetime="2026-10-17">2026.10.17</time><span>お役立ち情報</span></p></div></div>
+<section><div class="wrap"><article class="post">
+<figure><img src="../assets/stock/svc-dx.webp" alt="" loading="lazy"></figure>
+<p>仕入れの量、シフトの人数、在庫の持ち方。多くの判断は、長年の経験と勘に支えられています。その勘に、数字の裏づけを加えるのがデータ分析の役割です。</p>
+<p>ここでは、売上や在庫の傾向をつかむために、何から始めればよいかを整理します。</p>
+<h2>1. 知りたいことを1つに絞る</h2>
+<p>最初から全部を分析しようとすると、前に進みません。「来月の仕入れ量の目安を知りたい」「欠品が出やすい商品を知りたい」など、判断したいことを1つ決めます。</p>
+<h2>2. 今あるデータを棚卸しする</h2>
+<p>分析の材料になるのは、売上、在庫、来店数、問い合わせ件数などの記録です。次の点を確認してみてください。</p>
+<ul><li>どのくらいの期間の記録が残っているか</li><li>紙、表計算ソフト、販売システムなど、どこにあるか</li><li>項目の名前や入力のしかたが、そろっているか</li></ul>
+<p>記録が少なかったり不ぞろいだったりすると、分析の精度は出にくくなります。その場合は、まず記録の整え方から始めるのも立派な第一歩です。</p>
+<h2>3. まず「見える化」から</h2>
+<p>予測の前に、グラフにして眺めるだけで、季節による動きや曜日の偏りに気づくことがあります。傾向が見えるだけでも、判断は変わります。予測は、その次の段階として考えるとよいでしょう。</p>
+<h2>4. 予測は目安として使う</h2>
+<p>予測は結果を保証するものではありません。天候や出来事など、予測できない要因もあります。予測を参考にしつつ、現場の経験と合わせて決める使い方が現実的です。</p>
+<h2>5. 個人情報の扱い</h2>
+<p>顧客の情報を含むデータは、個人が特定されない形に加工するなど、扱い方を決めておきます。必要に応じて、専門家にも確認してください。</p>
+<h2>6. 使われる形にする</h2>
+<p>分析結果は、現場の人が見て分かる形でなければ使われません。毎日見る画面や、毎週の会議の資料など、普段の仕事の流れの中に組み込むことを考えます。</p>
+<h2>7. 結果を振り返る</h2>
+<p>分析や予測を使ったあとは、実際の結果と見比べてみてください。ずれた理由を現場の方と話し合うと、次に見るべきデータや、記録の取り方の改善点も見えてきます。この繰り返しが、判断の材料を少しずつ育てていきます。</p>
+<h2>まとめ</h2>
+<p>データ分析は、判断したいことを絞り、今あるデータを確かめ、見える化から始めるのが無理のない進め方です。</p>
+<p>どの取り組みも、最初から完璧を目指す必要はありません。小さく試し、現場の声を聞きながら、少しずつ自社に合う形に整えていくことが、続けやすさにつながります。</p>
+<p>詳しくは<a href="../ai-dev/forecast.html">データ分析・需要予測AI</a>のページに、AI活用の全体像は<a href="../ai-dev.html">AIアプリ開発・AI活用支援</a>にまとめています。手元のデータで何が見えるか知りたい場合は、<a href="../contact.html?kind=consult&amp;topic=ai">お問い合わせフォーム</a>からご相談ください。</p>
+<h2>よくある質問</h2>
+<h3>Q. データが少なくても分析できますか？</h3>
+<p>A. データの量や記録の状態によって、できることは変わります。まず今あるデータで何が見えるかを確かめ、足りない場合は記録の取り方から整えます。</p>
+<h3>Q. 予測は当たりますか？</h3>
+<p>A. 予測は目安であり、結果を保証するものではありません。現場の経験とあわせて判断する前提で使います。</p>
+</article>
+<div class="post-cta"><p>ホームページの集客・採用・スマホ対応が気になったら、無料診断をご利用ください。</p><a class="btn" href="../contact.html?kind=trial&amp;topic=web">HP無料診断を申し込む →</a><a class="btn line" href="../web.html">売れるHPについて</a></div>
+<section class="soft nextreads"><div class="wrap"><div class="sh rv"><h2>MB STARLIGHT<small>次に読む（AI・ITのギモン）</small></h2></div><div class="grid3"><a href="../blog/bcp-start.html" class="ncard"><div class="im"><img src="../assets/stock/svc-security.jpg" alt="" loading="lazy"></div><div class="meta"><span class="ct">お役立ち情報</span></div><h3>災害やトラブルに備える BCP、小さな会社の始め方</h3></a><a href="../blog/data-backup-basics.html" class="ncard"><div class="im"><img src="../assets/stock/svc-dx.jpg" alt="" loading="lazy"></div><div class="meta"><span class="ct">お役立ち情報</span></div><h3>社内データのバックアップ、見直したい基本</h3></a><a href="../blog/succession-prepare.html" class="ncard"><div class="im"><img src="../assets/stock/gp-exec-talk.jpg" alt="" loading="lazy"></div><div class="meta"><span class="ct">お役立ち情報</span></div><h3>事業承継・後継者育成、早めに始めたい準備</h3></a></div><p class="more-l"><a href="../starlight/ai-it.html">MB STARLIGHT「AI・ITのギモン」の記事一覧 →</a></p></div></section>
+<nav class="pnav" aria-label="前後の記事"><a href="../blog/rpa-ai-automation.html">← RPAとAIを組み合わせた業務自動化</a><a href="../blog.html">一覧へ</a><a href="../blog/vision-ai-inspection.html">写真から確認するAI、検品や点検での使いどころ →</a></nav>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"売上・在庫の「傾向」をつかむ、データ分析AIのはじめ方","datePublished":"2026-10-17","url":"https://www.media-b.com/blog/data-forecast-start.html","author":{"@type":"Organization","name":"株式会社メディアブレイン"},"publisher":{"@type":"Organization","name":"株式会社メディアブレイン"}}</script></div></section><section class="cta-band"><div class="wrap">
+<small class="rv">CONTACT</small><h2 class="rv">その挑戦、一緒に楽しみましょう。</h2>
+<p class="rv">OA機器・ICT・ホームページ・採用まで。まずはお気軽にご相談ください。</p>
+<a class="btn white rv" href="../contact.html">お問い合わせはこちら →</a>
+<a class="tel rv" href="tel:055-268-2960">TEL 055-268-2960</a>
+<p class="cta-alt rv"><a href="../service.html#find-issue">課題から探す</a><a href="../selfcheck.html">かんたんセルフチェック</a><a href="../contact.html?kind=docs">資料請求</a><a href="../recruit.html">採用情報</a></p></div></section></main><footer><div class="wrap">
+<div class="cols"><div><a href="../index.html" class="logo"><img src="../assets/logo.png" alt="mediaBRAIN"></a>
+<p>株式会社メディアブレイン<br>〒400-0046 山梨県甲府市下石田2-14-8<br>TEL 055-268-2960</p>
+<div class="sns"><a href="https://www.facebook.com/profile.php?id=100063789033779" target="_blank" rel="noopener" aria-label="Facebook">f</a><a href="https://twitter.com/mb_RENECS" target="_blank" rel="noopener" aria-label="X">X</a><a href="https://www.instagram.com/mediabrain_/" target="_blank" rel="noopener" aria-label="Instagram">ig</a><a href="https://www.youtube.com/channel/UCflxncX5TEt5ttzU-7Cg0mg/videos" target="_blank" rel="noopener" aria-label="YouTube">yt</a></div></div>
+<div><h4>ABOUT</h4><ul><li><a href="../e1000.html">アントレプレナーシップ1000</a></li><li><a href="../vision.html">ビジョン</a></li><li><a href="../jindo.html">人道（代表のブログ）</a></li><li><a href="../company.html">会社概要</a></li><li><a href="../recruit.html">採用情報</a></li></ul></div>
+<div><h4>BUSINESS</h4><ul><li><a href="../business-bp.html">ビジネスパートナー</a></li><li><a href="../business-am.html">エリアマーケティング</a></li><li><a href="../business-it.html">デジタルソリューション</a></li><li><a href="../business-food.html">飲食事業部</a></li><li><a href="../partner.html">ご販売店様へ</a></li></ul></div>
+<div><h4>SERVICE</h4><ul><li><a href="../service.html">サービス一覧</a></li><li><a href="../solutions.html">課題から探す</a></li><li><a href="../products.html">取り扱い商品・サービス</a></li><li><a href="../branding.html">ブランディング（インナー・アウター）</a></li><li><a href="../newsletter-service.html">社内報制作</a></li><li><a href="../inner-branding.html">インナーブランディング</a></li><li><a href="../consulting.html">代表によるコンサルティング</a></li><li><a href="../web.html">売れるHP（ホームページ制作）</a></li><li><a href="../works.html">導入実績</a></li></ul></div>
+<div><h4>INFORMATION</h4><ul><li><a href="../news.html">お知らせ</a></li><li><a href="../story/index.html">MB STORY（社内報）</a></li><li><a href="../starlight/index.html">MB STARLIGHT（読みもの）</a></li><li><a href="../blog.html">ブログ</a></li><li><a href="../contact.html">お問い合わせ</a></li><li><a href="../privacy.html">個人情報の取扱いについて</a></li></ul></div></div>
+<div class="copy"><span>© Media Brain Inc. All rights reserved.</span><span>幸福の好循環スパイラル</span></div></div></footer>
+<nav class="dock" aria-label="お問い合わせ・採用"><a href="tel:055-268-2960"><small>TEL</small>電話</a><a href="../recruit.html"><small>RECRUIT</small>採用情報</a><a class="on" href="../contact.html"><small>CONTACT</small>お問い合わせ</a></nav>
+<script src="../app.js"></script><script src="../assets/search.js" defer></script></body></html>
