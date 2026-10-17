@@ -14,7 +14,7 @@ import { stories } from './data/stories.mjs';
 import { storyModes } from './data/story-mode.mjs';
 // 追加課題のストーリー（data/stories.mjs）を合わせる。src のない photo（写真の条件メモだけ）は表示しない
 // 2026-10-17 追加課題27件の物語（data/stories2.mjs・stories3.mjs。無ければ読まない）
-for (const [f, k] of [['stories2', 'stories2'], ['stories3', 'stories3']]) if (existsSync(join(dirname(fileURLToPath(import.meta.url)), `data/${f}.mjs`))) Object.assign(stories, (await import(`./data/${f}.mjs`))[k] || {});
+for (const [f, k] of [['stories2', 'stories2'], ['stories3', 'stories3'], ['stories4', 'stories4']]) if (existsSync(join(dirname(fileURLToPath(import.meta.url)), `data/${f}.mjs`))) Object.assign(stories, (await import(`./data/${f}.mjs`))[k] || {});
 solutions.forEach((s) => { const st = stories[s.slug]; if (!s.story && st) s.story = { ...st, chapters: st.chapters.map((c) => (c.photo && !c.photo.src ? { ...c, photo: undefined } : c)) }; });
 import { jindo, JINDO_CATCH } from './data/jindo.mjs';
 import { nlIssues } from './data/newsletter.mjs';
