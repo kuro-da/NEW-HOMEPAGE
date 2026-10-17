@@ -555,6 +555,8 @@ const svfItem = (s) => { const p = products.find((x) => x.slug === s); if (p) re
 const bigHero = (en, h, lead, img, q) => `<section class="svh svh-s"><div class="svh-bg"><img src="assets/stock/${img}" alt="" aria-hidden="true"></div><div class="wrap svh-in"><p class="svh-en">${en}</p><h1 class="svh-h">${h}</h1><p class="svh-l">${lead}</p>${q ? `<div class="svh-q">${q.map(([hh, sm, t, n]) => `<a href="${hh}"><small>${sm}</small>${t}<i>${n}</i></a>`).join('')}</div>` : ''}</div></section>`;
 const SOL_BAN = { sales: 'svc-sales2.jpg', people: 'svc-people.jpg', org: 'svc-office.jpg', cost: 'svc-maker.jpg', dx: 'svc-dx.jpg', security: 'svc-security.jpg', env: 'svc-office.jpg', brand: 'svc-retail.jpg' };
 const indFor = (slug) => { const xs = industries.filter((d) => (d.picks || []).includes(slug)); return xs.length ? `<div class="cat-sol rv" style="margin-top:0"><b>この商品が役立つ業種</b>${xs.map((d) => `<a href="industry/${d.id}.html">${esc(d.ja)}</a>`).join('')}</div>` : ''; };
+// 導入実績（data/works.mjs）と業種の対応
+const WORK_IND = { fortis: ['retail'], 'iris-ryuo': ['care', 'retail'], 'tokyo-fukko': ['build', 'maker'], rehabilidou: ['care'], tsukada: ['retail'], yamamoto: ['care'], 'shirane-nas': ['maker'], 'shirane-bigpad': ['maker'], medicos: ['care', 'office'], sakakikai: ['care'], 'kiyosato-jam': ['agri', 'retail'] };
 const svcHero = () => { const vid = existsSync(join(OUT, 'assets/stock/svc-hero2.mp4')); const img = existsSync(join(OUT, 'assets/stock/svc-hero2.jpg')) ? 'assets/stock/svc-hero2.jpg' : A('office1f.jpg'); return `<section class="svh"><div class="svh-bg"><img src="${img}" alt="" aria-hidden="true">${vid ? `<video src="assets/stock/svc-hero2.mp4" poster="${img}" autoplay muted loop playsinline aria-hidden="true"></video>` : ''}</div>
 <div class="wrap svh-in"><p class="svh-en">SERVICE</p><h1 class="svh-h">課題から、<br>つくる。</h1>
 <p class="svh-l">私たちは「モノ」を売る会社ではありません。営業が育つ、固定費が減る、問い合わせが来る、人が辞めない。そんな「コト」を実現する会社です。商品は、そのための手段にすぎません。</p>
@@ -644,6 +646,7 @@ ${c.note ? `<p class="note">${c.note}</p>` : ''}<p class="note">掲載してい�
 ${nextMark(`works/${c.slug}.html`)}
 <nav class="pnav" aria-label="前後の事例">${nb[0] ? `<a href="works/${nb[0].slug}.html">← ${esc(nb[0].name)}</a>` : '<span></span>'}<a href="works.html">一覧へ</a>${nb[1] ? `<a href="works/${nb[1].slug}.html">${esc(nb[1].name)} →</a>` : '<span></span>'}</nav>
 <script type="application/ld+json">${ld}</script></div></section>
+${(WORK_IND[c.slug] || []).length ? `<section style="padding-block:32px"><div class="wrap"><div class="cat-sol rv" style="margin-top:0"><b>同じ業種のお困りごと</b>${WORK_IND[c.slug].map((id) => INDS.find((x) => x[0] === id)).filter(Boolean).map(([id, ja]) => `<a href="${indHref(id)}">${esc(ja)}</a>`).join('')}<a href="service.html#find">サービスを探す</a></div></div></section>` : ''}
 ${others.length ? `<section class="soft"><div class="wrap">${sh('More Cases', 'ほかの導入実績', 'works.html')}<div class="grid3">${others.map(wcard).join('')}</div></div></section>` : ''}`);
 });
 
@@ -2263,6 +2266,7 @@ ${d.trend ? `<div class="kz-tr rv" style="margin-top:48px"><small>TREND ／ い�
 <section id="ind-picks"><div class="wrap">${sh('Products', 'おすすめの商品・サービス', 'products.html')}
 <div class="grid4">${picks.map(([s, it]) => itemLink(it, kindTag(s, it[0]))).join('')}</div>
 <div class="svf-more rv"><a class="btn" href="contact.html?kind=consult&amp;topic=${esc(d.topic || 'other')}">${esc(d.ja)}のお困りごとを相談する →</a><a class="btn line" href="service.html#find">ほかの探し方を見る →</a></div></div></section>
+${(() => { const ws = cases.filter((c) => (WORK_IND[c.slug] || []).includes(d.id)); return ws.length ? `<section class="soft"><div class="wrap">${sh('Case Study', 'この業種の導入実績', 'works.html')}<div class="grid3">${ws.map(wcard).join('')}</div></div></section>` : ''; })()}
 ${faqSec(d.faq)}
 <section class="soft"><div class="wrap">${sh('Other industries', 'ほかの業種')}
 <div class="svf-ig">${others.map((x) => `<a class="rv" href="industry/${x.id}.html">${SVF_IMG(x.img, '')}<span><small>${esc(x.en)}</small><b>${esc(x.ja)}</b></span></a>`).join('')}</div></div></section>`);
