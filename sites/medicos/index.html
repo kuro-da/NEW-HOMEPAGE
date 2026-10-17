@@ -2,10 +2,14 @@
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>株式会社メディコス｜忍者ナイン・リズムジャンプ・体力測定・パーソナルトレーニング</title>
-<meta name="description" content="山梨県南アルプス市の株式会社メディコス。忍者ナイン、リズムジャンプ、体力測定、パーソナルトレーニングのご案内。">
+<meta name="description" content="山梨県南アルプス市の株式会社メディコス。忍者ナイン、リズムジャンプ、体力測定、パーソナルトレーニングのご案内。体験・ご相談は電話（055-269-8153）または公式サイトから。">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:type" content="website"><meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="株式会社メディコス">
+<meta property="og:title" content="株式会社メディコス｜忍者ナイン・リズムジャンプ・体力測定">
+<meta property="og:description" content="山梨県南アルプス市の株式会社メディコス。忍者ナイン、リズムジャンプ、体力測定のご案内。体験・ご相談は電話または公式サイトから。">
+<meta property="og:image" content="../../assets/works/medicos-1-1200.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- 【要確認】公開時は og:image を絶対URLに差し替え -->
 <link rel="icon" href="../../assets/icon-mb.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -74,6 +78,18 @@ details p{margin-top:10px;color:var(--mute)}
 .tel{font-size:28px;font-weight:900;margin-top:20px;display:block;text-decoration:none}
 footer{padding:32px 0;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.jump{background:var(--soft);border-bottom:1px solid var(--line)}
+.jump .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:14px;padding-bottom:14px}
+.jump a{display:block;text-align:center;font-weight:700;font-size:15px;text-decoration:none;background:var(--w);border:1px solid var(--ink);padding:12px 6px;border-radius:4px}
+.jump a::after{content:" ↓";color:var(--red)}
+.jump a:hover{background:var(--red);border-color:var(--red);color:#fff}
+.info{display:grid;gap:6px;margin:4px 0;font-size:14px}
+.info div{display:grid;grid-template-columns:5.5em 1fr;gap:8px;border-top:1px solid var(--line);padding-top:6px}
+.info dt{font-weight:700;color:var(--red)}
+.info dd{color:var(--ink)}
+.card .acts a.big{flex-basis:100%;font-size:15px;padding:14px 8px}
+.card .acts a.tel2{background:var(--ink);border-color:var(--ink);color:#fff}
+@media (max-width:420px){.jump a{font-size:13px;padding:10px 2px}nav a.hide-s{display:none}.tel{font-size:24px}}
 .ph-note{font-size:12px;color:var(--mute);margin-top:12px}
 </style></head>
 <body>
@@ -82,8 +98,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <a class="logo" href="#top">MEDI<span>COS</span></a>
   <nav>
     <a href="#programs">プログラム</a>
-    <a href="#personal">パーソナル</a>
-    <a href="#corp">法人様向け</a>
+    <a class="hide-s" href="#personal">パーソナル</a>
+    <a class="hide-s" href="#corp">法人様向け</a>
     <a href="#access">アクセス</a>
     <a class="hot" href="https://mb-medicos.com/" target="_blank" rel="noopener">体験申込み</a>
   </nav>
@@ -102,36 +118,40 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   </div>
 </section>
 
+<nav class="jump" aria-label="プログラムへ移動"><div class="wrap">
+  <a href="#ninja">忍者ナイン</a><a href="#rhythm">リズムジャンプ</a><a href="#fitness">体力測定</a>
+</div></nav>
+
 <section id="programs">
   <div class="wrap">
     <h2>プログラム</h2>
-    <p class="lead">目的に合わせて選べます。詳しくは各ページをご覧ください。</p>
+    <p class="lead">目的に合わせて選べます。各プログラムから、そのまま問い合わせできます。</p>
     <div class="cards">
-      <article class="card">
-        <img src="../../assets/works/medicos-2-1200.jpg" alt="忍者ナインの様子" loading="lazy">
+      <article class="card" id="ninja">
+        <img src="../../assets/works/medicos-2-1200.jpg" width="1200" height="900" alt="忍者ナインの様子" loading="lazy">
         <div class="b">
           <span class="tag">子ども向け</span>
           <h3>忍者ナイン</h3>
           <p>遊びを通して、からだ・ことば・考える力を育てる運動教室です。 <!-- 【要確認】内容・対象年齢・料金 --></p>
-          <div class="acts"><a href="https://mb-medicos.com/" target="_blank" rel="noopener">詳しく見る</a><a class="p" href="https://mb-medicos.com/" target="_blank" rel="noopener">無料体験に申し込む</a></div>
+          <dl class="info"><div><dt>対象</dt><dd>子ども（<!-- 【要確認】対象年齢 -->）</dd></div><div><dt>できること</dt><dd>遊びを通して、からだ・ことば・考える力を育てる運動教室。<!-- 【要確認】内容・料金 --></dd></div><div><dt>流れ</dt><dd>電話または公式サイトで問い合わせ → 希望の確認 → 体験</dd></div></dl><div class="acts"><a class="p big" href="https://mb-medicos.com/" target="_blank" rel="noopener" data-program="忍者ナイン">忍者ナインの体験・問い合わせ</a><a class="tel2" href="tel:0552698153">電話 055-269-8153</a><a href="https://mb-medicos.com/" target="_blank" rel="noopener">詳しく見る</a></div>
         </div>
       </article>
-      <article class="card">
+      <article class="card" id="rhythm">
         <img src="../../assets/c-medicos.jpg" alt="リズムジャンプの様子" loading="lazy">
         <div class="b">
           <span class="tag">リズムに合わせて</span>
           <h3>リズムジャンプ</h3>
           <p>音楽のリズムに合わせて体を動かすプログラムです。 <!-- 【要確認】内容・対象・料金 --></p>
-          <div class="acts"><a href="https://mb-medicos.com/" target="_blank" rel="noopener">詳しく見る</a><a class="p" href="https://mb-medicos.com/" target="_blank" rel="noopener">体験に申し込む</a></div>
+          <dl class="info"><div><dt>対象</dt><dd><!-- 【要確認】対象年齢・人数 -->お問い合わせください</dd></div><div><dt>できること</dt><dd>音楽のリズムに合わせて体を動かす。<!-- 【要確認】内容・料金 --></dd></div><div><dt>流れ</dt><dd>電話または公式サイトで問い合わせ → 希望の確認 → 体験</dd></div></dl><div class="acts"><a class="p big" href="https://mb-medicos.com/" target="_blank" rel="noopener" data-program="リズムジャンプ">リズムジャンプの体験・問い合わせ</a><a class="tel2" href="tel:0552698153">電話 055-269-8153</a><a href="https://mb-medicos.com/" target="_blank" rel="noopener">詳しく見る</a></div>
         </div>
       </article>
-      <article class="card">
+      <article class="card" id="fitness">
         <img src="../../assets/works/medicos-3-1200.jpg" alt="体力測定の様子" loading="lazy">
         <div class="b">
           <span class="tag">測って、知る</span>
           <h3>体力測定</h3>
           <p>今のからだの状態を数値で確認できます。結果をもとに、次の一歩をご提案します。 <!-- 【要確認】測定項目・料金・予約方法 --></p>
-          <div class="acts"><a href="#corp">法人様の場合</a><a class="p" href="#contact">測定を申し込む</a></div>
+          <dl class="info"><div><dt>対象</dt><dd>個人の方、法人（社員の健康づくり）</dd></div><div><dt>できること</dt><dd>今のからだの状態を数値で確認し、結果をもとに次の一歩を提案。<!-- 【要確認】測定項目・料金 --></dd></div><div><dt>流れ</dt><dd>電話または公式サイトで問い合わせ → 日程・内容の確認 → 測定 <!-- 【要確認】予約方法 --></dd></div></dl><div class="acts"><a class="p big" href="https://mb-medicos.com/" target="_blank" rel="noopener" data-program="体力測定">体力測定の体験・問い合わせ</a><a class="tel2" href="tel:0552698153">電話 055-269-8153</a><a href="#corp">法人様の場合</a></div>
         </div>
       </article>
     </div>
@@ -209,6 +229,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   </div>
 </section>
 </main>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SportsActivityLocation","name":"株式会社メディコス","description":"忍者ナイン、リズムジャンプ、体力測定、パーソナルトレーニングのご案内。","url":"https://mb-medicos.com/","telephone":"+81-55-269-8153","address":{"@type":"PostalAddress","streetAddress":"桃園1717-1","addressLocality":"南アルプス市","addressRegion":"山梨県","addressCountry":"JP"},"openingHours":"Mo-Su 10:00-20:00","image":"../../assets/works/medicos-1-1200.jpg","parentOrganization":{"@type":"Organization","name":"株式会社メディアブレイン"}}
+</script>
+<!-- 【要確認】openingHours は「電話受付 10:00〜20:00」を転用。曜日・施設の営業時間を確認 -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"服装や持ち物は何が必要ですか。","acceptedAnswer":{"@type":"Answer","text":"動きやすい服装でお越しください。"}}]}
+</script>
+<!-- 【要確認】FAQPage は回答が載っている質問のみ。他2問は回答確定後に追加 -->
 
 <footer><div class="wrap">
   <span>株式会社メディコス（メディアブレイン グループ）</span>
