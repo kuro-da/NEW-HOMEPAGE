@@ -292,7 +292,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   const r = document.getElementById('sck-r'), ul = r.querySelector('ul'), n = r.querySelector('.sck-n b');
   const up = () => {
     const c = [...f.querySelectorAll('input:checked')]; n.textContent = c.length;
-    ul.innerHTML = ''; c.forEach((i) => { const li = document.createElement('li'), a = document.createElement('a'), sm = document.createElement('small'); a.href = `solutions/${i.value}.html`; sm.textContent = i.dataset.c; a.append(sm, i.dataset.t); li.append(a); ul.append(li); });
+    ul.innerHTML = ''; c.forEach((i) => { const li = document.createElement('li'), a = document.createElement('a'), sm = document.createElement('small'); a.href = i.dataset.href || `solutions/${i.value}.html`; sm.textContent = i.dataset.c; a.append(sm, i.dataset.t); li.append(a); ul.append(li); });
     r.classList.toggle('on', c.length > 0);
   };
   f.addEventListener('change', up);
