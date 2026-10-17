@@ -55,6 +55,8 @@ section{padding:96px 0}
 .pill b{color:var(--red)}
 .hero h1{font-size:clamp(28px,4.2vw,46px);font-weight:900;line-height:1.5;margin-top:24px;letter-spacing:.02em}
 .hero h1 em{font-style:normal;color:var(--red)}
+.msg .ln{display:block;overflow:hidden;padding-bottom:.08em}.msg .ln>span{display:inline-block;opacity:0;transform:translateY(105%);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}.msg .ln:nth-child(2)>span{transition-delay:.18s}.msg .ln:nth-child(3)>span{transition-delay:.36s}.msg.on .ln>span{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.msg .ln>span{opacity:1;transform:none;transition:none}}
 .hero .en2{font-family:var(--en);font-weight:800;letter-spacing:.14em;color:var(--red);font-size:14px;margin-top:20px}
 .hero .tx{margin-top:22px;color:var(--sub)}
 .tag{display:inline-block;background:var(--red);color:#fff;border-radius:999px;padding:0 12px;font-family:var(--en);font-weight:800;font-size:13px;line-height:26px;margin-right:4px}
@@ -400,7 +402,7 @@ html{overflow-x:hidden}
 <section class="hero" id="hero"><div class="in">
 <div>
 <span class="pill"><b>「日本でいちばん大切にしたい会社」大賞</b> 審査員特別賞 受賞企業がつくった。</span>
-<h1>営業にAIを実装する仕組みで<br>企業の成長発展と社員の<em>しあわせ</em>が<br>両立する社会を実現する</h1>
+<h1 class="msg" id="heroMsg"><span class="ln"><span>営業にAIを実装する仕組みで</span></span><span class="ln"><span>企業の成長発展と社員の<em>しあわせ</em>が</span></span><span class="ln"><span>両立する社会を実現する</span></span></h1>
 <p class="en2">GROW PEOPLE. GROW BUSINESS.</p>
 <p class="tx">社員の幸せと営業成果を両立させる『成長支援アプリケーション』。<br><span class="tag">GROWTH PLUS+</span>は、数字を管理するのではなく、一人ひとりの<b>成長を支える</b>アプリです。</p>
 <p class="tx2">面倒な管理は仕組みで半自動化。<br>空いた時間で、マネージャーは人を育て、社員は自ら成長する。</p>
@@ -677,5 +679,6 @@ html{overflow-x:hidden}
   addEventListener('pageshow',function(e){if(e.persisted)document.querySelectorAll('.gzoom').forEach(function(z){z.remove()})});
 })();
 </script>
+<script>(function(){var m=document.getElementById("heroMsg");if(!m)return;if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches){m.classList.add("on");return}new IntersectionObserver(function(es){m.classList.toggle("on",es[0].isIntersecting)},{threshold:.4}).observe(m)})();</script>
 </body>
 </html>
