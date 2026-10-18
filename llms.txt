@@ -106,8 +106,10 @@
 - [農業・食品](https://www.media-b.com/industry/agri.html): 育てる、つくる、届ける仕事を、一緒に整える
 
 ## 取り扱い商品・サービス（自動生成）
-- [印刷・複合機・OA機器](https://www.media-b.com/products.html#pc-print): 複合機・プリンターから、消耗品・修理・レンタルまで
+- [印刷・複合機・OA機器](https://www.media-b.com/products.html#pc-print): 複合機・プリンター・スキャナーから、消耗品・修理・レンタルまで
 - [パソコン・電話・通信](https://www.media-b.com/products.html#pc-ict): パソコン、ビジネスフォン、法人向けスマートフォンまで
+- [パソコン周辺機器・ネットワーク](https://www.media-b.com/products.html#pc-device): パソコン・モニター・Web会議の機器から、Wi-Fi・サーバー・初期設定まで
+- [事務機器・オフィス用品](https://www.media-b.com/products.html#pc-supply): シュレッダー、ラベルプリンター、タイムレコーダーから、用紙・消耗品まで
 - [セキュリティ・安全管理](https://www.media-b.com/products.html#pc-security): サイバー攻撃への備えから、防犯カメラ、アルコールチェックまで
 - [AI活用・AIアプリ開発](https://www.media-b.com/products.html#pc-ai): 社内ナレッジ、問い合わせ・電話応対、文書・音声、営業・採用、画像認識・需要予測、RPA×AIまで
 - [会議・オフィスDX](https://www.media-b.com/products.html#pc-meeting): 電子黒板、Web会議、議事録づくり、業務アプリ、AIまで

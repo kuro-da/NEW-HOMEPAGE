@@ -10,6 +10,7 @@ import { products } from './data/products.mjs';
 import { blog } from './data/blog.mjs';
 import { solutions } from './data/solutions.mjs';
 import { SCATS, PCATS, lineup, services as svcList, SITES } from './data/catalog.mjs';
+import { officeItems } from './data/office-items.mjs';
 import { stories } from './data/stories.mjs';
 import { dealerLineup, bizPlus } from './data/bizplus.mjs';
 import { storyModes } from './data/story-mode.mjs';
@@ -31,7 +32,7 @@ const NAV = [
   ['e1000.html', 'ENTRE 1000', []],
   ['vision.html', 'ビジョン', [['vision.html#philosophy', '経営理念'], ['vision.html#kokoroe', 'メディアブレインの心得'], ['vision.html#brand', 'ブランドビジョン'], ['company.html', '会社概要'], ['jindo.html', '人道（代表のブログ）'], ['partner.html', 'ご販売店様へ']]],
   ['group.html', 'MBグループ', [['group.html#mediabrain', 'メディアブレイン'], ['group.html#sanshido', '山紫堂'], ['group.html#medicos', 'メディコス'], ['group.html#okuda', '奥田商会'], ['group.html#oakfield', 'オークフィールド'], ['group.html#taskraiz', 'タスクライズ'], ['group.html#agriyell', 'メディアブレインアグリエール'], ['group.html#senyo', 'センヨフーズ'], ['group.html#academy', 'メディアブレインユナイテッドアカデミー']]],
-  ['service.html', 'サービス', [['#h', '探す'], ['service.html', 'サービス一覧'], ['solutions.html', '課題から探す'], ['products.html', '商品・サービスから探す'], ['solutions.html#industry', '業種から探す'], ['selfcheck.html', 'かんたんセルフチェック'], ['#h', 'GROWTH 360'], ['growth360.html', 'GROWTH 360 シリーズ'], ['sites/growth/index.html', 'GROWTH PLUS+'], ['sites/growth-lab/index.html', 'GROWTH LAB'], ['products/gift-printer.html', 'GROWTH PRINTER（Gプリ）'], ['newsletter-service.html', 'GROWTH MEDIA（社内報）'], ['#h', 'AI・DX'], ['ai-dev.html', 'AIアプリ開発'], ['ai-teleapo.html', 'AIテレアポ'], ['sites/kintone/index.html', 'kintone 導入支援'], ['service.html#k-ict', 'ICT・セキュリティ'], ['#h', 'Web・ブランディング'], ['web.html', '売れるHP'], ['sites/concierge/index.html', 'MBコンシェル（HP・Web制作）'], ['branding.html', 'ブランディング'], ['#h', '人と組織'], ['sites/pcs/index.html', 'COMMUNIA（人財育成）'], ['consulting.html', '代表によるコンサルティング'], ['women.html', '特集：女性が活躍する職場'], ['service.html#k-people', 'カスハラ対策'], ['#h', 'オフィス・環境'], ['service.html#k-office', 'OA・複合機'], ['service.html#k-energy', '節電・アイグリーズ'], ['service.html#k-place', '場づくり']]],
+  ['service.html', 'サービス', [['#h', '探す'], ['service.html', 'サービス一覧'], ['solutions.html', '課題から探す'], ['products.html', '商品・サービスから探す'], ['solutions.html#industry', '業種から探す'], ['selfcheck.html', 'かんたんセルフチェック'], ['#h', 'GROWTH 360'], ['growth360.html', 'GROWTH 360 シリーズ'], ['sites/growth/index.html', 'GROWTH PLUS+'], ['sites/growth-lab/index.html', 'GROWTH LAB'], ['products/gift-printer.html', 'GROWTH PRINTER（Gプリ）'], ['newsletter-service.html', 'GROWTH MEDIA（社内報）'], ['#h', 'AI・DX'], ['ai-dev.html', 'AIアプリ開発'], ['ai-teleapo.html', 'AIテレアポ'], ['sites/kintone/index.html', 'kintone 導入支援'], ['service.html#k-ict', 'ICT・セキュリティ'], ['#h', 'Web・ブランディング'], ['web.html', '売れるHP'], ['sites/concierge/index.html', 'MBコンシェル（HP・Web制作）'], ['branding.html', 'ブランディング'], ['#h', '人と組織'], ['sites/pcs/index.html', 'COMMUNIA（人財育成）'], ['consulting.html', '代表によるコンサルティング'], ['women.html', '特集：女性が活躍する職場'], ['service.html#k-people', 'カスハラ対策'], ['#h', 'オフィス・環境'], ['service.html#k-office', 'OA・複合機'], ['products.html#pc-device', 'パソコン周辺機器'], ['products/network.html', 'ネットワーク・Wi-Fi'], ['products.html#pc-supply', '事務機器・オフィス用品'], ['service.html#k-energy', '節電・アイグリーズ'], ['service.html#k-place', '場づくり']]],
   ['works.html', '導入実績', []],
   ['news.html', 'お知らせ', [['news.html', 'お知らせ'], ['story/index.html', 'MB STORY（社内報）'], ['blog.html', 'ブログ']]],
   ['jindo.html', '人道', []],
@@ -593,7 +594,7 @@ const WORK_IND = { fortis: ['retail'], 'iris-ryuo': ['care', 'retail'], 'tokyo-f
 // 写真の候補から、存在する最初のものを返す（assets/stock）。2026-10-17 字ばかりの所に写真を入れる
 const STK = (...fs) => fs.find((f) => existsSync(join(OUT, 'assets/stock', f))) || '';
 const SCAT_IMG = { sales: ['jp-sales.jpg', 'svc-sales2.jpg'], people: ['jp-training.jpg', 'svc-people.jpg'], org: ['jp-manager.jpg', 'gp-1on1.jpg'], cost: ['jp-accounting.jpg', 'graph-think.jpg'], dx: ['jp-app.jpg', 'walk-tablet.jpg'], security: ['svc-security.jpg'], env: ['team-docs.jpg'], brand: ['jp-customer.jpg', 'headset-smile.jpg'], ai: ['jp-ai-hero.jpg', 'svc-dx.jpg'] };
-const PCAT_IMG = { print: ['jp-docs.jpg'], ict: ['jp-young.jpg'], security: ['hands-laptops.jpg'], meeting: ['jp-meeting.jpg'], display: ['jp-city.jpg'], store: ['jp-store.jpg'], factory: ['jp-field.jpg', 'svc-maker.jpg'], env: ['svc-office.jpg'], health: ['jp-care.jpg', 'svc-care.jpg'], energy: ['jp-construction.jpg'], web: ['graph-think.jpg'], people: ['gp-team-talk.jpg'], ai: ['jp-handshake.jpg'] };
+const PCAT_IMG = { print: ['jp-docs.jpg'], ict: ['jp-young.jpg'], device: ['hands-laptops.jpg'], supply: ['jp-accounting.jpg'], security: ['hands-laptops.jpg'], meeting: ['jp-meeting.jpg'], display: ['jp-city.jpg'], store: ['jp-store.jpg'], factory: ['jp-field.jpg', 'svc-maker.jpg'], env: ['svc-office.jpg'], health: ['jp-care.jpg', 'svc-care.jpg'], energy: ['jp-construction.jpg'], web: ['graph-think.jpg'], people: ['gp-team-talk.jpg'], ai: ['jp-handshake.jpg'] };
 const svcHero = () => { const vid = existsSync(join(OUT, 'assets/stock/svc-hero2.mp4')); const img = existsSync(join(OUT, 'assets/stock/svc-hero2.jpg')) ? 'assets/stock/svc-hero2.jpg' : A('office1f.jpg'); return `<section class="svh"><div class="svh-bg"><img fetchpriority="high" src="${img}" alt="" aria-hidden="true">${vid ? `<video src="assets/stock/svc-hero2.mp4" poster="${img}" autoplay muted loop playsinline aria-hidden="true"></video>` : ''}</div>
 <div class="wrap svh-in"><p class="svh-en">SERVICE</p><h1 class="svh-h">課題から、<br>つくる。</h1>
 <p class="svh-l">私たちは「モノ」を売る会社ではありません。営業が育つ、固定費が減る、問い合わせが来る、人が辞めない。そんな「コト」を実現する会社です。商品は、そのための手段にすぎません。</p>
@@ -703,11 +704,12 @@ const PDN = Object.fromEntries(products.map((p) => [p.slug, p]));
 // カテゴリと相互リンク（data/catalog.mjs）。ITEM: 商品・シャープ商品・自社サービスの slug → [リンク先, 名前, 説明]
 const LUN = Object.fromEntries(lineup.map((p) => [p.slug, p]));
 const SVN = Object.fromEntries(svcList.map((v) => [v.slug, v]));
+const OIN = Object.fromEntries(officeItems.map((p) => [p.slug, p]));
 const SOLN = Object.fromEntries(solutions.map((s) => [s.slug, s]));
 const SCAT = Object.fromEntries(SCATS.map(([id, ja, en, d]) => [id, { id, ja, en, d }]));
 // 課題の一覧を分野ごとの小見出しつきで出す（業種ページ・課題一覧の業種別で使う。件数が多いと字ばかりになるため）
 const solGrouped = (ss) => `<div class="solg">${SCATS.map(([c, ja]) => { const xs = ss.filter((s) => s.cat === c); return xs.length ? `<div class="solg-c rv"><p class="svf-sg">${esc(ja)}<i>${xs.length}</i></p><ul class="ind-l">${xs.map((s) => `<li><a href="solutions/${s.slug}.html">${esc(s.title)}</a></li>`).join('')}</ul></div>` : ''; }).join('')}</div>`;
-const ITEM = (s) => PDN[s] ? [`products/${s}.html`, PDN[s].name, PDN[s].catch.replace(/<[^>]+>/g, '')] : LUN[s] ? [`products/${s}.html`, LUN[s].name, LUN[s].desc] : SVN[s] ? [SVN[s].href, SVN[s].name, SVN[s].desc] : null;
+const ITEM = (s) => PDN[s] ? [`products/${s}.html`, PDN[s].name, PDN[s].catch.replace(/<[^>]+>/g, '')] : LUN[s] ? [`products/${s}.html`, LUN[s].name, LUN[s].desc] : OIN[s] ? [`products/${s}.html`, OIN[s].name, OIN[s].desc] : SVN[s] ? [SVN[s].href, SVN[s].name, SVN[s].desc] : null;
 const solsFor = (slug) => solutions.filter((s) => s.means.includes(slug) || (SVN[slug] && (s.extra || []).some(([h]) => h === SVN[slug].href)));
 const solLink = (s) => `<a href="solutions/${s.slug}.html" class="bz-link rv"><small class="sol-k">${esc(SCAT[s.cat]?.ja || '')}</small><b>${esc(s.title)}</b><span>${esc(s.lead)}</span><i>VIEW</i></a>`;
 const itemLink = ([h, n, d], tag) => `<a href="${h}" class="bz-link rv">${tag ? `<small class="sol-k">${tag}</small>` : ''}<b>${esc(n)}</b><span>${esc(d)}</span><i>VIEW</i></a>`;
@@ -719,7 +721,7 @@ const sitesForSols = (slugs) => SITES.filter((s) => s.sols.some((x) => slugs.inc
 const sitesForPcat = (id) => SITES.filter((s) => s.pcats.includes(id));
 const siteCard = (s) => `<a href="${s.href}" class="spx-c rv"><span class="spx-im"><img src="${SITE_IMG(s)}" alt="" loading="lazy"></span><span class="spx-tx"><i>${s.en}</i><b>${esc(s.name)}</b><span>${esc(s.desc)}</span><em>専門サイトを見る →</em></span></a>`;
 const siteSec = (ss, ja = '専門サイトで、もっと詳しく', cls = '') => ss.length ? `<section class="spx${cls}" id="site"><div class="wrap">${sh('Specialty Sites', ja)}<div class="spx-g spx-n${Math.min(ss.length, 4)}">${ss.map(siteCard).join('')}</div></div></section>` : '';
-const kindTag = (slug, h) => (h && isSite(h) ? '専門サイト' : LUN[slug] ? 'SHARP' : PDN[slug] ? '取扱商品' : SVN[slug] ? 'メディアブレインのサービス' : '');
+const kindTag = (slug, h) => (h && isSite(h) ? '専門サイト' : LUN[slug] ? 'SHARP' : PDN[slug] || OIN[slug] ? '取扱商品' : SVN[slug] ? 'メディアブレインのサービス' : '');
 const solSec = (ss, ja = 'この商品で解決できる課題') => ss.length ? `<section><div class="wrap">${sh('Solutions', ja, 'solutions.html')}<div class="grid3">${ss.map(solLink).join('')}</div></div></section>` : '';
 products.forEach((p) => {
   const rel = (p.cases || []).map((s) => cases.find((c) => c.slug === s)).filter(Boolean);
@@ -759,19 +761,21 @@ ${todoBox(p.todo || [])}
 // ---------- products/<slug>.html（シャープ法人向け商品の簡易版。データは data/catalog.mjs の lineup。型番・価格・性能値は書かない） ----------
 const PCAT_OF = (slug) => PCATS.find((c) => c.items.includes(slug));
 const PL_BC = (c, n, u) => JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ホーム', SITE], ['サービス', SITE + 'service.html'], ['取り扱い商品・サービス', SITE + 'products.html'], ...(n ? [[n, u]] : [])].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
-lineup.forEach((p) => {
+// officeItems（data/office-items.mjs）はメーカーを問わない一般の商品。シャープの表記・公式リンクを出さない
+[...lineup, ...officeItems].forEach((p) => {
+  const sp = !!LUN[p.slug];
   const pc = PCAT_OF(p.slug);
   const own = solsFor(p.slug);
   const ss = own.length ? own : pc.sol.map((s) => SOLN[s]).filter(Boolean);
   const sib = pc.items.filter((x) => x !== p.slug).map(ITEM).filter(Boolean);
   const btns = `<a class="btn" href="contact.html?kind=quote&amp;topic=${p.koto}&amp;ref=${encodeURIComponent(p.name + "のお見積り")}">お見積り・導入のご相談 →</a><a class="btn line" href="contact.html?kind=docs&amp;topic=${p.koto}&amp;ref=${encodeURIComponent(p.name + "の資料")}">カタログ・資料を請求する →</a>`;
   const url = `${SITE}products/${p.slug}.html`;
-  page(`products/${p.slug}.html`, `${p.name}（シャープ）｜取り扱い商品・サービス`, esc(`${p.name}（シャープの法人向け商品）。${p.desc} 山梨県甲府市のメディアブレインが、導入のご相談・お見積りを承ります。`), `<div class="phero" data-en="${p.en}"><div class="wrap">
-<div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / <a href="products.html">取り扱い商品・サービス</a> / <a href="products.html#pc-${pc.id}">${esc(pc.ja)}</a> / ${esc(p.name)}</div><div class="en-l">${p.en.toUpperCase()}</div><h1>${esc(p.name)}</h1><p class="pd-flag">シャープの法人向け商品</p><p class="lead" style="margin-top:16px">${esc(p.desc)}</p></div></div>
+  page(`products/${p.slug}.html`, `${p.name}${sp ? '（シャープ）' : ''}｜取り扱い商品・サービス`, esc(`${p.name}${sp ? '（シャープの法人向け商品）' : ''}。${p.desc} 山梨県甲府市のメディアブレインが、導入のご相談・お見積りを承ります。`), `<div class="phero" data-en="${p.en}"><div class="wrap">
+<div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / <a href="products.html">取り扱い商品・サービス</a> / <a href="products.html#pc-${pc.id}">${esc(pc.ja)}</a> / ${esc(p.name)}</div><div class="en-l">${p.en.toUpperCase()}</div><h1>${esc(p.name)}</h1>${sp ? '<p class="pd-flag">シャープの法人向け商品</p>' : ''}<p class="lead" style="margin-top:16px">${esc(p.desc)}</p></div></div>
 <section><div class="wrap split" style="align-items:start"><div class="rv">${sh('About', '商品について')}
-<p class="bz-p">メディアブレインでは、${esc(p.name)}を、シャープの法人向け商品として取り扱っています。機種・仕様・最新の情報は、シャープ公式サイトでご確認ください。</p>
+<p class="bz-p">${sp ? `メディアブレインでは、${esc(p.name)}を、シャープの法人向け商品として取り扱っています。機種・仕様・最新の情報は、シャープ公式サイトでご確認ください。` : `メディアブレインでは、${esc(p.name)}を取り扱っています。メーカーや機種は、使い方とご予算に合わせてご提案します。`}</p>
 <p class="bz-p">導入の目的、ご予算、設置する場所や使う人数などをお聞きし、機種選びからお見積りまでご案内します。ほかの機器やサービスとあわせてのご相談もお受けします。</p>
-<div class="pd-lk"><a href="${p.url}" target="_blank" rel="noopener">${esc(p.name)}（${p.srcName}） ↗</a>${p.url2 ? `<a href="${p.url2[0]}" target="_blank" rel="noopener">${esc(p.url2[1])} ↗</a>` : ''}</div>
+${p.url ? `<div class="pd-lk"><a href="${p.url}" target="_blank" rel="noopener">${esc(p.name)}（${p.srcName}） ↗</a>${p.url2 ? `<a href="${p.url2[0]}" target="_blank" rel="noopener">${esc(p.url2[1])} ↗</a>` : ''}</div>` : ''}
 <div class="pd-cta">${btns}</div></div>
 <div class="pd-for rv"><h3>こんな課題に</h3><ul class="pain">${ss.map((s) => `<li><a href="solutions/${s.slug}.html">${esc(s.title)}</a></li>`).join('')}</ul>
 <dl class="co" style="margin-top:22px"><dt>窓口</dt><dd>${PD_WIN.oc}</dd><dt>電話</dt><dd><a href="tel:${TEL}">${TEL}</a></dd><dt>受付時間</dt><dd>月〜金 9:30〜18:00</dd></dl></div></div></section>
@@ -782,7 +786,7 @@ ${siteSec(sitesForPcat(pc.id), 'あわせて見たい専門サイト')}
 <section class="soft"><div class="wrap">${sh('Related', `${pc.ja}の商品・サービス`, `products.html#pc-${pc.id}`)}
 <div class="grid4">${pc.items.filter((x) => x !== p.slug).map((x) => [x, ITEM(x)]).filter(([, it]) => it).map(([x, it]) => itemLink(it, kindTag(x, it[0]))).join('')}</div></div></section>
 <section><div class="wrap"><div class="post-cta" style="max-width:none"><p>価格は、機種・台数・ご契約の方式によって変わるため、掲載していません。${esc(p.name)}のお見積り・資料請求は、お問い合わせフォームまたはお電話（${TEL}）でどうぞ。</p>${btns}<a class="btn line" href="products.html">取り扱い商品・サービスの一覧へ</a></div>
-<script type="application/ld+json">${JSON.stringify([JSON.parse(PL_BC(pc, p.name, url)), { '@context': 'https://schema.org', '@type': 'Service', name: p.name, description: p.desc, url, brand: { '@type': 'Brand', name: 'SHARP' }, areaServed: '山梨県', provider: { '@type': 'Organization', name: '株式会社メディアブレイン', url: SITE } }])}</script></div></section>`);
+<script type="application/ld+json">${JSON.stringify([JSON.parse(PL_BC(pc, p.name, url)), { '@context': 'https://schema.org', '@type': 'Service', name: p.name, description: p.desc, url, ...(sp ? { brand: { '@type': 'Brand', name: 'SHARP' } } : {}), areaServed: '山梨県', provider: { '@type': 'Organization', name: '株式会社メディアブレイン', url: SITE } }])}</script></div></section>`);
 });
 
 // ---------- products.html（取り扱い商品・サービスの一覧。カテゴリは data/catalog.mjs の PCATS） ----------
