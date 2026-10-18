@@ -1625,6 +1625,12 @@ ${faqSec(od.faq)}
 <script type="application/ld+json">${ld}</script></div></section>`);
 }
 
+// サービス3ページの FAQ（2026-10-18）。各ページ本文の範囲で書く。費用・期間・実績の数字は書かない
+const PAGE_FAQ = {
+  CONSULT: [['どんな会社が相談できますか？', '経営や組織づくりに悩んでいる経営者の方からのご相談をお受けしています。会社の規模や業種は問いません。'], ['相談の内容は外に出ますか？', 'いいえ。ご相談の内容は外部に出しません。'], ['費用はどのくらいかかりますか？', '会社の状況やご支援の内容によって変わります。まずはお話をうかがい、進め方とあわせてご案内します。'], ['インナーブランディングとの違いは何ですか？', 'コンサルティングは代表・黒田が経営と組織づくりに直接関わるご支援です。理念づくりから社内報までをチームで進めるのがインナーブランディングです。どちらから始めるかも、ご相談の中で一緒に決めます。']],
+  IB: [['理念がまだない会社でも始められますか？', 'はい。経営者の想いをお聞きし、理念・心得の言葉にまとめるところから始めます。'], ['すでにある理念を活かせますか？', 'はい。今の理念を大切にしながら、社員が覚えやすく、行動に移しやすい形に整えます。'], ['社内報だけの依頼もできますか？', 'はい。社内報の制作は、社内報制作のページでくわしくご案内しています。'], ['アウターブランディング（ロゴ・HPなど）も頼めますか？', 'はい。インナーで言葉にした考え方を、ロゴ・会社案内・ホームページなど社外への伝え方にもつなげます。']],
+  BRAND: [['インナーとアウター、どちらから始めるべきですか？', 'メディアブレインでは、インナーから始めることをおすすめしています。社員が会社の考え方を自分の言葉で語れるようになると、社外に伝わる言葉にも中身がともないます。'], ['ロゴやホームページだけ先に直したいのですが。', 'ご相談いただけます。今の会社の考え方をうかがったうえで、社外への伝え方を整えます。'], ['採用にも効果はありますか？', '会社の考え方が社員の言葉で語られていると、採用ページや面接でも会社らしさが伝わりやすくなります。']],
+};
 page('consulting.html', '代表によるコンサルティング｜経営・組織づくり', 'メディアブレイン代表・黒田啓彰が、経営の立て直し、人を大切にする職場づくり、営業組織、インナーブランディングを直接ご支援します。', heroImg('./ceo-office-1.jpg', 'Consulting', '代表・黒田が、直接関わります。', '倒産寸前からの立て直しと、働きがいのある職場づくり。自社で実践してきたことをもとに、経営と組織づくりをご支援します。') + `
 <section><div class="wrap bk-au"><div class="rv"><img src="${A('ceo-client-1.jpg')}" alt="代表取締役社長 黒田啓彰" loading="lazy" width="900" height="1020"></div><div class="rv">${sh('Profile', 'コンサルタント')}
 <b>黒田 啓彰</b><small>株式会社メディアブレイン 代表取締役社長</small>
@@ -1638,6 +1644,7 @@ page('consulting.html', '代表によるコンサルティング｜経営・組�
 <div class="rv"><b>01</b><h4>お話を聞く</h4><p>経営と組織の今の状態を、黒田が直接お聞きします。</p></div>
 <div class="rv"><b>02</b><h4>方針を決める</h4><p>何から手をつけるか、どうなりたいかを一緒に決めます。</p></div>
 <div class="rv"><b>03</b><h4>伴走する</h4><p>決めたことが現場で動くまで、継続して関わります。</p></div></div></div></section>
+${faqSec(PAGE_FAQ.CONSULT, ' class="soft"')}
 <section><div class="wrap"><div class="post-cta" style="max-width:none"><p>まずは現状をお聞かせください。ご相談の内容は外部に出しません。</p><a class="btn" href="contact.html?kind=consult&amp;topic=consulting">コンサルティングを相談する →</a><a class="btn line" href="solutions.html">課題から探す</a></div></div></section>`);
 
 // ---------- inner-branding.html（インナーブランディング。2026-10-11 黒田さん指示でサービスに追加。自社の取り組みを根拠にする） ----------
@@ -1655,6 +1662,7 @@ page('inner-branding.html', 'インナーブランディング｜理念を社員
 <section><div class="wrap">${sh('Our Practice', 'メディアブレインでの取り組み')}
 <div class="split" style="margin:-16px 0 40px"><p class="lead rv">メディアブレインでは、経営理念・8つの心得・ブランドビジョンを言葉とイラストで表し、社内報で社員の声を発信しています。</p><div class="im rv"><img src="${A('story/202510-p1.jpg')}" alt="社内報 MB STORY の紙面" loading="lazy" style="max-height:420px;object-position:top"></div></div>
 <div class="grid4">${[['vision.html', '経営理念・心得・ブランドビジョン', '言葉とイラストで表した、私たちの考え方'], [NEWSLETTER, '社内報', '社員の声と日々の取り組み'], ['book.html', '代表の著書', '人を大切にする経営と職場づくり'], ['sites/pcs/index.html', 'COMMUNIA', '人と組織の可能性をひらく人財育成']].map(([h, b, p]) => `<a href="${h}" class="bz-link rv"><b>${b}</b><span>${p}</span><i>VIEW</i></a>`).join('')}</div></div></section>
+${faqSec(PAGE_FAQ.IB, ' class="soft"')}
 <section><div class="wrap"><div class="post-cta" style="max-width:none"><p>まずは会社の今の状態をお聞かせください（お電話 ${TEL}）。</p><a class="btn" href="contact.html?kind=consult&amp;topic=brand">インナーブランディングを相談する →</a><a class="btn line" href="consulting.html">代表によるコンサルティング</a></div></div></section>`);
 
 // ---------- branding.html（インナーとアウターの違い・インナーから始める理由。2026-10-12 黒田さん指示） ----------
@@ -1682,6 +1690,7 @@ ${STK('jp-handshake.jpg') ? `<section style="padding-block:0 40px"><div class="w
 <section class="soft"><div class="wrap">${sh('Our Practice', 'メディアブレインが、自社でやってきたこと')}
 <p class="lead rv" style="margin:-16px 0 32px">メディアブレインは、経営理念・8つの心得・ブランドビジョンを言葉とイラストで表し、毎月のデジタル社内報「MB STORY」で社員の声を発信してきました。その順番と経験を、お客様の会社に合わせてお届けします。</p>
 <div class="grid4">${[['inner-branding.html', 'インナーブランディング', '理念づくりから実装支援まで'], ['service.html#k-outer', 'アウターブランディング', 'ロゴ・会社案内・HP・動画・イベント'], ['service.html#k-newsletter', '社内報制作', '企画・原稿・デザイン・印刷・Web発行'], ['vision.html', 'メディアブレインの理念', '言葉とイラストで表した考え方']].map(([h, b, p]) => `<a href="${h}" class="bz-link rv"><b>${b}</b><span>${p}</span><i>VIEW</i></a>`).join('')}</div></div></section>
+${faqSec(PAGE_FAQ.BRAND, ' class="soft"')}
 <section><div class="wrap"><div class="post-cta" style="max-width:none"><p>どこから始めればよいか分からない、という段階からご相談いただけます（お電話 ${TEL}）。</p><a class="btn" href="contact.html?kind=consult&amp;topic=brand">ブランディングを相談する →</a><a class="btn line" href="contact.html?kind=consult&amp;topic=newsletter">社内報づくりを相談する</a></div></div></section>`);
 
 // ---------- newsletter-service.html（社内報制作サービス。2026-10-12 黒田さん指示。LIG のメディアサイト制作ページの構成を参考に作り直し。撮影の条件・料金は黒田さん提示のとおり。それ以外の金額はお見積り） ----------
