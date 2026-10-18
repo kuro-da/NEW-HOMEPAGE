@@ -11,7 +11,7 @@ export const industries = [
       ['レイアウト変更や移転のたびに手間が大きい', '電話、配線、家具、ネットワークは、移転時に同時に動かす必要があります。計画の段階から相談できると、抜け漏れを減らせます。']
     ],
     trend: ['オフィスの使い方が変わっています', '出社と在宅を組み合わせる働き方を取り入れる職場があります。そのため、会議のやり方や情報の守り方、席や機器の配置を見直す会社も出ています。'],
-    picks: ['copy', 'maintenance', 'oa-rental', 'pc', 'business-phone', 'security', 'office-furniture', 'sharp-teleoffice'],
+    picks: ['copy', 'maintenance', 'oa-rental', 'pc', 'business-phone', 'security', 'office-furniture', 'sharp-teleoffice', 'network', 'nas', 'scanner', 'shredder'],
     topic: 'office',
     faq: [
       ['複合機やパソコンなど、機器ごとに契約先が違います。まとめて相談できますか。', 'はい、承っています。まず今の契約や機器の状況を整理し、窓口をまとめられる部分からご提案します。'],
@@ -30,7 +30,7 @@ export const industries = [
       ['物件の魅力が店頭やネットで伝わりきらない', '物件情報は、見せ方ひとつで反応が変わります。店頭の表示とホームページの両方で、見る人に合わせた伝え方を考えられます。']
     ],
     trend: ['人手不足と書類のデジタル化が進んでいます', '建設・不動産の現場では、担い手の確保が大きな課題になっています。あわせて、契約や申請の手続きを電子化する動きも広がっており、少ない人数で回す工夫が求められています。'],
-    picks: ['copy', 'pc', 'sharp-smartphone', 'sharp-linc', 'sharp-camera', 'digital-signage', 'sharp-solar-home', 'sharp-aircon', 'sharp-led', 'security'],
+    picks: ['copy', 'pc', 'sharp-smartphone', 'sharp-linc', 'sharp-camera', 'digital-signage', 'sharp-solar-home', 'sharp-aircon', 'sharp-led', 'security', 'large-printer', 'notebook-pc', 'nas'],
     topic: 'ict',
     faq: [
       ['大判の図面の出力や共有について相談できますか。', 'はい、承っています。図面や書類の扱い方をうかがい、出力機器と共有の仕組みをご提案します。'],
@@ -49,7 +49,7 @@ export const industries = [
       ['運転前後の確認や社用車の管理が煩雑', '運転者の確認や記録は、紙で続けるほど手間がかかります。結果を記録に残せる仕組みで、管理する側の負担を軽くしやすくなります。']
     ],
     trend: ['人手不足と、現場のデータ活用が課題になっています', '製造・物流では、熟練者の経験に頼った作業をどう引き継ぐかが大きなテーマです。さらに、運転者の確認など管理の決まりも整ってきており、記録を正しく残す仕組みの必要性が高まっています。'],
-    picks: ['sharp-umsaas', 'sharp-iot', 'sharp-wiziot', 'sharp-agv', 'sharp-dps', 'sharp-rfid', 'sharp-3zero', 'sharp-tekion', 'sharp-camera', 'svc-kintone'],
+    picks: ['sharp-umsaas', 'sharp-iot', 'sharp-wiziot', 'sharp-agv', 'sharp-dps', 'sharp-rfid', 'sharp-3zero', 'sharp-tekion', 'sharp-camera', 'svc-kintone', 'label-printer', 'ups', 'time-recorder'],
     topic: 'ict',
     faq: [
       ['生産や在庫の管理を見直したいのですが、何から始めればよいですか。', 'まずは今の管理の方法と、困っている点をうかがいます。そのうえで、優先して見直す部分と合う仕組みをご提案します。'],
@@ -68,7 +68,7 @@ export const industries = [
       ['店内の空気や衛生面が気になる', '飲食や接客の場では、においや空気の状態がお客様の満足に関わります。空気清浄機などで、過ごしやすい環境づくりを支えます。']
     ],
     trend: ['人手不足とキャッシュレスへの対応が続いています', '小売・飲食では、少ない人数でお店を回す工夫が欠かせなくなっています。会計方法も多様になり、レジや発信の方法を見直すお店が増えています。'],
-    picks: ['sharp-pos', 'sharp-register', 'sharp-handy', 'digital-signage', 'sharp-esignage', 'sharp-cookware', 'air-cleaner', 'sharp-callbell', 'svc-web', 'svc-growthlab'],
+    picks: ['sharp-pos', 'sharp-register', 'sharp-handy', 'digital-signage', 'sharp-esignage', 'sharp-cookware', 'air-cleaner', 'sharp-callbell', 'svc-web', 'svc-growthlab', 'label-printer', 'time-recorder'],
     topic: 'place',
     faq: [
       ['レジやPOSの入れ替えを相談できますか。', 'はい、承っています。お店の規模や使い方をうかがい、合うレジやPOSをご提案します。'],
@@ -87,7 +87,7 @@ export const industries = [
       ['施設の空気や衛生環境を保ちたい', '人の出入りが多い施設では、空気の状態や衛生面への配慮が欠かせません。設備の面から、安心して過ごせる環境づくりを支えます。']
     ],
     trend: ['人手不足と、記録のデジタル化が進んでいます', '医療・介護・福祉では、限られた人数で質の高いケアを続ける工夫が求められています。記録や情報共有を電子化する動きも広がり、情報の守り方への関心も高まっています。'],
-    picks: ['sharp-callbell', 'sharp-speaker', 'sharp-wellebe', 'sharp-bitescan', 'air-cleaner', 'sharp-photocatalyst', 'sharp-laundry', 'pc', 'sharp-smartphone', 'security'],
+    picks: ['sharp-callbell', 'sharp-speaker', 'sharp-wellebe', 'sharp-bitescan', 'air-cleaner', 'sharp-photocatalyst', 'sharp-laundry', 'pc', 'sharp-smartphone', 'security', 'time-recorder', 'shredder', 'notebook-pc'],
     topic: 'place',
     faq: [
       ['記録や書類作成の手間を減らす方法を相談できますか。', 'はい、承っています。今の記録や書類の流れをうかがい、入力や出力の手間を減らせる環境をご提案します。'],
@@ -106,7 +106,7 @@ export const industries = [
       ['情報の管理や教室の環境に気を配りたい', '生徒や保護者の情報を守ることは、学校にとって重要な責任です。あわせて、教室の空気など過ごしやすさも設備で整えられます。']
     ],
     trend: ['学校のICT活用と、先生の負担軽減が進んでいます', '一人一台の端末を使った学びが広がり、学校のネットワークや機器の整備が課題になっています。あわせて、先生の業務を減らす取り組みも重視されるようになりました。'],
-    picks: ['bigpad', 'sharp-projector', 'sharp-info-display', 'copy', 'pc', 'sharp-teleoffice', 'air-cleaner', 'security', 'svc-communia'],
+    picks: ['bigpad', 'sharp-projector', 'sharp-info-display', 'copy', 'pc', 'sharp-teleoffice', 'air-cleaner', 'security', 'svc-communia', 'monitor', 'web-meeting-device', 'notebook-pc'],
     topic: 'place',
     faq: [
       ['電子黒板などの導入を相談できますか。', 'はい、承っています。先生が迷わず使えるよう、授業での使い方をうかがってからご提案します。'],
@@ -125,7 +125,7 @@ export const industries = [
       ['情報の管理やセキュリティに不安がある', '住民の情報を扱う以上、端末や通信の守りは欠かせません。庁内の環境に合わせた対策を、運用まで含めて相談できます。']
     ],
     trend: ['行政手続のデジタル化が進んでいます', '自治体では、窓口や申請の手続きをオンラインでも行えるようにする取り組みが広がっています。そのため、庁内の端末や通信、情報の守り方を見直す必要性が高まっています。'],
-    picks: ['sharp-info-display', 'sharp-callbell', 'sharp-speaker', 'bigpad', 'sharp-teleoffice', 'sharp-eassistant', 'copy', 'pc', 'security', 'sharp-solar'],
+    picks: ['sharp-info-display', 'sharp-callbell', 'sharp-speaker', 'bigpad', 'sharp-teleoffice', 'sharp-eassistant', 'copy', 'pc', 'security', 'sharp-solar', 'scanner', 'shredder', 'web-meeting-device'],
     topic: 'ict',
     faq: [
       ['窓口の案内や呼び出しの仕組みを相談できますか。', 'はい、承っています。窓口の流れをうかがい、案内表示や呼び出しの方法をご提案します。'],

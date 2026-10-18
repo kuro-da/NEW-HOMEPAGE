@@ -782,6 +782,7 @@ ${p.url ? `<div class="pd-lk"><a href="${p.url}" target="_blank" rel="noopener">
 ${p.uses?.length ? `<section class="soft"><div class="wrap">${sh('Scenes', 'こんな場面に')}<div class="ind-sc">${p.uses.map(([h, d], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${esc(h)}</h3><p>${esc(d)}</p></div>`).join('')}</div></div></section>` : ''}
 ${indFor(p.slug) ? `<section style="padding-block:32px 0"><div class="wrap">${indFor(p.slug)}</div></section>` : ''}
 ${solSec(ss, own.length ? 'この商品で解決できる課題' : 'この分野の課題')}
+${faqSec(p.faq)}
 ${siteSec(sitesForPcat(pc.id), 'あわせて見たい専門サイト')}
 <section class="soft"><div class="wrap">${sh('Related', `${pc.ja}の商品・サービス`, `products.html#pc-${pc.id}`)}
 <div class="grid4">${pc.items.filter((x) => x !== p.slug).map((x) => [x, ITEM(x)]).filter(([, it]) => it).map(([x, it]) => itemLink(it, kindTag(x, it[0]))).join('')}</div></div></section>

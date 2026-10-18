@@ -39,7 +39,7 @@ export const solutions = [
     pain: ['故障したときに、どこへ連絡すればいいか分からない', 'メーカーごとに窓口が違い、対応に時間がかかる', '修理の間、代わりの機械がない'],
     cause: '機器ごとに窓口が分かれていると、トラブルのたびに社内の誰かが調べて連絡することになります。窓口をひとつにまとめるだけで、止まる時間は短くなります。',
     steps: [['機器と窓口を一覧にする', 'OA機器・電話・パソコンの機種と、今の保守窓口を整理します。'], ['相談先をひとつにする', '自社のメンテナンス担当が、まず状況を確認して対応します。'], ['もしもの時の備えを決める', '必要な期間だけ使えるレンタル機など、止めないための手段を用意します。']],
-    means: ['maintenance', 'oa-rental', 'business-phone', 'pc'], topic: 'office', kind: 'consult', first: '機器と保守窓口の整理（ご相談）',
+    means: ['maintenance', 'oa-rental', 'business-phone', 'pc', 'ups', 'pc-kitting'], topic: 'office', kind: 'consult', first: '機器と保守窓口の整理（ご相談）',
     story: {
       note: '※よくあるご相談をもとにした例です。登場する会社・人物は架空です。',
       chapters: [
@@ -71,7 +71,7 @@ export const solutions = [
     pain: ['ウイルス対策ソフトだけで足りているのか分からない', '社員が怪しいメールを開いてしまわないか不安', 'ITに詳しい担当者が社内にいない'],
     cause: '対策が「パソコンごと」になっていて、会社の出入口（ネットワーク）を守る仕組みがないケースがよくあります。',
     steps: [['今のネットワーク環境を確認する', 'ルーター・パソコン・ソフトの状態をヒアリングします。'], ['出入口で守る仕組みを入れる', '統合セキュリティ機器（UTM）で、社内ネットワークの出入口をまとめて守ります。'], ['運用を続ける', '導入後も、困ったときに相談できる体制で伴走します。']],
-    means: ['security', 'pc', 'business-phone', 'sharp-linc'], topic: 'ict', kind: 'trial', first: '現状環境のヒアリングと診断',
+    means: ['security', 'pc', 'business-phone', 'sharp-linc', 'network', 'software', 'pc-disposal'], topic: 'ict', kind: 'trial', first: '現状環境のヒアリングと診断',
     story: {
       note: '※よくあるご相談をもとにした例です。登場する会社・人物は架空です。',
       chapters: [
@@ -103,7 +103,7 @@ export const solutions = [
     pain: ['電話番号やネットワークの切り替えが不安', '業者がバラバラで、日程の調整が大変', '新しいオフィスを、働きやすい場所にしたい'],
     cause: '手配先が多いほど、抜けもれと日程のずれが起きやすくなります。OA・ICT・家具をまとめて相談できる窓口があると、準備はぐっと楽になります。',
     steps: [['移転の計画を共有する', '時期・場所・人数・今の機器をお聞きします。'], ['必要な手配をまとめる', '電話・ネットワーク・複合機・家具を、ひとつの計画にまとめます。'], ['移転後の使い勝手まで整える', '移転後の設定や配置の見直しまでお手伝いします。']],
-    means: ['business-phone', 'office-furniture', 'copy', 'pc', 'security', 'sharp-smartphone'], topic: 'ict', kind: 'consult', first: '移転計画のヒアリング',
+    means: ['business-phone', 'office-furniture', 'copy', 'pc', 'security', 'sharp-smartphone', 'network', 'pc-kitting', 'pc-disposal'], topic: 'ict', kind: 'consult', first: '移転計画のヒアリング',
     story: {
       note: '※よくあるご相談をもとにした例です。登場する会社・人物は架空です。',
       chapters: [
@@ -135,7 +135,7 @@ export const solutions = [
     pain: ['会議のたびに資料を印刷している', '拠点が離れていて、集まるのに時間がかかる', '会議で決まったことが残らない'],
     cause: '会議の「場」と「道具」が昔のままだと、話し合いより準備に時間を取られます。',
     steps: [['今の会議の進め方を聞く', '頻度・人数・使っている資料や道具を確認します。'], ['画面で共有する会議に変える', '大画面のタッチディスプレイで、資料の共有・書き込み・遠隔会議ができるようにします。'], ['使い方を定着させる', '導入して終わりにせず、現場で使われるまでお手伝いします。']],
-    means: ['bigpad', 'pc', 'office-furniture', 'sharp-teleoffice', 'sharp-eassistant', 'sharp-projector'], topic: 'place', kind: 'consult', first: '現地確認とご提案',
+    means: ['bigpad', 'pc', 'office-furniture', 'sharp-teleoffice', 'sharp-eassistant', 'sharp-projector', 'web-meeting-device', 'monitor'], topic: 'place', kind: 'consult', first: '現地確認とご提案',
     story: {
       note: '※よくあるご相談をもとにした例です。登場する会社・人物は架空です。',
       chapters: [
@@ -547,7 +547,7 @@ export const solutions = [
     pain: ['紙の書類を、Excelやシステムに手で入力し直している', '書類を探すのに時間がかかる', '担当者しかやり方を知らない業務がある'],
     cause: '紙と手作業の業務は、担当者が慣れているほど見直しの機会がありません。業務の流れを書き出してみると、まとめられる作業や、なくせる転記が見えてきます。',
     steps: [['業務の流れを書き出す', 'どの書類が、誰から誰へ、どう流れているかを整理します。'], ['紙をデータにする', '複合機のスキャンなどで、紙の書類をデータとして扱えるようにします。'], ['業務を仕組みにする', 'kintone で申請・記録・集計を仕組みにし、転記の手間を減らします。']],
-    means: ['svc-kintone', 'copy', 'sharp-cocoro-office', 'sharp-eassistant', 'svc-aidev'], topic: 'office', kind: 'consult', first: '業務の流れの整理（ご相談）',
+    means: ['svc-kintone', 'copy', 'sharp-cocoro-office', 'sharp-eassistant', 'svc-aidev', 'scanner', 'time-recorder'], topic: 'office', kind: 'consult', first: '業務の流れの整理（ご相談）',
     faq: [['どの仕事から電子化すればよいですか？', '紙や手作業で時間がかかっている業務をうかがい、置き換えやすいものから順に整理します。一度に変える必要はありません。'], ['今のExcelや書類の様式を、そのまま使えますか？', '多くの場合、今の様式をもとに考えます。業務に合う形に整えながら進めます。'], ['ITに詳しい人がいなくても大丈夫ですか？', 'はい、ご相談ください。担当の方が使いこなせるよう、運用のしかたもあわせて考えます。']],
   },
   { slug: 'remote-work', ind: ['office', 'build'], n: '24', en: 'REMOTE WORK', cat: 'dx', title: '拠点間・外出先とのやりとりがスムーズでない',
@@ -555,7 +555,7 @@ export const solutions = [
     pain: ['打合せのたびに、移動の時間がかかる', '外出先から社内の情報を確かめられない', 'オンライン会議の音や画面が見づらい'],
     cause: '離れた場所とのやりとりは、端末・会議のしくみ・セキュリティがそろって初めてスムーズになります。どれか一つだけを入れても、使われないことがあります。',
     steps: [['今のやりとりを確認する', '誰が、どこと、どんな方法でやりとりしているかをお聞きします。'], ['端末と会議のしくみを整える', 'パソコン、法人向けスマートフォン、Web会議のサービスなどから組み合わせを考えます。'], ['安全に使えるようにする', '端末の管理とセキュリティ対策まで含めてご提案します。']],
-    means: ['sharp-teleoffice', 'pc', 'sharp-smartphone', 'bigpad', 'security', 'sharp-linc'], topic: 'ict', kind: 'consult', first: '現状のヒアリング',
+    means: ['sharp-teleoffice', 'pc', 'sharp-smartphone', 'bigpad', 'security', 'sharp-linc', 'notebook-pc', 'web-meeting-device', 'headset'], topic: 'ict', kind: 'consult', first: '現状のヒアリング',
     faq: [['今のパソコンや回線のままで相談できますか？', 'はい。まず今の環境を確認し、そのまま使えるものと見直した方がよいものを分けてお伝えします。'], ['何から揃えればよいですか？', '拠点の数、外出の多さ、やりとりの内容によって変わります。状況をうかがってから、必要なものを絞ってご提案します。'], ['小さな会社でも頼めますか？', 'はい、人数や拠点の少ない会社でもご相談いただけます。山梨県外とのやりとりについても、お気軽にご相談ください。']],
   },
   { slug: 'factory', ind: ['maker'], n: '25', en: 'FACTORY DX', cat: 'dx', title: '製造・物流の現場の手間を減らしたい',
@@ -708,7 +708,7 @@ export const solutions = [
     pain: ['災害時の連絡手段が決まっていない', '停電や通信が止まった場合の備えがない', '備えを考える担当者が決まっていない'],
     cause: '事業を続けるための備えは、起きてから考えても間に合いません。連絡手段・電源・情報の置き場所の三つを、先に決めておくことが基本です。',
     steps: [['止まると困ることを整理する', '業務ごとに、止まったときの影響と優先順位を整理します。'], ['連絡と通信を複数持つ', '社用スマホの管理や、通信手段の見直しを検討します。'], ['電源と情報を守る', '太陽光発電などの電源と、データの保管方法をあわせて考えます。']],
-    means: ['sharp-satellite', 'sharp-linc', 'sharp-solar', 'security'], topic: 'ict', kind: 'consult', first: '備えの現状のご相談',
+    means: ['sharp-satellite', 'sharp-linc', 'sharp-solar', 'security', 'ups', 'nas'], topic: 'ict', kind: 'consult', first: '備えの現状のご相談',
     faq: [['何から決めればよいか分かりません。', 'まず、止まると困る業務と、連絡手段を整理するところから始めます。そのうえで、必要な備えを順に考えます。'], ['今の機器や契約のままで備えられますか？', '状況によります。今の環境を確認し、足りない部分を補う形でご提案します。'], ['小さな会社でも相談できますか？', 'はい、規模にかかわらずご相談いただけます。会社に合う形で、無理のない備えを考えます。']],
   },
   { slug: 'backup', n: '44', en: 'BACKUP', cat: 'security', ind: ['office', 'care', 'edu', 'public'], title: 'データのバックアップが取れているか不安',
@@ -716,7 +716,7 @@ export const solutions = [
     pain: ['データの保存先が、人によってバラバラ', 'バックアップを取っているか、確認していない', 'パソコンが故障したときの復旧手順がない'],
     cause: 'バックアップは、取っているつもりでも、戻せなければ意味がありません。どこに何があるかを把握し、定期的に取り、戻せることを確かめる流れが大切です。',
     steps: [['データの場所を確認する', '大切なデータが、どこにあるかを一覧にします。'], ['取り方を決める', 'パソコンや共有の保管先に合わせて、バックアップの方法をご提案します。'], ['守りも見直す', 'セキュリティ対策もあわせて、情報を守る体制を整えます。']],
-    means: ['security', 'pc', 'oa-rental', 'svc-kintone'], topic: 'ict', kind: 'consult', first: 'データの保存状況のご相談',
+    means: ['security', 'pc', 'oa-rental', 'svc-kintone', 'nas', 'server', 'ups'], topic: 'ict', kind: 'consult', first: 'データの保存状況のご相談',
     faq: [['今のバックアップが足りているか、見てもらえますか？', 'はい。何をどこに保存しているかをうかがい、足りない点を確認します。'], ['今のパソコンや保存先のまま、見直せますか？', '状況によります。現状を確認してから、必要な見直しをお伝えします。'], ['小さな会社でも頼めますか？', 'はい、規模にかかわらずご相談いただけます。山梨県外の場合も、まずはご相談ください。']],
   },
   { slug: 'care-watch', n: '45', en: 'CARE FACILITY', cat: 'env', ind: ['care'], title: '介護・医療施設の見守りと衛生を整えたい',
@@ -836,7 +836,7 @@ export const solutions = [
     pain: ['会議資料の印刷とホチキス留めに人手が取られる', '当日の資料の差し替えが追いつかない', '手書きのメモから議事録を作り直している'],
     cause: '会議そのものより、準備と後処理に時間がかかっていることがあります。資料を画面で共有し、その場で書き込める形にすると、手間を減らしやすくなります。',
     steps: [['会議の進め方を見る', '参加人数、資料の量、議事録の取り方を確認します。'], ['共有の方法を決める', 'BIGPAD などの大画面や、離れた拠点とのウェブ会議の環境を整えます。'], ['運用を定着させる', '資料の置き場所や議事録の残し方を決め、使いながら調整します。']],
-    means: ['bigpad', 'sharp-info-display', 'sharp-teleoffice', 'svc-kintone', 'svc-aidev'], topic: 'place', kind: 'consult', first: '会議の進め方のご相談',
+    means: ['bigpad', 'sharp-info-display', 'sharp-teleoffice', 'svc-kintone', 'svc-aidev', 'monitor'], topic: 'place', kind: 'consult', first: '会議の進め方のご相談',
     faq: [['紙の資料がないと、落ち着かない人もいます。', '紙も使いながら、少しずつ画面に移す進め方もできます。一度にすべてを変えず、慣れてから広げます。'], ['会議室が小さくても、大画面は使えますか？', '部屋の広さや人数を確認して、合う大きさを選びます。移動できる機器を使う方法もあります。'], ['出張や在宅の人も、同じ会議に参加できますか？', 'ウェブ会議の環境を整えて、離れた人も同じ資料を見られる形を考えます。使う通信環境も確認します。']],
   },
   { slug: 'document-find', n: '60', en: 'DOCUMENT FILING', cat: 'dx', ind: ['office', 'public'], title: '書類が探せない・保管場所が足りない',
@@ -844,7 +844,7 @@ export const solutions = [
     pain: ['書類を探すのに時間がかかる', '保管場所が足りず、事務所が手狭になる', '保管のルールがなく、人によって置き場所が違う'],
     cause: '書類は、残し方のルールがないと増える一方です。紙とデータの扱いを分け、置き場所と探し方を決めると、事務所の整理にもつながります。',
     steps: [['書類の種類を整理する', '何を、どれだけ、どこに保管しているかを確認します。'], ['残し方を決める', '紙で残すもの、データにするものを分け、kintone などで探せる形を考えます。'], ['保管環境も見直す', 'キャビネットなど、事務所の保管環境も合わせて整えます。']],
-    means: ['svc-kintone', 'copy', 'office-furniture', 'pc', 'svc-aidev'], topic: 'office', kind: 'consult', first: '書類の整理のご相談',
+    means: ['svc-kintone', 'copy', 'office-furniture', 'pc', 'svc-aidev', 'nas', 'scanner', 'label-printer'], topic: 'office', kind: 'consult', first: '書類の整理のご相談',
     faq: [['どの書類を残して、どれを捨てるか分かりません。', '書類の種類ごとに、保管が必要なものを整理するところからお手伝いします。法律などの決まりが関わるものは、確認しながら進めます。'], ['紙の書類を、すべてデータにする必要がありますか？', 'すべてを変える必要はありません。よく使うものや、探す手間が大きいものから優先して考えます。'], ['データにした書類は、安全に保管できますか？', '誰が見られるか、どこに保存するかを先に決めます。バックアップなど、セキュリティの面もあわせて考えます。']],
   },
   { slug: 'ai-spread', ind: ['office', 'build', 'maker'], n: '61', en: 'AI ADOPTION', cat: 'ai', title: '生成AIを試したが、社内に広がらない',
