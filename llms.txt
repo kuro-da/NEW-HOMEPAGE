@@ -116,7 +116,7 @@
 - [ディスプレイ・サイネージ](https://www.media-b.com/products.html#pc-display): 店頭・受付・施設で、伝えたいことを映す
 - [店舗・流通](https://www.media-b.com/products.html#pc-store): レジ・POSから、呼び出し、厨房、駐車場まで
 - [製造・物流の現場](https://www.media-b.com/products.html#pc-factory): 生産管理、設備点検、搬送・ピッキングの自動化まで
-- [空気・空調・オフィス環境](https://www.media-b.com/products.html#pc-env): 空気清浄機、空調管理、オフィス家具まで
+- [空気・空調・オフィス環境](https://www.media-b.com/products.html#pc-env): オフィスのレイアウト・家具から、空気清浄機、空調管理まで
 - [働く人の健康・ヘルスケア](https://www.media-b.com/products.html#pc-health): 暑さ対策や健康管理、女性が働きやすい職場づくりに
 - [エネルギー・節電](https://www.media-b.com/products.html#pc-energy): 空調の節電、太陽光発電、LED照明まで
 - [Web・集客・ブランディング](https://www.media-b.com/products.html#pc-web): ホームページ、ブランディング、社内報まで

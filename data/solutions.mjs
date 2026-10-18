@@ -103,7 +103,7 @@ export const solutions = [
     pain: ['電話番号やネットワークの切り替えが不安', '業者がバラバラで、日程の調整が大変', '新しいオフィスを、働きやすい場所にしたい'],
     cause: '手配先が多いほど、抜けもれと日程のずれが起きやすくなります。OA・ICT・家具をまとめて相談できる窓口があると、準備はぐっと楽になります。',
     steps: [['移転の計画を共有する', '時期・場所・人数・今の機器をお聞きします。'], ['必要な手配をまとめる', '電話・ネットワーク・複合機・家具を、ひとつの計画にまとめます。'], ['移転後の使い勝手まで整える', '移転後の設定や配置の見直しまでお手伝いします。']],
-    means: ['business-phone', 'office-furniture', 'copy', 'pc', 'security', 'sharp-smartphone', 'network', 'pc-kitting', 'pc-disposal'], topic: 'ict', kind: 'consult', first: '移転計画のヒアリング',
+    means: ['svc-office-design', 'business-phone', 'office-furniture', 'copy', 'pc', 'security', 'sharp-smartphone', 'network', 'pc-kitting', 'pc-disposal'], topic: 'ict', kind: 'consult', first: '移転計画のヒアリング',
     story: {
       note: '※よくあるご相談をもとにした例です。登場する会社・人物は架空です。',
       chapters: [
