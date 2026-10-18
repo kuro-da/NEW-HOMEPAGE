@@ -1139,6 +1139,15 @@ page('entry.html', 'エントリー｜採用', 'メディアブレインへの�
 ${consent}${hp}
 <button class="btn" type="submit" style="justify-self:start">エントリーする →</button><p class="fs" role="status" aria-live="polite"></p></form></div></section>`, { noCta: true, noindex: true }); // 応募は採用サイトのフォームに一本化。entry.html は残すがリンクを外し、noindex・サイトマップ対象外
 
+// 問い合わせ前の不安に答える FAQ（2026-10-18）。フォームの実際の動きと受付時間の記載だけで書く
+const CONTACT_FAQ = [
+  ['当社と取引がなくても問い合わせできますか？', 'はい。はじめての方からのご相談もお受けしています。フォームの「当社とのお取引」で「はじめて」をお選びください。'],
+  ['まだ何を頼むか決まっていません。相談だけでもいいですか？', 'はい。「いま困っていること」をお書きいただければ、整理するところからご一緒します。文章にしにくいときは、声のメッセージ（任意・3分まで）でもお伝えいただけます。'],
+  ['希望日を選んだら、その日に決まりますか？', 'まだ確定ではありません。いただいた候補をもとに担当者が日程を決め、メールでご連絡します。オンライン・ご訪問のどちらでも対応します。'],
+  ['資料請求だけでも希望日を入れる必要がありますか？', 'いいえ。お問い合わせ種別で「資料請求」を選ぶと、希望日の欄は表示されません。'],
+  ['いつ返事がもらえますか？', '受付時間は月～金 9:30～18:00です。土日祝日・年末年始・夏期休暇中にいただいたお問い合わせは、翌営業日以降のご連絡となります。'],
+  ['個人でも問い合わせできますか？', 'このフォームは法人のお客様向けです。個人のお客様への直接販売は行っておりません。'],
+];
 page('contact.html', 'お問い合わせ｜OA機器・ICT・HPのご相談', 'OA機器・複合機、ICT、ホームページ、採用のご相談はこちら。電話 055-268-2960。山梨県甲府市のメディアブレイン。', phero('Contact', 'お問い合わせ', 'OA機器・ICT・ホームページ・採用など、お気軽にご相談ください。') + `
 <section><div class="wrap"><p>お電話でのお問い合わせ　<a class="tel" href="tel:${TEL}">${TEL}</a></p>
 <p class="note">受付時間 月～金 9:30～18:00。土日祝日・年末年始・夏期休暇中は、翌営業日以降の対応となります。内容によっては、メール以外の方法でご回答する場合があります。法人のお客様向けのフォームです（個人のお客様への直接販売は行っておりません）。</p>
@@ -1155,7 +1164,8 @@ page('contact.html', 'お問い合わせ｜OA機器・ICT・HPのご相談', 'OA
 <div class="vm" data-voice hidden><p class="vm-h">文章にしにくいときは、声でお伝えください<small>任意・3分まで</small></p><p class="vm-n">ボタンを押して話し、終わったら「止める」。聞き直してから送信できます。録音はこのフォームの送信時に、ほかの内容と一緒に当社へ届きます。</p><div class="vm-c"><button type="button" class="btn line vm-rec">● 録音する</button><span class="vm-t" aria-live="polite"></span><audio class="vm-a" controls hidden></audio><button type="button" class="vm-x" hidden>録り直す</button></div></div>
 <fieldset class="slots" data-slots><legend>ご提案のお打ち合わせ 希望日<small data-slot-req>1つ以上</small></legend><p class="note" style="margin-top:0">平日の候補を1〜3つお選びください。担当者が日程を決めて、メールでご連絡します（オンライン・ご訪問のどちらでも）。</p>${[1, 2, 3].map((i) => `<div class="slot"><span>第${i}希望</span><input type="date" name="slot${i}_date" data-l="第${i}希望" aria-label="第${i}希望の日付"><select name="slot${i}_time" aria-label="第${i}希望の時間帯">${opt([['any', '時間はいつでも'], ['am', '午前（10:00〜12:00）'], ['pm', '午後（13:00〜15:00）'], ['late', '夕方（15:00〜17:00）']])}</select><select name="slot${i}_start" aria-label="第${i}希望の開始時刻" data-start hidden><option value="">開始時刻はおまかせ</option></select><input type="time" name="slot${i}_custom" step="600" aria-label="第${i}希望の開始時刻（自由入力）" data-custom hidden></div>`).join('')}<p class="note" style="margin:0">お打ち合わせは1時間です。時間帯を選ぶと開始時刻も選べます（「その他の時刻」で10:30なども指定できます）。</p></fieldset>
 ${consent}${hp}
-<button class="btn" type="submit" style="justify-self:start">送信する →</button><p class="fs" role="status" aria-live="polite"></p></form></div></section>`, { noCta: true });
+<button class="btn" type="submit" style="justify-self:start">送信する →</button><p class="fs" role="status" aria-live="polite"></p></form></div></section>
+${faqSec(CONTACT_FAQ, ' class="soft"')}`, { noCta: true });
 
 page('thanks.html', '送信ありがとうございました', 'フォームの送信が完了しました。', phero('Thanks', '送信ありがとうございました', '') + `
 <section><div class="wrap"><p class="lead" style="max-width:720px">内容を受け付けました。担当者より、営業日にあわせてご連絡いたします。土日祝日・年末年始・夏期休暇中は、翌営業日以降のご連絡となります。お急ぎの場合は、お電話ください。</p>
