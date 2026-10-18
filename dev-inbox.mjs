@@ -58,7 +58,7 @@ async function send(req, res) {
     const hm = (n) => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
     if (!slots.some((s) => s.date === d && s.time === tm && s.start === st)) slots.push({ date: d, time: tm, start: st, label: st ? `${day}${st}〜${hm(mm + 60)}` : `${day}${TIMES[tm]}` });
   }
-  if (['consult', 'trial', 'quote'].includes(kind) && slots.length < 2) return json(res, 400, { ok: false });
+  if (['consult', 'trial', 'quote'].includes(kind) && slots.length < 1) return json(res, 400, { ok: false });
   let voice = null;
   const v = fd.get('voice');
   if (v && typeof v === 'object' && v.size) {

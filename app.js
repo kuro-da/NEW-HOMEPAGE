@@ -81,14 +81,14 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   // セルフチェックから来たときは、選んだ項目を内容欄に入れ、課題の番号を社内用に添える
   const sc=(q.get('sc')||'').replace(/[^a-z0-9,-]/g,'').slice(0,300);if(sc&&f.elements.sc){f.elements.sc.value=sc;let t='';try{t=sessionStorage.getItem('sck')||''}catch(_){}if(t&&f.elements.msg&&!f.elements.msg.value)f.elements.msg.value='【セルフチェックで当てはまったこと】\n'+t+'\n\n【いちばん困っていること・ご希望の時期】\n'}
   if(f.elements.ts)f.elements.ts.value=Date.now();
-  // 提案のお打ち合わせ 希望日: 平日・明日〜90日後。相談・見積・無料診断は2つ以上、資料請求では出さない
+  // 提案のお打ち合わせ 希望日: 平日・明日〜90日後。相談・見積・無料診断は1つ以上（2026-10-18 黒田さん: 1つでも可）、資料請求では出さない
   const sl=f.querySelector('[data-slots]'),ds=sl?[...sl.querySelectorAll('input[type=date]')]:[];
   const ymd=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
   const need=()=>['consult','trial','quote'].includes(f.elements.kind?.value);
   const slotCheck=()=>{const v=ds.filter(x=>x.value);ds.forEach(x=>{const d=x.value&&new Date(x.value+'T00:00');x.setCustomValidity(d&&(d.getDay()%6===0)?'土日・祝日以外の平日をお選びください':'')});
-    if(ds[1]&&!sl.hidden&&need()&&v.length<2&&!ds.some(x=>x.validationMessage))(ds[v.length?1:0]).setCustomValidity('候補日を2つ以上お選びください')};
+    if(ds[0]&&!sl.hidden&&need()&&!v.length&&!ds.some(x=>x.validationMessage))ds[0].setCustomValidity('候補日を1つ以上お選びください')};
   if(sl){const t=new Date();t.setDate(t.getDate()+1);const m=new Date();m.setDate(m.getDate()+90);ds.forEach(x=>{x.min=ymd(t);x.max=ymd(m)});
-    const sync=()=>{sl.hidden=f.elements.kind?.value==='docs';sl.querySelector('[data-slot-req]').textContent=need()?'2つ以上':'任意';slotCheck()};
+    const sync=()=>{sl.hidden=f.elements.kind?.value==='docs';sl.querySelector('[data-slot-req]').textContent=need()?'1つ以上':'任意';slotCheck()};
     f.elements.kind?.addEventListener('change',sync);ds.forEach(x=>x.addEventListener('change',slotCheck));sync();
     // 時間帯 → 1時間ごとの開始時刻 → その他の時刻（自由入力）。お打ち合わせは1時間
     const BD={am:[10,12],pm:[13,15],late:[15,17]},hm=h=>String(h).padStart(2,'0')+':00';
