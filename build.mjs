@@ -1447,9 +1447,7 @@ ${sh('Process', '進め方')}
 <div class="rv"><b>04</b><h4>公開</h4><p>デザインや文章に間違いがないことを確かめてから公開します。</p></div>
 <div class="rv"><b>05</b><h4>運用・改善</h4><p>アクセス解析で効果を確かめ、更新と改善の提案を続けます。</p></div></div></div></section>
 
-<section class="soft" id="faq"><div class="wrap">
-${sh('FAQ', 'よくあるご質問')}
-<div class="faq">${webFaq.map(([q, a]) => `<details class="rv"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>
+${faqSec(webFaq, ' class="soft" id="faq"')}
 
 <section><div class="wrap">
 ${sh('Blog', 'お役立ちブログ', 'blog.html')}
