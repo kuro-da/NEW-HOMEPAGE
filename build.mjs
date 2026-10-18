@@ -1159,6 +1159,7 @@ ${consent}${hp}
 
 page('thanks.html', '送信ありがとうございました', 'フォームの送信が完了しました。', phero('Thanks', '送信ありがとうございました', '') + `
 <section><div class="wrap"><p class="lead" style="max-width:720px">内容を受け付けました。担当者より、営業日にあわせてご連絡いたします。土日祝日・年末年始・夏期休暇中は、翌営業日以降のご連絡となります。お急ぎの場合は、お電話ください。</p>
+<p class="note" style="max-width:720px;margin-top:16px">ご入力いただいたメールアドレスに、受付番号を記載した確認メールをお送りしました。届かない場合は、迷惑メールのフォルダをご確認いただくか、お電話でお問い合わせください。</p>
 <p style="margin-top:20px"><a class="tel" href="tel:${TEL}">${TEL}</a></p>
 <p style="margin-top:32px"><a class="btn" href="index.html">トップページへ戻る</a></p></div></section>`, { noCta: true, noindex: true });
 

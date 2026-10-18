@@ -77,9 +77,19 @@ async function send(req, res) {
     `受付番号: ${id}`, `会社名: ${item.company}`, `お名前: ${name}`, `メール: ${email}`, `電話: ${item.tel}`, '', '■ ご提案のお打ち合わせ 希望日時',
     ...(slots.length ? slots.map((s, i) => `  第${i + 1}希望: ${s.label}`) : ['  （指定なし）']), `■ 音声メッセージ: ${voice ? `あり（約${voice.seconds}秒・添付 ${item.audio.name}）` : 'なし'}`, '', '■ お問い合わせ内容', item.msg].join('\n');
   await writeFile(join(DIR, 'mail', `${id}.txt`), mail);
+  // お客様への自動返信（send.php と同じ雛形）。ローカルでは送らず、写しをファイルに残す
+  const reply = [`件名: 【メディアブレイン】お問い合わせを受け付けました（受付番号 ${id}）`, `宛先: ${email} / 差出人・返信先: info@media-b.com`, '',
+    ...(item.company ? [item.company] : []), `${name} 様`, '', 'このたびは、株式会社メディアブレインにお問い合わせいただき、ありがとうございます。', '以下の内容で受け付けました。', '',
+    `■ 受付番号: ${id}`, `■ お問い合わせの種類: ${item.kindLabel}`, '■ ご提案のお打ち合わせ 希望日時',
+    ...(slots.length ? [...slots.map((s, i) => `  第${i + 1}希望: ${s.label}`), '  ※まだ確定していません。担当者がご希望から日程を決め、メールでお知らせします。'] : ['  （指定なし）']), '',
+    '■ これからの流れ', '  1. 担当者が内容を確認し、営業日にご連絡します。', '  2. お打ち合わせの日程をお知らせします（オンライン・ご訪問のどちらでも、1時間ほど）。', '  3. お打ち合わせで、お困りごとをうかがい、ご提案します。',
+    '  （土日祝日・年末年始・夏期休暇中は、翌営業日以降のご連絡となります）', '', '■ ご入力いただいた内容', '----------', mail.split('\n').slice(3).join('\n'), '----------', '',
+    'このメールにご返信いただくと、担当者に届きます。', 'お急ぎの場合は、お電話（055-268-2960／月〜金 9:30〜18:00）でもお受けします。', 'お心当たりのない場合は、お手数ですがこのメールを破棄してください。', '',
+    '──────────────', '株式会社メディアブレイン', '〒400-0046 山梨県甲府市下石田2-14-8', 'TEL 055-268-2960', 'https://www.media-b.com/'].join('\n');
+  await writeFile(join(DIR, 'mail', `${id}-reply.txt`), reply);
   if (voice) await writeFile(join(DIR, 'new', `${id}.audio.${voice.ext}`), voice.buf);
   await writeFile(join(DIR, 'new', `${id}.json`), JSON.stringify(item, null, 1));
-  console.log(`受付 ${id}(メールの写し: ${join(DIR, 'mail', id + '.txt')})`);
+  console.log(`受付 ${id}(メールの写し: ${join(DIR, 'mail', id + '.txt')} / お客様への自動返信の写し: ${id}-reply.txt)`);
   json(res, 200, { ok: true });
 }
 
