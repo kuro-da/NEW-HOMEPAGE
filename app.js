@@ -352,6 +352,20 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     try { sessionStorage.setItem('sck', c.slice(0, 8).map((i) => `・${i.dataset.p}（${i.dataset.c}）`).join('\n')); } catch (_) {}
   };
   f.addEventListener('change', up); up();
+  // 2段階: STEP1 で分野を選ぶと、その分野のチェックリストだけを出す（JSが動かない環境では全分野を並べたまま）
+  const pick = document.getElementById('sck-pick'), gs = [...f.querySelectorAll('.sck-g')], tiles = [...pick.querySelectorAll('[data-cat]')];
+  const count = () => tiles.forEach((t) => { const k = f.querySelectorAll(`#sk-${t.dataset.cat} input:checked`).length; t.querySelector('[data-n]').textContent = k ? `・${k}件選択` : ''; t.classList.toggle('has', k > 0); });
+  const show = (id, scroll) => {
+    const g = gs.find((x) => x.id === 'sk-' + id);
+    f.classList.toggle('pick', !g); gs.forEach((x) => { x.hidden = x !== g; });
+    tiles.forEach((t) => t.setAttribute('aria-current', t.dataset.cat === id ? 'true' : 'false'));
+    if (scroll) (g || pick).scrollIntoView({ block: 'start' });
+    const cur = tiles.find((t) => t.dataset.cat === id), nav = cur?.parentElement; if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2;
+  };
+  tiles.forEach((t) => t.addEventListener('click', (e) => { e.preventDefault(); show(t.dataset.cat, true); history.replaceState(null, '', '#sk-' + t.dataset.cat); }));
+  f.querySelectorAll('[data-back]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); show('', true); history.replaceState(null, '', location.pathname); }));
+  f.addEventListener('change', count); count();
+  show((/^#sk-([a-z]+)$/.exec(location.hash) || [])[1] || '', false);
 })();
 
 // works.html: 業種で導入実績を絞り込む
