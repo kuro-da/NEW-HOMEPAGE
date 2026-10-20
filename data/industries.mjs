@@ -20,7 +20,7 @@ export const industries = [
     ]
   },
   {
-    id: 'build', ja: '建設・不動産', en: 'CONSTRUCTION', img: 'svc-build.jpg',
+    id: 'build', ja: '建設・不動産', en: 'CONSTRUCTION', img: 'jp-construction.jpg',
     catch: '現場と事務所を、無理なくつなぐ',
     lead: '建設・不動産の仕事は、現場、事務所、お客様とのやり取りが分かれていて、情報が散らばりやすい業種です。図面や書類の扱い、現場の安全管理、物件の見せ方まで、日々の業務に合わせて整えていきます。',
     scenes: [
@@ -58,7 +58,7 @@ export const industries = [
     ]
   },
   {
-    id: 'retail', ja: '小売・飲食', en: 'RETAIL & FOOD', img: 'svc-retail.jpg',
+    id: 'retail', ja: '小売・飲食', en: 'RETAIL & FOOD', img: 'jp-store.jpg',
     catch: 'お店の「もっと伝わる」を増やす',
     lead: '小売・飲食のお店では、レジ、店頭の見せ方、厨房の設備、ネットでの発信まで、考えることが多くあります。お客様に気持ちよく過ごしていただきながら、スタッフの負担も減らせる形を一緒に探します。',
     scenes: [
@@ -77,7 +77,7 @@ export const industries = [
     ]
   },
   {
-    id: 'care', ja: '医療・介護・福祉', en: 'CARE & MEDICAL', img: 'svc-care.jpg',
+    id: 'care', ja: '医療・介護・福祉', en: 'CARE & MEDICAL', img: 'jp-care.jpg',
     catch: '現場の手間を減らし、人に向き合う時間を',
     lead: '医療・介護・福祉の現場では、記録や連絡、見守りなど、利用者さんと向き合う以外の仕事も多くあります。情報の取り扱いにも配慮しながら、現場の負担を軽くする機器やサービスを選べるようお手伝いします。',
     scenes: [
@@ -96,7 +96,7 @@ export const industries = [
     ]
   },
   {
-    id: 'edu', ja: '学校・教育', en: 'EDUCATION', img: 'svc-edu.jpg',
+    id: 'edu', ja: '学校・教育', en: 'EDUCATION', img: 'jp-school.jpg',
     catch: '学びの場を、使いやすく整える',
     lead: '学校や教育の現場では、授業で使う機器、先生方の事務、校内の連絡や情報の管理など、整えたいことが重なります。教室で無理なく使えること、先生の負担が増えないことを大切に、機器と環境を考えます。',
     scenes: [
@@ -115,7 +115,7 @@ export const industries = [
     ]
   },
   {
-    id: 'public', ja: '自治体・公共', en: 'PUBLIC', img: 'svc-public2.jpg',
+    id: 'public', ja: '自治体・公共', en: 'PUBLIC', img: 'jp-city.jpg',
     catch: '窓口も庁内も、わかりやすく安心に',
     lead: '自治体や公共施設では、来庁される方への案内、庁内の事務、情報の管理など、幅広い業務があります。住民の方にわかりやすく、職員の方が使いやすい環境を、地域の窓口として一緒に考えます。',
     scenes: [
