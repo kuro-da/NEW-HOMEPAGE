@@ -174,3 +174,4 @@ a{color:inherit}
 .back{position:fixed;left:16px;bottom:16px;z-index:45;display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--fg);color:var(--bg);font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.08em;text-decoration:none;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .back small{font-family:var(--en);font-style:italic;font-weight:400;color:var(--accent)}
 @media (prefers-reduced-motion:reduce){.rv,.clip{opacity:1;transform:none;clip-path:none;transition:none}.kv .bg video,.kv .bg img{animation:none}.kv h1 .ch{opacity:1;transform:none;filter:none}}
+@media (max-width:600px){.kv .c{bottom:96px}.kv .badge{display:flex;align-items:flex-start;font-size:10px;letter-spacing:.14em;line-height:1.7;max-width:100%}.kv .badge i{flex:none;margin-top:5px}.kv h1{font-size:clamp(38px,11vw,56px)}.kv .meta{margin-top:20px}.back{left:12px;bottom:12px;padding:8px 14px}.kv .scroll{display:none}}
