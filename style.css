@@ -2458,3 +2458,34 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
   .jb-acc .cr-tbl{margin:0 16px}.jb-acc .gp-cta{padding:0 16px 20px}
   .jb-notes{grid-template-columns:1fr}.jb-notes dt{padding-bottom:0;border-bottom:0}.jb-notes dd{padding-top:2px}
 }
+/* AI開発エンジニア ストーリー（recruit-ai-story.html） */
+.ais-bn{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 18px;margin:0 26px 20px;padding:20px 24px;background:var(--ink);color:#fff;transition:background .2s}
+.ais-bn:hover{background:var(--red)}.ais-bn small{font-size:11px;letter-spacing:.18em;color:#ff8a84;font-weight:700}.ais-bn:hover small{color:#fff}
+.ais-bn b{font-size:clamp(16px,1.8vw,20px);font-weight:900}.ais-bn span{font-size:13px;font-weight:700}
+.ais-ch{padding:clamp(70px,9vw,130px) 0}
+.ais-cg{display:grid;grid-template-columns:160px 1fr 34%;gap:clamp(24px,4vw,56px);align-items:start}.ais-cg1{grid-template-columns:160px 1fr}
+.ais-no span{display:block;font-size:11px;letter-spacing:.2em;font-weight:700;color:var(--mute)}
+.ais-no b{display:block;font-size:clamp(64px,8vw,112px);font-weight:900;line-height:1;color:var(--red);letter-spacing:-.04em}
+.ais-no small{display:block;margin-top:6px;font-size:12px;letter-spacing:.16em;font-weight:700;text-transform:uppercase}
+.ais-h{font-size:clamp(28px,4vw,52px);font-weight:900;line-height:1.35;margin:0 0 28px}
+.ais-p{font-size:15.5px;line-height:2.1;margin:0 0 18px}
+.ais-im img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.ais-made{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.ais-mc{background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);padding:26px 24px}
+.ais-mc i{font-style:normal;font-size:12px;font-weight:900;color:var(--red)}.ais-mc small{display:inline-block;margin-left:10px;font-size:11px;letter-spacing:.12em;font-weight:700;color:var(--mute)}
+.ais-mc h3{font-size:21px;font-weight:900;margin:10px 0}.ais-mc p{font-size:14px;line-height:1.9;color:var(--mute);margin:0}
+.ais-why{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.ais-msg{margin:48px 0 0;text-align:center;font-size:clamp(20px,2.6vw,30px);font-weight:900;line-height:1.7}
+.ais-msg em{font-style:normal;color:var(--red);background:linear-gradient(transparent 65%,#fdecea 65%)}
+.ais-job{list-style:none;counter-reset:j;margin:0;padding:0;border-top:1px solid var(--ink)}
+.ais-job li{counter-increment:j;display:grid;grid-template-columns:64px 1fr;gap:4px 16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.ais-job li::before{content:counter(j,decimal-leading-zero);grid-row:span 2;font-size:28px;font-weight:900;color:var(--red)}
+.ais-job b{font-size:17px;font-weight:900}.ais-job span{font-size:14px;color:var(--mute);line-height:1.8}
+.ais-fit{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
+.ais-fit>div{background:var(--soft);padding:26px 28px}.ais-fit h3{font-size:16px;font-weight:900;margin:0 0 12px;color:var(--red)}
+.ais-fit ul{margin:0;padding-left:1.2em;font-size:14.5px;line-height:2}.ais-fit p{margin:10px 0 0;font-size:13px;color:var(--mute)}
+@media (max-width:760px){
+  .ais-bn{grid-template-columns:1fr;margin:0 16px 16px;padding:16px 18px}
+  .ais-cg,.ais-cg1{grid-template-columns:1fr}.ais-no{display:flex;align-items:baseline;gap:12px}.ais-no b{font-size:56px}
+  .ais-made,.ais-why,.ais-fit{grid-template-columns:1fr}.ais-im img{aspect-ratio:4/3}
+}

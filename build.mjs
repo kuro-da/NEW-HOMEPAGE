@@ -934,7 +934,7 @@ page('news.html', 'お知らせ', 'お知らせ・プレスリリース・メデ
 const JOBS = [
   ['dealer', '内勤営業（ディーラー営業）', '全国のオフィス機器の販売店へ、消耗品やSHARP製品、IT商材を提案する内勤の法人営業です。', ['正社員', '未経験歓迎'], 'office-2026/office-2-800.webp'],
   ['consulting', 'オフィスコンサルティング（外勤営業）', '企業・団体・医療機関・官公庁のお客様へ、OA機器やIT・Webのサービスを組み合わせて提案する外勤の法人営業です。', ['正社員', '未経験歓迎'], 'office-2026/office-3-800.webp'],
-  ['ai', 'AI開発エンジニア', '企業向けに、AI・生成AIを活用した業務システムやツールの設計・開発を担当します。', ['正社員'], 'office-2026/office-1-800.webp'],
+  ['ai', 'AI開発エンジニア', '企業向けに、AI・生成AIを活用した業務システムやツールの設計・開発を担当します。社長もAIの素人から始めました。', ['正社員', '未経験者大歓迎'], 'office-2026/office-1-800.webp'],
   ['support', 'セールスサポート', '受注・発注、見積書の作成、営業アシスタントで営業チームを支える仕事です。', ['募集中'], 'office-2026/office-9-800.webp'],
 ];
 // 募集要項（新卒・正社員）。データは data/jobs.mjs
@@ -942,6 +942,7 @@ const jobReqSec = `<section id="req"><div class="wrap">${sh('Requirements', '募
 <p class="lead rv" style="margin:-12px 0 28px">新卒・正社員の募集要項です。職種を選ぶと、くわしい内容が開きます。</p>
 <div class="jb-tabs rv">${NEW_JOBS.map((j, i) => `<a href="#job-${j.k}"><small>JOB ${String(i + 1).padStart(2, '0')}</small>${j.name}${j.sub ? `<span>${j.sub}</span>` : ''}</a>`).join('')}</div>
 ${NEW_JOBS.map((j, i) => `<details class="jb-acc rv" id="job-${j.k}"${i ? '' : ' open'}><summary><small>${j.en}</small><b>${j.title}</b><span class="jb-tg">${j.tag}</span><span class="jb-sal">${j.salary}</span></summary>
+${j.k === 'ai' ? `<a class="ais-bn" href="recruit-ai-story.html" target="_blank" rel="noopener"><small>STORY</small><b>社長も、AIの素人だった。</b><span>未経験者大歓迎の理由を読む ↗</span></a>` : ''}
 <dl class="cr-tbl">${j.rows.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>
 <div class="gp-cta" style="margin-top:24px"><a class="btn" href="${RECRUIT_BASE}job_offer.html?job=${RECRUIT_PAGES[j.k].replace(/^job-|.html$/g, '')}#entry">この職種にエントリー →</a></div></details>`).join('')}
 <dl class="jb-notes rv">${JOB_NOTES.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>
@@ -1051,6 +1052,63 @@ ${jobReqSec}
 ${careerSec}
 <section><div class="wrap split"><div class="im rv"><img src="${A('n-story-1200.webp')}" alt="MB STORY" loading="lazy"></div><div class="rv"><div class="sh"><h2>MB STORY<small>デジタル社内報</small></h2></div><p class="lead">毎月発行のデジタル社内報で、社内の様子や社員をご紹介しています。</p><div class="gp-cta" style="margin-top:28px"><a class="btn" href="${NEWSLETTER}">社内報を読む →</a><a class="btn line" href="contact.html?kind=other">採用について問い合わせる</a></div></div></div></section>
 ${storyMark('naka', 3, 'Inside', 'MBの中の人（MB STARLIGHT）')}`);
+
+// ---------- AI開発エンジニア「未経験者大歓迎」の理由（recruit-ai-story.html） ----------
+// 2026-10-28 黒田さん依頼。根拠: 黒田さんの言葉（AI素人から、Claude でHP・ChatGPT でゲーム・社内の業務アプリ）と人道（hito-wo-taisetsu-ni / ai-shigoto-no-katachi / ugoita-kara-mieru）。期間・件数・効果の数字は書かない。
+{
+  const AI_ENTRY = `${RECRUIT_BASE}job_offer.html?job=ai#entry`;
+  const ch = (no, en, h, body, img) => `<section class="ais-ch${no % 2 ? '' : ' soft'}"><div class="wrap ais-cg${img ? '' : ' ais-cg1'}">
+<div class="ais-no rv"><span>CHAPTER</span><b>${String(no).padStart(2, '0')}</b><small>${en}</small></div>
+<div><h2 class="ais-h rv">${h}</h2>${body}</div>${img ? `<div class="ais-im rv">${ofi(img[0], img[1], img[2], '(max-width:760px) 100vw, 34vw')}</div>` : ''}</div></section>`;
+  const top = phero('AI Engineer', 'AI開発エンジニア', '').replace('<a href="index.html">HOME</a> / ', '<a href="index.html">HOME</a> / <a href="recruit.html">採用情報</a> / <a href="recruit.html#job-ai">募集要項</a> / ');
+  page('recruit-ai-story.html', 'AI開発エンジニア｜未経験者大歓迎の理由', 'AIの素人だった代表・黒田が、いまはAIでホームページやゲーム、社内の業務アプリをつくっています。メディアブレインがAI開発エンジニアを「未経験者大歓迎」で募集する理由。山梨県甲府市。', top + `
+<section class="cr-hero ais-hero"><div class="cr-bg">${ofi(1, 'パソコンで作業する社員', '50% 40%', '100vw', false)}</div><div class="wrap cr-hc">
+<p class="cr-en rv">AI ENGINEER ／ NO EXPERIENCE WELCOME</p>
+<h2 class="cr-h rv"><small>AI開発エンジニア｜未経験者大歓迎</small>社長も、<br><em>AIの素人</em><span class="nw">だった。</span></h2>
+<p class="cr-lead rv">代表・黒田は、AIについては素人でした。いまは、AIと一緒にホームページやゲーム、社内の業務アプリをつくっています。<br>だから、未経験の方を大歓迎します。その理由をお話しします。</p>
+<div class="cr-hb rv"><a class="btn white" href="${AI_ENTRY}">AI開発エンジニアに応募する →</a><a class="btn line-w" href="#why">未経験者大歓迎の理由</a></div></div></section>
+
+${ch(1, 'Before', 'はじまりは、<br><span class="nw">AIの素人。</span>', `<p class="ais-p rv">メディアブレインは、OA機器・ICTの会社です。代表の黒田も、AIの専門家ではありませんでした。AIについては、まったくの素人です。</p>
+<p class="ais-p rv">それでも、まず使ってみました。知っているか、知らないか。そのうえで、やるか、やらないか。黒田が毎朝社員に送っている言葉のとおりです。</p>
+${crQ('動いたからこそ、見えることがあります。', '人道「動いたからこそ、見える景色がある」', 'jindo/ugoita-kara-mieru.html')}`, [6, '打合せで話す社員', '54% 40%'])}
+
+${ch(2, 'Now', 'いま、AIと<br><span class="nw">つくっているもの。</span>', `<p class="ais-p rv">使い続けるうちに、AIは「調べもの」の道具から、一緒にものをつくる相手になりました。</p>
+<div class="ais-made">${[
+  ['Claude', 'ホームページ', 'いまご覧のこのサイトも、Claude と一緒につくっています。ページの構成や文章、デザインの調整まで、AIに指示を出しながら進めています。'],
+  ['ChatGPT', 'ゲーム', 'ChatGPT を使って、ゲームもつくっています。'],
+  ['AI × 社内業務', '社内の業務アプリ', '社内の仕事で使うアプリも、AIでつくっています。見積書の作成をAIエージェントで自動化する試みも、はじめて形になりました。'],
+].map(([t, h, p], i) => `<div class="ais-mc rv"><i>${String(i + 1).padStart(2, '0')}</i><small>${t}</small><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>`)}
+
+${ch(3, 'Discovery', '「これは、<br><span class="nw">誰にでもできる」</span>', `<p class="cr-big rv" style="margin-bottom:22px">「仕事のやり方がはっきり変わったことがわかりました。そして、これは誰にでもできるということもわかりました。」</p>
+<p class="cr-src rv"><a href="jindo/hito-wo-taisetsu-ni.html">人道「AIの時代に残るのは、人を大切にすること」 →</a></p>
+<p class="ais-p rv">まだ指示をしないと動かない部分もあります。それでも、人が時間をかけていた作業が、短い時間で終わるようになりました。素人からでも、ここまで来られた。だからこそ、次はこの仕事を一緒に広げてくれる仲間がほしいと考えています。</p>`, [4, 'デスクで話す社員', '50% 40%'])}
+
+<section class="soft" id="why"><div class="wrap">${sh('Why', '未経験者大歓迎の理由')}
+<div class="ais-why">${[
+  ['AIを携えれば、知識はある程度そろう', 'AIを携えたとき、知識はある程度そろいます。そこから先は、人が本来持っている力が大事になります。', '人道「AIは仕事を奪うのではなく、仕事のかたちを変える」', 'jindo/ai-shigoto-no-katachi.html'],
+  ['大事なのは、「おかしい」と思える目', 'メディアブレインは、AIを道具として使い倒す会社にしていきます。人の手でやっていることに疑問を持ち、これまでのやり方を書き換えていきます。', '人道「AIは仕事を奪うのではなく、仕事のかたちを変える」', 'jindo/ai-shigoto-no-katachi.html'],
+  ['変われる人が、伸びる時代', '仕事が奪われるのではありません。仕事のかたちが変わるのです。変われる人は順応できる。', '人道「AIは仕事を奪うのではなく、仕事のかたちを変える」', 'jindo/ai-shigoto-no-katachi.html'],
+  ['今から始めれば、間に合う', '多くの中小企業がまだ動き出していない今は、大きなチャンスです。今から始めましょう。', '人道「AIは仕事を奪うのではなく、仕事のかたちを変える」', 'jindo/ai-shigoto-no-katachi.html'],
+].map(([h, q, s, l], i) => `<div class="cr-wc rv"><i>${String(i + 1).padStart(2, '0')}</i><h3>${h}</h3><p>「${q}」</p><a href="${l}">${s} →</a></div>`).join('')}</div>
+<p class="ais-msg rv">社長がAIの素人から始めた会社です。<br>経験よりも、<em>まずやってみる気持ち</em>を大切にしています。</p></div></section>
+
+<section><div class="wrap">${sh('Your Job', 'お任せする仕事')}
+<ol class="ais-job">${[
+  ['AI／生成AIを活用した業務システム・ツールの設計、開発', '企業向けの、AIを活用したシステム・サービスをつくります。'],
+  ['社内外の課題ヒアリングと、AI活用の提案', 'お客様や社内の「人の手でやっていること」を聞き、AIで変えられるところを提案します。'],
+  ['既存サービスへのAI機能の組み込み', 'Web制作・OA／IT商材など、いまあるサービスにAIの機能を加えます。'],
+].map(([h, p]) => `<li class="rv"><b>${h}</b><span>${p}</span></li>`).join('')}</ol>
+<div class="ais-fit rv"><div><h3>こんな方を歓迎します</h3><ul><li>AIに興味があり、自分でも使ってみたい方</li><li>「もっと楽にできないか」と考えるのが好きな方</li><li>人の困りごとを聞いて、形にするのが好きな方</li></ul></div>
+<div><h3>あれば歓迎する経験</h3><ul><li>Web系の開発経験（Python、JavaScript／TypeScriptなど）</li><li>API連携の経験</li></ul><p>経験がなくても応募できます。</p></div></div>
+<p class="rv" style="margin-top:24px;font-size:14px"><a class="cr-ln" href="recruit.html#job-ai" style="color:var(--red);font-weight:700">給与・休日など、募集要項を見る →</a></p></div></section>
+
+<section class="cr-cta"><div class="cr-bg">${ofi(10, 'ミーティングスペースでの打合せ', '60% 40%', '100vw')}</div><div class="wrap cr-hc">
+<p class="cr-en rv">JOIN US</p>
+<h2 class="cr-h rv">AIの素人から、<br><span class="nw">一緒に始めよう。</span></h2>
+<p class="cr-lead rv">応募前の質問や、話を聞いてみたいだけでも歓迎です。</p>
+<div class="cr-hb rv"><a class="btn white" href="${AI_ENTRY}">AI開発エンジニアに応募する →</a><a class="btn line-w" href="contact.html?kind=other">採用について問い合わせる</a></div>
+<p class="cr-tel rv">お電話でのご相談　<a href="tel:${TEL}">${TEL}</a></p></div></section>`);
+}
 
 // ---------- キャリア採用のポジション別ページ（recruit-career-*.html） ----------
 // 文言の根拠: 人道（data/jindo.mjs）、経営理念・心得・ブランドビジョン・スピリット（vision.html）、ENTRE 1000（e1000.html）、事業案内（business-*.html）、MBグループ（group.html）、トップの代表紹介。

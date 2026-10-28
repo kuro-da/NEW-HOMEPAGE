@@ -1,4 +1,4 @@
-// 募集要項（新卒・正社員）。出典: 求人掲載案_叩き台.xlsx（2026-10-28 黒田さん提供）。キャリア採用は build.mjs の crReqTbl
+// 募集要項（新卒・正社員）。出典: 求人掲載案_叩き台.xlsx（2026-10-28 黒田さん提供）。AI開発の応募資格は同日「未経験者でも大歓迎」の指示で不問に（経験は歓迎扱い）。キャリア採用は build.mjs の crReqTbl
 const COMMON = {
   time: '9時〜18時',
   bonus: '年2回（7月・12月）※業績連動、または年俸制',
@@ -35,8 +35,8 @@ export const NEW_JOBS = [
   { k: 'ai', en: 'AI Engineer', name: 'AI開発エンジニア', sub: '', tag: '未経験者大歓迎',
     title: 'AI開発エンジニア', salary: '月給 210,000〜350,000円',
     work: `企業向けのAIを活用したシステム・サービスの開発をお任せします。<br>・AI／生成AIを活用した業務システム・ツールの設計、開発<br>・社内外の課題ヒアリングと、AI活用の提案<br>・既存サービス（Web制作・OA／IT商材等）へのAI機能の組み込み`,
-    qual: 'Webアプリケーションやシステムの開発経験が2年以上ある方<br>Python、JavaScript／TypeScriptのいずれかで開発経験がある方',
-    exp: 'Web系の開発経験（Python、JavaScript／TypeScriptなど）<br>API連携の経験など' },
+    qual: '不問（未経験者大歓迎）<small>なぜ未経験者大歓迎なのか → <a href="recruit-ai-story.html" target="_blank" rel="noopener">ストーリーを読む ↗</a></small>',
+    exp: '不問<small>あれば歓迎：Web系の開発経験（Python、JavaScript／TypeScriptなど）、API連携の経験</small>' },
 ].map((j) => ({ ...j, rows: row(j) }));
 export const JOB_NOTES = [
   ['試用期間', '6か月'],
