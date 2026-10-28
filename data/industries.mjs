@@ -1,7 +1,7 @@
 // 業種別ページ(industry/<id>.html)用データ。課題との対応は solutions.mjs の ind から自動で出す。
 export const industries = [
   {
-    id: 'office', ja: '一般オフィス', en: 'OFFICE', img: 'svc-office.jpg',
+    id: 'office', ja: '一般オフィス', en: 'OFFICE', img: 'jp-meeting.jpg',
     catch: '毎日使うオフィス環境を、ひとつの窓口で',
     lead: '複合機、パソコン、電話、セキュリティなど、オフィスには機器や契約がいくつも並びます。窓口がばらばらだと、困ったときにどこへ連絡すればよいか迷いがちです。メディアブレインは、まとめて相談できる窓口として整理をお手伝いします。',
     scenes: [
@@ -39,7 +39,7 @@ export const industries = [
     ]
   },
   {
-    id: 'maker', ja: '製造・物流', en: 'MANUFACTURING', img: 'svc-maker.jpg',
+    id: 'maker', ja: '製造・物流', en: 'MANUFACTURING', img: 'jp-field.jpg',
     catch: '現場のムダを見つけて、減らしていく',
     lead: '製造・物流の現場では、生産管理、在庫、搬送、設備の保全など、改善したい点が数多くあります。紙や表計算で回している部分をデータでつなぎ、現場の負担を少しずつ減らす進め方をご提案します。',
     scenes: [
@@ -58,7 +58,7 @@ export const industries = [
     ]
   },
   {
-    id: 'retail', ja: '小売・飲食', en: 'RETAIL & FOOD', img: 'jp-store.jpg',
+    id: 'retail', ja: '小売・飲食', en: 'RETAIL & FOOD', img: 'g-retail.jpg',
     catch: 'お店の「もっと伝わる」を増やす',
     lead: '小売・飲食のお店では、レジ、店頭の見せ方、厨房の設備、ネットでの発信まで、考えることが多くあります。お客様に気持ちよく過ごしていただきながら、スタッフの負担も減らせる形を一緒に探します。',
     scenes: [
@@ -153,7 +153,7 @@ export const industries = [
     ]
   },
   {
-    id: 'agri', ja: '農業・食品', en: 'AGRI & FOOD', img: 'svc-agri.jpg',
+    id: 'agri', ja: '農業・食品', en: 'AGRI & FOOD', img: 'jp-farm.jpg',
     catch: '育てる、つくる、届ける仕事を、一緒に整える',
     lead: '農園、ワイナリー、食品加工、直売所など、農業・食品の仕事は、生産から加工、販売まで幅広く、季節や天候にも左右されます。つくる人の思いを、商品の売り場やホームページ、日々の事務や設備まで、現場の状況に合わせて整えていきます。',
     scenes: [

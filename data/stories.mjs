@@ -182,8 +182,7 @@ export const stories = {
     "photo": {
      "want": "和菓子が並ぶショーケース。人は写らず、店名やロゴも写らない",
      "alt": "和菓子が並ぶショーケース",
-     "stock": true,
-     "src": "stock/g-retail.jpg"
+     "stock": true
     },
     "p": [
      "ある週末、看板の商品が昼過ぎに売り切れ、買いに来たお客様が残念そうに帰っていきました。一方で、別の商品は毎日のように売れ残っています。",
@@ -411,8 +410,7 @@ export const stories = {
     "photo": {
      "want": "作業着の先輩と若手が並んで図面を見る手元。顔は写らない",
      "alt": "図面を見る二人の手元",
-     "stock": true,
-     "src": "stock/gp-ojt-outdoor.jpg"
+     "stock": true
     },
     "p": [
      "育成の流れを紙にまとめて先輩たちに見せると、最初は「現場は一つひとつ違う。決めた通りにはいかない」という声が上がりました。工事部長は、全部を決めるのではなく、どの現場でも共通する基本だけをそろえることにしました。細かな工夫は、これまで通り先輩それぞれに任せます。",
@@ -627,7 +625,7 @@ export const stories = {
     "en": "SCENE",
     "h": "同じ会社なのに、隣の施設が見えない",
     "photo": {
-     "src": "stock/g-care.jpg",
+     "src": "stock/jp-care.jpg",
      "alt": "介護の現場",
      "stock": true
     },
@@ -722,8 +720,7 @@ export const stories = {
     "photo": {
      "want": "冊子の社内報を手に取って読む手元。顔は写らず、誌面の文字は読めない",
      "alt": "社内報を手に取る手元",
-     "stock": true,
-     "src": "stock/gp-team-talk.jpg"
+     "stock": true
     },
     "p": [
      "連絡の置き場所をひとつにすると伝えたとき、ベテランの職員からは「また新しいことを覚えるのか」という声も出ました。介護の現場は忙しく、慣れたやり方を変えるのは負担です。そこで、まずはシフトの変更と研修の案内だけを kintone に移し、ほかの連絡は少しずつ移していくことにしました。各施設に、使い方を気軽に聞ける職員を決めたことも助けになりました。",
@@ -1696,8 +1693,8 @@ export const stories = {
     "en": "SCENE",
     "h": "配ったスマホの中身を、誰も知らない",
     "photo": {
-     "src": "stock/g-care.jpg",
-     "alt": "介護の現場",
+     "src": "stock/jp-app.jpg",
+     "alt": "タブレットを手にする女性",
      "stock": true
     },
     "p": [
@@ -2240,8 +2237,8 @@ export const stories = {
     "en": "CHANGE",
     "h": "休憩所に行く流れを、班ごとに決めた",
     "photo": {
-     "src": "stock/walk-tablet.jpg",
-     "alt": "タブレットを持って歩く人",
+     "src": "stock/jp-field.jpg",
+     "alt": "倉庫で働く人たち",
      "stock": true
     },
     "p": [
