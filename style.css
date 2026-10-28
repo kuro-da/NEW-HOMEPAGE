@@ -2437,3 +2437,24 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
 @media (max-width:760px){.tabs.bcat{gap:8px}.tabs.bcat button{padding:10px 14px;border:1px solid var(--line);font-size:13px}.tabs.bcat button.on{border-color:var(--red);background:var(--pink)}}
 .w-th{margin-top:clamp(32px,5vw,56px)}.w-th:first-of-type{margin-top:8px}
 .w-th-l{font-size:14px;line-height:1.9;color:var(--mute);margin:6px 0 20px;max-width:44em}
+/* 募集要項（新卒・正社員）recruit.html#req */
+.jb-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 32px}
+.jb-tabs a{display:block;padding:18px 20px;border:1px solid var(--line);border-top:3px solid var(--red);background:#fff;font-weight:900;font-size:16px;line-height:1.5;transition:background .2s}
+.jb-tabs a:hover{background:#fdecea}.jb-tabs small{display:block;font-size:11px;letter-spacing:.14em;color:var(--red);margin-bottom:4px}.jb-tabs span{display:block;font-size:12.5px;font-weight:500;color:var(--mute)}
+.jb-acc{margin:0 0 16px;background:#fff;border:1px solid var(--line);scroll-margin-top:90px}
+.jb-acc>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto auto 32px;align-items:center;gap:6px 18px;padding:24px 26px}
+.jb-acc>summary::-webkit-details-marker{display:none}
+.jb-acc>summary::after{content:"+";font-size:26px;font-weight:300;color:var(--red);text-align:center}.jb-acc[open]>summary::after{content:"−"}
+.jb-acc summary small{grid-column:1/-1;font-size:11px;letter-spacing:.16em;color:var(--red);font-weight:700}
+.jb-acc summary b{font-size:clamp(18px,2.2vw,22px);font-weight:900}
+.jb-tg{font-size:12px;font-weight:700;padding:4px 10px;border:1px solid var(--red);color:var(--red)}
+.jb-sal{font-size:14px;font-weight:700}
+.jb-acc[open]{border-color:var(--ink)}.jb-acc .cr-tbl{margin:0 26px;border-top-color:var(--line)}.jb-acc .gp-cta{padding:0 26px 28px}
+.jb-notes{display:grid;grid-template-columns:200px 1fr;margin:32px 0 0;font-size:13.5px;line-height:1.9;border-top:1px solid var(--line)}
+.jb-notes dt,.jb-notes dd{margin:0;padding:12px 4px;border-bottom:1px solid var(--line)}.jb-notes dt{font-weight:700}.jb-notes dd{color:var(--mute)}
+@media (max-width:760px){
+  .jb-tabs{grid-template-columns:1fr;gap:8px}.jb-tabs a{padding:14px 16px}
+  .jb-acc>summary{grid-template-columns:1fr 28px;padding:18px 16px}.jb-acc summary b{grid-column:1}.jb-tg,.jb-sal{grid-column:1;justify-self:start}.jb-acc>summary::after{grid-row:2;grid-column:2}
+  .jb-acc .cr-tbl{margin:0 16px}.jb-acc .gp-cta{padding:0 16px 20px}
+  .jb-notes{grid-template-columns:1fr}.jb-notes dt{padding-bottom:0;border-bottom:0}.jb-notes dd{padding-top:2px}
+}

@@ -390,3 +390,5 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   const up = () => { const nearEnd = end && end.getBoundingClientRect().top < innerHeight; f.classList.toggle('on', scrollY > 500 && !nearEnd); };
   addEventListener('scroll', up, { passive: true }); up();
 })();
+// 募集要項（recruit.html#req）: #job-* へのリンクで、その職種の要項を開く
+(() => { const op = () => { const d = location.hash.startsWith('#job-') && document.querySelector(`details${location.hash}`); if (d) { d.open = true; d.scrollIntoView(); } }; addEventListener('hashchange', op); op(); })();

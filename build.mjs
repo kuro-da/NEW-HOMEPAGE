@@ -20,6 +20,7 @@ for (const [f, k] of [['stories2', 'stories2'], ['stories3', 'stories3'], ['stor
 solutions.forEach((s) => { const st = stories[s.slug]; if (!s.story && st) s.story = { ...st, chapters: st.chapters.map((c) => (c.photo && !c.photo.src ? { ...c, photo: undefined } : c)) }; });
 import { jindo, JINDO_CATCH } from './data/jindo.mjs';
 import { nlIssues } from './data/newsletter.mjs';
+import { NEW_JOBS, JOB_NOTES } from './data/jobs.mjs';
 const OUT = dirname(fileURLToPath(import.meta.url));
 const TEL = '055-268-2960';
 const A = (f) => `assets/${f}`;
@@ -936,6 +937,15 @@ const JOBS = [
   ['ai', 'AI開発エンジニア', '企業向けに、AI・生成AIを活用した業務システムやツールの設計・開発を担当します。', ['正社員'], 'office-2026/office-1-800.webp'],
   ['support', 'セールスサポート', '受注・発注、見積書の作成、営業アシスタントで営業チームを支える仕事です。', ['募集中'], 'office-2026/office-9-800.webp'],
 ];
+// 募集要項（新卒・正社員）。データは data/jobs.mjs
+const jobReqSec = `<section id="req"><div class="wrap">${sh('Requirements', '募集要項')}
+<p class="lead rv" style="margin:-12px 0 28px">新卒・正社員の募集要項です。職種を選ぶと、くわしい内容が開きます。</p>
+<div class="jb-tabs rv">${NEW_JOBS.map((j, i) => `<a href="#job-${j.k}"><small>JOB ${String(i + 1).padStart(2, '0')}</small>${j.name}${j.sub ? `<span>${j.sub}</span>` : ''}</a>`).join('')}</div>
+${NEW_JOBS.map((j, i) => `<details class="jb-acc rv" id="job-${j.k}"${i ? '' : ' open'}><summary><small>${j.en}</small><b>${j.title}</b><span class="jb-tg">${j.tag}</span><span class="jb-sal">${j.salary}</span></summary>
+<dl class="cr-tbl">${j.rows.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>
+<div class="gp-cta" style="margin-top:24px"><a class="btn" href="${RECRUIT_BASE}job_offer.html?job=${RECRUIT_PAGES[j.k].replace(/^job-|.html$/g, '')}#entry">この職種にエントリー →</a></div></details>`).join('')}
+<dl class="jb-notes rv">${JOB_NOTES.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>
+<p class="note rv" style="margin-top:14px;font-size:12.5px;color:var(--mute)">セールスサポートの募集要項は、<a href="${RU('support')}" style="color:var(--red)">採用サイト</a>でご覧いただけます。</p></div></section>`;
 // キャリア採用（中途）。2026-10-14 黒田さん依頼。文言は経営理念・心得・ブランドビジョン（vision.html）、ENTRE 1000（e1000.html）、人道（data/jindo.mjs）、書籍（book.html）の既存の言葉から引用。
 // 募集要項は採用サイト sites/recruit/job-*.html の既存項目だけ。給与・雇用形態・待遇は「応相談」（黒田さん指示）。選考の流れは採用サイトの既存の段階名だけ（回数・期間は書かない）。
 // キャリア採用の共通部品（recruit.html と recruit-career-*.html で共用）
@@ -1022,7 +1032,7 @@ ${crFlowSec}
 ${crCta(5, '資料を見ながら確認する社員', '58% 40%', 'その経験を、<br>一緒に、次の挑戦へ。')}`;
 
 page('recruit.html','採用情報｜山梨・甲府で働く', 'メディアブレインの採用情報。「ズバ抜けて働きがいのある職場」で、1000社1000人の志の創出に一緒に挑戦しませんか。キャリア採用（中途）も募集しています。', phero('Recruit', '採用情報', 'ズバ抜けて働きがいのある職場で、一緒に挑戦しませんか。') + `
-<section style="padding-block:40px 0"><div class="wrap"><div class="qchips cr-nav rv"><a href="#why"><b>01</b>働く魅力</a><a href="#workplace"><b>02</b>職場の雰囲気</a><a href="#jobs"><b>03</b>募集中の職種</a><a class="on" href="#career"><b>04</b>キャリア採用（中途）</a><a href="#cr-pos"><b>05</b>ポジション</a><a href="#cr-req"><b>06</b>募集要項</a></div></div></section>
+<section style="padding-block:40px 0"><div class="wrap"><div class="qchips cr-nav rv"><a href="#why"><b>01</b>働く魅力</a><a href="#workplace"><b>02</b>職場の雰囲気</a><a href="#jobs"><b>03</b>募集中の職種</a><a href="#req"><b>04</b>募集要項</a><a class="on" href="#career"><b>05</b>キャリア採用（中途）</a><a href="#cr-pos"><b>06</b>ポジション</a><a href="#cr-req"><b>07</b>キャリア採用の募集要項</a></div></div></section>
 <section id="why"><div class="wrap">${sh('Why MB', 'メディアブレインで働く魅力')}
 <div class="grid4">${[
   ['休みを取りやすい', '完全週休2日制（土・日）と祝日に加え、5連休制度・バースデー休暇があります。週休3日制（試験導入）もあります。週休3日制と5連休制度は、入社から1年経過後に使えます。'],
@@ -1033,10 +1043,11 @@ page('recruit.html','採用情報｜山梨・甲府で働く', 'メディアブ�
 <section id="workplace" style="padding-top:0"><div class="wrap">${sh('Workplace', '職場の雰囲気')}
 ${ofStrip([[4, 'デスクで話す社員', '50% 40%'], [10, 'ミーティングスペースでの打合せ', '60% 40%'], [7, '席での打合せ', '40% 40%'], [8, 'オフィスでの一コマ', '45% 35%']], 'cap')}</div></section>
 <section class="soft" id="jobs"><div class="wrap">${sh('Open Positions', '募集中の職種', RU('list'))}
-<div class="grid4">${JOBS.map(([k, h, p, chips, img]) => `<a href="${RU(k)}" class="card rv"><div class="im"><img src="${A(img)}" alt="${h}" loading="lazy"></div><h3>${h}</h3><p>${p}</p><div class="chips">${chips.map((c) => `<span>${c}</span>`).join('')}</div></a>`).join('')}</div>
+<div class="grid4">${JOBS.map(([k, h, p, chips, img]) => `<a href="${NEW_JOBS.some((j) => j.k === k) ? `#job-${k}` : RU(k)}" class="card rv"><div class="im"><img src="${A(img)}" alt="${h}" loading="lazy"></div><h3>${h}</h3><p>${p}</p><div class="chips">${chips.map((c) => `<span>${c}</span>`).join('')}</div></a>`).join('')}</div>
 <div class="gp-cta" style="margin-top:40px"><a class="btn" href="${RU('entry')}">気軽にエントリー →</a><a class="btn line" href="${RU('list')}">採用サイトで詳しく見る</a></div>
 <p class="note" style="margin-top:14px;font-size:12.5px;color:var(--mute)">応募は採用サイトのエントリーフォームで受け付けています。職種が決まっていない方は「まずは話を聞いてみたい」を選んでください。</p>
 <a class="cr-jump rv" href="#career"><small>CAREER</small><b>経験を生かしたい方へ　キャリア採用（中途）</b><span>給与・待遇は応相談 →</span></a></div></section>
+${jobReqSec}
 ${careerSec}
 <section><div class="wrap split"><div class="im rv"><img src="${A('n-story-1200.webp')}" alt="MB STORY" loading="lazy"></div><div class="rv"><div class="sh"><h2>MB STORY<small>デジタル社内報</small></h2></div><p class="lead">毎月発行のデジタル社内報で、社内の様子や社員をご紹介しています。</p><div class="gp-cta" style="margin-top:28px"><a class="btn" href="${NEWSLETTER}">社内報を読む →</a><a class="btn line" href="contact.html?kind=other">採用について問い合わせる</a></div></div></div></section>
 ${storyMark('naka', 3, 'Inside', 'MBの中の人（MB STARLIGHT）')}`);
