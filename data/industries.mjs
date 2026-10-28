@@ -58,7 +58,7 @@ export const industries = [
     ]
   },
   {
-    id: 'retail', ja: '小売・飲食', en: 'RETAIL & FOOD', img: 'g-retail.jpg',
+    id: 'retail', ja: '小売・飲食', en: 'RETAIL & FOOD', img: 'jp-shop.jpg',
     catch: 'お店の「もっと伝わる」を増やす',
     lead: '小売・飲食のお店では、レジ、店頭の見せ方、厨房の設備、ネットでの発信まで、考えることが多くあります。お客様に気持ちよく過ごしていただきながら、スタッフの負担も減らせる形を一緒に探します。',
     scenes: [
@@ -115,7 +115,7 @@ export const industries = [
     ]
   },
   {
-    id: 'public', ja: '自治体・公共', en: 'PUBLIC', img: 'jp-city.jpg',
+    id: 'public', ja: '自治体・公共', en: 'PUBLIC', img: 'jp-counter.jpg',
     catch: '窓口も庁内も、わかりやすく安心に',
     lead: '自治体や公共施設では、来庁される方への案内、庁内の事務、情報の管理など、幅広い業務があります。住民の方にわかりやすく、職員の方が使いやすい環境を、地域の窓口として一緒に考えます。',
     scenes: [
@@ -153,7 +153,7 @@ export const industries = [
     ]
   },
   {
-    id: 'agri', ja: '農業・食品', en: 'AGRI & FOOD', img: 'jp-farm.jpg',
+    id: 'agri', ja: '農業・食品', en: 'AGRI & FOOD', img: 'jp-grape.jpg',
     catch: '育てる、つくる、届ける仕事を、一緒に整える',
     lead: '農園、ワイナリー、食品加工、直売所など、農業・食品の仕事は、生産から加工、販売まで幅広く、季節や天候にも左右されます。つくる人の思いを、商品の売り場やホームページ、日々の事務や設備まで、現場の状況に合わせて整えていきます。',
     scenes: [

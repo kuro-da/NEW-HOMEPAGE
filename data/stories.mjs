@@ -180,6 +180,7 @@ export const stories = {
     "en": "NOTICE",
     "h": "売り切れと、売れ残り",
     "photo": {
+     "src": "stock/jp-sweets.jpg",
      "want": "和菓子が並ぶショーケース。人は写らず、店名やロゴも写らない",
      "alt": "和菓子が並ぶショーケース",
      "stock": true
@@ -408,6 +409,7 @@ export const stories = {
     "en": "CHANGE",
     "h": "先輩たちの、最初の反応",
     "photo": {
+     "src": "stock/jp-plan-hands.jpg",
      "want": "作業着の先輩と若手が並んで図面を見る手元。顔は写らない",
      "alt": "図面を見る二人の手元",
      "stock": true
@@ -718,6 +720,7 @@ export const stories = {
     "en": "CHANGE",
     "h": "「また新しいことを覚えるのか」",
     "photo": {
+     "src": "stock/jp-booklet.jpg",
      "want": "冊子の社内報を手に取って読む手元。顔は写らず、誌面の文字は読めない",
      "alt": "社内報を手に取る手元",
      "stock": true

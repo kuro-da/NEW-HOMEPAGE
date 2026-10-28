@@ -72,3 +72,20 @@
 | blog-women-facility-check.jpg | https://www.pexels.com/photo/office-with-counter-and-chairs-near-open-kitchen-and-shelves-6899398/ |
 | blog-women-manager-role.jpg | https://www.pexels.com/photo/two-female-employees-sitting-down-facing-each-other-during-work-meeting-in-relaxing-office-environment-18955789/ |
 | blog-women-career-delegate.jpg | https://www.pexels.com/photo/woman-presenting-in-a-meeting-8171214/ |
+
+## 新素材 jp-*（2026-10-28 追加。各 .jpg/.webp、元は original/。ぱくたそは M（長辺1600px）版）
+| ファイル | 出典URL | サイト | ライセンス |
+|---|---|---|---|
+| jp-grape | https://www.pakutaso.com/20220842227post-42157.html（元: original/mae3ms_TP_V.jpg。シャインマスカットの棚・人物なし） | ぱくたそ（ぱくたそ利用規約、商用可） | ぱくたそ規約 |
+| jp-shop | https://www.pakutaso.com/20240750187post-51672.html（元: original/nihonbashiHFKE9122_TP_V.jpg。寿司店の店内・店名は写らない） | ぱくたそ（ぱくたそ利用規約、商用可） | ぱくたそ規約 |
+| jp-sweets | https://www.pexels.com/photo/japanese-strawberry-mochi-display-in-storefront-39795625/（px39795625。いちご大福のショーケース。上部を横長に切り抜き） | Pexels（Pexels License、商用可） | Pexels License |
+| jp-plan-hands | https://www.pexels.com/photo/hands-reviewing-architectural-blueprints-outdoors-29502895/（px29502895。図面を見る手元・一人分。横長に切り抜き） | Pexels（Pexels License、商用可） | Pexels License |
+| jp-booklet | https://www.pexels.com/photo/person-turning-pages-on-a-magazine-4107124/（px4107124。冊子をめくる手元） | Pexels（Pexels License、商用可） | Pexels License |
+| jp-care2 | https://www.pakutaso.com/20180957263post-17595.html（元: original/roujinIMGL8378_TP_V.jpg。和室で高齢者とスマホを見る介護職員） | ぱくたそ（ぱくたそ利用規約、商用可） | ぱくたそ規約 |
+| jp-warehouse | https://www.pakutaso.com/20220705206post-41480.html（元: original/10shimari079_TP_V.jpg。市場の倉庫。フォークリフトのメーカーロゴを外して切り抜き・幅1180px） | ぱくたそ（ぱくたそ利用規約、商用可） | ぱくたそ規約 |
+| jp-solar | https://www.pexels.com/photo/blue-solar-panels-on-the-roof-13963757/（px13963757。屋根の太陽光パネル・撮影地不明） | Pexels（Pexels License、商用可） | Pexels License |
+| jp-breaker | https://www.pakutaso.com/20180653170post-16543.html（元: original/pks12514IMGL6336_TP_V.jpg。OFFのブレーカー。メーカー名を外して切り抜き・幅960px） | ぱくたそ（ぱくたそ利用規約、商用可） | ぱくたそ規約 |
+| jp-expo | https://www.pexels.com/photo/tokyo-big-sight-convention-center-in-japan-34022262/（px34022262。東京ビッグサイト外観。施設名の表示あり） | Pexels（Pexels License、商用可） | Pexels License |
+| jp-women | https://www.pakutaso.com/20240626165post-51525.html（元: original/sakisanIMG_6921_TP_V.jpg。資料を見ながら話す女性社員二人） | ぱくたそ（ぱくたそ利用規約、商用可） | ぱくたそ規約 |
+| jp-counter | https://www.pakutaso.com/20260810226post-58182.html（元: original/pakuryokan_0I9A0621_TP_V.jpg。受付カウンターの呼び鈴・人物なし） | ぱくたそ（ぱくたそ利用規約、商用可） | ぱくたそ規約 |
+| jp-aircon | https://www.pakutaso.com/20220549126post-40200.html（元: original/kotetsuPAR515612017_TP_V.jpg。壁掛けエアコン） | ぱくたそ（ぱくたそ利用規約、商用可） | ぱくたそ規約 |
