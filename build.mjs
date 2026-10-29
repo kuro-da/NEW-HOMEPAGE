@@ -2395,8 +2395,12 @@ ${sh('Principles', '人を大切にする経営の、3つの考え方')}
 <div class="rv"><b>02</b><h4>制度ではなく、文化を変える。</h4><p>休みを増やしても、評価を変えても、それだけで職場は変わりません。何を大切にする会社なのかを言葉にし、毎日の行動で示し続けることで、文化が変わります。</p></div>
 <div class="rv"><b>03</b><h4>人を大切にすると、業績はついてくる。</h4><p>気持ちの話ではありません。人が辞めず、育ち、自分から動く会社は、採用や教育のムダが減り、お客様への提案の質が上がります。人を大切にすることは、経営そのものです。</p></div></div></div></section>
 
-<section><div class="wrap">${sh('Articles', '日々の気付き')}<div class="tabs">${['ALL', ...jcats].map((t, i) => `<button data-f="${esc(t)}"${i ? '' : ' class="on"'}>${esc(t)}</button>`).join('')}</div>
-<div class="jd-list">${jp.map(jcard).join('')}</div>
+<section id="articles"><div class="wrap">${sh('Articles', '日々の気付き')}
+<p class="jd-total rv">これまでの気付き　<b>${jp.length}</b>件</p>
+${(() => { const f = jp[0]; return `<a href="jindo/${f.slug}.html" class="jd-feat ncard rv" data-c="${esc(f.cat)}"><span class="jd-fk">LATEST ／ 最新の気付き</span><div class="meta"><time datetime="${f.date}">${f.date.replace(/-/g, '.')}</time><span class="ct">${esc(f.cat)}</span></div><h3>${esc(f.title)}</h3><p>${esc(plain(f))}</p><i>読む →</i></a>`; })()}
+<div class="tabs jd-tabs">${['ALL', ...jcats].map((t, i) => `<button data-f="${esc(t)}"${i ? '' : ' class="on"'}>${esc(t)}<small>${t === 'ALL' ? jp.length : jp.filter((p) => p.cat === t).length}</small></button>`).join('')}</div>
+${[...new Set(jp.slice(1).map((p) => p.date.slice(0, 7)))].map((m) => { const ps = jp.slice(1).filter((p) => p.date.startsWith(m)); return `<div class="jd-month"><h3 class="jd-mh"><b>${m.replace('-', '.')}</b><span>${+m.slice(0, 4)}年${+m.slice(5)}月</span><small>${ps.length}件</small></h3><div class="jd-list">${ps.map(jcard).join('')}</div></div>`; }).join('')}
+<script>document.querySelector('.jd-tabs').addEventListener('click',()=>setTimeout(()=>document.querySelectorAll('.jd-month').forEach(g=>{g.hidden=![...g.querySelectorAll('.jd-item')].some(a=>!a.hidden)}),0))</script>
 </div></section>
 <section class="soft"><div class="wrap jd-bk">
 <a class="rv" href="book.html"><img src="${A('book-cover.webp')}" alt="書籍『「人生」も「会社」も一度ぜんぶ失ったからズバ抜けて働きがいのある職場を作ってみた』" loading="lazy"></a>
