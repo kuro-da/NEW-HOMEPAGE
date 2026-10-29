@@ -1092,7 +1092,7 @@ ${ch(3, 'Discovery', '「これは、<br><span class="nw">誰にでもできる�
   ['変われる人が、伸びる時代', '仕事が奪われるのではありません。仕事のかたちが変わるのです。変われる人は順応できる。', '人道「AIは仕事を奪うのではなく、仕事のかたちを変える」', 'jindo/ai-shigoto-no-katachi.html'],
   ['今から始めれば、間に合う', '多くの中小企業がまだ動き出していない今は、大きなチャンスです。今から始めましょう。', '人道「AIは仕事を奪うのではなく、仕事のかたちを変える」', 'jindo/ai-shigoto-no-katachi.html'],
 ].map(([h, q, s, l], i) => `<div class="cr-wc rv"><i>${String(i + 1).padStart(2, '0')}</i><h3>${h}</h3><p>「${q}」</p><a href="${l}">${s} →</a></div>`).join('')}</div>
-<p class="ais-msg rv">社長がAIの素人から始めた会社です。<br>経験よりも、<em>まずやってみる気持ち</em>を大切にしています。</p></div></section>
+<p class="ais-msg rv">社長がAI素人からAIによって貢献を作り上げました。<br>経験よりも、<em>まずやってみる気持ち</em>を大切にしています。</p></div></section>
 
 <section><div class="wrap">${sh('Your Job', 'お任せする仕事')}
 <ol class="ais-job">${[
