@@ -1242,9 +1242,9 @@ page('thanks.html', '送信ありがとうございました', 'フォームの�
 <p style="margin-top:20px"><a class="tel" href="tel:${TEL}">${TEL}</a></p>
 <p style="margin-top:32px"><a class="btn" href="index.html">トップページへ戻る</a></p></div></section>`, { noCta: true, noindex: true });
 
-// ---------- ENTREPRENEURSHIP 1000 (manifesto; text from 「私たちが本気でやろうとしていることは」) ----------
+// ---------- ENTREPRENEURSHIP 1000 旧デザイン（e1000-v1.html として保存。2026-10-29） (manifesto; text from 「私たちが本気でやろうとしていることは」) ----------
 const ln = (...t) => t.map((x) => `<span class="rv">${x}</span>`).join('');
-page('e1000.html', 'ENTREPRENEURSHIP 1000', '1000社。1000人のアントレプレナー。私たちが本気でやろうとしていること。', `
+page('e1000-v1.html', 'ENTREPRENEURSHIP 1000（旧デザイン）', '1000社。1000人のアントレプレナー。私たちが本気でやろうとしていること。', `
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
 <filter id="aged" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
 <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="7" result="warp"/>
@@ -1331,7 +1331,87 @@ ${ln('「この街をこうしたい」「こんな未来を残したい」そ�
 <h2 class="rv xl">その事業は、<br>その挑戦は、<br><em>生きる力を回しているか。</em></h2>
 <p class="rv">この問いに、真正面から向き合い続ける。それが、私たちの経営である。</p>
 <p class="rv" style="margin-top:20px;color:#9d9da6;font-size:13px">メディアブレインのミッション ― 「1000社1000人の志の創出を、応援で溢れる地域づくりを実現し、共感と調和を通じて、歓喜と感動に満ちた未来を共に形創る」（<a href="vision.html#brand" style="border-bottom:1px solid #666">ブランドビジョン</a>）</p>
-<div class="rv" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:36px"><a class="btn" href="contact.html">1000のうちの一人になる →</a><a class="btn line-w" href="vision.html">経営理念を見る</a></div></div></section>`, { css: '<link rel="stylesheet" href="e1000.css">', cls: ' class="e"', noCta: true });
+<div class="rv" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:36px"><a class="btn" href="contact.html">1000のうちの一人になる →</a><a class="btn line-w" href="vision.html">経営理念を見る</a></div></div></section>`, { css: '<link rel="stylesheet" href="e1000.css">', cls: ' class="e"', noCta: true, noindex: true });
+
+// ---------- ENTREPRENEURSHIP 1000 新デザイン（2026-10-29 黒田さん依頼「今のものも保存して、新しいものに」）。旧デザインは e1000-v1.html ----------
+// コンセプト: 「1000の点」。1000人のアントレプレナーを1000個の点で表し、一つずつ灯っていく。文言は旧デザインと同じ（マニフェスト原文）。黒基調。
+{
+  const E2_CH = (no, en, body, img) => `<section class="e2-ch${img ? ' e2-img' : ''}"><div class="e2-w">
+<div class="e2-side"><div class="e2-num" aria-hidden="true">${no}</div><div class="e2-en">${en}</div></div>
+<div class="e2-body">${body}</div>${img ? `<figure class="e2-fig rv"><img src="assets/${img[0]}" alt="" loading="lazy" style="object-position:${img[1] || '50% 50%'}"></figure>` : ''}</div></section>`;
+  const e2ln = (...t) => t.map((x) => `<p class="e2-line rv">${x}</p>`).join('');
+  page('e1000.html', 'ENTREPRENEURSHIP 1000', '1000社。1000人のアントレプレナー。私たちが本気でやろうとしていること。', `
+<section class="e2-hero" id="e2-hero">
+<div class="e2-dots" id="e2-dots" aria-hidden="true"></div>
+<div class="e2-hc">
+<p class="e2-kicker"><span>アントレプレナーシップ</span>ENTREPRENEURSHIP</p>
+<div class="e2-1000" aria-label="1000"><span>1</span><span>0</span><span>0</span><span>0</span></div>
+<h1>1000社。<br class="sp">1000人のアントレプレナー。</h1>
+<p class="e2-lead">私たちが本気でやろうとしていることは、<br>ただの事業拡大でも、成功者を増やすことでもない。</p></div>
+<div class="e2-count" aria-hidden="true"><b id="e2-n">0000</b><span>/ 1000</span></div>
+<div class="e2-meta" aria-hidden="true"><span>Media Brain</span><span>Yamanashi, Japan</span><span>Since 2008</span></div>
+<div class="e2-scroll" aria-hidden="true">SCROLL</div></section>
+
+<div class="e2-marq" aria-hidden="true"><div>${'<span>ONE THOUSAND ENTREPRENEURS</span><i></i><span>1000 COMPANIES</span><i></i><span>1000 CHALLENGES</span><i></i><span>RUN THE CIRCLE OF LIFE POWER</span><i></i>'.repeat(2)}</div></div>
+
+${E2_CH('01', 'Manifesto', `<h2 class="rv">それは単なる数字ではない。</h2>
+<h2 class="rv e2-red">“生き方の選択肢”を、<br>この社会に取り戻すための挑戦だ。</h2>
+${e2ln('誰かがつくったルールの中で、誰かが決めた正解に従いながら、文句を言い、諦め、流されていく人生じゃなくていい。', '「この街をこうしたい」「こんな未来を残したい」そう思った人間が、自分の意思で立ち上がり、自分の手で現実を変えていく。')}`, ['p-mind.jpg'])}
+
+${E2_CH('02', '当事者', `<h2 class="rv">誰かに期待する前に、<br>自分たちが、<em>この街の当事者</em>になる。</h2>
+${e2ln('それが、私たちの考えるまちづくりだ。私たちは、行政に不平不満を言う側には立たない。「誰かがやるだろう」ではなく、自分たちが、この街の当事者になる。')}`, ['office-2026/office-11-1600.webp', '50% 40%'])}
+
+${E2_CH('03', 'Profit', `<h2 class="rv e2-xl">利益は目的ではない。<br><em>手段である。</em></h2>
+${e2ln('私たちは、事業を通じて利益を追うことを否定しない。むしろ、価値を生み出した結果として、利益を得ることは当然だ。しかし、私たちは知っている。その利益を、どこに使うのか。誰のために使うのか。そこに、企業の存在価値が問われる。', '私たちは、自らの意思で稼ぎ、自らの意思で、この街に投資する。')}`)}
+
+${E2_CH('04', 'The Power of 1000', `<h2 class="rv">一社では小さな一歩。<br>1000社集まれば、<em>数千万円規模の意思</em>。</h2>
+${e2ln('たとえば、各社が生み出した利益の中から、毎月わずか数万円を街づくりに使う。')}
+<div class="e2-calc rv">
+<div class="e2-ctl">
+<label><span>参加する会社の数</span><b><output id="o-n">1000</output>社</b><input id="r-n" type="range" min="1" max="1000" value="1000"></label>
+<label><span>1社あたりの毎月の拠出</span><b><output id="o-m">3</output>万円</b><input id="r-m" type="range" min="1" max="10" value="3"></label>
+<small>※ イメージ試算です。実際の拠出額・方法を定めるものではありません。</small></div>
+<div class="e2-res"><span>毎月、街に回る意思</span><b id="o-r">3,000万円</b><span id="o-y">年間 3億6,000万円</span></div></div>
+<ol class="e2-chain rv">${['一社の小さな一歩', '1000社の意思', '新たな事業', '新たな雇用', '次の誰かが、この街に関わる理由'].map((t) => `<li>${t}</li>`).join('')}</ol>`)}
+
+<section class="e2-slab"><div class="e2-w1">
+<p class="e2-en rv">05 ／ Redefine Failure</p>
+<h2 class="rv">事業が終わること。会社が解散すること。<br>それは、この社会では「失敗」と呼ばれる。</h2>
+<p class="e2-big rv">しかし、私たちは<br>そうは考えない。</p>
+<div class="e2-slab-t">${e2ln('もちろん、すべてがうまくいくわけではない。むしろ、うまくいかないことの方が多いかもしれない。時代は変わる。価値観も変わる。必要とされていた事業が、ある日突然、役目を終えることもある。', '挑戦した人間の価値は、決して失われない。', '終わりは、必ず訪れる。だが、それは“終焉”ではない。')}</div>
+<blockquote class="e2-q rv"><b>私たちには、1000の仲間がいる。<br>1000の挑戦がある。</b><p>一つが終わってもいい。<em>終わらせなければいい。</em><br>別の場所で、別の形で、また価値を生み出せばいい。<br>その人の価値は、絶対に消えない。</p></blockquote></div></section>
+
+${E2_CH('06', 'Break the Structure', `<h2 class="rv e2-xl">「失敗したら終わり」という<br><em>構造を壊す。</em></h2>
+<div class="e2-pil">${['挑戦した人間が、<br>報われる社会。', '倒れても、<br>また立ち上がれる環境。', '人が、夢を<br>諦めなくていい仕組み。'].map((h, i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${h}</h3></div>`).join('')}</div>
+${e2ln('そのために、<strong>1000の会社</strong>を生み出す。これは理想論ではない。綺麗ごとでもない。私たちの出発点であり、どれだけ時代が変わっても変わることのない根拠である。')}`)}
+
+${E2_CH('07', 'Circle of Life Power', `<h2 class="rv">私たちが目指すのは、<br><em>「生きる力が循環する社会」</em>。</h2>
+${e2ln('一人の挑戦が、誰かを支え、その支えが、また次の挑戦を生む。この循環を、社会の中に実装する。')}
+<div class="e2-cyc rv" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="86"/><circle class="e2-arc" cx="100" cy="100" r="86"/></svg><span class="c1">一人の挑戦</span><span class="c2">誰かを支える</span><span class="c3">次の挑戦を生む</span><b>生きる力</b></div>`)}
+
+<section class="e2-final"><div class="e2-dots e2-dots-f" aria-hidden="true"></div><div class="e2-w1">
+<p class="e2-en rv">Final Question</p>
+<h2 class="rv">その事業は、<br>その挑戦は、<br><em>生きる力を回しているか。</em></h2>
+<p class="rv">この問いに、真正面から向き合い続ける。それが、私たちの経営である。</p>
+<p class="rv e2-mis">メディアブレインのミッション ― 「1000社1000人の志の創出を、応援で溢れる地域づくりを実現し、共感と調和を通じて、歓喜と感動に満ちた未来を共に形創る」（<a href="vision.html#brand">ブランドビジョン</a>）</p>
+<div class="rv e2-cta"><a class="btn" href="contact.html">1000のうちの一人になる →</a><a class="btn line-w" href="vision.html">経営理念を見る</a></div></div></section>
+<script>(()=>{
+  const box=document.getElementById('e2-dots'),num=document.getElementById('e2-n');if(!box)return;
+  const N=1000,frag=document.createDocumentFragment(),ds=[];
+  for(let i=0;i<N;i++){const d=document.createElement('i');frag.appendChild(d);ds.push(d)}box.appendChild(frag);
+  const f=document.querySelector('.e2-dots-f');if(f)f.innerHTML='<i></i>'.repeat(N);
+  const order=ds.map((d,i)=>i).sort(()=>Math.random()-.5);
+  const fin=()=>{ds.forEach(d=>d.classList.add('on'));num.textContent='1000';box.classList.add('done')};
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return fin();
+  let k=0;const t0=performance.now(),dur=4200;
+  const step=(t)=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,2.2),to=Math.round(e*N);
+    while(k<to){ds[order[k]].classList.add('on');k++}num.textContent=String(k).padStart(4,'0');
+    if(p<1)requestAnimationFrame(step);else box.classList.add('done')};
+  setTimeout(()=>requestAnimationFrame(step),600);
+})()</script>`, { css: '<link rel="stylesheet" href="e1000-v2.css">', cls: ' class="e e2"', noCta: true });
+}
+
+
 
 page('index.html', '山梨のOA機器・ICT総合商社（甲府市）', '山梨県甲府市のOA機器・複合機・ICT・Web制作の総合商社。2008年創立。「モノを売る会社から、コトを起こす会社へ」。ENTREPRENEURSHIP 1000 に挑戦中。', `
 <p class="sr">山梨のOA・ICT総合商社 メディアブレイン ― モノを売る会社から、コトを起こす会社へ</p><div class="slider">

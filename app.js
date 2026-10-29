@@ -392,3 +392,14 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
 })();
 // 募集要項（recruit.html#req）: #job-* へのリンクで、その職種の要項を開く
 (() => { const op = () => { const d = location.hash.startsWith('#job-') && document.querySelector(`details${location.hash}`); if (d) { d.open = true; d.scrollIntoView(); } }; addEventListener('hashchange', op); op(); })();
+// ENTRE 1000（新デザイン e2）: word-break:auto-phrase が効かないブラウザ向けに、文節の途中で改行しないよう包む
+(()=>{
+  if(!document.body.classList.contains('e2')||CSS.supports('word-break','auto-phrase')||!('Segmenter' in Intl))return;
+  const seg=new Intl.Segmenter('ja',{granularity:'word'}),tail=/^([ぁ-ん]{1,3}|[、。，．」』）！？…ー]+)$/,open=/[「『（“]$/;
+  document.querySelectorAll('.e2-hero h1,.e2-body h2,.e2-line,.e2-big,.e2-slab h2,.e2-q b,.e2-q p,.e2-pil h3,.e2-final h2,.e2-final p').forEach(el=>{
+    const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
+    ns.forEach(tn=>{if(!tn.nodeValue.trim())return;const ps=[];
+      for(const {segment} of seg.segment(tn.nodeValue)){const l=ps[ps.length-1];if(ps.length&&(tail.test(segment)||open.test(l)))ps[ps.length-1]+=segment;else ps.push(segment)}
+      const f=document.createDocumentFragment();ps.forEach(p=>{const s=document.createElement('span');s.className='nw';s.textContent=p;f.appendChild(s)});tn.replaceWith(f)});
+  });
+})();
