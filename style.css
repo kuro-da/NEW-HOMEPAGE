@@ -2503,3 +2503,22 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
   nav .sub.mega a{padding:10px 0;font-size:14px;line-height:1.6;border-bottom:1px solid var(--line)}
   nav .sub.mega a:hover{background:none;padding-left:6px;transition:padding .2s}
 }
+/* 新卒採用（recruit-shinsotsu.html） */
+.ns-mani{background:#0a0a0b;color:#fff;padding:clamp(100px,13vw,190px) 0}
+.ns-en{font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.3em;color:#ff4a42;margin:0 0 28px}
+.ns-big{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(24px,3.6vw,50px);line-height:1.75;margin:0 0 44px;letter-spacing:.03em;word-break:auto-phrase}
+.ns-big em{font-style:normal;color:#ff4a42}
+.ns-p{max-width:760px;font-size:16px;line-height:2.4;color:#cfcfd6;margin:0 0 28px}
+.ns-ln{color:#fff;font-weight:700;border-bottom:1px solid #ff4a42;padding-bottom:4px}
+.ns-why{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.ns-why .cr-wc{padding:34px 30px}.ns-why .cr-wc h3{line-height:1.6;margin:12px 0 14px}.ns-why .cr-wc p{line-height:2.1}
+.ns-jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ns-job{display:flex;flex-direction:column;gap:10px;padding:34px 28px 28px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);transition:transform .25s,box-shadow .25s}
+.ns-job:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(0,0,0,.08)}
+.ns-job small{font-family:var(--en);font-size:11px;letter-spacing:.16em;font-weight:700;color:var(--red)}
+.ns-job b{font-size:clamp(20px,2vw,24px);font-weight:900;line-height:1.5}
+.ns-sub{font-size:12.5px;color:var(--mute);font-weight:700}
+.ns-job p{margin:6px 0 0;font-size:14px;line-height:2;color:var(--mute);flex:1}
+.ns-sal{margin-top:10px;padding-top:16px;border-top:1px solid var(--line);font-size:17px;font-weight:900;color:var(--ink)}
+.ns-job i{font-style:normal;font-size:12.5px;font-weight:700;color:var(--red)}
+@media (max-width:900px){.ns-jobs,.ns-why{grid-template-columns:1fr}}

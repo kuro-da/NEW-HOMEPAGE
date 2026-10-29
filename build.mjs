@@ -64,7 +64,7 @@ const ORG = JSON.stringify({
 });
 const WEBSITE = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: '株式会社メディアブレイン', alternateName: 'mediaBRAIN', url: SITE, inLanguage: 'ja' });
 const decEnt = (t) => t.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
-const PARENT = [[/^recruit-career-/, ['採用情報', 'recruit.html']], [/^works\//, ['導入実績', 'works.html']], [/^blog\//, ['ブログ', 'blog.html']], [/^news\//, ['お知らせ', 'news.html']], [/^business-/, ['事業案内', 'business.html']], [/^solutions\//, ['課題から探す', 'solutions.html']], [/^jindo\//,['人道', 'jindo.html']]];
+const PARENT = [[/^recruit-/, ['採用情報', 'recruit.html']], [/^works\//, ['導入実績', 'works.html']], [/^blog\//, ['ブログ', 'blog.html']], [/^news\//, ['お知らせ', 'news.html']], [/^business-/, ['事業案内', 'business.html']], [/^solutions\//, ['課題から探す', 'solutions.html']], [/^jindo\//,['人道', 'jindo.html']]];
 const crumbLd = (file, title) => {
   if (file === 'index.html' || file.startsWith('products/')) return '';
   const name = decEnt(title.split(' | 株式会社メディアブレイン')[0].split('｜')[0]);
@@ -106,7 +106,7 @@ const HS = `<form class="hs" role="search" action="search.html" method="get" aut
 const subHtml = (sub) => { if (!sub.some(([h]) => h === '#h')) return `<div class="sub">${sub.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>`; const cols = []; sub.forEach(([sh, st]) => { if (sh === '#h') cols.push([st, []]); else cols[cols.length - 1][1].push([sh, st]); }); return `<div class="sub mega">${cols.map(([h, xs]) => `<div class="sub-col"><b class="sub-h">${h}</b>${xs.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>`).join('')}</div>`; };
 const header = (cur) => `<header><div class="wrap bar">
 <a href="index.html" class="logo" aria-label="株式会社メディアブレイン"><img src="${A('logo.png')}" alt="mediaBRAIN Grit For The Customer"></a>
-<nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'works.html' && cur.startsWith('works/')) || (h === 'service.html' && /^(office-design|products[\/.]|solutions|inner-branding|branding|consulting|ai-dev|ai-teleapo|industry|selfcheck)/.test(cur)) || (h === 'jindo.html' && cur.startsWith('jindo/')) || (h === 'recruit.html' && cur.startsWith('recruit-career-')) ? ' class="on"' : ''}>${t}</a>${sub.length ? subHtml(sub) : ''}</li>`).join('')}</ul>${HS}</nav>
+<nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'works.html' && cur.startsWith('works/')) || (h === 'service.html' && /^(office-design|products[\/.]|solutions|inner-branding|branding|consulting|ai-dev|ai-teleapo|industry|selfcheck)/.test(cur)) || (h === 'jindo.html' && cur.startsWith('jindo/')) || (h === 'recruit.html' && cur.startsWith('recruit-')) ? ' class="on"' : ''}>${t}</a>${sub.length ? subHtml(sub) : ''}</li>`).join('')}</ul>${HS}</nav>
 <div class="hr"><a class="tel h" href="tel:${TEL}">${TEL}</a><a class="btn s" href="contact.html">お問い合わせ</a><button class="menu" id="menu" aria-label="メニュー" aria-controls="nav" aria-expanded="false">MENU</button></div></div></header><main>`;
 
 const cta = `<section class="cta-band"><div class="wrap">
@@ -932,20 +932,21 @@ page('news.html', 'お知らせ', 'お知らせ・プレスリリース・メデ
 
 // 募集中の職種（採用情報とトップで共用）
 const JOBS = [
-  ['dealer', '内勤営業（ディーラー営業）', '全国のオフィス機器の販売店へ、消耗品やSHARP製品、IT商材を提案する内勤の法人営業です。', ['正社員', '未経験歓迎'], 'office-2026/office-2-800.webp'],
-  ['consulting', 'オフィスコンサルティング（外勤営業）', '企業・団体・医療機関・官公庁のお客様へ、OA機器やIT・Webのサービスを組み合わせて提案する外勤の法人営業です。', ['正社員', '未経験歓迎'], 'office-2026/office-3-800.webp'],
+  ['dealer', 'ビジネスパートナー（内勤営業）', '全国のオフィス機器の販売店へ、消耗品やSHARP製品、IT商材を提案する内勤の法人営業です。', ['正社員', '未経験歓迎'], 'office-2026/office-2-800.webp'],
+  ['consulting', 'コンサルティング型提案営業（外勤営業）', '企業・団体・医療機関・官公庁のお客様へ、OA機器やIT・Webのサービスを組み合わせて提案する外勤の法人営業です。', ['正社員', '未経験歓迎'], 'office-2026/office-3-800.webp'],
   ['ai', 'AI開発エンジニア', '企業向けに、AI・生成AIを活用した業務システムやツールの設計・開発を担当します。社長もAIの素人から始めました。', ['正社員', '未経験者大歓迎'], 'office-2026/office-1-800.webp'],
   ['support', 'セールスサポート', '受注・発注、見積書の作成、営業アシスタントで営業チームを支える仕事です。', ['募集中'], 'office-2026/office-9-800.webp'],
 ];
 // 募集要項（新卒・正社員）。データは data/jobs.mjs
-const jobReqSec = `<section id="req"><div class="wrap">${sh('Requirements', '募集要項')}
-<p class="lead rv" style="margin:-12px 0 28px">新卒・正社員の募集要項です。職種を選ぶと、くわしい内容が開きます。</p>
-<div class="jb-tabs rv">${NEW_JOBS.map((j, i) => `<a href="#job-${j.k}"><small>JOB ${String(i + 1).padStart(2, '0')}</small>${j.name}${j.sub ? `<span>${j.sub}</span>` : ''}</a>`).join('')}</div>
+const jobAccs = () => `<div class="jb-tabs rv">${NEW_JOBS.map((j, i) => `<a href="#job-${j.k}"><small>JOB ${String(i + 1).padStart(2, '0')}</small>${j.name}${j.sub ? `<span>${j.sub}</span>` : ''}</a>`).join('')}</div>
 ${NEW_JOBS.map((j, i) => `<details class="jb-acc rv" id="job-${j.k}"${i ? '' : ' open'}><summary><small>${j.en}</small><b>${j.title}</b><span class="jb-tg">${j.tag}</span><span class="jb-sal">${j.salary}</span></summary>
 ${j.k === 'ai' ? `<a class="ais-bn" href="recruit-ai-story.html" target="_blank" rel="noopener"><small>STORY</small><b>社長も、AIの素人だった。</b><span>未経験者大歓迎の理由を読む ↗</span></a>` : ''}
 <dl class="cr-tbl">${j.rows.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>
 <div class="gp-cta" style="margin-top:24px"><a class="btn" href="${RECRUIT_BASE}job_offer.html?job=${RECRUIT_PAGES[j.k].replace(/^job-|.html$/g, '')}#entry">この職種にエントリー →</a></div></details>`).join('')}
-<dl class="jb-notes rv">${JOB_NOTES.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>
+<dl class="jb-notes rv">${JOB_NOTES.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>`;
+const jobReqSec = `<section id="req"><div class="wrap">${sh('Requirements', '募集要項')}
+<p class="lead rv" style="margin:-12px 0 28px">新卒採用（正社員）の募集要項です。職種を選ぶと、くわしい内容が開きます。<a href="recruit-shinsotsu.html" style="color:var(--red);font-weight:700;margin-left:.5em">新卒採用ページへ →</a></p>
+${jobAccs()}
 <p class="note rv" style="margin-top:14px;font-size:12.5px;color:var(--mute)">セールスサポートの募集要項は、<a href="${RU('support')}" style="color:var(--red)">採用サイト</a>でご覧いただけます。</p></div></section>`;
 // キャリア採用（中途）。2026-10-14 黒田さん依頼。文言は経営理念・心得・ブランドビジョン（vision.html）、ENTRE 1000（e1000.html）、人道（data/jindo.mjs）、書籍（book.html）の既存の言葉から引用。
 // 募集要項は採用サイト sites/recruit/job-*.html の既存項目だけ。給与・雇用形態・待遇は「応相談」（黒田さん指示）。選考の流れは採用サイトの既存の段階名だけ（回数・期間は書かない）。
@@ -1033,7 +1034,7 @@ ${crFlowSec}
 ${crCta(5, '資料を見ながら確認する社員', '58% 40%', 'その経験を、<br>一緒に、次の挑戦へ。')}`;
 
 page('recruit.html','採用情報｜山梨・甲府で働く', 'メディアブレインの採用情報。「ズバ抜けて働きがいのある職場」で、1000社1000人の志の創出に一緒に挑戦しませんか。キャリア採用（中途）も募集しています。', phero('Recruit', '採用情報', 'ズバ抜けて働きがいのある職場で、一緒に挑戦しませんか。') + `
-<section style="padding-block:40px 0"><div class="wrap"><div class="qchips cr-nav rv"><a href="#why"><b>01</b>働く魅力</a><a href="#workplace"><b>02</b>職場の雰囲気</a><a href="#jobs"><b>03</b>募集中の職種</a><a href="#req"><b>04</b>募集要項</a><a class="on" href="#career"><b>05</b>キャリア採用（中途）</a><a href="#cr-pos"><b>06</b>ポジション</a><a href="#cr-req"><b>07</b>キャリア採用の募集要項</a></div></div></section>
+<section style="padding-block:40px 0"><div class="wrap"><div class="qchips cr-nav rv"><a href="#why"><b>01</b>働く魅力</a><a href="#workplace"><b>02</b>職場の雰囲気</a><a href="recruit-shinsotsu.html"><b>03</b>新卒採用</a><a href="#jobs"><b>04</b>募集中の職種</a><a href="#req"><b>05</b>募集要項</a><a class="on" href="#career"><b>06</b>キャリア採用（中途）</a><a href="#cr-pos"><b>07</b>ポジション</a><a href="#cr-req"><b>08</b>キャリア採用の募集要項</a></div></div></section>
 <section id="why"><div class="wrap">${sh('Why MB', 'メディアブレインで働く魅力')}
 <div class="grid4">${[
   ['休みを取りやすい', '完全週休2日制（土・日）と祝日に加え、5連休制度・バースデー休暇があります。週休3日制（試験導入）もあります。週休3日制と5連休制度は、入社から1年経過後に使えます。'],
@@ -1047,6 +1048,7 @@ ${ofStrip([[4, 'デスクで話す社員', '50% 40%'], [10, 'ミーティング�
 <div class="grid4">${JOBS.map(([k, h, p, chips, img]) => `<a href="${NEW_JOBS.some((j) => j.k === k) ? `#job-${k}` : RU(k)}" class="card rv"><div class="im"><img src="${A(img)}" alt="${h}" loading="lazy"></div><h3>${h}</h3><p>${p}</p><div class="chips">${chips.map((c) => `<span>${c}</span>`).join('')}</div></a>`).join('')}</div>
 <div class="gp-cta" style="margin-top:40px"><a class="btn" href="${RU('entry')}">気軽にエントリー →</a><a class="btn line" href="${RU('list')}">採用サイトで詳しく見る</a></div>
 <p class="note" style="margin-top:14px;font-size:12.5px;color:var(--mute)">応募は採用サイトのエントリーフォームで受け付けています。職種が決まっていない方は「まずは話を聞いてみたい」を選んでください。</p>
+<a class="cr-jump rv" href="recruit-shinsotsu.html"><small>NEW GRADUATES</small><b>新卒採用　アントレプレナーを、目指さないか。</b><span>新卒採用ページへ →</span></a>
 <a class="cr-jump rv" href="#career"><small>CAREER</small><b>経験を生かしたい方へ　キャリア採用（中途）</b><span>給与・待遇は応相談 →</span></a></div></section>
 ${jobReqSec}
 ${careerSec}
@@ -1107,6 +1109,49 @@ ${ch(3, 'Discovery', '「これは、<br><span class="nw">誰にでもできる�
 <h2 class="cr-h rv">AIの素人から、<br><span class="nw">一緒に始めよう。</span></h2>
 <p class="cr-lead rv">応募前の質問や、話を聞いてみたいだけでも歓迎です。</p>
 <div class="cr-hb rv"><a class="btn white" href="${AI_ENTRY}">AI開発エンジニアに応募する →</a><a class="btn line-w" href="contact.html?kind=other">採用について問い合わせる</a></div>
+<p class="cr-tel rv">お電話でのご相談　<a href="tel:${TEL}">${TEL}</a></p></div></section>`);
+}
+
+// ---------- 新卒採用（recruit-shinsotsu.html） ----------
+// 2026-10-29 黒田さん依頼: 「アントレ目指さないか？」と熱く。募集はコンサルティング型提案営業・AI開発・ビジネスパートナー、給与は年俸制（data/jobs.mjs）。
+// 文言の根拠: ENTRE 1000（e1000.html のマニフェスト原文）、経営理念・スピリット（vision.html）、人道（data/jindo.mjs）、募集要項（data/jobs.mjs）。実績・人数などの数字は書かない。
+{
+  const top = phero('New Graduates', '新卒採用', '').replace('<a href="index.html">HOME</a> / ', '<a href="index.html">HOME</a> / <a href="recruit.html">採用情報</a> / ');
+  page('recruit-shinsotsu.html', '新卒採用｜アントレプレナーを、目指さないか。', 'メディアブレインの新卒採用。「1000社。1000人のアントレプレナー。」を本気で目指す会社で、その一人を目指しませんか。募集はコンサルティング型提案営業・AI開発エンジニア・ビジネスパートナー。山梨県甲府市。', top + `
+<section class="cr-hero ns-hero"><div class="cr-bg">${ofi(11, 'メディアブレインの社員', '50% 40%', '100vw', false)}</div><div class="wrap cr-hc">
+<p class="cr-en rv">NEW GRADUATES ／ ENTREPRENEURSHIP 1000</p>
+<h2 class="cr-h rv"><small>新卒採用</small>アントレプレナーを、<br><em>目指さないか。</em></h2>
+<p class="cr-lead rv">メディアブレインは「1000社。1000人のアントレプレナー。」を、本気で目指している会社です。<br>社会に出る最初の一歩を、その1000人の一人になるための一歩にしませんか。</p>
+<div class="cr-hb rv"><a class="btn white" href="${RU('entry')}">新卒採用にエントリー →</a><a class="btn line-w" href="#ns-jobs">募集職種を見る</a></div></div></section>
+
+<section class="ns-mani"><div class="wrap">
+<p class="ns-en rv">MANIFESTO</p>
+<p class="ns-big rv">誰かがつくったルールの中で、<br>誰かが決めた正解に従いながら、<br>文句を言い、諦め、流されていく<br><em>人生じゃなくていい。</em></p>
+<p class="ns-p rv">「この街をこうしたい」「こんな未来を残したい」そう思った人間が、自分の意思で立ち上がり、自分の手で現実を変えていく。メディアブレインが掲げる ENTREPRENEURSHIP 1000 は、“生き方の選択肢”を、この社会に取り戻すための挑戦です。</p>
+<p class="rv"><a class="ns-ln" href="e1000.html">ENTREPRENEURSHIP 1000 のマニフェストを読む →</a></p></div></section>
+
+<section class="soft"><div class="wrap">${sh('Why Here', 'なぜ、ここで目指すのか')}
+<div class="ns-why">${[
+  ['1000人の一人を、本気で増やす会社だから', '経営理念は、社員一人一人が志をもち、その志事に情熱を燃やし、人生を輝かせること。ミッションは「1000社1000人の志の創出」です。', '経営理念・ブランドビジョン', 'vision.html'],
+  ['挑戦が、歓迎される会社だから', '「失敗ウェルカム！チャレンジした素直な証。」挑戦した人間の価値は、決して失われない。そう考える会社です。', 'スピリット', 'vision.html#spirit'],
+  ['社長も、ゼロから挑み続けているから', '代表・黒田は、AIの素人から、いまはAIと一緒にホームページや業務アプリをつくっています。動いたからこそ、見える景色があります。', 'AI開発エンジニアのストーリー', 'recruit-ai-story.html'],
+  ['この街の、当事者になれるから', '誰かに期待する前に、自分たちが、この街の当事者になる。山梨・甲府の企業や地域と向き合う仕事です。', 'ENTREPRENEURSHIP 1000', 'e1000.html'],
+].map(([h, p, s, l], i) => `<div class="cr-wc rv"><i>${String(i + 1).padStart(2, '0')}</i><h3>${h}</h3><p>${p}</p><a href="${l}">${s} →</a></div>`).join('')}</div></div></section>
+
+<section id="ns-jobs"><div class="wrap">${sh('Open Positions', '新卒の募集職種')}
+<p class="lead rv" style="margin:-12px 0 32px">入り口は3つ。どこから入っても、目指す場所は同じです。</p>
+<div class="ns-jobs">${NEW_JOBS.map((j, i) => `<a class="ns-job rv" href="#job-${j.k}"><small>JOB ${String(i + 1).padStart(2, '0')} ／ ${j.en}</small><b>${j.name}</b><span class="ns-sub">${j.sub || j.tag}</span><p>${j.lead}</p><span class="ns-sal">${j.salary}</span><i>募集要項を見る ↓</i></a>`).join('')}</div></div></section>
+
+<section class="soft" id="req"><div class="wrap">${sh('Requirements', '募集要項')}
+${jobAccs()}</div></section>
+
+${crFlowSec}
+
+<section class="cr-cta"><div class="cr-bg">${ofi(5, '資料を見ながら確認する社員', '58% 40%', '100vw')}</div><div class="wrap cr-hc">
+<p class="cr-en rv">JOIN US</p>
+<h2 class="cr-h rv">1000人のアントレプレナー。<br><span class="nw">その一人へ。</span></h2>
+<p class="cr-lead rv">応募前の質問や、話を聞いてみたいだけでも歓迎です。</p>
+<div class="cr-hb rv"><a class="btn white" href="${RU('entry')}">新卒採用にエントリー →</a><a class="btn line-w" href="contact.html?kind=other">採用について問い合わせる</a></div>
 <p class="cr-tel rv">お電話でのご相談　<a href="tel:${TEL}">${TEL}</a></p></div></section>`);
 }
 
@@ -1242,9 +1287,9 @@ page('thanks.html', '送信ありがとうございました', 'フォームの�
 <p style="margin-top:20px"><a class="tel" href="tel:${TEL}">${TEL}</a></p>
 <p style="margin-top:32px"><a class="btn" href="index.html">トップページへ戻る</a></p></div></section>`, { noCta: true, noindex: true });
 
-// ---------- ENTREPRENEURSHIP 1000 旧デザイン（e1000-v1.html として保存。2026-10-29） (manifesto; text from 「私たちが本気でやろうとしていることは」) ----------
+// ---------- ENTREPRENEURSHIP 1000（2026-10-29 黒田さん「前のほうがいい」で本番デザインに戻した。新デザイン案は e1000-v2.html） (manifesto; text from 「私たちが本気でやろうとしていることは」) ----------
 const ln = (...t) => t.map((x) => `<span class="rv">${x}</span>`).join('');
-page('e1000-v1.html', 'ENTREPRENEURSHIP 1000（旧デザイン）', '1000社。1000人のアントレプレナー。私たちが本気でやろうとしていること。', `
+page('e1000.html', 'ENTREPRENEURSHIP 1000', '1000社。1000人のアントレプレナー。私たちが本気でやろうとしていること。', `
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
 <filter id="aged" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
 <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="7" result="warp"/>
@@ -1331,16 +1376,16 @@ ${ln('「この街をこうしたい」「こんな未来を残したい」そ�
 <h2 class="rv xl">その事業は、<br>その挑戦は、<br><em>生きる力を回しているか。</em></h2>
 <p class="rv">この問いに、真正面から向き合い続ける。それが、私たちの経営である。</p>
 <p class="rv" style="margin-top:20px;color:#9d9da6;font-size:13px">メディアブレインのミッション ― 「1000社1000人の志の創出を、応援で溢れる地域づくりを実現し、共感と調和を通じて、歓喜と感動に満ちた未来を共に形創る」（<a href="vision.html#brand" style="border-bottom:1px solid #666">ブランドビジョン</a>）</p>
-<div class="rv" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:36px"><a class="btn" href="contact.html">1000のうちの一人になる →</a><a class="btn line-w" href="vision.html">経営理念を見る</a></div></div></section>`, { css: '<link rel="stylesheet" href="e1000.css">', cls: ' class="e"', noCta: true, noindex: true });
+<div class="rv" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:36px"><a class="btn" href="contact.html">1000のうちの一人になる →</a><a class="btn line-w" href="vision.html">経営理念を見る</a></div></div></section>`, { css: '<link rel="stylesheet" href="e1000.css">', cls: ' class="e"', noCta: true });
 
-// ---------- ENTREPRENEURSHIP 1000 新デザイン（2026-10-29 黒田さん依頼「今のものも保存して、新しいものに」）。旧デザインは e1000-v1.html ----------
+// ---------- ENTREPRENEURSHIP 1000 新デザイン（2026-10-29 黒田さん依頼「今のものも保存して、新しいものに」）。案として e1000-v2.html に保存（noindex） ----------
 // コンセプト: 「1000の点」。1000人のアントレプレナーを1000個の点で表し、一つずつ灯っていく。文言は旧デザインと同じ（マニフェスト原文）。黒基調。
 {
   const E2_CH = (no, en, body, img) => `<section class="e2-ch${img ? ' e2-img' : ''}"><div class="e2-w">
 <div class="e2-side"><div class="e2-num" aria-hidden="true">${no}</div><div class="e2-en">${en}</div></div>
 <div class="e2-body">${body}</div>${img ? `<figure class="e2-fig rv"><img src="assets/${img[0]}" alt="" loading="lazy" style="object-position:${img[1] || '50% 50%'}"></figure>` : ''}</div></section>`;
   const e2ln = (...t) => t.map((x) => `<p class="e2-line rv">${x}</p>`).join('');
-  page('e1000.html', 'ENTREPRENEURSHIP 1000', '1000社。1000人のアントレプレナー。私たちが本気でやろうとしていること。', `
+  page('e1000-v2.html', 'ENTREPRENEURSHIP 1000（新デザイン案）', '1000社。1000人のアントレプレナー。私たちが本気でやろうとしていること。', `
 <section class="e2-hero" id="e2-hero">
 <div class="e2-dots" id="e2-dots" aria-hidden="true"></div>
 <div class="e2-hc">
@@ -1408,7 +1453,7 @@ ${e2ln('一人の挑戦が、誰かを支え、その支えが、また次の挑
     while(k<to){ds[order[k]].classList.add('on');k++}num.textContent=String(k).padStart(4,'0');
     if(p<1)requestAnimationFrame(step);else box.classList.add('done')};
   setTimeout(()=>requestAnimationFrame(step),600);
-})()</script>`, { css: '<link rel="stylesheet" href="e1000-v2.css">', cls: ' class="e e2"', noCta: true });
+})()</script>`, { css: '<link rel="stylesheet" href="e1000-v2.css">', cls: ' class="e e2"', noCta: true, noindex: true });
 }
 
 
