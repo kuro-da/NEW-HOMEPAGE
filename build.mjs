@@ -823,7 +823,7 @@ ${dealerSec()}
 <ol class="flow">${['お見積りのご依頼', '在庫の確認', '商品の確保', '発送日の確定', '納品日のご連絡・納品'].map((t, i) => `<li><b>${String(i + 1).padStart(2, '0')}</b>${t}</li>`).join('')}</ol>
 <div class="gp-cta" style="margin-top:28px"><a class="btn" href="contact.html?kind=partner&amp;topic=office">お取引・お見積りを相談する →</a></div></div></div></section>
 <section class="soft"><div class="wrap">${sh('Contact', 'ビジネスパートナーグループ 法人営業窓口')}
-<dl class="co rv"><dt>山梨本社</dt><dd>〒400-0046 山梨県甲府市下石田2-14-8</dd><dt>TEL / FAX</dt><dd>TEL <a href="tel:${TEL}">${TEL}</a>／FAX 055-268-2961</dd><dt>物流センター</dt><dd>山梨県南アルプス市</dd><dt>受付時間</dt><dd>月～金 9:30～18:00（土日祝日・年末年始・夏期休暇を除く）</dd></dl></div></section>
+<dl class="co rv"><dt>山梨本社</dt><dd>〒400-0046 山梨県甲府市下石田2-14-8</dd><dt>TEL / FAX</dt><dd>TEL <a href="tel:${TEL}">${TEL}</a>／FAX 055-268-2961</dd><dt>物流センター</dt><dd>山梨県南アルプス市桃園1717-1</dd><dt>受付時間</dt><dd>月～金 9:30～18:00（土日祝日・年末年始・夏期休暇を除く）</dd></dl></div></section>
 ${(() => { const nw = newsList.filter((p) => /休業|休暇|遅延/.test(p.title)).slice(0, 4); return nw.length ? `<section><div class="wrap">${sh('Notice', '休業・納期のお知らせ', 'news.html')}<div class="ncards">${nw.map(ncard).join('')}</div></div></section>` : ''; })()}
 <section class="soft"><div class="wrap">${sh('Group', 'グループ会社', 'group.html')}<div class="grp-g">${GROUP_COS.map(grpCard).join('')}
 </div></div></section>`);
@@ -919,11 +919,11 @@ page('company.html', '会社概要', '山梨県甲府市下石田に本社を置
 <dt>代表者</dt><dd>代表取締役　黒田 啓彰</dd>
 <dt>創立</dt><dd>2008年5月12日（2026年5月で創立18周年、第19期）</dd>
 <dt>事業内容</dt><dd>オフィスソリューション・オフィスコンサルティング・AI開発・ICTソリューション・デジタルサービス・飲食事業</dd>
-<dt>物流センター</dt><dd>山梨県南アルプス市</dd>
+<dt>物流センター</dt><dd>山梨県南アルプス市桃園1717-1</dd>
 <dt>認定</dt><dd>2025 健康優良法人</dd>
 <dt>グループ会社</dt><dd>${GROUP_COS.filter((c) => c.id !== 'mediabrain').map((c) => c.name).join('、')}（<a href="group.html">MBグループ</a>）</dd></dl>
 <div class="grid3" style="margin-top:56px"><div class="im rv"><img src="${A('office1f.jpg')}" alt="本社1F" loading="lazy" style="aspect-ratio:3/4;object-fit:cover;width:100%"></div><div class="im rv" style="grid-column:span 2"><img src="${A('team-1200.jpg')}" alt="" loading="lazy" style="aspect-ratio:16/10;object-fit:cover;width:100%"></div></div></div></section>
-<section class="soft" id="access"><div class="wrap">${sh('Access', 'アクセス')}<div class="acc rv"><div><h3>本社</h3><p>〒400-0046<br>山梨県甲府市下石田2-14-8</p><p>TEL <a href="tel:${TEL}">${TEL}</a>（FAX 055-268-2961）<br>受付時間 月〜金 9:30〜18:00</p><a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E7%94%B2%E5%BA%9C%E5%B8%82%E4%B8%8B%E7%9F%B3%E7%94%B02-14-8" target="_blank" rel="noopener">Googleマップで見る ↗</a></div><div><h3>物流センター</h3><p>山梨県南アルプス市</p></div></div></div></section>
+<section class="soft" id="access"><div class="wrap">${sh('Access', 'アクセス')}<div class="acc rv"><div><h3>本社</h3><p>〒400-0046<br>山梨県甲府市下石田2-14-8</p><p>TEL <a href="tel:${TEL}">${TEL}</a>（FAX 055-268-2961）<br>受付時間 月〜金 9:30〜18:00</p><a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E7%94%B2%E5%BA%9C%E5%B8%82%E4%B8%8B%E7%9F%B3%E7%94%B02-14-8" target="_blank" rel="noopener">Googleマップで見る ↗</a></div><div><h3>物流センター</h3><p>山梨県南アルプス市桃園1717-1</p><a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E5%8D%97%E3%82%A2%E3%83%AB%E3%83%97%E3%82%B9%E5%B8%82%E6%A1%83%E5%9C%921717-1" target="_blank" rel="noopener">Googleマップで見る ↗</a></div></div></div></section>
 <section><div class="wrap">${sh('Explore', 'メディアブレインを知る')}<div class="ix3 rv" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))"><a href="vision.html"><small>VISION</small><b>経営理念・ビジョン</b><span>しあわせの好循環スパイラル</span></a><a href="service.html"><small>SERVICE</small><b>サービス</b><span>課題・商品・業種から探す</span></a><a href="service.html"><small>SERVICE</small><b>サービス</b><span>課題・商品・業種から探す</span></a><a href="works.html"><small>CASE STUDY</small><b>導入実績</b><span>山梨の企業・店舗の事例</span></a><a href="group.html"><small>GROUP</small><b>MBグループ</b><span>グループ会社のご紹介</span></a><a href="recruit.html"><small>RECRUIT</small><b>採用情報</b><span>一緒に挑戦する仲間を募集中</span></a></div></div></section>`);
 
 page('news.html', 'お知らせ', 'お知らせ・プレスリリース・メディア掲載。', heroImg('office-2026/office-3-1600.webp', 'News', 'お知らせ', '') + `
