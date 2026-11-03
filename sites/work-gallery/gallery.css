@@ -244,3 +244,7 @@ html.wg-pre .zk-art,html.wg-pre .zk-scroll{visibility:hidden}
 }
 .wg-sp{display:none}.zk-pill{white-space:nowrap}
 @media (max-width:760px){.wg-sp{display:inline}.wg-title h1{font-size:19vw;line-height:.95}.zk-logo span{display:none}}
+/* 写真の列は JS（Web Animations）で流す */
+.zk-col .zk-track{animation:none!important}
+/* スクロールを止めている間も、スクロールバーの幅を空けておく（解除したときに写真の列がずれない） */
+html{scrollbar-gutter:stable}

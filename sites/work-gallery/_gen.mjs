@@ -175,7 +175,12 @@ const html = `<!doctype html>
 (()=>{
   const de=document.documentElement,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const tracks=[...document.querySelectorAll('.zk-track')];
-  const sp=()=>tracks.forEach(t=>{t.style.animationDuration=(t.scrollHeight/2/28).toFixed(1)+'s'});addEventListener('load',sp);addEventListener('resize',sp);sp();
+  // 写真の列: 毎秒28pxで流し続ける（Web Animations）。速さ・大きさが変わっても今の位置から続ける。継ぎ目は列の間隔の半分で合わせる
+  const kf=t=>{const g=parseFloat(getComputedStyle(t).rowGap)||0,end=\`translateY(calc(-50% - \${g/2}px))\`;return t.parentElement.classList.contains('c1')?[{transform:'translateY(0)'},{transform:end}]:[{transform:end},{transform:'translateY(0)'}]};
+  const dur=t=>Math.max(1,(t.scrollHeight/2)/28*1000);
+  const loops=reduce?[]:tracks.map(t=>{const d=dur(t);const a=t.animate(kf(t),{duration:d,iterations:Infinity,easing:'linear'});a.currentTime=Math.random()*d;return a});
+  let rt;const refit=()=>loops.forEach((a,i)=>{const t=tracks[i],od=a.effect.getTiming().duration,nd=dur(t);a.effect.setKeyframes(kf(t));if(Math.abs(nd-od)<1)return;const pr=((a.currentTime||0)%od)/od;a.effect.updateTiming({duration:nd});a.currentTime=pr*nd});
+  addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(refit,150)});addEventListener('load',refit);
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv,.zk-card').forEach(el=>io.observe(el));
   const tabs=document.querySelector('.zk-tabs');tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.zk-card').forEach(c=>{c.hidden=b.dataset.a!=='all'&&c.dataset.a!==b.dataset.a})});
   const nio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;nio.unobserve(e.target);const el=e.target,to=+el.dataset.n;if(reduce||!to)return;const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.5});document.querySelectorAll('.zk-n').forEach(n=>nio.observe(n));
@@ -189,17 +194,19 @@ const html = `<!doctype html>
   const chrome=[document.querySelector('.zk-hd'),...document.querySelectorAll('.zk-tick')];
   de.style.overflow='hidden';scrollTo(0,0);
   const run=async()=>{
+    // 写真の読み込みを待ってから始める（最大1秒。途中で画像が出てくるのを防ぐ）
+    await Promise.race([Promise.all(ips.map(p=>{const im=p.querySelector('img');return im.decode?im.decode().catch(()=>{}):0})),wait(1000)]);
     title.animate([{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],{duration:800,easing:E.out4,fill:'both'});
     await wait(160);
     ips.forEach((p,i)=>{const [x,y]=OFF[i%OFF.length];p.animate([{opacity:0,transform:\`translate(-50%,-50%) translate(\${x*sm}vw,\${y*sm}vh) scale(.6)\`},{opacity:1,transform:\`translate(-50%,-50%) translate(\${x*sm}vw,\${y*sm}vh) scale(1)\`}],{duration:800,delay:i*120,easing:E.out5,fill:'both'})});
     await wait(ips.length*120+800);
-    ips.forEach((p,i)=>{const [x,y]=OFF[i%OFF.length];p.animate([{opacity:1,transform:\`translate(-50%,-50%) translate(\${x*sm}vw,\${y*sm}vh) scale(1)\`},{opacity:0,transform:\`translate(-50%,-50%) translate(\${x*sm}vw,\${y*sm}vh) scale(.8)\`}],{duration:1000,easing:E.io2,fill:'both'})});
-    await wait(200);
+    // 写真が消えるのと、列が現れるのを重ねる（黒い間をつくらない）。透明度は一定の速さ、大きさはなめらかに
+    ips.forEach((p,i)=>{const [x,y]=OFF[i%OFF.length],tf=\`translate(-50%,-50%) translate(\${x*sm}vw,\${y*sm}vh)\`;p.animate([{transform:tf+' scale(1)'},{transform:tf+' scale(.8)'}],{duration:1400,easing:E.io2,fill:'both'});p.animate([{opacity:1},{opacity:1,offset:.35},{opacity:0}],{duration:1400,easing:'linear',fill:'both'})});
     de.classList.add('wg-reveal');
-    cols.forEach((c,i)=>c.animate([{opacity:0,transform:\`scale(\${i===1?.5:2})\`},{opacity:1,transform:'none'}],{duration:2500,easing:E.io2,fill:'both'}));
-    // 速く流れてから、いつもの速さに落ち着く
-    const anims=tracks.flatMap(t=>t.getAnimations());const t0=performance.now();
-    const pulse=t=>{const p=Math.min(1,(t-t0)/2500);const r=1+11*Math.pow(1-p,4);anims.forEach(a=>a.playbackRate=r);if(p<1)requestAnimationFrame(pulse)};requestAnimationFrame(pulse);
+    cols.forEach((c,i)=>{c.animate([{transform:\`scale(\${i===1?.5:2})\`},{transform:'none'}],{duration:2500,easing:E.io2,fill:'both'});c.animate([{opacity:0},{opacity:1}],{duration:2500,easing:'linear',fill:'both'})});
+    // 速く流れてから、いつもの速さに落ち着く（速さは列の動きに直接かけるので、位置は跳ばない）
+    const anims=loops;const t0=performance.now();
+    const pulse=t=>{const p=Math.min(1,(t-t0)/2500);const k=.3,b=p<k?(1-Math.cos(Math.PI*p/k))/2:Math.pow(1-(p-k)/(1-k),4),r=1+11*b;anims.forEach(a=>a.updatePlaybackRate?a.updatePlaybackRate(r):(a.playbackRate=r));if(p<1)requestAnimationFrame(pulse)};requestAnimationFrame(pulse);
     await wait(1500);
     chrome.forEach((el,i)=>el.animate([{opacity:0,transform:i===0?'translateY(-15px)':(i===1?'translateX(-30px)':'translateX(30px)')},{opacity:1,transform:'none'}],{duration:1000,easing:E.io2,fill:'both'}));
     await wait(1000);
