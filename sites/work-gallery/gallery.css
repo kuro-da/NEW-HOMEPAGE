@@ -254,3 +254,6 @@ html{scrollbar-gutter:stable}
 html.wg-pre .zk-kv{z-index:47}
 html.wg-pre .wg-title{z-index:auto}
 @media (max-width:760px){.wg-title h1{font-size:15vw}.wg-plate{padding:22px 20px}}
+/* タイトルは画面の下に（中央そろえのまま） */
+.wg-title{justify-content:flex-end;padding-bottom:clamp(28px,5vh,56px)}
+@media (max-width:760px){.wg-title{padding-bottom:24px}}
