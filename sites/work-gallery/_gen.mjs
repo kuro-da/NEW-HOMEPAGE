@@ -1,6 +1,6 @@
 // MB WORK GALLERY（採用専用サイト・試作）。2026-11-03 黒田さん依頼。コーポレートHPはそのまま。目的は応募 月20人。
 // 実行: node sites/work-gallery/_gen.mjs → sites/work-gallery/index.html（旧名「MB 仕事図鑑」の試作は sites/zukan/ に残してある）
-// 作り: 参考 doda B.LEAGUE仕事図鑑。最初の動き（タイトル→写真12枚が中央に重なって現れ縮んで消える→写真の列が拡大・縮小から戻りつつ速く流れて落ち着く→ヘッダーと両端の帯が入る。1回の訪問で1度だけ）、
+// 作り: 参考 doda B.LEAGUE仕事図鑑。最初の動き（2026-11-03 黒田さん指示で変更: タイトルは黒い帯なし→写真12枚を同じ大きさ・同じ位置でタイトルの上に高速紙芝居→写真の列が流れ始めると同時にタイトルの黒い帯をフェードイン→写真の列が拡大・縮小から戻りつつ速く流れて落ち着く→ヘッダーと両端の帯が入る。1回の訪問で1度だけ）、
 //   縦3列の写真の壁（左右は下へ・中央は上へ）と手書き風の言葉、壁は背景に残る、両端に縦書きの流れる文字、写真タイル、淡い色のDATAカード、RELATED。
 // 文言: 「Work is art.」とメッセージ（黒田さん）、ENTRE 1000 のマニフェスト（e1000.html の原文から抜粋）、人物の言葉は社内報「MB STORY」の本人の言葉。
 // 募集: 新卒3職種（data/jobs.mjs）、飲食事業（marimo café & dining・肉処 千代・肉処 千与）とグループ会社（メディコス）は黒田さん指示の仮の待遇（フルタイムはビジネスパートナーと同じ、時短は時給1,150〜1,500円）。
@@ -197,11 +197,15 @@ const html = `<!doctype html>
     // 写真の読み込みを待ってから始める（最大1秒。途中で画像が出てくるのを防ぐ）
     await Promise.race([Promise.all(ips.map(p=>{const im=p.querySelector('img');return im.decode?im.decode().catch(()=>{}):0})),wait(1000)]);
     title.animate([{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],{duration:800,easing:E.out4,fill:'both'});
-    await wait(160);
-    ips.forEach((p,i)=>{const [x,y]=OFF[i%OFF.length];p.animate([{opacity:0,transform:\`translate(-50%,-50%) translate(\${x*sm}vw,\${y*sm}vh) scale(.6)\`},{opacity:1,transform:\`translate(-50%,-50%) translate(\${x*sm}vw,\${y*sm}vh) scale(1)\`}],{duration:800,delay:i*120,easing:E.out5,fill:'both'})});
-    await wait(ips.length*120+800);
-    // 写真が消えるのと、列が現れるのを重ねる（黒い間をつくらない）。透明度は一定の速さ、大きさはなめらかに
-    ips.forEach((p,i)=>{const [x,y]=OFF[i%OFF.length],tf=\`translate(-50%,-50%) translate(\${x*sm}vw,\${y*sm}vh)\`;p.animate([{transform:tf+' scale(1)'},{transform:tf+' scale(.8)'}],{duration:1400,easing:E.io2,fill:'both'});p.animate([{opacity:1},{opacity:1,offset:.35},{opacity:0}],{duration:1400,easing:'linear',fill:'both'})});
+    // 写真はタイトルの上の空いたところに、同じ大きさ・同じ位置で出す（タイトルと重ねない）
+    const pr=document.querySelector('.wg-plate').getBoundingClientRect(),top=innerWidth<761?64:80,room=Math.max(120,pr.top-top-24),wPx=Math.min(innerWidth*(innerWidth<761?.8:.38),room*4/3);
+    ips.forEach(p=>{p.style.width=wPx+'px';p.style.top=(top+room/2)+'px'});
+    await wait(300);
+    // 高速紙芝居: 0.12秒ごとに次の写真へ切り替える
+    for(let i=0;i<ips.length;i++){ips[i].style.opacity=1;if(i)ips[i-1].style.opacity=0;await wait(120)}
+    await wait(240);
+    // 最後の写真が消えるのと、写真の列が現れるのを重ねる。同時にタイトルの黒い帯をフェードイン
+    ips[ips.length-1].animate([{opacity:1},{opacity:0}],{duration:1200,easing:E.io2,fill:'both'});
     de.classList.add('wg-reveal');
     cols.forEach((c,i)=>{c.animate([{transform:\`scale(\${i===1?.5:2})\`},{transform:'none'}],{duration:2500,easing:E.io2,fill:'both'});c.animate([{opacity:0},{opacity:1}],{duration:2500,easing:'linear',fill:'both'})});
     // 速く流れてから、いつもの速さに落ち着く（速さは列の動きに直接かけるので、位置は跳ばない）

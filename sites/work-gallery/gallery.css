@@ -257,3 +257,7 @@ html.wg-pre .wg-title{z-index:auto}
 /* タイトルは画面の下に（中央そろえのまま） */
 .wg-title{justify-content:flex-end;padding-bottom:clamp(28px,5vh,56px)}
 @media (max-width:760px){.wg-title{padding-bottom:24px}}
+/* オープニング: 写真は同じ大きさ・同じ位置で切り替える（紙芝居）。タイトルの黒い帯は、写真の列が流れ始めると同時にフェードイン */
+.wg-ip{transform:translate(-50%,-50%)!important;opacity:0;box-shadow:none}
+.wg-plate{transition:background-color 1.2s ease,box-shadow 1.2s ease,border-color 1.2s ease}
+html.wg-pre:not(.wg-reveal) .wg-plate{background-color:transparent;box-shadow:none;border-top-color:transparent}
