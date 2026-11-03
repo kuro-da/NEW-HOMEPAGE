@@ -99,10 +99,10 @@ const html = `<!doctype html>
 <div class="zk-wallw" aria-hidden="true"><div class="zk-wall">${[0, 1, 2].map((c) => { const col = WALL.filter((_, i) => i % 3 === c); return `<div class="zk-col c${c}"><div class="zk-track">${[...col, ...col].map(([w, word], i) => `<span class="zk-tile">${img(w, i < 3)}${word ? `<em>${word}</em>` : ''}</span>`).join('')}</div></div>`; }).join('')}</div></div>
 
 <section class="zk-kv">
-<div class="wg-title">
+<div class="wg-title"><div class="wg-plate">
 <p class="zk-pre">MEDIA BRAIN <small>RECRUITING</small></p>
 <h1>MB WORK<br class="wg-sp"> GALLERY</h1>
-<p class="zk-sub">Work is art.　メディアブレインで、はたらく。</p></div>
+<p class="zk-sub">Work is art.　メディアブレインで、はたらく。</p></div></div>
 <p class="zk-scroll" aria-hidden="true">SCROLL</p></section>
 
 <section class="zk-art"><div class="zk-w">

@@ -248,3 +248,9 @@ html.wg-pre .zk-art,html.wg-pre .zk-scroll{visibility:hidden}
 .zk-col .zk-track{animation:none!important}
 /* スクロールを止めている間も、スクロールバーの幅を空けておく（解除したときに写真の列がずれない） */
 html{scrollbar-gutter:stable}
+/* タイトルと写真を重ねない: タイトルは黒い帯の上。最初の動きの間も写真より手前 */
+.wg-plate{background:#000;padding:clamp(22px,3vw,44px) clamp(26px,4.4vw,64px);box-shadow:0 0 0 1px #1d1d20}
+.wg-title h1{text-shadow:none}
+html.wg-pre .zk-kv{z-index:47}
+html.wg-pre .wg-title{z-index:auto}
+@media (max-width:760px){.wg-title h1{font-size:15vw}.wg-plate{padding:22px 20px}}
