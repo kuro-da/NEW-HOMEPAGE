@@ -1,0 +1,121 @@
+<?php
+// Receives the forms of the specialty sites and mails them (2026-11-05 黒田さん指示「それぞれのサイトから問い合わせする」).
+// Sites: 採用サイト（エントリー）, 肉処 千与（予約）, Growth Lab, COMMUNIA, MBコンシェル, メディコス, kintone 導入支援. The corporate contact form keeps using send.php.
+// Needs a PHP server with mail() (e.g. the existing media-b.com hosting). No third-party service is used.
+// 公開時は、このファイルを各サイトの直下（mb-recruit.com/form.php、yakiniku-senyo.media-b.com/form.php など）に置く。フォームは「サイト直下の form.php」へ fetch で送る（assets/site-form.js）。
+// Local check without PHP: node dev-inbox.mjs (or serve.mjs) answers /form.php and writes the mail to a text file.
+declare(strict_types=1);
+
+const FROM = 'info@media-b.com';
+// 送り先は仮にすべて info@media-b.com。店舗・メディコスの受け取り先は【要確認】
+const SITES = [
+    'recruit' => ['label' => '採用サイト エントリー', 'to' => 'info@media-b.com'],
+    'senyo' => ['label' => '肉処 千与 ご予約', 'to' => 'info@media-b.com'],
+    'growth-lab' => ['label' => 'Growth Lab ご相談', 'to' => 'info@media-b.com'],
+    'pcs' => ['label' => 'COMMUNIA 研修のお申し込み・お問い合わせ', 'to' => 'info@media-b.com'],
+    'concierge' => ['label' => 'MBコンシェル ご相談', 'to' => 'info@media-b.com'],
+    'medicos' => ['label' => 'メディコス お問い合わせ', 'to' => 'info@media-b.com'],
+    'kintone' => ['label' => 'kintone 導入支援 ご相談', 'to' => 'info@media-b.com'],
+];
+
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store');
+
+function done(bool $ok, int $status = 200): never
+{
+    http_response_code($status);
+    echo json_encode(['ok' => $ok]);
+    exit;
+}
+
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    done(false, 405);
+}
+
+mb_language('Japanese');
+mb_internal_encoding('UTF-8');
+
+function clean($v, int $max): string
+{
+    if (is_array($v)) {
+        $v = implode('、', array_filter(array_map(fn($x) => is_string($x) ? trim($x) : '', $v), 'strlen'));
+    }
+    if (!is_string($v)) {
+        return '';
+    }
+    return mb_substr(str_replace("\0", '', trim($v)), 0, $max);
+}
+
+$site = clean($_POST['_site'] ?? '', 20);
+if (!isset(SITES[$site])) {
+    done(false, 400);
+}
+// spam traps: hidden field must stay empty, and a human takes more than 3 seconds
+if (clean($_POST['website'] ?? '', 200) !== '') {
+    done(true);
+}
+$ts = (int) clean($_POST['_ts'] ?? '', 20);
+if ($ts > 0 && (time() * 1000 - $ts) < 3000) {
+    done(false, 400);
+}
+
+// 項目名（画面のラベル）は送信側が _labels に入れて送る。なければ name をそのまま使う
+$labels = json_decode(clean($_POST['_labels'] ?? '', 8000), true);
+$labels = is_array($labels) ? $labels : [];
+
+$rows = [];
+$email = '';
+$name = '';
+$tel = '';
+foreach ($_POST as $key => $value) {
+    if (!is_string($key) || $key === '' || $key[0] === '_' || $key === 'website' || count($rows) >= 40) {
+        continue;
+    }
+    $v = clean($value, 3000);
+    if ($v === '') {
+        continue;
+    }
+    $label = clean($labels[$key] ?? $key, 60);
+    $rows[] = [$label, $v];
+    if ($email === '' && preg_match('/mail|contact/i', $key) && filter_var($v, FILTER_VALIDATE_EMAIL) && !preg_match('/[\r\n]/', $v)) {
+        $email = $v;
+    }
+    if ($name === '' && preg_match('/^(your-)?name$/i', $key)) {
+        $name = str_replace(["\r", "\n"], ' ', $v);
+    }
+    if ($tel === '' && preg_match('/tel|contact/i', $key) && preg_match('/^[0-9０-９+\-ー－() ]{9,20}$/u', $v)) {
+        $tel = $v;
+    }
+}
+// 名前と、連絡先（メールか電話）がないものは受け付けない
+if ($name === '' || ($email === '' && $tel === '')) {
+    done(false, 400);
+}
+
+$conf = SITES[$site];
+$no = date('ymd') . '-' . strtoupper(substr(bin2hex(random_bytes(3)), 0, 5));
+$body = "【{$conf['label']}】受付番号 {$no}\n" . date('Y-m-d H:i') . "\n\n";
+foreach ($rows as [$l, $v]) {
+    $body .= "■ {$l}\n{$v}\n\n";
+}
+$body .= "送信元ページ: " . clean($_POST['_page'] ?? '', 300) . "\n";
+
+$headers = 'From: ' . FROM . ($email !== '' ? "\r\nReply-To: " . $email : '');
+$sent = mb_send_mail($conf['to'], "【{$conf['label']}】{$name} 様（{$no}）", $body, $headers, '-f' . FROM);
+if (!$sent) {
+    done(false, 500);
+}
+
+// auto-reply to the sender (best effort)
+if ($email !== '') {
+    $reply = "{$name} 様\n\nこのたびは、{$conf['label']}をお送りいただき、ありがとうございます。\n"
+        . "以下の内容で受け付けました（受付番号 {$no}）。担当者から、営業日にご連絡します。\n"
+        . "（土日祝日・年末年始・夏期休暇中は、翌営業日以降のご連絡となります）\n\n";
+    foreach ($rows as [$l, $v]) {
+        $reply .= "■ {$l}\n{$v}\n\n";
+    }
+    $reply .= "──────────\n株式会社メディアブレイン\n〒400-0046 山梨県甲府市下石田2-14-8\nTEL 055-268-2960\n※このメールは送信専用です。\n";
+    mb_send_mail($email, "【{$conf['label']}】受け付けました（{$no}）", $reply, 'From: ' . FROM, '-f' . FROM);
+}
+
+done(true);

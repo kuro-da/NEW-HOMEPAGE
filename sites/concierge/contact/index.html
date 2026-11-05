@@ -49,7 +49,7 @@
 </div>
 </section>
 <section class="sec"><div class="wrap ct-wrap">
-<form class="cform" action="#" method="get" onsubmit="alert('確認用コピーのため送信できません');return false;">
+<form class="cform" action="../form.php" method="post" data-site-form="concierge" data-thanks="../thanks/index.html">
 <fieldset class="topics"><legend>ご相談内容 <small>選ぶと担当の案内役がつきます(任意)</small></legend>
 <div class="tp-l"><label class="tp" style="--c:#E2412F;--c2:#F2B544"><input type="radio" name="topic" value="homepage"><span><img src="../chara/19-800.webp" alt="" width="44" height="44" loading="lazy"><b>ホームページ制作</b><small>担当: アカネ</small></span></label><label class="tp" style="--c:#1FA79E;--c2:#9FE7D8"><input type="radio" name="topic" value="analytics"><span><img src="../chara/13-800.webp" alt="" width="44" height="44" loading="lazy"><b>解析・改善(SEO・AI検索)</b><small>担当: ミオ</small></span></label><label class="tp" style="--c:#D19A2A;--c2:#F6D77A"><input type="radio" name="topic" value="netshop"><span><img src="../chara/14-800.webp" alt="" width="44" height="44" loading="lazy"><b>ネットショップ構築・運用</b><small>担当: ゴウ</small></span></label><label class="tp" style="--c:#3F8E4A;--c2:#B9E08A"><input type="radio" name="topic" value="marketing"><span><img src="../chara/17-800.webp" alt="" width="44" height="44" loading="lazy"><b>Web集客(マップ・SNS・LINE)</b><small>担当: カイ</small></span></label><label class="tp" style="--c:#2E5FAE;--c2:#9CC0F5"><input type="radio" name="topic" value="system"><span><img src="../chara/15-800.webp" alt="" width="44" height="44" loading="lazy"><b>業務のシステム化・保守</b><small>担当: ソウ</small></span></label><label class="tp" style="--c:#8B5CC9;--c2:#D6BDF7"><input type="radio" name="topic" value="dtp"><span><img src="../chara/16-800.webp" alt="" width="44" height="44" loading="lazy"><b>名刺・封筒・チラシ(DTP)</b><small>担当: シオン</small></span></label><label class="tp" style="--c:#DB1D16;--c2:#F2B544"><input type="radio" name="topic" value="diag"><span><i aria-hidden="true">✓</i><b>HP無料診断</b></span></label><label class="tp" style="--c:#DB1D16;--c2:#F2B544"><input type="radio" name="topic" value="other" checked><span><i aria-hidden="true">?</i><b>その他・まだ決まっていない</b></span></label></div></fieldset>
 <p class="tp-msg" id="tp-msg" aria-live="polite"></p>
@@ -83,5 +83,6 @@
 </footer>
 <div class="fcta" id="fcta" aria-label="お問い合わせ"><a class="fcta-tel" href="tel:0552682960"><span aria-hidden="true">☎</span>電話する</a><a class="fcta-main" href="../contact/index.html"><span class="fcta-av" aria-hidden="true"><img src="../chara/19-800.webp" alt="" width="28" height="28" loading="lazy"><img src="../chara/17-800.webp" alt="" width="28" height="28" loading="lazy"><img src="../chara/16-800.webp" alt="" width="28" height="28" loading="lazy"></span>無料で相談する</a></div>
 <script src="../common/mbc.js" defer></script>
+<script src="../../../assets/site-form.js" defer></script>
 </body>
 </html>

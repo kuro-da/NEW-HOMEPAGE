@@ -208,11 +208,30 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section class="band" id="contact">
   <div class="wrap">
     <h2>まずはお気軽にご相談ください</h2>
-    <p>体験・パーソナルトレーニング・体力測定のご相談を受け付けています。</p>
-    <div class="btns" style="justify-content:center">
-      <a class="btn" href="https://mb-medicos.com/" target="_blank" rel="noopener">体験を申し込む</a>
-      <a class="btn ghost" href="https://mb-medicos.com/" target="_blank" rel="noopener">お問い合わせ</a>
-    </div>
+    <p>体験・パーソナルトレーニング・体力測定のご相談を受け付けています。フォームかお電話でどうぞ。</p>
+    <!-- 2026-11-05 黒田さん指示: 問い合わせフォームを作る（form.php）。プログラム別に件数を数える（目標 年間 体力測定・リズムジャンプ・忍者ナイン 各100件） -->
+<style>
+.sf{display:grid;gap:14px;max-width:640px;margin:24px auto 0;text-align:left}
+.sf label{display:grid;gap:6px;font-size:14px;font-weight:700}
+.sf label small{font-weight:700;font-size:11px;color:#fff;background:#DB1D16;padding:1px 6px;margin-left:6px;border-radius:2px}
+.sf label small.opt{background:#8b8b94}
+.sf input:not([type=checkbox]),.sf select,.sf textarea{width:100%;box-sizing:border-box;font:inherit;font-weight:500;padding:12px 14px;border:1px solid #c9c6bf;border-radius:4px;background:#fff;color:#111}
+.sf textarea{min-height:120px}
+.sf .sf-agree{display:flex;align-items:flex-start;gap:8px;font-weight:500;font-size:13px}
+.sf button{justify-self:center;font:inherit;font-weight:900;font-size:16px;padding:16px 48px;border:0;border-radius:999px;background:#DB1D16;color:#fff;cursor:pointer}
+.sf button:disabled{opacity:.6}
+</style>
+<form class="sf" action="form.php" method="post" data-site-form="medicos" data-tel="055-269-8153" id="medicos-form">
+<label>ご相談の内容<small>必須</small><select name="program" required><option value="">選択してください</option><option>忍者ナイン（体験・入会）</option><option>リズムジャンプ（体験・入会）</option><option>体力測定（個人・お子さま）</option><option>法人様向け体力測定</option><option>リズムジャンプの導入（園・学校・団体）</option><option>パーソナルトレーニング</option><option>その他</option></select></label>
+<label>お名前<small>必須</small><input type="text" name="name" required autocomplete="name"></label>
+<label>会社名・園名・団体名<small class="opt">法人・団体の方</small><input type="text" name="company" autocomplete="organization"></label>
+<label>電話番号<small>必須</small><input type="tel" name="tel" required autocomplete="tel"></label>
+<label>メールアドレス<small class="opt">任意</small><input type="email" name="email" autocomplete="email"></label>
+<label>お子さまの年齢・参加人数<small class="opt">任意</small><input type="text" name="people" placeholder="例：5歳・1名／社員30名"></label>
+<label>ご希望の日時・ご質問<small class="opt">任意</small><textarea name="message"></textarea></label>
+<label class="sf-agree"><input type="checkbox" name="agree" value="同意する"><span><a href="../../privacy.html" target="_blank" rel="noopener">個人情報の取り扱い</a>に同意する</span></label>
+<button type="submit">送信する</button>
+</form>
     <a class="tel" href="tel:0552698153">055-269-8153</a>
     <p style="font-size:13px;margin-top:6px">受付 10:00〜20:00</p>
   </div>
@@ -243,4 +262,5 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <span><a href="../../index.html">メディアブレイン</a></span>
 </div></footer>
 
+<script src="../../assets/site-form.js" defer></script>
 </body></html>

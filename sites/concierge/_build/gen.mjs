@@ -99,6 +99,7 @@ ${body(R)}
 </main>
 ${footer(R)}
 <script src="${R}common/mbc.js" defer></script>
+<script src="${R}../../assets/site-form.js" defer></script>
 </body>
 </html>
 `;
@@ -487,7 +488,7 @@ const TOPICS = [...GK.map((k) => [k, G[k].svc, G[k]]), ['diag', 'HP無料診断'
 page({ file: 'contact/index.html', title: 'お問い合わせ・無料相談｜MBコンシェル', desc: 'ホームページ制作・ネットショップ・Web集客・システム化・DTP制作のご相談とHP無料診断のお申し込みはこちら。お名前と連絡先だけで送れます。', cur: 'contact/index.html', theme: RED,
   body: (R) => pHero(R, { en: 'CONTACT', ja: 'お問い合わせ・無料相談', lead: 'ご相談とHP無料診断は無料です。お名前と連絡先だけで送れます。内容が決まっていなくても大丈夫です。', crumbs: [[null, 'お問い合わせ']], img: `${R}chara/12-800.webp`, cta: false }) + `
 <section class="sec"><div class="wrap ct-wrap">
-<form class="cform" action="#" method="get" onsubmit="alert('確認用コピーのため送信できません');return false;">
+<form class="cform" action="../form.php" method="post" data-site-form="concierge" data-thanks="../thanks/index.html">
 <fieldset class="topics"><legend>ご相談内容 <small>選ぶと担当の案内役がつきます(任意)</small></legend>
 <div class="tp-l">${TOPICS.map(([v, t, g]) => `<label class="tp" style="--c:${g ? g.c : RED.c};--c2:${g ? g.c2 : RED.c2}"><input type="radio" name="topic" value="${v}"${v === 'other' ? ' checked' : ''}><span>${g ? `<img src="${R}chara/${g.img}-800.webp" alt="" width="44" height="44" loading="lazy">` : `<i aria-hidden="true">${v === 'diag' ? '✓' : '?'}</i>`}<b>${t}</b>${g ? `<small>担当: ${g.name}</small>` : ''}</span></label>`).join('')}</div></fieldset>
 <p class="tp-msg" id="tp-msg" aria-live="polite"></p>

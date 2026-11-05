@@ -10,6 +10,7 @@ import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
+import { handleForm } from './dev-form.mjs';
 
 const ROOT = fileURLToPath(new URL('.', import.meta.url));
 const PORT = Number(process.argv[2]) || 4404;
@@ -125,6 +126,7 @@ createServer(async (req, res) => {
     const url = new URL(req.url, 'http://x');
     const path = decodeURIComponent(url.pathname);
     if (path === '/send.php' && req.method === 'POST') return await send(req, res);
+    if (/\/form\.php$/.test(path)) return await handleForm(req, res);
     if (path === '/inbox.php') return await inbox(req, res, url);
     const file = normalize(join(ROOT, path === '/' ? 'index.html' : path));
     if (!file.startsWith(ROOT) || /\.(mjs|php|md)$/.test(file) || !existsSync(file)) return res.writeHead(404).end('Not found');

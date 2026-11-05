@@ -529,7 +529,7 @@ body.page-id-123 #footer {
 <li class="mega-menu-item mega-menu-item-type-taxonomy mega-menu-item-object-category mega-menu-item-1608" id="mega-menu-item-1608"><a class="mega-menu-link" href="../../works.html">サービス業</a></li><li class="mega-menu-item mega-menu-item-type-taxonomy mega-menu-item-object-category mega-menu-item-1610" id="mega-menu-item-1610"><a class="mega-menu-link" href="../../works.html">医療・福祉</a></li><li class="mega-menu-item mega-menu-item-type-taxonomy mega-menu-item-object-category mega-menu-item-1609" id="mega-menu-item-1609"><a class="mega-menu-link" href="../../works.html">流通・小売業</a></li><li class="mega-menu-item mega-menu-item-type-taxonomy mega-menu-item-object-category mega-menu-item-7407" id="mega-menu-item-7407"><a class="mega-menu-link" href="../../works.html">農林・水産業</a></li><li class="mega-menu-item mega-menu-item-type-taxonomy mega-menu-item-object-category mega-menu-item-1611" id="mega-menu-item-1611"><a class="mega-menu-link" href="../../works.html">製造・メーカー</a></li></ul>
 </li><li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-item-8690" id="mega-menu-item-8690"><a class="mega-menu-link" href="../../recruit.html">インターン</a></li><li class="mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-2491" id="mega-menu-item-2491"><a class="mega-menu-link" href="https://mb-recruit.com/">リクルート</a></li><li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-item-has-children mega-align-bottom-left mega-menu-flyout mega-menu-item-1656" id="mega-menu-item-1656"><a class="mega-menu-link" href="../../contact.html" aria-expanded="false" aria-controls="mega-sub-menu-1656">問合せ<span class="mega-indicator" aria-hidden="true"></span></a>
 <ul class="mega-sub-menu" id='mega-sub-menu-1656'>
-<li class="mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-242" id="mega-menu-item-242"><a class="mega-menu-link" href="https://media-b.com/contact/#01">よくあるお問い合わせ</a></li><li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-item-1658" id="mega-menu-item-1658"><a class="mega-menu-link" href="../../contact.html">お問い合わせ | 法人のお客様</a></li><li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-item-1657" id="mega-menu-item-1657"><a class="mega-menu-link" href="../../contact.html">お問い合わせ | 一般のお客様</a></li></ul>
+<li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-item-1658" id="mega-menu-item-1658"><a class="mega-menu-link" href="../../contact.html">お問い合わせ | 法人のお客様</a></li><li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-item-1657" id="mega-menu-item-1657"><a class="mega-menu-link" href="../../contact.html">お問い合わせ | 一般のお客様</a></li></ul>
 </li></ul></div><!-- end .global-nav --></nav>
                         <div id="responsive-btn"></div>
                     </div>
@@ -779,7 +779,28 @@ body.page-id-123 #footer {
             <div class="box-2col"><img decoding="async" src="assets/wp-content/uploads/2025/05/soudan-01.png" alt="kintone導入のご相談はこちら" />
                 <div class="kintoen_form" id="soudan">
 
-                    <div id="satori__creative_container" class="copy-form-disabled" style="border:2px dashed #d71618;background:#fff;padding:32px 20px;text-align:center;color:#d71618;font-weight:bold;line-height:1.8;">お問い合わせフォーム（SATORI埋め込み）<br>確認用コピーのため送信できません</div>
+                    <!-- 2026-11-05: 相談フォーム（form.php）。以前は SATORI の埋め込み予定 -->
+<style>
+.sf{display:grid;gap:14px;max-width:560px;margin:0 auto;text-align:left;color:#222}
+.sf label{display:grid;gap:6px;font-size:14px;font-weight:700}
+.sf label small{font-weight:700;font-size:11px;color:#fff;background:#d71618;padding:1px 6px;margin-left:6px;border-radius:2px}
+.sf label small.opt{background:#8b8b94}
+.sf input:not([type=checkbox]),.sf select,.sf textarea{width:100%;box-sizing:border-box;font:inherit;font-weight:500;padding:12px 14px;border:1px solid #c9c6bf;border-radius:4px;background:#fff;color:#111}
+.sf textarea{min-height:110px}
+.sf .sf-agree{display:flex;align-items:flex-start;gap:8px;font-weight:500;font-size:13px}
+.sf button{justify-self:center;font:inherit;font-weight:900;font-size:16px;padding:16px 48px;border:0;border-radius:999px;background:#d71618;color:#fff;cursor:pointer}
+.sf button:disabled{opacity:.6}
+</style>
+<form class="sf" action="form.php" method="post" data-site-form="kintone" id="kintone-form">
+<label>ご相談の内容<small>必須</small><select name="kind" required><option value="">選択してください</option><option>kintone 導入のご相談</option><option>お見積り</option><option>デモ・画面を見てみたい</option><option>すでに使っている kintone の改善</option><option>その他</option></select></label>
+<label>会社名・団体名<small>必須</small><input type="text" name="company" required autocomplete="organization"></label>
+<label>お名前<small>必須</small><input type="text" name="name" required autocomplete="name"></label>
+<label>メールアドレス<small>必須</small><input type="email" name="email" required autocomplete="email"></label>
+<label>電話番号<small class="opt">任意</small><input type="tel" name="tel" autocomplete="tel"></label>
+<label>今の困りごと・仕組みにしたい業務<small class="opt">任意</small><textarea name="message" placeholder="例：紙の日報をやめたい／Excel の顧客管理を共有したい"></textarea></label>
+<label class="sf-agree"><input type="checkbox" name="agree" value="同意する"><span><a href="../../privacy.html" target="_blank" rel="noopener">個人情報の取り扱い</a>に同意する</span></label>
+<button type="submit">送信する</button>
+</form>
 
                 </div>
             </div>
@@ -1100,5 +1121,6 @@ var wpcf7cf_global_settings = {"ajaxurl":"https://www.media-b.com/wp-admin/admin
 }
 </style>
 <script>(function(){var b=document.querySelector('.pb-float');if(!b)return;var t=document.querySelector('#soudan');var nearForm=false;function u(){var y=window.scrollY||0;b.classList.toggle('is-show',y>480&&!nearForm);}if(t&&'IntersectionObserver'in window){new IntersectionObserver(function(e){nearForm=e[0].isIntersecting;u();},{rootMargin:'0px 0px -20% 0px'}).observe(t);}window.addEventListener('scroll',u,{passive:true});u();})();</script>
+<script src="../../assets/site-form.js" defer></script>
 </body>
 </html>

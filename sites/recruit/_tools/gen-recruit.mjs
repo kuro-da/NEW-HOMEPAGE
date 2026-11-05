@@ -149,7 +149,10 @@ const jobOptions = [...JOBS.map((j) => j.sub ? `${j.short}（${j.sub}）` : j.sh
 formPart = formPart.replace(/<select([^>]*)name="menu-566">[\s\S]*?<\/select>/, (m, attrs) =>
   `<select${attrs}name="menu-566" id="apply-job">${jobOptions.map((o) => `<option value="${o}">${o}</option>`).join('')}</select>`);
 if (!formPart.includes('id="apply-job"')) throw new Error('form select not replaced');
-if (!formPart.includes('確認用コピーのため送信できません')) throw new Error('form disable lost');
+// 2026-11-05 黒田さん指示: エントリーを送れるようにする（form.php。送信後は thanks.html）
+formPart = formPart.replace(/<form class="wpcf7-form init"[^>]*>/, '<form class="wpcf7-form init" aria-label="エントリーフォーム" novalidate="novalidate" action="form.php" method="post" data-site-form="recruit" data-thanks="thanks.html">') + '<script src="../../assets/site-form.js" defer></script>';
+formPart = formPart.replace(/<p class="copy-notice"[^>]*>確認用コピーのため送信できません<\/p>\s*/, '');
+if (!formPart.includes('data-site-form="recruit"') || formPart.includes('確認用コピーのため送信できません')) throw new Error('form not wired');
 formPart = formPart.replace('<h2>エントリーフォーム</h2>', '<h2>エントリーフォーム</h2>\n<p class="rb-lead" style="margin-bottom:10px">応募はこのフォームで受け付けています。職種が決まっていない方は「まずは話を聞いてみたい」を選んでください。</p>');
 
 const preselect = `<script>
