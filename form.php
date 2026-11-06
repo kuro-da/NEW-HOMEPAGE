@@ -16,6 +16,7 @@ const SITES = [
     'concierge' => ['label' => 'MBコンシェル ご相談', 'to' => 'info@media-b.com'],
     'medicos' => ['label' => 'メディコス お問い合わせ', 'to' => 'info@media-b.com'],
     'kintone' => ['label' => 'kintone 導入支援 ご相談', 'to' => 'info@media-b.com'],
+    'chiyo' => ['label' => '肉処 千代 出店のご依頼', 'to' => 'info@media-b.com'], // 送り先は仮【要確認】
 ];
 
 header('Content-Type: application/json; charset=utf-8');

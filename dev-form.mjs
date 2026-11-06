@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 
 const DIR = join(process.env.MB_DEV_INBOX_DIR || join(tmpdir(), 'mb-dev-inbox'), 'form-mail');
-const SITES = { recruit: '採用サイト エントリー', senyo: '肉処 千与 ご予約', 'growth-lab': 'Growth Lab ご相談', pcs: 'COMMUNIA 研修のお申し込み・お問い合わせ', concierge: 'MBコンシェル ご相談', medicos: 'メディコス お問い合わせ', kintone: 'kintone 導入支援 ご相談' };
+const SITES = { recruit: '採用サイト エントリー', senyo: '肉処 千与 ご予約', 'growth-lab': 'Growth Lab ご相談', pcs: 'COMMUNIA 研修のお申し込み・お問い合わせ', concierge: 'MBコンシェル ご相談', medicos: 'メディコス お問い合わせ', kintone: 'kintone 導入支援 ご相談', chiyo: '肉処 千代 出店のご依頼' };
 
 export async function handleForm(req, res) {
   const json = (status, data) => res.writeHead(status, { 'content-type': 'application/json; charset=utf-8' }).end(JSON.stringify(data));
