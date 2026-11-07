@@ -113,7 +113,7 @@ const cta = `<section class="cta-band"><div class="wrap">
 <small class="rv">CONTACT</small><h2 class="rv">その挑戦、一緒に楽しみましょう。</h2>
 <p class="rv">OA機器・ICT・ホームページ・採用まで。まずはお気軽にご相談ください。</p>
 <a class="btn white rv" href="contact.html">お問い合わせはこちら →</a>
-<a class="tel rv" href="tel:${TEL}">TEL ${TEL}</a>
+<a class="tel rv" href="tel:${TEL}">TEL ${TEL}</a><p class="cta-hr rv">受付時間 月〜金 9:30〜18:00</p>
 <p class="cta-alt rv"><a href="service.html#find-issue">課題から探す</a><a href="selfcheck.html">かんたんセルフチェック</a><a href="contact.html?kind=docs">資料請求</a><a href="recruit.html">採用情報</a></p></div></section>`;
 
 const footer = `</main><footer><div class="wrap">
@@ -127,7 +127,7 @@ const footer = `</main><footer><div class="wrap">
 <nav class="dock" aria-label="お問い合わせ・採用"><a href="tel:${TEL}"><small>TEL</small>電話</a><a href="recruit.html"><small>RECRUIT</small>採用情報</a><a class="on" href="contact.html"><small>CONTACT</small>お問い合わせ</a></nav>
 <script src="app.js"></script><script src="assets/search.js" defer></script></body></html>`;
 
-const bigHero = (en, h, lead, img, q) => `<section class="svh svh-s"><div class="svh-bg"><img fetchpriority="high" src="assets/${img.includes('/') ? img : 'stock/' + img}" alt="" aria-hidden="true"></div><div class="wrap svh-in"><p class="svh-en">${en}</p><h1 class="svh-h">${h}</h1><p class="svh-l">${lead}</p>${q ? `<div class="svh-q">${q.map(([hh, sm, t, n]) => `<a href="${hh}"><small>${sm}</small>${t}<i>${n}</i></a>`).join('')}</div>` : ''}</div></section>`;
+const bigHero = (en, h, lead, img, q) => `<section class="svh svh-s"><div class="svh-bg"><img fetchpriority="high" src="assets/${img.includes('/') ? img : 'stock/' + img}" alt="" aria-hidden="true"></div><div class="wrap svh-in"><p class="svh-en">${en}</p><h1 class="svh-h">${h}</h1>${lead ? `<p class="svh-l">${lead}</p>` : ''}${q ? `<div class="svh-q">${q.map(([hh, sm, t, n]) => `<a href="${hh}"><small>${sm}</small>${t}<i>${n}</i></a>`).join('')}</div>` : ''}</div></section>`;
 const heroImg = (img, en, ja, lead) => bigHero(en.toUpperCase(), ja, lead, img);
 const INDS = [['office', '一般オフィス', 'OFFICE', 'jp-meeting.jpg'], ['build', '建設・不動産', 'CONSTRUCTION', 'jp-construction.jpg'], ['maker', '製造・物流', 'FACTORY', 'jp-field.jpg'], ['retail', '小売・飲食', 'RETAIL', 'jp-shop.jpg'], ['care', '医療・介護・福祉', 'CARE', 'jp-care.jpg'], ['edu', '学校・教育', 'EDUCATION', 'jp-school.jpg'], ['public', '自治体・公共', 'PUBLIC', 'jp-counter.jpg'], ['tourism', '宿泊・観光', 'TOURISM', 'svc-tourism.jpg'], ['agri', '農業・食品', 'AGRI & FOOD', 'jp-grape.jpg']];
 // AIサービスの追加分（data/aidev-more1.mjs・aidev-more2.mjs）とグループ
@@ -167,6 +167,8 @@ const page = (file, title, desc, body, { noCta = false, splashOn = false, css = 
   let html = head(`${title} | 株式会社メディアブレイン`, desc, css, cls, file, noindex) + (splashOn ? splash : '') + header(file) + body + (noCta ? '' : cta) + footer;
   // フリー素材の写真は WebP 版があればそちらを使う（OGP の絶対URLはJPGのまま）
   html = html.replace(/(?<!\.com\/)assets\/stock\/((?:svc|jp)-[a-z0-9-]+)\.jpg/g, (m, n) => existsSync(join(OUT, 'assets/stock', n + '.webp')) ? `assets/stock/${n}.webp` : m);
+  // vision.html は変えない（共通の問い合わせ帯に足した受付時間を外す）
+  if (file === 'vision.html') html = html.replace(/<p class="cta-hr rv">[^<]*<\/p>/, '');
   // 採用のページはスマホ下部のボタンをエントリー優先に
   if (/^(recruit|entry)/.test(file)) html = html.replace('<a href="recruit.html"><small>RECRUIT</small>採用情報</a><a class="on" href="contact.html"><small>CONTACT</small>お問い合わせ</a>', `<a href="recruit.html#jobs"><small>JOBS</small>募集職種</a><a class="on" href="${RU('entry')}"><small>ENTRY</small>エントリー</a>`);
   // pages in a subfolder (e.g. blog/<slug>.html): prefix relative links with ../
@@ -423,7 +425,7 @@ const bizPages = [
     img: 'biz-bp-1200.jpg', office: [9, '電話とパソコンで対応する社員', '50% 45%'], team: 'bp-team.jpg', catch: '全国の販売店様の「売れる」を、支える。',
     lead: ['メディアブレインは、OA機器・オフィスサプライ・デジタル・ICTの総合商社です。ビジネスパートナーグループでは、全国の事務機器系販売店様（OAディーラー様）、商社様、量販店様、官公庁などに向けて、OA機器やオフィスサプライ品を卸売販売しています。', '事務機器系販売店様にとって必要な、安定したOAマーケットの構築を「市場」「供給」「物流」の面からサポートします。オフィスサプライ品を幅広く取り揃えて独自の販売管理システムを構築し、山梨県南アルプス市の自社物流センターから全国へ発送しています。'],
     offers: [['OA機器', '複合機／レーザープリンター／インクジェットプリンター 等'], ['OAサプライ品', 'トナーカートリッジ／ドラムカートリッジ／インクカートリッジ 等'], ['オフィス機器', 'パソコン（ノートPC・デスクトップPC）／液晶モニター／ネットワーク機器（Wi-Fiルーター等）'], ['その他のOA関連商品', 'オフィス家電・家具（空気清浄機など）／セキュリティー機器（UTMなど）／情報家電（プロジェクターなど）']],
-    strengths: [['お客様ごとの専属チーム', '見積依頼から在庫確認、商品の確保、発送日確定、納品日のご連絡まで、ご依頼ごとに専属のスタッフが営業と連携し、納品完了までサポートします。'], ['BPチーム（OAディーラー法人営業）', '全国のOAディーラー様へ、提案型の法人営業を行っています。プリンター消耗品や SHARP 製品など、様々な商品・サービスをご提案します。'], ['CSチーム（受発注・配送管理センター）', '独自の受発注・販売管理システムで、受注から納期対応、発送手配まで一貫して対応。受注・発注・発送手配を行っています。'], ['自社の物流センター', '山梨県南アルプス市に自社の物流センターを設け、ご注文に対してスピーディで確実なお届けを実現しています。']],
+    strengths: [['お客様ごとの専属チーム', '見積依頼から在庫確認、商品の確保、発送日確定、納品日のご連絡まで、ご依頼ごとに専属のスタッフが営業と連携し、納品完了までサポートします。'], ['BPチーム（OAディーラー法人営業）', '全国のOAディーラー様へ、提案型の法人営業を行っています。プリンター消耗品や SHARP 製品など、様々な商品・サービスをご提案します。'], ['CSチーム（受発注・配送管理センター）', '独自の受発注・販売管理システムで、受注・発注から納期対応、発送手配まで一貫して行っています。'], ['自社の物流センター', '山梨県南アルプス市に自社の物流センターを設け、ご注文に対してスピーディで確実なお届けを実現しています。']],
     extra: `<section><div class="wrap split"><div class="im rv"><img src="${BZ('bp-model.png')}" alt="ビジネスパートナーグループの体制図（供給・物流・OA市場）" loading="lazy" style="background:#fff"></div><div class="rv">${sh('Network', '取引先・納品先')}
 <h3 class="bz-h">主要取引先（敬称略）</h3><p class="bz-p">シャープビジネスソリューション株式会社／キヤノンマーケティングジャパン株式会社／株式会社大塚商会／ダイワボウ情報システム株式会社／カメイ株式会社　他</p>
 <h3 class="bz-h">主要納品先（敬称略）</h3><p class="bz-p">防衛省／農林水産省／内閣府／衆議院／特許庁／甲州市／韮崎市／北杜市／中央市／甲斐市／南アルプス市／笛吹市／甲府市／全日本不動産協会／やまなし産業支援機構　他</p>
@@ -823,7 +825,7 @@ ${dealerSec()}
 <ol class="flow">${['お見積りのご依頼', '在庫の確認', '商品の確保', '発送日の確定', '納品日のご連絡・納品'].map((t, i) => `<li><b>${String(i + 1).padStart(2, '0')}</b>${t}</li>`).join('')}</ol>
 <div class="gp-cta" style="margin-top:28px"><a class="btn" href="contact.html?kind=partner&amp;topic=office">お取引・お見積りを相談する →</a></div></div></div></section>
 <section class="soft"><div class="wrap">${sh('Contact', 'ビジネスパートナーグループ 法人営業窓口')}
-<dl class="co rv"><dt>山梨本社</dt><dd>〒400-0046 山梨県甲府市下石田2-14-8</dd><dt>TEL / FAX</dt><dd>TEL <a href="tel:${TEL}">${TEL}</a>／FAX 055-268-2961</dd><dt>物流センター</dt><dd>山梨県南アルプス市桃園1717-1</dd><dt>受付時間</dt><dd>月～金 9:30～18:00（土日祝日・年末年始・夏期休暇を除く）</dd></dl></div></section>
+<dl class="co rv"><dt>山梨本社</dt><dd>〒400-0046 山梨県甲府市下石田2-14-8</dd><dt>TEL / FAX</dt><dd>TEL <a href="tel:${TEL}">${TEL}</a>／FAX 055-268-2961</dd><dt>物流センター</dt><dd>山梨県南アルプス市桃園1717-1</dd><dt>受付時間</dt><dd>月〜金 9:30〜18:00（土日祝日・年末年始・夏期休暇を除く）</dd></dl></div></section>
 ${(() => { const nw = newsList.filter((p) => /休業|休暇|遅延/.test(p.title)).slice(0, 4); return nw.length ? `<section><div class="wrap">${sh('Notice', '休業・納期のお知らせ', 'news.html')}<div class="ncards">${nw.map(ncard).join('')}</div></div></section>` : ''; })()}
 <section class="soft"><div class="wrap">${sh('Group', 'グループ会社', 'group.html')}<div class="grp-g">${GROUP_COS.map(grpCard).join('')}
 </div></div></section>`);
@@ -924,7 +926,7 @@ page('company.html', '会社概要', '山梨県甲府市下石田に本社を置
 <dt>グループ会社</dt><dd>${GROUP_COS.filter((c) => c.id !== 'mediabrain').map((c) => c.name).join('、')}（<a href="group.html">MBグループ</a>）</dd></dl>
 <div class="grid3" style="margin-top:56px"><div class="im rv"><img src="${A('office1f.jpg')}" alt="本社1F" loading="lazy" style="aspect-ratio:3/4;object-fit:cover;width:100%"></div><div class="im rv" style="grid-column:span 2"><img src="${A('team-1200.jpg')}" alt="" loading="lazy" style="aspect-ratio:16/10;object-fit:cover;width:100%"></div></div></div></section>
 <section class="soft" id="access"><div class="wrap">${sh('Access', 'アクセス')}<div class="acc rv"><div><h3>本社</h3><p>〒400-0046<br>山梨県甲府市下石田2-14-8</p><p>TEL <a href="tel:${TEL}">${TEL}</a>（FAX 055-268-2961）<br>受付時間 月〜金 9:30〜18:00</p><a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E7%94%B2%E5%BA%9C%E5%B8%82%E4%B8%8B%E7%9F%B3%E7%94%B02-14-8" target="_blank" rel="noopener">Googleマップで見る ↗</a></div><div><h3>物流センター</h3><p>山梨県南アルプス市桃園1717-1</p><a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E5%8D%97%E3%82%A2%E3%83%AB%E3%83%97%E3%82%B9%E5%B8%82%E6%A1%83%E5%9C%921717-1" target="_blank" rel="noopener">Googleマップで見る ↗</a></div></div></div></section>
-<section><div class="wrap">${sh('Explore', 'メディアブレインを知る')}<div class="ix3 rv" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))"><a href="vision.html"><small>VISION</small><b>経営理念・ビジョン</b><span>しあわせの好循環スパイラル</span></a><a href="service.html"><small>SERVICE</small><b>サービス</b><span>課題・商品・業種から探す</span></a><a href="service.html"><small>SERVICE</small><b>サービス</b><span>課題・商品・業種から探す</span></a><a href="works.html"><small>CASE STUDY</small><b>導入実績</b><span>山梨の企業・店舗の事例</span></a><a href="group.html"><small>GROUP</small><b>MBグループ</b><span>グループ会社のご紹介</span></a><a href="recruit.html"><small>RECRUIT</small><b>採用情報</b><span>一緒に挑戦する仲間を募集中</span></a></div></div></section>`);
+<section><div class="wrap">${sh('Explore', 'メディアブレインを知る')}<div class="ix3 rv" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))"><a href="vision.html"><small>VISION</small><b>経営理念・ビジョン</b><span>しあわせの好循環スパイラル</span></a><a href="business.html"><small>BUSINESS</small><b>事業案内</b><span>グループとあわせた12事業</span></a><a href="service.html"><small>SERVICE</small><b>サービス</b><span>課題・商品・業種から探す</span></a><a href="works.html"><small>CASE STUDY</small><b>導入実績</b><span>山梨の企業・店舗の事例</span></a><a href="group.html"><small>GROUP</small><b>MBグループ</b><span>グループ会社のご紹介</span></a><a href="recruit.html"><small>RECRUIT</small><b>採用情報</b><span>一緒に挑戦する仲間を募集中</span></a></div></div></section>`);
 
 page('news.html', 'お知らせ', 'お知らせ・プレスリリース・メディア掲載。', heroImg('office-2026/office-3-1600.webp', 'News', 'お知らせ', '') + `
 <section><div class="wrap"><div class="tabs">${['ALL', 'お知らせ', 'プレスリリース', 'メディア掲載'].map((t, i) => `<button data-f="${t}"${i ? '' : ' class="on"'}>${t}</button>`).join('')}</div>
@@ -1251,7 +1253,7 @@ page('entry.html', 'エントリー｜採用', 'メディアブレインへの�
 <label>現在の状況<select name="status" data-l="現在の状況"><option value="">選択してください</option>${opt([['student', '在学中'], ['working', '在職中'], ['off', '離職中'], ['other', 'その他']])}</select></label>
 <label>ひとこと・ご質問<textarea name="msg" data-l="ひとこと"></textarea></label>
 ${consent}${hp}
-<button class="btn" type="submit" style="justify-self:start">エントリーする →</button><p class="fs" role="status" aria-live="polite"></p></form></div></section>`, { noCta: true, noindex: true }); // 応募は採用サイトのフォームに一本化。entry.html は残すがリンクを外し、noindex・サイトマップ対象外
+<button class="btn f-sub" type="submit">エントリーする →</button><p class="fs" role="status" aria-live="polite"></p></form></div></section>`, { noCta: true, noindex: true }); // 応募は採用サイトのフォームに一本化。entry.html は残すがリンクを外し、noindex・サイトマップ対象外
 
 // 問い合わせ前の不安に答える FAQ（2026-10-18）。フォームの実際の動きと受付時間の記載だけで書く
 const CONTACT_FAQ = [
@@ -1259,12 +1261,12 @@ const CONTACT_FAQ = [
   ['まだ何を頼むか決まっていません。相談だけでもいいですか？', 'はい。「いま困っていること」をお書きいただければ、整理するところからご一緒します。文章にしにくいときは、声のメッセージ（任意・3分まで）でもお伝えいただけます。'],
   ['希望日を選んだら、その日に決まりますか？', 'まだ確定ではありません。いただいた候補をもとに担当者が日程を決め、メールでご連絡します。オンライン・ご訪問のどちらでも対応します。'],
   ['資料請求だけでも希望日を入れる必要がありますか？', 'いいえ。お問い合わせ種別で「資料請求」を選ぶと、希望日の欄は表示されません。'],
-  ['いつ返事がもらえますか？', '受付時間は月～金 9:30～18:00です。土日祝日・年末年始・夏期休暇中にいただいたお問い合わせは、翌営業日以降のご連絡となります。'],
+  ['いつ返事がもらえますか？', '受付時間は月〜金 9:30〜18:00です。土日祝日・年末年始・夏期休暇中にいただいたお問い合わせは、翌営業日以降のご連絡となります。'],
   ['個人でも問い合わせできますか？', 'このフォームは法人のお客様向けです。個人のお客様への直接販売は行っておりません。'],
 ];
 page('contact.html', 'お問い合わせ｜OA機器・ICT・HPのご相談', 'OA機器・複合機、ICT、ホームページ、採用のご相談はこちら。電話 055-268-2960。山梨県甲府市のメディアブレイン。', phero('Contact', 'お問い合わせ', 'OA機器・ICT・ホームページ・採用など、お気軽にご相談ください。') + `
 <section><div class="wrap"><p>お電話でのお問い合わせ　<a class="tel" href="tel:${TEL}">${TEL}</a></p>
-<p class="note">受付時間 月～金 9:30～18:00。土日祝日・年末年始・夏期休暇中は、翌営業日以降の対応となります。内容によっては、メール以外の方法でご回答する場合があります。法人のお客様向けのフォームです（個人のお客様への直接販売は行っておりません）。</p>
+<p class="note">受付時間 月〜金 9:30〜18:00。土日祝日・年末年始・夏期休暇中は、翌営業日以降の対応となります。内容によっては、メール以外の方法でご回答する場合があります。法人のお客様向けのフォームです（個人のお客様への直接販売は行っておりません）。</p>
 <form data-form="contact" novalidate>
 <label>お問い合わせ種別<small>必須</small><select name="kind" required><option value="">選択してください</option>${opt([['docs', '資料請求'], ['trial', '無料診断・無料試算・無料デモの申し込み'], ['quote', 'お見積り依頼'], ['consult', '導入のご相談'], ['partner', 'ご販売店様（卸）のご相談'], ['other', 'その他']])}</select></label>
 <label>ご関心のあるコト<select name="topic" data-l="関心分野"><option value="">選択してください</option>${opt([['sales', '営業が育ち、売上が伸びる（GROWTH PLUS+・AIテレアポ）'], ['energy', '電気代を減らしたい（節電・アイグリーズ）'], ['web', '問い合わせ・応募が来るHP'], ['people', 'カスハラ対策'], ['office', '複合機・プリンター・OA機器'], ['ict', 'ビジネスフォン・PC・セキュリティ'], ['place', 'デジタルサイネージ・ビッグパッド・オフィス家具'], ['brand', 'インナーブランディング'], ['outer', 'アウターブランディング（ロゴ・会社案内・HP・動画・イベント）'], ['newsletter', '社内報制作'], ['ai', 'AI活用・AIアプリ開発'], ['training', '人財育成・研修（COMMUNIA）'], ['consulting', '経営・組織づくり（代表によるコンサルティング）'], ['food', '飲食事業（キッチンカー・店舗）'], ['other', 'その他']])}</select></label>
@@ -1278,7 +1280,7 @@ page('contact.html', 'お問い合わせ｜OA機器・ICT・HPのご相談', 'OA
 <div class="vm" data-voice hidden><p class="vm-h">文章にしにくいときは、声でお伝えください<small>任意・3分まで</small></p><p class="vm-n">ボタンを押して話し、終わったら「止める」。聞き直してから送信できます。録音はこのフォームの送信時に、ほかの内容と一緒に当社へ届きます。</p><div class="vm-c"><button type="button" class="btn line vm-rec">● 録音する</button><span class="vm-t" aria-live="polite"></span><audio class="vm-a" controls hidden></audio><button type="button" class="vm-x" hidden>録り直す</button></div></div>
 <fieldset class="slots" data-slots><legend>ご提案のお打ち合わせ 希望日<small data-slot-req>1つ以上</small></legend><p class="note" style="margin-top:0">平日の候補を1〜3つお選びください。担当者が日程を決めて、メールでご連絡します（オンライン・ご訪問のどちらでも）。</p>${[1, 2, 3].map((i) => `<div class="slot"><span>第${i}希望</span><input type="date" name="slot${i}_date" data-l="第${i}希望" aria-label="第${i}希望の日付"><select name="slot${i}_time" aria-label="第${i}希望の時間帯">${opt([['any', '時間はいつでも'], ['am', '午前（10:00〜12:00）'], ['pm', '午後（13:00〜15:00）'], ['late', '夕方（15:00〜17:00）']])}</select><select name="slot${i}_start" aria-label="第${i}希望の開始時刻" data-start hidden><option value="">開始時刻はおまかせ</option></select><input type="time" name="slot${i}_custom" step="600" aria-label="第${i}希望の開始時刻（自由入力）" data-custom hidden></div>`).join('')}<p class="note" style="margin:0">お打ち合わせは1時間です。時間帯を選ぶと開始時刻も選べます（「その他の時刻」で10:30なども指定できます）。</p></fieldset>
 ${consent}${hp}
-<button class="btn" type="submit" style="justify-self:start">送信する →</button><p class="fs" role="status" aria-live="polite"></p></form></div></section>
+<button class="btn f-sub" type="submit">送信する →</button><p class="fs" role="status" aria-live="polite"></p></form></div></section>
 ${faqSec(CONTACT_FAQ, ' class="soft"')}`, { noCta: true });
 
 page('thanks.html', '送信ありがとうございました', 'フォームの送信が完了しました。', phero('Thanks', '送信ありがとうございました', '') + `
@@ -1521,7 +1523,7 @@ ${sh('Pick up', '注目のコンテンツ')}
 
 <section><div class="wrap">
 ${sh('Our Service', '私たちが届けるコト', 'service.html')}
-<div class="tiles">${['sales', 'people', 'cost', 'ai'].map((id) => { const [, ja, en, d] = SCATS.find((c) => c[0] === id), ss = solutions.filter((s) => s.cat === id), im = STK(...(SCAT_IMG[id] || [])); return `<a href="solutions.html#sc-${id}" class="tile rv"><div class="im">${im ? `<img src="assets/stock/${im}" alt="${esc(ja)}" loading="lazy">` : ''}</div><small>${en} ／ ${esc(ja)}</small><h3>${esc(d)}</h3><p>${ss.slice(0, 2).map((s) => `「${esc(s.title)}」`).join('')}など、${ss.length}の課題から解決の進め方をご案内します。</p><span class="more">MORE</span></a>`; }).join('')}</div></div></section>
+<div class="tiles">${['sales', 'people', 'cost', 'ai'].map((id) => { const [, ja, en, d] = SCATS.find((c) => c[0] === id), ss = solutions.filter((s) => s.cat === id), im = STK(...(SCAT_IMG[id] || [])); return `<a href="solutions.html#sc-${id}" class="tile rv"><div class="im">${im ? `<img src="assets/stock/${im}" alt="${esc(ja)}" loading="lazy">` : ''}</div><small>${en} ／ ${esc(ja)}</small><h3>${esc(d)}</h3><p>${ss.slice(0, 2).map((s) => `「${esc(s.title)}」`).join('')}など、${ss.length}件の課題から解決の進め方をご案内します。</p><span class="more">MORE</span></a>`; }).join('')}</div></div></section>
 
 ${vtrioSec}
 
@@ -2636,7 +2638,7 @@ ${faqSec(d.faq)}
 // ---------- check.html（かんたんセルフチェック。課題ごとの「よくあるお悩み」1つを選ぶと、当てはまる課題ページを表示。2026-10-17） ----------
 {
   const ord = SCATS.flatMap(([c]) => solutions.filter((s) => s.cat === c));
-  page('selfcheck.html', 'かんたんセルフチェック｜会社のお困りごとを整理する', `当てはまるものを選ぶだけで、${solutions.length}の課題から御社に近いものと解決の進め方がわかります。営業・採用・コスト・DX・セキュリティ・オフィス環境まで。`, bigHero('SELF CHECK', 'かんたん<br>セルフチェック', `まず気になる分野を選び、当てはまるものにチェックを入れてください。${solutions.length}の課題の中から、御社に近いものと、解決の進め方・使える商品をご案内します。入力した内容は外部に送信されません。`, 'svc-office.jpg') + `
+  page('selfcheck.html', 'かんたんセルフチェック｜会社のお困りごとを整理する', `当てはまるものを選ぶだけで、${solutions.length}件の課題から御社に近いものと解決の進め方がわかります。営業・採用・コスト・DX・セキュリティ・オフィス環境まで。`, bigHero('SELF CHECK', 'かんたん<br>セルフチェック', `まず気になる分野を選び、当てはまるものにチェックを入れてください。${solutions.length}の課題の中から、御社に近いものと、解決の進め方・使える商品をご案内します。入力した内容は外部に送信されません。`, 'svc-office.jpg') + `
 <section class="svf"><div class="wrap sck-w"><form class="sck" id="sck" onsubmit="return false">
 <div class="sck-pick" id="sck-pick"><p class="sck-step"><b>STEP 1</b>どの分野をチェックしますか</p><nav class="sck-nav" aria-label="分野">${SCATS.map(([id, ja, en, d]) => `<a href="#sk-${id}" data-cat="${id}"><small>${en}</small><b>${esc(ja)}</b><span>${esc(d)}</span><i>${ord.filter((s) => s.cat === id).length}項目<em data-n></em></i></a>`).join('')}</nav></div>
 <div class="sck-q">${SCATS.map(([id, ja, en]) => { const ss = ord.filter((s) => s.cat === id); return `<fieldset class="sck-g" id="sk-${id}"><legend><small>STEP 2 ／ ${en}</small>${esc(ja)}</legend><p class="sck-back"><a href="#sck-pick" data-back>← 分野を選び直す</a><span>当てはまるものにチェック。ほかの分野も続けて選べます。</span></p>${ss.map((s) => `<label><input type="checkbox" value="${s.slug}" data-t="${esc(s.title)}" data-c="${esc(ja)}" data-p="${esc(s.pain[0])}" data-f="${esc(s.first || '')}" data-k="${s.kind}" data-tp="${s.topic}"><span>${esc(s.pain[0])}</span></label>`).join('')}</fieldset>`; }).join('')}</div>
