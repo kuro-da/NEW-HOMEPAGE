@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>3分でわかる GROWTH PLUS+</title>
+<!-- 印刷用資料(A4横・8ページ)。原稿 = reports/GROWTH_PLUS_3分資料_原稿_2026-11-07.md -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+@page{size:A4 landscape;margin:0}
+:root{--cream:#F7F2EC;--cream2:#F1E9E0;--ink:#3A2A22;--sub:#6B5A50;--line:rgba(58,42,34,.14);--red:#CE3C2C;--pink:#FCEBEA;--r:8px;--en:'Montserrat','Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#ddd}
+body{font-family:'Noto Sans JP',sans-serif;color:var(--ink);line-height:1.75;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{width:297mm;height:210mm;background:var(--cream);position:relative;overflow:hidden;padding:18mm 22mm 16mm;break-after:page;margin:0 auto 8mm}
+.pg:last-child{break-after:auto}
+@media print{html,body{background:var(--cream)}.pg{margin:0}}
+.eb{font-family:var(--en);font-weight:800;font-size:11pt;letter-spacing:.2em;color:var(--red);display:block;margin-bottom:3mm}
+h2{font-size:26pt;font-weight:900;line-height:1.4;letter-spacing:.02em}
+h2 em{font-style:normal;color:var(--red)}
+.ft{position:absolute;left:22mm;right:22mm;bottom:8mm;display:flex;justify-content:space-between;align-items:center;font-size:8pt;color:var(--sub);border-top:1px solid var(--line);padding-top:2.5mm}
+.ft img{height:5mm}
+.ft b{font-family:var(--en);font-weight:700;letter-spacing:.1em}
+.card{background:#fff;border-radius:var(--r);border:1px solid var(--line)}
+/* p1 */
+.cover{display:grid;grid-template-columns:1.1fr .9fr;padding:0}
+.cover .l{padding:26mm 18mm 18mm 22mm;display:flex;flex-direction:column}
+.cover .pill{align-self:flex-start;border:1.5px solid var(--ink);border-radius:999px;padding:1.5mm 5mm;font-size:10pt;font-weight:700;background:#fff}
+.cover .logo{width:118mm;margin-top:16mm}
+.cover h1{font-size:27pt;font-weight:900;line-height:1.45;margin-top:10mm}
+.cover h1 em{font-style:normal;color:var(--red)}
+.cover .co{margin-top:auto;font-size:10pt;color:var(--sub);line-height:1.8}
+.cover .co b{display:block;color:var(--ink);font-size:12pt}
+.cover .r{position:relative}
+.cover .r img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover .r::after{content:"";position:absolute;left:0;top:0;bottom:0;width:6mm;background:var(--red)}
+/* p2 */
+.worry{display:grid;grid-template-columns:1fr 1fr;gap:7mm;margin-top:12mm}
+.worry .card{padding:9mm 10mm;display:flex;gap:6mm;align-items:center;font-size:15pt;font-weight:700;line-height:1.6}
+.worry .ck{flex:none;width:11mm;height:11mm;border-radius:50%;background:var(--pink);color:var(--red);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13pt}
+/* p3 */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12mm;margin-top:9mm;align-items:start}
+.lead{font-size:16pt;font-weight:700;line-height:1.7}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:8mm}
+.cmp div{padding:6mm;border-radius:var(--r);font-size:11pt;line-height:1.6}
+.cmp .a{background:var(--cream2)}
+.cmp .b{background:var(--red);color:#fff}
+.cmp small{display:block;font-size:9pt;font-weight:700;letter-spacing:.08em;opacity:.85;margin-bottom:1.5mm}
+.cmp strong{font-size:14pt}
+.p3s{font-size:11pt;color:var(--sub);margin-top:6mm}
+.own{margin-top:6mm;border-left:4px solid var(--red);padding:2mm 0 2mm 5mm;font-size:13pt;font-weight:700}
+.shot{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:0 6px 18px rgba(58,42,34,.12);background:#fff}
+.shot img{display:block;width:100%}
+.cap{font-size:9pt;color:var(--sub);margin-top:2mm}
+/* p4 */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:8mm;margin-top:12mm}
+.flow .card{padding:9mm 8mm;position:relative}
+.flow .t{font-family:var(--en);font-weight:800;letter-spacing:.15em;color:var(--red);font-size:11pt}
+.flow .j{font-size:26pt;font-weight:900;line-height:1.2;margin-top:1mm}
+.flow p{font-size:14pt;font-weight:700;margin-top:5mm;line-height:1.6}
+.flow .card:not(:last-child)::after{content:"";position:absolute;right:-7mm;top:50%;margin-top:-2.5mm;border:2.5mm solid transparent;border-left:3.5mm solid var(--red)}
+.arrow{margin-top:10mm;background:var(--ink);color:#fff;border-radius:var(--r);padding:7mm 9mm;font-size:15pt;font-weight:700;display:flex;gap:5mm;align-items:center}
+.arrow span{color:#FFB3A8;font-size:18pt}
+/* p5 */
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:7mm;margin-top:11mm}
+.roles .card{overflow:hidden}
+.roles h3{background:var(--ink);color:#fff;font-size:15pt;font-weight:900;padding:5mm 7mm}
+.roles h3 small{display:block;font-family:var(--en);font-size:8.5pt;letter-spacing:.15em;color:#FFB3A8;font-weight:700}
+.roles p{padding:7mm;font-size:14pt;font-weight:700;line-height:1.7}
+.roles .card:nth-child(2) h3{background:var(--red)}
+.roles .card:nth-child(2) h3 small{color:#fff;opacity:.85}
+.p5shot{display:grid;grid-template-columns:1fr 1fr;gap:7mm;margin-top:7mm}
+.p5shot .shot{height:34mm}
+.p5shot .shot img{height:100%;object-fit:cover;object-position:top}
+/* p6 */
+.safe{display:grid;grid-template-columns:1fr 1fr;gap:7mm;margin-top:12mm}
+.safe .card{padding:9mm 10mm;border-top:4px solid var(--red)}
+.safe .n{font-family:var(--en);font-weight:800;color:var(--red);font-size:11pt;letter-spacing:.1em}
+.safe p{font-size:15pt;font-weight:700;line-height:1.6;margin-top:2mm}
+/* p7 */
+.steps{margin-top:11mm;display:flex;flex-direction:column;gap:5mm}
+.steps li{list-style:none;display:flex;align-items:center;gap:7mm;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:5.5mm 8mm;font-size:15pt;font-weight:700}
+.steps .no{flex:none;width:13mm;height:13mm;border-radius:50%;background:var(--red);color:#fff;font-family:var(--en);font-weight:800;font-size:14pt;display:flex;align-items:center;justify-content:center}
+.steps li:last-child .no{background:var(--ink)}
+/* p8 */
+.cta{display:grid;grid-template-columns:1.25fr .75fr;gap:12mm;margin-top:10mm;align-items:stretch}
+.cta .box{background:#fff;border-radius:var(--r);border:1px solid var(--line);padding:9mm 10mm}
+.cta .big{font-size:19pt;font-weight:900;line-height:1.5}
+.cta .big em{font-style:normal;color:var(--red)}
+.cta .s{font-size:12pt;color:var(--sub);margin-top:3mm}
+.cta .min{display:inline-block;margin-top:6mm;background:var(--pink);color:var(--red);border-radius:999px;padding:2mm 6mm;font-weight:700;font-size:13pt}
+.tel{margin-top:6mm;background:var(--ink);color:#fff;border-radius:var(--r);padding:6mm 10mm}
+.tel small{font-size:10pt;opacity:.8;display:block}
+.tel b{font-size:13pt}
+.tel .no{font-family:var(--en);font-weight:800;font-size:24pt;letter-spacing:.05em;display:block;margin-top:1mm}
+.tel .no span{font-family:'Noto Sans JP',sans-serif;font-size:11pt;font-weight:500}
+.qr{border:2px dashed var(--red);border-radius:var(--r);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8mm;gap:4mm}
+.qr .sq{width:48mm;height:48mm;border:1.5px dashed var(--sub);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10pt;color:var(--sub);line-height:1.6;padding:3mm}
+.qr p{font-size:11pt;font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- p1 表紙 -->
+<section class="pg cover">
+  <div class="l">
+    <span class="pill">3分でわかる</span>
+    <img class="logo" src="../../../assets/gp-logo-horizontal.png" alt="GROWTH PLUS+">
+    <h1>営業が育つ毎日を、<br><em>仕組みにする。</em></h1>
+    <p class="co"><b>株式会社メディアブレイン</b>第15回「日本でいちばん大切にしたい会社」大賞<br>審査委員会特別賞</p>
+  </div>
+  <div class="r"><img src="../../../assets/stock/gp-team-talk.jpg" alt=""></div>
+</section>
+
+<!-- p2 -->
+<section class="pg">
+  <span class="eb">PROBLEM</span>
+  <h2>こんなお悩みは<em>ありませんか</em></h2>
+  <div class="worry">
+    <div class="card"><span class="ck">✓</span>営業が人によって違い、誰が何をしているか見えない</div>
+    <div class="card"><span class="ck">✓</span>育成がマネージャーの腕に頼っている</div>
+    <div class="card"><span class="ck">✓</span>厳しく言うと辞めてしまう、言わないと伸びない</div>
+    <div class="card"><span class="ck">✓</span>日報やSFAを入れたが、入力が続かない</div>
+  </div>
+  <div class="ft"><img src="../../../assets/gp-logo-horizontal.png" alt=""><span>株式会社メディアブレイン　<b>02 / 08</b></span></div>
+</section>
+
+<!-- p3 -->
+<section class="pg">
+  <span class="eb">ABOUT</span>
+  <h2>GROWTH PLUS+ <em>とは</em></h2>
+  <div class="two">
+    <div>
+      <p class="lead">営業の毎日の行動と、上司との1on1を支えるアプリです。</p>
+      <div class="cmp">
+        <div class="a"><small>SFA</small><strong>結果の記録</strong></div>
+        <div class="b"><small>GROWTH PLUS+</small><strong>結果につながる毎日の行動</strong>を支えます</div>
+      </div>
+      <p class="p3s">SFAがあってもなくても使えます。</p>
+      <p class="own">当社が自社の営業で毎日使っている仕組みを、そのまま製品にしました。</p>
+    </div>
+    <div>
+      <div class="shot"><img src="../../../assets/gp-screen-dashboard.jpg" alt="GROWTH PLUS+ ダッシュボードの画面"></div>
+      <p class="cap">画面イメージ</p>
+    </div>
+  </div>
+  <div class="ft"><img src="../../../assets/gp-logo-horizontal.png" alt=""><span>株式会社メディアブレイン　<b>03 / 08</b></span></div>
+</section>
+
+<!-- p4 -->
+<section class="pg">
+  <span class="eb">DAILY FLOW</span>
+  <h2>朝・昼・夜の<em>流れ</em></h2>
+  <div class="flow">
+    <div class="card"><span class="t">MORNING</span><div class="j">朝</div><p>今日やることを宣言する</p></div>
+    <div class="card"><span class="t">DAYTIME</span><div class="j">昼</div><p>進み具合を記録する</p></div>
+    <div class="card"><span class="t">NIGHT</span><div class="j">夜</div><p>振り返る。<br>AIが気づきを返す</p></div>
+  </div>
+  <div class="arrow"><span>→</span>小さな行動が毎日たまり、マネージャーは手を貸すタイミングが分かる</div>
+  <div class="ft"><img src="../../../assets/gp-logo-horizontal.png" alt=""><span>株式会社メディアブレイン　<b>04 / 08</b></span></div>
+</section>
+
+<!-- p5 -->
+<section class="pg">
+  <span class="eb">FOR EVERYONE</span>
+  <h2>3つの立場で<em>変わること</em></h2>
+  <div class="roles">
+    <div class="card"><h3><small>SALES</small>営業担当</h3><p>自分の強みと次の一手が分かる</p></div>
+    <div class="card"><h3><small>MANAGER</small>マネージャー</h3><p>1on1の準備をAIが下書き。声のかけ方を人に合わせられる</p></div>
+    <div class="card"><h3><small>PRESIDENT</small>社長</h3><p>目標から毎日の行動までが1本でつながって見える</p></div>
+  </div>
+  <div class="p5shot">
+    <div class="shot"><img src="../../../assets/gp-screen-1on1.jpg" alt="GROWTH PLUS+ 1on1記録の画面"></div>
+    <div class="shot"><img src="../../../assets/gp-screen-dashboard.jpg" alt="GROWTH PLUS+ ダッシュボードの画面"></div>
+  </div>
+  <div class="ft"><img src="../../../assets/gp-logo-horizontal.png" alt=""><span>株式会社メディアブレイン　<b>05 / 08</b></span></div>
+</section>
+
+<!-- p6 -->
+<section class="pg">
+  <span class="eb">SAFETY</span>
+  <h2>安心して<em>使えるように</em></h2>
+  <div class="safe">
+    <div class="card"><span class="n">01</span><p>社員の順位付け（ランキング）はありません</p></div>
+    <div class="card"><span class="n">02</span><p>AIは下書き役。決めるのは人です</p></div>
+    <div class="card"><span class="n">03</span><p>スマホで使えます。最初の設定は当社の担当が一緒に行います</p></div>
+    <div class="card"><span class="n">04</span><p>データの扱いは別紙でご説明します</p></div>
+  </div>
+  <div class="ft"><img src="../../../assets/gp-logo-horizontal.png" alt=""><span>株式会社メディアブレイン　<b>06 / 08</b></span></div>
+</section>
+
+<!-- p7 -->
+<section class="pg">
+  <span class="eb">STEPS</span>
+  <h2>導入の<em>流れ</em></h2>
+  <ol class="steps">
+    <li><span class="no">1</span>ご相談・画面のご紹介（30分）</li>
+    <li><span class="no">2</span>目標（KGI・KPI・KAI）の設計を担当と一緒に</li>
+    <li><span class="no">3</span>毎日の記録を開始。最初の3か月は2週に1回、担当と振り返り</li>
+    <li><span class="no">4</span>続けるかどうかをご判断</li>
+  </ol>
+  <div class="ft"><img src="../../../assets/gp-logo-horizontal.png" alt=""><span>株式会社メディアブレイン　<b>07 / 08</b></span></div>
+</section>
+
+<!-- p8 -->
+<section class="pg">
+  <span class="eb">TRIAL</span>
+  <h2>まずは<em>お試しから</em></h2>
+  <div class="cta">
+    <div>
+      <div class="box">
+        <p class="big"><em>3か月のお試し（モニター）</em>を<br>受け付けています。</p>
+        <p class="s">条件は担当からご案内します。</p>
+        <span class="min">5人からご利用いただけます。</span>
+      </div>
+      <div class="tel"><small>お問い合わせ</small><b>株式会社メディアブレイン</b><span class="no">055-268-2960 <span>（代表）</span></span></div>
+    </div>
+    <div class="qr">
+      <div class="sq">QRコード（紹介コード付き）<br>をここに配置</div>
+      <p>専用ページはこちら</p>
+    </div>
+  </div>
+  <div class="ft"><img src="../../../assets/gp-logo-horizontal.png" alt=""><span>株式会社メディアブレイン　<b>08 / 08</b></span></div>
+</section>
+
+</body>
+</html>
