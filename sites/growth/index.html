@@ -370,6 +370,23 @@ section{padding:96px 0}
 .gzoom .zt small{font-family:'EB Garamond',serif;letter-spacing:.3em;color:var(--red);font-size:14px}
 .gzoom .zt b{font-weight:400;font-size:clamp(26px,4vw,48px);letter-spacing:.16em;margin-top:10px}
 body.at-gate .side,body.at-gate .modesw{opacity:0;pointer-events:none}
+/* 2026-11-08 CRO: 対象の一言・CTAの役割・安心・導入の流れ・スマホ追従 */
+.hero .who{margin-top:18px;font-weight:700;color:var(--ink);line-height:1.8}
+.cta-note{margin-top:14px;font-size:13px;color:var(--sub);line-height:1.8}.cta-note b{color:var(--ink)}
+.safe{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.safe li{font-size:12px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px}.safe a{color:var(--red)}
+.flow{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:none}
+.flow li{background:#fff;border-radius:var(--r);padding:24px 20px;border-top:4px solid var(--red)}
+.flow li b{font-family:var(--en);font-size:12px;letter-spacing:.14em;color:var(--red)}
+.flow h3{font-size:17px;margin:6px 0 8px}.flow p{font-size:14px;color:var(--sub);margin:0}
+.qa3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.qa3>div{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:var(--cream)}
+.qa3 h3{font-size:15px;margin:0 0 6px}.qa3 p{font-size:13px;color:var(--sub);margin:0}
+@media (max-width:960px){.flow{grid-template-columns:1fr 1fr}.qa3{grid-template-columns:1fr}}
+@media (max-width:560px){.flow{grid-template-columns:1fr}}
+.gf-note{font-size:13px;color:var(--sub);text-align:center;margin:0}
+.sbar{display:none}
+@media (max-width:760px){.sbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(247,242,236,.96);border-top:1px solid var(--line);transition:transform .3s}.sbar .btn{min-height:46px;padding:0 8px;font-size:14px;box-shadow:none}.sbar.off,body.at-gate .sbar{transform:translateY(110%)}.modesw{bottom:78px}.ft{padding-bottom:84px}}
 .side,.modesw{transition:opacity .5s}
 @media (max-width:960px){.gt-cards{grid-template-columns:1fr 1fr;min-height:0}.gc{min-height:220px}}
 @media (max-width:560px){.gt-cards{grid-template-columns:1fr}.gc{min-height:170px}.gt-top p{display:none}}
@@ -403,6 +420,7 @@ html{overflow-x:hidden}
 </div></header>
 
 <div class="side"><a href="#apply" data-kind="資料請求">資料ダウンロード</a><a href="#apply" data-kind="デモ・相談">無料デモ申込</a></div>
+<div class="sbar" id="sbar"><a class="btn b2" href="#apply" data-kind="資料請求">資料（無料）</a><a class="btn b1" href="#apply" data-kind="デモ・相談">無料デモ</a></div>
 
 <main id="top">
 
@@ -411,9 +429,12 @@ html{overflow-x:hidden}
 <span class="pill"><b>第15回「日本でいちばん大切にしたい会社」大賞</b> 審査委員会特別賞 受賞企業がつくった。</span>
 <h1 class="msg" id="heroMsg"><span class="ln"><span>営業にAIを実装する仕組みで</span></span><span class="ln"><span>企業の成長発展と社員の<em>しあわせ</em>が</span></span><span class="ln"><span>両立する社会を実現する</span></span></h1>
 <p class="en2">GROW PEOPLE. GROW BUSINESS.</p>
+<p class="who">営業が「できる人」頼みになっている。育成が続かない。<br>そんな悩みを持つ社長・営業責任者のための、営業の成長支援アプリです。</p>
 <p class="tx">社員の幸せと営業成果を両立させる『成長支援アプリケーション』。<br><span class="tag">GROWTH PLUS+</span>は、数字を管理するのではなく、一人ひとりの<b>成長を支える</b>アプリです。</p>
 <p class="tx2">面倒な管理は仕組みで半自動化。<br>空いた時間で、マネージャーは人を育て、社員は自ら成長する。</p>
 <div class="cta"><a class="btn b1" href="#apply" data-kind="資料請求">資料をダウンロード（無料）</a><a class="btn b2" href="#apply" data-kind="デモ・相談">無料デモを申し込む</a></div>
+<p class="cta-note"><b>資料</b>は全体像と機能をPDFでお届け。<b>デモ</b>は実際の画面を見ながら、貴社の営業に合うかを一緒に確かめます。</p>
+<ul class="safe"><li>監視のためのツールではありません</li><li>営業の整理から伴走</li><li><a href="#flow">お試しは3か月・5人から</a></li></ul>
 </div>
 <div class="hv">
 <div class="ph"><img src="../../assets/gp-photo-hero.jpg" alt="手でハートを作り微笑む社員"></div>
@@ -629,6 +650,22 @@ document.getElementById('ck-title').textContent=r[1];document.getElementById('ck
 const h=document.getElementById('gf-check');if(h)h.value='はい '+yes+'/'+n+'（'+r[1]+'）';});
 document.getElementById('ck-cta').addEventListener('click',e=>{const k=document.getElementById('gf-kind');if(k)k.value=e.currentTarget.dataset.kind;});})();
 </script>
+<!-- 2026-11-08: 導入の流れ・お試し・不安への答え（CTAの近く） -->
+<section id="flow" style="background:var(--white)"><div class="in">
+<div class="ctr rv"><span class="eb">HOW TO START</span><h2 class="h2">導入の流れと、<br><em>3か月のお試し</em>。</h2><p class="lead">いきなり全社で始める必要はありません。まずは少人数で、貴社の営業に合うかを確かめてください。</p></div>
+<ol class="flow rv">
+<li><b>STEP 1</b><h3>資料・デモで知る</h3><p>全体像は資料で。実際の画面はデモで、貴社の営業の状況を伺いながらご説明します。</p></li>
+<li><b>STEP 2</b><h3>営業の整理を伴走</h3><p>営業プロセスと目標（KGI・KPI・KAI）の整理から初期設定まで、当社が伴走します。専任の担当者は要りません。</p></li>
+<li><b>STEP 3</b><h3>3か月・5人からお試し</h3><p>まずは少人数のチームで、朝・昼・夜の短いサイクルを日々の仕事に組み込みます。条件は担当からご案内します。</p></li>
+<li><b>STEP 4</b><h3>振り返って決める</h3><p>お試しの様子を一緒に振り返り、続けるかどうか、どこまで広げるかをご判断いただけます。</p></li>
+</ol>
+<div class="qa3 rv">
+<div><h3>監視のためではありません</h3><p>ランキングや順位付けは表示しません。「詰める」ためではなく、一人ひとりの成長を支えるために使います。</p></div>
+<div><h3>入力の手間は小さく</h3><p>日々の入力は1回30秒程度。スマートフォンからも使えます。</p></div>
+<div><h3>データの扱い</h3><p>入力したデータの保存や、だれが見られるかは、ご検討の段階で担当から具体的にご説明します。</p></div>
+</div>
+<div class="cta" style="justify-content:center"><a class="btn b1" href="#apply" data-kind="お試し">3か月のお試しについて聞く</a><a class="btn b2" href="#apply" data-kind="デモ・相談">まずは画面を見る（無料デモ）</a></div>
+</div></section>
 <section id="faq"><div class="in">
 <div class="ctr rv"><span class="eb">FAQ</span><h2 class="h2">よくあるご質問</h2></div>
 <div class="faq rv">
@@ -636,7 +673,7 @@ document.getElementById('ck-cta').addEventListener('click',e=>{const k=document.
 <details><summary>既存のSFA／CRMとは何が違いますか？</summary><p>SFA／CRMが「数値の管理」を目的とするのに対し、GROWTH PLUS+ は「行動習慣の形成と人の成長」が目的です。AIコーチングと個性理解により、マネージャーの手腕に依存せず成果の出る組織をつくります。既存ツールとの併用も可能です。</p></details>
 <details><summary>ITに不慣れな社員でも使えますか？</summary><p>はい。日々の入力は1回30秒程度で完了するシンプルな設計です。スマートフォンからも利用でき、習慣化しやすいUIにこだわっています。</p></details>
 <details><summary>社員の順位付け・ランキングは表示されますか？</summary><p>されません。GROWTH PLUS+ は「誰が1位か」ではなく、一人ひとりが自分の目標に対してどこまで進んでいるかを可視化します。競争ではなく自己実現を支えることが設計思想です。</p></details>
-<details><summary>料金体系を教えてください。</summary><p>ご利用人数・組織規模に応じたプランをご用意しています。詳細は資料をご覧いただくか、お気軽にお問い合わせください。</p></details>
+<details><summary>料金体系を教えてください。</summary><p>ご利用人数・組織規模に応じたプランをご用意しています。詳細は資料をご覧いただくか、お気軽にお問い合わせください。3か月・5人からのお試しもあります（条件は担当からご案内します）。</p></details>
 <details><summary>社員から「監視される」と思われませんか？</summary><p>監視のためのシステムではありません。本人の目標・行動・成長を見える化し、1on1や改善支援につなげる仕組みです。「詰める」ためではなく、「育てる」ために使います。</p></details>
 <details><summary>営業社員が入力してくれるでしょうか？</summary><p>入力そのものを目的にしません。朝・昼・夜の短いサイクルで、日々の仕事に自然に組み込める運用を目指します。入力自体が本人の気づきと成長につながる設計です。</p></details>
 <details><summary>マネージャーの仕事が増えませんか？</summary><p>確認のためのマネジメントを減らします。「どうなっている？」ではなく「次にどうする？」という前向きな対話に時間を使えるようになります。</p></details>
@@ -649,13 +686,13 @@ document.getElementById('ck-cta').addEventListener('click',e=>{const k=document.
 <span class="eb" style="color:#F6B7AE">GROW PEOPLE. GROW BUSINESS.</span>
 <h2 class="h2">あなたの成長を、<br>今日から始めよう。</h2>
 <p class="lead" style="margin-inline:auto">まずは資料と無料デモで、GROWTH PLUS+ を体験してください。導入から最短2週間で運用を開始できます。<br>「組織診断」結果報告書＋改善提案1点を、無償で48時間以内にお届けします。</p>
-<div class="cta"><a class="btn b1" href="#apply" data-kind="資料請求">資料をダウンロード（無料）</a><a class="btn b2" href="#apply" data-kind="デモ・相談">無料デモを申し込む</a></div>
+<div class="cta"><a class="btn b1" href="#apply" data-kind="デモ・相談">無料デモを申し込む</a><a class="btn b2" href="#apply" data-kind="資料請求">資料をダウンロード（無料）</a></div>
 <a class="back" href="../../service.html#k-sales">メディアブレインのサービス一覧へ戻る →</a>
 </div></section>
 
 <!-- 2026-11-07: GROWTH PLUS+ 専用フォーム（form.php の site=growth）。資料とデモを分けて受ける -->
 <section id="apply" style="padding:96px 20px;background:var(--cream2)"><div class="in" style="max-width:640px;margin:0 auto">
-<div class="ctr"><span class="eb">CONTACT</span><h2 class="h2">資料請求・デモのお申し込み</h2><p class="lead" style="margin-inline:auto">内容を選んでお送りください。担当（GROWTH PLUS+ の伴走担当）からご連絡します。</p></div>
+<div class="ctr"><span class="eb">CONTACT</span><h2 class="h2">資料請求・デモ・お試しのお申し込み</h2><p class="lead" style="margin-inline:auto">内容を選んでお送りください。担当（GROWTH PLUS+ の伴走担当）からご連絡します。</p></div>
 <style>
 .gf{display:grid;gap:16px;margin-top:32px;background:#fff;border-radius:var(--r);padding:32px 24px;text-align:left}
 .gf label{display:grid;gap:6px;font-size:14px;font-weight:700;color:var(--ink)}
@@ -677,11 +714,13 @@ document.getElementById('ck-cta').addEventListener('click',e=>{const k=document.
 <label><span>今の困りごと<small class="opt">任意</small></span><textarea name="message" placeholder="例：営業が育たない／日報が続かない／1on1で何を話せばよいか分からない"></textarea></label>
 <label class="gf-agree"><input type="checkbox" name="agree" value="同意する"><span><a href="../../privacy.html" target="_blank" rel="noopener">個人情報の取り扱い</a>に同意する</span></label>
 <input type="hidden" name="check_result" id="gf-check" value="">
+<p class="gf-note">必須は4項目だけです。営業担当の人数や困りごとは、分かる範囲で大丈夫です。</p>
 <button type="submit" class="btn b1">送信する</button>
 </form>
 </div></section>
 <script>
 document.querySelectorAll('a[data-kind]').forEach(a=>a.addEventListener('click',()=>{const k=document.getElementById('gf-kind');if(k)k.value=a.dataset.kind;}));
+(()=>{const b=document.getElementById('sbar'),ap=document.getElementById('apply');if(b&&ap&&'IntersectionObserver' in window)new IntersectionObserver(es=>b.classList.toggle('off',es[0].isIntersecting),{threshold:.05}).observe(ap);})();
 </script>
 <script src="../../assets/site-form.js" defer></script>
 
