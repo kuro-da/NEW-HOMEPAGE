@@ -11,6 +11,7 @@ const FROM = 'info@media-b.com';
 const SITES = [
     'recruit' => ['label' => '採用サイト エントリー', 'to' => 'info@media-b.com'],
     'senyo' => ['label' => '肉処 千与 ご予約', 'to' => 'info@media-b.com'],
+    'growth' => ['label' => 'GROWTH PLUS+ 資料請求・デモ', 'to' => 'info@media-b.com'],
     'growth-lab' => ['label' => 'Growth Lab ご相談', 'to' => 'info@media-b.com'],
     'pcs' => ['label' => 'COMMUNIA 研修のお申し込み・お問い合わせ', 'to' => 'info@media-b.com'],
     'concierge' => ['label' => 'MBコンシェル ご相談', 'to' => 'info@media-b.com'],
