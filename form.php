@@ -102,14 +102,28 @@ foreach ($rows as [$l, $v]) {
 }
 $body .= "送信元ページ: " . clean($_POST['_page'] ?? '', 300) . "\n";
 
+// GROWTH PLUS+ だけ: 見込み度 A/B/C・記録・ステップメール1通目（growth-leads.php）。他サイトは何も変わらない
+$growth = null;
+if ($site === 'growth' && is_file(__DIR__ . '/growth-leads.php')) {
+    require_once __DIR__ . '/growth-leads.php';
+    $growth = gl_intake($_POST, $no, $name, $email, $tel);
+    $body .= gl_score_text($growth);
+}
+$mark = $growth !== null ? "【{$growth['score']}】" : '';
+
 $headers = 'From: ' . FROM . ($email !== '' ? "\r\nReply-To: " . $email : '');
-$sent = mb_send_mail($conf['to'], "【{$conf['label']}】{$name} 様（{$no}）", $body, $headers, '-f' . FROM);
+$sent = mb_send_mail($conf['to'], "{$mark}【{$conf['label']}】{$name} 様（{$no}）", $body, $headers, '-f' . FROM);
 if (!$sent) {
     done(false, 500);
 }
+if ($growth !== null) {
+    gl_save($growth);
+}
 
-// auto-reply to the sender (best effort)
-if ($email !== '') {
+// auto-reply to the sender (best effort). GROWTH PLUS+ の資料請求などはステップメール1通目を送る
+if ($growth !== null && gl_send_step1($growth)) {
+    // sent by growth-leads.php
+} elseif ($email !== '') {
     $reply = "{$name} 様\n\nこのたびは、{$conf['label']}をお送りいただき、ありがとうございます。\n"
         . "以下の内容で受け付けました（受付番号 {$no}）。担当者から、営業日にご連絡します。\n"
         . "（土日祝日・年末年始・夏期休暇中は、翌営業日以降のご連絡となります）\n\n";
