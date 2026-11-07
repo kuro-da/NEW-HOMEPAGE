@@ -396,7 +396,7 @@ html{overflow-x:hidden}
 
 <header class="hd"><div class="in">
 <a class="lg" href="#top" aria-label="GROWTH PLUS+ トップ"><img src="../../assets/gp-logo-horizontal.png" alt="GROWTH PLUS+ AI MANAGEMENT PARTNER"></a>
-<nav aria-label="ページ内"><a href="#roles">立場別の悩み</a><a href="#story">物語で見る</a><a href="#issue">お悩み</a><a href="#value">3つの価値</a><a href="#features">機能</a><a href="#voice">現場の声</a><a href="#faq">よくある質問</a></nav>
+<nav aria-label="ページ内"><a href="#roles">立場別の悩み</a><a href="#story">物語で見る</a><a href="#issue">お悩み</a><a href="#value">3つの価値</a><a href="#features">機能</a><a href="#voice">現場の声</a><a href="#check">属人化チェック</a><a href="#faq">よくある質問</a></nav>
 <a class="mb" href="../../service.html#k-sales">メディアブレインHP →</a>
 <a class="btn b1" href="#apply" data-kind="資料請求">資料ダウンロード</a>
 </div></header>
@@ -602,6 +602,32 @@ html{overflow-x:hidden}
 <p>GROWTH PLUS+ は、地方の中小企業を元気にし、地域の経済を守るという大義を持った製品です。人を大切にする経営を、日本中の営業組織へ。</p>
 </div></section>
 
+<!-- 2026-11-07: 営業の属人化チェック（その場で結果表示。送信はしない） -->
+<section id="check" style="background:var(--white)"><div class="in" style="max-width:820px">
+<div class="ctr"><span class="eb">SELF CHECK</span><h2 class="h2">営業の属人化チェック</h2><p class="lead">10の質問に「はい／いいえ」で答えると、今の営業組織の状態の目安が分かります。1分ほどで終わります。</p></div>
+<style>
+.ck{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:10px}
+.ck li{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--cream);border-radius:var(--r);padding:14px 18px;font-size:15px}
+.ck-yn{display:flex;gap:8px;flex-shrink:0}
+.ck-yn label{display:flex;align-items:center;gap:4px;padding:6px 12px;border:1px solid var(--line);border-radius:var(--r);background:#fff;cursor:pointer;font-size:14px}
+.ck-yn label:has(input:checked){border-color:var(--red);color:var(--red);font-weight:700}
+.ck-res{margin-top:24px;padding:28px 24px;border-radius:var(--r);background:var(--pink);text-align:center}
+.ck-res b{display:block;font-size:20px;margin-bottom:8px}
+.ck-msg{color:var(--sub);font-size:14px;margin-top:12px;text-align:center}
+@media (max-width:640px){.ck li{flex-direction:column;align-items:flex-start}}
+</style>
+<ol class="ck"><li><span>1. 売上の半分近くを、特定の1〜2人が上げている</span><div class="ck-yn"><label><input type="radio" name="ck0" value="1">はい</label><label><input type="radio" name="ck0" value="0">いいえ</label></div></li><li><span>2. トップ営業が辞めたら、その顧客がどうなるか不安だ</span><div class="ck-yn"><label><input type="radio" name="ck1" value="1">はい</label><label><input type="radio" name="ck1" value="0">いいえ</label></div></li><li><span>3. 新人の育て方が、担当する先輩によって違う</span><div class="ck-yn"><label><input type="radio" name="ck2" value="1">はい</label><label><input type="radio" name="ck2" value="0">いいえ</label></div></li><li><span>4. 「何をすれば売れるか」を、言葉で説明できる人が少ない</span><div class="ck-yn"><label><input type="radio" name="ck3" value="1">はい</label><label><input type="radio" name="ck3" value="0">いいえ</label></div></li><li><span>5. 営業の毎日の行動（訪問・電話・提案）の数を、本人もつかんでいない</span><div class="ck-yn"><label><input type="radio" name="ck4" value="1">はい</label><label><input type="radio" name="ck4" value="0">いいえ</label></div></li><li><span>6. 日報はあるが、読まれていない・返事がない</span><div class="ck-yn"><label><input type="radio" name="ck5" value="1">はい</label><label><input type="radio" name="ck5" value="0">いいえ</label></div></li><li><span>7. 1on1や面談が、数字の確認と指摘で終わりがちだ</span><div class="ck-yn"><label><input type="radio" name="ck6" value="1">はい</label><label><input type="radio" name="ck6" value="0">いいえ</label></div></li><li><span>8. 入社3年以内の営業が辞めたことがある</span><div class="ck-yn"><label><input type="radio" name="ck7" value="1">はい</label><label><input type="radio" name="ck7" value="0">いいえ</label></div></li><li><span>9. 営業会議で、うまくいった理由より、いかなかった理由の話が多い</span><div class="ck-yn"><label><input type="radio" name="ck8" value="1">はい</label><label><input type="radio" name="ck8" value="0">いいえ</label></div></li><li><span>10. SFAや日報アプリを入れたが、入力が続かなかった</span><div class="ck-yn"><label><input type="radio" name="ck9" value="1">はい</label><label><input type="radio" name="ck9" value="0">いいえ</label></div></li></ol>
+<p class="ck-msg" id="ck-msg">すべての質問に答えると、結果が表示されます。</p>
+<div class="ck-res" id="ck-res" hidden><b id="ck-title"></b><p id="ck-text" style="margin:0"></p><div class="cta" style="justify-content:center;margin-top:20px"><a class="btn b1" href="#apply" id="ck-cta"></a></div><p style="font-size:12px;color:var(--sub);margin:16px 0 0">※結果は目安です。会社の状況によって異なります。</p></div>
+</div></section>
+<script>
+(()=>{const n=10,R=[[3,'仕組みが回り始めている状態です','今のやり方を、人が増えても続けられる形にしておくと安心です。資料で、毎日の行動を仕組みにする方法をご覧ください。','資料をダウンロード（無料）','資料請求'],[6,'やり方が人に頼り始めています','毎日の行動と1on1を記録に残すと、だれかが抜けても続く営業に近づきます。まずは資料で全体像をご覧ください。','資料をダウンロード（無料）','資料請求'],[10,'営業が特定の人に強く頼っている可能性があります','画面を見ながら、今の状態を一緒に整理しませんか。','画面を見て相談する（無料）','デモ・相談']];
+const sec=document.getElementById('check');sec.addEventListener('change',()=>{const v=[...Array(n)].map((_,i)=>sec.querySelector('input[name=ck'+i+']:checked'));const done=v.filter(Boolean).length;if(done<n){document.getElementById('ck-msg').textContent='あと '+(n-done)+' 問です。';return;}
+const yes=v.filter(x=>x.value==='1').length,r=R.find(x=>yes<=x[0]);document.getElementById('ck-msg').textContent='「はい」は '+yes+' 個でした。';
+document.getElementById('ck-title').textContent=r[1];document.getElementById('ck-text').textContent=r[2];const c=document.getElementById('ck-cta');c.textContent=r[3];c.dataset.kind=r[4];document.getElementById('ck-res').hidden=false;
+const h=document.getElementById('gf-check');if(h)h.value='はい '+yes+'/'+n+'（'+r[1]+'）';});
+document.getElementById('ck-cta').addEventListener('click',e=>{const k=document.getElementById('gf-kind');if(k)k.value=e.currentTarget.dataset.kind;});})();
+</script>
 <section id="faq"><div class="in">
 <div class="ctr rv"><span class="eb">FAQ</span><h2 class="h2">よくあるご質問</h2></div>
 <div class="faq rv">
@@ -649,6 +675,7 @@ html{overflow-x:hidden}
 <label><span>営業担当の人数<small class="opt">任意</small></span><select name="sales_size"><option value="">選択してください</option><option>1〜4人</option><option>5〜10人</option><option>11〜30人</option><option>31人以上</option></select></label>
 <label><span>今の困りごと<small class="opt">任意</small></span><textarea name="message" placeholder="例：営業が育たない／日報が続かない／1on1で何を話せばよいか分からない"></textarea></label>
 <label class="gf-agree"><input type="checkbox" name="agree" value="同意する"><span><a href="../../privacy.html" target="_blank" rel="noopener">個人情報の取り扱い</a>に同意する</span></label>
+<input type="hidden" name="check_result" id="gf-check" value="">
 <button type="submit" class="btn b1">送信する</button>
 </form>
 </div></section>
