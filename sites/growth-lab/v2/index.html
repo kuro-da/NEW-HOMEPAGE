@@ -468,6 +468,9 @@ a{color:inherit}
       </div>
       <form class="form rv" id="diag-form" action="../form.php" method="post" data-site-form="growth-lab">
         <div data-label="お申し込み内容"><input type="hidden" name="topic" value="初期診断"></div>
+        <div data-label="流入元（utm_source）"><input type="hidden" name="utm_source"></div>
+        <div data-label="流入の種類（utm_medium）"><input type="hidden" name="utm_medium"></div>
+        <div data-label="キャンペーン（utm_campaign）"><input type="hidden" name="utm_campaign"></div>
         <div class="f-row"><label class="f-lab" for="f-company">店名<span class="req">必須</span></label><input id="f-company" type="text" name="company" placeholder="例：山梨食堂" autocomplete="organization" required></div>
         <fieldset class="f-row"><legend class="f-lab">業種<span class="req">必須</span></legend>
           <div class="chk">
@@ -487,6 +490,13 @@ a{color:inherit}
         <p class="f-hint">メールか電話番号の、どちらか一方をご入力ください。</p>
         <div class="f-opt">
           <p>ここから下は任意です（分かる範囲で）</p>
+          <fieldset class="f-row"><legend class="f-lab">どこで知りましたか<span class="opt">任意</span></legend>
+            <div class="chk">
+              <label><input type="radio" name="found" value="instagram">Instagram</label>
+              <label><input type="radio" name="found" value="google">Googleの検索・マップ</label>
+              <label><input type="radio" name="found" value="referral">ご紹介・弊社スタッフから</label>
+              <label><input type="radio" name="found" value="other">その他</label>
+            </div></fieldset>
           <div class="f-row"><label class="f-lab" for="f-area">所在地（市町村）<span class="opt">任意</span></label><input id="f-area" type="text" name="area" placeholder="例：甲府市"></div>
           <div class="f-row"><label class="f-lab" for="f-url">Googleマップ か ホームページの URL<span class="opt">任意</span></label><input id="f-url" type="text" name="url" inputmode="url" placeholder="例：https://…"></div>
           <div class="f-row"><label class="f-lab" for="f-sns">Instagram などの SNS<span class="opt">任意</span></label><input id="f-sns" type="text" name="sns" placeholder="例：@yamanashi_shokudo"></div>
@@ -552,6 +562,41 @@ a{color:inherit}
   either.forEach(function(el){ el.addEventListener('input', sync); });
   document.getElementById('diag-form').addEventListener('reset', function(){ setTimeout(sync, 0); });
   sync();
+})();
+</script>
+<script>
+/* 入口の計測: UTM を sessionStorage に残し、フォームの hidden と「どこで知りましたか」に入れる。
+   Instagram から来た人（utm_source=instagram か、リファラーが instagram）には、FV の見出し・リード・ボタンの文言を変える */
+(function(){
+  var K = 'gl_utm', u = {}, q = new URLSearchParams(location.search);
+  try { u = JSON.parse(sessionStorage.getItem(K) || '{}') || {}; } catch (e) {}
+  if (q.get('utm_source') || q.get('utm_medium') || q.get('utm_campaign')) {
+    u = { utm_source: (q.get('utm_source') || '').toLowerCase(), utm_medium: (q.get('utm_medium') || '').toLowerCase(), utm_campaign: q.get('utm_campaign') || '' };
+  }
+  var ref = document.referrer || '';
+  if (!u.utm_source && /instagram.com/i.test(ref)) u = { utm_source: 'instagram', utm_medium: 'referral', utm_campaign: '' };
+  try { sessionStorage.setItem(K, JSON.stringify(u)); } catch (e) {}
+
+  var src = u.utm_source || '', med = u.utm_medium || '';
+  var found = /^(instagram|ig)$/.test(src) ? 'instagram'
+    : /^(google|gbp)$/.test(src) || med === 'gbp' ? 'google'
+    : /^(sales|referral|meishi)$/.test(src) || /^(qr|referral|sales)$/.test(med) ? 'referral' : '';
+
+  var form = document.querySelector('form[data-site-form="growth-lab"]');
+  if (form) {
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function(n){ var el = form.querySelector('input[name="' + n + '"]'); if (el) el.value = u[n] || ''; });
+    if (found) { var r = form.querySelector('input[name="found"][value="' + found + '"]'); if (r) { r.checked = true; r.defaultChecked = true; } }
+  }
+
+  if (found === 'instagram') {
+    document.documentElement.classList.add('from-ig');
+    var h = document.getElementById('hero-h'), lead = document.querySelector('.hero .lead');
+    if (h) h.innerHTML = 'Instagramを見てくれたお店へ。<br>お店の<em>Googleマップ・SNSの今</em>を、<br>レポートでお渡しします。';
+    if (lead) lead.textContent = '投稿だけでは見えにくい、検索での見え方や口コミ、来店までの流れを調べ、目指すゴール（KGI）と日々見る数字（KPI）までまとめます。';
+    document.querySelectorAll('[data-cta="hero"],[data-cta="header"],[data-cta="sticky"]').forEach(function(a){
+      if (a.firstChild && a.firstChild.nodeType === 3) a.firstChild.nodeValue = '現状レポートを申し込む ';
+    });
+  }
 })();
 </script>
 <script src="../../../assets/site-form.js" defer></script>

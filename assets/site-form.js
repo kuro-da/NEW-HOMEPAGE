@@ -72,7 +72,7 @@
         const res = await fetch(form.getAttribute('action'), { method: 'POST', body: fd });
         const j = await res.json().catch(() => ({}));
         if (!res.ok || !j.ok) throw new Error();
-        (window.dataLayer = window.dataLayer || []).push({ event: 'form_submit', form: form.dataset.siteForm, topic: fd.get('program') || fd.get('course') || fd.get('topic') || '' });
+        (window.dataLayer = window.dataLayer || []).push({ event: 'form_submit', form: form.dataset.siteForm, topic: fd.get('program') || fd.get('course') || fd.get('topic') || '', source: fd.get('utm_source') || '' });
         if (form.dataset.thanks) { location.href = form.dataset.thanks; return; }
         form.reset();
         say('送信しました。ありがとうございます。担当者から、営業日にご連絡します。確認のメールをお送りしました（メールアドレスをご入力の場合）。', true);
