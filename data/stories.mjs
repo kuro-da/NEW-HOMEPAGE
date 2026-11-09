@@ -246,7 +246,7 @@ export const stories = {
       "売上のデータをもとに、Growth Lab でお店の集客の打ち手も一緒に考えます。よく売れる時間帯や商品に合わせた発信など、来店のきっかけづくりを検討します。",
       [
        "sites/growth-lab/index.html",
-       "Growth Lab を見る"
+       "Growth Lab の初期診断（現状レポート）を申し込む"
       ]
      ]
     ]

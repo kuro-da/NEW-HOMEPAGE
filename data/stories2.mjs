@@ -1028,7 +1028,7 @@ export const stories2 = {
       "Growth Lab で、発信の結果を見ながら打ち手を見直します。",
       [
        "sites/growth-lab/index.html",
-       "Growth Lab を見る"
+       "Growth Lab の初期診断（現状レポート）を申し込む"
       ]
      ]
     ]
@@ -1816,7 +1816,7 @@ export const stories2 = {
       "人数、滞在、売上など、どんな数字が必要かを整理します。お客様に配慮した運用を、先に決めます。",
       [
        "sites/growth-lab/index.html",
-       "Growth Lab を見る"
+       "Growth Lab の初期診断（現状レポート）を申し込む"
       ]
      ],
      [

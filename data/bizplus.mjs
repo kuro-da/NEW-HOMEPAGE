@@ -25,7 +25,7 @@ export const dealerLineup = [
     ['売れるHP', '問い合わせ・応募を目的に設計するホームページ。', 'web.html'],
     ['社内報制作', '会社の考え方と社員の様子を伝える社内報。', 'newsletter-service.html'],
     ['ブランディング', 'ロゴ・会社案内・HP・動画まで、社外への伝え方を整える。', 'branding.html'],
-    ['Growth Lab', '山梨のお店を、デジタルで育てる。', 'sites/growth-lab/index.html'],
+    ['Growth Lab', '山梨のお店の初期診断（現状レポート）を申し込む。', 'sites/growth-lab/index.html'],
   ] },
   { g: '環境・エネルギー', en: 'ENERGY & WORKPLACE', items: [
     ['節電・アイグリーズ', '業務用エアコンに後付けする、空調の節電システム。', 'service.html#k-energy'],
@@ -90,9 +90,9 @@ export const bizPlus = {
       ['食 × デジタル', 'お店の集客やレジ・会計の見直しなど、飲食店のデジタル化を Growth Lab でご支援しています。'],
       ['地域とともに', '地域の食材や人とのつながりを大切に、山梨の食の魅力を届けます。'],
     ],
-    menu: [['Growth Lab（お店のデジタル支援）', 'sites/growth-lab/index.html'], ['飲食店の集客・リピーター', 'solutions/restaurant.html'], ['レジ・会計の見直し', 'solutions/store-checkout.html'], ['小売・飲食向けAIパッケージ', 'ai-dev/pkg-retail.html'], ['業種から探す：小売・飲食', 'industry/retail.html']],
+    menu: [['Growth Lab：お店の初期診断（現状レポート）を申し込む', 'sites/growth-lab/index.html#apply'], ['飲食店の集客・リピーター', 'solutions/restaurant.html'], ['レジ・会計の見直し', 'solutions/store-checkout.html'], ['小売・飲食向けAIパッケージ', 'ai-dev/pkg-retail.html'], ['業種から探す：小売・飲食', 'industry/retail.html']],
     faq: [
-      ['お店のデジタル化の相談はできますか？', 'はい。集客、レジ・会計、SNSなど、お店のデジタル化は Growth Lab でご相談いただけます。'],
+      ['お店のデジタル化の相談はできますか？', 'はい。集客、レジ・会計、SNSなど、お店のデジタル化は Growth Lab でご相談いただけます。まずは初期診断（現状レポート）をお申し込みください。'],
       ['キッチンカーの出店を相談したいのですが。', 'お問い合わせフォームからご連絡ください。内容をうかがったうえでご案内します。'],
     ],
   },
