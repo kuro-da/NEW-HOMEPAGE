@@ -21,7 +21,7 @@ export const services = [
   { slug: 'svc-teleapo', name: 'AIテレアポ', desc: '一次架電をAIが代行し、見込みのある相手だけを営業担当につなぎます。', href: 'ai-teleapo.html' },
   { slug: 'svc-web', name: '売れるHP（ホームページ制作）', desc: '問い合わせと応募を目的に設計する、ホームページの制作・運用です。', href: 'web.html' },
   { slug: 'svc-concierge', name: 'MBコンシェル（HP・Web制作）', desc: 'ホームページ・Web制作の専門サイトです。', href: 'sites/concierge/index.html' },
-  { slug: 'svc-growthlab', name: 'Growth Lab（お店のデジタル支援）', desc: 'まずは初期診断で、お店の現状レポート（Googleマップ・口コミ・SNS・HP、KGI・KPI）をお渡しします。', href: 'sites/growth-lab/index.html' },
+  { slug: 'svc-growthlab', name: 'Growth Lab（お店のデジタル支援）', desc: 'まずはGoogleマップ（MEO）診断で、お店の現状レポート（ビジネスプロフィール・地図での表示・口コミ、KGI・KPI）をお渡しします。', href: 'sites/growth-lab/index.html' },
   { slug: 'svc-aidev', name: 'AIアプリ開発', desc: '生成AIを現場の道具に。社内ナレッジAI、問い合わせ対応AI、文書づくり、kintone×AI、自社専用アプリまで、小さく試して根づくまで伴走します。', href: 'ai-dev.html' },
   // AIアプリ開発の各サービス（ai-dev/<slug>.html。2026-10-17）
   { slug: 'ai-knowledge', name: '社内ナレッジAI', desc: '「あの資料どこ？」を、なくす。', href: 'ai-dev/knowledge.html' },
@@ -158,7 +158,7 @@ export const SITES = [
   { href: 'sites/concierge/index.html', name: 'MBコンシェル', en: 'WEB', desc: 'ホームページ制作・ネットショップ構築・システム構築・Webマーケティングのご相談。', img: 'sites/concierge/chara/12-800.webp', sols: ['no-inquiry', 'brand-message', 'hiring'], pcats: ['web'] },
   { href: 'sites/kintone/index.html', name: 'kintone 導入支援', en: 'KINTONE', desc: '紙やExcelの業務を、専門家と一緒に進める「支援型導入」で仕組みに。', img: 'assets/office-2026/office-1-800.webp', sols: ['paperwork', 'info-share', 'inventory'], pcats: ['meeting'] },
   { href: 'sites/pcs/index.html', name: 'COMMUNIA', en: 'HUMAN DEVELOPMENT', desc: '人と組織の可能性をひらく、メディアブレインの人財育成プロジェクト。', img: 'sites/pcs/img/trainer-a.webp', sols: ['training', 'hiring', 'management'], pcats: ['people'] },
-  { href: 'sites/growth-lab/index.html', name: 'Growth Lab', en: 'DIGITAL FOR SHOPS', desc: '山梨のお店を、デジタルで育てる。まずは初期診断（現状レポート）から。', img: 'assets/business/food-marimo-1200.jpg', sols: ['restaurant', 'store-checkout', 'storefront', 'waiting-line'], pcats: ['store', 'web'] },
+  { href: 'sites/growth-lab/index.html', name: 'Growth Lab', en: 'DIGITAL FOR SHOPS', desc: '山梨のお店を、デジタルで育てる。まずはGoogleマップ（MEO）診断から。', img: 'assets/business/food-marimo-1200.jpg', sols: ['restaurant', 'store-checkout', 'storefront', 'waiting-line'], pcats: ['store', 'web'] },
   { href: 'sites/medicos/index.html#corp', name: 'メディコス 法人様向け体力測定', en: 'GROUP · HEALTH', desc: 'グループ会社メディコスの体力測定。社員の健康づくりや健康経営の取り組みに。', img: 'assets/works/medicos-2-1200.jpg', sols: ['health-care'], pcats: ['health'] },
   { href: 'sites/book/index.html', name: '代表・黒田の著書', en: 'BOOK', desc: '倒産の危機から、働きがいのある職場をつくるまで。代表が自社で実践してきたこと。', img: 'assets/book-cover.webp', sols: ['management', 'inner-branding'], pcats: ['people'] },
 ];

@@ -143,7 +143,7 @@ const AI_GOF = { knowledge: 'docs', document: 'docs', reading: 'docs', chat: 'cu
 const faqSec = (faq, cls = '') => faq?.length ? `<section${cls}><div class="wrap">${sh('FAQ', 'よくあるご質問')}<div class="faq">${faq.map(([q, an]) => `<details class="rv"><summary>${esc(q)}</summary><p>${esc(an)}</p></details>`).join('')}</div><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, an]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: an } })) })}</script></div></section>` : '';
 const G360 = [
   { n: 'GROWTH PLUS+', en: 'SALES', h: '営業が育ち、売上が伸びる', p: '一人ひとりの成長を支える、営業の成長支援アプリケーション。AIが個性に合わせて声をかけ、朝・昼・夜の短いサイクルで行動を習慣に変えます。', href: 'sites/growth/index.html', img: 'jp-manager.jpg' },
-  { n: 'GROWTH LAB', en: 'SHOP', h: '山梨のお店を、デジタルで育てる', p: 'まずは初期診断で、Googleマップ・口コミ・SNS・ホームページを調べ、KGI・KPIまで入った現状レポートをお渡しします。お店の現場を知る私たちが、一緒に考えます。', href: 'sites/growth-lab/index.html', img: 'jp-shop.jpg' },
+  { n: 'GROWTH LAB', en: 'SHOP', h: '山梨のお店を、デジタルで育てる', p: 'まずはGoogleマップ（MEO）診断で、ビジネスプロフィール・地図での表示・口コミを調べ、KGI・KPIまで入った現状レポートをお渡しします。お店の現場を知る私たちが、一緒に考えます。', href: 'sites/growth-lab/index.html', img: 'jp-shop.jpg' },
   { n: 'GROWTH PRINTER', en: 'PRINT', sub: 'Gプリ', h: '初期費用0円で、プリンターを', p: '本体費用と導入費用が無料で、初期費用0円で導入できるプリンターのサービス（導入には一部条件があります）。', href: 'products/gift-printer.html', img: 'jp-docs.jpg' },
   { n: 'GROWTH CYBER PROTECT', en: 'SECURITY', h: '会社の情報を、守り続ける', p: '中小企業の情報を守るためのセキュリティサービスを準備しています。今のセキュリティ対策のご相談は、ICT・セキュリティでお受けしています。', href: 'service.html#k-ict', soon: true, img: 'svc-security.jpg' },
   { n: 'GROWTH MEDIA', en: 'MEDIA', sub: '社内報', h: '会社の想いを、伝わる形に', p: '紙の社内報、デジタルブック、Webまで。会社の考え方と社員の様子を伝える社内報を、企画から制作します。', href: 'newsletter-service.html', img: 'jp-meeting.jpg' },
@@ -222,7 +222,7 @@ const ncard = (p) => `<a href="news/${p.slug}.html" class="ncard nw rv" data-c="
 // 記事下の導線: 内容に合わせた関連ページ（最大3つ）＋お問い合わせ
 const nrel = (p) => {
   const t = p.title + p.body; const r = [];
-  if (/GROW|飲食|marimo|キッチンカー/i.test(t)) r.push(['sites/growth-lab/index.html#apply', 'Growth Lab：お店の初期診断（現状レポート）を申し込む'], ['business-food.html', '飲食事業部']);
+  if (/GROW|飲食|marimo|キッチンカー/i.test(t)) r.push(['sites/growth-lab/index.html#apply', 'Growth Lab：お店のGoogleマップ（MEO）診断を申し込む'], ['business-food.html', '飲食事業部']);
   if (/社内報|MB STORY/.test(t)) r.push([NEWSLETTER, 'デジタル社内報 MB STORY']);
   if (/書籍|著書|講演|講話/.test(t)) r.push(['e1000.html', 'アントレプレナーシップ1000']);
   if (/休業|休暇|遅延|ご注文/.test(t)) r.push(['partner.html', 'ご販売店様へ']);
@@ -419,7 +419,7 @@ const BZ = (f) => { if (f.startsWith('office-2026/')) return A(f); if (!f.includ
 const todoBox = (items) => (items.length ? `<section class="soft"><div class="wrap"><div class="todo rv"><h3>【要確認】公開前に確認が必要な点</h3><ul>${items.map((t) => `<li>${t}</li>`).join('')}</ul><p>この枠は確認用です（公開前に外します）。</p></div></div></section>` : '');
 // 専門サイト（ICT系）。事業案内（ICT）とトップで共用
 const SPEC_IMG = {"sites/concierge/index.html":"sites/concierge/chara/12-800.webp","sites/kintone/index.html":"assets/office-2026/office-1-800.webp","sites/pcs/index.html":"sites/pcs/img/trainer-a.webp","sites/growth-lab/index.html":"assets/business/food-marimo-1200.jpg","sites/senyo/index.html":"assets/business/food-hero-1200.jpg","sites/marimo/index.html":"assets/business/food-marimo-3-1200.jpg","sites/book/index.html":"assets/book-cover.webp"}; // トップの専門サイト欄の写真
-const SPEC_SITES = [['sites/concierge/index.html', 'MBコンシェル', 'ホームページ制作・ネットショップ構築・システム構築・Webマーケティングのご相談'], ['sites/kintone/index.html', 'kintone 導入支援', '専門家と一緒に進める「支援型導入」で、はじめてでも安心'], ['sites/pcs/index.html', 'COMMUNIA', '人と組織の可能性をひらく人財育成プロジェクト'], ['sites/growth-lab/index.html', 'Growth Lab', '山梨のお店の初期診断（現状レポート）を申し込む']];
+const SPEC_SITES = [['sites/concierge/index.html', 'MBコンシェル', 'ホームページ制作・ネットショップ構築・システム構築・Webマーケティングのご相談'], ['sites/kintone/index.html', 'kintone 導入支援', '専門家と一緒に進める「支援型導入」で、はじめてでも安心'], ['sites/pcs/index.html', 'COMMUNIA', '人と組織の可能性をひらく人財育成プロジェクト'], ['sites/growth-lab/index.html', 'Growth Lab', '山梨のお店のGoogleマップ（MEO）診断を申し込む']];
 const bizPages = [
   { id: 'bp', file: 'business-bp.html', en: 'Business Partner', short: 'ビジネスパートナー', ja: 'オフィス機器・サプライ卸売事業<br>（ビジネスパートナー）', title: 'ビジネスパートナー｜OA機器・サプライ品の卸売', desc: '全国のOAディーラー様・販売店様向けのOA機器・オフィスサプライ品の卸売。独自の受発注・販売管理システムと、山梨県南アルプス市の自社物流センターから全国へ発送します。',
     img: 'biz-bp-1200.jpg', office: [9, '電話とパソコンで対応する社員', '50% 45%'], team: 'bp-team.jpg', catch: '全国の販売店様の「売れる」を、支える。',
@@ -470,7 +470,7 @@ ${[
 ].map(([k, no, kana, name, h, p, dl, links, photos], i) => `<article class="store rv${i % 2 ? ' rev' : ''}"><div class="im"><img src="${BZ(`food-${k}.webp`)}" alt="${name}" loading="lazy"></div><div class="tx"><small>${no}</small><img class="lg" src="${BZ(`food-${k}-logo.webp`)}" alt="" loading="lazy"><p class="kana">${kana}</p><h3>${name}</h3><h4>${h}</h4><p>${p}</p>${photos ? `<div class="ph" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:16px">${photos.map((f) => `<img src="${BZ(f)}" alt="${name}の写真（公式サイトより）" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover">`).join('')}</div>` : ''}<dl>${dl.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl><div class="lk">${links.map(([u, t, local]) => (local ? `<a href="${u}">${t} →</a>` : `<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`)).join('')}</div></div></article>`).join('')}
 <div style="margin-top:72px">${sh('Group', '食に関わるグループ会社')}
 <div class="grid3"><div class="bz-of rv"><h3>合同会社センヨフーズ</h3><p>山梨県昭和町の精肉店「とことん871」の運営。</p></div><div class="bz-of rv"><h3>合同会社メディアブレインアグリエール</h3><p>山梨の魅力的な果物・農作物の栽培、卸売り。</p></div></div></div></div></section>`,
-    services: [['sites/growth-lab/index.html#apply', 'Growth Lab', 'お店の初期診断（現状レポート）を申し込む'], ['web.html', '売れるHP', '問い合わせ・予約が来るホームページ']],
+    services: [['sites/growth-lab/index.html#apply', 'Growth Lab', 'お店のGoogleマップ（MEO）診断を申し込む'], ['web.html', '売れるHP', '問い合わせ・予約が来るホームページ']],
     news: (p) => /marimo|キッチンカー|千与|千代|飲食|GROW|アグリエール/i.test(p.title + p.body), noWorks: '飲食事業部の取り組みは、下の「関連するお知らせ」でご紹介しています。',
     cta: ['飲食事業部に問い合わせる', 'other', 'food'],
     todo: ['キッチンカーの出店予定（日程・場所）は、現行サイトに情報がないため載せていません。今は Instagram へのリンクで案内しています。', 'キッチンカー「肉処 千代」と marimo café &amp; dining の運営会社の表記（メディアブレイン飲食事業部か、グループ会社か）をご確認ください。焼肉店「肉処 千与」は、公式サイトの記載どおり「運営：株式会社メディアブレイン」としています。', 'marimo café &amp; dining のメニュー・価格は、公式サイトに載っていないため載せていません。載せる場合は、おすすめメニューと価格をご提供ください。', '焼肉店の「2025年1月オープン」は現行サイトの記載で、公式サイトには記載がないため、今回は載せていません。載せる場合はご確認ください。', '焼肉店のコース・ランチの価格は、公式サイト（2026年10月時点）の記載です。価格が変わったときは、このページも更新が必要です。', '「公式サイトのコピー（確認用）」のリンクは社内確認用です。公開前に外すか、本番の公式サイトへのリンクだけにします。', '今後の出店・新店舗の予定があれば、載せるかどうかをご指示ください。'] },
@@ -2333,7 +2333,7 @@ ${c.points ? `<section class="sl-sec"><div class="sl-in"><h2 class="sl-h"><span>
 ${c.series ? `<section class="sl-sec"><div class="sl-in"><h2 class="sl-h"><span>TWO SERIES</span>2つのシリーズ</h2><div class="sl-ser">${c.series.map(([n, en, d], k) => `<div><b class="no">${pad(k + 1)}</b><small>${en}</small><h3>${esc(n)}</h3><p>${esc(d)}</p></div>`).join('')}</div></div></section>` : ''}
 ${c.items.length ? `<section class="sl-sec"><div class="sl-in"><h2 class="sl-h"><span>ARTICLES</span>記事一覧</h2><div class="sl-arts">${c.items.map(art).join('')}</div></div></section>` : ''}
 ${c.slots ? `<section class="sl-sec sl-lineup"><div class="sl-in"><h2 class="sl-h"><span>LINEUP</span>${c.slots}回のラインナップ</h2><div class="sl-slots${c.slots > 3 ? ' many' : ''}">${Array.from({ length: c.slots }, (_, i) => `<div class="sl-slot"><div class="t"><b>${pad(i + 1)}</b><span>[ ${BR[c.key]} ]</span></div><div class="fig">${sil}</div><p class="cs">coming<br>soon</p><dl><dt>肩書き</dt><dd>準備中</dd><dt>名前</dt><dd>○○ ○○</dd></dl><span class="ed" aria-hidden="true">MB STARLIGHT ${c.no}</span></div>`).join('')}</div><p class="sl-note">取材の準備を進めています。公開までお待ちください。</p></div></section>` : ''}
-${c.key === 'ai-it' ? `<section class="sl-sec"><div class="sl-in"><a class="sl-lab" href="sites/growth-lab/index.html"><small>GROWTH LAB</small><b>お店のデジタル活用は、まず Growth Lab の初期診断から。</b><span>Googleマップ・口コミ・SNS・ホームページを調べ、現状レポートにまとめてお渡しします。</span><i>初期診断（現状レポート）を申し込む ↗</i></a></div></section>` : ''}
+${c.key === 'ai-it' ? `<section class="sl-sec"><div class="sl-in"><a class="sl-lab" href="sites/growth-lab/index.html"><small>GROWTH LAB</small><b>お店のデジタル活用は、まず Growth Lab のGoogleマップ（MEO）診断から。</b><span>Googleビジネスプロフィールを中心に、地図での表示や口コミを調べ、現状レポートにまとめてお渡しします。</span><i>Googleマップ（MEO）診断を申し込む ↗</i></a></div></section>` : ''}
 <section class="sl-sec"><div class="sl-in"><div class="sl-cta"><p>${esc(c.cta[2])}</p><a class="sl-btn" href="${c.cta[0]}">${esc(c.cta[1])} →</a></div></div></section>
 ${others(c)}`));
 }
@@ -2361,7 +2361,7 @@ for (const file of STORY_PENDING) {
 ${card('is-sl', 'starlight/index.html', 'assets/story/crop/202510-p2-2.jpg', 'OWNED MEDIA', 'STAR<em>LIGHT</em>', '山梨で光る人と、はたらくヒントを。', '読む')}
 ${card('is-ms', 'mbstory/index.html', ms.cover, 'IN-HOUSE NEWSLETTER', '<b>MB</b> STOR<em>Y</em>', '人を大切にする会社の、毎日の物語。最新号 ' + ms.latest, '読む')}
 ${card('is-cm', 'sites/pcs/index.html', 'sites/pcs/img/trainer-a.webp', 'HUMAN DEVELOPMENT', 'COMMUNIA', 'コミュニケーションは、センスではなく技術。', '見る')}
-${card('is-gl', 'sites/growth-lab/index.html', 'assets/business/food-marimo-1200.jpg', 'DIGITAL FOR SHOPS', 'GROWTH LAB<em>.</em>', '山梨のお店の初期診断（現状レポート）。', '申し込む')}
+${card('is-gl', 'sites/growth-lab/index.html', 'assets/business/food-marimo-1200.jpg', 'DIGITAL FOR SHOPS', 'GROWTH LAB<em>.</em>', '山梨のお店のGoogleマップ（MEO）診断。', '申し込む')}
 </div></div></section>`;
     } else if (!c) out = bn('starlight/index.html', '読みもの「MB STARLIGHT」', '山梨で挑戦する人、社員、仕事に役立つAI・IT・オフィスの話を届けます。');
     else if (!c.items.length) out = bn(`starlight/${c.key}.html`, `${c.no}　${esc(c.name)}`, `${esc(c.desc)}（準備中）`);
