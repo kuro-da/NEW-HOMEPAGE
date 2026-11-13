@@ -2543,3 +2543,24 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
 @media (max-width:760px){.jd-tabs{top:60px;overflow-x:auto;flex-wrap:nowrap}.jd-tabs button{flex:none}.jd-feat{padding:30px 20px}}
 @media (max-width:420px){.trio ul li{font-size:14px}.trio ul{column-gap:12px}}
 .cta-band .cta-hr{margin:6px auto 0;font-size:13px;opacity:.85}
+
+/* 課題から探す: 業種の窓（2026-11-13） */
+.indw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+.indw-c{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(220px,22vw,300px);overflow:hidden;isolation:isolate;color:#fff;background:#111}
+.indw-im{position:absolute;inset:0;z-index:-1}
+.indw-im img{width:100%;height:100%;object-fit:cover;filter:brightness(.5);transition:transform 1.6s ease,filter .8s}
+.indw-c:hover .indw-im img{transform:scale(1.06);filter:brightness(.62)}
+.indw-tx{display:flex;flex-direction:column;gap:4px;padding:20px 22px 18px;border-bottom:3px solid var(--red)}
+.indw-tx small{font-family:var(--en);font-size:11px;letter-spacing:.2em;color:#ff8a83}
+.indw-tx b{font-size:clamp(18px,1.8vw,22px);font-weight:900;letter-spacing:.06em}
+.indw-tx>span{font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.85)}
+.indw-tx em{font-style:normal;font-weight:700;font-size:12.5px;margin-top:6px}
+.indw-c:hover em{color:#ff8a83}
+.sol-all{margin-top:72px;border-top:1px solid var(--line)}
+.sol-all>summary{list-style:none;cursor:pointer;padding:22px 48px 22px 0;position:relative;font-weight:900;font-size:16px}
+.sol-all>summary::-webkit-details-marker{display:none}
+.sol-all>summary::after{content:"+";position:absolute;right:8px;top:14px;font-size:28px;font-weight:400;color:var(--red)}
+.sol-all[open]>summary::after{content:"−"}
+.sol-all[open]>summary{margin-bottom:32px}
+@media (max-width:900px){.indw{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.indw{grid-template-columns:1fr}.indw-c{min-height:180px}}
