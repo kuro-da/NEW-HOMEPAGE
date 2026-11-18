@@ -2606,3 +2606,14 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
 .ag-more[open]>summary::after{content:"−"}
 .ag-more[open]>summary{margin-bottom:2px}
 .ag-more .aim-c.rv{opacity:1;transform:none}
+/* GROWTH CYBER PROTECT 写真・資料の図（2026-11-18） */
+.gcp-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;margin-top:40px}
+.gcp-fig{background:#fff;border:1px solid var(--line);margin:0}
+.gcp-fig img{width:100%;height:auto}
+.gcp-fig figcaption{font-size:13px;color:var(--mute);padding:12px 16px;border-top:1px solid var(--line)}
+.gcp-fig-w{margin-top:20px}
+.gcp-sup .wrap+.wrap{margin-top:32px}
+.gcp-ph{overflow:hidden;margin-bottom:28px}
+.gcp-ph img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.gcp-ph-w img{aspect-ratio:21/8}
+.gcp-a{color:var(--red);text-decoration:underline;text-underline-offset:3px}

@@ -2788,7 +2788,7 @@ page('growth360.html', 'GROWTH 360｜会社の成長を、360度から支える�
 
 // ---------- growth-cyber-protect.html（GROWTH CYBER PROTECT。2026-11-18） ----------
 // 内容の根拠: 「アクロニス情報セキュリティ6か条対応パック」チラシ（202604MB修正）と「医療福祉現場の次世代セキュリティ対策」資料。
-// 料金はチラシの記載（1台・月額・税抜）のみ。初期費用・契約期間・最低台数は資料に記載がないため書かない（質問リスト）。大げさな言い回しは使わない。
+// 料金はチラシの記載（1台・月額・税抜）のみ（2026-11-18 黒田さん掲載OK）。6か条の出典は IPA ガイドライン第4.0版（黒田さん確認済み）。初期費用・契約期間・最低台数は資料に記載がないため書かない（質問リスト）。大げさな言い回しは使わない。
 {
   const SIX = [
     ['OS・ソフトは最新？', '修正プログラムを適用し、最新の状態で使っていますか。'],
@@ -2824,25 +2824,31 @@ page('growth360.html', 'GROWTH 360｜会社の成長を、360度から支える�
 <div class="split gcp-in"><div class="rv">${sh('About', 'GROWTH CYBER PROTECT とは')}<p class="bz-p">GROWTH CYBER PROTECT（グロース・サイバー・プロテクト）は、Acronis（アクロニス）のセキュリティとバックアップの仕組みを使ったサービスです。ウイルス対策、パソコンの管理、データのバックアップと復元を、1つの管理画面で行います。</p><p class="bz-p">専任のIT担当者がいない会社や施設でも続けられるよう、初期設定から日々の見守りまで、メディアブレインが伴走します。</p><div class="pd-cta">${gcpCta()}</div></div>
 <div class="gcp-logo rv"><img src="assets/gcp-logo.png" alt="GROWTH Cyber Protect のロゴ" width="242" height="237"></div></div></div></section>
 <section class="soft"><div class="wrap">${sh('Self Check', '「情報セキュリティ6か条」セルフチェック')}
-<p class="bz-p rv">サイバー攻撃の手口は年々巧妙になっています。まずは、いまの状態を6つの問いで確かめてみてください。「いいえ」「わからない」がある項目から、対策を始めるのがおすすめです。</p>
+<p class="bz-p rv">IPA（情報処理推進機構）の「中小企業の情報セキュリティ対策ガイドライン」第4.0版で、これまでの「情報セキュリティ5か条」に「バックアップを取ろう!」が加わり、「情報セキュリティ6か条」になりました（<a class="gcp-a" href="https://www.ipa.go.jp/security/guide/sme/about.html" target="_blank" rel="noopener">IPA のページ ↗</a>）。まずは、いまの状態を6つの問いで確かめてみてください。「いいえ」「わからない」がある項目から、対策を始めるのがおすすめです。</p>
 <ol class="gcp-six">${SIX.map(([h, t], i) => `<li class="rv${i === 5 ? ' is-key' : ''}"><b>${i + 1}</b><div><h3>${h}${i === 5 ? '<em>特に大切</em>' : ''}</h3><p>${t}</p></div></li>`).join('')}</ol>
 <p class="note rv">6つ目のバックアップは、感染や故障のあとに業務を戻すための備えです。ウイルス対策だけでは、暗号化されたデータは元に戻せません。</p></div></section>
 <section><div class="wrap">${sh('Feature', '特長')}
 <div class="bz-st">${FEAT.map(([h, t], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${h}</h3><p>${t}</p></div>`).join('')}</div>
+<div class="gcp-figs"><figure class="gcp-fig rv"><img src="assets/gcp/gcp-solution.jpg" alt="セキュリティ・バックアップ・パソコン管理を、1つのソフトと1つの管理画面で" loading="lazy"><figcaption>セキュリティ・バックアップ・パソコン管理を、1つのソフトと1つの管理画面で</figcaption></figure><figure class="gcp-fig rv"><img src="assets/gcp/gcp-restore.jpg" alt="ウイルス対策だけの場合との違い。検知して止め、バックアップから戻す" loading="lazy"><figcaption>ウイルス対策だけの場合との違い。検知して止め、バックアップから戻す</figcaption></figure></div>
 <h3 class="bz-h rv" style="margin-top:48px">機能ごとにソフトを組み合わせる場合との違い</h3>
-<div class="gcp-tw rv"><table class="pd-tbl gcp-tbl"><thead><tr><th>比べること</th><th>ソフトを組み合わせる場合</th><th>GROWTH CYBER PROTECT</th></tr></thead><tbody>${COMP.map((r) => `<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div></div></section>
+<div class="gcp-tw rv"><table class="pd-tbl gcp-tbl"><thead><tr><th>比べること</th><th>ソフトを組み合わせる場合</th><th>GROWTH CYBER PROTECT</th></tr></thead><tbody>${COMP.map((r) => `<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
+<h3 class="bz-h rv" style="margin-top:48px">今のウイルス対策ソフトの契約が残っていても</h3><figure class="gcp-fig rv gcp-fig-w"><img src="assets/gcp/gcp-coexist.jpg" alt="すぐに入れ替える方法と、契約が終わるまで共存させて段階的に移る方法から選べます" loading="lazy"><figcaption>すぐに入れ替える方法と、契約が終わるまで共存させて段階的に移る方法から選べます</figcaption></figure></div></section>
+<section class="gcp-sup"><div class="wrap split" style="align-items:center"><div class="im rv"><img src="assets/stock/${STK('jp-callcenter.jpg', 'headset-smile.jpg')}" alt="" loading="lazy"></div><div class="rv">${sh('Support', '導入して終わりにしない')}<p class="bz-p">管理画面で、パソコンごとの保護の状態やアラートをまとめて確認できます。専任の担当者がいなくても、メディアブレインが状況を把握し、プロプランではリモートデスクトップでパソコンに入って対応します。</p><p class="bz-p">専門用語をなるべく使わずにご説明し、地域の窓口として運用を続けて支えます。</p></div></div>
+<div class="wrap"><figure class="gcp-fig gcp-fig-w rv"><img src="assets/gcp/gcp-support.jpg" alt="管理画面で保護の状態を見える化し、メディアブレインがリモートで対応するしくみ" loading="lazy"><figcaption>管理画面で保護の状態を見える化し、メディアブレインがリモートで対応します</figcaption></figure></div></section>
 <section class="soft" id="plan"><div class="wrap">${sh('Plan', 'プランと料金')}
+<div class="gcp-ph gcp-ph-w rv"><img src="assets/stock/${STK('blog-data-backup-basics.jpg')}" alt="" loading="lazy"></div>
 <p class="bz-p rv">必要な機能を、必要な台数分だけ月額で使えます。「防御」のプランと「バックアップ」を組み合わせて選べます。1台から始められます。</p>
 <div class="gcp-plans">${PLANS.map(([n, en, pr, unit, items, six], i) => `<div class="gcp-plan rv${i === 1 ? ' is-pick' : ''}"><small>${en}</small><h3>${n}</h3><p class="gcp-pr"><b>${pr}</b><span>／${unit}</span></p><ul>${items.map((t) => `<li>${t}</li>`).join('')}</ul><p class="gcp-six-t">6か条の対応項目：${six}</p></div>`).join('')}</div>
 <p class="note rv">料金は税抜です。台数やご利用の環境によって、お見積りの内容は変わります。</p></div></section>
 <section><div class="wrap split" style="align-items:start"><div class="rv">${sh('For You', 'こんな会社・施設に')}<ul class="pain"><li>専任のIT担当者がいない</li><li>ウイルス対策・バックアップ・パソコン管理のソフトがばらばらで、どの画面を見ればいいか分からない</li><li>バックアップはあるが、本当に元に戻せるか試したことがない</li><li>取引先から、セキュリティ対策の状況を聞かれるようになった</li></ul></div>
-<div class="rv">${sh('Medical & Care', '医療・福祉・保育の現場にも')}<p class="bz-p">患者さま・利用者さまの情報を扱い、システムを止められない現場ほど、「防ぐ」と「戻す」の両方の備えが必要です。専門用語をなるべく使わずにご説明し、まずは大事なサーバーやパソコン1台からのお試しをご提案します。</p></div></div></section>
+<div class="rv"><div class="gcp-ph"><img src="assets/stock/${STK('jp-care.jpg', 'svc-care.jpg')}" alt="" loading="lazy"></div>${sh('Medical & Care', '医療・福祉・保育の現場にも')}<p class="bz-p">患者さま・利用者さまの情報を扱い、システムを止められない現場ほど、「防ぐ」と「戻す」の両方の備えが必要です。専門用語をなるべく使わずにご説明し、まずは大事なサーバーやパソコン1台からのお試しをご提案します。</p></div></div></section>
 <section class="soft"><div class="wrap">${sh('Flow', '導入の流れ')}
+<div class="gcp-ph gcp-ph-w rv"><img src="assets/stock/${STK('hands-laptops.jpg')}" alt="" loading="lazy"></div>
 <div class="bz-st">${STEPS.map(([h, t], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${h}</h3><p>${t}</p></div>`).join('')}</div></div></section>
 ${faqSec(FAQ)}
 <section class="soft"><div class="wrap">${sh('Related', '関連するサービス・商品', 'service.html#k-ict')}
 <div class="grid4"><a href="service.html#k-ict" class="bz-link rv"><b>ICT・セキュリティ</b><span>ICTを安心して使える状態に</span><i>VIEW</i></a><a href="products/security.html" class="bz-link rv"><b>オフィスセキュリティ（UTM）</b><span>ネットワークの入口で、まとめて守る</span><i>VIEW</i></a><a href="products/nas.html" class="bz-link rv"><b>NAS</b><span>社内のデータを保管・共有する</span><i>VIEW</i></a><a href="growth360.html" class="bz-link rv"><b>GROWTH 360</b><span>会社の成長を、360度から支えるシリーズ</span><i>VIEW</i></a></div></div></section>
-${todoBox(['料金（500円・800円・3,000円／200GB・追加2,000円／100GB）はチラシの記載どおり載せています。「商品の価格は載せない」の方針の例外にしてよいか確認が必要です（不可ならプラン欄の金額だけ外します）。', '「情報セキュリティ6か条」は、チラシにある「IPAのガイドラインが改訂され、バックアップを加えた6か条が基準になった」という説明の出典を確認できていないため、ページではIPAの名前を出していません。出典（資料名・版）をお知らせください。', '初期費用・最低契約期間・最低台数・サーバー向けの料金は、元資料に記載がないため書いていません。', 'ロゴは提案資料の画像（242px）を使っています。原寸のロゴデータがあれば差し替えます。'])}
+${todoBox(['初期費用・最低契約期間・最低台数・サーバー向けの料金は、元資料に記載がないため書いていません。', 'ロゴは提案資料の画像（242px）を使っています。原寸のロゴデータがあれば差し替えます。'])}
 <section><div class="wrap"><div class="post-cta" style="max-width:none"><p>GROWTH CYBER PROTECT のご相談・お見積りは無料です。お問い合わせフォームまたはお電話（${TEL}）でどうぞ。</p>${gcpCta()}</div>
 <script type="application/ld+json">${ld}</script></div></section>`);
 }
