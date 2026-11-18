@@ -2598,3 +2598,11 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
 .gcp-plan li{padding-left:16px;position:relative}
 .gcp-plan li::before{content:"";position:absolute;left:0;top:.75em;width:7px;height:7px;background:var(--red)}
 .gcp-six-t{margin-top:16px;font-size:12.5px;color:var(--mute)}
+/* AIアプリ開発: 分野ごとの「ほかのN件」開閉（2026-11-18 試作） */
+.ag-more{margin-top:2px}
+.ag-more>summary{list-style:none;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:10px;padding:16px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:14px;color:var(--red)}
+.ag-more>summary::-webkit-details-marker{display:none}
+.ag-more>summary::after{content:"+";font-family:var(--en);font-size:20px;line-height:1}
+.ag-more[open]>summary::after{content:"−"}
+.ag-more[open]>summary{margin-bottom:2px}
+.ag-more .aim-c.rv{opacity:1;transform:none}
