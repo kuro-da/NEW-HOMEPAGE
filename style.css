@@ -2615,7 +2615,7 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
 .gcp-sup .wrap+.wrap{margin-top:32px}
 .gcp-ph{overflow:hidden;margin-bottom:28px}
 .gcp-ph img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.gcp-ph-w img{aspect-ratio:21/8}
+.gcp-ph-w img{aspect-ratio:auto;height:clamp(120px,16vw,220px)}
 .gcp-a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
 /* 社内報: 届く先（役割）と「ひとつの取材を何度も」（2026-11-18） */
 .ns-role{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:28px}
