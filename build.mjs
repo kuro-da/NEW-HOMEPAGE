@@ -1941,8 +1941,8 @@ page('newsletter-service.html', '社内報・広報誌制作｜採用・社内�
 <section><div class="wrap">${sh('Works', '制作事例：メディアブレインの社内報')}
 <p class="ns-note rv">私たちが自社で毎月発行している社内報「MB STORY」です。紙の社内報を、Webで読めるオウンドメディアとデジタルブックでも公開しています。</p>
 <div class="ns-works">
-<a class="ns-card rv" href="story/index.html"><div class="ns-shot"><div class="ns-bar"><i></i><i></i><i></i><span>MB STORY</span></div><div class="ns-web">${['202610-p3-1', '202610-p1-1', '202610-p4-1', '202610-p2-1', '202610-p5-1', '202610-p2-2'].map((f) => `<img src="${A(`story/crop/${f}.jpg`)}" alt="" loading="lazy">`).join('')}</div></div><small>WEB</small><b>MB STORY（Web版）</b><span>社内報の記事を、スマホやパソコンで読めるオウンドメディアにしました。</span><em>サイトを見る →</em></a>
-<a class="ns-card rv" href="${NEWSLETTER}"><div class="ns-shot"><div class="ns-bar"><i></i><i></i><i></i><span>DIGITAL BOOK</span></div><div class="ns-book"><img src="${A('story/202610-p1.jpg')}" alt="" loading="lazy"><img src="${A('story/202610-p2.jpg')}" alt="" loading="lazy"></div></div><small>DIGITAL BOOK</small><b>MB STORY（デジタルブック）</b><span>紙面のまま、ページをめくって読めます。</span><em>デジタルブックを見る →</em></a>
+<a class="ns-card rv" href="story/index.html"><div class="ns-shot"><div class="ns-bar"><i></i><i></i><i></i><span>MB STORY</span></div><div class="ns-web">${['202610-p3-1', '202610-p4-1', '202610-p2-1', '202610-p5-1', '202610-p2-2', '202610-p5-2'].map((f) => `<img src="${A(`story/crop/${f}.jpg`)}" alt="" loading="lazy">`).join('')}</div></div><small>WEB</small><b>MB STORY（Web版）</b><span>社内報の記事を、スマホやパソコンで読めるオウンドメディアにしました。</span><em>サイトを見る →</em></a>
+<a class="ns-card rv" href="${NEWSLETTER}"><div class="ns-shot"><div class="ns-bar"><i></i><i></i><i></i><span>DIGITAL BOOK</span></div><div class="ns-book"><img src="${A('story/202610-p3.jpg')}" alt="" loading="lazy"><img src="${A('story/202610-p4.jpg')}" alt="" loading="lazy"></div></div><small>DIGITAL BOOK</small><b>MB STORY（デジタルブック）</b><span>紙面のまま、ページをめくって読めます。</span><em>デジタルブックを見る →</em></a>
 </div></div></section>
 
 <section><div class="wrap">${sh('Strength', 'メディアブレインの社内報づくり 3つの強み')}
