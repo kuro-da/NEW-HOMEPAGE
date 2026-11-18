@@ -143,7 +143,7 @@ const AI_GOF = { knowledge: 'docs', document: 'docs', reading: 'docs', chat: 'cu
 const faqSec = (faq, cls = '') => faq?.length ? `<section${cls}><div class="wrap">${sh('FAQ', 'よくあるご質問')}<div class="faq">${faq.map(([q, an]) => `<details class="rv"><summary>${esc(q)}</summary><p>${esc(an)}</p></details>`).join('')}</div><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, an]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: an } })) })}</script></div></section>` : '';
 const G360 = [
   { n: 'GROWTH PLUS+', en: 'SALES', h: '営業が育ち、売上が伸びる', p: '一人ひとりの成長を支える、営業の成長支援アプリケーション。AIが個性に合わせて声をかけ、朝・昼・夜の短いサイクルで行動を習慣に変えます。', href: 'sites/growth/index.html', img: 'jp-manager.jpg' },
-  { n: 'GROWTH LAB', en: 'SHOP', h: '山梨のお店を、デジタルで育てる', p: 'まずはGoogleマップ（MEO）診断で、ビジネスプロフィール・地図での表示・口コミを調べ、KGI・KPIまで入った現状レポートをお渡しします。お店の現場を知る私たちが、一緒に考えます。', href: 'sites/growth-lab/index.html', img: 'jp-shop.jpg' },
+  { n: 'GROWTH LAB', en: 'SHOP', h: '山梨のお店を、デジタルで育てる', p: 'まずはGoogleマップ（MEO）診断で、ビジネスプロフィール・地図での表示・口コミを調べ、KGI・KPIまで入った現状レポートをお渡しします。お店の現場を知る私たちが、一緒に考えます。', href: 'sites/growth-lab/index.html', img: 'svc-retail.jpg' },
   { n: 'GROWTH PRINTER', en: 'PRINT', sub: 'Gプリ', h: '初期費用0円で、プリンターを', p: '本体費用と導入費用が無料で、初期費用0円で導入できるプリンターのサービス（導入には一部条件があります）。', href: 'products/gift-printer.html', img: 'jp-docs.jpg' },
   { n: 'GROWTH CYBER PROTECT', en: 'SECURITY', h: '会社の情報を、守り続ける', p: 'Acronis のセキュリティとバックアップを使い、ウイルス対策・パソコンの管理・データの復元を1つの画面で。1台・月額500円（税抜）から始められます。', href: 'growth-cyber-protect.html', img: 'svc-security.jpg' },
   { n: 'GROWTH MEDIA', en: 'MEDIA', sub: '社内報', h: '会社の想いを、伝わる形に', p: '紙の社内報、デジタルブック、Webまで。会社の考え方と社員の様子を伝える社内報を、企画から制作します。', href: 'newsletter-service.html', img: 'jp-meeting.jpg' },
@@ -1914,17 +1914,31 @@ ${faqSec(PAGE_FAQ.BRAND, ' class="soft"')}
 {
 const nsStep = (list, start) => `<ol class="ns-steps">${list.map(([b, p], i) => `<li class="rv"><i>${String(i + start).padStart(2, '0')}</i><div><b>${b}</b><span>${p}</span></div></li>`).join('')}</ol>`;
 const nsTelop = ['IN-HOUSE NEWSLETTER', 'PLANNING', 'INTERVIEW', 'PHOTOGRAPHY', 'WRITING', 'DESIGN', 'PRINT', 'WEB', 'DIGITAL BOOK'].map((t) => `<span>${t}</span>`).join('');
-page('newsletter-service.html', '社内報制作｜企画から撮影・デザイン・印刷・Web化まで', '毎月デジタル社内報「MB STORY」を発行するメディアブレインが、御社の社内報を企画から取材・撮影・原稿・デザイン・印刷・Web化まで一緒につくります。準備期間約2か月、撮影は毎号1回まで無料（拘束2時間まで）。', `<section class="ns-fv"><div class="ns-fv-bg" aria-hidden="true">${['202608-p1', '202606-p1', '202605-p1', '202604-p1', '202603-p1'].map((f) => `<img src="${A(`story/${f}.jpg`)}" alt="">`).join('')}</div>
+page('newsletter-service.html', '社内報・広報誌制作｜採用・社内のファンづくり・ご家族・SNSまで', '社内報（広報誌）は、会社を社外に紹介するだけのものではありません。採用、社内のファンづくり、社員のご家族への発信、SNSの素材まで。毎月デジタル社内報「MB STORY」を発行するメディアブレインが、御社の社内報を企画から取材・撮影・原稿・デザイン・印刷・Web化まで一緒につくります。準備期間約2か月、撮影は毎号1回まで無料（拘束2時間まで）。', `<section class="ns-fv"><div class="ns-fv-bg" aria-hidden="true">${['202608-p1', '202606-p1', '202605-p1', '202604-p1', '202603-p1'].map((f) => `<img src="${A(`story/${f}.jpg`)}" alt="">`).join('')}</div>
 <div class="wrap"><div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / 社内報制作</div>
-<div class="ns-fv-in"><div class="en-l">IN-HOUSE NEWSLETTER</div><h1>社員の声が届き合う、<br>社内報をつくる。</h1>
-<p class="ns-sub">企画・取材・撮影・デザイン・印刷・Web化まで、まとめてお任せください。</p>
-<p class="ns-lead">自社で毎月、社内報「MB STORY」を発行している私たちが、御社の社内報を企画から一緒につくります。紙でも、Webでも。</p>
+<div class="ns-fv-in"><div class="en-l">IN-HOUSE NEWSLETTER</div><h1>社内報は、<br>会社のファンをつくる<br>メディアになる。</h1>
+<p class="ns-sub">採用・社員・ご家族・SNS・お取引先へ。ひとつの取材を、何通りにも届けます。</p>
+<p class="ns-lead">社内報（広報誌）は、どんな会社かを社外に伝えるだけのものではありません。自社で毎月「MB STORY」を発行している私たちが、御社の社内報を企画から一緒につくります。紙でも、Webでも。</p>
 <div class="ns-btns"><a class="btn" href="contact.html?kind=consult&amp;topic=newsletter">まずは相談する →</a><a class="btn line" href="story/index.html">MB STORYを読む</a></div></div></div></section>
 
 <section><div class="wrap split"><div class="im rv"><img src="${A('news/2025-08-newsletter-2.webp')}" alt="メディアブレインの社内報 MB STORY" loading="lazy"></div><div class="rv">
-<h4 class="nl-h4">こんなお悩みはありませんか</h4><ul class="pain">${['社内報をつくりたいが、専任の担当者がいない', '始めても、ネタ切れで続かない', 'つくっても、社員に読まれているか分からない', '紙とWeb、どちらがいいのか決められない', '社長の想いや、頑張っている社員の姿を届けたい'].map((t) => `<li>${t}</li>`).join('')}</ul></div></div></section>
+<h4 class="nl-h4">こんなお悩みはありませんか</h4><ul class="pain">${['求人を出しても、会社の雰囲気や働く人の姿が伝わらない', '理念や社長の想いが、現場の社員まで届いていない', '社員のご家族に、どんな仕事をしているか知ってもらえていない', 'SNSを始めたが、投稿するネタが続かない', '社内報をつくりたいが、専任の担当者がいない・ネタ切れで続かない'].map((t) => `<li>${t}</li>`).join('')}</ul></div></div></section>
 
-<section class="soft"><div class="wrap">${sh('Works', '制作事例：メディアブレインの社内報')}
+<section class="soft ns-role-s"><div class="wrap">${sh('Purpose', '社内報（広報誌）が届く先は、社外だけではありません')}
+<p class="ns-note rv">社内報というと「会社の出来事を社外に紹介するもの」と思われがちです。けれど、社員の言葉と姿をていねいに取材した記事は、読む人によって違う役割を果たします。</p>
+<div class="ns-role">${[
+  ['jp-young.jpg', 'RECRUITING', '採用', '求人票では伝わらない、職場の空気と働く人の顔を伝えます。応募を迷っている人や内定者に読んでもらうことで、入社前と入社後のギャップを小さくできます。', '採用に使いたい'],
+  ['gp-team-talk.jpg', 'INNER FANS', '社内にファンをつくる', '他部署の仕事や、同僚の頑張りを知ることで、社員が自分の会社を好きになっていきます。理念を「掲げるもの」から「行動で見えるもの」にします。', '社員のファンをつくりたい'],
+  ['jp-booklet.jpg', 'FAMILY', '社員のご家族へ', '紙の社内報は家に持ち帰れます。ご家族が「こんな仕事をしているんだ」と知ることが、働く人の安心と誇りにつながります。', 'ご家族にも届けたい'],
+  ['walk-tablet.jpg', 'SNS', 'SNSでの発信', '取材した写真と言葉は、そのままSNSの素材になります。記事を短く切り出せば、ネタ切れに悩まずに発信を続けられます。', 'SNSに生かしたい'],
+  ['jp-handshake.jpg', 'CLIENTS', 'お客様・お取引先へ', '営業の場で手渡したり、Webで公開したりすることで、会社の考え方や人柄が伝わり、信頼のきっかけになります。', '営業・取引先に使いたい'],
+  ['jp-city.jpg', 'COMMUNITY', '地域・これからの仲間へ', '地域での活動や、会社が大切にしていることを発信し続けることが、地元で「知っている会社」になる近道です。', '地域に発信したい'],
+].map(([img, en, h, p, ref]) => `<div class="ns-role-c rv">${STK(img) ? `<div class="ns-role-im"><img src="assets/stock/${STK(img)}" alt="" loading="lazy"></div>` : ''}<small>${en}</small><h3>${h}</h3><p>${p}</p><a href="contact.html?kind=consult&amp;topic=newsletter&amp;ref=${encodeURIComponent('社内報：' + ref)}">「${ref}」と相談する →</a></div>`).join('')}</div>
+<div class="ns-multi rv"><div><small>ONE STORY, MANY WAYS</small><h3>ひとつの取材を、何度も使う。</h3><p>1回の取材で集めた言葉と写真を、届ける相手に合わせて形を変えて使います。社内報だけで終わらせないから、手間に見合う効果が出やすくなります。</p></div>
+<ol>${['紙の社内報（社員・ご家族）', 'Web社内報・デジタルブック（求職者・お客様）', '採用サイト・求人の記事', 'SNSの投稿（写真と短い文）', '会社案内・営業資料'].map((t) => `<li>${t}</li>`).join('')}</ol></div>
+</div></section>
+
+<section><div class="wrap">${sh('Works', '制作事例：メディアブレインの社内報')}
 <p class="ns-note rv">私たちが自社で毎月発行している社内報「MB STORY」です。紙の社内報を、Webで読めるオウンドメディアとデジタルブックでも公開しています。</p>
 <div class="ns-works">
 <a class="ns-card rv" href="story/index.html"><div class="ns-shot"><div class="ns-bar"><i></i><i></i><i></i><span>MB STORY</span></div><div class="ns-web">${['202608-p1-1', '202608-p2-1', '202608-p3-1', '202608-p4-1', '202608-p2-2', '202608-p5-1'].map((f) => `<img src="${A(`story/crop/${f}.jpg`)}" alt="" loading="lazy">`).join('')}</div></div><small>WEB</small><b>MB STORY（Web版）</b><span>社内報の記事を、スマホやパソコンで読めるオウンドメディアにしました。</span><em>サイトを見る →</em></a>
@@ -1957,7 +1971,7 @@ ${nsStep([['テーマ・方向性の設定', '社内報で何を伝えたいの�
 <h3 class="nl-ph rv" style="margin-top:48px"><span>発行開始後</span>毎月</h3>
 ${nsStep([['フレームワークで制作', '決めたフレームに沿って、取材・撮影・原稿・デザインを進めます。'], ['発行（印刷・Web）', '紙・Web・デジタルブックなど、ご希望の形で発行します。'], ['来月号のすり合わせ', '毎月、次の号の内容と取材先・撮影の予定をすり合わせます。続けるうちに、社内から自然にネタが集まるようになります。']], 4)}</div></section>
 
-<section class="ns-cta"><div class="wrap"><div class="en-l">CONTACT</div><h2>まずは、つくりたい社内報の<br>イメージをお聞かせください。</h2><p>MB STORYを見本にご説明します。どこから始めればよいか分からない段階からご相談いただけます（お電話 ${TEL}）。</p><div class="ns-btns"><a class="btn white" href="contact.html?kind=consult&amp;topic=newsletter">社内報づくりを相談する →</a><a class="btn line-w" href="story/index.html">MB STORYを読む</a></div>
+<section class="ns-cta"><div class="wrap"><div class="en-l">CONTACT</div><h2>「誰に届けたいか」を、<br>ひとつ教えてください。</h2><p>採用、社員、ご家族、SNS、お取引先。届けたい相手が決まれば、合う形が見えてきます。MB STORYを見本にご説明します。どこから始めればよいか分からない段階からご相談いただけます（お電話 ${TEL}）。</p><div class="ns-btns"><a class="btn white" href="contact.html?kind=consult&amp;topic=newsletter">社内報づくりを相談する →</a><a class="btn line-w" href="story/index.html">MB STORYを読む</a></div>
 <div class="ns-rel">${[['branding.html', 'なぜインナーから始めるのか'], ['inner-branding.html', 'インナーブランディング'], [NEWSLETTER, 'MB STORY（デジタルブック）']].map(([h, b]) => `<a href="${h}">${b} →</a>`).join('')}</div></div></section>`, { noCta: true });
 }
 
