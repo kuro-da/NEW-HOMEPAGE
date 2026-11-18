@@ -332,6 +332,12 @@ a.kz-n{text-decoration:none;color:inherit}a.kz-n em{display:inline-block;margin-
 .kc h3{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:19px;line-height:1.6;margin:0}
 .kc .chips{margin-top:auto}
 .kc .more{margin-top:6px}
+.kg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.kg .card.kc{display:flex;flex-direction:column;gap:12px;padding:22px 18px 20px;border:1px solid var(--line);background:#fff;transition:.3s}
+.kg .kc .kn{font-size:38px}
+.kg .kc h3{font-size:16.5px;line-height:1.65}
+@media(max-width:1100px){.kg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.kg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.kg .card.kc{padding:18px 14px 16px}.kg .kc h3{font-size:15px}}
 
 /* ---------- GROWTH PLUS+  (taste follows media-b.com/growth/ : cream / warm brown ink / #CE3C2C / Noto Sans JP + Montserrat / 8px buttons) ---------- */
 .slide.gp-s,.gp,.pcard.gpc{--g-red:#CE3C2C;--g-red-d:#AD2D1F;--g-pale:#FAEDEA;--g-bg:#FEFBF7;--g-bg2:#F7F0E9;--g-sand:#F1E6DA;--g-ink:#3A2F26;--g-gray:#7A6B5C;--g-line:rgba(58,47,38,.10);color:var(--g-ink);font-family:"Noto Sans JP",sans-serif}

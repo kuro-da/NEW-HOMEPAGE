@@ -1493,7 +1493,7 @@ ${sh('News', 'お知らせ', 'news.html')}
 ${sh('Service', 'お客様のコトから選ぶ', 'service.html')}
 <p class="lead rv" style="margin:-16px 0 32px">私たちが売るのは「モノ」ではなく、お客様が「こうなる」コトです。</p>
 <div class="ix3 rv"><a href="service.html#find-issue"><small>BY ISSUE</small><b>課題から探す</b><span>${SCATS.length}分野・${solutions.length}のお困りごとから</span><i>${solutions.length}</i></a><a href="service.html#find-product"><small>BY PRODUCT</small><b>商品・サービスから探す</b><span>${PCATS.length}カテゴリの商品・サービスから</span><i>${new Set(PCATS.flatMap((c) => c.items)).size}</i></a><a href="solutions.html#industry"><small>BY INDUSTRY</small><b>業種から探す</b><span>オフィス・建設・製造・店舗・介護・学校・自治体・観光・農業</span><i>${INDS.length}</i></a></div>
-<div class="hs">${kotos.map((k) => `<a href="service.html#k-${k.id}" class="card kc rv"><span class="kn">${k.n}</span><h3>${k.koto}</h3><div class="chips">${k.tags.slice(0, 3).map((t) => `<span>${t}</span>`).join('')}</div><span class="more">MORE</span></a>`).join('')}</div></div></section>
+<div class="kg">${kotos.map((k) => `<a href="service.html#k-${k.id}" class="card kc rv"><span class="kn">${k.n}</span><h3>${k.koto}</h3><div class="chips">${k.tags.slice(0, 3).map((t) => `<span>${t}</span>`).join('')}</div><span class="more">MORE</span></a>`).join('')}</div></div></section>
 
 <section class="svai"><div class="wrap svr-in rv"><div><small>NEW ／ AI APP DEVELOPMENT</small><h2>AIを、現場の道具に。</h2><p>社内ナレッジ、問い合わせ・電話応対、文書・音声、営業・採用、画像認識・需要予測まで${AI_DETAIL0.length + AI_MORE.length}のAIサービス。小さく試して、根づくまで伴走します。</p></div><a class="btn" href="ai-dev.html">AIアプリ開発を見る →</a></div></section>
 ${storyMark('@media', 0, 'OUR MEDIA', '')}
