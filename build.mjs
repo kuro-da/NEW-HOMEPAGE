@@ -20,7 +20,7 @@ for (const [f, k] of [['stories2', 'stories2'], ['stories3', 'stories3'], ['stor
 solutions.forEach((s) => { const st = stories[s.slug]; if (!s.story && st) s.story = { ...st, chapters: st.chapters.map((c) => (c.photo && !c.photo.src ? { ...c, photo: undefined } : c)) }; });
 import { jindo, JINDO_CATCH } from './data/jindo.mjs';
 import { nlIssues } from './data/newsletter.mjs';
-import { NEW_JOBS, JOB_NOTES } from './data/jobs.mjs';
+import { NEW_JOBS, JOB_NOTES, MID_JOBS } from './data/jobs.mjs';
 const OUT = dirname(fileURLToPath(import.meta.url));
 const TEL = '055-268-2960';
 const A = (f) => `assets/${f}`;
@@ -940,11 +940,11 @@ const JOBS = [
   ['support', 'セールスサポート', '受注・発注、見積書の作成、営業アシスタントで営業チームを支える仕事です。', ['募集中'], 'office-2026/office-9-800.webp'],
 ];
 // 募集要項（新卒・正社員）。データは data/jobs.mjs
-const jobAccs = () => `<div class="jb-tabs rv">${NEW_JOBS.map((j, i) => `<a href="#job-${j.k}"><small>JOB ${String(i + 1).padStart(2, '0')}</small>${j.name}${j.sub ? `<span>${j.sub}</span>` : ''}</a>`).join('')}</div>
-${NEW_JOBS.map((j, i) => `<details class="jb-acc rv" id="job-${j.k}"${i ? '' : ' open'}><summary><small>${j.en}</small><b>${j.title}</b><span class="jb-tg">${j.tag}</span><span class="jb-sal">${j.salary}</span></summary>
-${j.k === 'ai' ? `<a class="ais-bn" href="recruit-ai-story.html" target="_blank" rel="noopener"><small>STORY</small><b>社長も、AIの素人だった。</b><span>未経験者大歓迎の理由を読む ↗</span></a>` : ''}
+const jobAccs = (JS = NEW_JOBS, pre = 'job-') => `<div class="jb-tabs rv">${JS.map((j, i) => `<a href="#${pre}${j.k}"><small>JOB ${String(i + 1).padStart(2, '0')}</small>${j.name}${j.sub ? `<span>${j.sub}</span>` : ''}</a>`).join('')}</div>
+${JS.map((j, i) => `<details class="jb-acc rv" id="${pre}${j.k}"${i ? '' : ' open'}><summary><small>${j.en}</small><b>${j.title}</b><span class="jb-tg">${j.tag}</span><span class="jb-sal">${j.salary}</span></summary>
+${pre === 'job-' && j.k === 'ai' ? `<a class="ais-bn" href="recruit-ai-story.html" target="_blank" rel="noopener"><small>STORY</small><b>社長も、AIの素人だった。</b><span>未経験者大歓迎の理由を読む ↗</span></a>` : ''}
 <dl class="cr-tbl">${j.rows.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>
-<div class="gp-cta" style="margin-top:24px"><a class="btn" href="${RECRUIT_BASE}job_offer.html?job=${RECRUIT_PAGES[j.k].replace(/^job-|.html$/g, '')}#entry">この職種にエントリー →</a></div></details>`).join('')}
+<div class="gp-cta" style="margin-top:24px"><a class="btn" href="${pre === 'job-' && RECRUIT_PAGES[j.k] ? `${RECRUIT_BASE}job_offer.html?job=${RECRUIT_PAGES[j.k].replace(/^job-|.html$/g, '')}#entry` : RU('entry')}">この職種にエントリー →</a></div></details>`).join('')}
 <dl class="jb-notes rv">${JOB_NOTES.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>`;
 const jobReqSec = `<section id="req"><div class="wrap">${sh('Requirements', '募集要項')}
 <p class="lead rv" style="margin:-12px 0 28px">新卒採用（正社員）の募集要項です。職種を選ぶと、くわしい内容が開きます。<a href="recruit-shinsotsu.html" style="color:var(--red);font-weight:700;margin-left:.5em">新卒採用ページへ →</a></p>
@@ -954,7 +954,7 @@ ${jobAccs()}
 // 募集要項は採用サイト sites/recruit/job-*.html の既存項目だけ。給与・雇用形態・待遇は「応相談」（黒田さん指示）。選考の流れは採用サイトの既存の段階名だけ（回数・期間は書かない）。
 // キャリア採用の共通部品（recruit.html と recruit-career-*.html で共用）
 const crReqTbl = (job) => `<dl class="cr-tbl rv">${[
-  ['募集区分', 'キャリア採用（中途採用）'],
+  ['募集区分', '管理職・スペシャリスト・幹部クラス'],
   job,
   ['雇用形態', '<b>応相談</b>'],
   ['給与', '<b>応相談</b><small>これまでのご経験・スキルとご希望をうかがって決めます。</small>'],
@@ -985,8 +985,8 @@ const crPosCards = (cur = '') => `<div class="cr-pos">${CR_POS.filter(([f]) => f
 const crQ = (q, src, href) => `<blockquote class="cr-q rv"><p>${q}</p><cite><a href="${href}">${src} →</a></cite></blockquote>`;
 const careerSec = `<section class="cr-hero" id="career"><div class="cr-bg">${ofi(11, 'メディアブレインの社員', '50% 40%', '100vw')}</div><div class="wrap cr-hc">
 <p class="cr-en rv">CAREER RECRUITMENT</p>
-<h2 class="cr-h rv"><small>キャリア採用（中途採用）</small>これまでのキャリアを、<br><em>この街の当事者</em><span class="nw">として生かす。</span></h2>
-<p class="cr-lead rv">経験を積んできた方の入社を歓迎しています。給与・待遇は、これまでのご経験とご希望をうかがったうえで、ご相談して決めます。</p>
+<h2 class="cr-h rv"><small>キャリア採用</small>これまでのキャリアを、<br><em>この街の当事者</em><span class="nw">として生かす。</span></h2>
+<p class="cr-lead rv">経験を積んできた方の入社を歓迎しています。ゆくゆく管理職・幹部を目指す総合職も募集中です。管理職・スペシャリスト・幹部クラスは、給与・待遇をご経験とご希望をうかがってご相談して決めます。</p>
 <div class="cr-hb rv"><a class="btn white" href="${RU('entry')}">キャリア採用でエントリー →</a><a class="btn line-w" href="#cr-req">募集要項を見る</a></div></div></section>
 
 <section class="cr-msg"><div class="wrap">${sh('Message', '代表・黒田の言葉から')}
@@ -1024,19 +1024,21 @@ ${crQ('最大限の努力をして、あとは天命を待つ', '人道「我の
 ].map(([h, b, p]) => `<a href="${h}" class="bz-link rv"><b>${b}</b><span>${p}</span><i>VIEW</i></a>`).join('')}</div>
 <p class="note rv" style="margin-top:20px;font-size:13px;color:var(--mute)">いま募集中の職種は、<a href="#jobs" style="color:var(--red);font-weight:700">内勤営業・オフィスコンサルティング・AI開発・セールスサポート</a>です。職種が決まっていない方は、エントリーフォームで「まずは話を聞いてみたい」を選んでください。</p></div></section>
 
-<section class="cr-posw" id="cr-pos"><div class="wrap">${sh('Positions', 'キャリア採用のポジション')}
-<p class="lead rv" style="margin:-12px 0 28px">経験に合わせて、次のポジションも募集しています。</p>
-${crPosCards()}</div></section>
-
 <section class="soft" id="cr-req"><div class="wrap">${sh('Requirements', 'キャリア採用の募集要項')}
-${crReqTbl(['募集職種', `内勤営業（ディーラー営業）／オフィスコンサルティング／AI開発／セールスサポート<br><small>職種ごとの仕事内容は、<a href="${RU('list')}">採用サイトの募集要項</a>でご覧いただけます。</small>`])}</div></section>
+<p class="lead rv" style="margin:-12px 0 28px">キャリア採用（正社員）の募集要項です。職種を選ぶと、くわしい内容が開きます。</p>
+${jobAccs(MID_JOBS, 'cj-')}</div></section>
+
+<section class="cr-posw" id="cr-pos"><div class="wrap">${sh('Executive', '管理職・スペシャリスト・幹部クラス')}
+<p class="lead rv" style="margin:-12px 0 28px">管理職・スペシャリスト・幹部として、組織や事業を率いる方を募集しています。給与・待遇は応相談です。</p>
+${crPosCards()}
+<div style="margin-top:40px">${crReqTbl(['募集ポジション', '営業部門のトップ・サブ候補／各部門・各事業のリーダー候補／起業家を目指す人'])}</div></div></section>
 
 ${crFlowSec}
 
 ${crCta(5, '資料を見ながら確認する社員', '58% 40%', 'その経験を、<br>一緒に、次の挑戦へ。')}`;
 
-page('recruit.html','採用情報｜山梨・甲府で働く', 'メディアブレインの採用情報。「ズバ抜けて働きがいのある職場」で、1000社1000人の志の創出に一緒に挑戦しませんか。キャリア採用（中途）も募集しています。', phero('Recruit', '採用情報', 'ズバ抜けて働きがいのある職場で、一緒に挑戦しませんか。') + `
-<section style="padding-block:40px 0"><div class="wrap"><div class="qchips cr-nav rv"><a href="#why"><b>01</b>働く魅力</a><a href="#workplace"><b>02</b>職場の雰囲気</a><a href="recruit-shinsotsu.html"><b>03</b>新卒採用</a><a href="#jobs"><b>04</b>募集中の職種</a><a href="#req"><b>05</b>募集要項</a><a class="on" href="#career"><b>06</b>キャリア採用（中途）</a><a href="#cr-pos"><b>07</b>ポジション</a><a href="#cr-req"><b>08</b>キャリア採用の募集要項</a></div></div></section>
+page('recruit.html','採用情報｜山梨・甲府で働く', 'メディアブレインの採用情報。「ズバ抜けて働きがいのある職場」で、1000社1000人の志の創出に一緒に挑戦しませんか。キャリア採用・管理職・スペシャリスト・幹部クラスも募集しています。', phero('Recruit', '採用情報', 'ズバ抜けて働きがいのある職場で、一緒に挑戦しませんか。') + `
+<section style="padding-block:40px 0"><div class="wrap"><div class="qchips cr-nav rv"><a href="#why"><b>01</b>働く魅力</a><a href="#workplace"><b>02</b>職場の雰囲気</a><a href="recruit-shinsotsu.html"><b>03</b>新卒採用</a><a href="#jobs"><b>04</b>募集中の職種</a><a href="#req"><b>05</b>募集要項</a><a class="on" href="#career"><b>06</b>キャリア採用</a><a href="#cr-req"><b>07</b>キャリア採用の募集要項</a><a href="#cr-pos"><b>08</b>管理職・幹部クラス</a></div></div></section>
 <section id="why"><div class="wrap">${sh('Why MB', 'メディアブレインで働く魅力')}
 <div class="grid4">${[
   ['休みを取りやすい', '完全週休2日制（土・日）と祝日に加え、5連休制度・バースデー休暇があります。週休3日制（試験導入）もあります。週休3日制と5連休制度は、入社から1年経過後に使えます。'],
@@ -1051,7 +1053,7 @@ ${ofStrip([[4, 'デスクで話す社員', '50% 40%'], [10, 'ミーティング�
 <div class="gp-cta" style="margin-top:40px"><a class="btn" href="${RU('entry')}">気軽にエントリー →</a><a class="btn line" href="${RU('list')}">採用サイトで詳しく見る</a></div>
 <p class="note" style="margin-top:14px;font-size:12.5px;color:var(--mute)">応募は採用サイトのエントリーフォームで受け付けています。職種が決まっていない方は「まずは話を聞いてみたい」を選んでください。</p>
 <a class="cr-jump rv" href="recruit-shinsotsu.html"><small>NEW GRADUATES</small><b>新卒採用　アントレプレナーを、目指さないか。</b><span>新卒採用ページへ →</span></a>
-<a class="cr-jump rv" href="#career"><small>CAREER</small><b>経験を生かしたい方へ　キャリア採用（中途）</b><span>給与・待遇は応相談 →</span></a></div></section>
+<a class="cr-jump rv" href="#career"><small>CAREER</small><b>経験を生かしたい方へ　キャリア採用</b><span>管理職・スペシャリスト・幹部クラスも募集 →</span></a></div></section>
 ${jobReqSec}
 ${careerSec}
 <section><div class="wrap split"><div class="im rv"><img src="${A('n-story-1200.webp')}" alt="MB STORY" loading="lazy"></div><div class="rv"><div class="sh"><h2>MB STORY<small>デジタル社内報</small></h2></div><p class="lead">毎月発行のデジタル社内報で、社内の様子や社員をご紹介しています。</p><div class="gp-cta" style="margin-top:28px"><a class="btn" href="${NEWSLETTER}">社内報を読む →</a><a class="btn line" href="contact.html?kind=other">採用について問い合わせる</a></div></div></div></section>
@@ -1232,7 +1234,7 @@ ${crCards(c.who)}
 <div class="grid4">${c.merit.map(([h, b, p]) => `<a href="${h}" class="bz-link rv"><b>${b}</b><span>${p}</span><i>VIEW</i></a>`).join('')}</div></div></section>
 
 <section class="soft" id="cr-req"><div class="wrap">${sh('Requirements', '募集要項')}
-${crReqTbl(['募集ポジション', `${c.ja}<small>キャリア採用（中途採用）のポジションです。</small>`])}</div></section>
+${crReqTbl(['募集ポジション', `${c.ja}<small>管理職・スペシャリスト・幹部クラスのポジションです。</small>`])}</div></section>
 
 ${crFlowSec}
 
