@@ -2013,6 +2013,23 @@ const nextReads = (href, n = 3) => { const c = SL_CORNERS.find((x) => x.items.so
   const pimg = (id, n) => SA(`${id}-p${n}.jpg`);
   const cimg = (id) => (existsSync(join(OUT, 'assets/story', `${id}-cover.jpg`)) ? SA(`${id}-cover.jpg`) : pimg(id, 1));
   const idate = (id) => `${id.slice(0, 4)}-${id.slice(4, 6)}-01`;
+  // デジタルブック（紙面をめくって読む。採用サイトの社内報と同じ StPageFlip 2.0.7。2026-11-18 黒田さん指示で mbstory/・story/ のトップに差し込み）
+  const dbPages = (id) => { const has = (f) => existsSync(join(OUT, 'assets/story', f)); const ps = [1, 2, 3, 4, 5, 6].filter((n) => has(`${id}-p${n}.jpg`)).map((n) => `${id}-p${n}.jpg`); return (has(`${id}-cover.jpg`) ? [`${id}-cover.jpg`, ...ps] : ps).map((f) => '../assets/story/' + f); };
+  const dbook = (issueHref) => { const data = issues.map((is) => ({ id: is.id, label: is.label, href: issueHref(is.id), pages: dbPages(is.id) })).filter((d) => d.pages.length);
+    return `<section class="db" id="digitalbook" aria-label="デジタルブック"><div class="db-in"><div class="db-h"><p class="db-en">DIGITAL BOOK</p><h2>紙面をめくって読む</h2><p class="db-lead">毎月の社内報を、紙面のままご覧いただけます。ページの端をクリック、またはスワイプでめくれます。</p></div>
+<div class="db-stage-w"><div class="db-stage" aria-live="polite"><p class="db-load">読み込み中…</p></div>
+<div class="db-ctl"><button type="button" class="db-prev" aria-label="前のページ">◀</button><span class="db-info">- / -</span><button type="button" class="db-next" aria-label="次のページ">▶</button><a class="db-read" href="${data[0].href}">この号を記事で読む →</a></div></div>
+<div class="db-shelf" role="list" aria-label="号を選ぶ">${data.map((d, i) => `<button type="button" role="listitem" class="db-cv${i ? '' : ' on'}" data-i="${i}" aria-pressed="${i ? 'false' : 'true'}"><img src="${d.pages[0].replace('../', '')}" alt="" loading="lazy"><span>${d.label}</span></button>`).join('')}</div></div>
+<script type="application/json" id="db-data">${JSON.stringify(data).replace(/</g, '\u003c')}</script>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js" defer></script>
+<script>window.addEventListener('load',function(){var D=JSON.parse(document.getElementById('db-data').textContent),st=document.querySelector('.db-stage'),info=document.querySelector('.db-info'),rd=document.querySelector('.db-read'),pf=null;if(!window.St||!st)return;
+function upd(){if(!pf)return;var i=pf.getCurrentPageIndex(),n=pf.getPageCount(),bk=st.firstChild,land=pf.getOrientation()==='landscape';info.textContent=(i+1)+' / '+n;bk.classList.toggle('db-l',land&&i===0);bk.classList.toggle('db-r',land&&n%2===0&&i>=n-1);}
+function open(i){var d=D[i];if(pf){try{pf.destroy();}catch(e){}pf=null;}st.innerHTML='<div class="db-book"></div>';pf=new St.PageFlip(st.firstChild,{width:600,height:850,size:'stretch',minWidth:200,maxWidth:1000,minHeight:283,maxHeight:1416,showCover:true,usePortrait:true,mobileScrollSupport:true,maxShadowOpacity:0.35});pf.loadFromImages(d.pages);pf.on('flip',upd);pf.on('init',upd);pf.on('changeOrientation',upd);setTimeout(upd,50);rd.href=d.href;
+document.querySelectorAll('.db-cv').forEach(function(b){var on=+b.dataset.i===i;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});}
+document.querySelector('.db-prev').onclick=function(){pf&&pf.flipPrev();};document.querySelector('.db-next').onclick=function(){pf&&pf.flipNext();};
+document.querySelectorAll('.db-cv').forEach(function(b){b.onclick=function(){open(+b.dataset.i);st.scrollIntoView({behavior:'smooth',block:'center'});};});
+document.addEventListener('keydown',function(e){if(!pf||!st.getBoundingClientRect||st.getBoundingClientRect().top>innerHeight)return;if(e.key==='ArrowRight')pf.flipNext();if(e.key==='ArrowLeft')pf.flipPrev();});
+open(0);});</script></section>`; };
   const CROP = existsSync(join(OUT, 'assets/story/crop')) ? readdirSync(join(OUT, 'assets/story/crop')).filter((f) => /\.(jpg|webp)$/.test(f)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })) : [];
   const crops = (id, p) => CROP.filter((f) => f.startsWith(`${id}-p${p}-`)).map((f) => SA(`crop/${f}`));
   const issueCrops = (id) => CROP.filter((f) => f.startsWith(`${id}-`)).map((f) => SA(`crop/${f}`));
@@ -2060,6 +2077,7 @@ const nextReads = (href, n = 3) => { const c = SL_CORNERS.find((x) => x.items.so
 <div class="sx-fv"><div class="sx-fv-grid" aria-hidden="true">${mixed.map((s, i) => `<i style="animation-delay:${(i % 8) * 0.12}s"><img src="${s}" alt=""></i>`).join('')}</div>
 <div class="sx-fv-c"><p class="sx-fv-en">IN-HOUSE NEWSLETTER OF MEDIA BRAIN</p><h1 class="sx-fv-logo"><b>MB</b><span>STORY</span></h1><p class="sx-fv-catch">人を大切にする会社の、<br>毎日の物語。</p><p class="sx-fv-lead">社員の声、代表の考え、日々の取り組み。メディアブレインの社内報を、Webで読めるようにしました。</p><a class="sx-btn" href="story/issue-${latest.id}.html">最新号 ${latest.label} を読む</a></div></div>
 <div class="sx-mq" aria-label="最新の記事"><div class="sx-mq-t">${titles}${titles.replace(/<a /g, '<a tabindex="-1" aria-hidden="true" ')}</div></div>
+${dbook((id) => `../story/issue-${id}.html`)}
 ${sec('CATEGORY', 'カテゴリから読む', `<div class="sx-cats">${cats.map((c) => `<a href="story/category-${c.slug}.html"><img src="${c.arts[0].eye}" alt="" loading="lazy"><span><small>${c.en}</small><b>${esc(c.name)}</b><em>${c.arts.length}本</em></span></a>`).join('')}</div>`)}
 ${sec('LATEST', '最新の記事', `<div class="sx-grid">${nlArts.slice(0, 13).map((a, i) => card(a, i === 0)).join('')}</div>`)}
 ${sec('BACK NUMBER', 'バックナンバー', `<div class="sx-back">${issues.map((is) => `<a href="story/issue-${is.id}.html"><img src="${cimg(is.id)}" alt="MB STORY ${is.label} 表紙" loading="lazy"><b>${is.label}</b>${is.theme ? `<small>${esc(is.theme)}</small>` : ''}</a>`).join('')}</div><p class="sx-more"><a href="${NEWSLETTER}">デジタルブック（紙面）で読む →</a></p>`, 'backnumber')}`);
@@ -2178,6 +2196,7 @@ ${wave(280)}
 ${burst(`NEW<em>${vol(latest) ? 'Vol.' + vol(latest) : 'ISSUE'}</em>`, ' ms-fv2-b')}</div></div>
 ${belt(beltB, 'b')}</section>
 ${mq}
+${dbook((id) => `../${MD}/issue-${id}.html`)}
 ${sec('CATEGORY', 'カテゴリから読む', catCards(cats))}
 ${sec('LATEST', '最新の記事', `<div class="ms-arts">${nlArts.slice(0, 12).map(acard).join('')}</div>`, 'ms-soft')}
 ${sec('BACK NUMBER', 'バックナンバー', `${volRange}${backs}<p class="ms-btns"><a class="ms-btn ghost" href="${NEWSLETTER}">デジタルブック（紙面）で読む →</a></p>`, '', 'backnumber')}

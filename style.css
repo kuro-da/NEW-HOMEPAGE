@@ -2636,3 +2636,28 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
 .ns-multi li{counter-increment:nm;display:flex;gap:14px;align-items:center;border:1px solid rgba(255,255,255,.25);padding:12px 16px;font-weight:700;font-size:14.5px}
 .ns-multi li::before{content:counter(nm,decimal-leading-zero);font-family:var(--en);color:var(--red);font-size:13px}
 @media (max-width:760px){.ns-multi{grid-template-columns:1fr}}
+/* MB STORY デジタルブック（mbstory/・story/ のトップ。2026-11-18） */
+.db{padding:clamp(48px,7vw,96px) 0;background:#2b2a28;color:#fff}
+.db-in{width:min(1200px,100% - 32px);margin-inline:auto}
+.db-h{text-align:center;margin-bottom:clamp(20px,3vw,36px)}
+.db-en{font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.24em;color:var(--red)}
+.db-h h2{font-size:clamp(24px,3.2vw,36px);font-weight:900;margin-top:6px;line-height:1.4}
+.db-lead{font-size:14px;opacity:.75;margin-top:10px}
+.db-stage-w{max-width:1000px;margin-inline:auto}
+.db-stage{position:relative;min-height:200px}
+.db-load{text-align:center;padding:80px 0;opacity:.6;font-size:14px}
+.db-book{margin-inline:auto;transition:transform .5s ease,clip-path .5s ease;clip-path:inset(0 0 0 0)}
+.db-book.db-l{transform:translateX(-25%);clip-path:inset(0 0 0 50%)}
+.db-book.db-r{transform:translateX(25%);clip-path:inset(0 50% 0 0)}
+.db-stage{overflow:hidden}
+.db-ctl{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:20px;flex-wrap:wrap}
+.db-ctl button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:14px;cursor:pointer;transition:.2s}
+.db-ctl button:hover{background:#fff;color:#2b2a28}
+.db-info{font-family:var(--en);font-size:14px;min-width:64px;text-align:center}
+.db-read{font-size:13px;font-weight:700;color:#fff;border-bottom:1px solid var(--red);padding-bottom:2px;margin-left:8px}
+.db-shelf{display:flex;gap:14px;overflow-x:auto;margin-top:clamp(28px,4vw,44px);padding:4px 2px 12px;scroll-snap-type:x proximity}
+.db-cv{flex:0 0 auto;width:112px;background:none;border:0;color:#fff;cursor:pointer;text-align:left;scroll-snap-align:start;opacity:.6;transition:.2s}
+.db-cv img{width:100%;aspect-ratio:1/1.414;object-fit:cover;border:2px solid transparent;display:block}
+.db-cv span{display:block;font-size:11.5px;line-height:1.5;margin-top:6px}
+.db-cv:hover,.db-cv.on{opacity:1}
+.db-cv.on img{border-color:var(--red)}
