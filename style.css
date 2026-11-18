@@ -1895,6 +1895,7 @@ body.ms main.ms-main{padding-top:0}
    PC: メニューは隠さない。虫めがねアイコンだけを置き、開くとヘッダーの下に入力欄のドロップダウン。スマホ: メニューの先頭に入力欄 ---------- */
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hs{display:flex;align-items:center}
+div.hs{align-items:stretch}
 .hs-tg{display:grid;place-items:center;width:36px;height:36px;background:none;border:1px solid transparent;color:inherit;cursor:pointer;transition:.2s}
 .hs-tg:hover,.hs.open .hs-tg{color:var(--red);border-color:var(--line)}
 .hs-tg:focus-visible,.hs-q:focus-visible,.sr-f input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
