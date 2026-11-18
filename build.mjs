@@ -33,7 +33,7 @@ const NAV = [
   ['e1000.html', 'ENTRE 1000', []],
   ['vision.html', 'ビジョン', [['vision.html#philosophy', '経営理念'], ['vision.html#kokoroe', 'メディアブレインの心得'], ['vision.html#brand', 'ブランドビジョン'], ['company.html', '会社概要'], ['jindo.html', '人道（代表のブログ）'], ['partner.html', 'ご販売店様へ']]],
   ['group.html', 'MBグループ', [['group.html#mediabrain', 'メディアブレイン'], ['group.html#sanshido', '山紫堂'], ['group.html#medicos', 'メディコス'], ['group.html#okuda', '奥田商会'], ['group.html#oakfield', 'オークフィールド'], ['group.html#taskraiz', 'タスクライズ'], ['group.html#agriyell', 'メディアブレインアグリエール'], ['group.html#senyo', 'センヨフーズ'], ['group.html#academy', 'メディアブレインユナイテッドアカデミー']]],
-  ['service.html', 'サービス', [['#h', '探す'], ['service.html', 'サービス一覧'], ['solutions.html', '課題から探す'], ['products.html', '商品・サービスから探す'], ['solutions.html#industry', '業種から探す'], ['selfcheck.html', 'かんたんセルフチェック'], ['#h', 'GROWTH 360'], ['growth360.html', 'GROWTH 360 シリーズ'], ['sites/growth/index.html', 'GROWTH PLUS+'], ['sites/growth-lab/index.html', 'GROWTH LAB'], ['products/gift-printer.html', 'GROWTH PRINTER（Gプリ）'], ['newsletter-service.html', 'GROWTH MEDIA（社内報）'], ['#h', 'AI・DX'], ['ai-dev.html', 'AIアプリ開発'], ['ai-teleapo.html', 'AIテレアポ'], ['sites/kintone/index.html', 'kintone 導入支援'], ['service.html#k-ict', 'ICT・セキュリティ'], ['#h', 'Web・ブランディング'], ['web.html', '売れるHP'], ['sites/concierge/index.html', 'MBコンシェル（HP・Web制作）'], ['branding.html', 'ブランディング'], ['#h', '人と組織'], ['sites/pcs/index.html', 'COMMUNIA（人財育成）'], ['consulting.html', '代表によるコンサルティング'], ['women.html', '特集：女性が活躍する職場'], ['service.html#k-people', 'カスハラ対策'], ['#h', 'オフィス・環境'], ['service.html#k-office', 'OA・複合機'], ['office-design.html', 'オフィスづくり（レイアウト・家具）'], ['products.html#pc-device', 'パソコン周辺機器'], ['products/network.html', 'ネットワーク・Wi-Fi'], ['products.html#pc-supply', '事務機器・オフィス用品'], ['service.html#k-energy', '節電・アイグリーズ'], ['service.html#k-place', '場づくり']]],
+  ['service.html', 'サービス', [['#h', '探す'], ['service.html', 'サービス一覧'], ['solutions.html', '課題から探す'], ['products.html', '商品・サービスから探す'], ['solutions.html#industry', '業種から探す'], ['selfcheck.html', 'かんたんセルフチェック'], ['#h', 'GROWTH 360'], ['growth360.html', 'GROWTH 360 シリーズ'], ['sites/growth/index.html', 'GROWTH PLUS+'], ['sites/growth-lab/index.html', 'GROWTH LAB'], ['products/gift-printer.html', 'GROWTH PRINTER（Gプリ）'], ['growth-cyber-protect.html', 'GROWTH CYBER PROTECT'], ['newsletter-service.html', 'GROWTH MEDIA（社内報）'], ['#h', 'AI・DX'], ['ai-dev.html', 'AIアプリ開発'], ['ai-teleapo.html', 'AIテレアポ'], ['sites/kintone/index.html', 'kintone 導入支援'], ['service.html#k-ict', 'ICT・セキュリティ'], ['#h', 'Web・ブランディング'], ['web.html', '売れるHP'], ['sites/concierge/index.html', 'MBコンシェル（HP・Web制作）'], ['branding.html', 'ブランディング'], ['#h', '人と組織'], ['sites/pcs/index.html', 'COMMUNIA（人財育成）'], ['consulting.html', '代表によるコンサルティング'], ['women.html', '特集：女性が活躍する職場'], ['service.html#k-people', 'カスハラ対策'], ['#h', 'オフィス・環境'], ['service.html#k-office', 'OA・複合機'], ['office-design.html', 'オフィスづくり（レイアウト・家具）'], ['products.html#pc-device', 'パソコン周辺機器'], ['products/network.html', 'ネットワーク・Wi-Fi'], ['products.html#pc-supply', '事務機器・オフィス用品'], ['service.html#k-energy', '節電・アイグリーズ'], ['service.html#k-place', '場づくり']]],
   ['works.html', '導入実績', []],
   ['news.html', 'お知らせ', [['news.html', 'お知らせ'], ['story/index.html', 'MB STORY（社内報）'], ['blog.html', 'ブログ']]],
   ['jindo.html', '人道', []],
@@ -145,7 +145,7 @@ const G360 = [
   { n: 'GROWTH PLUS+', en: 'SALES', h: '営業が育ち、売上が伸びる', p: '一人ひとりの成長を支える、営業の成長支援アプリケーション。AIが個性に合わせて声をかけ、朝・昼・夜の短いサイクルで行動を習慣に変えます。', href: 'sites/growth/index.html', img: 'jp-manager.jpg' },
   { n: 'GROWTH LAB', en: 'SHOP', h: '山梨のお店を、デジタルで育てる', p: 'まずはGoogleマップ（MEO）診断で、ビジネスプロフィール・地図での表示・口コミを調べ、KGI・KPIまで入った現状レポートをお渡しします。お店の現場を知る私たちが、一緒に考えます。', href: 'sites/growth-lab/index.html', img: 'jp-shop.jpg' },
   { n: 'GROWTH PRINTER', en: 'PRINT', sub: 'Gプリ', h: '初期費用0円で、プリンターを', p: '本体費用と導入費用が無料で、初期費用0円で導入できるプリンターのサービス（導入には一部条件があります）。', href: 'products/gift-printer.html', img: 'jp-docs.jpg' },
-  { n: 'GROWTH CYBER PROTECT', en: 'SECURITY', h: '会社の情報を、守り続ける', p: '中小企業の情報を守るためのセキュリティサービスを準備しています。今のセキュリティ対策のご相談は、ICT・セキュリティでお受けしています。', href: 'service.html#k-ict', soon: true, img: 'svc-security.jpg' },
+  { n: 'GROWTH CYBER PROTECT', en: 'SECURITY', h: '会社の情報を、守り続ける', p: 'Acronis のセキュリティとバックアップを使い、ウイルス対策・パソコンの管理・データの復元を1つの画面で。1台・月額500円（税抜）から始められます。', href: 'growth-cyber-protect.html', img: 'svc-security.jpg' },
   { n: 'GROWTH MEDIA', en: 'MEDIA', sub: '社内報', h: '会社の想いを、伝わる形に', p: '紙の社内報、デジタルブック、Webまで。会社の考え方と社員の様子を伝える社内報を、企画から制作します。', href: 'newsletter-service.html', img: 'jp-meeting.jpg' },
 ];
 const phero = (en, ja, lead) => `<div class="phero" data-en="${en}"><div class="wrap">
@@ -561,8 +561,8 @@ const kotos = [
   { n: '06', id: 'ict', en: 'SAFE & CONNECTED', short: 'ICTが不安', koto: 'つながり続け、守り抜く。<br>ICTを安心して使える状態に。',
     pain: ['電話・パソコンの入替や移転が不安', 'サイバー攻撃が心配', '誰に相談すればいいか分からない', 'サポートが終わったWindows 10のパソコンが、まだ残っている', 'バックアップはあるが、本当に元に戻せるか試したことがない', '取引先から、セキュリティ対策の状況を聞かれるようになった'],
     trend: ['ランサムウェアの被害が、いまも相次いでいます', 'データを暗号化して身代金を求める「ランサムウェア」の被害が続いています。2025年には大手企業でも受注や出荷が長く止まる被害が相次ぎ、取引先の中小企業が攻撃の入口として狙われるケースも目立ちます。VPN機器の弱点を突く攻撃や、取引先を装ったメールによる詐欺も増えています。「うちは小さいから狙われない」は、もう通用しません。被害を防ぐ対策と、被害にあっても業務を止めない備え（バックアップと復旧の手順）の両方が必要です。'], 
-    how: 'ビジネスフォン、パソコン、ネットワーク、統合セキュリティ（UTM）。移転・増設・入替から日々の運用まで、「実行支援」と「現場関与」で伴走します。',
-    first: '現状環境のヒアリングと診断', tags: ['ビジネスフォン', 'パソコン', 'セキュリティ'], img: 'products/security-hero.jpg' },
+    how: 'ビジネスフォン、パソコン、ネットワーク、統合セキュリティ（UTM）、パソコンの防御・バックアップ・管理をまとめた GROWTH CYBER PROTECT。移転・増設・入替から日々の運用まで、「実行支援」と「現場関与」で伴走します。',
+    first: '現状環境のヒアリングと診断', tags: ['ビジネスフォン', 'パソコン', 'セキュリティ'], img: 'products/security-hero.jpg', page: ['growth-cyber-protect.html', 'GROWTH CYBER PROTECT を見る'] },
   { n: '07', id: 'place', en: 'A PLACE PEOPLE LIKE', short: '場に魅力がない', koto: '人が集まり、伝わり、<br>居心地のいい「場」をつくる。',
     pain: ['店頭・受付で、伝えたいことが伝わらない', '会議が長く、資料ばかり増える', '移転やレイアウト変更を控えている', 'オンライン会議の音や画面が見づらく、話が伝わらない', '受付や店頭が、会社の印象を下げている気がする'],
     trend: ['「居たくなる場」が、採用と定着を左右します', '人手不足のなかで、働く場所の居心地は採用と定着に直結するようになりました。対面とオンラインを組み合わせた会議も当たり前になり、会議室や受付、店頭の見せ方を見直す会社が増えています。空気や音、見やすさといった小さな不満の積み重ねが、働く人の疲れにつながります。'], 
@@ -2785,6 +2785,67 @@ page('growth360.html', 'GROWTH 360｜会社の成長を、360度から支える�
 <section><div class="wrap"><div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / GROWTH 360</div>
 <div class="g360-list">${G360.map((g, i) => `<a class="g360-c rv${g.soon ? ' is-soon' : ''}" href="${g.href}"><span class="g360-im">${STK(g.img) ? `<img src="assets/stock/${STK(g.img)}" alt="" loading="lazy">` : ''}<em>${String(i + 1).padStart(2, '0')}</em>${g.soon ? '<i class="g360-soon">COMING SOON</i>' : ''}</span><span class="g360-tx"><small>${g.en}</small><b>${esc(g.n)}${g.sub ? `<span>（${esc(g.sub)}）</span>` : ''}</b><strong>${esc(g.h)}</strong><span class="g360-p">${esc(g.p)}</span><u>${g.soon ? 'いまのセキュリティ対策を見る →' : '詳しく見る →'}</u></span></a>`).join('')}</div>
 <div class="post-cta rv" style="max-width:none;margin-top:48px"><p>どのサービスから始めればいいか分からない場合も、お気軽にご相談ください。会社の状況をうかがって、合う組み合わせをご提案します。</p><a class="btn" href="contact.html?kind=consult&amp;ref=${encodeURIComponent('GROWTH 360 の相談')}">GROWTH 360 を相談する →</a></div></div></section>`);
+
+// ---------- growth-cyber-protect.html（GROWTH CYBER PROTECT。2026-11-18） ----------
+// 内容の根拠: 「アクロニス情報セキュリティ6か条対応パック」チラシ（202604MB修正）と「医療福祉現場の次世代セキュリティ対策」資料。
+// 料金はチラシの記載（1台・月額・税抜）のみ。初期費用・契約期間・最低台数は資料に記載がないため書かない（質問リスト）。大げさな言い回しは使わない。
+{
+  const SIX = [
+    ['OS・ソフトは最新？', '修正プログラムを適用し、最新の状態で使っていますか。'],
+    ['ウイルス対策は有効？', '対策ソフトを入れ、定義ファイルを新しく保っていますか。'],
+    ['パスワードは管理できている？', '「長く」「複雑に」「使い回さない」を守っていますか。'],
+    ['共有・権限を見直している？', '関係のない人が情報を見られる設定になっていませんか。'],
+    ['攻撃の手口を知っている？', '偽のメールや偽のサイトなど、新しい手口を知っていますか。'],
+    ['もしものとき、元に戻せる？', '故障や感染に備えて、復旧に使えるバックアップを取っていますか。'],
+  ];
+  const PLANS = [
+    ['セキュリティ スタンダード', 'STANDARD', '500円', '1台・月額（税抜）', ['アンチウイルス＋EDR', 'ハードウェア情報管理', 'レポート発行'], '2・3・4・5'],
+    ['セキュリティ プロ', 'PRO', '800円', '1台・月額（税抜）', ['スタンダードの全機能', '脆弱性診断', 'パッチ管理', 'リモートデスクトップ'], '1・2・3・4・5'],
+    ['バックアップ', 'BACKUP', '3,000円', '200GB・月額（税抜）', ['クラウドストレージに業務データを保管', '容量の追加は 100GB ごとに 2,000円（月額・税抜）'], '6'],
+  ];
+  const FEAT = [
+    ['防御・復旧・管理を、ひとつに', 'ウイルス対策、パソコンの管理、バックアップと復元を、1つのソフト（エージェント）と1つの管理画面で行います。機能ごとに別々のソフトを入れて、管理画面がばらばらになる状態を減らせます。'],
+    ['感染しても、元に戻す備え', 'AIを使った検知で不審な動きを止め、バックアップから感染前の状態に戻す仕組みを用意できます。'],
+    ['見える化と、遠隔でのサポート', '管理画面で、パソコンごとの保護の状態やアラートを確認できます。メディアブレインが状況を把握し、プロプランではリモートデスクトップで対応します。'],
+    ['今のソフトと「共存」もできる', 'ウイルス対策ソフトの契約が残っていても、機能がぶつからないように設定して、バックアップと管理だけ先に始められます。契約が終わったら切り替えます。'],
+  ];
+  const STEPS = [['ヒアリング・プラン決定', '守りたいパソコンやデータをうかがい、必要な機能を選びます。'], ['アカウント発行・初期設定', '管理画面の設定は、メディアブレインが行います。'], ['各パソコンへのインストール', '専用のインストーラーで入れます。プロダクトキーの入力はいりません。'], ['運用と見守りのスタート', '管理画面で状態を確認しながら、運用を続けます。']];
+  const COMP = [['入れるソフトの数', '機能ごとに必要', '1つ'], ['管理画面', '機能ごとにばらばら', '1つにまとまる'], ['バックアップと復元', '別に設定が必要', '同じ画面で設定・復元'], ['担当者の手間', '画面ごとに確認が必要', '1つの画面で確認']];
+  const FAQ = [
+    ['1台から申し込めますか。', 'はい、1台から始められます。まずは患者さま・お客さまのデータが入ったサーバーや、代表者のパソコンなど、大事な1台からのお試しをおすすめしています。'],
+    ['今使っているウイルス対策ソフトの契約が残っています。', '機能がぶつからないように設定して、今のソフトと共存させることができます。先にバックアップと管理を始め、契約が終わったところで切り替えます。'],
+    ['専任のIT担当者がいなくても使えますか。', '初期設定はメディアブレインが行い、導入後も管理画面で状態を確認しながらサポートします。'],
+    ['見積りや相談に費用はかかりますか。', 'お見積りとご相談は無料です。'],
+  ];
+  const gcpCta = (cls = '') => `<a class="btn${cls}" href="contact.html?kind=consult&amp;topic=ict&amp;ref=${encodeURIComponent('GROWTH CYBER PROTECT')}">導入を相談する（無料） →</a><a class="btn line${cls}" href="contact.html?kind=docs&amp;topic=ict&amp;ref=${encodeURIComponent('GROWTH CYBER PROTECT')}">資料を請求する →</a>`;
+  const ld = JSON.stringify([{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ホーム', SITE], ['サービス', SITE + 'service.html'], ['GROWTH 360', SITE + 'growth360.html'], ['GROWTH CYBER PROTECT', SITE + 'growth-cyber-protect.html']].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }, { '@context': 'https://schema.org', '@type': 'Service', name: 'GROWTH CYBER PROTECT', description: 'Acronis のセキュリティ・バックアップを使った、パソコンの防御・復旧・管理のサービス。', url: SITE + 'growth-cyber-protect.html', areaServed: '山梨県', provider: { '@type': 'Organization', name: '株式会社メディアブレイン', url: SITE } }]);
+  page('growth-cyber-protect.html', 'GROWTH CYBER PROTECT｜セキュリティ・バックアップ・PC管理', 'GROWTH CYBER PROTECT（グロース・サイバー・プロテクト）は、Acronis のセキュリティとバックアップを使い、ウイルス対策・パソコンの管理・データの復元を1つの画面で行うサービスです。1台・月額500円（税抜）から。山梨県甲府市のメディアブレイン。', bigHero('GROWTH CYBER PROTECT', 'GROWTH<br><span class="g360-n">CYBER PROTECT</span>', '守る、戻す、見守る。セキュリティ、データの保護と復元、パソコンの管理を、まとめてお任せいただけるサービスです。', STK('svc-security.jpg', 'hands-laptops.jpg')) + `
+<section><div class="wrap"><div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / <a href="growth360.html">GROWTH 360</a> / GROWTH CYBER PROTECT</div>
+<div class="split gcp-in"><div class="rv">${sh('About', 'GROWTH CYBER PROTECT とは')}<p class="bz-p">GROWTH CYBER PROTECT（グロース・サイバー・プロテクト）は、Acronis（アクロニス）のセキュリティとバックアップの仕組みを使ったサービスです。ウイルス対策、パソコンの管理、データのバックアップと復元を、1つの管理画面で行います。</p><p class="bz-p">専任のIT担当者がいない会社や施設でも続けられるよう、初期設定から日々の見守りまで、メディアブレインが伴走します。</p><div class="pd-cta">${gcpCta()}</div></div>
+<div class="gcp-logo rv"><img src="assets/gcp-logo.png" alt="GROWTH Cyber Protect のロゴ" width="242" height="237"></div></div></div></section>
+<section class="soft"><div class="wrap">${sh('Self Check', '「情報セキュリティ6か条」セルフチェック')}
+<p class="bz-p rv">サイバー攻撃の手口は年々巧妙になっています。まずは、いまの状態を6つの問いで確かめてみてください。「いいえ」「わからない」がある項目から、対策を始めるのがおすすめです。</p>
+<ol class="gcp-six">${SIX.map(([h, t], i) => `<li class="rv${i === 5 ? ' is-key' : ''}"><b>${i + 1}</b><div><h3>${h}${i === 5 ? '<em>特に大切</em>' : ''}</h3><p>${t}</p></div></li>`).join('')}</ol>
+<p class="note rv">6つ目のバックアップは、感染や故障のあとに業務を戻すための備えです。ウイルス対策だけでは、暗号化されたデータは元に戻せません。</p></div></section>
+<section><div class="wrap">${sh('Feature', '特長')}
+<div class="bz-st">${FEAT.map(([h, t], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${h}</h3><p>${t}</p></div>`).join('')}</div>
+<h3 class="bz-h rv" style="margin-top:48px">機能ごとにソフトを組み合わせる場合との違い</h3>
+<div class="gcp-tw rv"><table class="pd-tbl gcp-tbl"><thead><tr><th>比べること</th><th>ソフトを組み合わせる場合</th><th>GROWTH CYBER PROTECT</th></tr></thead><tbody>${COMP.map((r) => `<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div></div></section>
+<section class="soft" id="plan"><div class="wrap">${sh('Plan', 'プランと料金')}
+<p class="bz-p rv">必要な機能を、必要な台数分だけ月額で使えます。「防御」のプランと「バックアップ」を組み合わせて選べます。1台から始められます。</p>
+<div class="gcp-plans">${PLANS.map(([n, en, pr, unit, items, six], i) => `<div class="gcp-plan rv${i === 1 ? ' is-pick' : ''}"><small>${en}</small><h3>${n}</h3><p class="gcp-pr"><b>${pr}</b><span>／${unit}</span></p><ul>${items.map((t) => `<li>${t}</li>`).join('')}</ul><p class="gcp-six-t">6か条の対応項目：${six}</p></div>`).join('')}</div>
+<p class="note rv">料金は税抜です。台数やご利用の環境によって、お見積りの内容は変わります。</p></div></section>
+<section><div class="wrap split" style="align-items:start"><div class="rv">${sh('For You', 'こんな会社・施設に')}<ul class="pain"><li>専任のIT担当者がいない</li><li>ウイルス対策・バックアップ・パソコン管理のソフトがばらばらで、どの画面を見ればいいか分からない</li><li>バックアップはあるが、本当に元に戻せるか試したことがない</li><li>取引先から、セキュリティ対策の状況を聞かれるようになった</li></ul></div>
+<div class="rv">${sh('Medical & Care', '医療・福祉・保育の現場にも')}<p class="bz-p">患者さま・利用者さまの情報を扱い、システムを止められない現場ほど、「防ぐ」と「戻す」の両方の備えが必要です。専門用語をなるべく使わずにご説明し、まずは大事なサーバーやパソコン1台からのお試しをご提案します。</p></div></div></section>
+<section class="soft"><div class="wrap">${sh('Flow', '導入の流れ')}
+<div class="bz-st">${STEPS.map(([h, t], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${h}</h3><p>${t}</p></div>`).join('')}</div></div></section>
+${faqSec(FAQ)}
+<section class="soft"><div class="wrap">${sh('Related', '関連するサービス・商品', 'service.html#k-ict')}
+<div class="grid4"><a href="service.html#k-ict" class="bz-link rv"><b>ICT・セキュリティ</b><span>ICTを安心して使える状態に</span><i>VIEW</i></a><a href="products/security.html" class="bz-link rv"><b>オフィスセキュリティ（UTM）</b><span>ネットワークの入口で、まとめて守る</span><i>VIEW</i></a><a href="products/nas.html" class="bz-link rv"><b>NAS</b><span>社内のデータを保管・共有する</span><i>VIEW</i></a><a href="growth360.html" class="bz-link rv"><b>GROWTH 360</b><span>会社の成長を、360度から支えるシリーズ</span><i>VIEW</i></a></div></div></section>
+${todoBox(['料金（500円・800円・3,000円／200GB・追加2,000円／100GB）はチラシの記載どおり載せています。「商品の価格は載せない」の方針の例外にしてよいか確認が必要です（不可ならプラン欄の金額だけ外します）。', '「情報セキュリティ6か条」は、チラシにある「IPAのガイドラインが改訂され、バックアップを加えた6か条が基準になった」という説明の出典を確認できていないため、ページではIPAの名前を出していません。出典（資料名・版）をお知らせください。', '初期費用・最低契約期間・最低台数・サーバー向けの料金は、元資料に記載がないため書いていません。', 'ロゴは提案資料の画像（242px）を使っています。原寸のロゴデータがあれば差し替えます。'])}
+<section><div class="wrap"><div class="post-cta" style="max-width:none"><p>GROWTH CYBER PROTECT のご相談・お見積りは無料です。お問い合わせフォームまたはお電話（${TEL}）でどうぞ。</p>${gcpCta()}</div>
+<script type="application/ld+json">${ld}</script></div></section>`);
+}
 
 // ---------- sitemap.xml (every indexable page; lab.html and thanks.html are excluded) ----------
 const today = new Date().toISOString().slice(0, 10);

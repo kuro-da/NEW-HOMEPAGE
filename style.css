@@ -2571,3 +2571,30 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
 .sol-all[open]>summary{margin-bottom:32px}
 @media (max-width:900px){.indw{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.indw{grid-template-columns:1fr}.indw-c{min-height:180px}}
+
+/* ---------- GROWTH CYBER PROTECT（growth-cyber-protect.html。2026-11-18） ---------- */
+.gcp-in{align-items:center}
+.gcp-logo{display:grid;place-items:center;background:var(--soft);border:1px solid var(--line);padding:clamp(32px,5vw,64px)}
+.gcp-logo img{width:min(242px,60%);height:auto}
+.gcp-six{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:24px;counter-reset:none}
+.gcp-six li{display:flex;gap:18px;align-items:flex-start;background:#fff;border:1px solid var(--line);padding:20px 22px}
+.gcp-six li>b{font-family:var(--en);font-size:32px;font-weight:500;color:var(--red);line-height:1;min-width:24px}
+.gcp-six h3{font-size:16px;font-weight:900;line-height:1.6}
+.gcp-six h3 em{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:var(--red);padding:2px 8px;margin-left:8px;vertical-align:2px}
+.gcp-six p{font-size:13.5px;color:var(--mute);line-height:1.9;margin-top:4px}
+.gcp-six li.is-key{border:2px solid var(--red)}
+.gcp-tw{overflow-x:auto}
+.gcp-tbl{max-width:none;min-width:560px}
+.gcp-tbl tbody td:last-child{font-weight:700;color:var(--red)}
+.gcp-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:28px}
+.gcp-plan{background:#fff;border:1px solid var(--line);padding:28px 26px;display:flex;flex-direction:column}
+.gcp-plan.is-pick{border:2px solid var(--red)}
+.gcp-plan small{font-family:var(--en);font-size:12px;letter-spacing:.12em;color:var(--red)}
+.gcp-plan h3{font-size:18px;font-weight:900;margin-top:4px}
+.gcp-pr{margin:14px 0 16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.gcp-pr b{font-family:var(--en);font-size:36px;font-weight:500;line-height:1}
+.gcp-pr span{font-size:12.5px;color:var(--mute);margin-left:4px}
+.gcp-plan ul{display:grid;gap:6px;font-size:14px;flex:1}
+.gcp-plan li{padding-left:16px;position:relative}
+.gcp-plan li::before{content:"";position:absolute;left:0;top:.75em;width:7px;height:7px;background:var(--red)}
+.gcp-six-t{margin-top:16px;font-size:12.5px;color:var(--mute)}
