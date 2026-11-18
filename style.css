@@ -2472,7 +2472,7 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
 .ais-h{font-size:clamp(28px,4vw,52px);font-weight:900;line-height:1.5;margin:0 0 40px}
 .ais-p{font-size:16px;line-height:2.4;margin:0 0 30px;letter-spacing:.03em}
 .ais-im img{width:100%;aspect-ratio:3/4;object-fit:cover}
-.ais-made{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.ais-made{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;margin-top:40px}.ais-made>.ais-mc{grid-column:span 2}.ais-made>.ais-mc:nth-child(n+4){grid-column:span 3}
 .ais-mc{padding:32px 28px!important}
 .ais-mc{background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);padding:26px 24px}
 .ais-mc i{font-style:normal;font-size:12px;font-weight:900;color:var(--red)}.ais-mc small{display:inline-block;margin-left:10px;font-size:11px;letter-spacing:.12em;font-weight:700;color:var(--mute)}
@@ -2492,7 +2492,7 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
 @media (max-width:760px){
   .ais-bn{grid-template-columns:1fr;margin:0 16px 16px;padding:16px 18px}
   .ais-cg,.ais-cg1{grid-template-columns:1fr}.ais-no{display:flex;align-items:baseline;gap:12px}.ais-no b{font-size:56px}
-  .ais-made,.ais-why,.ais-fit{grid-template-columns:1fr}.ais-im img{aspect-ratio:4/3}
+  .ais-made,.ais-why,.ais-fit{grid-template-columns:1fr}.ais-made>.ais-mc,.ais-made>.ais-mc:nth-child(n+4){grid-column:auto}.ais-im img{aspect-ratio:4/3}
 }
 /* メニューの入り口: ぎちぎちにしない（2026-10-28）。PCのメガメニューは画面幅いっぱいのパネル */
 @media (min-width:1101px){
