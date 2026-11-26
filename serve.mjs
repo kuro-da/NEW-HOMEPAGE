@@ -8,16 +8,21 @@ import { handleForm } from './dev-form.mjs';
 
 const ROOT = fileURLToPath(new URL('.', import.meta.url));
 const PORT = Number(process.argv[2]) || 4402;
+// 画面の自動再読み込み: 自動更新で最新版を取り込んだら、開いているページが5秒以内に読み直す
+let VER = String(Date.now());
+const RELOAD = `<script>(()=>{let v;setInterval(async()=>{try{const n=await (await fetch('/__ver',{cache:'no-store'})).text();if(v&&n!==v)location.reload();v=n}catch{}},5000)})()</script>`;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.mp4': 'video/mp4' };
 
 createServer(async (req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  if (path === '/__ver') { res.writeHead(200, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' }).end(VER); return; }
   // 専用サイトのフォーム（本番は form.php）。ここではメールせず、テキストに書き出す
   if (/\/form\.php$/.test(path)) { try { await handleForm(req, res); } catch { res.writeHead(500).end(); } return; }
   const file = normalize(join(ROOT, path === '/' ? 'index.html' : path));
   if (!file.startsWith(ROOT) || /build\.mjs|serve\.mjs|dev-form\.mjs|\.php$/.test(file)) { res.writeHead(403).end('Forbidden'); return; }
   try {
-    const body = await readFile(file);
+    let body = await readFile(file);
+    if (extname(file) === '.html') body = String(body).replace(/<\/body>/i, RELOAD + '</body>');
     res.writeHead(200, { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream' }).end(body);
   } catch { res.writeHead(404).end('Not found'); }
 }).listen(PORT, '0.0.0.0', () => {
@@ -43,6 +48,7 @@ if (!process.env.NO_AUTOPULL) {
       if (f.err) return;
       const r = await git(['merge', '--ff-only', 'FETCH_HEAD']);
       const after = (await git(['rev-parse', 'HEAD'])).out;
+      if (after !== before) VER = after;
       if (after !== before) console.log(`[自動更新] ${new Date().toLocaleString('ja-JP')} ${br} を最新にしました: ${(await git(['log', '-1', '--format=%h %s'])).out}`);
       else if (r.err) console.log(`[自動更新] 取り込めませんでした（作業中の変更があるなど）。手動で git pull してください: ${r.errOut.split('\n')[0]}`);
     } finally { busy = false; }
