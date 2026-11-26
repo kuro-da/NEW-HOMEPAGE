@@ -2770,3 +2770,47 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
 .jb-tabs:has(> a:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:1000px){.jb-tabs:has(> a:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.jb-tabs:has(> a:nth-child(4):last-child){grid-template-columns:1fr}}
+/* vision: 地域のしあわせ（経営理念 03 をフィーチャー） */
+.lh{padding:0 0 clamp(64px,8vw,112px);background:#fff}
+.lh-hero{position:relative;min-height:min(78vh,700px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#111}
+.lh-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.lh-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,0) 70%),linear-gradient(0deg,rgba(0,0,0,.5),rgba(0,0,0,0) 40%)}
+.lh-hero-in{position:relative;z-index:1;padding-block:clamp(56px,8vw,96px)}
+.lh-k{display:flex;align-items:center;gap:12px;font-weight:700;font-size:14px;letter-spacing:.06em;margin:0 0 16px}
+.lh-k b{font-family:var(--en);font-size:13px;background:var(--red);padding:4px 10px;letter-spacing:.1em}
+.lh-hero h2{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(30px,4.6vw,60px);line-height:1.45;margin:0;text-shadow:0 2px 16px rgba(0,0,0,.4)}
+.lh-cap{margin:20px 0 0;font-size:13px;opacity:.85;max-width:30em}
+.lh-g{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:clamp(32px,6vw,80px);align-items:center;padding-block:clamp(56px,7vw,96px)}
+.lh-sp{position:relative;aspect-ratio:1;max-width:420px;width:100%;margin:0 auto}
+.lh-sp svg{position:absolute;inset:0;width:100%;height:100%}
+.lh-arc{transform-origin:200px 200px;animation:lh-rot 24s linear infinite}
+@keyframes lh-rot{to{transform:rotate(360deg)}}
+.lh-node{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;width:31%;aspect-ratio:1;border-radius:50%;background:#fff;border:2px solid var(--line);font-weight:900;font-size:clamp(12px,1.3vw,15px);line-height:1.35;text-align:center;transform:translate(-50%,-50%)}
+.lh-node b{font-family:var(--en);font-size:12px;color:var(--red);margin-bottom:2px}
+.lh-node.n{left:50%;top:12.5%}.lh-node.e{left:87.5%;top:50%}.lh-node.s{left:50%;top:87.5%}.lh-node.w{left:12.5%;top:50%}
+.lh-node.on{width:40%;background:var(--red);border-color:var(--red);color:#fff;font-size:clamp(15px,1.7vw,20px);box-shadow:0 12px 30px rgba(219,29,22,.35)}
+.lh-node.on b{color:#fff}
+.lh-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;text-align:center;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(14px,1.6vw,18px);line-height:1.5}
+.lh-core small{display:block;font-family:var(--en);font-size:10px;letter-spacing:.3em;color:var(--red);margin-top:4px}
+.lh-lead{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(18px,1.9vw,23px);line-height:2;margin:0 0 20px}
+.lh-tx p:not(.lh-lead){font-size:15px;line-height:2.1;color:var(--mute);margin:0}
+.lh-h{display:flex;flex-direction:column;gap:6px;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(22px,2.6vw,32px);margin:0 0 28px;padding-top:28px;border-top:1px solid var(--ink)}
+.lh-h small{font-family:var(--en);font-size:11px;letter-spacing:.24em;color:var(--red)}
+.lh-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.lh-card{display:flex;flex-direction:column;gap:8px;color:inherit}
+.lh-card .im{position:relative;display:block;aspect-ratio:3/2;overflow:hidden;background:var(--line)}
+.lh-card .im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.lh-card:hover .im img{transform:scale(1.05)}
+.lh-card .im i{position:absolute;left:0;top:0;font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--red);padding:4px 12px}
+.lh-card b{font-size:17px;font-weight:900;line-height:1.5;margin-top:6px}
+.lh-card .d{font-size:13.5px;line-height:1.85;color:var(--mute)}
+.lh-card .go{font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--red)}
+@media (max-width:900px){.lh-g{grid-template-columns:1fr}.lh-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.lh-cards{grid-template-columns:1fr}.lh-hero{min-height:520px}.lh-hero::after{background:linear-gradient(0deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.3) 60%,rgba(0,0,0,.1) 100%)}}
+@media (prefers-reduced-motion:reduce){.lh-arc{animation:none}.lh-card .im img{transition:none}}
+/* company: 写真（社員の集合写真を大きく、本社1F・打ち合わせを下に） */
+.co-ph{display:grid;grid-template-columns:1fr 2fr;gap:16px}
+.co-ph .im{margin:0;overflow:hidden}.co-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.co-ph-w{grid-column:1 / -1;aspect-ratio:21/9}.co-ph-w img{object-position:center 62%}
+.co-ph>.im:nth-child(2){aspect-ratio:3/4}.co-ph-m{aspect-ratio:auto}
+@media (max-width:640px){.co-ph{grid-template-columns:1fr}.co-ph-w{aspect-ratio:4/3}.co-ph>.im:nth-child(2){aspect-ratio:4/3}.co-ph-m{aspect-ratio:3/2}}

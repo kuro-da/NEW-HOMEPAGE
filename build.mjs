@@ -320,6 +320,24 @@ page('vision.html', 'ビジョン｜経営理念・心得・ブランドビジ�
 <p class="ob-q rv"><small>みなさまと一緒に歩む100年</small>私たちはこれからも「幸福の好循環スパイラルの構築」という使命の下、社員とその家族、お客様、地域の皆様、そして社会に貢献する企業であり続けます。</p>
 </div></div></section>
 
+<!-- 経営理念の「03 持続可能な地域社会の実現」をフィーチャー（2026-11-26 黒田さん指示）。取り組みはサイトに掲載済みの記事だけ -->
+<section class="lh" id="local"><div class="lh-hero"><img src="${A('vision-local-rice.jpg')}" alt="田んぼで稲刈りをする社員たち" loading="lazy"><div class="wrap lh-hero-in"><p class="lh-k rv"><b>03</b>持続可能な地域社会の実現</p><h2 class="rv">地域が元気になると、<br>会社も、社員も、<br>しあわせになる。</h2><p class="lh-cap rv">数年間使われていなかった田んぼを一から開拓し、お米を育てています（メディアブレインアグリエール）。</p></div></div>
+<div class="wrap lh-g"><div class="lh-sp rv" aria-label="しあわせの好循環スパイラル：社員とその家族、お客様、地域社会、事業の永続性が巡り、螺旋のように大きくなる">
+<svg viewBox="0 0 400 400" aria-hidden="true"><defs><marker id="lh-ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#DB1D16"/></marker></defs><circle cx="200" cy="200" r="150" fill="none" stroke="#e5e5e5" stroke-width="2"/><path class="lh-arc" d="M200 50 A150 150 0 1 1 199 50" fill="none" stroke="#DB1D16" stroke-width="3" stroke-dasharray="8 10" marker-end="url(#lh-ar)"/><circle cx="200" cy="200" r="78" fill="#DB1D16" opacity=".08"/></svg>
+${[['01', '社員と<br>その家族', 'n'], ['02', 'お客様', 'e'], ['03', '地域社会', 's'], ['04', '事業の<br>永続性', 'w']].map(([n, t, pos]) => `<span class="lh-node ${pos}${n === '03' ? ' on' : ''}"><b>${n}</b>${t}</span>`).join('')}
+<p class="lh-core">しあわせの<br>好循環<br><small>SPIRAL</small></p></div>
+<div class="lh-tx rv"><p class="lh-lead">社員一人ひとりが志を持って働くと、お客様のしあわせが生まれる。<br>お客様と一緒に、地域が元気になる。<br>地域が元気になると、会社は続き、また社員とその家族のしあわせにかえってくる。</p>
+<p>私たちは、自分たちだけがよくなる会社ではなく、地域の皆様、企業、団体、行政などとつながり、コミュニティーの力で地域の持続可能を実現していく会社でありたいと考えています。山梨の田んぼで、イベント会場で、学校で。仕事の外でも、地域の人たちと顔を合わせることを大切にしています。</p></div></div>
+<div class="wrap"><h3 class="lh-h rv"><small>WITH THE COMMUNITY</small>地域とつくる、しあわせ</h3>
+<div class="lh-cards">${[
+  ['mbstory/202605-agriyell.html', 'story/crop/202605-p5-1.jpg', '農業', '耕作放棄地を、もう一度実らせる', 'とうもろこし・ぶどう・お米・キウイフルーツ。後継者不足や耕作放棄地の課題に、企業の力で取り組んでいます。'],
+  ['starlight/food-kitchencar-chiyo.html', 'business/food-kitchencar-1200.jpg', '食', '地域のイベントに、自分たちから出かける', 'キッチンカー「肉処 千代」は、十日市や花火大会など山梨のイベントに出店し、「食」をきっかけに人が集まる時間をつくっています。'],
+  ['news/2025-04-sdgs-kids.html', 'news/2025-04-sdgs-kids-1-1200.jpg', 'こども', 'こども達と考えるSDGs', '地域のこども達と一緒に、SDGsのカタチを考えました。'],
+  ['news/2026-10-shikishima-jhs-lecture.html', 'news/2026-10-shikishima-jhs-lecture-3.jpg', '学校', '中学生と、山梨の未来を考える', '甲斐市立敷島中学校の3年生に、代表・黒田が講演。「山梨でどんなことができるか」を考えるきっかけに。'],
+  ['news/2026-08-saposute-lecture.html', 'news/2026-08-saposute-lecture-1.jpg', '若者', '若者の、はたらく一歩を応援する', 'やまなし若者サポートステーションの「職業人講話」に、代表・黒田が登壇しました。'],
+  ['mbstory/202511-lunch-kai.html', 'story/crop/202511-p3-1.jpg', 'つながり', '企業の垣根を越えて、同じテーブルに', 'お取引先様をお招きして、初めての交流ランチ会を開きました。'],
+].map(([h, img, tag, t, d]) => `<a class="lh-card rv" href="${h}"><span class="im"><img src="${A(img)}" alt="" loading="lazy"><i>${tag}</i></span><b>${t}</b><span class="d">${d}</span><span class="go">READ →</span></a>`).join('')}</div></div></section>
+
 <section class="ob red" id="kokoroe"><div class="wrap ob-g">
 <div class="ob-l">${badge('KOKOROE', 'メディアブレインの心得', 'To The Same Direction.<br>皆共に、同じ方向へ')}</div>
 <div class="ob-r">
@@ -928,7 +946,7 @@ page('company.html', '会社概要', '山梨県甲府市下石田に本社を置
 <dt>物流センター</dt><dd>山梨県南アルプス市桃園1717-1</dd>
 <dt>認定</dt><dd>2025 健康優良法人</dd>
 <dt>グループ会社</dt><dd>${GROUP_COS.filter((c) => c.id !== 'mediabrain').map((c) => c.name).join('、')}（<a href="group.html">MBグループ</a>）</dd></dl>
-<div class="grid3" style="margin-top:56px"><div class="im rv"><img src="${A('office1f.jpg')}" alt="本社1F" loading="lazy" style="aspect-ratio:3/4;object-fit:cover;width:100%"></div><div class="im rv" style="grid-column:span 2"><img src="${A('team-1200.jpg')}" alt="" loading="lazy" style="aspect-ratio:16/10;object-fit:cover;width:100%"></div></div></div></section>
+<div class="co-ph" style="margin-top:56px"><div class="im rv co-ph-w"><img src="${A('company-team.jpg')}" alt="本社のロゴの前に並ぶ社員たち" loading="lazy"></div><div class="im rv"><img src="${A('office1f.jpg')}" alt="本社1F" loading="lazy"></div><div class="im rv co-ph-m"><img src="${A('company-meeting.jpg')}" alt="ブランドビジョンの前で話し合う社員たち" loading="lazy"></div></div></div></section>
 <section class="soft" id="access"><div class="wrap">${sh('Access', 'アクセス')}<div class="acc rv"><div><h3>本社</h3><p>〒400-0046<br>山梨県甲府市下石田2-14-8</p><p>TEL <a href="tel:${TEL}">${TEL}</a>（FAX 055-268-2961）<br>受付時間 月〜金 9:30〜18:00</p><a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E7%94%B2%E5%BA%9C%E5%B8%82%E4%B8%8B%E7%9F%B3%E7%94%B02-14-8" target="_blank" rel="noopener">Googleマップで見る ↗</a></div><div><h3>物流センター</h3><p>山梨県南アルプス市桃園1717-1</p><a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E5%8D%97%E3%82%A2%E3%83%AB%E3%83%97%E3%82%B9%E5%B8%82%E6%A1%83%E5%9C%921717-1" target="_blank" rel="noopener">Googleマップで見る ↗</a></div></div></div></section>
 <section><div class="wrap">${sh('Explore', 'メディアブレインを知る')}<div class="ix3 rv" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))"><a href="vision.html"><small>VISION</small><b>経営理念・ビジョン</b><span>しあわせの好循環スパイラル</span></a><a href="business.html"><small>BUSINESS</small><b>事業案内</b><span>グループとあわせた12事業</span></a><a href="service.html"><small>SERVICE</small><b>サービス</b><span>課題・商品・業種から探す</span></a><a href="works.html"><small>CASE STUDY</small><b>導入実績</b><span>山梨の企業・店舗の事例</span></a><a href="group.html"><small>GROUP</small><b>MBグループ</b><span>グループ会社のご紹介</span></a><a href="recruit.html"><small>RECRUIT</small><b>採用情報</b><span>一緒に挑戦する仲間を募集中</span></a></div></div></section>`);
 
