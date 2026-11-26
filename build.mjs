@@ -1974,7 +1974,7 @@ page('newsletter-service.html', '社内報・広報誌制作｜採用・社内�
 ${[['準備期間', '約2か月', [['01', 'テーマ・方向性の設定', '社内報で何を伝えたいのか、誰に読んでほしいのかをお聞きし、社内報のテーマと方向性を決めます。'], ['02', '記事の基本フレームづくり', '代表メッセージ、社員紹介、部署紹介など、毎号の定番コーナーと記事の型を一緒に考えます。'], ['03', '年間スケジュールの確認', '会社の行事や季節の話題をふまえ、1年分の発行スケジュールと各号の特集の候補を決めます。']]],
   ['発行開始後', '毎月', [['04', 'フレームワークで制作', '決めたフレームに沿って、取材・撮影・原稿・デザインを進めます。撮影は毎号1回まで無料です。'], ['05', '発行（印刷・Web）', '紙・Web・デジタルブックなど、ご希望の形で発行します。写真はMB STORYの最新号です。'], ['06', '来月号のすり合わせ', '毎月、次の号の内容と取材先・撮影の予定をすり合わせます。続けるうちに、社内から自然にネタが集まるようになります。']]]]
   .map(([ph, term, steps], gi) => `<div class="nf-ph rv"${gi ? ' style="margin-top:56px"' : ''}><span>${ph}</span><b>${term}</b>${gi ? '<i class="nf-loop" aria-hidden="true">↻ くり返し</i>' : ''}</div>
-<ol class="nf">${steps.map(([n, t, d]) => `<li class="rv"><figure><img src="${A(`nl-flow/${n}.webp`)}" alt="" width="720" height="480" loading="lazy"><i>${n}</i></figure><div><b>${t}</b><p>${d}</p></div></li>`).join('')}</ol>`).join('')}
+<ol class="nf">${steps.map(([n, t, d]) => `<li class="rv"><figure><img src="${A(`nl-flow/${n}.webp${n === '04' ? '?v=2' : ''}`)}" alt="" width="720" height="480" loading="lazy"><i>${n}</i></figure><div><b>${t}</b><p>${d}</p></div></li>`).join('')}</ol>`).join('')}
 </div></section>
 
 <section class="ns-cta"><div class="wrap"><div class="en-l">CONTACT</div><h2>「誰に届けたいか」を、<br>ひとつ教えてください。</h2><p>採用、社員、ご家族、SNS、お取引先。届けたい相手が決まれば、合う形が見えてきます。MB STORYを見本にご説明します。どこから始めればよいか分からない段階からご相談いただけます（お電話 ${TEL}）。</p><div class="ns-btns"><a class="btn white" href="contact.html?kind=consult&amp;topic=newsletter">社内報づくりを相談する →</a><a class="btn line-w" href="story/index.html">MB STORYを読む</a></div>
