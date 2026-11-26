@@ -2760,3 +2760,9 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
 .nf p{margin:0;font-size:14px;line-height:1.8;color:var(--mute)}
 @media (max-width:900px){.nf{grid-template-columns:1fr;gap:28px}.nf li:not(:last-child)::after{top:auto;bottom:-23px;right:auto;left:50%;transform:translateX(-50%) rotate(135deg)}.nf li{display:grid;grid-template-columns:40% 1fr}.nf figure{aspect-ratio:auto;min-height:100%}.nf figure i{font-size:28px}}
 @media (prefers-reduced-motion:reduce){.nf figure img{transition:none}}
+/* inner-branding.html のトップ写真（社員5人）: 顔に見出しが重ならないよう、ヒーローを高くして文字を足元側に置く */
+.svh:has(img[src*="inner-branding-hero"]){min-height:min(96vh,880px)}
+.svh:has(img[src*="inner-branding-hero"]) .svh-bg img{object-position:center 30%}
+.svh:has(img[src*="inner-branding-hero"]) .svh-bg::after{background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.05) 45%,rgba(0,0,0,.55) 70%,rgba(0,0,0,.85) 100%)}
+.svh:has(img[src*="inner-branding-hero"]) .svh-h{font-size:clamp(34px,5vw,68px)}
+@media (max-width:640px){.svh:has(img[src*="inner-branding-hero"]){min-height:0}.svh:has(img[src*="inner-branding-hero"]) .svh-in{padding-top:min(78vw,320px)}.svh:has(img[src*="inner-branding-hero"]) .svh-bg img{object-position:58% top;height:min(92vw,380px)}.svh:has(img[src*="inner-branding-hero"]) .svh-bg::after{background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 32%,rgba(17,17,17,.9) 52%,#111 60%)}}

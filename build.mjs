@@ -1869,7 +1869,7 @@ ${faqSec(PAGE_FAQ.CONSULT, ' class="soft"')}
 <section><div class="wrap"><div class="post-cta" style="max-width:none"><p>まずは現状をお聞かせください。ご相談の内容は外部に出しません。</p><a class="btn" href="contact.html?kind=consult&amp;topic=consulting">コンサルティングを相談する →</a><a class="btn line" href="solutions.html">課題から探す</a></div></div></section>`);
 
 // ---------- inner-branding.html（インナーブランディング。2026-10-11 黒田さん指示でサービスに追加。自社の取り組みを根拠にする） ----------
-page('inner-branding.html', 'インナーブランディング｜理念を社員の言葉に', '理念づくりから仕組みづくり、組織づくり、実装支援、社内報の導入まで。インナーからアウターへ広がるブランドづくりを、メディアブレインのチームがご支援します。', heroImg('./ceo-team-1.jpg', 'Inner Branding', '理念を、社員が自分の言葉で語れる会社に。', '社外に伝わるブランドは、社内からつくられます。メディアブレインが自社で取り組んできたインナーブランディングを、お客様の会社に合わせて一緒につくります。') + `
+page('inner-branding.html', 'インナーブランディング｜理念を社員の言葉に', '理念づくりから仕組みづくり、組織づくり、実装支援、社内報の導入まで。インナーからアウターへ広がるブランドづくりを、メディアブレインのチームがご支援します。', heroImg('./inner-branding-hero.jpg', 'Inner Branding', '理念を、社員が自分の言葉で語れる会社に。', '社外に伝わるブランドは、社内からつくられます。メディアブレインが自社で取り組んできたインナーブランディングを、お客様の会社に合わせて一緒につくります。') + `
 <section class="kz"><div class="wrap kz-g"><div class="kz-n rv"><b>IB</b><span>INNER BRANDING</span></div><div class="kz-b">
 <div class="kz-c"><div class="rv"><h4>こんなお悩みはありませんか</h4><ul class="pain"><li>経営理念はあるが、社員が覚えていない</li><li>会社の考え方が、現場の行動につながっていない</li><li>社員が会社に誇りを持てていない</li><li>採用ページで、会社らしさを伝えられていない</li></ul></div>
 <div class="kz-im rv"><img src="${A('bv-illustrat_vision.webp')}" alt="" loading="lazy"></div></div>
