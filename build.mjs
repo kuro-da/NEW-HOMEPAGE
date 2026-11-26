@@ -1278,7 +1278,7 @@ page('contact.html', 'お問い合わせ｜OA機器・ICT・HPのご相談', 'OA
 <section><div class="wrap"><p>お電話でのお問い合わせ　<a class="tel" href="tel:${TEL}">${TEL}</a></p>
 <p class="note">受付時間 月〜金 9:30〜18:00。土日祝日・年末年始・夏期休暇中は、翌営業日以降の対応となります。内容によっては、メール以外の方法でご回答する場合があります。法人のお客様向けのフォームです（個人のお客様への直接販売は行っておりません）。</p>
 <form data-form="contact" novalidate>
-<label>お問い合わせ種別<small>必須</small><select name="kind" required><option value="">選択してください</option>${opt([['docs', '資料請求'], ['trial', '無料診断・無料試算・無料デモの申し込み'], ['quote', 'お見積り依頼'], ['consult', '導入のご相談'], ['partner', 'ご販売店様（卸）のご相談'], ['other', 'その他']])}</select></label>
+<label>お問い合わせ種別<small>必須</small><select name="kind" required><option value="">選択してください</option>${opt([['docs', '資料請求'], ['trial', '無料診断・無料試算・無料デモの申し込み'], ['quote', 'お見積り依頼'], ['consult', 'ご相談（導入・制作・経営など）'], ['partner', 'ご販売店様（卸）のご相談'], ['other', 'その他']])}</select></label>
 <label>ご関心のあるコト<select name="topic" data-l="関心分野"><option value="">選択してください</option>${opt([['sales', '営業が育ち、売上が伸びる（GROWTH PLUS+・AIテレアポ）'], ['energy', '電気代を減らしたい（節電・アイグリーズ）'], ['web', '問い合わせ・応募が来るHP'], ['people', 'カスハラ対策'], ['office', '複合機・プリンター・OA機器'], ['ict', 'ビジネスフォン・PC・セキュリティ'], ['place', 'デジタルサイネージ・ビッグパッド・オフィス家具'], ['brand', 'インナーブランディング'], ['outer', 'アウターブランディング（ロゴ・会社案内・HP・動画・イベント）'], ['newsletter', '社内報制作'], ['ai', 'AI活用・AIアプリ開発'], ['training', '人財育成・研修（COMMUNIA）'], ['consulting', '経営・組織づくり（代表によるコンサルティング）'], ['food', '飲食事業（キッチンカー・店舗）'], ['other', 'その他']])}</select></label>
 <label>会社名<small>必須</small><input name="company" data-l="会社名" autocomplete="organization" required></label>
 <label>ご担当者名<small>必須</small><input name="name" data-l="お名前" autocomplete="name" required></label>
@@ -1756,15 +1756,15 @@ ${c.ba ? `<div class="st2-ba"><div class="st2-b"><small>BEFORE</small><ul>${c.ba
     const meansTag = [...s.means.map((m) => [m, ITEM(m)]).filter(([, it]) => it), ...(s.extra || []).map((e) => [null, e])].filter(([, it], i, a) => a.findIndex(([, y]) => y[0] === it[0]) === i);
     const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: s.title, description: s.lead, url: `${SITE}solutions/${s.slug}.html`, author: { '@type': 'Organization', name: '株式会社メディアブレイン', url: SITE }, publisher: { '@type': 'Organization', name: '株式会社メディアブレイン' } });
     page(`solutions/${s.slug}.html`, `${s.title}｜課題から探す`, esc(s.lead), `<div class="phero" data-en="Solutions"><div class="wrap">
-<div class="crumb"><a href="index.html">HOME</a> / <a href="solutions.html">課題から探す</a> / <a href="solutions.html#sc-${s.cat}">${esc(SCAT[s.cat].ja)}</a></div><div class="en-l">${s.n} ${s.en}</div><h1 style="font-size:clamp(24px,3.4vw,42px)">${esc(s.title)}</h1><p>${esc(s.lead)}</p><div class="sol-qcta"><a class="btn" href="contact.html?kind=${s.kind}&amp;topic=${s.topic}&amp;ref=${encodeURIComponent(s.title)}">この課題を相談する →</a><a class="btn line" href="contact.html?kind=docs&amp;topic=${s.topic}&amp;ref=${encodeURIComponent(s.title + 'の資料')}">資料を請求する</a><a class="sol-tel" href="tel:${TEL}">TEL ${TEL}</a></div>
-${!(s.story?.chapters || []).some((c) => c.photo || c.img) && SOL_BAN[s.cat] ? `<div class="sol-ban"><img src="assets/stock/${SOL_BAN[s.cat]}" alt="" width="1600" height="900"></div>` : ''}<nav class="sol-jump" aria-label="このページの内容">${SMODE[s.slug] ? `<a class="sm" href="solutions/story/${s.slug}.html"><small>STORY MODE</small>物語で読む</a>` : ''}${s.story ? `<a href="solutions/${s.slug}.html#st2-1"><small>STORY</small>よくあるケースを読む</a>` : ''}<a href="solutions/${s.slug}.html#means"><small>MEANS</small>使える商品・サービス<i>${means.length}</i></a>${sts.length ? `<a href="solutions/${s.slug}.html#site"><small>SITES</small>専門サイト<i>${sts.length}</i></a>` : ''}<a class="on" href="contact.html?kind=${s.kind}&amp;topic=${s.topic}&amp;ref=${encodeURIComponent(s.title)}"><small>CONTACT</small>この課題を相談する</a></nav></div></div>
+<div class="crumb"><a href="index.html">HOME</a> / <a href="solutions.html">課題から探す</a> / <a href="solutions.html#sc-${s.cat}">${esc(SCAT[s.cat].ja)}</a></div><div class="en-l">${s.n} ${s.en}</div><h1 style="font-size:clamp(24px,3.4vw,42px)">${esc(s.title)}</h1><p>${esc(s.lead)}</p><div class="sol-qcta"><a class="btn" href="contact.html?kind=consult&amp;topic=${s.topic}&amp;ref=${encodeURIComponent(s.title)}">この課題を相談する →</a><a class="btn line" href="contact.html?kind=docs&amp;topic=${s.topic}&amp;ref=${encodeURIComponent(s.title + 'の資料')}">資料を請求する</a><a class="sol-tel" href="tel:${TEL}">TEL ${TEL}</a></div>
+${!(s.story?.chapters || []).some((c) => c.photo || c.img) && SOL_BAN[s.cat] ? `<div class="sol-ban"><img src="assets/stock/${SOL_BAN[s.cat]}" alt="" width="1600" height="900"></div>` : ''}<nav class="sol-jump" aria-label="このページの内容">${SMODE[s.slug] ? `<a class="sm" href="solutions/story/${s.slug}.html"><small>STORY MODE</small>物語で読む</a>` : ''}${s.story ? `<a href="solutions/${s.slug}.html#st2-1"><small>STORY</small>よくあるケースを読む</a>` : ''}<a href="solutions/${s.slug}.html#means"><small>MEANS</small>使える商品・サービス<i>${means.length}</i></a>${sts.length ? `<a href="solutions/${s.slug}.html#site"><small>SITES</small>専門サイト<i>${sts.length}</i></a>` : ''}<a class="on" href="contact.html?kind=consult&amp;topic=${s.topic}&amp;ref=${encodeURIComponent(s.title)}"><small>CONTACT</small>この課題を相談する</a></nav></div></div>
 ${SMODE[s.slug] ? smBand(s) : ''}${s.slug === 'women-workplace' ? featBand('声の聞き方、設備の見直し、制度を使いやすくする工夫、仕事の任せ方。実務のヒントを読みものにまとめました。') : ''}<section class="kz"><div class="wrap kz-g"><div class="kz-n rv"><b>${s.n}</b><span>${s.en}</span></div><div class="kz-b">
 <div class="rv"><h4>こんなお悩みはありませんか</h4><ul class="pain sol-chk">${s.pain.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>
 <div class="rv sol-why"><h4>なぜ起きるのか</h4><p class="how">${esc(s.cause)}</p></div>
 <div class="rv"><h4>解決の進め方</h4><ol class="flow">${s.steps.map(([b, p], j) => `<li><b>${String(j + 1).padStart(2, '0')}</b><span>${esc(b)}<small style="display:block;font-weight:400;margin-top:4px">${esc(p)}</small></span></li>`).join('')}</ol></div>
-<div class="kz-f rv"><div class="first"><small>最初の一歩</small><b>${esc(s.first)}</b></div><a class="btn" href="contact.html?kind=${s.kind}&amp;topic=${s.topic}&amp;ref=${encodeURIComponent(s.title)}">この課題を相談する →</a></div>
+<div class="kz-f rv"><div class="first"><small>最初の一歩</small><b>${esc(s.first)}</b></div><a class="btn" href="contact.html?kind=consult&amp;topic=${s.topic}&amp;ref=${encodeURIComponent(s.title)}">この課題を相談する →</a></div>
 </div></div></section>
-<section class="sol-mid"><div class="wrap rv"><p class="sol-mid-h">1つでも当てはまったら、<br>まずは今の状況をお聞かせください。</p><p>原因の整理から、使える手段の比較まで。売り込みの前に、一緒に考えます。</p><div class="sol-qcta"><a class="btn white" href="contact.html?kind=${s.kind}&amp;topic=${s.topic}&amp;ref=${encodeURIComponent(s.title)}">この課題を相談する →</a><a class="sol-tel" href="tel:${TEL}">TEL ${TEL}</a></div><small>最初の一歩：${esc(s.first)}</small></div></section>
+<section class="sol-mid"><div class="wrap rv"><p class="sol-mid-h">1つでも当てはまったら、<br>まずは今の状況をお聞かせください。</p><p>原因の整理から、使える手段の比較まで。売り込みの前に、一緒に考えます。</p><div class="sol-qcta"><a class="btn white" href="contact.html?kind=consult&amp;topic=${s.topic}&amp;ref=${encodeURIComponent(s.title)}">この課題を相談する →</a><a class="sol-tel" href="tel:${TEL}">TEL ${TEL}</a></div><small>最初の一歩：${esc(s.first)}</small></div></section>
 <section class="soft" id="means"><div class="wrap">${sh('Means', '解決に使える商品・サービス', 'products.html')}
 <div class="grid4">${meansTag.map(([m, it]) => itemLink(it, kindTag(m, it[0]))).join('')}</div></div></section>
 ${s.feature ? (() => { const f = s.feature; return `<section class="soft" id="feature"><div class="wrap">${sh(f.en, f.h)}<div class="split" style="align-items:start"><div class="rv"><p class="bz-p">${esc(f.lead)}</p>${f.also ? `<p class="svf-sg" style="margin-top:20px">ほかの法人向けメニュー</p><ul class="pain">${f.also.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<div class="cat-sol" style="margin-top:18px">${f.links.map(([h, n]) => `<a href="${h}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}>${esc(n)}</a>`).join('')}</div>${f.contact ? `<p class="note" style="margin-top:12px">お問い合わせ先：${esc(f.contact)}</p>` : ''}</div><div class="pd-for rv"><h3>${esc(f.listTitle)}</h3><ol class="flow">${f.list.map((x, i) => `<li><b>${String(i + 1).padStart(2, '0')}</b>${esc(x)}</li>`).join('')}</ol>${f.note ? `<p class="note" style="margin-top:14px">${esc(f.note)}</p>` : ''}</div></div></div></section>`; })() : ''}
@@ -1774,9 +1774,9 @@ ${(() => { const bl = posts.filter((p) => p.body.includes(`solutions/${s.slug}.h
 ${siteSec(sts)}
 ${same.length ? `<section${sts.length ? ' class="soft"' : ''}><div class="wrap">${sh('Related', `「${SCAT[s.cat].ja}」のほかの課題`, `solutions.html#sc-${s.cat}`)}<div class="grid3">${same.map(solLink).join('')}</div></div></section>` : ''}
 ${SL_SOL[s.slug] ? storyMark(SL_SOL[s.slug], 3, 'MB STARLIGHT', 'あわせて読みたい') : ''}
-<section><div class="wrap"><div class="post-cta" style="max-width:none"><p>課題がいくつも重なっている場合は、まとめてご相談ください。OA・ICT・ホームページ・人と組織づくりまで、窓口ひとつでお受けします（お電話 ${TEL}）。</p><a class="btn" href="contact.html?kind=${s.kind}&amp;topic=${s.topic}&amp;ref=${encodeURIComponent(s.title)}">お問い合わせ →</a><a class="btn line" href="consulting.html">代表によるコンサルティング</a></div>
+<section><div class="wrap"><div class="post-cta" style="max-width:none"><p>課題がいくつも重なっている場合は、まとめてご相談ください。OA・ICT・ホームページ・人と組織づくりまで、窓口ひとつでお受けします（お電話 ${TEL}）。</p><a class="btn" href="contact.html?kind=consult&amp;topic=${s.topic}&amp;ref=${encodeURIComponent(s.title)}">お問い合わせ →</a><a class="btn line" href="consulting.html">代表によるコンサルティング</a></div>
 <nav class="pnav" aria-label="前後の課題">${nb[0] ? `<a href="solutions/${nb[0].slug}.html">← ${esc(nb[0].title)}</a>` : '<span></span>'}<a href="solutions.html">一覧へ</a>${nb[1] ? `<a href="solutions/${nb[1].slug}.html">${esc(nb[1].title)} →</a>` : '<span></span>'}</nav>
-<a class="fcta" href="contact.html?kind=${s.kind}&amp;topic=${s.topic}&amp;ref=${encodeURIComponent(s.title)}">この課題を相談する</a><script type="application/ld+json">${ld}</script></div></section>`);
+<a class="fcta" href="contact.html?kind=consult&amp;topic=${s.topic}&amp;ref=${encodeURIComponent(s.title)}">この課題を相談する</a><script type="application/ld+json">${ld}</script></div></section>`);
   });
 }
 
@@ -2882,6 +2882,34 @@ ${faqSec(FAQ)}
 ${todoBox(['初期費用・最低契約期間・最低台数・サーバー向けの料金は、元資料に記載がないため書いていません。', 'ロゴは提案資料の画像（242px）を使っています。原寸のロゴデータがあれば差し替えます。'])}
 <section><div class="wrap"><div class="post-cta" style="max-width:none"><p>GROWTH CYBER PROTECT のご相談・お見積りは無料です。お問い合わせフォームまたはお電話（${TEL}）でどうぞ。</p>${gcpCta()}</div>
 <script type="application/ld+json">${ld}</script></div></section>`);
+}
+
+// ---------- 問い合わせリンクの初期値（パラメータのない contact.html へのリンクに、そのページに合う「お問い合わせ種別」「ご関心のあるコト」を付ける） ----------
+// 1) ページ内にパラメータ付きの問い合わせボタンがあれば、いちばん多い topic を使う（種別は partner/other ならそのまま、それ以外は consult＝ご相談）
+// 2) なければ CONTACT_DEF（パスの先頭一致）。どれにも当たらないページ（トップ・会社概要・休業のお知らせなど）は何も付けない
+// （課題ページの「この課題を相談する」「お問い合わせ」はテンプレート側で種別 consult にしている）
+{
+  const CONTACT_DEF = [
+    [/^jindo(\.html|\/)/, 'consult', 'consulting'], [/^consulting\.html$/, 'consult', 'consulting'], [/^e1000/, 'consult', 'consulting'], [/^book\.html$/, 'other', 'consulting'],
+    [/^(branding|inner-branding)\.html$/, 'consult', 'brand'], [/^newsletter-service\.html$/, 'consult', 'newsletter'], [/^(recruit|entry)[^/]*\.html$/, 'other', 'other'],
+    [/^ai-dev(\.html|\/)/, 'consult', 'ai'], [/^business-food\.html$/, 'other', 'food'], [/^business-bp\.html$|^partner\.html$/, 'partner', 'office'],
+    [/^news\/[^/]*(newsletter|mb-story)/, 'consult', 'newsletter'], [/^news\/[^/]*branding-seminar/, 'consult', 'brand'], [/^news\/[^/]*marimo/, 'other', 'food'], [/^news\/[^/]*book-release/, 'other', 'consulting'], [/^news\/[^/]*grow-lab/, 'consult', 'sales'],
+  ];
+  const SKIPD = /^(sites|story|mbstory|starlight|assets|data|docs|tools|node_modules|\.)/;
+  const walkC = (dir, out = []) => { for (const d of readdirSync(join(OUT, dir), { withFileTypes: true })) { const rel = dir ? `${dir}/${d.name}` : d.name; if (d.isDirectory()) { if (!SKIPD.test(rel)) walkC(rel, out); } else if (d.name.endsWith('.html') && !/^(contact|thanks)\.html$/.test(rel)) out.push(rel); } return out; };
+  let nLinks = 0, nPages = 0;
+  for (const f of walkC('')) {
+    let html = readFileSync(join(OUT, f), 'utf8'); const orig = html;
+    const used = [...html.matchAll(/contact\.html\?kind=([a-z]+)(?:&amp;topic=([a-z]+))?"/g)];
+    let kind = '', topic = '';
+    const top = (arr) => { const c = {}; arr.filter(Boolean).forEach((x) => (c[x] = (c[x] || 0) + 1)); return Object.entries(c).sort((a, b) => b[1] - a[1])[0]?.[0] || ''; };
+    const def = CONTACT_DEF.find(([re]) => re.test(f));
+    if (def) [, kind, topic] = def;
+    else if (f !== 'index.html') { const wt = used.filter((m) => m[2]); topic = top(wt.map((m) => m[2])); if (topic) { const k = top(wt.map((m) => m[1])); kind = ['partner', 'other'].includes(k) ? k : 'consult'; } }
+    if (kind) html = html.replace(/href="((?:\.\.\/)*contact\.html)"/g, (_, h) => { nLinks++; return `href="${h}?kind=${kind}${topic ? `&amp;topic=${topic}` : ''}"`; });
+    if (html !== orig) { writeFileSync(join(OUT, f), html); nPages++; }
+  }
+  console.log(`contact defaults: ${nLinks} links on ${nPages} pages`);
 }
 
 // ---------- sitemap.xml (every indexable page; lab.html and thanks.html are excluded) ----------
