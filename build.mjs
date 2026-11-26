@@ -585,8 +585,8 @@ const kotos = [
     first: 'まずは現状のご相談（MB STORYを見本にご説明します）', tags: ['社内報', 'デジタル社内報', 'インナーブランディング'], img: 'news/2025-08-newsletter-2.webp', page: ['newsletter-service.html', '社内報制作を詳しく見る'], page2: ['story/index.html', '見本：MB STORYを読む'] },
 ];
 
-// トップの Service カードの写真（カード用に 720x450 に切り出したもの。04・08 はぱくたそのフリー素材 jp-customer / meeting-listen から。?v は差し替え時のキャッシュ対策）
-const KC_IMG = { '01': 'svc/01-sales.webp', '02': 'svc/02-energy.webp', '03': 'svc/03-web.webp', '04': 'svc/04-people.webp?v=3', '05': 'svc/05-office.webp', '06': 'svc/06-ict.webp', '07': 'svc/07-place.webp', '08': 'svc/08-brand.webp?v=3', '09': 'svc/09-outer.webp?v=2', '10': 'svc/10-newsletter.webp' };
+// トップの Service カードの写真（カード用に 720x450 に切り出したもの。04・09 はぱくたそのフリー素材 jp-customer / meeting-listen（面接＝採用）、07 は白根のビッグパッド導入事例、08 は経営理念の図。?v は差し替え時のキャッシュ対策）
+const KC_IMG = { '01': 'svc/01-sales.webp', '02': 'svc/02-energy.webp', '03': 'svc/03-web.webp', '04': 'svc/04-people.webp?v=3', '05': 'svc/05-office.webp', '06': 'svc/06-ict.webp', '07': 'svc/07-place.webp?v=4', '08': 'svc/08-brand.webp?v=4', '09': 'svc/09-outer.webp?v=4', '10': 'svc/10-newsletter.webp' };
 
 // ---------- service.html の入口（課題から探す／商品・サービスから探す の2軸。2026-10-17 黒田さん指示。博報堂サイトを見本に大きな文字と写真で） ----------
 const { industries = [] } = existsSync(join(OUT, 'data/industries.mjs')) ? await import('./data/industries.mjs') : {};
@@ -2271,7 +2271,7 @@ ${same.length ? sec('MORE', `ほかの「${esc(a.cat)}」の記事`, `<div class
     });
 
     // コーポレートトップの入口（MB STORY 側の材料）
-    MS_INFO = { latest: latest.label, cover: cimg(latest.id), photos: FV.slice(0, 3), count: nlArts.length, issues: issues.length };
+    MS_INFO = { latest: latest.label, cover: cimg(latest.id), photos: FV.slice(0, 3), count: nlArts.length, issues: issues.length, arts: nlArts.filter((a) => a.issue.id === latest.id).slice(0, 3).map((a) => ({ href: `${MD}/${a.slug}.html`, title: a.title, cat: a.cat })) };
   }
 }
 
@@ -2308,8 +2308,8 @@ ${same.length ? sec('MORE', `ほかの「${esc(a.cat)}」の記事`, `<div class
   const pad = (n) => String(n).padStart(2, '0');
   const crop = (f) => A(`story/crop/${f}.jpg`);
   // 写真は社内報の切り抜き（MB STORY で使用済み）。飾りのコラージュなので名前は付けない
-  const FVPH = ['202510-p2-2', '202604-p1-2', '202605-p4-1', '202509-p3-1', '202602-p2-1', '202604-p2-1', '202512-p1-3', '202608-p3-1', '202603-p4-2', '202605-p6-1', '202510-p3-3', '202606-p1-4'];
-  const NAKAPH = ['202605-p1-3', '202510-p2-3', '202606-p5-3'];
+  const FVPH = ['202510-p2-2', '202604-p1-2', '202509-p3-1', '202602-p2-1', '202604-p2-1', '202512-p1-3', '202608-p3-1', '202603-p4-2', '202605-p6-1', '202510-p3-3', '202606-p1-4'];
+  const NAKAPH = ['202510-p2-3', '202606-p5-3', '202604-p2-1']; // 退職する社員の写真（202605-p1-3・202605-p4-1）は使わない（2026-11-26 黒田さん指示）
   const BR = { hikaru: 'YAMANASHI', talk: 'TALK', naka: 'MEDIA BRAIN', food: 'FOOD & SHOPS' };
   const logo = (tag = 'a') => `<${tag} class="sl-logo"${tag === 'a' ? ' href="starlight/index.html" aria-label="MB STARLIGHT トップ"' : ''}><b>MB</b><span>STAR<em>LIGHT</em></span></${tag}>`;
   const slHead = (cur) => `<header class="sl-hd"><div class="sl-in">${logo()}
@@ -2398,15 +2398,20 @@ for (const file of STORY_PENDING) {
     const bn = (href, title, text) => `<section class="story-band sl-bnw"><div class="wrap"><a class="sl-bn" href="${href}"><span class="sl-bn-k">MB STARLIGHT</span><b>${title}</b><span class="sl-bn-t">${text}</span><i>READ →</i></a></div></section>`;
     let out;
     if (key === '@media') {
-      // コーポレートトップの入口: 4つのメディア・プロジェクトを1列に並べる（各サイトのテイストを小さなカードで）
+      // コーポレートトップの入口: STARLIGHT と MB STORY を「開いた雑誌の見開き」で見せる（COMMUNIA・GROWTH LAB は外した。2026-11-26 黒田さん指示）
       const ms = MS_INFO;
-      const card = (cls, href, img, k, t, c, go) => `<a class="mg4-c ${cls} rv" href="${href}"><span class="mg4-fig"><img src="${img}" alt="" loading="lazy"></span><span class="mg4-tx"><span class="mg4-k">${k}</span><span class="mg4-t">${t}</span><span class="mg4-cp">${c}</span><i class="mg4-go">${go} →</i></span></a>`;
-      out = `<section class="story-band mg"><div class="wrap">${sh('Our Media', 'メディアブレインの読みもの・プロジェクト')}<div class="mg4">
-${card('is-sl', 'starlight/index.html', 'assets/story/crop/202510-p2-2.jpg', 'OWNED MEDIA', 'STAR<em>LIGHT</em>', '山梨で光る人と、はたらくヒントを。', '読む')}
-${card('is-ms', 'mbstory/index.html', ms.cover, 'IN-HOUSE NEWSLETTER', '<b>MB</b> STOR<em>Y</em>', '人を大切にする会社の、毎日の物語。最新号 ' + ms.latest, '読む')}
-${card('is-cm', 'sites/pcs/index.html', 'sites/pcs/img/trainer-a.webp', 'HUMAN DEVELOPMENT', 'COMMUNIA', 'コミュニケーションは、センスではなく技術。', '見る')}
-${card('is-gl', 'sites/growth-lab/index.html', 'assets/business/food-marimo-1200.jpg', 'DIGITAL FOR SHOPS', 'GROWTH LAB<em>.</em>', '山梨のお店のGoogleマップ（MEO）診断。', '申し込む')}
-</div></div></section>`;
+      const slNew = SL_CORNERS.flatMap((x) => x.items.map((i) => ({ ...i, label: x.name }))).sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 3);
+      const slPh = ['202604-p1-2', '202602-p2-1', '202608-p3-1'].map((f) => `assets/story/crop/${f}.jpg`);
+      const li = (arr) => arr.map((i) => `<li><a href="${i.href}"><small>${esc(i.label || i.cat || '')}</small>${esc(i.title)}</a></li>`).join('');
+      out = `<section class="story-band mg"><div class="wrap">${sh('Our Media', 'メディアブレインの読みもの')}
+<div class="mgs rv"><article class="mgs-p mgs-sl"><div class="mgs-run"><span>MB STARLIGHT</span><span>OWNED MEDIA</span></div>
+<div class="mgs-ph" aria-hidden="true">${slPh.map((f) => `<span><img src="${f}" alt="" loading="lazy"></span>`).join('')}</div>
+<h3 class="mgs-t"><a href="starlight/index.html">STAR<em>LIGHT</em></a></h3><p class="mgs-cp">山梨で光る人と、はたらくヒントを。<br>社員、挑戦する人、仕事に役立つAI・IT・オフィスの話。</p>
+${slNew.length ? `<ul class="mgs-list">${li(slNew)}</ul>` : ''}<a class="mgs-go" href="starlight/index.html">STARLIGHT を読む →</a><span class="mgs-no" aria-hidden="true">P.01</span></article>
+<article class="mgs-p mgs-ms"><div class="mgs-run"><span>IN-HOUSE NEWSLETTER</span><span>最新号 ${ms.latest}</span></div>
+<div class="mgs-cv" aria-hidden="true"><img class="cv" src="${ms.cover}" alt="" loading="lazy">${ms.photos.slice(0, 2).map((f, i) => `<img class="c${i + 1}" src="${f}" alt="" loading="lazy">`).join('')}</div>
+<h3 class="mgs-t"><a href="mbstory/index.html"><b>MB</b> STOR<em>Y</em></a></h3><p class="mgs-cp">人を大切にする会社の、毎日の物語。<br>毎月発行のデジタル社内報（${ms.issues}号・${ms.count}本の記事）。</p>
+${ms.arts?.length ? `<ul class="mgs-list">${li(ms.arts)}</ul>` : ''}<a class="mgs-go" href="mbstory/index.html">MB STORY を読む →</a><span class="mgs-no" aria-hidden="true">P.02</span></article></div></div></section>`;
     } else if (!c) out = bn('starlight/index.html', '読みもの「MB STARLIGHT」', '山梨で挑戦する人、社員、仕事に役立つAI・IT・オフィスの話を届けます。');
     else if (!c.items.length) out = bn(`starlight/${c.key}.html`, `${c.no}　${esc(c.name)}`, `${esc(c.desc)}（準備中）`);
     else { const sc = storyCards(key, +n); out = `<section class="soft story-band"><div class="wrap">${sh(en, ja)}<div class="grid3">${sc.html}</div><p class="more-l"><a href="starlight/${key}.html">MB STARLIGHT「${esc(c.name)}」の記事一覧 →</a></p></div></section>`; }
