@@ -2820,3 +2820,13 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
 /* company: 集合写真1枚（3:2 そのまま全体を見せる） */
 .co-ph{grid-template-columns:1fr}.co-ph-w{aspect-ratio:3/2}.co-ph-w img{object-position:center}
 @media (max-width:640px){.co-ph-w{aspect-ratio:3/2}}
+/* vision 地域のしあわせ v3: 見出し「地域とは、私たち一人ひとり。」、図の部分は自然（ぶどう棚）を背景に */
+.lh-sub{margin:18px 0 0;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(16px,1.8vw,22px);text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.lh-nature{position:relative;background:url(assets/stock/jp-grape.jpg) center/cover no-repeat fixed}
+.lh-nature::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.78) 50%,rgba(255,255,255,.95) 100%)}
+.lh-nature>.wrap{position:relative}
+.lh-nature .lh-node{background:rgba(255,255,255,.92)}.lh-nature .lh-node.on{background:var(--red)}
+@media (max-width:900px),(hover:none){.lh-nature{background-attachment:scroll}}
+.lh-nature::before{background:linear-gradient(90deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.35) 35%,rgba(255,255,255,.86) 52%,rgba(255,255,255,.9) 100%)}
+.lh-nature .lh-node:not(.on){box-shadow:0 6px 18px rgba(0,0,0,.08)}.lh-nature .lh-core{background:rgba(255,255,255,.85);border-radius:50%;width:38%;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+@media (max-width:900px){.lh-nature::before{background:linear-gradient(180deg,rgba(255,255,255,.35) 0%,rgba(255,255,255,.45) 40%,rgba(255,255,255,.9) 58%,rgba(255,255,255,.95) 100%)}}

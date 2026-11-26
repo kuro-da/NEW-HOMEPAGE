@@ -321,13 +321,13 @@ page('vision.html', 'ビジョン｜経営理念・心得・ブランドビジ�
 </div></div></section>
 
 <!-- 経営理念の「03 持続可能な地域社会の実現」をフィーチャー（2026-11-26 黒田さん指示）。取り組みはサイトに掲載済みの記事だけ -->
-<section class="lh" id="local"><div class="lh-hero lh-hero-tx"><div class="wrap lh-hero-in"><p class="lh-k rv"><b>03</b>持続可能な地域社会の実現</p><h2 class="rv">地域が元気になると、<br>会社も、社員も、<br>しあわせになる。</h2></div></div>
-<div class="wrap lh-g"><div class="lh-sp rv" aria-label="しあわせの好循環スパイラル：社員とその家族、お客様、地域社会、事業の永続性が巡り、螺旋のように大きくなる">
+<section class="lh" id="local"><div class="lh-hero"><img src="${A('vision-local-rice.jpg')}" alt="田んぼで稲刈りをする社員たち" loading="lazy"><div class="wrap lh-hero-in"><p class="lh-k rv"><b>03</b>持続可能な地域社会の実現</p><h2 class="rv">地域とは、<br>私たち一人ひとり。</h2><p class="lh-sub rv">地域が元気になると、会社も、社員も、しあわせになる。</p><p class="lh-cap rv">数年間使われていなかった田んぼを一から開拓し、お米を育てています（メディアブレインアグリエール）。</p></div></div>
+<div class="lh-nature"><div class="wrap lh-g"><div class="lh-sp rv" aria-label="しあわせの好循環スパイラル：社員とその家族、お客様、地域社会、事業の永続性が巡り、螺旋のように大きくなる">
 <svg viewBox="0 0 400 400" aria-hidden="true"><defs><marker id="lh-ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#DB1D16"/></marker></defs><circle cx="200" cy="200" r="150" fill="none" stroke="#e5e5e5" stroke-width="2"/><path class="lh-arc" d="M200 50 A150 150 0 1 1 199 50" fill="none" stroke="#DB1D16" stroke-width="3" stroke-dasharray="8 10" marker-end="url(#lh-ar)"/><circle cx="200" cy="200" r="78" fill="#DB1D16" opacity=".08"/></svg>
 ${[['01', '社員と<br>その家族', 'n'], ['02', 'お客様', 'e'], ['03', '地域社会', 's'], ['04', '事業の<br>永続性', 'w']].map(([n, t, pos]) => `<span class="lh-node ${pos}${n === '03' ? ' on' : ''}"><b>${n}</b>${t}</span>`).join('')}
 <p class="lh-core">しあわせの<br>好循環<br><small>SPIRAL</small></p></div>
 <div class="lh-tx rv"><p class="lh-lead">社員一人ひとりが志を持って働くと、お客様のしあわせが生まれる。<br>お客様と一緒に、地域が元気になる。<br>地域が元気になると、会社は続き、また社員とその家族のしあわせにかえってくる。</p>
-<p>私たちは、自分たちだけがよくなる会社ではなく、地域の皆様、企業、団体、行政などとつながり、コミュニティーの力で地域の持続可能を実現していく会社でありたいと考えています。山梨の田んぼで、イベント会場で、学校で。仕事の外でも、地域の人たちと顔を合わせることを大切にしています。</p></div></div>
+<p>私たちは、自分たちだけがよくなる会社ではなく、地域の皆様、企業、団体、行政などとつながり、コミュニティーの力で地域の持続可能を実現していく会社でありたいと考えています。山梨の田んぼで、イベント会場で、学校で。仕事の外でも、地域の人たちと顔を合わせることを大切にしています。</p></div></div></div>
 <div class="wrap"><h3 class="lh-h rv"><small>WITH THE COMMUNITY</small>地域とつくる、しあわせ</h3>
 <div class="lh-cards">${[
   ['mbstory/202605-agriyell.html', 'story/crop/202605-p5-1.jpg', '農業', '耕作放棄地を、もう一度実らせる', 'とうもろこし・ぶどう・お米・キウイフルーツ。後継者不足や耕作放棄地の課題に、企業の力で取り組んでいます。'],
