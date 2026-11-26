@@ -2744,3 +2744,19 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
 .sl-post-src ul{border:0;margin:0}.sl-post-src li{font-size:14px;border-bottom:1px solid rgba(11,11,11,.12)}
 .sl-post-src li a{text-decoration:underline;text-underline-offset:3px}.sl-post-src li small{display:block;font-size:11px;color:var(--sl-mute)}
 @media (prefers-reduced-motion:reduce){.sl-post-eye img,.sl-post-gal img{transition:none}}
+/* 社内報: 完成までの流れ（写真入り。番号を写真に重ね、ステップを矢印でつなぐ） */
+.nf-ph{display:flex;align-items:center;gap:14px;margin:8px 0 18px;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(22px,2.6vw,30px)}
+.nf-ph span{font-family:var(--jp);font-size:12px;font-weight:700;color:#fff;background:var(--red);padding:4px 10px}
+.nf-loop{font-style:normal;font-family:var(--jp);font-size:12px;font-weight:700;color:var(--red);border:1px solid var(--red);padding:2px 10px;border-radius:99px}
+.nf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px)}
+.nf li{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line)}
+.nf li:not(:last-child)::after{content:"";position:absolute;top:calc(33% - 12px);right:calc(clamp(20px,3vw,40px) / -2 - 9px);width:18px;height:18px;border-top:2px solid var(--red);border-right:2px solid var(--red);transform:rotate(45deg);z-index:2}
+.nf figure{position:relative;margin:0;aspect-ratio:3/2;overflow:hidden}
+.nf figure img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.nf li:hover figure img{transform:scale(1.05)}
+.nf figure i{position:absolute;left:0;bottom:0;font-style:normal;font-family:var(--en);font-weight:700;font-size:40px;line-height:1;color:var(--red);background:#fff;padding:10px 14px 0 0}
+.nf li>div{padding:16px 20px 22px}
+.nf b{display:block;font-size:17px;font-weight:900;margin-bottom:6px}
+.nf p{margin:0;font-size:14px;line-height:1.8;color:var(--mute)}
+@media (max-width:900px){.nf{grid-template-columns:1fr;gap:28px}.nf li:not(:last-child)::after{top:auto;bottom:-23px;right:auto;left:50%;transform:translateX(-50%) rotate(135deg)}.nf li{display:grid;grid-template-columns:40% 1fr}.nf figure{aspect-ratio:auto;min-height:100%}.nf figure i{font-size:28px}}
+@media (prefers-reduced-motion:reduce){.nf figure img{transition:none}}

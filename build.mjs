@@ -1960,15 +1960,22 @@ page('newsletter-service.html', '社内報・広報誌制作｜採用・社内�
 <div class="rv"><small>WEB</small><h3>Web社内報・デジタルブック</h3><p>スマホでいつでも読め、発行の手間と費用を抑えられます。どの記事が読まれているかが分かり、次の号の企画に生かせます。社外に公開して、採用や会社の発信に使うこともできます。</p></div>
 </div></div></section>
 
-<section class="soft"><div class="wrap">${sh('Price', 'お見積り・お問い合わせ')}
-<p class="ns-note rv">料金は、ページ数・発行の頻度・部数・紙かWebか・撮影の有無などによって変わります。内容をお聞きしたうえでお見積りしますので、お気軽にお問い合わせください（お電話 055-268-2960）。</p>
+<section class="soft"><div class="wrap">${sh('Price', '料金・撮影の条件')}
+<p class="ns-note rv">料金は、ページ数・発行の頻度・部数・紙かWebかなどによって変わるため、内容をお聞きしたうえでお見積りします（お電話 ${TEL}）。撮影の条件は次のとおりです。</p>
+<div class="nl-photo rv">
+<div><small>INCLUDED</small><b>撮影は毎号1回まで無料</b><span>拘束2時間まで</span></div>
+<div><small>OPTION</small><b>追加の撮影は1回10,000円(税別)</b><span>オプション</span></div>
+<div><small>FREE</small><b>写真をご提供いただく場合</b><span>追加料金はかかりません</span></div>
+</div>
 <div class="ns-btns rv"><a class="btn" href="contact.html?kind=quote&amp;topic=newsletter">お見積りを依頼する →</a><a class="btn line" href="contact.html?kind=consult&amp;topic=newsletter">お問い合わせ</a></div></div></section>
 
-<section><div class="wrap">${sh('Flow', 'サービスの流れ')}
-<h3 class="nl-ph rv"><span>準備期間</span>約2か月</h3>
-${nsStep([['テーマ・方向性の設定', '社内報で何を伝えたいのか、誰に読んでほしいのかをお聞きし、社内報のテーマと方向性を決めます。'], ['記事の基本フレームづくり', '代表メッセージ、社員紹介、部署紹介など、毎号の定番コーナーと記事の型を一緒に考えます。'], ['年間スケジュールの確認', '会社の行事や季節の話題をふまえ、1年分の発行スケジュールと各号の特集の候補を決めます。']], 1)}
-<h3 class="nl-ph rv" style="margin-top:48px"><span>発行開始後</span>毎月</h3>
-${nsStep([['フレームワークで制作', '決めたフレームに沿って、取材・撮影・原稿・デザインを進めます。'], ['発行（印刷・Web）', '紙・Web・デジタルブックなど、ご希望の形で発行します。'], ['来月号のすり合わせ', '毎月、次の号の内容と取材先・撮影の予定をすり合わせます。続けるうちに、社内から自然にネタが集まるようになります。']], 4)}</div></section>
+<section><div class="wrap">${sh('Flow', '完成までの流れ')}
+<p class="ns-note rv">準備期間は約2か月。発行が始まってからは、毎月同じ流れで1号ずつつくります。</p>
+${[['準備期間', '約2か月', [['01', 'テーマ・方向性の設定', '社内報で何を伝えたいのか、誰に読んでほしいのかをお聞きし、社内報のテーマと方向性を決めます。'], ['02', '記事の基本フレームづくり', '代表メッセージ、社員紹介、部署紹介など、毎号の定番コーナーと記事の型を一緒に考えます。'], ['03', '年間スケジュールの確認', '会社の行事や季節の話題をふまえ、1年分の発行スケジュールと各号の特集の候補を決めます。']]],
+  ['発行開始後', '毎月', [['04', 'フレームワークで制作', '決めたフレームに沿って、取材・撮影・原稿・デザインを進めます。撮影は毎号1回まで無料です。'], ['05', '発行（印刷・Web）', '紙・Web・デジタルブックなど、ご希望の形で発行します。写真はMB STORYの最新号です。'], ['06', '来月号のすり合わせ', '毎月、次の号の内容と取材先・撮影の予定をすり合わせます。続けるうちに、社内から自然にネタが集まるようになります。']]]]
+  .map(([ph, term, steps], gi) => `<div class="nf-ph rv"${gi ? ' style="margin-top:56px"' : ''}><span>${ph}</span><b>${term}</b>${gi ? '<i class="nf-loop" aria-hidden="true">↻ くり返し</i>' : ''}</div>
+<ol class="nf">${steps.map(([n, t, d]) => `<li class="rv"><figure><img src="${A(`nl-flow/${n}.webp`)}" alt="" width="720" height="480" loading="lazy"><i>${n}</i></figure><div><b>${t}</b><p>${d}</p></div></li>`).join('')}</ol>`).join('')}
+</div></section>
 
 <section class="ns-cta"><div class="wrap"><div class="en-l">CONTACT</div><h2>「誰に届けたいか」を、<br>ひとつ教えてください。</h2><p>採用、社員、ご家族、SNS、お取引先。届けたい相手が決まれば、合う形が見えてきます。MB STORYを見本にご説明します。どこから始めればよいか分からない段階からご相談いただけます（お電話 ${TEL}）。</p><div class="ns-btns"><a class="btn white" href="contact.html?kind=consult&amp;topic=newsletter">社内報づくりを相談する →</a><a class="btn line-w" href="story/index.html">MB STORYを読む</a></div>
 <div class="ns-rel">${[['branding.html', 'なぜインナーから始めるのか'], ['inner-branding.html', 'インナーブランディング'], [NEWSLETTER, 'MB STORY（デジタルブック）']].map(([h, b]) => `<a href="${h}">${b} →</a>`).join('')}</div></div></section>`, { noCta: true });
