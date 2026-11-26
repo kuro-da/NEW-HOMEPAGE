@@ -55,7 +55,11 @@ tabs?.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.ncard,.st-card,.bz-link[data-c]').forEach(a=>{a.hidden=b.dataset.f!=='ALL'&&a.dataset.c!==b.dataset.f});
+  if(b.id)history.replaceState(null,'',b.id==='cat-all'?location.pathname:'#'+b.id);
 });
+// blog.html#cat-xxx / ?cat=xxx でカテゴリを開く
+const catOpen=()=>{if(!tabs)return;const q=new URLSearchParams(location.search).get('cat');const id=q?'cat-'+q:location.hash.slice(1);const b=id&&/^cat-/.test(id)&&tabs.querySelector('#'+CSS.escape(id));if(b)b.click();};
+catOpen();addEventListener('hashchange',catOpen);
 
 // measurement events (GTM / GA4 read window.dataLayer once a container is added to the pages)
 const dl=(event,p={})=>{(window.dataLayer=window.dataLayer||[]).push({event,...p})};
@@ -72,22 +76,70 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   const type=f.dataset.form,st=f.querySelector('.fs'),btn=f.querySelector('button[type=submit]');
   const q=new URLSearchParams(location.search);
   f.querySelectorAll('select[name]').forEach(s=>{const v=q.get(s.name);if(v&&[...s.options].some(o=>o.value===v))s.value=v});
+  // 課題・業種・商品のページから来たときは、相談内容の書き出しを入れておく（本人が自由に書き換えられる）
+  const ref=(q.get('ref')||'').slice(0,80);if(ref&&f.elements.msg&&!f.elements.msg.value)f.elements.msg.value='【ご相談の内容】'+ref+String.fromCharCode(10);
+  // セルフチェックから来たときは、選んだ項目を内容欄に入れ、課題の番号を社内用に添える
+  const sc=(q.get('sc')||'').replace(/[^a-z0-9,-]/g,'').slice(0,300);if(sc&&f.elements.sc){f.elements.sc.value=sc;let t='';try{t=sessionStorage.getItem('sck')||''}catch(_){}if(t&&f.elements.msg&&!f.elements.msg.value)f.elements.msg.value='【セルフチェックで当てはまったこと】\n'+t+'\n\n【いちばん困っていること・ご希望の時期】\n'}
   if(f.elements.ts)f.elements.ts.value=Date.now();
+  // 提案のお打ち合わせ 希望日: 平日・明日〜90日後。相談・見積・無料診断は1つ以上（2026-10-18 黒田さん: 1つでも可）、資料請求では出さない
+  const sl=f.querySelector('[data-slots]'),ds=sl?[...sl.querySelectorAll('input[type=date]')]:[];
+  const ymd=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  const need=()=>['consult','trial','quote'].includes(f.elements.kind?.value);
+  const slotCheck=()=>{const v=ds.filter(x=>x.value);ds.forEach(x=>{const d=x.value&&new Date(x.value+'T00:00');x.setCustomValidity(d&&(d.getDay()%6===0)?'土日・祝日以外の平日をお選びください':'')});
+    if(ds[0]&&!sl.hidden&&need()&&!v.length&&!ds.some(x=>x.validationMessage))ds[0].setCustomValidity('候補日を1つ以上お選びください')};
+  if(sl){const t=new Date();t.setDate(t.getDate()+1);const m=new Date();m.setDate(m.getDate()+90);ds.forEach(x=>{x.min=ymd(t);x.max=ymd(m)});
+    const sync=()=>{sl.hidden=f.elements.kind?.value==='docs';sl.querySelector('[data-slot-req]').textContent=need()?'1つ以上':'任意';slotCheck()};
+    f.elements.kind?.addEventListener('change',sync);ds.forEach(x=>x.addEventListener('change',slotCheck));sync();
+    // 時間帯 → 1時間ごとの開始時刻 → その他の時刻（自由入力）。お打ち合わせは1時間
+    const BD={am:[10,12],pm:[13,15],late:[15,17]},hm=h=>String(h).padStart(2,'0')+':00';
+    sl.querySelectorAll('.slot').forEach(r=>{const b=r.querySelector('select[name$=_time]'),s=r.querySelector('[data-start]'),c=r.querySelector('[data-custom]');
+      const cust=()=>{c.hidden=s.value!=='custom';c.required=!c.hidden;if(c.hidden)c.value=''};
+      const fill=()=>{const z=BD[b.value],keep=s.value;s.hidden=!z;s.length=1;
+        if(z){for(let h=z[0];h<z[1];h++)s.add(new Option(hm(h)+'〜'+hm(h+1),hm(h)));s.add(new Option('その他の時刻','custom'));c.min=hm(z[0]);c.max=hm(z[1]-1)}
+        s.value=z&&[...s.options].some(o=>o.value===keep)?keep:'';cust()};
+      b.addEventListener('change',fill);s.addEventListener('change',cust);fill()})}
+  // 声で伝える（任意）: ブラウザで録音し、送信時にいっしょに送る。録音できない端末では出さない
+  const vm=f.querySelector('[data-voice]');let voice=null;
+  if(vm&&window.MediaRecorder&&navigator.mediaDevices?.getUserMedia){
+    vm.hidden=false;
+    const rb=vm.querySelector('.vm-rec'),vt=vm.querySelector('.vm-t'),au=vm.querySelector('.vm-a'),vx=vm.querySelector('.vm-x');
+    const mt=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported?.(t))||'';
+    let rec=null,t0=0,tick=0;
+    const sec=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+    const stop=()=>{if(rec&&rec.state!=='inactive')rec.stop()};
+    rb.addEventListener('click',async()=>{
+      if(rec&&rec.state==='recording')return stop();
+      let ms;try{ms=await navigator.mediaDevices.getUserMedia({audio:true})}catch(_){vt.textContent='マイクが使えませんでした。文章でお書きください。';return}
+      const ch=[];rec=new MediaRecorder(ms,mt?{mimeType:mt,audioBitsPerSecond:32000}:{audioBitsPerSecond:32000});
+      rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
+      rec.onstop=()=>{clearInterval(tick);ms.getTracks().forEach(x=>x.stop());const s=(Date.now()-t0)/1000;
+        voice={blob:new Blob(ch,{type:(rec.mimeType||mt||'audio/webm').split(';')[0]}),sec:Math.round(s)};
+        au.src=URL.createObjectURL(voice.blob);au.hidden=false;vx.hidden=false;rb.classList.remove('on');rb.textContent='● 録音する';rb.hidden=true;vt.textContent='録音しました（'+sec(s)+'）'};
+      rec.start(1000);t0=Date.now();rb.classList.add('on');rb.textContent='■ 止める';
+      tick=setInterval(()=>{const s=(Date.now()-t0)/1000;vt.textContent='録音中 '+sec(s)+' / 3:00';if(s>=180)stop()},250);
+      if(!started){started=true;dl('form_start',{form:type})}
+    });
+    vx.addEventListener('click',()=>{voice=null;au.removeAttribute('src');au.hidden=true;vx.hidden=true;rb.hidden=false;vt.textContent=''});
+  }
   let started=false;
   f.addEventListener('input',()=>{if(!started){started=true;dl('form_start',{form:type})}});
   f.addEventListener('submit',async e=>{
     e.preventDefault();
+    if(sl)slotCheck();
     if(!f.reportValidity())return;
     btn.disabled=true;st.className='fs';st.textContent='送信しています…';
     try{
-      const r=await fetch('send.php',{method:'POST',body:new FormData(f)});
+      const fd=new FormData(f);
+      if(sl?.hidden)for(const i of[1,2,3]){for(const k of['date','time','start','custom'])fd.delete('slot'+i+'_'+k)}
+      if(voice){fd.append('voice',voice.blob,'voice.'+({'audio/mp4':'m4a','audio/ogg':'ogg'}[voice.blob.type]||'webm'));fd.append('voice_sec',voice.sec)}
+      const r=await fetch('send.php',{method:'POST',body:fd});
       const j=await r.json();
       if(!r.ok||!j.ok)throw new Error('send failed');
       dl('form_submit',{form:type,kind:f.elements.kind?.value||'',topic:f.elements.topic?.value||''});
       location.href='thanks.html?t='+type;
     }catch(_){
       // never lose a lead silently: offer the phone number and a ready-made e-mail
-      const lines=[...f.elements].filter(x=>x.name&&!['website','ts','agree'].includes(x.name)&&x.value).map(x=>`${x.dataset.l||x.name}: ${x.value}`);
+      const lines=[...f.elements].filter(x=>x.name&&!['website','ts','agree'].includes(x.name)&&!/^slot\d_(time|start|custom)$/.test(x.name)&&x.value).map(x=>{const t=/^slot(\d)_date$/.exec(x.name),E=k=>f.elements['slot'+t[1]+'_'+k],st=t&&(E('start').value==='custom'?E('custom').value:E('start').value);return t?`${x.dataset.l}: ${x.value} ${E('time').selectedOptions[0].text}${st?` ${st}開始（1時間）`:''}`:`${x.dataset.l||x.name}: ${x.value}`});
       const a=document.createElement('a');
       a.href='mailto:info@media-b.com?subject='+encodeURIComponent(type==='entry'?'【HPエントリー】':'【HPお問い合わせ】')+'&body='+encodeURIComponent(lines.join('\n'));
       a.textContent='メールソフトで送る';
@@ -263,4 +315,91 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   fit();addEventListener('resize',fit);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
   addEventListener('load',fit);
+})();
+
+// service.html: 「課題から探す」「商品・サービスから探す」へのリンクでタブを切り替える
+(() => {
+  const sel = () => { const m = { '#find-issue': 'svf-i', '#find-product': 'svf-p' }[location.hash]; const r = m && document.getElementById(m); if (r) r.checked = true; };
+  sel(); addEventListener('hashchange', sel);
+})();
+
+// service.html: クイックファインダー（業種×分野で課題を絞り込む）
+(() => {
+  const box = document.getElementById('svq'); if (!box) return;
+  const f = { ind: '', cat: '' }; const items = [...box.querySelectorAll('.svq-l li')]; const n = box.querySelector('.svq-n b');
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-k]'); if (!b) return;
+    f[b.dataset.k] = b.dataset.v;
+    box.querySelectorAll(`button[data-k="${b.dataset.k}"]`).forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    let c = 0; items.forEach((li) => { const ok = (!f.cat || li.dataset.cat === f.cat) && (!f.ind || li.dataset.ind.split(' ').includes(f.ind)); li.hidden = !ok; if (ok) c++; });
+    n.textContent = c;
+  });
+})();
+
+// selfcheck.html: チェックした課題を一覧に出す（入力内容は送信しない）
+(() => {
+  const f = document.getElementById('sck'); if (!f) return;
+  const r = document.getElementById('sck-r'), ul = r.querySelector('ol'), n = r.querySelector('.sck-n b'), go = document.getElementById('sck-go');
+  const top = (a) => { const m = {}; a.forEach((v) => { m[v] = (m[v] || 0) + 1; }); return Object.keys(m).sort((x, y) => m[y] - m[x])[0] || ''; };
+  const up = () => {
+    const c = [...f.querySelectorAll('input:checked')]; n.textContent = c.length;
+    ul.innerHTML = ''; c.forEach((i) => { const li = document.createElement('li'), a = document.createElement('a'), sm = document.createElement('small'); a.href = `solutions/${i.value}.html`; sm.textContent = i.dataset.c; a.append(sm, i.dataset.t); li.append(a); if (i.dataset.f) { const p = document.createElement('p'); p.textContent = '最初の一歩：' + i.dataset.f; li.append(p); } ul.append(li); });
+    r.classList.toggle('on', c.length > 0);
+    // 相談フォームへ: 種別・関心分野は選んだ課題で一番多いもの。選んだ項目（8件まで）は内容欄の書き出しに使う
+    const kinds = c.map((i) => i.dataset.k), q = new URLSearchParams({ kind: !c.length || kinds.includes('consult') ? 'consult' : top(kinds), topic: top(c.map((i) => i.dataset.tp)) });
+    if (c.length) q.set('sc', c.slice(0, 8).map((i) => i.value).join(','));
+    go.href = 'contact.html?' + q;
+    try { sessionStorage.setItem('sck', c.slice(0, 8).map((i) => `・${i.dataset.p}（${i.dataset.c}）`).join('\n')); } catch (_) {}
+  };
+  f.addEventListener('change', up); up();
+  // 2段階: STEP1 で分野を選ぶと、その分野のチェックリストだけを出す（JSが動かない環境では全分野を並べたまま）
+  const pick = document.getElementById('sck-pick'), gs = [...f.querySelectorAll('.sck-g')], tiles = [...pick.querySelectorAll('[data-cat]')];
+  const count = () => tiles.forEach((t) => { const k = f.querySelectorAll(`#sk-${t.dataset.cat} input:checked`).length; t.querySelector('[data-n]').textContent = k ? `・${k}件選択` : ''; t.classList.toggle('has', k > 0); });
+  const show = (id, scroll) => {
+    const g = gs.find((x) => x.id === 'sk-' + id);
+    f.classList.toggle('pick', !g); gs.forEach((x) => { x.hidden = x !== g; });
+    tiles.forEach((t) => t.setAttribute('aria-current', t.dataset.cat === id ? 'true' : 'false'));
+    if (scroll) (g || pick).scrollIntoView({ block: 'start' });
+    const cur = tiles.find((t) => t.dataset.cat === id), nav = cur?.parentElement; if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2;
+  };
+  tiles.forEach((t) => t.addEventListener('click', (e) => { e.preventDefault(); show(t.dataset.cat, true); history.replaceState(null, '', '#sk-' + t.dataset.cat); }));
+  f.querySelectorAll('[data-back]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); show('', true); history.replaceState(null, '', location.pathname); }));
+  f.addEventListener('change', count); count();
+  show((/^#sk-([a-z]+)$/.exec(location.hash) || [])[1] || '', false);
+})();
+
+// works.html: 業種で導入実績を絞り込む
+(() => {
+  const box = document.getElementById('wkf'); if (!box) return;
+  const items = [...document.querySelectorAll('.wk-i')], n = box.querySelector('.svq-n b');
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-v]'); if (!b) return;
+    box.querySelectorAll('button[data-v]').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    let c = 0; items.forEach((it) => { const ok = !b.dataset.v || it.dataset.ind.split(' ').includes(b.dataset.v); it.hidden = !ok; if (ok) c++; });
+    n.textContent = c;
+  });
+})();
+
+// 課題ページ: 物語の折りたたみを、リンクで開く ／ 右下の「相談する」ボタンをスクロール後に出す
+(() => {
+  const det = document.querySelector('.st2-fold details');
+  const openIfInside = () => { if (det && location.hash) { const t = document.querySelector(location.hash); if (t && det.contains(t)) { det.open = true; t.scrollIntoView(); } } };
+  openIfInside(); addEventListener('hashchange', openIfInside);
+  const f = document.querySelector('.fcta'); if (!f) return;
+  const end = document.querySelector('.cta-band, footer');
+  const up = () => { const nearEnd = end && end.getBoundingClientRect().top < innerHeight; f.classList.toggle('on', scrollY > 500 && !nearEnd); };
+  addEventListener('scroll', up, { passive: true }); up();
+})();
+// 募集要項（recruit.html#req）: #job-* へのリンクで、その職種の要項を開く
+(() => { const op = () => { const d = location.hash.startsWith('#job-') && document.querySelector(`details${location.hash}`); if (d) { d.open = true; d.scrollIntoView(); } }; addEventListener('hashchange', op); op(); })();
+// ENTRE 1000（新デザイン e2）: word-break:auto-phrase が効かないブラウザ向けに、文節の途中で改行しないよう包む
+(()=>{
+  if(!document.body.classList.contains('e2')||CSS.supports('word-break','auto-phrase')||!('Segmenter' in Intl))return;
+  const seg=new Intl.Segmenter('ja',{granularity:'word'}),tail=/^([ぁ-ん]{1,3}|[、。，．」』）！？…ー]+)$/,open=/[「『（“]$/;
+  document.querySelectorAll('.e2-hero h1,.e2-body h2,.e2-line,.e2-big,.e2-slab h2,.e2-q b,.e2-q p,.e2-pil h3,.e2-final h2,.e2-final p').forEach(el=>{
+    const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
+    ns.forEach(tn=>{if(!tn.nodeValue.trim())return;const ps=[];
+      for(const {segment} of seg.segment(tn.nodeValue)){const l=ps[ps.length-1];if(ps.length&&(tail.test(segment)||open.test(l)))ps[ps.length-1]+=segment;else ps.push(segment)}
+      const f=document.createDocumentFragment();ps.forEach(p=>{const s=document.createElement('span');s.className='nw';s.textContent=p;f.appendChild(s)});tn.replaceWith(f)});
+  });
 })();

@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>肉処 千代（にくどころ・せんよ）｜キッチンカー｜山梨</title>
+<meta name="description" content="山梨のキッチンカー「肉処 千代」。山梨県産・富士ヶ嶺ポーク100％のメンチカツを、ご注文をいただいてから揚げています。イベント・マルシェ・企業への出店のご依頼も承ります。運営：株式会社メディアブレイン">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/icon-mb.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<!--
+  確認用（未公開）。2026-11-06 作成。
+  文言・メニュー名・価格・写真は、現行の公式サイト https://foodtruck-senyo.media-b.com/（2026-11-06 時点）と社内報 MB STORY の記事にもとづく。
+  メニュー写真は公式サイトの画像を直接表示している（公開前に sites/chiyo/assets/ へ取り込む【要確認】）。出典は README.md。
+-->
+<style>
+:root{
+  --ink:#111010;--ink2:#1c1a19;--paper:#f4efe4;--paper2:#ebe3d3;--line:rgba(17,16,16,.14);
+  --red:#d3241b;--oil:#f3b322;--white:#fff;
+  --en:"Anton",Impact,"Arial Narrow",sans-serif;
+  --jp:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--jp);font-weight:500;line-height:1.85;letter-spacing:.03em;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+.en{font-family:var(--en);letter-spacing:.02em;font-weight:400}
+.todo{display:inline-block;background:var(--oil);color:var(--ink);font-size:12px;font-weight:700;padding:1px 8px;border-radius:3px;line-height:1.6;letter-spacing:0}
+
+/* ===== header ===== */
+.hd{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;pointer-events:none}
+.hd>*{pointer-events:auto}
+.hd .logo{background:var(--paper);padding:8px 12px;border-radius:4px;box-shadow:0 2px 0 var(--ink)}
+.hd .logo img{height:30px;width:auto}
+.hd .right{display:flex;gap:8px;align-items:center}
+.ig,.menu-btn{height:44px;min-width:44px;display:grid;place-items:center;border:0;box-shadow:0 0 0 2px var(--paper);border-radius:4px;background:var(--ink);color:var(--white);cursor:pointer;text-decoration:none}
+.menu-btn{padding:0 16px;font:22px/1 var(--en);letter-spacing:.06em;display:flex;gap:10px;align-items:center}
+.menu-btn i{display:block;width:20px;height:2px;background:currentColor;box-shadow:0 6px 0 currentColor,0 -6px 0 currentColor}
+.drawer{position:fixed;inset:0;z-index:60;background:var(--red);color:var(--white);display:flex;flex-direction:column;justify-content:center;padding:80px 24px 32px;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1);overflow:auto}
+.drawer.on{transform:none}
+.drawer[hidden]{display:none}
+.drawer .x{position:absolute;top:14px;right:16px;background:var(--ink);color:#fff;border:0;border-radius:4px;height:44px;padding:0 16px;font:22px/1 var(--en);cursor:pointer}
+.drawer ol{list-style:none;margin:0 auto;padding:0;width:min(900px,100%)}
+.drawer li{border-bottom:2px solid rgba(255,255,255,.35)}
+.drawer a{display:flex;align-items:baseline;gap:16px;padding:10px 0;text-decoration:none}
+.drawer a b{font:clamp(40px,8vw,84px)/1 var(--en)}
+.drawer a span{font-weight:700}
+
+/* ===== hero ===== */
+.hero{position:relative;min-height:100svh;background:var(--ink);color:var(--white);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.slides{position:absolute;inset:0}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.4s ease,transform 7s linear}
+.slides img.on{opacity:.62;transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,16,16,.15) 30%,rgba(17,16,16,.92))}
+.hero .in{position:relative;z-index:2;padding:120px 0 28px}
+.hero .tag{display:inline-flex;gap:10px;align-items:center;background:var(--oil);color:var(--ink);font:18px/1 var(--en);padding:8px 12px;border-radius:3px;letter-spacing:.08em}
+.hero h1{margin:18px 0 8px;font-weight:900;font-size:clamp(46px,10.5vw,148px);line-height:1.02;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--oil)}
+.hero .sub{font-size:clamp(15px,1.8vw,19px);font-weight:700;max-width:34em}
+.hero .flag{position:absolute;right:max(16px,5vw);top:110px;z-index:2;writing-mode:vertical-rl;background:var(--white);color:var(--ink);padding:18px 12px;font-weight:900;font-size:clamp(22px,3vw,34px);letter-spacing:.2em;box-shadow:6px 6px 0 var(--red);animation:sway 4s ease-in-out infinite;transform-origin:top center}
+@keyframes sway{50%{transform:rotate(-3deg)}}
+.dots{display:flex;gap:6px;margin-top:20px}
+.dots button{width:28px;height:4px;border:0;padding:0;background:rgba(255,255,255,.35);cursor:pointer}
+.dots button.on{background:var(--oil)}
+/* quick links (festival-site style) */
+.quick{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid rgba(255,255,255,.2)}
+.quick a{display:flex;flex-direction:column;gap:2px;padding:16px 12px;text-decoration:none;border-right:2px solid rgba(255,255,255,.2);transition:background .2s}
+.quick a:last-child{border-right:0}
+.quick a:hover{background:var(--red)}
+.quick b{font:clamp(20px,2.6vw,30px)/1 var(--en);letter-spacing:.04em}
+.quick span{font-size:12px;font-weight:700;opacity:.8}
+
+/* ===== ticker ===== */
+.ticker{background:var(--red);color:var(--white);overflow:hidden;white-space:nowrap;border-block:3px solid var(--ink)}
+.ticker div{display:inline-flex;gap:28px;padding:12px 0;animation:tick 40s linear infinite;font-weight:900;font-size:clamp(18px,2.4vw,26px)}
+.ticker div span::after{content:"●";color:var(--oil);margin-left:28px;font-size:.6em;vertical-align:middle}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ===== section head ===== */
+section{position:relative}
+.sec{padding:clamp(72px,10vw,140px) 0}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:clamp(32px,5vw,56px)}
+.sh h2{margin:0;line-height:.9}
+.sh h2 .en{display:block;font-size:clamp(56px,11vw,150px)}
+.sh h2 .jp{display:inline-block;margin-top:12px;font-size:clamp(15px,1.7vw,18px);font-weight:900;background:var(--ink);color:var(--white);padding:4px 12px;border-radius:3px}
+.sh p{margin:0;max-width:30em;font-weight:700}
+.dark{background:var(--ink);color:var(--white)}
+.dark .sh h2 .jp{background:var(--red)}
+
+/* ===== about ===== */
+.about .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.about .voices{display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
+.about .voices span{align-self:flex-start;background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:8px 20px;font-weight:900;font-size:clamp(18px,2.2vw,24px);box-shadow:4px 4px 0 var(--ink)}
+.about .voices span:nth-child(2){align-self:center;background:var(--oil)}
+.about .voices span:nth-child(3){align-self:flex-end}
+.about blockquote{margin:28px 0 0;font-size:clamp(22px,3vw,34px);font-weight:900;line-height:1.5;border-left:8px solid var(--red);padding-left:18px}
+.about .ph{position:relative}
+.about .ph img{width:100%;aspect-ratio:4/5;object-fit:cover;border:3px solid var(--ink);border-radius:6px}
+.about .ph img+img{position:absolute;width:52%;aspect-ratio:1;right:-14px;bottom:-28px;box-shadow:8px 8px 0 var(--red)}
+
+/* ===== menchi ===== */
+.menchi .head{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,56px);align-items:center;margin-bottom:56px}
+.menchi .badge{width:clamp(150px,20vw,230px);aspect-ratio:1;border-radius:50%;background:var(--oil);color:var(--ink);display:grid;place-items:center;text-align:center;position:relative}
+.menchi .badge::before{content:"";position:absolute;inset:-10px;border-radius:50%;border:3px dashed var(--oil);animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.menchi .badge b{display:block;font:clamp(44px,6vw,72px)/1 var(--en)}
+.menchi .badge small{font-weight:900;font-size:13px}
+.menchi h3{margin:0;font-size:clamp(30px,5vw,60px);font-weight:900;line-height:1.25}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:n}
+.three article{border:2px solid rgba(255,255,255,.25);border-radius:6px;padding:26px 22px}
+.three b{display:block;font-size:52px;line-height:1;color:var(--oil);font-weight:900}
+.three h4{margin:12px 0 6px;font-size:20px}
+.three p{margin:0;font-size:15px;opacity:.88}
+.aikotoba{margin-top:56px;text-align:center}
+.aikotoba p{margin:0;font-weight:700}
+.aikotoba strong{display:inline-block;margin:12px 0;font-size:clamp(30px,6vw,72px);font-weight:900;background:var(--white);color:var(--ink);padding:6px 24px;border-radius:6px;transform:rotate(-2deg)}
+
+/* ===== LINE UP (menu) ===== */
+.lineup{background:var(--oil);color:var(--ink)}
+.lineup .top{padding:clamp(72px,10vw,120px) 0 0}
+.cats{display:flex;gap:8px;flex-wrap:wrap}
+.cats button{font:inherit;font-weight:900;font-size:15px;border:2px solid var(--ink);background:transparent;border-radius:999px;padding:8px 18px;cursor:pointer;transition:background .2s,color .2s}
+.cats button.on,.cats button:hover{background:var(--ink);color:var(--oil)}
+.note{font-size:13px;font-weight:700;margin:14px 0 0}
+/* pinned horizontal stage */
+.stage{position:relative}
+.stage .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
+.stage .bg{position:absolute;inset:auto 0 6% 0;font:clamp(120px,24vw,340px)/.8 var(--en);color:rgba(17,16,16,.08);white-space:nowrap;pointer-events:none;will-change:transform}
+.track{display:flex;gap:clamp(18px,3vw,40px);padding:0 max(16px,8vw);will-change:transform;align-items:center}
+.card{flex:0 0 clamp(230px,26vw,330px);background:var(--white);border:3px solid var(--ink);border-radius:10px;padding:12px 12px 16px;position:relative;will-change:transform;transition:opacity .4s,filter .4s;box-shadow:8px 8px 0 var(--ink)}
+.card.dim{opacity:.25;filter:grayscale(1)}
+.card .im{aspect-ratio:1;border-radius:6px;overflow:hidden;background:var(--paper2)}
+.card .im img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);will-change:transform}
+.card .cat{position:absolute;top:-14px;left:14px;background:var(--red);color:#fff;font-size:12px;font-weight:900;padding:3px 10px;border-radius:3px}
+.card .no{position:absolute;top:18px;right:20px;font:28px/1 var(--en);color:var(--white);text-shadow:2px 2px 0 var(--ink)}
+.card h3{margin:12px 0 0;font-size:20px;line-height:1.35;font-weight:900}
+.card .e{font:14px/1.2 var(--en);letter-spacing:.06em;opacity:.55}
+.card .p{display:flex;justify-content:space-between;align-items:flex-end;margin-top:8px}
+.card .p b{font:34px/1 var(--en)}
+.card .p small{font-size:11px;font-weight:700}
+.card.head{flex-basis:clamp(280px,34vw,440px);background:var(--ink);color:var(--white)}
+.card.head .e{opacity:.7}
+.card.head h3{font-size:clamp(24px,2.6vw,32px)}
+.card.head .p b{color:var(--oil);font-size:44px}
+.card .sub{font-size:12px;font-weight:700;margin:2px 0 0}
+.prog{position:absolute;left:max(16px,8vw);right:max(16px,8vw);bottom:28px;height:4px;background:rgba(17,16,16,.15)}
+.prog i{display:block;height:100%;width:0;background:var(--ink)}
+.hint{position:absolute;right:max(16px,8vw);bottom:42px;font:18px/1 var(--en);letter-spacing:.1em}
+/* reduced motion / no-JS: grid */
+.stage.static .pin{position:static;height:auto;display:block;padding:40px 0 80px}
+.stage.static .track{flex-wrap:wrap;justify-content:center;transform:none!important}
+.stage.static .card{transform:none!important}
+.stage.static .bg,.stage.static .prog,.stage.static .hint{display:none}
+.tanomeshi{background:var(--ink);color:var(--white);border-radius:10px;padding:22px 24px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.tanomeshi b{font-size:20px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:var(--white);text-decoration:none;font-weight:900;padding:14px 24px;border-radius:999px;border:0;font-size:16px;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.w{background:var(--white);color:var(--ink)}
+
+/* ===== schedule ===== */
+.next{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.next .ig-card{background:var(--red);color:#fff;border-radius:10px;padding:clamp(24px,4vw,44px);position:relative;overflow:hidden}
+.next .ig-card .en{font-size:clamp(40px,6vw,76px);line-height:.95;display:block}
+.next .ig-card p{font-weight:700}
+.next .ig-card::after{content:"?";position:absolute;right:-10px;bottom:-60px;font:260px/1 var(--en);color:rgba(255,255,255,.12)}
+.slot{border:3px dashed var(--line);border-radius:10px;padding:22px;margin-top:16px;font-weight:700}
+.past{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.past li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.past img{width:110px;aspect-ratio:1;object-fit:cover;border-radius:6px}
+.past time{font:18px/1 var(--en);color:var(--red);letter-spacing:.06em}
+.past h3{margin:4px 0 0;font-size:16px;line-height:1.5}
+.past small{display:block;font-size:12px;opacity:.65;margin-top:4px}
+.caution{margin-top:16px;font-size:13px;font-weight:700;background:var(--paper2);border-radius:6px;padding:12px 16px}
+
+/* ===== catering ===== */
+.cater .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,5vw,64px);align-items:start}
+.scenes{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.scenes span{border:2px solid #fff;border-radius:999px;padding:6px 16px;font-weight:900}
+.flow{list-style:none;padding:0;margin:24px 0 0;counter-reset:f}
+.flow li{counter-increment:f;display:flex;gap:14px;padding:12px 0;border-top:1px solid rgba(255,255,255,.2);font-weight:700}
+.flow li::before{content:counter(f,decimal-leading-zero);font:22px/1.2 var(--en);color:var(--oil)}
+form.sf{background:var(--paper);color:var(--ink);border-radius:10px;padding:clamp(20px,3.5vw,40px);display:grid;gap:16px}
+.sf .row{display:grid;gap:6px}
+.sf label,.sf legend{font-weight:900;font-size:15px}
+.sf label small,.sf legend small{font:13px/1 var(--en);letter-spacing:.06em;opacity:.55;margin-left:6px}
+.sf .req{background:var(--red);color:#fff;font-size:11px;padding:1px 6px;border-radius:3px;margin-left:6px;vertical-align:2px}
+.sf input[type=text],.sf input[type=email],.sf input[type=tel],.sf input[type=date],.sf textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--ink);border-radius:6px;background:#fff}
+.sf textarea{min-height:150px;resize:vertical}
+.sf fieldset{border:0;padding:0;margin:0}
+.sf .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.sf .chips label{font-weight:700;font-size:15px;border:2px solid var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;display:flex;gap:6px;align-items:center}
+.sf .chips input{accent-color:var(--red)}
+.sf .agree{display:flex;gap:8px;align-items:center;font-weight:700}
+.sf .agree input{width:20px;height:20px;accent-color:var(--red)}
+.sf .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* ===== access ===== */
+.access .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.access article{background:var(--white);border:3px solid var(--ink);border-radius:10px;padding:24px;box-shadow:6px 6px 0 var(--ink)}
+.access article .en{font-size:34px;line-height:1;display:block;margin-bottom:8px;color:var(--red)}
+.access article p{margin:0 0 12px;font-weight:700}
+
+/* ===== company / footer ===== */
+.company dl{display:grid;grid-template-columns:160px 1fr;margin:0;border-top:2px solid var(--ink)}
+.company dt,.company dd{margin:0;padding:16px 0;border-bottom:1px solid var(--line)}
+.company dt{font-weight:900}
+.group{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}
+.group a{display:block;text-decoration:none;border:2px solid var(--ink);border-radius:8px;padding:16px;font-weight:900;transition:background .2s,color .2s}
+.group a:hover{background:var(--ink);color:var(--white)}
+.group small{display:block;font-weight:700;opacity:.65}
+.ft{background:var(--ink);color:var(--white);padding:56px 0 32px;text-align:center}
+.ft .big{font:clamp(54px,13vw,190px)/.85 var(--en);color:var(--red);letter-spacing:.01em}
+.ft p{font-weight:700;margin:16px 0}
+.ft nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin:20px 0;font-weight:700}
+.ft nav a{text-decoration:none}
+.ft small{opacity:.6;font:13px/1 var(--en);letter-spacing:.1em}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .about .grid,.next,.cater .grid,.menchi .head{grid-template-columns:1fr}
+  .three,.access .grid,.group{grid-template-columns:1fr}
+  .quick{grid-template-columns:repeat(2,1fr)}
+  .quick a:nth-child(2){border-right:0}
+  .quick a:nth-child(-n+2){border-bottom:2px solid rgba(255,255,255,.2)}
+  .hero .flag{top:auto;bottom:230px;font-size:20px;padding:12px 8px}
+  .about .ph img+img{right:0;width:46%}
+  .company dl{grid-template-columns:96px 1fr}
+  .sf .two{grid-template-columns:1fr}
+  .hd .logo img{height:24px}
+  .menu-btn span{display:none}
+  .menu-btn{padding:0 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <a class="logo" href="#top" aria-label="肉処 千代 トップへ"><img src="../../assets/business/food-kitchencar-logo.webp" alt="肉処 千代" width="2089" height="608"></a>
+  <div class="right">
+    <a class="ig" href="https://instagram.com/foodtruck_senyo_kuro" target="_blank" rel="noopener" aria-label="Instagram（最新の出店情報）"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+    <button class="menu-btn" type="button" aria-controls="drawer" aria-expanded="false"><i></i><span>MENU</span></button>
+  </div>
+</header>
+
+<nav class="drawer" id="drawer" aria-label="サイト内メニュー" hidden>
+  <button class="x" type="button">CLOSE</button>
+  <ol>
+    <li><a href="#about"><b>ABOUT</b><span>千代とは</span></a></li>
+    <li><a href="#menchi"><b>MENCHI</b><span>メンチカツのはなし</span></a></li>
+    <li><a href="#lineup"><b>LINE UP</b><span>お品書き</span></a></li>
+    <li><a href="#schedule"><b>SCHEDULE</b><span>出店情報</span></a></li>
+    <li><a href="#catering"><b>CATERING</b><span>出店のご依頼</span></a></li>
+    <li><a href="#access"><b>FIND US</b><span>出店場所・SNS</span></a></li>
+    <li><a href="#company"><b>COMPANY</b><span>運営会社</span></a></li>
+  </ol>
+</nav>
+
+<main id="top">
+<!-- ===== OPENING ===== -->
+<section class="hero" aria-label="オープニング">
+  <div class="slides" aria-hidden="true">
+    <img class="on" src="../../assets/business/food-kitchencar-1200.jpg" alt="">
+    <img src="../../assets/story/crop/202608-p4-1.jpg" alt="">
+    <img src="../../assets/story/crop/202602-p6-1.jpg" alt="">
+  </div>
+  <div class="flag" aria-hidden="true">肉処 千代</div>
+  <div class="wrap in">
+    <span class="tag">FOODTRUCK SENYO · EST.2024</span>
+    <h1>メンチカツに<br><em>する？</em></h1>
+    <p class="sub">黒い車と白い旗。山梨県産「富士ヶ嶺ポーク」100％のメンチカツを、ご注文をいただいてから揚げています。</p>
+    <div class="dots" role="tablist" aria-label="写真の切り替え"><button class="on" aria-label="写真1"></button><button aria-label="写真2"></button><button aria-label="写真3"></button></div>
+  </div>
+  <nav class="quick wrap" aria-label="よく見られるページ">
+    <a href="#lineup"><b>LINE UP</b><span>お品書き</span></a>
+    <a href="#schedule"><b>SCHEDULE</b><span>次はどこに？</span></a>
+    <a href="#catering"><b>CATERING</b><span>出店のご依頼</span></a>
+    <a href="https://instagram.com/foodtruck_senyo_kuro" target="_blank" rel="noopener"><b>INSTAGRAM ↗</b><span>@foodtruck_senyo_kuro</span></a>
+  </nav>
+</section>
+
+<div class="ticker" aria-hidden="true"><div>
+  <span>千代メンチカツ</span><span>メンチカツバーガー</span><span>スパイスチキンバーガー</span><span>千代コンボ</span><span>千代セット</span><span>ポムピン</span><span>チーズ爆弾</span><span>ウインナー極み</span><span>ミルクティーアイス</span><span>本日も揚げてます</span>
+  <span>千代メンチカツ</span><span>メンチカツバーガー</span><span>スパイスチキンバーガー</span><span>千代コンボ</span><span>千代セット</span><span>ポムピン</span><span>チーズ爆弾</span><span>ウインナー極み</span><span>ミルクティーアイス</span><span>本日も揚げてます</span>
+</div></div>
+
+<!-- ===== ABOUT ===== -->
+<section class="sec about" id="about">
+  <div class="wrap">
+    <div class="sh rv"><h2><span class="en">OUR THOUGHTS</span><span class="jp">千代とは</span></h2></div>
+    <div class="grid">
+      <div class="rv">
+        <div class="voices"><span>「また会えたね。」</span><span>「おいしかったよ。」</span><span>「また来るね。」</span></div>
+        <p>そんな何気ない会話が生まれる時間こそ、肉処 千代が大切にしているものです。食を通して人と人をつなぎ、地域に笑顔を増やし、また会いたくなる場所をつくる。</p>
+        <p>使っているのは、地元・山梨県の富士山麓で大切に育てられた「富士ヶ嶺ポーク」100％。</p>
+        <p>千代の運営には、メディアブレインで普段は営業・制作・バックオフィスなどを担当している社員が、パラレルワークとして加わっています。</p>
+        <blockquote>この手から、<br>心に響く一品を。</blockquote>
+      </div>
+      <div class="ph rv">
+        <img src="../../assets/business/food-kitchencar.webp" alt="肉処 千代のキッチンカーと、並ぶお客様" loading="lazy">
+        <img src="../../assets/story/crop/202608-p4-2.jpg" alt="神明の花火大会での出店のようす" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MENCHI ===== -->
+<section class="sec dark menchi" id="menchi">
+  <div class="wrap">
+    <div class="sh rv"><h2><span class="en">SIGNATURE</span><span class="jp">看板商品のはなし</span></h2></div>
+    <div class="head rv">
+      <div class="badge"><div><small>千代メンチカツ</small><b>¥400</b><small>税込 / ONE PIECE</small></div></div>
+      <h3>揚げたての音は、<br>ごちそうの予告。</h3>
+    </div>
+    <div class="three">
+      <article class="rv"><b>壱</b><h4>素材</h4><p>主役は富士ヶ嶺ポーク。肉本来の旨みを大切に。つなぎは卵と粗めのパン粉だけです。</p></article>
+      <article class="rv"><b>弐</b><h4>手作り</h4><p>一つひとつ手作り。変わらないおいしさは、変わらない手間から生まれます。</p></article>
+      <article class="rv"><b>参</b><h4>揚げたて</h4><p>揚げるのは、ご注文をいただいてから。少しお待ちいただくのは、一番おいしい瞬間をお届けしたいからです。</p></article>
+    </div>
+    <div class="aikotoba rv">
+      <p>黒いトラックに、白い旗。合言葉は</p>
+      <strong>「メンチカツにする？」</strong>
+      <p>お店の前で、そのひと言だけ。あとはお任せください。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LINE UP (MENU) ===== -->
+<section class="lineup" id="lineup">
+  <div class="wrap top">
+    <div class="sh rv"><h2><span class="en">LINE UP</span><span class="jp">お品書き</span></h2><p>すべて揚げたて。価格は税込です。</p></div>
+    <div class="cats" role="group" aria-label="種類で選ぶ">
+      <button class="on" data-cat="ALL">すべて</button><button data-cat="名物">名物</button><button data-cat="サイドメニュー">サイドメニュー</button><button data-cat="飲み物">飲み物</button>
+    </div>
+    <p class="note">※ 仕入れ・イベントにより、内容・価格が変わることがあります。価格は公式サイト（2026年11月時点）の表示です。</p>
+  </div>
+  <div class="stage" id="stage">
+    <div class="pin">
+      <div class="bg en" aria-hidden="true">NIKUDOKORO SENYO — NIKUDOKORO SENYO</div>
+      <div class="track" id="track">
+        <article class="card head" data-cat="名物"><span class="cat">名物</span><span class="no">01</span><div class="im"><img src="https://foodtruck-senyo.media-b.com/wp-content/themes/nikudokoro-senyo/assets/images/menu-senyo-menchi.webp" alt="千代メンチカツ" loading="lazy"></div><h3>千代メンチカツ</h3><p class="e">SENYO MENCHI</p><p class="p"><b>¥400</b><small>税込</small></p></article>
+        <article class="card" data-cat="名物"><span class="cat">名物</span><span class="no">02</span><div class="im"><img src="https://foodtruck-senyo.media-b.com/wp-content/themes/nikudokoro-senyo/assets/images/menu-menchi-burger.webp" alt="メンチカツバーガー" loading="lazy"></div><h3>メンチカツバーガー</h3><p class="e">MENCHI BURGER</p><p class="p"><b>¥700</b><small>税込</small></p></article>
+        <article class="card" data-cat="名物"><span class="cat">名物</span><span class="no">03</span><div class="im"><img src="https://foodtruck-senyo.media-b.com/wp-content/themes/nikudokoro-senyo/assets/images/menu-spice-chicken-burger.webp" alt="スパイスチキンバーガー" loading="lazy"></div><h3>スパイスチキンバーガー</h3><p class="e">SPICE CHICKEN BURGER</p><p class="p"><b>¥700</b><small>税込</small></p></article>
+        <article class="card" data-cat="名物"><span class="cat">名物・SET</span><span class="no">04</span><div class="im"><img src="https://foodtruck-senyo.media-b.com/wp-content/themes/nikudokoro-senyo/assets/images/menu-senyo-set.webp" alt="千代コンボ" loading="lazy"></div><h3>千代コンボ</h3><p class="e">SENYO SET</p><p class="p"><b>¥1,000</b><small>税込</small></p></article>
+        <article class="card" data-cat="名物"><span class="cat">名物・SET</span><span class="no">05</span><div class="im"><img src="https://foodtruck-senyo.media-b.com/wp-content/themes/nikudokoro-senyo/assets/images/menu-senyo-combo.webp" alt="千代セット" loading="lazy"></div><h3>千代セット</h3><p class="e">SENYO COMBO</p><p class="p"><b>¥900</b><small>税込</small></p></article>
+        <article class="card" data-cat="サイドメニュー"><span class="cat">サイド</span><span class="no">06</span><div class="im"><img src="https://foodtruck-senyo.media-b.com/wp-content/themes/nikudokoro-senyo/assets/images/menu-pomme-pin.webp" alt="ポムピン" loading="lazy"></div><h3>ポムピン</h3><p class="e">POMME PIN</p><p class="p"><b>¥400</b><small>税込</small></p></article>
+        <article class="card" data-cat="サイドメニュー"><span class="cat">サイド</span><span class="no">07</span><div class="im"><img src="https://foodtruck-senyo.media-b.com/wp-content/themes/nikudokoro-senyo/assets/images/menu-cheese-bomb.webp" alt="チーズ爆弾" loading="lazy"></div><h3>チーズ爆弾</h3><p class="e">CHEESE BOMB</p><p class="p"><b>¥400</b><small>税込</small></p></article>
+        <article class="card" data-cat="サイドメニュー"><span class="cat">サイド</span><span class="no">08</span><div class="im"><img src="https://foodtruck-senyo.media-b.com/wp-content/themes/nikudokoro-senyo/assets/images/menu-wiener-set.webp" alt="富士ヶ嶺ポーク ウインナー極み" loading="lazy"></div><h3>富士ヶ嶺ポーク ウインナー極み</h3><p class="sub">3本セット</p><p class="e">WIENER SET</p><p class="p"><b>¥600</b><small>税込</small></p></article>
+        <article class="card" data-cat="サイドメニュー"><span class="cat">サイド</span><span class="no">09</span><div class="im"><img src="https://foodtruck-senyo.media-b.com/wp-content/themes/nikudokoro-senyo/assets/images/menu-milktea-ice.webp" alt="ミルクティーアイス" loading="lazy"></div><h3>ミルクティーアイス</h3><p class="e">MILKTEA ICE</p><p class="p"><b>¥400</b><small>税込</small></p></article>
+        <article class="card" data-cat="飲み物"><span class="cat">飲み物</span><span class="no">10</span><div class="im"><img src="https://foodtruck-senyo.media-b.com/wp-content/themes/nikudokoro-senyo/assets/images/menu-drink.webp" alt="ドリンク各種" loading="lazy"></div><h3>ドリンク各種</h3><p class="e">DRINK</p><p class="p"><b>¥300〜</b><small>税込</small></p></article>
+        <article class="card" data-cat="飲み物"><span class="cat">飲み物</span><span class="no">11</span><div class="im"><img src="https://foodtruck-senyo.media-b.com/wp-content/themes/nikudokoro-senyo/assets/images/menu-beer.webp" alt="ビール" loading="lazy"></div><h3>ビール</h3><p class="sub">※イベントによって販売あり</p><p class="e">BEER</p><p class="p"><b>¥700</b><small>税込</small></p></article>
+        <article class="card" data-cat="飲み物"><span class="cat">飲み物</span><span class="no">12</span><div class="im"><img src="https://foodtruck-senyo.media-b.com/wp-content/themes/nikudokoro-senyo/assets/images/menu-fruit-shuwa-pink.webp" alt="フルシュワ ピンク" loading="lazy"></div><h3>フルシュワ ピンク</h3><p class="e">FRUIT SHUWA PINK</p><p class="p"><b>¥600</b><small>税込</small></p></article>
+        <article class="card" data-cat="飲み物"><span class="cat">飲み物</span><span class="no">13</span><div class="im"><img src="https://foodtruck-senyo.media-b.com/wp-content/themes/nikudokoro-senyo/assets/images/menu-fruit-shuwa-yellow.webp" alt="フルシュワ イエロー" loading="lazy"></div><h3>フルシュワ イエロー</h3><p class="e">FRUIT SHUWA YELLOW</p><p class="p"><b>¥600</b><small>税込</small></p></article>
+        <article class="card" data-cat="飲み物"><span class="cat">飲み物</span><span class="no">14</span><div class="im"><img src="https://foodtruck-senyo.media-b.com/wp-content/themes/nikudokoro-senyo/assets/images/menu-strawberry-shuwa.webp" alt="いちごしゅわ" loading="lazy"></div><h3>いちごしゅわ</h3><p class="e">STRAWBERRY SHUWA</p><p class="p"><b>¥600</b><small>税込</small></p></article>
+        <article class="card" data-cat="飲み物"><span class="cat">飲み物</span><span class="no">15</span><div class="im"><img src="https://foodtruck-senyo.media-b.com/wp-content/themes/nikudokoro-senyo/assets/images/menu-lemon-shuwa.webp" alt="レモンしゅわ" loading="lazy"></div><h3>レモンしゅわ</h3><p class="e">LEMON SHUWA</p><p class="p"><b>¥600</b><small>税込</small></p></article>
+        <article class="card" data-cat="飲み物"><span class="cat">飲み物</span><span class="no">16</span><div class="im"><img src="https://foodtruck-senyo.media-b.com/wp-content/themes/nikudokoro-senyo/assets/images/menu-yumekawa-jelly.webp" alt="ゆめかわゼリー" loading="lazy"></div><h3>ゆめかわゼリー</h3><p class="e">YUMEKAWA JELLY</p><p class="p"><b>¥600</b><small>税込</small></p></article>
+        <article class="card" data-cat="飲み物"><span class="cat">飲み物</span><span class="no">17</span><div class="im"><img src="https://foodtruck-senyo.media-b.com/wp-content/themes/nikudokoro-senyo/assets/images/menu-ice-coffee.webp" alt="アイスコーヒー" loading="lazy"></div><h3>アイスコーヒー</h3><p class="e">ICE COFFEE</p><p class="p"><b>¥300</b><small>税込</small></p></article>
+      </div>
+      <div class="hint" aria-hidden="true">SCROLL →</div>
+      <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+    </div>
+  </div>
+  <div class="wrap" style="padding-bottom:clamp(56px,8vw,96px)">
+    <div class="tanomeshi rv"><div><b>福利厚生サービス「タノメシ」</b><br>キッチンカーで職場へ伺います。楽しい“食”で、社員の満足度を高めませんか？</div><a class="btn" href="#catering">相談する →</a></div>
+  </div>
+</section>
+
+<!-- ===== SCHEDULE ===== -->
+<section class="sec" id="schedule">
+  <div class="wrap">
+    <div class="sh rv"><h2><span class="en">SCHEDULE</span><span class="jp">出店予定・出店場所</span></h2><p>黒いトラック、どこにいる？ 出店のたびに場所が変わります。</p></div>
+    <div class="next">
+      <div class="rv">
+        <div class="ig-card">
+          <span class="en">NEXT<br>STOP?</span>
+          <p>毎月の出店スケジュールと当日の最新情報は、Instagram でお知らせしています。</p>
+          <a class="btn w" href="https://instagram.com/foodtruck_senyo_kuro" target="_blank" rel="noopener">@foodtruck_senyo_kuro を見る ↗</a>
+        </div>
+        <div class="slot">出店予定の一覧（日付・場所）を載せる枠 <span class="todo">【要確認】</span><br><small>載せ方（毎月更新するか、Instagram の埋め込みにするか）を決めてから入れます。</small></div>
+        <p class="caution">天候・仕入れの状況により、急な変更・中止になる場合があります。当日の最新情報は Instagram をご確認ください。</p>
+      </div>
+      <div class="rv">
+        <h3 style="margin:0 0 12px;font-size:18px">これまでの出店</h3>
+        <ul class="past">
+          <li><img src="../../assets/story/crop/202608-p4-3.jpg" alt="" loading="lazy"><div><time>2026 SUMMER</time><h3>市川三郷町ふるさと夏祭り 第38回 神明の花火大会</h3><small>社内報 MB STORY 2026年9月号より</small></div></li>
+          <li><img src="../../assets/story/crop/202602-p6-1.jpg" alt="" loading="lazy"><div><time>FEB 7</time><h3>fumotto勝手に十日市（南アルプス市）</h3><small>社内報 MB STORY 2026年2月号より／2日目は天候により中止</small></div></li>
+        </ul>
+        <p class="note">ほかの出店実績を載せる場合は、名称と日付をご提供ください <span class="todo">【要確認】</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CATERING ===== -->
+<section class="sec dark cater" id="catering">
+  <div class="wrap">
+    <div class="sh rv"><h2><span class="en">CATERING</span><span class="jp">出店のご依頼（イベント・企業）</span></h2></div>
+    <div class="grid">
+      <div class="rv">
+        <h3 style="font-size:clamp(26px,3.6vw,40px);line-height:1.3;margin:0">黒いトラック、<br>お招きください。</h3>
+        <p>イベント・マルシェ・お祭り・企業イベントなど、さまざまな場所へ出店します。富士ヶ嶺ポークの自慢のメンチカツをはじめ、作りたてのおいしさで、来場者の笑顔とイベントのにぎわいづくりをお手伝いします。</p>
+        <div class="scenes"><span>イベント</span><span>マルシェ</span><span>お祭り</span><span>企業イベント</span><span>職場（タノメシ）</span></div>
+        <ol class="flow">
+          <li>フォームからご依頼・ご相談</li>
+          <li>日時・場所・人数などをうかがいます</li>
+          <li>内容をうかがったうえで、お見積もりをお出しします</li>
+        </ol>
+        <p class="note" style="color:#fff;opacity:.75">出店できる地域・台数・条件などは <span class="todo">【要確認】</span></p>
+      </div>
+      <form class="sf rv" action="form.php" method="post" data-site-form="chiyo" id="chiyo-form" novalidate>
+        <div class="row"><label for="cf-name">お名前<small>NAME</small><span class="req">必須</span></label><input type="text" id="cf-name" name="your-name" autocomplete="name" required></div>
+        <div class="row"><label for="cf-co">会社名・団体名<small>COMPANY</small></label><input type="text" id="cf-co" name="company" autocomplete="organization"></div>
+        <div class="two">
+          <div class="row"><label for="cf-mail">メールアドレス<small>EMAIL</small><span class="req">必須</span></label><input type="email" id="cf-mail" name="your-email" autocomplete="email" required></div>
+          <div class="row"><label for="cf-tel">電話番号<small>TEL</small></label><input type="tel" id="cf-tel" name="tel" autocomplete="tel"></div>
+        </div>
+        <fieldset><legend>件名<small>SUBJECT</small><span class="req">必須</span></legend>
+          <div class="chips"><label><input type="radio" name="subject" value="出店依頼" required checked>出店依頼</label><label><input type="radio" name="subject" value="タノメシ">タノメシ</label><label><input type="radio" name="subject" value="メディア・依頼">メディア・依頼</label><label><input type="radio" name="subject" value="その他">その他</label></div>
+        </fieldset>
+        <div class="row"><label for="cf-date">ご希望日<small>DATE</small></label><input type="date" id="cf-date" name="date"></div>
+        <div class="row"><label for="cf-msg">お問い合わせ内容<small>MESSAGE</small><span class="req">必須</span></label><textarea id="cf-msg" name="message" placeholder="イベント名、場所、来場予定の人数、時間帯など、わかる範囲でご記入ください。" required></textarea></div>
+        <label class="agree"><input type="checkbox" name="privacy-consent" value="1"><span><a href="../../privacy.html" target="_blank">プライバシーポリシー</a>に同意する</span></label>
+        <div><button class="btn" type="submit">送信する →</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACCESS / SNS ===== -->
+<section class="sec access" id="access">
+  <div class="wrap">
+    <div class="sh rv"><h2><span class="en">FIND US</span><span class="jp">アクセス・SNS</span></h2><p>千代はキッチンカーなので、決まった店舗はありません。山梨県内のイベントや各所に出店しています。</p></div>
+    <div class="grid">
+      <article class="rv"><span class="en">LOOK FOR</span><p>黒い車と白い旗が目印です。</p></article>
+      <article class="rv"><span class="en">INSTAGRAM</span><p>出店スケジュール・当日の情報はこちら。</p><a class="btn" href="https://instagram.com/foodtruck_senyo_kuro" target="_blank" rel="noopener">@foodtruck_senyo_kuro ↗</a></article>
+      <article class="rv"><span class="en">CONTACT</span><p>出店のご依頼・お問い合わせはフォームから。</p><a class="btn" href="#catering">フォームへ →</a></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMPANY ===== -->
+<section class="sec company" id="company" style="background:var(--paper2)">
+  <div class="wrap">
+    <div class="sh rv"><h2><span class="en">COMPANY</span><span class="jp">運営会社</span></h2></div>
+    <dl class="rv">
+      <dt>店名</dt><dd>肉処 千代（にくどころ・せんよ）／FOODTRUCK SENYO</dd>
+      <dt>運営</dt><dd>株式会社メディアブレイン 飲食事業部 <span class="todo">【要確認】表記</span></dd>
+      <dt>所在地</dt><dd>〒400-0046 山梨県甲府市下石田2-14-8（本社）</dd>
+      <dt>Web</dt><dd><a href="../../index.html">株式会社メディアブレイン</a></dd>
+    </dl>
+    <h3 style="margin:48px 0 0;font-size:18px">メディアブレインの飲食事業</h3>
+    <div class="group">
+      <a href="https://yakiniku-senyo.media-b.com/" target="_blank" rel="noopener">肉処 千与 ↗<small>焼肉（昭和町）</small></a>
+      <a href="https://tokoton871.jp/" target="_blank" rel="noopener">とことん871 ↗<small>精肉・惣菜</small></a>
+      <a href="https://www.marimocafe.com/" target="_blank" rel="noopener">marimo café &amp; dining ↗<small>カフェ・ダイニング</small></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="big" aria-hidden="true">MENCHI?</div>
+    <p>黒い車と白い旗。「メンチカツにする？」のひと声から、今日のごちそうが始まる。</p>
+    <nav aria-label="フッター"><a href="#lineup">お品書き</a><a href="#schedule">出店情報</a><a href="#catering">ご依頼</a><a href="https://instagram.com/foodtruck_senyo_kuro" target="_blank" rel="noopener">Instagram</a><a href="../../privacy.html">プライバシーポリシー</a></nav>
+    <small>© 2026 NIKUDOKORO SENYO ／ 運営：株式会社メディアブレイン</small>
+  </div>
+</footer>
+
+<script src="../../assets/site-form.js" defer></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // drawer
+  const btn = document.querySelector('.menu-btn'), dr = document.getElementById('drawer');
+  const setDr = (on) => { if (on) { dr.hidden = false; void dr.offsetHeight; } dr.classList.toggle('on', on); btn.setAttribute('aria-expanded', on); if (!on) setTimeout(() => { if (!dr.classList.contains('on')) dr.hidden = true; }, 500); };
+  btn.onclick = () => setDr(true);
+  dr.querySelector('.x').onclick = () => setDr(false);
+  dr.querySelectorAll('a').forEach((a) => (a.onclick = () => setDr(false)));
+  addEventListener('keydown', (e) => e.key === 'Escape' && setDr(false));
+
+  // hero slides
+  const imgs = [...document.querySelectorAll('.slides img')], dots = [...document.querySelectorAll('.dots button')];
+  let cur = 0, timer;
+  const show = (i) => { cur = i; imgs.forEach((im, k) => im.classList.toggle('on', k === i)); dots.forEach((d, k) => d.classList.toggle('on', k === i)); };
+  const auto = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => show((cur + 1) % imgs.length), 5500); };
+  dots.forEach((d, k) => (d.onclick = () => { show(k); auto(); }));
+  auto();
+
+  // reveal
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+
+  // LINE UP: pinned horizontal stage. Cards ride an arc, tilt and scale as they pass the center.
+  const stage = document.getElementById('stage'), track = document.getElementById('track'), prog = document.getElementById('prog'), bg = stage.querySelector('.bg');
+  const cards = [...track.children];
+  let dist = 0;
+  const layout = () => {
+    if (reduce) { stage.classList.add('static'); return; }
+    dist = Math.max(0, track.scrollWidth - innerWidth);
+    stage.style.height = `${dist + innerHeight}px`;
+    tick();
+  };
+  const tick = () => {
+    if (reduce) return;
+    const top = stage.getBoundingClientRect().top;
+    const p = Math.min(1, Math.max(0, -top / (dist || 1)));
+    track.style.transform = `translate3d(${-p * dist}px,0,0)`;
+    bg.style.transform = `translate3d(${-p * dist * 0.35}px,0,0)`;
+    prog.style.width = `${p * 100}%`;
+    const mid = innerWidth / 2;
+    for (const c of cards) {
+      const r = c.getBoundingClientRect();
+      const d = Math.max(-1.6, Math.min(1.6, (r.left + r.width / 2 - mid) / innerWidth)); // -1..1 across the screen
+      const k = c.dataset.k || (c.dataset.k = (Math.random() * 2 - 1).toFixed(2)); // each card has its own wobble
+      c.style.transform = `translate3d(0,${d * d * 90 + k * 14}px,0) rotate(${d * 9 + k * 2}deg) scale(${1.04 - Math.min(1, Math.abs(d)) * 0.16})`;
+      c.style.zIndex = String(100 - Math.round(Math.abs(d) * 50));
+      const im = c.querySelector('img');
+      if (im) im.style.transform = `scale(1.12) translate3d(${-d * 18}px,0,0)`;
+    }
+  };
+  let raf = 0;
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; tick(); }); }, { passive: true });
+  addEventListener('resize', layout);
+  addEventListener('load', layout);
+  layout();
+
+  // category chips: dim others and fly to the first matching card
+  const chips = [...document.querySelectorAll('.cats button')];
+  chips.forEach((b) => (b.onclick = () => {
+    const cat = b.dataset.cat;
+    chips.forEach((x) => x.classList.toggle('on', x === b));
+    cards.forEach((c) => c.classList.toggle('dim', cat !== 'ALL' && c.dataset.cat !== cat));
+    const first = cards.find((c) => cat === 'ALL' || c.dataset.cat === cat);
+    if (!first) return;
+    if (reduce || stage.classList.contains('static')) { first.scrollIntoView({ block: 'center' }); return; }
+    const x = Math.min(dist, Math.max(0, first.offsetLeft - innerWidth * 0.12));
+    scrollTo({ top: stage.getBoundingClientRect().top + scrollY + x, behavior: 'smooth' });
+  }));
+})();
+</script>
+</body>
+</html>

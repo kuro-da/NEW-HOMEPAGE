@@ -10,8 +10,10 @@
 <meta name="keywords" content="肉処千与,予約,ご予約,焼肉,予約フォーム,山梨,昭和町,電話予約,記念日,キャンセルポリシー">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ご予約 | 肉処 千与">
+<meta name="description" content="24時間受付の予約フォーム。スタンダードは当日、カジュアル・スペシャルは1週間前まで。お電話は055-225-3185。">
 <meta property="og:description" content="24時間受付の予約フォーム。スタンダードは当日、カジュアル・スペシャルは1週間前まで。お電話は055-225-3185。">
 <meta property="og:url" content="https://yakiniku-senyo.media-b.com/reserve">
+<meta property="og:image" content="https://yakiniku-senyo.media-b.com/assets/ogp.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -169,8 +171,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
       
 <div class="wpcf7 no-js" id="wpcf7-f30-p19-o1" lang="ja" dir="ltr" data-wpcf7-id="30">
 <div class="screen-reader-response"><p role="status" aria-live="polite" aria-atomic="true"></p> <ul></ul></div>
-<form class="wpcf7-form init" aria-label="コンタクトフォーム" novalidate="novalidate" data-status="init" action="#" method="get" onsubmit="alert('確認用コピーのため送信できません');return false;" data-disabled-copy="1"><p style="background:#fff3cd;color:#664d03;border:1px solid #ffecb5;padding:10px 14px;margin:0 0 16px;font-weight:bold;">確認用コピーのため送信できません</p>
-<fieldset class="hidden-fields-container"><input type="hidden" name="_wpcf7" value="30" /><input type="hidden" name="_wpcf7_version" value="6.2.1" /><input type="hidden" name="_wpcf7_locale" value="ja" /><input type="hidden" name="_wpcf7_unit_tag" value="wpcf7-f30-p19-o1" /><input type="hidden" name="_wpcf7_container_post" value="19" /><input type="hidden" name="_wpcf7_posted_data_hash" value="" />
+<form class="wpcf7-form init" aria-label="ご予約フォーム" novalidate="novalidate" action="../form.php" method="post" data-site-form="senyo" data-tel="055-225-3185"><fieldset class="hidden-fields-container"><input type="hidden" name="_wpcf7" value="30" /><input type="hidden" name="_wpcf7_version" value="6.2.1" /><input type="hidden" name="_wpcf7_locale" value="ja" /><input type="hidden" name="_wpcf7_unit_tag" value="wpcf7-f30-p19-o1" /><input type="hidden" name="_wpcf7_container_post" value="19" /><input type="hidden" name="_wpcf7_posted_data_hash" value="" />
 </fieldset>
 <div class="field">
 	<p><label>ご来店回数<span class="req">*</span></label><br />
@@ -350,6 +351,7 @@ wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
 var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const r=JSON.parse(t.text),s=(window._wpemojiSettings=r,"wpEmojiSettingsSupports"),o=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,r){let a;const s=(a="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),o=(s.textBaseline="top",s.font="600 32px Arial",{});return e.forEach(e=>{o[e]=t(s,e,n,r)}),o}function a(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}r.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(s));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(o),u.toString(),c.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{i(n=e.data),a.terminate(),t(n)})}catch(e){}i(n=f(o,u,c,p))}t(n)}).then(e=>{for(const n in e)r.supports[n]=e[n],r.supports.everything=r.supports.everything&&r.supports[n],"flag"!==n&&(r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&r.supports[n]);var t;r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&!r.supports.flag,r.supports.everything||((t=r.source||{}).concatemoji?a(t.concatemoji):t.wpemoji&&t.twemoji&&(a(t.twemoji),a(t.wpemoji)))});
 //# sourceURL=https://yakiniku-senyo.media-b.com/wp-includes/js/wp-emoji-loader.min.js
 </script>
+<script src="../../../assets/site-form.js" defer></script>
 </body>
 </html>
 

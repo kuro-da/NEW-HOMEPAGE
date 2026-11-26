@@ -100,3 +100,11 @@
 /* 採用サイト内のフォームへの案内（会社概要ページ） */
 .rb-entry-cta { text-align: center; padding: 64px 20px; background: var(--rb-soft); }
 .rb-entry-cta h2 { margin: 0 0 14px; }
+
+/* 募集要項の見出し: 社内の写真（明るい）でも白い文字が読めるよう薄く暗くする（2026-10-14） */
+.job_recruit .mv_box.rb-mv-short { position: relative; background-size: cover; }
+.job_recruit .mv_box.rb-mv-short::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.4); pointer-events: none; }
+.job_recruit .mv_box.rb-mv-short h1 { position: relative; z-index: 1; }
+
+/* 職種ページはスマホで下部バーが1つだけになるよう、共通フローティングを隠す */
+@media (max-width: 768px) { body.rb-has-bar .pb-float { display: none !important; } }
