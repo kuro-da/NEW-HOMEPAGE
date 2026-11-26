@@ -2814,3 +2814,9 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
 .co-ph-w{grid-column:1 / -1;aspect-ratio:21/9}.co-ph-w img{object-position:center 62%}
 .co-ph>.im:nth-child(2){aspect-ratio:3/4}.co-ph-m{aspect-ratio:auto}
 @media (max-width:640px){.co-ph{grid-template-columns:1fr}.co-ph-w{aspect-ratio:4/3}.co-ph>.im:nth-child(2){aspect-ratio:4/3}.co-ph-m{aspect-ratio:3/2}}
+/* vision 地域のしあわせ: 写真なしの見出し帯（赤地） */
+.lh-hero-tx{min-height:0;background:var(--red)}.lh-hero-tx::after{display:none}
+.lh-hero-tx .lh-k b{background:#fff;color:var(--red)}.lh-hero-tx h2{text-shadow:none}
+/* company: 集合写真1枚（3:2 そのまま全体を見せる） */
+.co-ph{grid-template-columns:1fr}.co-ph-w{aspect-ratio:3/2}.co-ph-w img{object-position:center}
+@media (max-width:640px){.co-ph-w{aspect-ratio:3/2}}
