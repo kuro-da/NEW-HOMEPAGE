@@ -585,6 +585,9 @@ const kotos = [
     first: 'まずは現状のご相談（MB STORYを見本にご説明します）', tags: ['社内報', 'デジタル社内報', 'インナーブランディング'], img: 'news/2025-08-newsletter-2.webp', page: ['newsletter-service.html', '社内報制作を詳しく見る'], page2: ['story/index.html', '見本：MB STORYを読む'] },
 ];
 
+// トップの Service カードの写真（カード用に 720x450 に切り出したもの。04・08 はぱくたそのフリー素材 jp-customer / meeting-listen から。?v は差し替え時のキャッシュ対策）
+const KC_IMG = { '01': 'svc/01-sales.webp', '02': 'svc/02-energy.webp', '03': 'svc/03-web.webp', '04': 'svc/04-people.webp?v=3', '05': 'svc/05-office.webp', '06': 'svc/06-ict.webp', '07': 'svc/07-place.webp', '08': 'svc/08-brand.webp?v=3', '09': 'svc/09-outer.webp?v=2', '10': 'svc/10-newsletter.webp' };
+
 // ---------- service.html の入口（課題から探す／商品・サービスから探す の2軸。2026-10-17 黒田さん指示。博報堂サイトを見本に大きな文字と写真で） ----------
 const { industries = [] } = existsSync(join(OUT, 'data/industries.mjs')) ? await import('./data/industries.mjs') : {};
 const indHref = (id) => industries.some((d) => d.id === id) ? `industry/${id}.html` : `solutions.html#ind-${id}`;
@@ -1493,7 +1496,7 @@ ${sh('News', 'お知らせ', 'news.html')}
 ${sh('Service', 'お客様のコトから選ぶ', 'service.html')}
 <p class="lead rv" style="margin:-16px 0 32px">私たちが売るのは「モノ」ではなく、お客様が「こうなる」コトです。</p>
 <div class="ix3 rv"><a href="service.html#find-issue"><small>BY ISSUE</small><b>課題から探す</b><span>${SCATS.length}分野・${solutions.length}のお困りごとから</span><i>${solutions.length}</i></a><a href="service.html#find-product"><small>BY PRODUCT</small><b>商品・サービスから探す</b><span>${PCATS.length}カテゴリの商品・サービスから</span><i>${new Set(PCATS.flatMap((c) => c.items)).size}</i></a><a href="solutions.html#industry"><small>BY INDUSTRY</small><b>業種から探す</b><span>オフィス・建設・製造・店舗・介護・学校・自治体・観光・農業</span><i>${INDS.length}</i></a></div>
-<div class="kg">${kotos.map((k) => `<a href="service.html#k-${k.id}" class="card kc rv"><span class="kn">${k.n}</span><h3>${k.koto}</h3><div class="chips">${k.tags.slice(0, 3).map((t) => `<span>${t}</span>`).join('')}</div><span class="more">MORE</span></a>`).join('')}</div></div></section>
+<div class="kg">${kotos.map((k) => `<a href="service.html#k-${k.id}" class="card kc rv"><div class="kc-im"><img src="${A(KC_IMG[k.n])}" alt="" width="720" height="450" loading="lazy"><span class="kc-pain"><small>BEFORE</small><s>${k.short}</s></span><span class="kc-en" aria-hidden="true">${k.en}</span></div><span class="kn">${k.n}</span><h3>${k.koto}</h3><div class="chips">${k.tags.slice(0, 3).map((t) => `<span>${t}</span>`).join('')}</div><span class="more">MORE</span></a>`).join('')}</div></div></section>
 
 <section class="svai"><div class="wrap svr-in rv"><div><small>NEW ／ AI APP DEVELOPMENT</small><h2>AIを、現場の道具に。</h2><p>社内ナレッジ、問い合わせ・電話応対、文書・音声、営業・採用、画像認識・需要予測まで${AI_DETAIL0.length + AI_MORE.length}のAIサービス。小さく試して、根づくまで伴走します。</p></div><a class="btn" href="ai-dev.html">AIアプリ開発を見る →</a></div></section>
 ${storyMark('@media', 0, 'OUR MEDIA', '')}
@@ -1956,14 +1959,9 @@ page('newsletter-service.html', '社内報・広報誌制作｜採用・社内�
 <div class="rv"><small>WEB</small><h3>Web社内報・デジタルブック</h3><p>スマホでいつでも読め、発行の手間と費用を抑えられます。どの記事が読まれているかが分かり、次の号の企画に生かせます。社外に公開して、採用や会社の発信に使うこともできます。</p></div>
 </div></div></section>
 
-<section class="soft"><div class="wrap">${sh('Price', '料金・プラン')}
-<p class="ns-note rv">ページ数・発行の頻度・部数・紙かWebかによって変わるため、内容をお聞きしてお見積りします。撮影の条件は次のとおりです。</p>
-<div class="nl-photo rv">
-<div><small>INCLUDED</small><b>撮影は毎号1回まで無料</b><span>拘束2時間まで</span></div>
-<div><small>OPTION</small><b>追加の撮影は1回10,000円(税別)</b><span>オプション</span></div>
-<div><small>FREE</small><b>写真をご提供いただく場合</b><span>追加料金はかかりません</span></div>
-</div>
-<dl class="ns-price rv">${[['企画・記事の基本フレームづくり', 'お見積り'], ['取材・原稿', 'お見積り'], ['写真撮影', '毎号1回まで無料（拘束2時間まで）／追加1回10,000円(税別)'], ['デザイン', 'お見積り'], ['印刷', 'お見積り'], ['Web化・デジタルブック', 'お見積り']].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div></section>
+<section class="soft"><div class="wrap">${sh('Price', 'お見積り・お問い合わせ')}
+<p class="ns-note rv">料金は、ページ数・発行の頻度・部数・紙かWebか・撮影の有無などによって変わります。内容をお聞きしたうえでお見積りしますので、お気軽にお問い合わせください（お電話 055-268-2960）。</p>
+<div class="ns-btns rv"><a class="btn" href="contact.html?kind=quote&amp;topic=newsletter">お見積りを依頼する →</a><a class="btn line" href="contact.html?kind=consult&amp;topic=newsletter">お問い合わせ</a></div></div></section>
 
 <section><div class="wrap">${sh('Flow', 'サービスの流れ')}
 <h3 class="nl-ph rv"><span>準備期間</span>約2か月</h3>

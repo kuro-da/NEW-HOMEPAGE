@@ -2661,3 +2661,24 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
 .db-cv span{display:block;font-size:11.5px;line-height:1.5;margin-top:6px}
 .db-cv:hover,.db-cv.on{opacity:1}
 .db-cv.on img{border-color:var(--red)}
+/* トップ Service カード: 写真付き（.kg のパディングに合わせて写真を端まで広げ、番号を写真に重ねる） */
+.kg .card.kc{--px:18px;--pt:22px;position:relative;overflow:hidden}
+.kc .kc-im{margin:calc(var(--pt,26px) * -1) calc(var(--px,24px) * -1) 0;aspect-ratio:16/10;overflow:hidden;background:var(--line)}
+.kc .kc-im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.kc:hover .kc-im img{transform:scale(1.06)}
+.kg .kc .kn{position:relative;z-index:1;align-self:flex-start;margin:-40px 0 0 calc(var(--px) * -1);padding:12px 12px 0 var(--px);background:#fff}
+@media(max-width:760px){.kg .card.kc{--px:14px;--pt:18px}.kg .kc .kn{margin-top:-34px;font-size:30px}}
+/* ひとひねり: 写真に「お困りごと（BEFORE）」を重ね、ホバーで赤線で消して写真がカラーに＝困りごと→こうなる */
+.kc .kc-im{position:relative}
+.kc-pain{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:2px;max-width:calc(100% - 20px);padding:6px 9px 7px;background:#111;color:#fff;font-size:12px;font-weight:700;line-height:1.35}
+.kc-pain small{font-family:var(--en);font-size:9px;letter-spacing:.2em;color:var(--red)}
+.kc-pain s{text-decoration:none;background:linear-gradient(var(--red),var(--red)) no-repeat 0 55%/0 2px;transition:background-size .45s ease}
+.kc-en{position:absolute;right:8px;bottom:6px;font-family:var(--en);font-size:10px;font-weight:700;letter-spacing:.18em;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6);opacity:.9}
+@media (hover:hover){
+  .kc .kc-im img{filter:grayscale(1) contrast(1.05);transition:transform .6s,filter .5s}
+  .kc:hover .kc-im img,.kc:focus-visible .kc-im img{filter:none}
+  .kc:hover .kc-pain s,.kc:focus-visible .kc-pain s{background-size:100% 2px}
+  .kc:hover .kc-pain,.kc:focus-visible .kc-pain{color:rgba(255,255,255,.6)}
+}
+@media(max-width:760px){.kc-pain{left:6px;top:6px;font-size:10.5px;padding:4px 7px 5px}.kc-en{display:none}}
+@media (prefers-reduced-motion:reduce){.kc .kc-im img,.kc-pain s{transition:none}}
