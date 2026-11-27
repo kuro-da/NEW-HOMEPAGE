@@ -2944,6 +2944,12 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
 /* 採用: 働く魅力の各項目に写真 */
 .why-im{aspect-ratio:4/3;overflow:hidden;border-radius:4px;margin-bottom:16px;background:#eee}
 .why-im img{width:100%;height:100%;object-fit:cover;display:block}
+/* 採用: 幹部クラスは代表の写真と並べる */
+.cr-exec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px;align-items:start;margin-top:-12px}
+.cr-exec figure{margin:0}.cr-exec img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;display:block;border-radius:4px}
+.cr-exec figcaption{font-size:13px;color:var(--mute);margin-top:10px}
+.cr-exec .cr-pos{margin-top:0}
+@media (max-width:860px){.cr-exec{grid-template-columns:1fr;gap:28px}.cr-exec img{aspect-ratio:4/3;object-position:50% 25%}}
 /* 沿革は中央寄り（中央より少し左＝ロゴ側）に。見出しと年表の左端をそろえる */
 #history .sh,#history .co-hist{max-width:880px;margin-left:max(0px,calc(50% - 500px))}
 /* company: トップは社員の集合写真（顔に文字が重ならないよう下側に文字） */

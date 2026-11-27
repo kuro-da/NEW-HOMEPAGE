@@ -1100,8 +1100,9 @@ ${crQ('最大限の努力をして、あとは天命を待つ', '人道「我の
 ${jobAccs(MID_JOBS, 'cj-')}</div></section>
 
 <section class="cr-posw" id="cr-pos"><div class="wrap">${sh('Executive', '管理職・スペシャリスト・幹部クラス')}
-<p class="lead rv" style="margin:-12px 0 28px">管理職・スペシャリスト・幹部として、組織や事業を率いる方を募集しています。給与・待遇は応相談です。</p>
-${crPosCards()}
+<div class="cr-exec rv"><figure><img src="${A('ceo-team-1.jpg')}" alt="代表取締役 黒田啓彰と社員" loading="lazy" width="880" height="1100"><figcaption>代表取締役　黒田 啓彰</figcaption></figure>
+<div><p class="lead" style="margin:0 0 28px">管理職・スペシャリスト・幹部として、組織や事業を率いる方を募集しています。給与・待遇は応相談です。</p>
+${crPosCards()}</div></div>
 <div style="margin-top:40px">${crReqTbl(['募集ポジション', '営業部門のトップ・サブ候補／各部門・各事業のリーダー候補／起業家を目指す人'])}</div></div></section>
 
 ${crFlowSec}
