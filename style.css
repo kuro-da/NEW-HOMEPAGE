@@ -2932,3 +2932,5 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
 .sl-post-eye{display:flex;justify-content:center}
 .sl-post-eye img{width:auto;max-width:100%;height:auto;max-height:min(70vh,640px)}
 .sl-post-gal{grid-template-columns:repeat(auto-fill,minmax(150px,240px))}
+.co-ph-w{aspect-ratio:1520/630}
+@media (max-width:640px){.co-ph-w{aspect-ratio:1520/630}}
