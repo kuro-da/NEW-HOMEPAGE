@@ -2916,3 +2916,8 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
 .kx-vg summary::after{content:" ＋"}.kx-vg details[open] summary::after{content:" －"}
 .kx-vg details blockquote{margin:4px 0 8px;font-size:13.5px;line-height:1.95;color:var(--mute)}
 .kx-vg .who{padding:10px 22px 18px;margin-top:0}
+/* company: 集合写真を低く（胸から上） */
+.co-ph-w{aspect-ratio:21/8}.co-ph-w img{object-position:center 38%}
+@media (max-width:640px){.co-ph-w{aspect-ratio:16/9}.co-ph-w img{object-position:center 36%}}
+.co-ph-w{aspect-ratio:1480/510}.co-ph-w img{object-position:center}
+@media (max-width:640px){.co-ph-w{aspect-ratio:1480/510}}
