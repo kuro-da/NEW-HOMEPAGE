@@ -2941,6 +2941,8 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
 .co-hist span{font-size:13px;font-weight:700;color:var(--mute)}
 .co-hist p{margin:0;font-size:15px;line-height:1.85}
 @media (max-width:640px){.co-hist li{grid-template-columns:64px 40px 1fr;gap:10px}.co-hist b{font-size:18px}}
+/* 沿革は中央寄り（中央より少し左＝ロゴ側）に。見出しと年表の左端をそろえる */
+#history .sh,#history .co-hist{max-width:880px;margin-left:max(0px,calc(50% - 500px))}
 /* company: トップは社員の集合写真（顔に文字が重ならないよう下側に文字） */
 .svh:has(img[src*="company-team2"]) .svh-bg img{object-position:center 30%}
 .svh:has(img[src*="company-team2"]) .svh-bg::after{background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 55%,rgba(0,0,0,.7) 100%)}
