@@ -953,14 +953,14 @@ ${GROUP_FIELDS.map(([id, en, ja, photos]) => `<div class="grp-f rv" id="f-${id}"
 <p class="more-l"><a href="business.html">メディアブレインの事業案内を見る →</a></p></div></section>`);
 }
 
-page('company.html', '会社概要', '山梨県甲府市下石田に本社を置く株式会社メディアブレインの会社概要。代表者、創立2008年、事業内容、2025健康優良法人認定、グループ会社を掲載。', heroImg('./company-team2.jpg', 'Company', '会社概要', '') + vtrioSec + `
+page('company.html', '会社概要', '山梨県甲府市下石田に本社を置く株式会社メディアブレインの会社概要。代表者、設立2008年、事業内容、2025健康優良法人認定、グループ会社を掲載。', heroImg('./company-team2.jpg', 'Company', '会社概要', '') + vtrioSec + `
 <section><div class="wrap">${sh('Profile', '会社情報')}<dl class="co rv">
 <dt>会社名</dt><dd>株式会社メディアブレイン（mediaBRAIN）</dd>
 <dt>所在地</dt><dd>〒400-0046 山梨県甲府市下石田2-14-8</dd>
 <dt>TEL</dt><dd>${TEL}</dd>
 <dt>代表者</dt><dd>代表取締役　黒田 啓彰</dd>
 <dt>役員</dt><dd>取締役　黒田 幸夫<br>執行役員　深澤 のぞみ<br>執行役員　井出 雄也<br>執行役員　二宮 元気</dd>
-<dt>創立</dt><dd>2008年5月12日（2026年5月で創立18周年、第19期）</dd>
+<dt>設立</dt><dd>2008年5月12日</dd>
 <dt>事業内容</dt><dd>オフィスソリューション・オフィスコンサルティング・AI開発・ICTソリューション・デジタルサービス・飲食事業</dd>
 <dt>物流センター</dt><dd>山梨県南アルプス市桃園1717-1</dd>
 <dt>認定</dt><dd>2025 健康優良法人／パートナーシップ構築宣言／ユースエール認定</dd>
