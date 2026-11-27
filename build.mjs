@@ -361,7 +361,7 @@ ${[['01', '社員と<br>その家族', 'n'], ['02', 'お客様', 'e'], ['03', '�
 <figure class="kx-band rv"><img src="${A('stock/jp-farm.jpg')}" alt="実りの季節の田んぼ" loading="lazy"><figcaption>雨が降る事で、作物が育つ。穏やかな毎日を、周囲の人と過ごせる。</figcaption></figure><p class="kx-thx-end rv">こういった様々な感謝が存在することを、普段の生活の中で感じてみてください。</p></div></section>
 
 <section class="kx-voice"><div class="wrap"><div class="kx-hg"><div class="kx-h rv"><small>VOICES</small><h3>心得を、毎日の中で。</h3><p>月間「心得賞」を受賞した社員の声です。部署や役職を問わず、心得を日々の中で実践しています。</p></div><figure class="kx-ph rv"><img src="${A('stock/jp-meeting.jpg')}" alt="会議で話し合う人たち" loading="lazy"></figure></div>
-<div class="kx-vg">${KK_VOICES.map(([k, t]) => `<figure class="rv"><figcaption>${k}</figcaption><blockquote>${esc(t).replace(/\*\*(.+?)\*\*/g, '<mark>$1</mark>')}</blockquote><span class="who">心得賞 受賞者</span></figure>`).join('')}</div></div></section>
+<div class="kx-vg">${KK_VOICES.map(([k, t]) => { const n = KK_WORDS.findIndex(([w]) => k.startsWith(w)) + 1; const hl = (t.match(/\*\*(.+?)\*\*/) || [, t])[1].replace(/[『』]/g, '').replace(/^[、。]+|[。、]+$/g, ''); return `<figure class="rv"><div class="kx-vt"><i>${String(n).padStart(2, '0')}</i><figcaption>${k}</figcaption></div><p class="kx-vq">「${esc(hl)}」</p><details><summary>全文を読む</summary><blockquote>${esc(t).replace(/\*\*(.+?)\*\*/g, '<mark>$1</mark>')}</blockquote></details><span class="who">心得賞 受賞者</span></figure>`; }).join('')}</div></div></section>
 
 <section class="kx-end"><img class="kx-bg" src="${A('stock/svc-people.jpg')}" alt="" loading="lazy"><div class="wrap"><p class="kx-end-s rv">TO THE SAME DIRECTION.</p><p class="kx-end-b rv">「自分でもできそう」と思える、<br>身近な行動から。</p><p class="kx-end-p rv">${KK_INTRO[1]}</p></div></section>
 

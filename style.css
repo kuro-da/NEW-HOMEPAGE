@@ -2903,3 +2903,16 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
 @media (max-width:1100px){.kx-vg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){.kx-hg{grid-template-columns:1fr}.kx-band{aspect-ratio:16/9}}
 @media (max-width:560px){.kx-vg{grid-template-columns:1fr}}
+/* 心得賞の声 v3: 一言を大きく、全文は折りたたみ */
+.kx-vg figure{padding:0;border:0;border-top:0;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.06);overflow:hidden}
+.kx-vg figure::before{display:none}
+.kx-vt{display:flex;align-items:center;gap:12px;padding:16px 22px;background:var(--red);color:#fff}
+.kx-vt i{font-family:var(--en);font-style:normal;font-weight:700;font-size:28px;line-height:1;opacity:.85}
+.kx-vg .kx-vt figcaption{color:#fff;font-size:18px}
+.kx-vq{margin:0;padding:24px 22px 8px;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(17px,1.5vw,20px);line-height:1.75;color:var(--ink);flex:1}
+.kx-vg details{padding:0 22px}
+.kx-vg summary{cursor:pointer;list-style:none;font-size:12px;font-weight:700;color:var(--red);padding:8px 0;letter-spacing:.06em}
+.kx-vg summary::-webkit-details-marker{display:none}
+.kx-vg summary::after{content:" ＋"}.kx-vg details[open] summary::after{content:" －"}
+.kx-vg details blockquote{margin:4px 0 8px;font-size:13.5px;line-height:1.95;color:var(--mute)}
+.kx-vg .who{padding:10px 22px 18px;margin-top:0}
