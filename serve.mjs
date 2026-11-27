@@ -35,7 +35,12 @@ createServer(async (req, res) => {
 // 止めたいときは環境変数 NO_AUTOPULL=1 を付けて起動する。間隔は AUTOPULL_SEC（秒、既定 60）。
 if (!process.env.NO_AUTOPULL) {
   const { execFile } = await import('node:child_process');
-  const git = (args) => new Promise((ok) => execFile('git', args, { cwd: ROOT, timeout: 120000 }, (err, out, errOut) => ok({ err, out: String(out).trim(), errOut: String(errOut).trim() })));
+  // Windows で git の場所が PATH に登録されていないときも動くよう、よくあるインストール先を順に探す
+  const { existsSync, readdirSync } = await import('node:fs');
+  const LA = process.env.LOCALAPPDATA || '', PF = process.env.ProgramFiles || 'C:\\Program Files', PF86 = process.env['ProgramFiles(x86)'] || 'C:\\Program Files (x86)';
+  const ghDesk = () => { try { const gh = join(LA, 'GitHubDesktop'); return readdirSync(gh).filter((d) => d.startsWith('app-')).sort().reverse().map((d) => join(gh, d, 'resources', 'app', 'git', 'cmd', 'git.exe')); } catch { return []; } };
+  const GIT = process.platform !== 'win32' ? 'git' : ([join(PF, 'Git', 'cmd', 'git.exe'), join(PF, 'Git', 'bin', 'git.exe'), join(PF86, 'Git', 'cmd', 'git.exe'), join(LA, 'Programs', 'Git', 'cmd', 'git.exe'), ...ghDesk()].find((f) => existsSync(f)) || 'git');
+  const git = (args) => new Promise((ok) => execFile(GIT, args, { cwd: ROOT, timeout: 120000 }, (err, out, errOut) => ok({ err, out: String(out).trim(), errOut: String(errOut).trim() })));
   const SEC = Math.max(20, Number(process.env.AUTOPULL_SEC) || 60);
   let busy = false;
   const pull = async () => {
@@ -53,6 +58,8 @@ if (!process.env.NO_AUTOPULL) {
       else if (r.err) console.log(`[自動更新] 取り込めませんでした（作業中の変更があるなど）。手動で git pull してください: ${r.errOut.split('\n')[0]}`);
     } finally { busy = false; }
   };
-  pull(); setInterval(pull, SEC * 1000);
+  const ver = await git(['--version']);
+  if (ver.err) console.log('[自動更新] git が見つからないため、自動更新はできません。Git for Windows（https://git-scm.com/download/win）を入れると自動更新が動きます。ページの表示はこのまま使えます。');
+  else { console.log(`[自動更新] 使う git: ${GIT}`); pull(); setInterval(pull, SEC * 1000); }
   console.log(`[自動更新] ON（${SEC}秒ごとに GitHub の最新版を取り込みます。止めるときは NO_AUTOPULL=1）`);
 }
