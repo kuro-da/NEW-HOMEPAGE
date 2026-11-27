@@ -348,22 +348,22 @@ ${[['01', '社員と<br>その家族', 'n'], ['02', 'お客様', 'e'], ['03', '�
 <p class="kk-s rv">― Let’s Keep Smiling ―　<span>TEAM FIRST</span></p>
 </div></div></section>
 <!-- 心得の追記（2026-11-27 黒田さん指示。社内の心得研修の資料から。データは data/kokoroe.mjs） -->
-<section class="kx-msg" aria-label="心得とは"><div class="wrap">
+<section class="kx-msg" aria-label="心得とは"><img class="kx-bg" src="${A('stock/hands-table.jpg')}" alt="" loading="lazy"><div class="wrap">
 <p class="kx-l rv"><span>心得の言葉は、</span></p><p class="kx-l rv"><span>単なる理念ではなく、</span></p><p class="kx-l kx-l2 rv"><span>私たちの日々の<em>行動指針</em>です。</span></p>
 <p class="kx-sm rv">一つひとつの言葉に込められた意味を理解し、実践することで、<br>より良い職場をつくっていく。</p></div></section>
 
-<section class="kx-words"><div class="wrap"><div class="kx-h rv"><small>8 WORDS</small><h3>8つの心得に、込めた意味</h3><p>${KK_INTRO[0]}</p></div>
+<section class="kx-words"><div class="wrap"><div class="kx-hg"><div class="kx-h rv"><small>8 WORDS</small><h3>8つの心得に、込めた意味</h3><p>${KK_INTRO[0]}</p></div><figure class="kx-ph rv"><img src="${A('stock/gp-team-talk.jpg')}" alt="チームで話し合う人たち" loading="lazy"></figure></div>
 <ol class="kx-wl">${KK_WORDS.map(([w, c, d], i) => `<li class="rv"><i aria-hidden="true">${String(i + 1).padStart(2, '0')}</i><div><b>${w}</b><span class="c">${c}</span><p>${d}</p></div></li>`).join('')}</ol></div></section>
 
 <section class="kx-thx"><div class="wrap kx-thx-g"><div class="kx-thx-l"><div class="kx-h rv"><small>FIVE KINDS OF THANKS</small><h3>感謝には、<br>5つのかたちがある。</h3><p>「ありがとう」は、人から与えられたことだけではありません。感謝は、波紋のように広がっていきます。</p></div>
 <div class="kx-rip rv" aria-hidden="true">${KK_THANKS.map(([t], i) => `<span style="--i:${i}"><b>${t.replace('への感謝', '').replace('の感謝', '')}</b></span>`).join('')}</div></div>
 <ol class="kx-tl">${KK_THANKS.map(([t, sub, d, ex], i) => `<li class="rv"><div class="n"><i>${i + 1}</i></div><div><h4>${t}${sub ? `<small>${sub}</small>` : ''}</h4><p class="d">${d}</p>${ex ? `<blockquote>${ex}</blockquote>` : ''}</div></li>`).join('')}</ol>
-<p class="kx-thx-end rv">こういった様々な感謝が存在することを、普段の生活の中で感じてみてください。</p></div></section>
+<figure class="kx-band rv"><img src="${A('stock/jp-farm.jpg')}" alt="実りの季節の田んぼ" loading="lazy"><figcaption>雨が降る事で、作物が育つ。穏やかな毎日を、周囲の人と過ごせる。</figcaption></figure><p class="kx-thx-end rv">こういった様々な感謝が存在することを、普段の生活の中で感じてみてください。</p></div></section>
 
-<section class="kx-voice"><div class="wrap"><div class="kx-h rv"><small>VOICES</small><h3>心得を、毎日の中で。</h3><p>月間「心得賞」を受賞した社員の声です。部署や役職を問わず、心得を日々の中で実践しています。</p></div>
+<section class="kx-voice"><div class="wrap"><div class="kx-hg"><div class="kx-h rv"><small>VOICES</small><h3>心得を、毎日の中で。</h3><p>月間「心得賞」を受賞した社員の声です。部署や役職を問わず、心得を日々の中で実践しています。</p></div><figure class="kx-ph rv"><img src="${A('stock/jp-meeting.jpg')}" alt="会議で話し合う人たち" loading="lazy"></figure></div>
 <div class="kx-vg">${KK_VOICES.map(([k, t]) => `<figure class="rv"><figcaption>${k}</figcaption><blockquote>${esc(t).replace(/\*\*(.+?)\*\*/g, '<mark>$1</mark>')}</blockquote><span class="who">心得賞 受賞者</span></figure>`).join('')}</div></div></section>
 
-<section class="kx-end"><div class="wrap"><p class="kx-end-s rv">TO THE SAME DIRECTION.</p><p class="kx-end-b rv">「自分でもできそう」と思える、<br>身近な行動から。</p><p class="kx-end-p rv">${KK_INTRO[1]}</p></div></section>
+<section class="kx-end"><img class="kx-bg" src="${A('stock/svc-people.jpg')}" alt="" loading="lazy"><div class="wrap"><p class="kx-end-s rv">TO THE SAME DIRECTION.</p><p class="kx-end-b rv">「自分でもできそう」と思える、<br>身近な行動から。</p><p class="kx-end-p rv">${KK_INTRO[1]}</p></div></section>
 
 <section class="ob-hero" id="brand"><div class="wrap">
 <div class="obh-h rv"><small>ブランドビジョン</small><b>BRAND VISION</b></div>
