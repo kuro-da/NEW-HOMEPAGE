@@ -953,7 +953,7 @@ ${GROUP_FIELDS.map(([id, en, ja, photos]) => `<div class="grp-f rv" id="f-${id}"
 <p class="more-l"><a href="business.html">メディアブレインの事業案内を見る →</a></p></div></section>`);
 }
 
-page('company.html', '会社概要', '山梨県甲府市下石田に本社を置く株式会社メディアブレインの会社概要。代表者、創立2008年、事業内容、2025健康優良法人認定、グループ会社を掲載。', heroImg('./company-hero.jpg', 'Company', '会社概要', '') + vtrioSec + `
+page('company.html', '会社概要', '山梨県甲府市下石田に本社を置く株式会社メディアブレインの会社概要。代表者、創立2008年、事業内容、2025健康優良法人認定、グループ会社を掲載。', heroImg('./company-team2.jpg', 'Company', '会社概要', '') + vtrioSec + `
 <section><div class="wrap">${sh('Profile', '会社情報')}<dl class="co rv">
 <dt>会社名</dt><dd>株式会社メディアブレイン（mediaBRAIN）</dd>
 <dt>所在地</dt><dd>〒400-0046 山梨県甲府市下石田2-14-8</dd>
@@ -965,7 +965,18 @@ page('company.html', '会社概要', '山梨県甲府市下石田に本社を置
 <dt>認定</dt><dd>2025 健康優良法人／パートナーシップ構築宣言／ユースエール認定</dd>
 <dt>受賞</dt><dd>第15回 日本でいちばん大切にしたい会社大賞 審査員特別賞</dd>
 <dt>グループ会社</dt><dd>${GROUP_COS.filter((c) => c.id !== 'mediabrain').map((c) => c.name).join('、')}（<a href="group.html">MBグループ</a>）</dd></dl>
-<div class="co-ph" style="margin-top:56px"><div class="im rv co-ph-w"><img src="${A('company-team2-chest.jpg')}" alt="本社のロゴの前に並ぶ社員たち" loading="lazy"></div></div></div></section>
+<div class="co-ph" style="margin-top:56px"><div class="im rv co-ph-w"><img src="${A('company-hero.jpg')}" alt="本社で働く社員" loading="lazy"></div></div></div></section>
+<section class="soft" id="history"><div class="wrap">${sh('History', '沿革')}
+<ol class="co-hist rv">${[
+  ['2008', '5月', '株式会社メディアブレイン設立。オフィス機器専門商社として、トナーカートリッジのベンダー事業から始める'],
+  ['2025', '', 'キッチンカー「肉処 千代」の運営を始める'],
+  ['2025', '', '第15回「日本でいちばん大切にしたい会社」大賞 審査員特別賞を受賞（山梨県で初めて）'],
+  ['2025', '', '健康優良法人に認定'],
+  ['2025', '8月', 'ユースエール認定企業に認定（山梨県で14番目）'],
+  ['2025', '12月', 'Marimo Café & Dining（笛吹市石和町）がグループに加わる'],
+  ['2026', '4月', '山梨県の飲食店向けの集客・ブランディング支援サービス「Growth Lab」を公開'],
+  ['2026', '5月', '創立18周年。代表・黒田啓彰の著書をダイヤモンド社から発売'],
+].map(([y, m, t]) => `<li><b>${y}</b><span>${m}</span><p>${t}</p></li>`).join('')}</ol></div></section>
 <section class="soft" id="access"><div class="wrap">${sh('Access', 'アクセス')}<div class="acc rv"><div><h3>本社</h3><p>〒400-0046<br>山梨県甲府市下石田2-14-8</p><p>TEL <a href="tel:${TEL}">${TEL}</a>（FAX 055-268-2961）<br>受付時間 月〜金 9:30〜18:00</p><a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E7%94%B2%E5%BA%9C%E5%B8%82%E4%B8%8B%E7%9F%B3%E7%94%B02-14-8" target="_blank" rel="noopener">Googleマップで見る ↗</a></div><div><h3>物流センター</h3><p>山梨県南アルプス市桃園1717-1</p><a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%B1%E6%A2%A8%E7%9C%8C%E5%8D%97%E3%82%A2%E3%83%AB%E3%83%97%E3%82%B9%E5%B8%82%E6%A1%83%E5%9C%921717-1" target="_blank" rel="noopener">Googleマップで見る ↗</a></div></div></div></section>
 <section><div class="wrap">${sh('Explore', 'メディアブレインを知る')}<div class="ix3 rv" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))"><a href="vision.html"><small>VISION</small><b>経営理念・ビジョン</b><span>しあわせの好循環スパイラル</span></a><a href="business.html"><small>BUSINESS</small><b>事業案内</b><span>グループとあわせた12事業</span></a><a href="service.html"><small>SERVICE</small><b>サービス</b><span>課題・商品・業種から探す</span></a><a href="works.html"><small>CASE STUDY</small><b>導入実績</b><span>山梨の企業・店舗の事例</span></a><a href="group.html"><small>GROUP</small><b>MBグループ</b><span>グループ会社のご紹介</span></a><a href="recruit.html"><small>RECRUIT</small><b>採用情報</b><span>一緒に挑戦する仲間を募集中</span></a></div></div></section>`);
 
