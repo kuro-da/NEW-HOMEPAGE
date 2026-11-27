@@ -2921,3 +2921,14 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
 @media (max-width:640px){.co-ph-w{aspect-ratio:16/9}.co-ph-w img{object-position:center 36%}}
 .co-ph-w{aspect-ratio:1480/510}.co-ph-w img{object-position:center}
 @media (max-width:640px){.co-ph-w{aspect-ratio:1480/510}}
+/* 写真の荒れ対策（2026-11-27）: 元の画素より大きく引き伸ばさない */
+/* ブログ・お知らせの本文の写真: 元の大きさまで（小さい画像を横幅いっぱいに伸ばさない） */
+.post figure{text-align:center}
+.post figure img{width:auto;max-width:100%;height:auto;display:inline-block}
+/* 商品ページの写真: 1枚だけのときも元の大きさまで */
+.pd-figs figure{display:flex;flex-direction:column;align-items:center}
+.pd-figs img{width:auto;max-width:100%;height:auto}
+/* STARLIGHT 記事のアイキャッチ: 元の大きさまで、余白は黒地 */
+.sl-post-eye{display:flex;justify-content:center}
+.sl-post-eye img{width:auto;max-width:100%;height:auto;max-height:min(70vh,640px)}
+.sl-post-gal{grid-template-columns:repeat(auto-fill,minmax(150px,240px))}

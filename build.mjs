@@ -698,7 +698,7 @@ ${sh('Means', 'コトを支える、モノ・サービス一覧')}
 <p class="lead rv" style="margin:-16px 0 32px">お客様のコトを実現するための「手段」として、取り扱う商品・サービスの一覧です。</p>
 <div class="grid4">${services.map(([h, p, c, img, href]) => card(h, p, [c], img, href)).join('')}</div></div></section>`);
 
-page('works.html', '導入実績｜山梨の企業・店舗の事例', 'OA機器、ICT、ホームページ、サイネージなどの導入事例。導入いただいた山梨の企業・店舗の取り組みを紹介します。', heroImg('./c-shirane1.jpg', 'Case Study', '導入実績（コトの実績）', 'お客さまとともに、パートナーシップの精神をもって取り組んだ事例をご紹介します。') + `
+page('works.html', '導入実績｜山梨の企業・店舗の事例', 'OA機器、ICT、ホームページ、サイネージなどの導入事例。導入いただいた山梨の企業・店舗の取り組みを紹介します。', heroImg('works/shirane-nas-1-hero.jpg', 'Case Study', '導入実績（コトの実績）', 'お客さまとともに、パートナーシップの精神をもって取り組んだ事例をご紹介します。') + `
 <section><div class="wrap"><div class="svq wk-f rv" id="wkf"><div class="svq-r"><span>業種</span><div>${[['', 'すべて'], ...INDS.filter(([id]) => cases.some((c) => (WORK_IND[c.slug] || []).includes(id))).map(([id, ja]) => [id, ja])].map(([id, ja], i) => `<button type="button" data-v="${id}"${i ? '' : ' aria-pressed="true"'}>${esc(ja)}</button>`).join('')}</div></div><p class="svq-n" aria-live="polite"><b>${cases.length}</b>件の導入実績</p></div>
 <div class="grid3">${cases.map((c) => `<div class="wk-i" data-ind="${(WORK_IND[c.slug] || []).join(' ')}">${wcard(c)}</div>`).join('')}</div>
 <div class="cat-sol rv"><b>業種ごとのお困りごと</b>${INDS.map(([id, ja]) => `<a href="${indHref(id)}">${esc(ja)}</a>`).join('')}</div>
@@ -953,7 +953,7 @@ ${GROUP_FIELDS.map(([id, en, ja, photos]) => `<div class="grp-f rv" id="f-${id}"
 <p class="more-l"><a href="business.html">メディアブレインの事業案内を見る →</a></p></div></section>`);
 }
 
-page('company.html', '会社概要', '山梨県甲府市下石田に本社を置く株式会社メディアブレインの会社概要。代表者、創立2008年、事業内容、2025健康優良法人認定、グループ会社を掲載。', heroImg('./office1f.jpg', 'Company', '会社概要', '') + vtrioSec + `
+page('company.html', '会社概要', '山梨県甲府市下石田に本社を置く株式会社メディアブレインの会社概要。代表者、創立2008年、事業内容、2025健康優良法人認定、グループ会社を掲載。', heroImg('./company-hero.jpg', 'Company', '会社概要', '') + vtrioSec + `
 <section><div class="wrap">${sh('Profile', '会社情報')}<dl class="co rv">
 <dt>会社名</dt><dd>株式会社メディアブレイン（mediaBRAIN）</dd>
 <dt>所在地</dt><dd>〒400-0046 山梨県甲府市下石田2-14-8</dd>
@@ -1863,7 +1863,7 @@ ${wMeans.length ? `<section class="soft"><div class="wrap">${sh('Means', '職場
   const items = [...new Set(od.menu.flatMap((m) => m[2]).concat(['scanner', 'shredder', 'ups']))].map((x) => [x, ITEM(x)]).filter(([, it]) => it);
   const btns = `<a class="btn" href="contact.html?kind=consult&amp;topic=office&amp;ref=${encodeURIComponent('オフィスづくり（レイアウト・家具）のご相談')}">オフィスづくりを相談する →</a><a class="btn line" href="contact.html?kind=docs&amp;topic=office&amp;ref=${encodeURIComponent('オフィス家具のカタログ')}">家具のカタログを請求する →</a>`;
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Service', name: 'オフィスづくり（レイアウト・家具・空間設計）', serviceType: 'オフィスのレイアウト検討・家具の手配・機器の移設', description: 'オフィスのレイアウトの検討から、家具・電話・ネットワーク・複合機の手配まで、ひとつの窓口でご相談いただけます。', url: `${SITE}office-design.html`, areaServed: '山梨県', provider: { '@type': 'Organization', name: '株式会社メディアブレイン', url: SITE } });
-  page('office-design.html', 'オフィスづくり｜レイアウト・家具・空間設計のご相談', 'オフィスのレイアウトの検討から、家具・電話・ネットワーク・複合機の手配まで。移転・増床・入れ替えを、ひとつの窓口でご相談いただけます。山梨県甲府市のメディアブレイン。', heroImg('./s-furniture.jpg', 'Office Design', 'オフィスづくり', 'レイアウト・家具・空間設計。席の配置から、家具・電話・ネットワーク・複合機の手配まで、働く場所をひとつの窓口で整えます。') + `
+  page('office-design.html', 'オフィスづくり｜レイアウト・家具・空間設計のご相談', 'オフィスのレイアウトの検討から、家具・電話・ネットワーク・複合機の手配まで。移転・増床・入れ替えを、ひとつの窓口でご相談いただけます。山梨県甲府市のメディアブレイン。', heroImg('products/furniture-hero.jpg', 'Office Design', 'オフィスづくり', 'レイアウト・家具・空間設計。席の配置から、家具・電話・ネットワーク・複合機の手配まで、働く場所をひとつの窓口で整えます。') + `
 <section><div class="wrap split" style="align-items:start"><div class="rv">${sh('Concept', '働く場所を、仕事に合わせて')}
 <p class="bz-p">オフィスは、毎日いちばん長く過ごす場所です。席の並び、話しやすさ、集中しやすさ、来客の迎え方。少し変えるだけで、仕事の進み方が変わります。</p>
 <p class="bz-p">メディアブレインは、複合機・電話・ネットワークから家具まで、オフィスで使うものをまとめて扱っています。レイアウトを考えるところから、家具と機器の手配、移設の日程調整まで、ひとつの窓口でご相談いただけます。</p>
@@ -2359,7 +2359,7 @@ ${same.length ? sec('MORE', `ほかの「${esc(a.cat)}」の記事`, `<div class
   const crop = (f) => A(`story/crop/${f}.jpg`);
   // 写真は社内報の切り抜き（MB STORY で使用済み）。飾りのコラージュなので名前は付けない
   const FVPH = ['202510-p2-2', '202604-p1-2', '202509-p3-1', '202602-p2-1', '202604-p2-1', '202512-p1-3', '202608-p3-1', '202603-p4-2', '202605-p6-1', '202510-p3-3', '202606-p1-4'];
-  const NAKAPH = ['202510-p2-3', '202606-p5-3', '202604-p2-1']; // 退職する社員の写真（202605-p1-3・202605-p4-1）は使わない（2026-11-26 黒田さん指示）
+  const NAKAPH = ['202604-p3-1', '202606-p5-1', '202604-p2-1']; // 退職する社員の写真（202605-p1-3・202605-p4-1）は使わない（2026-11-26 黒田さん指示）
   const BR = { hikaru: 'YAMANASHI', talk: 'TALK', naka: 'MEDIA BRAIN', food: 'FOOD & SHOPS' };
   const logo = (tag = 'a') => `<${tag} class="sl-logo"${tag === 'a' ? ' href="starlight/index.html" aria-label="MB STARLIGHT トップ"' : ''}><b>MB</b><span>STAR<em>LIGHT</em></span></${tag}>`;
   const slHead = (cur) => `<header class="sl-hd"><div class="sl-in">${logo()}
