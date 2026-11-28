@@ -58,12 +58,20 @@ const SNS = {
   YouTube: 'https://www.youtube.com/channel/UCflxncX5TEt5ttzU-7Cg0mg/videos',
 };
 const PRIVACY = 'privacy.html';
+// 企業定義文（トップのキャッチコピーの下と Organization の description で共用。事業名はサイト内に実在するもののみ）
+const CO_DEF = '株式会社メディアブレインは、山梨県甲府市に本社を置く、企業の経営課題を解決するOA・ICT総合商社です。AIアプリ開発、DX支援、営業支援、ホームページ制作、カスタマーハラスメント対策、人財育成、インナーブランディングなどを通じて、中小企業の成長と働く人の幸せを支援しています。「日本でいちばん大切にしたい会社」大賞 審査員特別賞を受賞しています。';
 const ORG = JSON.stringify({
   '@context': 'https://schema.org', '@type': 'Organization', name: '株式会社メディアブレイン', alternateName: 'mediaBRAIN',
   url: SITE, logo: `${SITE}assets/logo.png`, telephone: '+81-55-268-2960',
   address: { '@type': 'PostalAddress', postalCode: '400-0046', addressRegion: '山梨県', addressLocality: '甲府市', streetAddress: '下石田2-14-8', addressCountry: 'JP' },
   founder: { '@type': 'Person', name: '黒田 啓彰' }, foundingDate: '2008-05-12', sameAs: Object.values(SNS),
+  // 以下は会社概要・トップに掲載している事実のみ（2026-11 LLMO対応）
+  description: CO_DEF, faxNumber: '+81-55-268-2961',
+  award: '第15回「日本でいちばん大切にしたい会社」大賞 審査員特別賞（2025年3月）',
+  knowsAbout: ['OA機器・複合機', 'ICTソリューション', 'AIアプリ開発', 'DX支援', '営業支援', 'ホームページ制作', 'カスタマーハラスメント対策', '人財育成', 'インナーブランディング'],
 });
+// 代表者（会社概要の「代表者」「役員」欄と同じ）
+const PERSON = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: '黒田 啓彰', jobTitle: '代表取締役', worksFor: { '@type': 'Organization', name: '株式会社メディアブレイン', url: SITE }, url: `${SITE}company.html` });
 const WEBSITE = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: '株式会社メディアブレイン', alternateName: 'mediaBRAIN', url: SITE, inLanguage: 'ja' });
 const decEnt = (t) => t.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 const PARENT = [[/^recruit-/, ['採用情報', 'recruit.html']], [/^works\//, ['導入実績', 'works.html']], [/^blog\//, ['ブログ', 'blog.html']], [/^news\//, ['お知らせ', 'news.html']], [/^business-/, ['事業案内', 'business.html']], [/^solutions\//, ['課題から探す', 'solutions.html']], [/^jindo\//,['人道', 'jindo.html']]];
@@ -93,7 +101,7 @@ const head = (title, desc, css = '', cls = '', file = '', noindex = false) => `<
 <title>${title}</title><meta name="description" content="${desc}">${noindex ? '<meta name="robots" content="noindex,nofollow">' : `
 <link rel="canonical" href="${file === 'index.html' ? SITE : SITE + file}">`}
 <meta property="og:type" content="website"><meta property="og:site_name" content="株式会社メディアブレイン"><meta property="og:locale" content="ja_JP"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${file === 'index.html' ? SITE : SITE + file}">${ogImg(file)}${file === 'index.html' || file === 'company.html' ? `
-<script type="application/ld+json">${ORG}</script>` : ''}${file === 'index.html' ? `<script type="application/ld+json">${WEBSITE}</script>` : ''}${noindex ? '' : crumbLd(file, title)}
+<script type="application/ld+json">${ORG}</script>` : ''}${file === 'index.html' ? `<script type="application/ld+json">${WEBSITE}</script>` : ''}${file === 'company.html' ? `<script type="application/ld+json">${PERSON}</script>` : ''}${noindex ? '' : crumbLd(file, title)}
 <link rel="icon" href="${A('icon-mb.png')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=${css ? 'Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Anton&family=Cinzel:wght@700;900&family=Zen+Antique&family=Alfa+Slab+One&family=Poppins:wght@700;800&family=Zen+Kaku+Gothic+New:wght@700;900&family=Noto+Serif+JP:wght@900&family=Montserrat:wght@600;700&family=Shippori+Mincho+B1:wght@700;800' : 'Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Montserrat:wght@600;700&family=Shippori+Mincho+B1:wght@700;800'}&display=swap" rel="stylesheet">
@@ -1011,15 +1019,28 @@ const JOBS = [
   ['support', 'セールスサポート', '受注・発注、見積書の作成、営業アシスタントで営業チームを支える仕事です。', ['募集中'], 'office-2026/office-9-800.webp'],
 ];
 // 募集要項（新卒・正社員）。データは data/jobs.mjs
-const jobAccs = (JS = NEW_JOBS, pre = 'job-') => `<div class="jb-tabs rv">${JS.map((j, i) => `<a href="#${pre}${j.k}"><small>JOB ${String(i + 1).padStart(2, '0')}</small>${j.name}${j.sub ? `<span>${j.sub}</span>` : ''}</a>`).join('')}</div>
+// 募集要項の構造化データ（JobPosting）。値は data/jobs.mjs のまま。datePosted は募集要項の最終更新日（data/jobs.mjs のコメント 2026-11-27）
+const JOB_DATE = '2026-11-27';
+const jobLd = (JS) => {
+  const tx = (h) => decEnt(String(h).replace(/<br>/g, ' ').replace(/<small>[\s\S]*?<\/small>/g, '').replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
+  const n = (v) => +v.replace(/,/g, '');
+  return '<script type="application/ld+json">' + JSON.stringify(JS.map((j) => {
+    const m = String(j.salary).match(/([\d,]+)円?(?:〜([\d,]+))?円/);
+    return { '@context': 'https://schema.org', '@type': 'JobPosting', title: j.title, description: [j.lead, j.work].filter(Boolean).map((x) => '<p>' + tx(x) + '</p>').join(''), datePosted: JOB_DATE, employmentType: 'FULL_TIME',
+      hiringOrganization: { '@type': 'Organization', name: '株式会社メディアブレイン', sameAs: SITE, logo: SITE + 'assets/logo.png' },
+      jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', streetAddress: '下石田2-14-8', addressLocality: '甲府市', addressRegion: '山梨県', postalCode: '400-0046', addressCountry: 'JP' } },
+      ...(m ? { baseSalary: { '@type': 'MonetaryAmount', currency: 'JPY', value: { '@type': 'QuantitativeValue', ...(m[2] ? { minValue: n(m[1]), maxValue: n(m[2]) } : { value: n(m[1]) }), unitText: 'MONTH' } } } : {}) };
+  })).replace(/</g, '\\u003c') + '</script>';
+};
+const jobAccs = (JS = NEW_JOBS, pre = 'job-', ld = false) => `<div class="jb-tabs rv">${JS.map((j, i) => `<a href="#${pre}${j.k}"><small>JOB ${String(i + 1).padStart(2, '0')}</small>${j.name}${j.sub ? `<span>${j.sub}</span>` : ''}</a>`).join('')}</div>
 ${JS.map((j, i) => `<details class="jb-acc rv" id="${pre}${j.k}"${i ? '' : ' open'}><summary><small>${j.en}</small><b>${j.title}</b><span class="jb-tg">${j.tag}</span><span class="jb-sal">${j.salary}</span></summary>
 ${pre === 'job-' && j.k === 'ai' ? `<a class="ais-bn" href="recruit-ai-story.html" target="_blank" rel="noopener"><small>STORY</small><b>社長も、AIの素人だった。</b><span>未経験者大歓迎の理由を読む ↗</span></a>` : ''}
 <dl class="cr-tbl">${j.rows.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>
 <div class="gp-cta" style="margin-top:24px"><a class="btn" href="${pre === 'job-' && RECRUIT_PAGES[j.k] ? `${RECRUIT_BASE}job_offer.html?job=${RECRUIT_PAGES[j.k].replace(/^job-|.html$/g, '')}#entry` : RU('entry')}">この職種にエントリー →</a></div></details>`).join('')}
-<dl class="jb-notes rv">${JOB_NOTES.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>`;
+<dl class="jb-notes rv">${JOB_NOTES.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>${ld ? jobLd(JS) : ''}`;
 const jobReqSec = `<section id="req"><div class="wrap">${sh('Requirements', '募集要項')}
 <p class="lead rv" style="margin:-12px 0 28px">新卒採用（正社員）の募集要項です。職種を選ぶと、くわしい内容が開きます。<a href="recruit-shinsotsu.html" style="color:var(--red);font-weight:700;margin-left:.5em">新卒採用ページへ →</a></p>
-${jobAccs()}
+${jobAccs(NEW_JOBS, 'job-', true)}
 <p class="note rv" style="margin-top:14px;font-size:12.5px;color:var(--mute)">セールスサポートの募集要項は、<a href="${RU('support')}" style="color:var(--red)">採用サイト</a>でご覧いただけます。</p></div></section>`;
 // キャリア採用（中途）。2026-10-14 黒田さん依頼。文言は経営理念・心得・ブランドビジョン（vision.html）、ENTRE 1000（e1000.html）、人道（data/jindo.mjs）、書籍（book.html）の既存の言葉から引用。
 // 募集要項は採用サイト sites/recruit/job-*.html の既存項目だけ。給与・雇用形態・待遇は「応相談」（黒田さん指示）。選考の流れは採用サイトの既存の段階名だけ（回数・期間は書かない）。
@@ -1097,7 +1118,7 @@ ${crQ('最大限の努力をして、あとは天命を待つ', '人道「我の
 
 <section class="soft" id="cr-req"><div class="wrap">${sh('Requirements', 'キャリア採用の募集要項')}
 <p class="lead rv" style="margin:-12px 0 28px">キャリア採用（正社員）の募集要項です。職種を選ぶと、くわしい内容が開きます。</p>
-${jobAccs(MID_JOBS, 'cj-')}</div></section>
+${jobAccs(MID_JOBS, 'cj-', true)}</div></section>
 
 <section class="cr-posw" id="cr-pos"><div class="wrap">${sh('Executive', '管理職・スペシャリスト・幹部クラス')}
 <div class="cr-exec rv"><figure><img src="${A('ceo-team-1.jpg')}" alt="代表取締役 黒田啓彰と社員" loading="lazy" width="880" height="1100"><figcaption>代表取締役　黒田 啓彰</figcaption></figure>
@@ -1556,6 +1577,7 @@ page('index.html', '山梨のOA機器・ICT総合商社（甲府市）', '山梨
 <div class="ctrl"><div class="wrap"><div class="dots"><button aria-label="1"><i></i></button><button aria-label="2"><i></i></button><button aria-label="3"><i></i></button><button aria-label="4"><i></i></button></div>
 <div class="arrows"><button class="prev" aria-label="前へ">←</button><button class="next" aria-label="次へ">→</button></div>
 <div class="tx"><b>PICK UP</b><span id="cap"></span></div></div></div>
+<div class="wrap"><p class="co-def" style="margin:28px auto 0;max-width:960px;font-size:13px;line-height:1.9;color:var(--mute)">${CO_DEF}</p></div>
 
 <section><div class="wrap">
 ${sh('News', 'お知らせ', 'news.html')}
@@ -1616,10 +1638,10 @@ ${sh('Case Study', 'コトの実績（導入実績）', 'works.html')}
 <div class="im rv"><img src="${A('office1f.jpg')}" alt="メディアブレイン本社 1F" loading="lazy" style="aspect-ratio:3/4;max-height:620px"></div>
 <div><div class="sh rv"><h2>Entrepreneurship<small>起業家・黒田啓彰の経営</small></h2></div>
 <p class="lead rv" style="max-width:none">「人生」も「会社」も一度ぜんぶ失ったからこそ、見えたものがある。代表・黒田啓彰の著書（ダイヤモンド社）は『日経トップリーダー』や「ダイヤモンド経営者倶楽部」でも紹介されました。山梨の次世代に向けて「山梨で起業しよう！」と講演活動も行っています。</p>
-<div class="nums"><div class="num rv"><strong data-to="19">0<small>期目</small></strong><span>2008年創立</span></div>
-<div class="num rv"><strong data-to="12">0<small>事業</small></strong><span>グループ会社とあわせて</span></div>
-<div class="num rv"><strong data-to="1000">0<small>社</small></strong><span>目指す、アントレプレナーの数</span></div>
-<div class="num rv"><strong data-to="1">0<small>冊</small></strong><span>ダイヤモンド社より発売</span></div></div></div></div></section>
+<div class="nums"><div class="num rv"><strong data-to="19">19<small>期目</small></strong><span>2008年創立</span></div>
+<div class="num rv"><strong data-to="12">12<small>事業</small></strong><span>グループ会社とあわせて</span></div>
+<div class="num rv"><strong data-to="1000">1000<small>社</small></strong><span>目指す、アントレプレナーの数</span></div>
+<div class="num rv"><strong data-to="1">1<small>冊</small></strong><span>ダイヤモンド社より発売</span></div></div></div></div></section>
 
 <section class="gate"><div class="gate-c">
 <div class="gate-in"><small class="rv">CONTACT ／ お問い合わせ</small><h2 class="rv">その挑戦、<br>一緒に楽しみましょう。</h2>
@@ -2044,7 +2066,14 @@ ${[['準備期間', '約2か月', [['01', 'テーマ・方向性の設定', '社
   .map(([ph, term, steps], gi) => `<div class="nf-ph rv"${gi ? ' style="margin-top:56px"' : ''}><span>${ph}</span><b>${term}</b>${gi ? '<i class="nf-loop" aria-hidden="true">↻ くり返し</i>' : ''}</div>
 <ol class="nf">${steps.map(([n, t, d]) => `<li class="rv"><figure><img src="${A(`nl-flow/${n}.webp${n === '04' ? '?v=2' : ''}`)}" alt="" width="720" height="480" loading="lazy"><i>${n}</i></figure><div><b>${t}</b><p>${d}</p></div></li>`).join('')}</ol>`).join('')}
 </div></section>
-
+${faqSec([
+  // 回答はこのページの本文（料金・撮影の条件、完成までの流れ、紙でもWebでも）の転記のみ
+  ['紙とWeb、どちらでつくれますか？', '紙の社内報、Web社内報・デジタルブックのどちらにも対応します。紙・Web・デジタルブックなど、ご希望の形で発行します。'],
+  ['料金はどのように決まりますか？', '料金は、ページ数・発行の頻度・部数・紙かWebかなどによって変わるため、内容をお聞きしたうえでお見積りします。'],
+  ['撮影は料金に含まれますか？', '撮影は毎号1回まで無料です（拘束2時間まで）。追加の撮影は1回10,000円（税別）のオプションです。写真をご提供いただく場合、追加料金はかかりません。'],
+  ['発行までの準備期間はどれくらいですか？', '準備期間は約2か月です。テーマ・方向性の設定、記事の基本フレームづくり、年間スケジュールの確認を行い、発行が始まってからは毎月同じ流れで1号ずつつくります。'],
+  ['専任の担当者がいなくても続けられますか？', '企画・取材・撮影・原稿・デザイン・印刷・Web化まで、メディアブレインの社内のチームが一貫して手がけます。毎月、次の号の内容と取材先・撮影の予定をすり合わせます。'],
+], ' class="soft"')}
 <section class="ns-cta"><div class="wrap"><div class="en-l">CONTACT</div><h2>「誰に届けたいか」を、<br>ひとつ教えてください。</h2><p>採用、社員、ご家族、SNS、お取引先。届けたい相手が決まれば、合う形が見えてきます。MB STORYを見本にご説明します。どこから始めればよいか分からない段階からご相談いただけます（お電話 ${TEL}）。</p><div class="ns-btns"><a class="btn white" href="contact.html?kind=consult&amp;topic=newsletter">社内報づくりを相談する →</a><a class="btn line-w" href="story/index.html">MB STORYを読む</a></div>
 <div class="ns-rel">${[['branding.html', 'なぜインナーから始めるのか'], ['inner-branding.html', 'インナーブランディング'], [NEWSLETTER, 'MB STORY（デジタルブック）']].map(([h, b]) => `<a href="${h}">${b} →</a>`).join('')}</div></div></section>`, { noCta: true });
 }
@@ -2660,6 +2689,7 @@ page('search.html', 'サイト内検索', '株式会社メディアブレイン�
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(`${m.catch} ${s.lead}`)}">
 <link rel="canonical" href="${SITE}${file}">
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ホーム', SITE], ['課題から探す', SITE + 'solutions.html'], [s.title, `${SITE}solutions/${s.slug}.html`], [`物語で読む「${s.title}」`, SITE + file]].map(([n, item], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item })) }).replace(/</g, '\\u003c')}</script>
 <meta property="og:title" content="${esc(title)}"><meta property="og:type" content="article"><meta property="og:url" content="${SITE}${file}"><meta property="og:image" content="${SITE}assets/video/poster/${m.scenes[0].v}.jpg">
 <link rel="icon" href="${R2}assets/icon-mb.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
