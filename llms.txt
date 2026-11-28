@@ -118,6 +118,20 @@
 - [メール返信AI](https://www.media-b.com/ai-dev/email.html): メールの返信を、早く、ていねいに。
 - [新人オンボーディングAI](https://www.media-b.com/ai-dev/onboarding.html): 入社直後の「聞きにくい」を、なくす。
 
+## 導入実績（自動生成）
+- [導入実績（導入事例一覧）](https://www.media-b.com/works.html): 山梨の企業・店舗の導入事例11件
+- [FORTIS フォルティス 様（ホームページ＆コンサル）](https://www.media-b.com/works/fortis.html): 更新のしやすさとデザインの一新を目指して、ホームページをリニューアル。
+- [アイリス調剤薬局 竜王店 様（LED内照式自立サイン看板＆40型TV）](https://www.media-b.com/works/iris-ryuo.html): 新店舗オープンにつき看板とTVを設置。
+- [東京福幸株式会社 様（ホームページ＆コンサル）](https://www.media-b.com/works/tokyo-fukko.html): 見た目や運用の仕方を見直し、ホームページをリニューアル。
+- [デイサービス リハビリ道 様（ホームページ・チラシ（ロゴ・名刺も制作））](https://www.media-b.com/works/rehabilidou.html): 新規オープンに合わせて、認知度アップと集客を目指してホームページとチラシを作成。
+- [のりもの工房 ツカダ 様（アクリル板、アクリルスタンド、加湿機能付空気清浄機）](https://www.media-b.com/works/tsukada.html): 有効な補助金・助成金の情報提供から、感染対策商品の導入までをサポート。
+- [やまもと整骨院 様（ホームページ）](https://www.media-b.com/works/yamamoto.html): ホームページ制作を検討する中で、メディアブレインをお選びいただきました。
+- [有限会社シラネ精工 様（COCORO NAS（ネットワーク接続ストレージサービス））](https://www.media-b.com/works/shirane-nas.html): 「COCORO NAS」導入で、外部からも社内資料にアクセスできる環境を実現。
+- [有限会社シラネ精工 様（ビッグパッド（BigPad））](https://www.media-b.com/works/shirane-bigpad.html): 生産工程管理表などの「見える化」をBigPadで実現。会議資料が不要に。
+- [株式会社メディコス 様（ホームページ＆コンサルティング）](https://www.media-b.com/works/medicos.html): 施設の認知度アップと会員獲得を目指し、ホームページをリニューアル。
+- [社会福祉法人さかき会 様（CI策定支援／20周年記念誌制作／オフィシャルサイト制作）](https://www.media-b.com/works/sakakikai.html): CI施策支援（次代に向けた新しいブランド・アイデンティティの構築）
+- [農業生産法人 清里ジャム 様（リーフレット制作 及び オフィシャルサイトリニューアル）](https://www.media-b.com/works/kiyosato-jam.html): 制作支援（新規開発商品のPR・販路拡大）
+
 ## 業種から探す（自動生成）
 - [一般オフィス](https://www.media-b.com/industry/office.html): 毎日使うオフィス環境を、ひとつの窓口で
 - [建設・不動産](https://www.media-b.com/industry/build.html): 現場と事務所を、無理なくつなぐ

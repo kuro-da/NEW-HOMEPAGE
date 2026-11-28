@@ -115,7 +115,7 @@ const HS = `<form class="hs" role="search" action="search.html" method="get" aut
 // サブメニュー: ['#h', '見出し'] で区切ると、見出しつきの段組み（メガメニュー）になる
 const subHtml = (sub) => { if (!sub.some(([h]) => h === '#h')) return `<div class="sub">${sub.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>`; const cols = []; sub.forEach(([sh, st]) => { if (sh === '#h') cols.push([st, []]); else cols[cols.length - 1][1].push([sh, st]); }); return `<div class="sub mega">${cols.map(([h, xs]) => `<div class="sub-col"><b class="sub-h">${h}</b>${xs.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>`).join('')}</div>`; };
 const header = (cur) => `<header><div class="wrap bar">
-<a href="index.html" class="logo" aria-label="株式会社メディアブレイン"><img src="${A('logo.png')}" alt="mediaBRAIN Grit For The Customer"></a>
+<a href="index.html" class="logo" aria-label="株式会社メディアブレイン"><img src="${A('logo.png')}" alt=""></a>
 <nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'works.html' && cur.startsWith('works/')) || (h === 'service.html' && /^(office-design|products[\/.]|solutions|inner-branding|branding|consulting|ai-dev|ai-teleapo|industry|selfcheck)/.test(cur)) || (h === 'jindo.html' && cur.startsWith('jindo/')) || (h === 'recruit.html' && cur.startsWith('recruit-')) ? ' class="on"' : ''}>${t}</a>${sub.length ? subHtml(sub) : ''}</li>`).join('')}</ul>${HS}</nav>
 <div class="hr"><a class="tel h" href="tel:${TEL}">${TEL}</a><a class="btn s" href="contact.html">お問い合わせ</a><button class="menu" id="menu" aria-label="メニュー" aria-controls="nav" aria-expanded="false">MENU</button></div></div></header><main>`;
 
@@ -127,7 +127,7 @@ const cta = `<section class="cta-band"><div class="wrap">
 <p class="cta-alt rv"><a href="service.html#find-issue">課題から探す</a><a href="selfcheck.html">かんたんセルフチェック</a><a href="contact.html?kind=docs">資料請求</a><a href="recruit.html">採用情報</a></p></div></section>`;
 
 const footer = `</main><footer><div class="wrap">
-<div class="cols"><div><a href="index.html" class="logo"><img src="${A('logo.png')}" alt="mediaBRAIN"></a>
+<div class="cols"><div><a href="index.html" class="logo" aria-label="株式会社メディアブレイン ホーム"><img src="${A('logo.png')}" alt=""></a>
 <p>株式会社メディアブレイン<br>〒400-0046 山梨県甲府市下石田2-14-8<br>TEL ${TEL}</p>
 <div class="sns">${[['Facebook', 'f'], ['X', 'X'], ['Instagram', 'ig'], ['YouTube', 'yt']].map(([n, s]) => `<a href="${SNS[n]}" target="_blank" rel="noopener" aria-label="${n}">${s}</a>`).join('')}</div></div>
 <div><h4>ABOUT</h4><ul><li><a href="e1000.html">アントレプレナーシップ1000</a></li><li><a href="vision.html">ビジョン</a></li><li><a href="jindo.html">人道（代表のブログ）</a></li><li><a href="company.html">会社概要</a></li><li><a href="group.html">MBグループ</a></li><li><a href="recruit.html">採用情報</a></li><li><a href="partner.html">ご販売店様へ（お取引のご案内）</a></li></ul></div>
@@ -137,8 +137,8 @@ const footer = `</main><footer><div class="wrap">
 <nav class="dock" aria-label="お問い合わせ・採用"><a href="tel:${TEL}"><small>TEL</small>電話</a><a href="recruit.html"><small>RECRUIT</small>採用情報</a><a class="on" href="contact.html"><small>CONTACT</small>お問い合わせ</a></nav>
 <script src="app.js"></script><script src="assets/search.js" defer></script></body></html>`;
 
-const bigHero = (en, h, lead, img, q) => `<section class="svh svh-s"><div class="svh-bg"><img fetchpriority="high" src="assets/${img.includes('/') ? img : 'stock/' + img}" alt="" aria-hidden="true"></div><div class="wrap svh-in"><p class="svh-en">${en}</p><h1 class="svh-h">${h}</h1>${lead ? `<p class="svh-l">${lead}</p>` : ''}${q ? `<div class="svh-q">${q.map(([hh, sm, t, n]) => `<a href="${hh}"><small>${sm}</small>${t}<i>${n}</i></a>`).join('')}</div>` : ''}</div></section>`;
-const heroImg = (img, en, ja, lead) => bigHero(en.toUpperCase(), ja, lead, img);
+const bigHero = (en, h, lead, img, q, alt) => `<section class="svh svh-s"><div class="svh-bg"><img fetchpriority="high" src="assets/${img.includes('/') ? img : 'stock/' + img}" ${alt ? `alt="${esc(alt)}"` : 'alt="" aria-hidden="true"'}></div><div class="wrap svh-in"><p class="svh-en">${en}</p><h1 class="svh-h">${h}</h1>${lead ? `<p class="svh-l">${lead}</p>` : ''}${q ? `<div class="svh-q">${q.map(([hh, sm, t, n]) => `<a href="${hh}"><small>${sm}</small>${t}<i>${n}</i></a>`).join('')}</div>` : ''}</div></section>`;
+const heroImg = (img, en, ja, lead, alt) => bigHero(en.toUpperCase(), ja, lead, img, undefined, alt);
 const INDS = [['office', '一般オフィス', 'OFFICE', 'jp-meeting.jpg'], ['build', '建設・不動産', 'CONSTRUCTION', 'jp-construction.jpg'], ['maker', '製造・物流', 'FACTORY', 'jp-field.jpg'], ['retail', '小売・飲食', 'RETAIL', 'jp-shop.jpg'], ['care', '医療・介護・福祉', 'CARE', 'jp-care.jpg'], ['edu', '学校・教育', 'EDUCATION', 'jp-school.jpg'], ['public', '自治体・公共', 'PUBLIC', 'jp-counter.jpg'], ['tourism', '宿泊・観光', 'TOURISM', 'svc-tourism.jpg'], ['agri', '農業・食品', 'AGRI & FOOD', 'jp-grape.jpg']];
 // AIサービスの追加分（data/aidev-more1.mjs・aidev-more2.mjs）とグループ
 const AI_MORE = [];
@@ -269,7 +269,9 @@ const TAG_PD = { '複合機': 'copy', 'Gプリ': 'gift-printer', 'トナー・�
 //   biz: 関連する事業（'bp' / 'am' / 'it' / 'food'）。事業の詳細ページの「関連する導入実績」に出る。 topic: お問い合わせの関心分野（contact.html?topic=）
 const WK = (f) => { const r = f.replace(/\.[a-z0-9]+$/i, '-1200.jpg'); return `assets/works/${existsSync(join(OUT, 'assets/works', r)) ? r : f}`; };
 // cases は data/works.mjs にある
-const wcard = (c) => `<a href="works/${c.slug}.html" class="card rv"><div class="im"><img src="${WK(c.imgs[0])}" alt="${esc(c.name)}" loading="lazy"></div><h3>${esc(c.name)}</h3><p>${esc(c.summary)}</p><div class="chips">${c.chips.map((x) => `<span>${x}</span>`).join('')}</div></a>`;
+const walt = (c, i) => (c.alts && c.alts[i]) || c.name;
+// full: 一覧（works.html）用。課題・施策・変化の要約（digest）と実施時期（period。事実がある事例のみ）を出す
+const wcard = (c, full) => `<a href="works/${c.slug}.html" class="card rv"><div class="im"><img src="${WK(c.imgs[0])}" alt="${esc(walt(c, 0))}" loading="lazy"></div><h3>${esc(c.name)}</h3><p>${esc(full === true && c.digest ? c.digest : c.summary)}</p>${full === true && c.period ? `<p class="wk-when">実施時期: ${esc(c.period)}</p>` : ''}<div class="chips">${c.chips.map((x) => `<span>${x}</span>`).join('')}</div><span class="wk-more">事例を読む →</span></a>`;
 
 const card = (h, p, chips, img, href = '#') => `<a href="${href}" class="card rv"><div class="im"><img src="${A(img)}" alt="${h}" loading="lazy"></div><h3>${h}</h3><p>${p}</p><div class="chips">${chips.map((c) => `<span>${c}</span>`).join('')}</div></a>`;
 
@@ -723,28 +725,29 @@ ${sh('Means', 'コトを支える、モノ・サービス一覧')}
 <p class="lead rv" style="margin:-16px 0 32px">お客様のコトを実現するための「手段」として、取り扱う商品・サービスの一覧です。</p>
 <div class="grid4">${services.map(([h, p, c, img, href]) => card(h, p, [c], img, href)).join('')}</div></div></section>`);
 
-page('works.html', '導入実績｜山梨の企業・店舗の事例', 'OA機器、ICT、ホームページ、サイネージなどの導入事例。導入いただいた山梨の企業・店舗の取り組みを紹介します。', heroImg('works/shirane-nas-1-hero.jpg', 'Case Study', '導入実績（コトの実績）', 'お客さまとともに、パートナーシップの精神をもって取り組んだ事例をご紹介します。') + `
-<section><div class="wrap"><div class="svq wk-f rv" id="wkf"><div class="svq-r"><span>業種</span><div>${[['', 'すべて'], ...INDS.filter(([id]) => cases.some((c) => (WORK_IND[c.slug] || []).includes(id))).map(([id, ja]) => [id, ja])].map(([id, ja], i) => `<button type="button" data-v="${id}"${i ? '' : ' aria-pressed="true"'}>${esc(ja)}</button>`).join('')}</div></div><p class="svq-n" aria-live="polite"><b>${cases.length}</b>件の導入実績</p></div>
-<div class="grid3">${cases.map((c) => `<div class="wk-i" data-ind="${(WORK_IND[c.slug] || []).join(' ')}">${wcard(c)}</div>`).join('')}</div>
+page('works.html', '導入実績｜山梨の企業・店舗の事例', 'OA機器、ICT、ホームページ、サイネージなどの導入事例。導入いただいた山梨の企業・店舗の取り組みを紹介します。', heroImg('works/shirane-nas-1-hero.jpg', 'Case Study', '導入実績（コトの実績）', 'お客さまとともに、パートナーシップの精神をもって取り組んだ事例をご紹介します。', 'スマートフォンを操作する有限会社シラネ精工様のスタッフ（COCORO NASの導入事例より）') + `
+<section><div class="wrap">${sh('Case List', '導入事例一覧')}<div class="svq wk-f rv" id="wkf"><div class="svq-r"><span>業種</span><div>${[['', 'すべて'], ...INDS.filter(([id]) => cases.some((c) => (WORK_IND[c.slug] || []).includes(id))).map(([id, ja]) => [id, ja])].map(([id, ja], i) => `<button type="button" data-v="${id}"${i ? '' : ' aria-pressed="true"'}>${esc(ja)}</button>`).join('')}</div></div><p class="svq-n" aria-live="polite"><b>${cases.length}</b>件の導入実績</p></div>
+<div class="grid3">${cases.map((c) => `<div class="wk-i" data-ind="${(WORK_IND[c.slug] || []).join(' ')}">${wcard(c, true)}</div>`).join('')}</div>
 <div class="cat-sol rv"><b>業種ごとのお困りごと</b>${INDS.map(([id, ja]) => `<a href="${indHref(id)}">${esc(ja)}</a>`).join('')}</div>
-<p class="note rv" style="margin-top:40px">掲載している内容は、取材当時のものです。</p></div></section>`);
+<p class="note rv" style="margin-top:40px">掲載している内容は、取材当時のものです。</p></div></section>
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: '導入実績（導入事例一覧）', numberOfItems: cases.length, itemListElement: cases.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: `${SITE}works/${c.slug}.html` })) })}</script>`);
 
 // ---------- works/<slug>.html（導入実績の詳細） ----------
 const BIZ_NAME = { bp: ['business-bp.html', 'ビジネスパートナー（OA卸）'], am: ['business-am.html', 'オフィスコンサルティング（法人直販）'], it: ['business-it.html', 'デジタルソリューション（ICT）'], food: ['business-food.html', '飲食事業部'] };
 const TOPIC_PAGE = { web: ['web.html', '売れるHP（ホームページ制作）'], place: ['service.html#k-place', '場づくり（サイネージ・ビッグパッド・空気清浄機）'], ict: ['service.html#k-ict', 'ICT・セキュリティ'], office: ['service.html#k-office', 'OA・複合機'] };
 cases.forEach((c, i) => {
   const [l1, l2, l3] = c.labels || ['お客様について', '課題と導入の経緯', '導入後の効果'];
-  const fig = (f) => (f ? `<figure><img src="${WK(f)}" alt="${esc(c.name)}" loading="lazy"></figure>` : '');
+  const fig = (f) => (f ? `<figure><img src="${WK(f)}" alt="${esc(walt(c, c.imgs.indexOf(f)))}" loading="lazy"></figure>` : '');
   const others = cases.filter((x) => x !== c && x.biz.some((b) => c.biz.includes(b))).slice(0, 3);
   const nb = [cases[i - 1], cases[i + 1]];
-  const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: `${c.name}｜導入実績`, image: [SITE + WK(c.imgs[0])], mainEntityOfPage: `${SITE}works/${c.slug}.html`, author: { '@type': 'Organization', name: '株式会社メディアブレイン', url: SITE }, publisher: { '@type': 'Organization', name: '株式会社メディアブレイン', logo: { '@type': 'ImageObject', url: `${SITE}assets/logo.png` } } });
+  const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: `${c.name}｜導入実績`, image: [SITE + WK(c.imgs[0])], mainEntityOfPage: `${SITE}works/${c.slug}.html`, about: [{ '@type': 'Thing', name: c.ind }, { '@type': 'Service', name: c.service }], author: { '@type': 'Organization', name: '株式会社メディアブレイン', url: SITE }, publisher: { '@type': 'Organization', name: '株式会社メディアブレイン', logo: { '@type': 'ImageObject', url: `${SITE}assets/logo.png` } } });
   const cta = CTA[c.topic] || ['このコトを相談する', 'consult'];
   page(`works/${c.slug}.html`, `${c.name}（${c.service.split(/[（／＆]/)[0]}）｜導入実績`, esc(`${c.name}（${c.area}）の導入実績。目的: ${c.purpose}。導入: ${c.service}。`), `<div class="phero" data-en="Case Study"><div class="wrap">
 <div class="crumb"><a href="index.html">HOME</a> / <a href="works.html">導入実績</a> / ${esc(c.name)}</div><div class="en-l">CASE STUDY${c.kind ? ` ／ ${c.kind}` : ''}</div><h1 style="font-size:clamp(26px,3.6vw,44px)">${esc(c.name)}</h1>
 <p class="lead" style="margin-top:16px">${esc(c.catch)}</p><div class="chips" style="margin-top:16px;position:relative">${c.chips.map((x) => `<span>${x}</span>`).join('')}</div></div></div>
-<div class="bz-wide rv"><img src="${WK(c.imgs[0])}" alt="${esc(c.name)}"></div>
+<div class="bz-wide rv"><img src="${WK(c.imgs[0])}" alt="${esc(walt(c, 0))}"></div>
 <section><div class="wrap">
-<dl class="co rv wk-dl"><dt>お客様</dt><dd>${esc(c.name)}</dd><dt>所在地</dt><dd>${c.area}</dd><dt>業種</dt><dd>${esc(c.ind)}</dd><dt>目的・課題</dt><dd>${esc(c.purpose)}</dd><dt>導入したもの</dt><dd>${esc(c.service)}</dd>${c.site ? `<dt>Webサイト</dt><dd><a href="${c.site[0]}" target="_blank" rel="noopener" style="color:var(--red);text-decoration:underline">${c.site[1]} ↗</a></dd>` : ''}</dl>
+<dl class="co rv wk-dl"><dt>お客様</dt><dd>${esc(c.name)}</dd><dt>所在地</dt><dd>${c.area}</dd><dt>業種</dt><dd>${esc(c.ind)}</dd><dt>目的・課題</dt><dd>${esc(c.purpose)}</dd><dt>導入したもの</dt><dd>${esc(c.service)}</dd>${c.period ? `<dt>実施時期</dt><dd>${esc(c.period)}</dd>` : ''}${c.site ? `<dt>Webサイト</dt><dd><a href="${c.site[0]}" target="_blank" rel="noopener" style="color:var(--red);text-decoration:underline">${c.site[1]} ↗</a></dd>` : ''}</dl>
 <article class="post" style="margin-top:64px">
 <p class="wk-l">${l1}</p><h2>${esc(c.about[0])}</h2><p>${esc(c.about[1])}</p>${fig(c.imgs[1])}
 <p class="wk-l">${l2}</p><h2>${esc(c.issue[0])}</h2><p>${esc(c.issue[1])}</p>${c.imgs[2] ? `<div class="wk-figs">${fig(c.imgs[2])}${fig(c.imgs[3])}</div>` : ''}
@@ -2852,7 +2855,7 @@ ${faqSec(d.faq)}
   const base = readFileSync(join(OUT, 'llms.txt'), 'utf8').split(MK)[0].trimEnd();
   const auto = [MK, `- [サービス（課題・商品・業種から探す）](${SITE}service.html) / [かんたんセルフチェック](${SITE}selfcheck.html)`,
     ...SCATS.map(([id, ja]) => `- ${ja}: ` + solutions.filter((s) => s.cat === id).map((s) => `[${s.title}](${SITE}solutions/${s.slug}.html)`).join(' / ')),
-    '', '## AIアプリ開発（自動生成）', `- [AIアプリ開発](${SITE}ai-dev.html): 生成AI・業務支援AIの導入と開発`, `- [AIサービス早見表](${SITE}ai-dev/map.html) / [AI活用のよくあるご質問](${SITE}ai-dev/faq.html) / [AI用語集](${SITE}ai-dev/glossary.html)`, ...(existsSync(join(OUT, 'data/aidev-detail.mjs')) ? [...(await import('./data/aidev-detail.mjs')).aidevDetail, ...AI_MORE].map((d) => `- [${d.h}](${SITE}ai-dev/${d.slug}.html): ${d.catch}`) : []), '', '## 業種から探す（自動生成）', ...industries.map((d) => `- [${d.ja}](${SITE}industry/${d.id}.html): ${d.catch}`),
+    '', '## AIアプリ開発（自動生成）', `- [AIアプリ開発](${SITE}ai-dev.html): 生成AI・業務支援AIの導入と開発`, `- [AIサービス早見表](${SITE}ai-dev/map.html) / [AI活用のよくあるご質問](${SITE}ai-dev/faq.html) / [AI用語集](${SITE}ai-dev/glossary.html)`, ...(existsSync(join(OUT, 'data/aidev-detail.mjs')) ? [...(await import('./data/aidev-detail.mjs')).aidevDetail, ...AI_MORE].map((d) => `- [${d.h}](${SITE}ai-dev/${d.slug}.html): ${d.catch}`) : []), '', '## 導入実績（自動生成）', `- [導入実績（導入事例一覧）](${SITE}works.html): 山梨の企業・店舗の導入事例${cases.length}件`, ...cases.map((c) => `- [${c.name}（${c.service}）](${SITE}works/${c.slug}.html): ${c.kind ? `${c.kind}（${c.purpose}）` : c.summary}`), '', '## 業種から探す（自動生成）', ...industries.map((d) => `- [${d.ja}](${SITE}industry/${d.id}.html): ${d.catch}`),
     '', '## 取り扱い商品・サービス（自動生成）', ...PCATS.map((c) => `- [${c.ja}](${SITE}products.html#pc-${c.id}): ${c.lead}`)].join('\n');
   writeFileSync(join(OUT, 'llms.txt'), `${base}\n\n${auto}\n`);
 }
