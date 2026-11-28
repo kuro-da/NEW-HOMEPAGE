@@ -1712,7 +1712,8 @@ const webFaq = [
 page('web.html', '売れるHP｜山梨のホームページ制作・DTP・IT相談', '問い合わせと応募が来るホームページを、山梨のメディアブレインが制作・運用。名刺・封筒・チラシなどのDTP、パソコンや業務効率化のIT相談まで。HP無料診断を受付中。', `<div class="phero" data-en="Web"><div class="wrap">
 <div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / 売れるHP</div><div class="en-l">WEBSITE THAT WORKS ／ 売れるHP</div><h1>問い合わせと応募が来る、<br>ホームページを。</h1>
 <p class="lead" style="margin-top:16px">見た目を整えるだけで終わらせません。「月に何件の問い合わせ・応募がほしいか」から逆算して設計し、公開後の運用まで一緒に進めます。山梨の企業・店舗・医療福祉施設などのホームページを手がけてきました。</p></div></div>` + `
-<section style="padding-block:40px 0"><div class="wrap"><div class="gp-cta rv" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center"><a class="btn" href="${WEB_CTA}">HP無料診断を申し込む →</a><a class="btn line" href="#works">制作実績を見る</a><span class="note" style="margin:0">集客・採用・スマホ対応の3つの観点で、今のHPを無料で診断します。</span></div></div></section>
+<section style="padding-block:40px 0"><div class="wrap"><div class="gp-cta rv" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center"><a class="btn" href="${WEB_CTA}">HP無料診断を申し込む →</a><a class="btn line" href="#works">制作実績を見る</a><span class="note" style="margin:0">集客・採用・スマホ対応の3つの観点で、今のHPを無料で診断します。</span></div>
+<p class="rv" style="margin-top:16px;font-size:14px"><a href="ai-search.html" style="color:var(--red);font-weight:700">ChatGPTやGeminiに、御社はどう紹介されている？ AI検索 無料診断 →</a></p></div></section>
 
 <section class="kz" id="pain"><div class="wrap kz-g">
 <div class="kz-n rv"><b>01</b><span>PROBLEM</span></div>
@@ -2949,7 +2950,34 @@ ${STK('jp-young.jpg') ? `<figure class="ad-fig rv" style="margin-top:36px"><img 
 }
 
 // ---------- growth360.html（GROWTH 360 シリーズ。2026-10-17 黒田さん指示。名称はすべて大文字） ----------
-page('growth360.html', 'GROWTH 360｜会社の成長を、360度から支えるシリーズ', 'GROWTH PLUS+、GROWTH LAB、GROWTH PRINTER、GROWTH CYBER PROTECT、GROWTH MEDIA。営業・お店・印刷・セキュリティ・社内報まで、会社の成長を360度から支えるメディアブレインのシリーズです。', bigHero('GROWTH 360', 'GROWTH <span class="g360-n">360</span>', '営業、お店、印刷、セキュリティ、社内報。会社の成長を、360度から支えるメディアブレインのシリーズです。', STK('jp-handshake.jpg', 'svc-hero2.jpg')) + `
+// 2026-11-28 黒田さん指示: AI検索向けのHP診断を商品化。「LLMO」という言葉は使わない。診断は無料・診断書を提出、改善から有料。実績の数字はまだ出さない
+page('ai-search.html', 'AI検索 無料診断｜ChatGPTやGeminiに、会社を正しく紹介してもらうために', 'ChatGPT・Gemini・Perplexityなどの生成AIが、あなたの会社をどう読み取り、どう紹介するかを無料で診断し、診断書をお渡しします。改善の実施はご相談のうえお見積り。山梨のメディアブレイン。', `<div class="phero" data-en="AI Search"><div class="wrap">
+<div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / <a href="web.html">売れるHP</a> / AI検索 無料診断</div><div class="en-l">AI SEARCH CHECK ／ AI検索 無料診断</div><h1>AIに聞かれたとき、<br>御社の名前は出てきますか。</h1>
+<p class="lead" style="margin-top:16px">「山梨で〇〇を相談できる会社は？」。いま、こうした質問を検索ではなくChatGPTやGeminiなどの生成AIに聞く人が増えています。AIが御社のホームページをどう読み取り、どう紹介するのか。無料で診断し、診断書としてお渡しします。</p></div></div>` + `
+<section style="padding-block:40px 0"><div class="wrap"><div class="gp-cta rv" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center"><a class="btn" href="${WEB_CTA}">無料診断を申し込む →</a><span class="note" style="margin:0">診断と診断書の提出は無料です。改善を実施する場合のみ、ご相談のうえお見積りします。</span></div></div></section>
+
+<section class="soft" id="check"><div class="wrap">${sh('Check points', '診断で見ること')}
+<div class="grid3">${[
+  ['AIが文章を読み取れるか', '大事な情報が画像や動きのある表示だけになっていないか。AIが読み込んだときに、数字や会社名が正しく伝わるかを確かめます。'],
+  ['会社と事業がはっきり伝わるか', '「どこの、何をしている会社か」を、AIが一文で紹介できるか。キャッチコピーとは別に、事業の説明が書かれているかを見ます。'],
+  ['お客様の質問に答えられるか', 'お客様がAIに聞きそうな質問に、ホームページの中で答えられているか。よくある質問や、課題ごとのページの有無を見ます。'],
+  ['信頼できる根拠があるか', '受賞、導入事例、代表のプロフィール、お客様の声など、AIが「おすすめできる理由」として使える情報があるかを見ます。'],
+  ['地域で見つけてもらえるか', '所在地・対応エリア・営業時間などが、AIに読み取れる形で書かれているかを見ます。'],
+  ['AI向けの設定ができているか', '構造化データ、AIの読み込みを許可する設定、サイトマップ、AI向けの案内ファイル（llms.txt）などの技術的な設定を確認します。'],
+].map(([h, p]) => `<div class="card rv"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></div></section>
+
+<section class="band"><div class="wrap">${sh('Process', '進め方')}
+<div class="quad" style="grid-template-columns:repeat(4,1fr)">
+<div class="rv"><b>01</b><h4>お申し込み</h4><p>お問い合わせフォームから、診断してほしいホームページのURLをお知らせください。</p></div>
+<div class="rv"><b>02</b><h4>無料で診断</h4><p>上の6つの観点で、AIが御社のホームページをどう読み取るかを確かめます。</p></div>
+<div class="rv"><b>03</b><h4>診断書をお渡し</h4><p>良いところと、直したほうがよいところを診断書にまとめてお渡しします。ここまでは無料です。</p></div>
+<div class="rv"><b>04</b><h4>改善（有料）</h4><p>改善を進める場合は、内容に合わせてお見積りします。文章・ページの追加から技術的な設定まで、まとめてお任せいただけます。</p></div></div></div></section>
+
+<section><div class="wrap">${sh('Our site', 'まず、自社のホームページで実践しています')}
+<p class="lead rv" style="max-width:820px">メディアブレインのホームページも、この6つの観点で見直しました。会社の説明文、数字の表示、構造化データ、AI向けの案内ファイルなどを整えています。自社で試して分かったことを、そのまま診断と改善に生かします。</p>
+<div class="gp-cta rv" style="margin-top:32px"><a class="btn" href="${WEB_CTA}">無料診断を申し込む →</a><a class="btn line" href="web.html">ホームページ制作（売れるHP）を見る</a></div></div></section>`);
+
+page('growth360.html','GROWTH 360｜会社の成長を、360度から支えるシリーズ', 'GROWTH PLUS+、GROWTH LAB、GROWTH PRINTER、GROWTH CYBER PROTECT、GROWTH MEDIA。営業・お店・印刷・セキュリティ・社内報まで、会社の成長を360度から支えるメディアブレインのシリーズです。', bigHero('GROWTH 360', 'GROWTH <span class="g360-n">360</span>', '営業、お店、印刷、セキュリティ、社内報。会社の成長を、360度から支えるメディアブレインのシリーズです。', STK('jp-handshake.jpg', 'svc-hero2.jpg')) + `
 <section><div class="wrap"><div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / GROWTH 360</div>
 <div class="g360-list">${G360.map((g, i) => `<a class="g360-c rv${g.soon ? ' is-soon' : ''}" href="${g.href}"><span class="g360-im">${STK(g.img) ? `<img src="assets/stock/${STK(g.img)}" alt="" loading="lazy">` : ''}<em>${String(i + 1).padStart(2, '0')}</em>${g.soon ? '<i class="g360-soon">COMING SOON</i>' : ''}</span><span class="g360-tx"><small>${g.en}</small><b>${esc(g.n)}${g.sub ? `<span>（${esc(g.sub)}）</span>` : ''}</b><strong>${esc(g.h)}</strong><span class="g360-p">${esc(g.p)}</span><u>${g.soon ? 'いまのセキュリティ対策を見る →' : '詳しく見る →'}</u></span></a>`).join('')}</div>
 <div class="post-cta rv" style="max-width:none;margin-top:48px"><p>どのサービスから始めればいいか分からない場合も、お気軽にご相談ください。会社の状況をうかがって、合う組み合わせをご提案します。</p><a class="btn" href="contact.html?kind=consult&amp;ref=${encodeURIComponent('GROWTH 360 の相談')}">GROWTH 360 を相談する →</a></div></div></section>`);
