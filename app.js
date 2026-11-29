@@ -422,3 +422,30 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
       const f=document.createDocumentFragment();ps.forEach(p=>{const s=document.createElement('span');s.className='nw';s.textContent=p;f.appendChild(s)});tn.replaceWith(f)});
   });
 })();
+
+// AIコンシェルジュ ヒカリ: 入口を押すと、ページの上にチャットのポップアップを開く（別タブにしない）。
+// 社内LAN試験中は、ページと同じホスト名でヒカリを開く（クッキーが同じサイト扱いになり、会話が続く）。開けない時は別タブで開く
+(()=>{
+  const links=[...document.querySelectorAll('a[data-hikari]')];if(!links.length)return;
+  const LOCAL=/^(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)$/;
+  const srcOf=a=>{try{const u=new URL(a.href);if(LOCAL.test(u.hostname)&&LOCAL.test(location.hostname))u.hostname=location.hostname;u.searchParams.set('embed','1');return u.href}catch(e){return a.href}};
+  let pop,frame,last;
+  const build=()=>{pop=document.createElement('div');pop.className='hk-pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','AIコンシェルジュ ヒカリ');
+    pop.innerHTML='<div class="hk-pop-h"><b>AIコンシェルジュ ヒカリ</b><a class="hk-pop-o" target="_blank" rel="noopener">別画面で開く</a><button type="button" class="hk-pop-x" aria-label="閉じる">×</button></div><iframe title="AIコンシェルジュ ヒカリ" loading="lazy"></iframe>';
+    document.body.appendChild(pop);frame=pop.querySelector('iframe');
+    pop.querySelector('.hk-pop-x').addEventListener('click',close);
+    addEventListener('keydown',e=>{if(e.key==='Escape'&&pop.classList.contains('on'))close()});
+    addEventListener('message',e=>{if(e.data==='hikari:close')close()})};
+  const open=a=>{if(!pop)build();const s=srcOf(a);if(frame.dataset.src!==s){frame.src=s;frame.dataset.src=s}pop.querySelector('.hk-pop-o').href=a.href;
+    pop.classList.add('on');document.documentElement.classList.add('hk-open');last=a;hideTip();try{sessionStorage.setItem('hkTip','1')}catch(e){}};
+  function close(){pop.classList.remove('on');document.documentElement.classList.remove('hk-open');if(last)last.focus()}
+  links.forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();open(a)}));
+  // 右下ボタンの吹き出し（1回の訪問で1度だけ、少し読んでから出す）
+  const fab=document.querySelector('.hk-fab');let tip;
+  function hideTip(){if(tip){tip.remove();tip=null}}
+  if(fab){let seen=false;try{seen=!!sessionStorage.getItem('hkTip')}catch(e){}
+    if(!seen)setTimeout(()=>{if(pop&&pop.classList.contains('on'))return;tip=document.createElement('button');tip.type='button';tip.className='hk-tip'+(fab.classList.contains('hk-up')?' hk-up':'');
+      tip.innerHTML='ご相談内容に合わせて、AIのヒカリがご案内します<span aria-hidden="true">×</span>';
+      tip.addEventListener('click',e=>{if(e.target.tagName==='SPAN'){hideTip();try{sessionStorage.setItem('hkTip','1')}catch(_){}}else open(fab)});
+      document.body.appendChild(tip)},8000)}
+})();

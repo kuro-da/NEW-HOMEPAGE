@@ -200,7 +200,7 @@ const page = (file, title, desc, body, { noCta = false, splashOn = false, css = 
     html = html.replace('<a href="recruit.html"><small>RECRUIT</small>採用情報</a><a class="on" href="contact.html"><small>CONTACT</small>お問い合わせ</a>', `<a href="contact.html?kind=docs"><small>DOCS</small>資料請求</a><a class="on" href="contact.html?kind=${tr ? 'trial' : 'consult'}"><small>${tr ? 'FREE' : 'CONTACT'}</small>${tr ? '無料診断' : '相談する'}</a>`).replace('aria-label="お問い合わせ・採用"', 'aria-label="お問い合わせ"');
   }
   // AIコンシェルジュ ヒカリの浮きボタン（右下。課題ページの「この課題を相談する」ボタンがあるときは、その上に）
-  if (HIKARI_URL && !['vision.html', 'contact.html', 'thanks.html'].includes(file)) html = html.replace('<nav class="dock"', hkLink(file, 'hk-fab' + (body.includes('class="fcta"') ? ' hk-up' : ''), '<small>AIに相談</small><b>ヒカリ</b>', 'AIコンシェルジュ ヒカリに相談する（新しいタブで開きます）') + '<nav class="dock"');
+  if (HIKARI_URL && !['vision.html', 'contact.html', 'thanks.html'].includes(file)) html = html.replace('<nav class="dock"', hkLink(file, 'hk-fab' + (body.includes('class="fcta"') ? ' hk-up' : ''), '<small>AIに相談</small><b>ヒカリ</b>', 'AIコンシェルジュ ヒカリに相談する') + '<nav class="dock"');
   // pages in a subfolder (e.g. blog/<slug>.html): prefix relative links with ../
   const up = '../'.repeat(file.split('/').length - 1);
   if (up) {
