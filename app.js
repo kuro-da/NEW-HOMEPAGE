@@ -428,9 +428,11 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
 (()=>{
   const links=[...document.querySelectorAll('a[data-hikari]')];if(!links.length)return;
   const FACE='assets/hikari-face.jpg';
-  const KINDS=[['quote','お見積りを依頼したい'],['docs','資料がほしい'],['trial','無料診断・試算を受けたい'],['other','ちょっと質問したい']];
-  const TOPICS=[['office','複合機・OA機器'],['ict','パソコン・ネットワーク・セキュリティ'],['web','ホームページ'],['ai','AI活用・AIアプリ開発'],['sales','営業の仕組み（営業AI・テレアポ）'],['energy','電気代・節電'],['place','サイネージ・家具・オフィス'],['people','人財育成・カスハラ対策・社内報'],['other','その他・まだ決まっていない']];
-  const ASK={quote:'どんな内容のお見積りですか？ 台数や時期など、分かる範囲で教えてください。',docs:'気になっていることがあれば教えてください（なくても大丈夫です）。',trial:'今のお困りごとを、ひとことで教えてください。',other:'ご質問をどうぞ。担当者からお返事します。'};
+  const KINDS=[['quote','お見積りを依頼したい'],['docs','資料がほしい'],['trial','無料診断・試算を受けたい'],['other','ちょっと質問したい'],['recruit','採用に応募したい'],['etc','その他（自由に入力）']];
+  const TOPICS=[['office','複合機・OA機器'],['ict','パソコン・ネットワーク・セキュリティ'],['web','ホームページ'],['ai','AI活用・AIアプリ開発'],['sales','営業の仕組み（営業AI・テレアポ）'],['energy','電気代・節電'],['place','サイネージ・家具・オフィス'],['people','人財育成・カスハラ対策・社内報'],['other','その他（自由に入力）']];
+  const ROLES=[['new','新卒'],['mid','中途'],['intern','インターン'],['talk','まずは話を聞いてみたい']];
+  const ASK={quote:'どんな内容のお見積りですか？ 台数や時期など、分かる範囲で教えてください。',docs:'気になっていることがあれば教えてください（なくても大丈夫です）。',trial:'今のお困りごとを、ひとことで教えてください。',other:'ご質問をどうぞ。担当者からお返事します。',etc:'ご用件を自由に入力してください。担当者からお返事します。',recruit:'希望の職種や、ひとことあればどうぞ（なくても大丈夫です）。'};
+  const OPT={docs:1,recruit:1}; // 内容の入力が任意の用件
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const dl=(e,p)=>{try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:e},p||{}))}catch(_){}};
   let pop,log,foot,st={},last,t0=Date.now();
@@ -438,19 +440,27 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   const choices=(list,fn)=>{foot.innerHTML='<div class="hk-ch">'+list.map(([k,l])=>'<button type="button" data-k="'+k+'">'+esc(l)+'</button>').join('')+'</div>';
     foot.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{say(esc(b.textContent),true);fn(b.dataset.k,b.textContent)}))};
   const step1=()=>{say('こんにちは。メディアブレインのヒカリです。ご用件をお選びください。');choices(KINDS,k=>{st.kind=k;dl('hikari_step',{step:'kind',kind:k});step2()})};
-  const step2=()=>{say('どの分野についてですか？');choices(TOPICS,(k,l)=>{st.topic=k;st.topicLabel=l;step3()})};
+  // 「その他」を選んだら、短い自由入力を出す
+  const free=(ph,fn)=>{foot.innerHTML='<form class="hk-f1"><input maxlength="100" required placeholder="'+esc(ph)+'"><button class="btn">次へ</button></form>';
+    const f=foot.querySelector('form'),i=f.querySelector('input');i.focus();
+    f.addEventListener('submit',e=>{e.preventDefault();const v=i.value.trim();if(!v){i.focus();return}say(esc(v),true);fn(v)})};
+  const step2=()=>{if(st.kind==='recruit'){say('ご希望の区分を選んでください。');choices(ROLES,(k,l)=>{st.role=k;st.topicLabel=l;step3()});return}
+    say('どの分野についてですか？');choices(TOPICS,(k,l)=>{st.topic=k;st.topicLabel=l;if(k==='other'){say('分野やご用件を、ひとことで入力してください。');free('例：防犯カメラ、名刺の印刷など',v=>{st.topicLabel='その他（'+v+'）';step3()})}else step3()})};
   const step3=()=>{say(ASK[st.kind]);foot.innerHTML='<form class="hk-f1"><textarea rows="3" maxlength="2000" placeholder="入力してください"></textarea><button class="btn">次へ</button></form>';
     const f=foot.querySelector('form'),ta=f.querySelector('textarea');ta.focus();
-    f.addEventListener('submit',e=>{e.preventDefault();const v=ta.value.trim();if(!v&&st.kind!=='docs'){ta.focus();return}st.msg=v;say(v?esc(v).replace(/\n/g,'<br>'):'（特になし）',true);step4()})};
-  const step4=()=>{say('ありがとうございます。担当者からご連絡するため、連絡先を教えてください。');
-    foot.innerHTML='<form class="hk-f2"><input name="company" required maxlength="200" placeholder="会社名・団体名（必須）" autocomplete="organization"><input name="name" required maxlength="100" placeholder="お名前（必須）" autocomplete="name"><input name="email" type="email" required maxlength="200" placeholder="メールアドレス（必須）" autocomplete="email"><input name="tel" type="tel" maxlength="30" placeholder="電話番号（任意）" autocomplete="tel"><input name="website" class="hk-hp" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="hk-ag"><input type="checkbox" name="agree" value="1" required> <a href="privacy.html" target="_blank" rel="noopener">個人情報の取り扱い</a>に同意する</label><button class="btn">送信する</button><p class="hk-er" role="alert"></p></form>';
+    f.addEventListener('submit',e=>{e.preventDefault();const v=ta.value.trim();if(!v&&!OPT[st.kind]){ta.focus();return}st.msg=v;say(v?esc(v).replace(/\n/g,'<br>'):'（特になし）',true);step4()})};
+  // 連絡先: 資料=会社名・氏名・メール必須 / 返事が要る用件=会社名・氏名・電話・メール必須 / 採用=氏名・電話・メール必須
+  const step4=()=>{const rc=st.kind==='recruit',docs=st.kind==='docs';
+    say(docs?'ありがとうございます。資料をお送りするため、連絡先を教えてください。':rc?'ありがとうございます。採用担当からご連絡するため、連絡先を教えてください。':'ありがとうございます。担当者からご連絡するため、連絡先を教えてください。');
+    foot.innerHTML='<form class="hk-f2">'+(rc?'':'<input name="company" required maxlength="200" placeholder="会社名・団体名（必須）" autocomplete="organization">')+'<input name="name" required maxlength="100" placeholder="お名前（必須）" autocomplete="name"><input name="email" type="email" required maxlength="200" placeholder="メールアドレス（必須）" autocomplete="email"><input name="tel" type="tel" maxlength="30"'+(docs?' placeholder="電話番号（任意）"':' required placeholder="電話番号（必須）"')+' autocomplete="tel"><input name="website" class="hk-hp" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="hk-ag"><input type="checkbox" name="agree" value="1" required> <a href="privacy.html" target="_blank" rel="noopener">個人情報の取り扱い</a>に同意する</label><button class="btn">送信する</button><p class="hk-er" role="alert"></p></form>';
     const f=foot.querySelector('form');f.querySelector('input').focus();dl('form_start',{form:'hikari'});
     f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector('button'),er=f.querySelector('.hk-er');er.textContent='';b.disabled=true;
-      const fd=new FormData(f);fd.set('type','contact');fd.set('kind',st.kind);fd.set('topic',st.topic);fd.set('chat','1');fd.set('ts',String(t0));
-      fd.set('msg','【ヒカリ（HP上のチャット）からのお問い合わせ】\n分野: '+st.topicLabel+'\n内容: '+(st.msg||'（なし）')+'\n入口ページ: '+location.pathname);
+      const fd=new FormData(f);fd.set('chat','1');fd.set('ts',String(t0));
+      if(rc){fd.set('type','entry');fd.set('kind',st.role)}else{fd.set('type','contact');fd.set('kind',st.kind==='etc'?'other':st.kind);fd.set('topic',st.topic)}
+      fd.set('msg','【ヒカリ（HP上のチャット）からの'+(rc?'採用応募':'お問い合わせ')+'】\n'+(rc?'区分: ':'分野: ')+st.topicLabel+'\n内容: '+(st.msg||'（なし）')+'\n入口ページ: '+location.pathname);
       try{const r=await fetch('send.php',{method:'POST',body:fd});if(!r.ok)throw 0;
-        dl('form_submit',{form:'hikari',kind:st.kind,topic:st.topic});foot.innerHTML='';
-        say('送信しました。ありがとうございます。担当者より、メールまたはお電話でご連絡します。<br>お急ぎの場合は <a href="tel:055-268-2960">055-268-2960</a>（平日9:30〜18:00）へどうぞ。')}
+        dl('form_submit',{form:'hikari',kind:st.kind,topic:st.topic||st.role});foot.innerHTML='';
+        say('送信しました。ありがとうございます。'+(st.kind==='recruit'?'採用担当':'担当者')+'より、メールまたはお電話でご連絡します。<br>お急ぎの場合は <a href="tel:055-268-2960">055-268-2960</a>（平日9:30〜18:00）へどうぞ。')}
       catch(_){b.disabled=false;er.textContent='送信できませんでした。お手数ですが、もう一度お試しいただくか、お問い合わせページからお送りください。';dl('form_error',{form:'hikari'})}})};
   const build=()=>{pop=document.createElement('div');pop.className='hk-pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','AIコンシェルジュ ヒカリ');
     pop.innerHTML='<div class="hk-pop-h"><img src="'+FACE+'" alt=""><b>ヒカリ<small>メディアブレイン お問い合わせ窓口</small></b><button type="button" class="hk-pop-x" aria-label="閉じる">×</button></div><div class="hk-log" aria-live="polite"></div><div class="hk-foot"></div>';

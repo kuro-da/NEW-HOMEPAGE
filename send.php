@@ -71,6 +71,10 @@ $emailOk = filter_var($email, FILTER_VALIDATE_EMAIL) && !preg_match('/[\r\n]/', 
 if ($name === '' || $kind === '' || (!$trusted && field('agree', 5) !== '1') || (!$emailOk && !($trusted && $email === ''))) {
     done(false, 400);
 }
+// ヒカリ: 返事が要る用件（資料請求以外・採用応募）は電話番号も必須（2026-11-29）
+if ($chat && $kind !== 'docs' && field('tel', 40) === '') {
+    done(false, 400);
+}
 
 $kinds = [
     'docs' => '資料請求', 'trial' => '無料診断・無料試算・無料デモの申し込み', 'quote' => 'お見積り依頼', 'consult' => 'ご相談（導入・制作・経営など）',
