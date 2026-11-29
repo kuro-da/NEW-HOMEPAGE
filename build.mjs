@@ -1633,15 +1633,20 @@ const homeHighlights = [
   ['メディア掲載', '2026-08', '『日経トップリーダー』で代表の著書を紹介', 'news/2026-08-nikkei-top-leader.html', 'news/2026-08-nikkei-top-leader-1-thumb.jpg'],
 ];
 page('index.html', '山梨・甲府のOA・ICT、AI・DX支援', '山梨県甲府市の株式会社メディアブレイン。複合機・ICTからAI・DX、営業支援、ホームページ制作、人財育成まで、中小企業の経営と働く人を支えます。', `
-<dialog class="mb-opening" id="mb-opening" aria-labelledby="mb-opening-title">
+<dialog class="mb-opening" id="mb-opening" aria-label="メディアブレインのオープニング">
 <div class="mb-opening-media" aria-hidden="true">
-<video class="mb-opening-city" muted playsinline preload="none" poster="assets/stock/svc-hero2.webp" data-src="assets/video/pd-sunrise.mp4"></video>
-<video class="mb-opening-people" muted playsinline preload="none" poster="assets/office-2026/office-4-800.webp" data-src="assets/video/pd-team.mp4"></video>
-<img class="mb-opening-photo" src="assets/office-2026/office-11-800.webp" alt="">
+<img class="mb-opening-city" data-src="assets/opening-yamanashi-dusk.jpg" alt="">
+<video class="mb-opening-hands" muted playsinline preload="none" data-poster="assets/video/poster/sp-night.jpg" data-src="assets/video/sp-night.mp4"></video>
+<video class="mb-opening-people" muted playsinline preload="none" data-poster="assets/office-2026/office-4-800.webp" data-src="assets/video/pd-team.mp4"></video>
+<img class="mb-opening-photo" data-src="assets/office-2026/office-11-800.webp" alt="">
 </div>
 <div class="mb-opening-body">
-<p class="mb-opening-brand">MEDIA BRAIN</p>
-<div class="mb-opening-copy" id="mb-opening-title"><span>今日も、この街で。</span><span>誰かの一日を、<br>少し良くしたい。</span><span>その先に、笑顔を。</span></div>
+<p class="mb-opening-brand">YAMANASHI, JAPAN</p>
+<div class="mb-opening-copy">
+<p>あの窓の向こうに、</p>
+<p>今日も、誰かの仕事がある。</p>
+<p>この街に、<br>笑顔が灯るまで。<small>株式会社メディアブレイン</small></p>
+</div>
 <div class="mb-opening-controls"><span class="mb-opening-progress" aria-hidden="true"></span><button type="button" autofocus>トップへ進む <span aria-hidden="true">↗</span></button></div>
 </div>
 </dialog>
