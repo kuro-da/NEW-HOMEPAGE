@@ -1635,17 +1635,14 @@ const homeHighlights = [
 page('index.html', '山梨・甲府のOA・ICT、AI・DX支援', '山梨県甲府市の株式会社メディアブレイン。複合機・ICTからAI・DX、営業支援、ホームページ制作、人財育成まで、中小企業の経営と働く人を支えます。', `
 <dialog class="mb-opening" id="mb-opening" aria-label="メディアブレインのオープニング">
 <div class="mb-opening-media" aria-hidden="true">
-<img class="mb-opening-city" data-src="assets/opening-yamanashi-dusk.jpg" alt="">
-<video class="mb-opening-hands" muted playsinline preload="none" data-poster="assets/video/poster/sp-night.jpg" data-src="assets/video/sp-night.mp4"></video>
-<video class="mb-opening-people" muted playsinline preload="none" data-poster="assets/office-2026/office-4-800.webp" data-src="assets/video/pd-team.mp4"></video>
-<img class="mb-opening-photo" data-src="assets/office-2026/office-11-800.webp" alt="">
+<img data-src="assets/stock/svc-hero2.webp" alt="">
+<video muted playsinline preload="none" data-src="assets/stock/svc-hero2.mp4"></video>
 </div>
 <div class="mb-opening-body">
-<p class="mb-opening-brand">YAMANASHI, JAPAN</p>
+<p class="mb-opening-brand">山梨から</p>
 <div class="mb-opening-copy">
-<p>あの窓の向こうに、</p>
-<p>今日も、誰かの仕事がある。</p>
-<p>この街に、<br>笑顔が灯るまで。<small>株式会社メディアブレイン</small></p>
+<p>誰かの今日が、<br>少し良くなるほうへ。</p>
+<p>“こうなりたい”を、<br>起こす会社。<small>株式会社メディアブレイン</small></p>
 </div>
 <div class="mb-opening-controls"><span class="mb-opening-progress" aria-hidden="true"></span><button type="button" autofocus>トップへ進む <span aria-hidden="true">↗</span></button></div>
 </div>

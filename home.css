@@ -51,40 +51,35 @@
 }
 body:has(.mb-opening[open]) { overflow: hidden; }
 .mb-opening::backdrop { background: transparent; }
-.mb-opening.is-leaving { opacity: 0; transform: translateY(-8px); transition: opacity .24s ease, transform .24s ease; pointer-events: none; }
+.mb-opening.is-leaving { opacity: 0; transition: opacity .42s ease; pointer-events: none; }
 .mb-opening-media, .mb-opening-media::after { position: absolute; inset: 0; pointer-events: none; }
 .mb-opening-media { z-index: -1; }
 .mb-opening-media::after {
   content: "";
-  background: linear-gradient(0deg, rgb(20 12 9 / 91%), transparent 61%), linear-gradient(90deg, rgb(20 12 9 / 73%), transparent 72%);
+  background: linear-gradient(0deg, rgb(20 12 9 / 76%), rgb(20 12 9 / 12%) 75%), radial-gradient(ellipse at center, rgb(20 12 9 / 38%), transparent 78%);
   box-shadow: inset 0 8px #120d0a, inset 0 -8px #120d0a;
 }
-.mb-opening-media img, .mb-opening-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.mb-opening-city { object-position: 70% center; animation: mb-opening-push 7.6s ease-out both; }
-.mb-opening-media video { object-position: center; filter: sepia(.16) saturate(.88) contrast(1.08); opacity: 0; }
-.mb-opening-media .mb-opening-hands { animation: mb-opening-hands 7.6s both; }
-.mb-opening-media .mb-opening-people { animation: mb-opening-people 7.6s both; }
-.mb-opening-photo { object-position: center 43%; filter: sepia(.09) saturate(.86); opacity: 0; animation: mb-opening-photo 7.6s both; }
+.mb-opening-media img, .mb-opening-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: sepia(.15) saturate(.87); }
+.mb-opening-media video { opacity: 0; transition: opacity .26s ease; }
+.mb-opening.has-video video { opacity: 1; }
 .mb-opening-body { min-height: 100%; display: grid; grid-template-rows: auto 1fr auto; padding: clamp(20px, 5vw, 72px); }
 .mb-opening-brand { width: fit-content; color: #ffe5b8; font-family: Georgia, serif; font-size: clamp(.68rem, 1vw, .9rem); font-weight: 700; letter-spacing: .3em; text-shadow: 0 1px 8px #280f05; }
 .mb-opening-copy {
   display: grid;
-  align-items: end;
-  justify-items: start;
-  padding-bottom: clamp(38px, 9vh, 106px);
+  align-items: center;
+  justify-items: center;
   font-family: "Shippori Mincho B1", "Yu Mincho", serif;
-  font-size: clamp(2rem, 4.8vw, 5.5rem);
+  font-size: clamp(2rem, 4.45vw, 4.7rem);
   font-weight: 800;
   letter-spacing: .025em;
   line-height: 1.24;
-  text-align: left;
+  text-align: center;
   text-wrap: balance;
   text-shadow: 0 4px 23px #260f07;
 }
 .mb-opening-copy p { grid-area: 1 / 1; max-width: 18ch; }
-.mb-opening-copy p:nth-child(1) { animation: mb-opening-line-one 7.6s both; }
-.mb-opening-copy p:nth-child(2) { animation: mb-opening-line-two 7.6s both; }
-.mb-opening-copy p:nth-child(3) { color: #ffedc9; animation: mb-opening-line-three 7.6s both; }
+.mb-opening-copy p:nth-child(1) { animation: mb-opening-line-one 5.2s both; }
+.mb-opening-copy p:nth-child(2) { animation: mb-opening-line-two 5.2s both; }
 .mb-opening-copy small { display: block; margin-top: 1.1em; font-family: var(--jp), sans-serif; font-size: clamp(.7rem, 1.15vw, .98rem); font-weight: 600; letter-spacing: .14em; }
 .mb-opening-controls { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .mb-opening-controls button { min-height: 44px; padding: 9px 14px; background: #fff8e8; border: 2px solid #fff8e8; color: #211915; font-weight: 800; cursor: pointer; white-space: nowrap; }
@@ -92,14 +87,9 @@ body:has(.mb-opening[open]) { overflow: hidden; }
 .mb-opening-controls button:focus-visible { outline: 2px solid #ffe288; outline-offset: 4px; }
 .mb-opening-controls button span { margin-left: 8px; }
 .mb-opening-progress { width: min(27vw, 210px); height: 2px; background: rgb(255 248 232 / 35%); }
-.mb-opening-progress::before { content: ""; display: block; width: 100%; height: 100%; background: #ffe288; transform-origin: left; animation: mb-opening-progress 7.6s linear both; }
-@keyframes mb-opening-push { from { transform: scale(1); } to { transform: scale(1.12); } }
-@keyframes mb-opening-hands { 0%, 24% { opacity: 0; } 32%, 100% { opacity: 1; } }
-@keyframes mb-opening-people { 0%, 44% { opacity: 0; } 52%, 100% { opacity: 1; } }
-@keyframes mb-opening-photo { 0%, 65% { opacity: 0; transform: scale(1); } 76% { opacity: 1; } 100% { opacity: 1; transform: scale(1.035); } }
-@keyframes mb-opening-line-one { 0% { opacity: 0; } 8%, 23% { opacity: 1; } 31%, 100% { opacity: 0; } }
-@keyframes mb-opening-line-two { 0%, 29%, 69%, 100% { opacity: 0; } 36%, 62% { opacity: 1; } }
-@keyframes mb-opening-line-three { 0%, 68% { opacity: 0; } 77%, 100% { opacity: 1; } }
+.mb-opening-progress::before { content: ""; display: block; width: 100%; height: 100%; background: #ffe288; transform-origin: left; animation: mb-opening-progress 5.2s linear both; }
+@keyframes mb-opening-line-one { 0% { opacity: 0; } 11%, 37% { opacity: 1; } 48%, 100% { opacity: 0; } }
+@keyframes mb-opening-line-two { 0%, 46% { opacity: 0; } 60%, 100% { opacity: 1; } }
 @keyframes mb-opening-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (max-width: 760px) {
   .mb-opening-media::after { background: linear-gradient(0deg, rgb(30 16 10 / 92%), rgb(30 16 10 / 55%) 42%, rgb(30 16 10 / 20%)); }
@@ -107,7 +97,6 @@ body:has(.mb-opening[open]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mb-opening *, .mb-opening *::before { animation: none !important; }
-  .mb-opening.is-leaving { transform: none; transition: none; }
-  .mb-opening-photo { opacity: 1; }
-  .mb-opening-copy p:nth-child(1), .mb-opening-copy p:nth-child(2) { display: none; }
+  .mb-opening.is-leaving { transition: none; }
+  .mb-opening-copy p:first-child { display: none; }
 }
