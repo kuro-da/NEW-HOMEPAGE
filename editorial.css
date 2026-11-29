@@ -59,7 +59,9 @@
 .home-growth-logo { max-width: min(190px, 75%); height: auto; }
 .home-growth h2 { font-size: clamp(1.5rem, 3.1vw, 2.75rem); line-height: 1.2; margin: .35em 0; }
 .home-growth p { max-width: 36em; }
-.home-growth video { width: 100%; aspect-ratio: 16 / 9; background: #221f1b; border-radius: 10px; }
+.home-growth-preview { display: block; overflow: hidden; border-radius: 10px; }
+.home-growth-preview img { display: block; width: 100%; height: auto; }
+.home-growth-preview:focus-visible { outline: 2px solid #a4231b; outline-offset: 3px; }
 .home-growth-links > a:not(.btn) { text-decoration: underline; text-underline-offset: .25em; }
 main:has(> .proof-photo) :is(.sh h2, .tband-t h2) { font-size: clamp(26px, 3.4vw, 44px); }
 main:has(> .proof-photo) :is(.gate h2, .mf h2) { font-size: clamp(24px, 3.65vw, 48px); }
