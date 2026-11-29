@@ -27,18 +27,21 @@
 .growth-catalog .g360-tx { padding: clamp(16px, 3vw, 34px); }
 .growth-catalog .g360-im em { display: none; }
 .growth-catalog .g360-tx u { color: #284f3a; }
-.proof-photo { overflow: hidden; }
+.proof-photo { overflow: hidden; padding: clamp(16px, 2vw, 24px) 0; }
+.proof-photo h2 { font-size: clamp(1.08rem, 1.7vw, 1.45rem); }
+.proof-photo .home-proof-head { margin-bottom: 9px; }
+.proof-photo .home-proof-head a { font-size: .85rem; }
 .proof-photo .home-proof-nav button { width: auto; min-width: 70px; padding: 0 9px; font-size: .82rem; }
 .proof-window { overflow-x: auto; padding-block: 4px 12px; }
 .proof-belt { display: flex; width: max-content; }
 .proof-group { display: flex; width: max-content; gap: 12px; padding: 0 12px 0 0; margin: 0; list-style: none; }
-.proof-group li { width: clamp(190px, 23vw, 300px); }
+.proof-group li { width: clamp(158px, 17vw, 222px); }
 .proof-group a { display: grid; height: 100%; grid-template-rows: auto 1fr; overflow: hidden; background: white; border: 1px solid #ded7d2; }
-.proof-group img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #eee9e6; }
+.proof-group img { width: 100%; aspect-ratio: 2.2; object-fit: cover; background: #eee9e6; }
 .proof-group li:first-child img { object-fit: contain; }
-.proof-group a > span { display: grid; gap: 5px; padding: 11px 13px; }
-.proof-group small { color: #a4231b; }
-.proof-group strong { font-size: .94rem; line-height: 1.5; }
+.proof-group a > span { display: grid; gap: 4px; padding: 8px 10px; }
+.proof-group small { color: #a4231b; font-size: .72rem; }
+.proof-group strong { font-size: .81rem; line-height: 1.5; }
 .proof-group a:focus-visible, .proof-window:focus-visible { outline: 2px solid #a4231b; outline-offset: -2px; }
 .proof-group[aria-hidden="true"] { display: none; }
 @media (prefers-reduced-motion: no-preference) {
@@ -53,11 +56,22 @@
 @keyframes proof-loop { to { transform: translateX(-50%); } }
 .home-growth { background: #f7f0e6; padding: clamp(28px, 5vw, 64px) 0; }
 .home-growth-grid { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: clamp(20px, 5vw, 64px); }
-.home-growth-logo { max-width: min(220px, 75%); height: auto; }
-.home-growth h2 { font-size: clamp(1.8rem, 4vw, 3.45rem); line-height: 1.2; margin: .35em 0; }
+.home-growth-logo { max-width: min(190px, 75%); height: auto; }
+.home-growth h2 { font-size: clamp(1.5rem, 3.1vw, 2.75rem); line-height: 1.2; margin: .35em 0; }
 .home-growth p { max-width: 36em; }
 .home-growth video { width: 100%; aspect-ratio: 16 / 9; background: #221f1b; border-radius: 10px; }
 .home-growth-links > a:not(.btn) { text-decoration: underline; text-underline-offset: .25em; }
+main:has(> .proof-photo) :is(.sh h2, .tband-t h2) { font-size: clamp(26px, 3.4vw, 44px); }
+main:has(> .proof-photo) :is(.gate h2, .mf h2) { font-size: clamp(24px, 3.65vw, 48px); }
+main:has(> .proof-photo) :is(.tile h3, .grid3 .card h3, .trio h3) { font-size: clamp(16px, 1.6vw, 20px); }
+main:has(> .proof-photo) :is(.ncards .ncard .im, .tiles .tile .im, .grid3 .card .im) { aspect-ratio: 16 / 9; }
+main:has(> .proof-photo) .ncards.feat > .ncard:first-child h3 { font-size: clamp(14px, 1.35vw, 18px); }
+main:has(> .proof-photo) .pick > .pcard { min-height: 300px; }
+main:has(> .proof-photo) .pick .pcard .tx b { font-size: clamp(16px, 1.65vw, 22px); }
+main:has(> .proof-photo) .entre-banner .hn { font-size: clamp(105px, 12vw, 185px); }
+@media (max-width: 520px) {
+  main:has(> .proof-photo) .pick > .pcard { min-height: 230px; }
+}
 #growth-services, #entre-join, #entre-manifesto { scroll-margin-top: 100px; }
 @media (max-width: 760px) {
   .vision-opening, .entre-opening, .growth-opening { min-height: 0; }
