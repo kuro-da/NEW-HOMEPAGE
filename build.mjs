@@ -1639,14 +1639,14 @@ page('index.html', '山梨・甲府のOA・ICT、AI・DX支援', '山梨県甲�
 <video muted playsinline preload="none" data-src="assets/stock/svc-hero2.mp4"></video>
 </div>
 <div class="mb-opening-body">
-<p class="mb-opening-brand">株式会社メディアブレイン</p>
+<p class="mb-opening-brand">MEDIA BRAIN <span>山梨・甲府</span></p>
 <div class="mb-opening-copy">
 <p>モノを売る会社から、<br>コトを起こす会社へ。<small>働く人のしあわせを、お客様と地域へ。</small></p>
 </div>
 <div class="mb-opening-controls"><span class="mb-opening-progress" aria-hidden="true"></span><button type="button" autofocus>トップへ進む <span aria-hidden="true">↗</span></button></div>
 </div>
 </dialog>
-<script src="opening.js"></script>
+<script src="opening.js" defer></script>
 <div class="slider" data-manual>
 <div class="slides">
 <div class="slide hero1 on" data-label="“こうなりたい”を、起こす会社。"><picture><source media="(max-width:760px)" srcset="${A('hero-sp-clean.webp')}"><img src="${A('hero1-clean.webp')}" alt="" fetchpriority="high"></picture>

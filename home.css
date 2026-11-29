@@ -35,65 +35,124 @@
 
 .mb-opening:not([open]) { display: none; }
 .mb-opening {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100dvh;
+  position: absolute;
+  z-index: 5;
+  inset: 4% 3%;
+  width: auto;
+  height: auto;
   max-width: none;
   max-height: none;
   margin: 0;
   padding: 0;
   overflow: hidden;
   isolation: isolate;
-  border: 0;
-  background: #151312;
-  color: #fff8e8;
+  border: 1px solid #e3a38b;
+  background: #271511;
+  color: #fff0e0;
 }
-body:has(.mb-opening[open]) { overflow: hidden; }
-.mb-opening::backdrop { background: transparent; }
 .mb-opening.is-leaving { opacity: 0; transition: opacity 3s ease-in-out; pointer-events: none; }
 .mb-opening.is-leaving.is-skipping { transition-duration: .24s; }
-.mb-opening-media, .mb-opening-media::after { position: absolute; inset: 0; pointer-events: none; }
-.mb-opening-media { z-index: -1; }
+.opening-active .h1-in { opacity: 0; transition: opacity 3s ease-in-out; }
+.opening-active.opening-reveal .h1-in { opacity: 1; }
+.opening-active.opening-skip .h1-in { transition-duration: .24s; }
+.mb-opening-media {
+  position: absolute;
+  z-index: -1;
+  inset: 7% 2.5% 7% 45%;
+  overflow: hidden;
+  border: 1px solid #d59c81;
+  background: #38241b;
+}
 .mb-opening-media::after {
   content: "";
-  background: linear-gradient(0deg, rgb(20 12 9 / 76%), rgb(20 12 9 / 12%) 75%), radial-gradient(ellipse at center, rgb(20 12 9 / 38%), transparent 78%);
-  box-shadow: inset 0 8px #120d0a, inset 0 -8px #120d0a;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(42 20 13 / 28%), transparent 50%);
+  box-shadow: inset 0 0 30px rgb(27 13 10 / 30%);
+  pointer-events: none;
 }
-.mb-opening-media img, .mb-opening-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: sepia(.15) saturate(.87); }
-.mb-opening-media video { opacity: 0; transition: opacity .26s ease; }
+.mb-opening-media img, .mb-opening-media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(.14) saturate(.88);
+}
+.mb-opening-media video { opacity: 0; transition: opacity .28s ease; }
 .mb-opening.has-video video { opacity: 1; }
-.mb-opening-body { min-height: 100%; display: grid; grid-template-rows: auto 1fr auto; padding: clamp(20px, 5vw, 72px); }
-.mb-opening-brand { width: fit-content; color: #ffe5b8; font-size: clamp(.72rem, 1.1vw, .93rem); font-weight: 700; letter-spacing: .14em; text-shadow: 0 1px 8px #280f05; }
-.mb-opening-copy {
+.mb-opening-body {
+  width: 45%;
+  height: 100%;
   display: grid;
-  align-items: center;
-  justify-items: center;
-  font-family: "Shippori Mincho B1", "Yu Mincho", serif;
-  font-size: clamp(2rem, 4.45vw, 4.7rem);
-  font-weight: 800;
-  letter-spacing: .025em;
-  line-height: 1.24;
-  text-align: center;
-  text-wrap: balance;
-  text-shadow: 0 4px 23px #260f07;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: clamp(14px, 2.65vw, 42px);
+  background: radial-gradient(ellipse at left top, #58261f, transparent 70%);
 }
-.mb-opening-copy p { max-width: 100%; animation: mb-opening-title 1.15s .45s ease-out both; }
-.mb-opening-copy small { display: block; margin-top: 1.1em; font-family: var(--jp), sans-serif; font-size: clamp(.82rem, 1.4vw, 1.15rem); font-weight: 600; letter-spacing: .09em; }
-.mb-opening-controls { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.mb-opening-controls button { min-height: 44px; padding: 9px 14px; background: #fff8e8; border: 2px solid #fff8e8; color: #211915; font-weight: 800; cursor: pointer; white-space: nowrap; }
-.mb-opening-controls button:hover { background: #ffe288; border-color: #ffe288; }
-.mb-opening-controls button:focus-visible { outline: 2px solid #ffe288; outline-offset: 4px; }
-.mb-opening-controls button span { margin-left: 8px; }
-.mb-opening-progress { width: min(27vw, 210px); height: 2px; background: rgb(255 248 232 / 35%); }
-.mb-opening-progress::before { content: ""; display: block; width: 100%; height: 100%; background: #ffe288; transform-origin: left; animation: mb-opening-progress 5.5s linear both; }
+.mb-opening-brand {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  width: fit-content;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #d59c81;
+  color: #ffe5cf;
+  font-size: clamp(.66rem, 1vw, .85rem);
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+.mb-opening-brand span { color: #edc0aa; font-weight: 600; letter-spacing: .05em; }
+.mb-opening-copy {
+  align-self: center;
+  border-left: 3px solid #f5684c;
+  padding-left: clamp(10px, 1.6vw, 22px);
+  font-family: "Shippori Mincho B1", "Yu Mincho", serif;
+  font-size: clamp(1.38rem, 3.14vw, 3.65rem);
+  font-weight: 800;
+  line-height: 1.19;
+  letter-spacing: -.04em;
+}
+.mb-opening-copy p { animation: mb-opening-title .85s .15s ease-out both; }
+.mb-opening-copy small {
+  display: block;
+  margin-top: .9em;
+  color: #f1cebc;
+  font-family: var(--jp), sans-serif;
+  font-size: clamp(.72rem, 1.03vw, .96rem);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: .025em;
+}
+.mb-opening-controls { display: flex; align-items: center; gap: 14px; }
+.mb-opening-controls button {
+  flex: none;
+  min-height: 44px;
+  padding: 7px 11px;
+  border: 1px solid #f4c9b5;
+  background: #fff0e0;
+  color: #2a1812;
+  font-size: .8rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.mb-opening-controls button:hover { background: #ffd9bd; }
+.mb-opening-controls button:focus-visible { outline: 2px solid #ffe288; outline-offset: 3px; }
+.mb-opening-controls button span { margin-left: 5px; }
+.mb-opening-progress { flex: 0 1 100px; height: 1px; background: rgb(255 240 224 / 30%); }
+.mb-opening-progress::before { content: ""; display: block; width: 100%; height: 100%; background: #f5684c; transform-origin: left; animation: mb-opening-progress 5.5s linear both; }
 @keyframes mb-opening-title { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes mb-opening-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (max-width: 760px) {
-  .mb-opening-media::after { background: linear-gradient(0deg, rgb(30 16 10 / 92%), rgb(30 16 10 / 55%) 42%, rgb(30 16 10 / 20%)); }
-  .mb-opening-copy { font-size: clamp(1.85rem, 7.5vw, 3.35rem); }
+  .mb-opening { inset: 3.5% 4%; }
+  .mb-opening-media { inset: 49% 4% 15%; }
+  .mb-opening-body { width: 100%; height: 100%; padding: 13px 4%; grid-template-rows: auto 1fr auto; }
+  .mb-opening-copy { align-self: start; margin-top: 2%; font-size: clamp(1.35rem, 6.1vw, 2.4rem); }
+  .mb-opening-controls { justify-content: space-between; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mb-opening *, .mb-opening *::before { animation: none !important; }
-  .mb-opening.is-leaving { transition: none; }
+  .mb-opening.is-leaving, .opening-active .h1-in { transition: none; }
 }
+

@@ -1,6 +1,7 @@
 (() => {
   const opening = document.getElementById('mb-opening');
-  if (!opening || typeof opening.showModal !== 'function') return;
+  const slider = document.querySelector('.slider .slides');
+  if (!opening || !slider || typeof opening.show !== 'function') return;
 
   const params = new URLSearchParams(location.search);
   if (params.get('intro') !== '1') return;
@@ -18,6 +19,7 @@
     ['field', ['assets/vision-local-rice.jpg']],
   ]);
   const [imageUrl, videoUrl] = scenes.get(params.get('scene')) || [photo.dataset.src, video.dataset.src];
+  const hero = slider.querySelector('.h1-in');
   let closing = false;
   let timer;
 
@@ -27,9 +29,13 @@
     clearTimeout(timer);
     if (restoreFocus) opening.classList.add('is-skipping');
     opening.classList.add('is-leaving');
+    slider.classList.add('opening-reveal');
+    if (restoreFocus) slider.classList.add('opening-skip');
     setTimeout(() => {
       video.pause();
       opening.close();
+      if (hero) hero.inert = false;
+      slider.classList.remove('opening-active', 'opening-reveal', 'opening-skip');
       if (restoreFocus) {
         const title = document.querySelector('main h1');
         title?.setAttribute('tabindex', '-1');
@@ -39,7 +45,10 @@
   }
 
   photo.src = imageUrl;
-  opening.showModal();
+  slider.prepend(opening);
+  slider.classList.add('opening-active');
+  if (hero) hero.inert = true;
+  opening.show();
   closeButton.addEventListener('click', () => finish(true));
   opening.addEventListener('cancel', (event) => {
     event.preventDefault();
