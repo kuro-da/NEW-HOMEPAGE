@@ -133,7 +133,7 @@ const CTA_NOTE = '<p class="cta-note">資料請求・無料診断は、会社名
 const sckBand = (lead) => `<section class="sck-band"><div class="wrap"><a class="sck-in rv" href="selfcheck.html"><small>SELF CHECK</small><b>かんたんセルフチェック</b><span>${lead}</span><em>チェックしてみる →</em></a></div></section>`;
 const cta = `<section class="cta-band"><div class="wrap">
 <small class="rv">CONTACT</small><h2 class="rv">その挑戦、一緒に楽しみましょう。</h2>
-<p class="rv">OA機器・ICT・ホームページ・採用まで。まずはお気軽にご相談ください。</p>
+<p class="rv">どこから手をつけるか迷っている段階でも、今の状況をお聞かせください。</p>
 <a class="btn white rv" href="contact.html">お問い合わせはこちら →</a>
 <a class="tel rv" href="tel:${TEL}">TEL ${TEL}</a><p class="cta-hr rv">受付時間 月〜金 9:30〜18:00</p>
 <p class="cta-alt rv"><a href="service.html#find-issue">課題から探す</a><a href="selfcheck.html">かんたんセルフチェック</a><a href="contact.html?kind=docs">資料請求</a><a href="recruit.html">採用情報</a></p></div></section>`;
@@ -1625,24 +1625,46 @@ ${e2ln('一人の挑戦が、誰かを支え、その支えが、また次の挑
 
 
 
-page('index.html', '山梨のOA機器・ICT総合商社（甲府市）', '山梨県甲府市のOA機器・複合機・ICT・Web制作の総合商社。2008年創立。「モノを売る会社から、コトを起こす会社へ」。ENTREPRENEURSHIP 1000 に挑戦中。', `
-<p class="sr">山梨のOA・ICT総合商社 メディアブレイン ― モノを売る会社から、コトを起こす会社へ</p><div class="slider">
-<div class="slides">
-<div class="slide hero1 on" data-label="“こうなりたい”を、起こす会社。"><picture><source media="(max-width:760px)" srcset="${A('hero-sp-clean.webp')}"><img src="${A('hero1-clean.webp')}" alt=""></picture>
-<div class="h1-in"><h1 class="h1-c">“こうなりたい”を、<br class="h1-br">起こす会社。</h1>
-<p class="h1-sub">会社の「こうなりたい」も、<br class="h1-br">働く人の「こうなりたい」も。</p><p class="h1-alt">オルタナティブカンパニー</p>
-<img class="h1-logo" src="${A('logo.png')}" alt="メディアブレイン" width="320" height="55">
-<div class="h1-b"><a class="btn white" href="contact.html">お問い合わせ</a><a class="btn line-w" href="recruit.html">採用情報</a></div></div>
-<div class="h1-mid" aria-hidden="true"><b>オルタナティブカンパニー</b><img src="${A('logo.png')}" alt="" width="320" height="55"></div></div>
-<script>(()=>{const h=document.querySelector('.hero1');if(!h||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let p=0;try{p=sessionStorage.getItem('mb-splash')}catch(e){}const d=document.getElementById('splash')&&!p?2700:150;h.classList.add('pre');h.dataset.hold=d+11200;setTimeout(()=>h.classList.add('play'),d);addEventListener('pageshow',e=>{if(e.persisted){h.classList.remove('play');void h.offsetWidth;h.classList.add('play')}})})()</script>
-<a class="slide gp-s" href="service.html#k-sales" data-label="GROWTH PLUS+ ― 営業にAIを実装する仕組みで、企業の成長発展と社員のしあわせが両立する社会を実現する"><div class="wrap gp-in"><div class="gp-in-t"><img class="gl" src="${A('gp-logo-horizontal.png')}" alt="GROWTH PLUS+ AI MANAGEMENT PARTNER"><span class="gp-pill">「日本でいちばん大切にしたい会社」大賞 審査員特別賞 受賞企業がつくった。</span><b class="t">営業にAIを実装する仕組みで<br>企業の成長発展と社員の<em>しあわせ</em>が<br>両立する社会を実現する</b><span class="en">GROW PEOPLE. GROW BUSINESS.</span><span class="go">サービスの詳細はこちら →</span></div><img class="ph" src="${A('gp-photo-hero.jpg')}" alt=""></div></a>
-<a class="slide bk-s" href="book.html" data-label="『「人生」も「会社」も一度ぜんぶ失ったからズバ抜けて働きがいのある職場を作ってみた』絶賛発売中"><div class="bk-l"><small>ダイヤモンド社刊　著：黒田 啓彰（メディアブレイン代表）</small><b>「人生」も「会社」も<br>一度ぜんぶ失ったから<br><span>ズバ抜けて</span>働きがいのある<br>職場を作ってみた</b><p>信頼度マイナス200%からのリスタート。<br>どん底を経験したからこそ語れる、本物の職場改革。</p></div><div class="bk-r"><em>絶賛発売中！</em><img src="${A('book-cover.webp')}" alt="書籍の表紙" width="640" height="925"><span class="go">詳細はこちら →</span></div></a>
-<a class="slide dark" href="company.html" data-label="仲間と共に、同じ方向へ。">${ofi(4, 'オフィスで笑顔で話す社員', '50% 40%', '100vw', false)}<div class="cap"><span>OUR TEAM</span><b>仲間と共に、同じ方向へ。</b></div></a>
-</div></div>
-<div class="ctrl"><div class="wrap"><div class="dots"><button aria-label="1"><i></i></button><button aria-label="2"><i></i></button><button aria-label="3"><i></i></button><button aria-label="4"><i></i></button></div>
-<div class="arrows"><button class="prev" aria-label="前へ">←</button><button class="next" aria-label="次へ">→</button></div>
-<div class="tx"><b>PICK UP</b><span id="cap"></span></div></div></div>
-<div class="wrap"><p class="co-def" style="margin:28px auto 0;max-width:960px;font-size:13px;line-height:1.9;color:var(--mute)">${CO_DEF}</p></div>
+const homeHighlights = [
+  ['受賞', '2025-03', '「日本でいちばん大切にしたい会社」大賞 審査員特別賞', 'book.html'],
+  ['講演', '2026-10', '甲斐市立敷島中学校で「山梨で起業しよう！」', 'news/2026-10-shikishima-jhs-lecture.html'],
+  ['メディア掲載', '2026-09', 'BizHintに代表・黒田啓彰のインタビュー掲載', 'news/2026-09-bizhint.html'],
+  ['講演', '2026-08', 'やまなし若者サポートステーションで職業人講話', 'news/2026-08-saposute-lecture.html'],
+  ['メディア掲載', '2026-08', '『日経トップリーダー』で代表の著書を紹介', 'news/2026-08-nikkei-top-leader.html'],
+];
+page('index.html', '山梨・甲府のOA・ICT、AI・DX支援', '山梨県甲府市の株式会社メディアブレイン。複合機・ICTからAI・DX、営業支援、ホームページ制作、人財育成まで、中小企業の経営と働く人を支えます。', `
+<section class="home-opening" aria-labelledby="home-title">
+<div class="home-opening-copy">
+<p>山梨・甲府のOA・ICT総合商社</p>
+<h1 id="home-title">会社の明日を変える。<span>働く人の今日から。</span></h1>
+<p class="home-opening-lead">毎日の手間がひとつ減る。お客様と話せる時間が増える。挑戦したい仕事に手を挙げられる。株式会社メディアブレインは、山梨県甲府市から、中小企業とそこで働く一人ひとりの変化を支えます。</p>
+<div class="home-opening-actions" data-pos="hero"><a class="btn" href="contact.html">事業の課題を相談する →</a><a class="btn home-outline" href="${RU('entry')}">採用に応募する →</a></div>
+</div><img class="home-opening-image" src="${A('company-team.jpg')}" alt="メディアブレイン本社に集まった社員" width="2000" height="1333" fetchpriority="high" decoding="async">
+</section>
+<section class="home-proof" aria-labelledby="home-proof-title"><div class="wrap">
+<div class="home-proof-head"><h2 id="home-proof-title">受賞・登壇・メディア掲載</h2><div class="home-proof-nav"><a href="news.html">お知らせ一覧 →</a><button type="button" data-proof-step="-1" aria-controls="home-proof-track" aria-label="前の実績" hidden>←</button><button type="button" data-proof-step="1" aria-controls="home-proof-track" aria-label="次の実績" hidden>→</button></div></div>
+<ul id="home-proof-track" class="home-proof-track" tabindex="0" aria-label="受賞・登壇・メディア掲載。横にスクロールできます">
+${homeHighlights.map(([category, date, title, href]) => `<li><a href="${href}"><small>${category} ／ <time datetime="${date}">${date.replace('-', '年')}月</time></small><strong>${esc(title)}</strong></a></li>`).join('')}
+</ul></div></section>
+<script>
+(() => {
+  const track = document.getElementById('home-proof-track');
+  for (const button of document.querySelectorAll('[data-proof-step]')) {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
+      const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+      track.scrollBy({ left: step * Number(button.dataset.proofStep), behavior });
+    });
+  }
+})();
+</script>
+<section class="home-paths" aria-labelledby="home-paths-title"><div class="wrap">
+<h2 id="home-paths-title">現場の困りごとから、一緒に考える。</h2>
+<p>複合機やネットワークでオフィスを支え、AIアプリ開発やDXで手作業を減らす。営業支援とホームページ制作でお客様との接点をつくる。カスタマーハラスメント対策、人財育成、インナーブランディングを通じて、安心して力を発揮できる職場づくりにも伴走します。</p>
+<div class="home-paths-grid"><article data-pos="home-services"><h3>毎日の仕事を、もっと進めやすく</h3><p>問い合わせ対応や情報共有など、改善したい業務からご相談いただけます。</p><ul><li><a href="ai-dev.html">AIアプリ開発・業務のDX →</a></li><li><a href="solutions.html">オフィス・組織の課題から探す →</a></li></ul></article>
+<article data-pos="home-services"><h3>問い合わせと応募につながるサイトへ</h3><p>集客や採用の課題を整理し、ホームページの制作から公開後の運用まで支援します。</p><ul><li><a href="contact.html?kind=trial&amp;topic=web">ホームページの無料診断を申し込む →</a></li><li><a href="works/fortis.html">ホームページのリニューアル事例を見る →</a></li></ul></article></div>
+</div></section>
 
 <section><div class="wrap">
 ${sh('News', 'お知らせ', 'news.html')}
@@ -1716,7 +1738,7 @@ ${sh('Case Study', 'コトの実績（導入実績）', 'works.html')}
 <div class="gate-r">${ofi(8, '', '12% 30%')}
 <div class="gate-in"><small class="rv">RECRUIT ／ 採用情報</small><h2 class="rv">ズバ抜けて働きがいのある職場で、<br>一緒に挑戦しませんか。</h2>
 <ul class="gate-l">${JOBS.map(([k, h]) => `<li class="rv"><a href="${RU(k)}">${h}<em aria-hidden="true">→</em></a></li>`).join('')}</ul>
-<div class="gate-b rv"><a class="btn white" href="${RU('entry')}">気軽にエントリー →</a><a class="btn line-w" href="recruit.html">採用情報を見る</a></div></div></div></section>`, { splashOn: true, noCta: true });
+<div class="gate-b rv"><a class="btn white" href="${RU('entry')}">気軽にエントリー →</a><a class="btn line-w" href="recruit.html">採用情報を見る</a></div><div class="home-people-links"><a href="story/index.html">社員のストーリーを読む</a><a href="https://www.instagram.com/mb_saiyo/">採用Instagramを見る</a></div></div></div></section>`, { noCta: true, css: '<link rel="stylesheet" href="home.css">' });
 
 // ---------- Blog (moved from mb-concierge.com; new posts will be written by AI and checked by a person) ----------
 // 記事の追加方法（AI・人 共通）: 下の blog 配列に1件足して `node build.mjs`。並び順は date の新しい順に自動でそろう。
