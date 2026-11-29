@@ -63,6 +63,15 @@
 .home-growth-preview img { display: block; width: 100%; height: auto; }
 .home-growth-preview:focus-visible { outline: 2px solid #a4231b; outline-offset: 3px; }
 .home-growth-links > a:not(.btn) { text-decoration: underline; text-underline-offset: .25em; }
+.home-help { padding: clamp(18px, 2.6vw, 32px) 0; }
+.home-help h2 { font-size: clamp(1.05rem, 1.8vw, 1.35rem); margin-bottom: 10px; }
+.home-help ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; list-style: none; padding: 0; margin: 0; }
+.home-help a { display: grid; gap: 3px; align-content: start; height: 100%; padding: 10px 12px; background: #f7f5f3; border-top: 2px solid #d9cbc5; }
+.home-help a:hover, .home-help a:focus-visible { border-color: #a4231b; background: #f5ebe5; }
+.home-help strong { font-size: .88rem; line-height: 1.45; }
+.home-help span { font-size: .75rem; line-height: 1.45; color: #625953; }
+.home-news { padding-top: clamp(16px, 2vw, 26px); }
+.home-news .sh { margin-bottom: 22px; }
 main:has(> .proof-photo) :is(.sh h2, .tband-t h2) { font-size: clamp(26px, 3.4vw, 44px); }
 main:has(> .proof-photo) :is(.gate h2, .mf h2) { font-size: clamp(24px, 3.65vw, 48px); }
 main:has(> .proof-photo) :is(.tile h3, .grid3 .card h3, .trio h3) { font-size: clamp(16px, 1.6vw, 20px); }
@@ -76,6 +85,7 @@ main:has(> .proof-photo) .entre-banner .hn { font-size: clamp(105px, 12vw, 185px
 }
 #growth-services, #entre-join, #entre-manifesto { scroll-margin-top: 100px; }
 @media (max-width: 760px) {
+  .home-help ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vision-opening, .entre-opening, .growth-opening { min-height: 0; }
   .vision-opening::before, .entre-opening::before, .growth-opening::before { background: linear-gradient(90deg, rgb(23 14 14 / 90%), rgb(23 14 14 / 55%)); }
   .growth-catalog, .growth-catalog .g360-c:first-child, .home-growth-grid { grid-template-columns: minmax(0, 1fr); }

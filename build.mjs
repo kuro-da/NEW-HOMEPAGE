@@ -1661,9 +1661,16 @@ ${[false,true].map(copy => `<ul class="proof-group"${copy ? ' aria-hidden="true"
 <div class="home-growth-links"><a class="btn" href="sites/growth-pd/index.html">動画を見る →</a><a href="sites/growth/index.html">GROWTH PLUS+ の詳細</a></div></div>
 <a class="home-growth-preview" href="sites/growth-pd/index.html" aria-label="営業の365日の動画を見る"><img src="assets/growth-365-preview.jpg" alt="営業の365日のプレビュー" width="1280" height="529" loading="lazy" decoding="async"></a>
 </div></section>
-<div class="wrap"><p class="home-intro">山梨・甲府の株式会社メディアブレイン。複合機やICTでオフィスを支え、AI・DX、営業支援、ホームページ制作で中小企業の仕事を前に進めます。カスタマーハラスメント対策、人財育成、インナーブランディングを通じて、人が安心して力を発揮できる職場づくりにも伴走します。</p></div>
-
-<section><div class="wrap">
+<div class="home-help"><div class="wrap">
+<h2>こんなとき、ご相談ください。</h2>
+<ul>
+<li><a href="service.html#k-office"><strong>オフィスを整えたい</strong><span>複合機・オフィス機器</span></a></li>
+<li><a href="ai-dev.html"><strong>手作業を減らしたい</strong><span>AI・DX</span></a></li>
+<li><a href="web.html"><strong>お客様との接点を増やしたい</strong><span>ホームページ制作・運用</span></a></li>
+<li><a href="service.html#k-people"><strong>働きやすい職場にしたい</strong><span>カスハラ対策・人財育成・インナーブランディング</span></a></li>
+</ul>
+</div></div>
+<section class="home-news"><div class="wrap">
 ${sh('News', 'お知らせ', 'news.html')}
 <div class="tabs rv">${['ALL', 'お知らせ', 'プレスリリース', 'メディア掲載'].map((t, i) => `<button data-f="${t}"${i ? '' : ' class="on"'}>${t}</button>`).join('')}</div>
 <div class="ncards feat">${newsList.slice(0, 9).map(ncard).join('')}</div></div></section>

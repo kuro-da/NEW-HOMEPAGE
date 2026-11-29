@@ -28,7 +28,6 @@
 .slider[data-manual] .hero1 img.h1-logo { filter: brightness(0) invert(1); }
 .ctrl .dots button i { animation: none; }
 .ctrl .dots button.on i { width: 100%; }
-.home-intro { max-width: 70ch; margin: 24px auto 0; line-height: 1.9; }
 .home-people-links { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 20px; }
 .home-people-links a { color: white; text-decoration: underline; text-underline-offset: .28em; }
 @media (max-width: 760px) { .home-proof-track { grid-auto-columns: min(82%, 310px); } }
