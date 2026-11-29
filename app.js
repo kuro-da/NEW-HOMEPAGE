@@ -73,7 +73,20 @@ document.addEventListener('click',e=>{
   const h=a.getAttribute('href')||'';
   if(a.hasAttribute('data-hikari'))dl('cta_click',{href:h,text:a.textContent.trim(),kind:'hikari',page_type:pageType,position:'hikari'}); // AIコンシェルジュ ヒカリの入口
   else if(h.startsWith('tel:'))dl('tel_click',{page_type:pageType,position:ctaPos(a)});
-  else if(/^(\.\.\/)*(contact|entry|selfcheck)\.html|job_offer\.html.*#entry/.test(h)){const k=(/[?&]kind=([a-z]+)/.exec(h)||[])[1]||'';dl('cta_click',{href:h,text:a.textContent.trim(),kind:k,page_type:pageType,position:ctaPos(a)})}
+  else if(/^(\.\.\/)*(contact|entry|selfcheck)\.html|job_offer\.html.*#entry/.test(h)){
+    const url = new URL(h, location.href);
+    const page = url.pathname.split('/').pop();
+    const destination = page === 'contact.html' ? 'contact' : page === 'selfcheck.html' ? 'selfcheck' : 'recruit';
+    dl('cta_click', {
+      href: h,
+      text: a.textContent.trim(),
+      kind: url.searchParams.get('kind') || '',
+      topic: url.searchParams.get('topic') || '',
+      destination,
+      page_type: pageType,
+      position: ctaPos(a),
+    });
+  }
 });
 if(/thanks\.html$/.test(location.pathname)){const q=new URLSearchParams(location.search);dl('thanks_view',{form:q.get('t')||'',kind:q.get('k')||'',topic:q.get('tp')||''})}
 
