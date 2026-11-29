@@ -9,15 +9,18 @@
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const closeButton = opening.querySelector('button');
-  const video = opening.querySelector('video');
+  const [city, people] = opening.querySelectorAll('video');
   let closing = false;
   let timer;
+  let nextShot;
 
   function finish(restoreFocus = false) {
     if (closing) return;
     closing = true;
     clearTimeout(timer);
-    video.pause();
+    clearTimeout(nextShot);
+    city.pause();
+    people.pause();
     opening.classList.add('is-leaving');
     setTimeout(() => {
       opening.close();
@@ -36,9 +39,12 @@
     event.preventDefault();
     finish(true);
   });
-  if (!reducedMotion && video.dataset.src) {
-    video.src = video.dataset.src;
-    video.play().catch(() => {});
+  if (!reducedMotion) {
+    city.src = city.dataset.src;
+    people.preload = 'auto';
+    people.src = people.dataset.src;
+    city.play().catch(() => {});
+    nextShot = setTimeout(() => people.play().catch(() => {}), 1500);
   }
-  timer = setTimeout(finish, reducedMotion ? 3300 : 4850);
+  timer = setTimeout(finish, reducedMotion ? 3300 : 5950);
 })();
