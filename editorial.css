@@ -80,6 +80,7 @@ main:has(> .proof-photo) .ncards.feat > .ncard:first-child h3 { font-size: clamp
 main:has(> .proof-photo) .pick > .pcard { min-height: 300px; }
 main:has(> .proof-photo) .pick .pcard .tx b { font-size: clamp(16px, 1.65vw, 22px); }
 main:has(> .proof-photo) .entre-banner .hn { font-size: clamp(105px, 12vw, 185px); }
+.spx-c[href="sites/book/index.html"] .spx-im img { object-fit: contain; object-position: center; padding: 8px; }
 @media (max-width: 520px) {
   main:has(> .proof-photo) .pick > .pcard { min-height: 230px; }
 }
