@@ -367,7 +367,7 @@ ${[['01', '社員と<br>その家族', 'n'], ['02', 'お客様', 'e'], ['03', '�
 <p class="lh-core">しあわせの<br>好循環<br><small>SPIRAL</small></p></div>
 <div class="lh-tx rv"><p class="lh-lead">社員一人ひとりが志を持って働くと、お客様のしあわせが生まれる。<br>お客様と一緒に、地域が元気になる。<br>地域が元気になると、会社は続き、また社員とその家族のしあわせにかえってくる。</p>
 <p>私たちは、自分たちだけがよくなる会社ではなく、地域の皆様、企業、団体、行政などとつながり、コミュニティーの力で地域の持続可能を実現していく会社でありたいと考えています。山梨の田んぼで、イベント会場で、学校で。仕事の外でも、地域の人たちと顔を合わせることを大切にしています。</p></div></div></div>
-<div class="wrap"><h3 class="lh-h rv"><small>WITH THE COMMUNITY</small>地域とつくる、しあわせ</h3>
+<div class="wrap"><h3 class="lh-h rv"><small>WITH THE COMMUNITY</small>地域として、ともにつくる。しあわせ</h3>
 <div class="lh-cards">${[
   ['mbstory/202605-agriyell.html', 'story/crop/202605-p5-1.jpg', '農業', '耕作放棄地を、もう一度実らせる', 'とうもろこし・ぶどう・お米・キウイフルーツ。後継者不足や耕作放棄地の課題に、企業の力で取り組んでいます。'],
   ['starlight/food-kitchencar-chiyo.html', 'business/food-kitchencar-1200.jpg', '食', '地域のイベントに、自分たちから出かける', 'キッチンカー「肉処 千代」は、十日市や花火大会など山梨のイベントに出店し、「食」をきっかけに人が集まる時間をつくっています。'],
