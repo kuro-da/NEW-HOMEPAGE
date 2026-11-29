@@ -41,6 +41,16 @@ function inbox_token(string $dir): string
     return strlen($t) >= 24 ? $t : '';
 }
 
+/** Shared key for server-to-server posts to send.php (AIコンシェル ヒカリ): HP_INQUIRY_KEY or <queue>/hikari-key.txt, 24+ chars */
+function inbox_server_key(string $dir): string
+{
+    $t = (string) getenv('HP_INQUIRY_KEY');
+    if ($t === '' && $dir !== '' && is_file("$dir/hikari-key.txt")) {
+        $t = trim((string) file_get_contents("$dir/hikari-key.txt"));
+    }
+    return strlen($t) >= 24 ? $t : '';
+}
+
 /** ids look like HP-20261018-1a2b3c */
 function inbox_id_ok(string $id): bool
 {

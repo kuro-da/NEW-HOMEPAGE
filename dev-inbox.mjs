@@ -3,6 +3,7 @@
 // The form posts here like it would to send.php. Nothing is mailed: the mail to info@ is written to <dir>/mail/*.txt,
 // and the inquiry waits in <dir>/new/ for AI案件ナビ (AI_NAVI_HP_INBOX_URL=http://localhost:4404/inbox.php).
 // <dir> is MB_DEV_INBOX_DIR or the OS temp folder. The pickup token is MB_DEV_INBOX_TOKEN (printed at start if not set).
+// Server-to-server posts (AIコンシェル ヒカリ) send the header X-HP-Inquiry-Key = HP_INQUIRY_KEY (24+ chars), same as send.php.
 import { createServer } from 'node:http';
 import { readFile, writeFile, mkdir, readdir, rename } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -25,6 +26,9 @@ const TOPICS = { sales: '営業AI（GROWTH PLUS+・AIテレアポ）', energy: '
 const CLIENTS = { yes: 'あり', no: 'はじめて', unknown: '分からない' };
 const VIAS = { mail: 'メール', tel: '電話', online: 'オンライン', visit: '訪問' };
 const WEEK = '日月火水木金土';
+const SERVER_KEY = (process.env.HP_INQUIRY_KEY || '').length >= 24 ? process.env.HP_INQUIRY_KEY : '';
+const SOURCES = { hikari: 'AIコンシェル ヒカリ' };
+const sameKey = (got) => { const a = Buffer.from(got || ''); const b = Buffer.from(SERVER_KEY); return !!SERVER_KEY && a.length === b.length && timingSafeEqual(a, b); };
 
 for (const s of ['new', 'done', 'mail']) await mkdir(join(DIR, s), { recursive: true });
 const json = (res, status, data) => res.writeHead(status, { 'content-type': 'application/json; charset=utf-8' }).end(JSON.stringify(data));
@@ -33,11 +37,17 @@ const ymd = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOStri
 async function send(req, res) {
   const fd = await new Request('http://x/', { method: 'POST', headers: req.headers, body: req, duplex: 'half' }).formData();
   const f = (k, n) => String(fd.get(k) ?? '').trim().slice(0, n);
-  if (f('website', 200)) return json(res, 200, { ok: true });
+  // send.php と同じ：合言葉のヘッダーが一致するときだけ、ブラウザ向けの確認（website・agree・候補日）を通す
+  const gotKey = String(req.headers['x-hp-inquiry-key'] || '');
+  const trusted = sameKey(gotKey);
+  if (gotKey && !trusted) return json(res, 403, { ok: false });
+  const source = trusted && SOURCES[f('source', 20)] ? f('source', 20) : '';
+  if (!trusted && f('website', 200)) return json(res, 200, { ok: true });
   const kind = f('kind', 20);
   const name = f('name', 100);
   const email = f('email', 200);
-  if (!name || !kind || f('agree', 5) !== '1' || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json(res, 400, { ok: false });
+  const emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+  if (!name || !kind || (!trusted && f('agree', 5) !== '1') || (!emailOk && !(trusted && !email))) return json(res, 400, { ok: false });
   const t = new Date();
   t.setDate(t.getDate() + 1);
   const m = new Date();
@@ -59,7 +69,7 @@ async function send(req, res) {
     const hm = (n) => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
     if (!slots.some((s) => s.date === d && s.time === tm && s.start === st)) slots.push({ date: d, time: tm, start: st, label: st ? `${day}${st}〜${hm(mm + 60)}` : `${day}${TIMES[tm]}` });
   }
-  if (['consult', 'quote'].includes(kind) && slots.length < 1) return json(res, 400, { ok: false }); // 2026-11-29 send.php と同じ（無料診断・資料請求は希望日なしで可）
+  if (['consult', 'quote'].includes(kind) && slots.length < 1 && !trusted) return json(res, 400, { ok: false }); // 2026-11-29 send.php と同じ（無料診断・資料請求は希望日なしで可）
   if ((f('type', 10) || (fd.has('status') || fd.has('kana') ? 'entry' : 'contact')) === 'contact' && !f('company', 200)) return json(res, 400, { ok: false });
   let voice = null;
   const v = fd.get('voice');
@@ -73,12 +83,19 @@ async function send(req, res) {
     id, receivedAt: new Date().toISOString(), kind, kindLabel: KINDS[kind] || kind, topic: f('topic', 20), topicLabel: TOPICS[f('topic', 20)] || '',
     company: f('company', 200), name, email, tel: f('tel', 40), clientLabel: CLIENTS[f('client', 10)] || '', viaLabel: VIAS[f('via', 10)] || '',
     msg: f('msg', 4000), sc: f('sc', 300).replace(/[^a-z0-9,-]/g, ''), slots,
+    source: source || 'hp', sourceLabel: SOURCES[source] || 'HPお問い合わせ', page: source ? f('page', 300).replace(/[\r\n]/g, ' ') : '', ref: source ? f('ref', 40).replace(/[^A-Za-z0-9-]/g, '') : '',
     audio: voice ? { name: `voice-${id}.${voice.ext}`, type: voice.type, bytes: voice.bytes, seconds: voice.seconds } : null,
   };
-  const mail = [`件名: 【HPお問い合わせ】${item.kindLabel}（${item.company} ${name} 様）${slots.length ? `［候補日${slots.length}件］` : ''} ${id}`, `宛先: info@media-b.com / 返信先: ${email}`, '',
-    `受付番号: ${id}`, `会社名: ${item.company}`, `お名前: ${name}`, `メール: ${email}`, `電話: ${item.tel}`, '', '■ ご提案のお打ち合わせ 希望日時',
+  const tag = source ? `【${SOURCES[source]}】` : '【HPお問い合わせ】';
+  const mail = [`件名: ${tag}${item.kindLabel}（${item.company} ${name} 様）${slots.length ? `［候補日${slots.length}件］` : ''} ${id}`, `宛先: info@media-b.com / 返信先: ${emailOk ? email : '（なし）'}`, '',
+    `受付番号: ${id}`, ...(source ? [`受付元: ${SOURCES[source]}${item.ref ? `（受付番号 ${item.ref}）` : ''}`, ...(item.page ? [`入口ページ: ${item.page}`] : [])] : []), `会社名: ${item.company}`, `お名前: ${name}`, `メール: ${email}`, `電話: ${item.tel}`, '', '■ ご提案のお打ち合わせ 希望日時',
     ...(slots.length ? slots.map((s, i) => `  第${i + 1}希望: ${s.label}`) : ['  （指定なし）']), `■ 音声メッセージ: ${voice ? `あり（約${voice.seconds}秒・添付 ${item.audio.name}）` : 'なし'}`, '', '■ お問い合わせ内容', item.msg].join('\n');
   await writeFile(join(DIR, 'mail', `${id}.txt`), mail);
+  if (source || !emailOk) { // send.php と同じ：ヒカリからの受付・メールなしには自動返信しない
+    await writeFile(join(DIR, 'new', `${id}.json`), JSON.stringify(item, null, 1));
+    console.log(`受付 ${id}（${item.sourceLabel}。メールの写し: ${join(DIR, 'mail', id + '.txt')}・自動返信なし）`);
+    return json(res, 200, { ok: true });
+  }
   // お客様への自動返信（send.php と同じ雛形）。ローカルでは送らず、写しをファイルに残す
   const reply = [`件名: 【メディアブレイン】お問い合わせを受け付けました（受付番号 ${id}）`, `宛先: ${email} / 差出人・返信先: info@media-b.com`, '',
     ...(item.company ? [item.company] : []), `${name} 様`, '', 'このたびは、株式会社メディアブレインにお問い合わせいただき、ありがとうございます。', '以下の内容で受け付けました。', '',
