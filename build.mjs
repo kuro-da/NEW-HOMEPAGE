@@ -1633,14 +1633,21 @@ const homeHighlights = [
   ['メディア掲載', '2026-08', '『日経トップリーダー』で代表の著書を紹介', 'news/2026-08-nikkei-top-leader.html'],
 ];
 page('index.html', '山梨・甲府のOA・ICT、AI・DX支援', '山梨県甲府市の株式会社メディアブレイン。複合機・ICTからAI・DX、営業支援、ホームページ制作、人財育成まで、中小企業の経営と働く人を支えます。', `
-<section class="home-opening" aria-labelledby="home-title">
-<div class="home-opening-copy">
-<p>山梨・甲府のOA・ICT総合商社</p>
-<h1 id="home-title">会社の明日を変える。<span>働く人の今日から。</span></h1>
-<p class="home-opening-lead">毎日の手間がひとつ減る。お客様と話せる時間が増える。挑戦したい仕事に手を挙げられる。株式会社メディアブレインは、山梨県甲府市から、中小企業とそこで働く一人ひとりの変化を支えます。</p>
-<div class="home-opening-actions" data-pos="hero"><a class="btn" href="contact.html">事業の課題を相談する →</a><a class="btn home-outline" href="${RU('entry')}">採用に応募する →</a></div>
-</div><img class="home-opening-image" src="${A('company-team.jpg')}" alt="メディアブレイン本社に集まった社員" width="2000" height="1333" fetchpriority="high" decoding="async">
-</section>
+<div class="slider" data-manual>
+<div class="slides">
+<div class="slide hero1 on" data-label="“こうなりたい”を、起こす会社。"><picture><source media="(max-width:760px)" srcset="${A('hero-sp-clean.webp')}"><img src="${A('hero1-clean.webp')}" alt="" fetchpriority="high"></picture>
+<div class="h1-in"><h1 class="h1-c">“こうなりたい”を、<br class="h1-br">起こす会社。</h1>
+<p class="h1-sub">会社の「こうなりたい」も、<br class="h1-br">働く人の「こうなりたい」も。</p><p class="h1-alt">オルタナティブカンパニー</p>
+<img class="h1-logo" src="${A('logo.png')}" alt="メディアブレイン" width="320" height="55">
+<div class="h1-b" data-pos="hero"><a class="btn white" href="contact.html">お問い合わせ</a><a class="btn line-w" href="${RU('entry')}">採用に応募</a></div></div>
+</div>
+<a class="slide gp-s" href="service.html#k-sales" data-label="GROWTH PLUS+ ― 営業にAIを実装する仕組みで、企業の成長発展と社員のしあわせが両立する社会を実現する"><div class="wrap gp-in"><div class="gp-in-t"><img class="gl" src="${A('gp-logo-horizontal.png')}" loading="lazy" alt="GROWTH PLUS+ AI MANAGEMENT PARTNER"><span class="gp-pill">「日本でいちばん大切にしたい会社」大賞 審査員特別賞 受賞企業がつくった。</span><b class="t">営業にAIを実装する仕組みで<br>企業の成長発展と社員の<em>しあわせ</em>が<br>両立する社会を実現する</b><span class="en">GROW PEOPLE. GROW BUSINESS.</span><span class="go">サービスの詳細はこちら →</span></div><img class="ph" src="${A('gp-photo-hero.jpg')}" loading="lazy" alt=""></div></a>
+<a class="slide bk-s" href="book.html" data-label="『「人生」も「会社」も一度ぜんぶ失ったからズバ抜けて働きがいのある職場を作ってみた』絶賛発売中"><div class="bk-l"><small>ダイヤモンド社刊　著：黒田 啓彰（メディアブレイン代表）</small><b>「人生」も「会社」も<br>一度ぜんぶ失ったから<br><span>ズバ抜けて</span>働きがいのある<br>職場を作ってみた</b><p>信頼度マイナス200%からのリスタート。<br>どん底を経験したからこそ語れる、本物の職場改革。</p></div><div class="bk-r"><em>絶賛発売中！</em><img src="${A('book-cover.webp')}" loading="lazy" alt="書籍の表紙" width="640" height="925"><span class="go">詳細はこちら →</span></div></a>
+<a class="slide dark" href="company.html" data-label="仲間と共に、同じ方向へ。">${ofi(4, 'オフィスで笑顔で話す社員', '50% 40%', '100vw', false)}<div class="cap"><span>OUR TEAM</span><b>仲間と共に、同じ方向へ。</b></div></a>
+</div></div>
+<div class="ctrl"><div class="wrap"><div class="dots"><button aria-label="1"><i></i></button><button aria-label="2"><i></i></button><button aria-label="3"><i></i></button><button aria-label="4"><i></i></button></div>
+<div class="arrows"><button class="prev" aria-label="前へ">←</button><button class="next" aria-label="次へ">→</button></div>
+<div class="tx"><b>PICK UP</b><span id="cap"></span></div></div></div>
 <section class="home-proof" aria-labelledby="home-proof-title"><div class="wrap">
 <div class="home-proof-head"><h2 id="home-proof-title">受賞・登壇・メディア掲載</h2><div class="home-proof-nav"><a href="news.html">お知らせ一覧 →</a><button type="button" data-proof-step="-1" aria-controls="home-proof-track" aria-label="前の実績" hidden>←</button><button type="button" data-proof-step="1" aria-controls="home-proof-track" aria-label="次の実績" hidden>→</button></div></div>
 <ul id="home-proof-track" class="home-proof-track" tabindex="0" aria-label="受賞・登壇・メディア掲載。横にスクロールできます">
@@ -1659,12 +1666,7 @@ ${homeHighlights.map(([category, date, title, href]) => `<li><a href="${href}"><
   }
 })();
 </script>
-<section class="home-paths" aria-labelledby="home-paths-title"><div class="wrap">
-<h2 id="home-paths-title">現場の困りごとから、一緒に考える。</h2>
-<p>複合機やネットワークでオフィスを支え、AIアプリ開発やDXで手作業を減らす。営業支援とホームページ制作でお客様との接点をつくる。カスタマーハラスメント対策、人財育成、インナーブランディングを通じて、安心して力を発揮できる職場づくりにも伴走します。</p>
-<div class="home-paths-grid"><article data-pos="home-services"><h3>毎日の仕事を、もっと進めやすく</h3><p>問い合わせ対応や情報共有など、改善したい業務からご相談いただけます。</p><ul><li><a href="ai-dev.html">AIアプリ開発・業務のDX →</a></li><li><a href="solutions.html">オフィス・組織の課題から探す →</a></li></ul></article>
-<article data-pos="home-services"><h3>問い合わせと応募につながるサイトへ</h3><p>集客や採用の課題を整理し、ホームページの制作から公開後の運用まで支援します。</p><ul><li><a href="contact.html?kind=trial&amp;topic=web">ホームページの無料診断を申し込む →</a></li><li><a href="works/fortis.html">ホームページのリニューアル事例を見る →</a></li></ul></article></div>
-</div></section>
+<div class="wrap"><p class="home-intro">山梨・甲府の株式会社メディアブレイン。複合機やICTでオフィスを支え、AI・DX、営業支援、ホームページ制作で中小企業の仕事を前に進めます。カスタマーハラスメント対策、人財育成、インナーブランディングを通じて、人が安心して力を発揮できる職場づくりにも伴走します。</p></div>
 
 <section><div class="wrap">
 ${sh('News', 'お知らせ', 'news.html')}
