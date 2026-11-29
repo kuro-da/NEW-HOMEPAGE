@@ -46,6 +46,11 @@ if ($gotKey !== '' && !$trusted) {
 }
 $sources = ['hikari' => 'AIコンシェル ヒカリ'];
 $source = $trusted && isset($sources[field('source', 20)]) ? field('source', 20) : '';
+// ヒカリ（HP上の軽いチャット窓）: ブラウザから直接送る。スパム対策・同意は通常どおり。希望日は担当者が後で決める
+$chat = !$trusted && field('chat', 2) === '1';
+if ($chat) {
+    $source = 'hikari';
+}
 
 // spam traps: hidden field must stay empty, and a human takes more than 3 seconds
 if (!$trusted && field('website', 200) !== '') {
@@ -110,7 +115,7 @@ if ($type === 'contact') {
         $slots[$d . $t . $s] ??= ['date' => $d, 'time' => $t, 'start' => $s, 'label' => $slotLabel];
     }
     $slots = array_values($slots);
-    if (in_array($kind, ['consult', 'quote'], true) && count($slots) < 1 && !$trusted) { // ヒカリ: the sales rep sets the date later
+    if (in_array($kind, ['consult', 'quote'], true) && count($slots) < 1 && !$trusted && !$chat) { // ヒカリ: the sales rep sets the date later
         done(false, 400);
     }
 }

@@ -3134,3 +3134,30 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
   .hk-tip,.hk-tip.hk-up{right:12px;bottom:calc(124px + env(safe-area-inset-bottom));max-width:220px;font-size:13px}
 }
 @media print{.hk-pop,.hk-tip{display:none}}
+/* ヒカリ（軽いチャット窓）2026-11-29: iframe をやめ、HP上で会話の形で受け付ける */
+.hk-fab{grid-template-columns:auto auto;align-items:center;column-gap:8px;padding:6px 14px 6px 6px;border-radius:999px}
+.hk-fab img{grid-row:span 2;width:40px;height:40px;border-radius:50%;object-fit:cover}
+.hk-fab small,.hk-fab b{justify-self:start}
+.hk-pop{height:min(600px,calc(100vh - 110px));border-radius:12px;overflow:hidden}
+.hk-pop-h img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #fff}
+.hk-pop-h b small{display:block;font-size:11px;font-weight:700;opacity:.9}
+.hk-log{flex:1;overflow-y:auto;padding:16px 14px;background:#f7f5f3;display:flex;flex-direction:column;gap:12px}
+.hk-m{display:flex;gap:8px;align-items:flex-start;max-width:92%}
+.hk-m img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none}
+.hk-m p{background:#fff;border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:10px 12px;font-size:14px;line-height:1.7;margin:0}
+.hk-m p a{color:var(--red);font-weight:700}
+.hk-m.me{align-self:flex-end}
+.hk-m.me p{background:var(--red);color:#fff;border-color:var(--red);border-radius:14px 4px 14px 14px}
+.hk-foot{padding:12px;border-top:1px solid var(--line);background:#fff;max-height:55%;overflow-y:auto}
+.hk-foot:empty{display:none}
+.hk-ch{display:flex;flex-wrap:wrap;gap:8px}
+.hk-ch button{border:1px solid var(--red);background:#fff;color:var(--red);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer;line-height:1.4}
+.hk-ch button:hover{background:var(--red);color:#fff}
+.hk-foot form{display:grid;gap:8px}
+.hk-foot textarea,.hk-foot input:not([type=checkbox]){width:100%;border:1px solid #c9c4bf;border-radius:6px;padding:10px 12px;font-size:16px;font-family:inherit}
+.hk-foot .btn{justify-self:end;padding:10px 22px}
+.hk-ag{font-size:13px;display:flex;gap:6px;align-items:center}
+.hk-ag a{color:var(--red);text-decoration:underline}
+.hk-er{color:#b3140f;font-size:13px;margin:0}
+.hk-hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+@media (max-width:760px){.hk-pop{border-radius:0;height:100dvh}.hk-fab img{width:34px;height:34px}}

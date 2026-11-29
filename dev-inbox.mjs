@@ -41,7 +41,8 @@ async function send(req, res) {
   const gotKey = String(req.headers['x-hp-inquiry-key'] || '');
   const trusted = sameKey(gotKey);
   if (gotKey && !trusted) return json(res, 403, { ok: false });
-  const source = trusted && SOURCES[f('source', 20)] ? f('source', 20) : '';
+  const chat = !trusted && f('chat', 2) === '1'; // ヒカリ（HP上の軽いチャット窓）。send.php と同じ
+  const source = trusted && SOURCES[f('source', 20)] ? f('source', 20) : (chat ? 'hikari' : '');
   if (!trusted && f('website', 200)) return json(res, 200, { ok: true });
   const kind = f('kind', 20);
   const name = f('name', 100);
@@ -69,7 +70,7 @@ async function send(req, res) {
     const hm = (n) => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
     if (!slots.some((s) => s.date === d && s.time === tm && s.start === st)) slots.push({ date: d, time: tm, start: st, label: st ? `${day}${st}〜${hm(mm + 60)}` : `${day}${TIMES[tm]}` });
   }
-  if (['consult', 'quote'].includes(kind) && slots.length < 1 && !trusted) return json(res, 400, { ok: false }); // 2026-11-29 send.php と同じ（無料診断・資料請求は希望日なしで可）
+  if (['consult', 'quote'].includes(kind) && slots.length < 1 && !trusted && !chat) return json(res, 400, { ok: false }); // 2026-11-29 send.php と同じ（無料診断・資料請求は希望日なしで可）
   if ((f('type', 10) || (fd.has('status') || fd.has('kana') ? 'entry' : 'contact')) === 'contact' && !f('company', 200)) return json(res, 400, { ok: false });
   let voice = null;
   const v = fd.get('voice');

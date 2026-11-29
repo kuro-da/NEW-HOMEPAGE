@@ -57,9 +57,10 @@ const SNS = {
 const PRIVACY = 'privacy.html';
 // AIコンシェルジュ「ヒカリ」の入口（右下の浮きボタン・お問い合わせページ・課題ページ末）。URL はここ1か所。
 // 空文字 '' にすると入口がすべて消える（公開のときに本番の URL へ切り替える）。今は社内LANでの試験用（2026-11-29）
-const HIKARI_URL = 'http://192.168.12.171:4420/hikari';
+// ヒカリは HP上の軽いチャット窓（app.js）。リンク先はJSが使えない時の受け皿（お問い合わせページ）。空にすると入口は全部消える
+const HIKARI_URL = 'contact.html';
 // 入口のリンク: 新しいタブで開き、?from=<ページのパス> でヒカリ側に入口ページを知らせる（ヒカリの assist.js が受ける）。クリックは app.js が cta_click（position: hikari）で数える
-const hkLink = (file, cls, inner, label) => HIKARI_URL ? `<a class="${cls}" href="${HIKARI_URL}?from=${encodeURIComponent('/' + file)}" target="_blank" rel="noopener" data-hikari${label ? ` aria-label="${label}"` : ''}>${inner}</a>` : '';
+const hkLink = (file, cls, inner, label) => HIKARI_URL ? `<a class="${cls}" href="${HIKARI_URL}" data-hikari${label ? ` aria-label="${label}"` : ''}>${inner}</a>` : '';
 // 紹介文はヒカリのページに書いてあることだけ（価格・契約はお約束しない、もヒカリのページの記載どおり）
 const HK_LEAD = 'コピー機・パソコン・トナーから、セキュリティ・ホームページ・AIまで。法人のお客様向けのAIご相談窓口「ヒカリ」がご要望を伺い、担当におつなぎします（価格や契約のお約束はしません）。';
 // 企業定義文（トップのキャッチコピーの下と Organization の description で共用。事業名はサイト内に実在するもののみ）
