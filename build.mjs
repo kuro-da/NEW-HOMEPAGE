@@ -113,7 +113,7 @@ const head = (title, desc, css = '', cls = '', file = '', noindex = false) => `<
 <link rel="icon" href="${A('icon-mb.png')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=${css ? 'Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Anton&family=Cinzel:wght@700;900&family=Zen+Antique&family=Alfa+Slab+One&family=Poppins:wght@700;800&family=Zen+Kaku+Gothic+New:wght@700;900&family=Noto+Serif+JP:wght@900&family=Montserrat:wght@600;700&family=Shippori+Mincho+B1:wght@700;800' : 'Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Montserrat:wght@600;700&family=Shippori+Mincho+B1:wght@700;800'}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">${css}</head><body${cls}>`;
+<link rel="stylesheet" href="style.css">${css}${['index.html', 'vision.html', 'growth360.html', 'e1000.html'].includes(file) ? '<link rel="stylesheet" href="editorial.css">' : ''}</head><body${cls}>`;
 
 const splash = `<div id="splash" aria-hidden="true"><div class="in"><img class="l" src="${A('logo.png')}" alt=""><div class="bar"><i></i></div><div class="tg">GRIT FOR THE CUSTOMER</div></div></div>`;
 
@@ -164,11 +164,11 @@ const AI_GRP_OF = (sl) => { const k = String(sl).replace(/^ai-/, ''); const m = 
 const AI_GOF = { knowledge: 'docs', document: 'docs', reading: 'docs', chat: 'customer', sales: 'sales', app: 'app', custom: 'app', literacy: 'app' };
 const faqSec = (faq, cls = '') => faq?.length ? `<section${cls}><div class="wrap">${sh('FAQ', 'よくあるご質問')}<div class="faq">${faq.map(([q, an]) => `<details class="rv"><summary>${esc(q)}</summary><p>${esc(an)}</p></details>`).join('')}</div><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, an]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: an } })) })}</script></div></section>` : '';
 const G360 = [
-  { n: 'GROWTH PLUS+', en: 'SALES', h: '営業が育ち、売上が伸びる', p: '一人ひとりの成長を支える、営業の成長支援アプリケーション。AIが個性に合わせて声をかけ、朝・昼・夜の短いサイクルで行動を習慣に変えます。', href: 'sites/growth/index.html', img: 'jp-manager.jpg' },
-  { n: 'GROWTH LAB', en: 'SHOP', h: '山梨のお店を、デジタルで育てる', p: 'まずはGoogleマップ（MEO）診断で、ビジネスプロフィール・地図での表示・口コミを調べ、KGI・KPIまで入った現状レポートをお渡しします。お店の現場を知る私たちが、一緒に考えます。', href: 'sites/growth-lab/index.html', img: 'svc-retail.jpg' },
-  { n: 'GROWTH PRINTER', en: 'PRINT', sub: 'Gプリ', h: '初期費用0円で、プリンターを', p: '本体費用と導入費用が無料で、初期費用0円で導入できるプリンターのサービス（導入には一部条件があります）。', href: 'products/gift-printer.html', img: 'jp-docs.jpg' },
-  { n: 'GROWTH CYBER PROTECT', en: 'SECURITY', h: '会社の情報を、守り続ける', p: 'Acronis のセキュリティとバックアップを使い、ウイルス対策・パソコンの管理・データの復元を1つの画面で。1台・月額500円（税抜）から始められます。', href: 'growth-cyber-protect.html', img: 'svc-security.jpg' },
-  { n: 'GROWTH MEDIA', en: 'MEDIA', sub: '社内報', h: '会社の想いを、伝わる形に', p: '紙の社内報、デジタルブック、Webまで。会社の考え方と社員の様子を伝える社内報を、企画から制作します。', href: 'newsletter-service.html', img: 'jp-meeting.jpg' },
+  { n: 'GROWTH PLUS+', en: 'SALES', h: '営業が育ち、売上が伸びる', p: '一人ひとりの成長を支える、営業の成長支援アプリケーション。AIが個性に合わせて声をかけ、朝・昼・夜の短いサイクルで行動を習慣に変えます。', href: 'sites/growth/index.html', img: 'svc-sales2.webp' },
+  { n: 'GROWTH LAB', en: 'SHOP', h: '山梨のお店を、デジタルで育てる', p: 'まずはGoogleマップ（MEO）診断で、ビジネスプロフィール・地図での表示・口コミを調べ、KGI・KPIまで入った現状レポートをお渡しします。お店の現場を知る私たちが、一緒に考えます。', href: 'sites/growth-lab/index.html', img: 'jp-counter.webp' },
+  { n: 'GROWTH PRINTER', en: 'PRINT', sub: 'Gプリ', h: '初期費用0円で、プリンターを', p: '本体費用と導入費用が無料で、初期費用0円で導入できるプリンターのサービス（導入には一部条件があります）。', href: 'products/gift-printer.html', img: 'jp-accounting.webp' },
+  { n: 'GROWTH CYBER PROTECT', en: 'SECURITY', h: '会社の情報を、守り続ける', p: 'Acronis のセキュリティとバックアップを使い、ウイルス対策・パソコンの管理・データの復元を1つの画面で。1台・月額500円（税抜）から始められます。', href: 'growth-cyber-protect.html', img: 'svc-security.webp' },
+  { n: 'GROWTH MEDIA', en: 'MEDIA', sub: '社内報', h: '会社の想いを、伝わる形に', p: '紙の社内報、デジタルブック、Webまで。会社の考え方と社員の様子を伝える社内報を、企画から制作します。', href: 'newsletter-service.html', img: 'jp-booklet.webp' },
 ];
 const phero = (en, ja, lead) => `<div class="phero" data-en="${en}"><div class="wrap">
 <div class="crumb"><a href="index.html">HOME</a> / ${ja}</div><div class="en-l">${en.toUpperCase()}</div><h1>${ja}</h1>${lead ? `<p class="lead" style="margin-top:16px">${lead}</p>` : ''}</div></div>`;
@@ -336,7 +336,14 @@ ${sh('Philosophy', '経営理念・心得・ブランドビジョン', 'vision.h
 
 const badge = (en, ja, desc) => `<div class="bdg rv"><b>${en}</b><small>${ja}</small><hr><p>${desc}</p></div>`;
 
-page('vision.html', 'ビジョン｜経営理念・心得・ブランドビジョン', '経営理念「しあわせの好循環スパイラルの構築」、メディアブレインの心得、ブランドビジョン「あなたとつくる、いまとミライ」。', phero('Vision', '経営理念・心得・ブランドビジョン', '私たちが働く「なぜ？」と、私たちの在り方。') + `
+page('vision.html', 'ビジョン｜経営理念・心得・ブランドビジョン', '経営理念「しあわせの好循環スパイラルの構築」、メディアブレインの心得、ブランドビジョン「あなたとつくる、いまとミライ」。', `
+<section class="vision-opening" aria-labelledby="vision-title">
+  ${ofi(11, '', '50% 48%', '100vw', false)}
+  <div class="wrap vision-opening-copy"><p>メディアブレインの経営理念</p>
+  <h1 id="vision-title">しあわせの<br>好循環を、つくる。</h1>
+  <p>一人ひとりが志を持ち、仕事に情熱を注げること。そのしあわせを、家族へ、お客様へ、地域へつないでいく。</p>
+  <a class="btn white" href="#philosophy">しあわせの好循環スパイラルを読む ↓</a></div>
+</section>
 <section style="padding-block:40px 0"><div class="wrap"><div class="qchips rv"><a href="#philosophy"><b>01</b>経営理念</a><a href="#kokoroe"><b>02</b>メディアブレインの心得</a><a href="#brand"><b>03</b>ブランドビジョン</a></div></div></section>
 
 <section class="ob" id="philosophy"><div class="wrap ob-g">
@@ -1457,36 +1464,18 @@ var wk=D.wk[tp]||[],w=sec.querySelector('[data-th=wk]');if(wk.length){w.href=wk[
 // ---------- ENTREPRENEURSHIP 1000（2026-10-29 黒田さん「前のほうがいい」で本番デザインに戻した。新デザイン案は e1000-v2.html） (manifesto; text from 「私たちが本気でやろうとしていることは」) ----------
 const ln = (...t) => t.map((x) => `<span class="rv">${x}</span>`).join('');
 page('e1000.html', 'ENTREPRENEURSHIP 1000', '1000社。1000人のアントレプレナー。私たちが本気でやろうとしていること。', `
-<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
-<filter id="aged" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
-<feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="7" result="warp"/>
-<feDisplacementMap in="SourceGraphic" in2="warp" scale="7" xChannelSelector="R" yChannelSelector="G" result="rough"/>
-<feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="3" seed="11" result="grain"/>
-<feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  12 0 0 0 -2.2" result="wear"/>
-<feComposite in="rough" in2="wear" operator="in" result="worn"/>
-<feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="4" result="stain"/>
-<feColorMatrix in="stain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.1 0 0 0 0.42" result="stainA"/>
-<feComposite in="worn" in2="stainA" operator="in"/>
-</filter>
-<filter id="aged2" x="-3%" y="-6%" width="106%" height="112%" color-interpolation-filters="sRGB">
-<feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="5" result="warp"/>
-<feDisplacementMap in="SourceGraphic" in2="warp" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="rough"/>
-<feTurbulence type="fractalNoise" baseFrequency="0.3" numOctaves="2" seed="9" result="grain"/>
-<feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  12 0 0 0 -2.2" result="wear"/>
-<feComposite in="rough" in2="wear" operator="in"/>
-</filter></defs></svg>
-<section class="e-hero"><div class="bgp" aria-hidden="true"></div><div class="wall-wrap" aria-hidden="true"><div class="wall-fly"><div class="wall" id="wall"></div></div></div><div class="wall-v" aria-hidden="true"></div><div class="hud tl" aria-hidden="true">Media Brain<i></i>Entrepreneurship 1000</div><div class="hud tr" aria-hidden="true">One Thousand<i></i>2026</div><div class="hud bl" aria-hidden="true">Yamanashi, Japan<i></i>Since 2008</div><div class="hud br" aria-hidden="true"><span>Scroll</span><b></b></div><div class="wrap e-c">
-<div class="lock"><div class="e-title"><span class="jp">アントレプレナーシップ</span><div class="ttl" data-chars data-to="1">Entrepreneurship</div></div>
-<div class="big1000"><div class="zap" data-text="1000" aria-label="1000"><span>1000</span></div></div></div>
-<div class="e-after">
-<h1 data-chars data-to=".92">1000社。1000人のアントレプレナー。</h1>
-<p data-chars data-to=".72">私たちが本気でやろうとしていることは、
-ただの事業拡大でも、成功者を増やすことでもない。</p></div>
-<div class="e-scroll">SCROLL</div></div></section>
+
+<section class="entre-opening" aria-labelledby="entre-title">
+  <picture><source media="(max-width:760px)" srcset="assets/office-2026/office-11-800.webp"><img src="assets/office-2026/office-11-1600.webp" alt="" fetchpriority="high"></picture>
+  <div class="wrap entre-opening-copy"><p class="entre-name">ENTREPRENEURSHIP <strong>1000</strong></p>
+  <h1 id="entre-title">この街の未来を、<br><em>自分の手でつくる。</em></h1>
+  <p>山梨から、1000社と1000人のアントレプレナーを。<br>「この街をこうしたい」という一人の意志から、すべては始まる。</p>
+  <div class="entre-actions"><a class="btn" href="#entre-join">この挑戦に参加する →</a><a class="btn line-w" href="#entre-manifesto">マニフェストを読む ↓</a></div></div>
+</section>
 
 <div class="e-marq" aria-hidden="true"><div>${'<span>ONE THOUSAND ENTREPRENEURS</span><span>1000 COMPANIES</span><span>1000 CHALLENGES</span><span>RUN THE CIRCLE OF LIFE POWER</span>'.repeat(2)}</div></div>
 
-<section class="ch ph" style="--bg:url(assets/p-mind.jpg)"><div class="wrap">
+<section class="ch ph" id="entre-manifesto" style="--bg:url(assets/p-mind.jpg)"><div class="wrap">
 <div class="no rv">01 ／ MANIFESTO</div>
 <h2 class="rv">それは単なる数字ではない。</h2>
 <h2 class="rv hot-t">“生き方の選択肢”を、<br>この社会に取り戻すための挑戦だ。</h2>
@@ -1543,7 +1532,7 @@ ${ln('「この街をこうしたい」「こんな未来を残したい」そ�
 <h2 class="rv xl">その事業は、<br>その挑戦は、<br><em>生きる力を回しているか。</em></h2>
 <p class="rv">この問いに、真正面から向き合い続ける。それが、私たちの経営である。</p>
 <p class="rv" style="margin-top:20px;color:#9d9da6;font-size:13px">メディアブレインのミッション ― 「1000社1000人の志の創出を、応援で溢れる地域づくりを実現し、共感と調和を通じて、歓喜と感動に満ちた未来を共に形創る」（<a href="vision.html#brand" style="border-bottom:1px solid #666">ブランドビジョン</a>）</p>
-<div class="rv" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:36px"><a class="btn" href="contact.html">1000のうちの一人になる →</a><a class="btn line-w" href="vision.html">経営理念を見る</a></div></div></section>`, { css: '<link rel="stylesheet" href="e1000.css">', cls: ' class="e"', noCta: true });
+<div class="rv" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:36px"><a class="btn" id="entre-join" href="contact.html?kind=consult&amp;ref=ENTRE%201000">1000のうちの一人になる →</a><a class="btn line-w" href="vision.html">経営理念を見る</a></div></div></section>`, { css: '<link rel="stylesheet" href="e1000.css">', cls: ' class="e"', noCta: true });
 
 // ---------- ENTREPRENEURSHIP 1000 新デザイン（2026-10-29 黒田さん依頼「今のものも保存して、新しいものに」）。案として e1000-v2.html に保存（noindex） ----------
 // コンセプト: 「1000の点」。1000人のアントレプレナーを1000個の点で表し、一つずつ灯っていく。文言は旧デザインと同じ（マニフェスト原文）。黒基調。
@@ -1626,11 +1615,11 @@ ${e2ln('一人の挑戦が、誰かを支え、その支えが、また次の挑
 
 
 const homeHighlights = [
-  ['受賞', '2025-03', '「日本でいちばん大切にしたい会社」大賞 審査員特別賞', 'book.html'],
-  ['講演', '2026-10', '甲斐市立敷島中学校で「山梨で起業しよう！」', 'news/2026-10-shikishima-jhs-lecture.html'],
-  ['メディア掲載', '2026-09', 'BizHintに代表・黒田啓彰のインタビュー掲載', 'news/2026-09-bizhint.html'],
-  ['講演', '2026-08', 'やまなし若者サポートステーションで職業人講話', 'news/2026-08-saposute-lecture.html'],
-  ['メディア掲載', '2026-08', '『日経トップリーダー』で代表の著書を紹介', 'news/2026-08-nikkei-top-leader.html'],
+  ['受賞', '2025-03', '「日本でいちばん大切にしたい会社」大賞 審査員特別賞', 'book.html', 'book-cover.webp'],
+  ['講演', '2026-10', '甲斐市立敷島中学校で「山梨で起業しよう！」', 'news/2026-10-shikishima-jhs-lecture.html', 'news/2026-10-shikishima-jhs-lecture-3.jpg'],
+  ['メディア掲載', '2026-09', 'BizHintに代表・黒田啓彰のインタビュー掲載', 'news/2026-09-bizhint.html', 'news/2026-09-bizhint-1-thumb.jpg'],
+  ['講演', '2026-08', 'やまなし若者サポートステーションで職業人講話', 'news/2026-08-saposute-lecture.html', 'news/2026-08-saposute-lecture-1.jpg'],
+  ['メディア掲載', '2026-08', '『日経トップリーダー』で代表の著書を紹介', 'news/2026-08-nikkei-top-leader.html', 'news/2026-08-nikkei-top-leader-1-thumb.jpg'],
 ];
 page('index.html', '山梨・甲府のOA・ICT、AI・DX支援', '山梨県甲府市の株式会社メディアブレイン。複合機・ICTからAI・DX、営業支援、ホームページ制作、人財育成まで、中小企業の経営と働く人を支えます。', `
 <div class="slider" data-manual>
@@ -1648,24 +1637,30 @@ page('index.html', '山梨・甲府のOA・ICT、AI・DX支援', '山梨県甲�
 <div class="ctrl"><div class="wrap"><div class="dots"><button aria-label="1"><i></i></button><button aria-label="2"><i></i></button><button aria-label="3"><i></i></button><button aria-label="4"><i></i></button></div>
 <div class="arrows"><button class="prev" aria-label="前へ">←</button><button class="next" aria-label="次へ">→</button></div>
 <div class="tx"><b>PICK UP</b><span id="cap"></span></div></div></div>
-<section class="home-proof" aria-labelledby="home-proof-title"><div class="wrap">
-<div class="home-proof-head"><h2 id="home-proof-title">受賞・登壇・メディア掲載</h2><div class="home-proof-nav"><a href="news.html">お知らせ一覧 →</a><button type="button" data-proof-step="-1" aria-controls="home-proof-track" aria-label="前の実績" hidden>←</button><button type="button" data-proof-step="1" aria-controls="home-proof-track" aria-label="次の実績" hidden>→</button></div></div>
-<ul id="home-proof-track" class="home-proof-track" tabindex="0" aria-label="受賞・登壇・メディア掲載。横にスクロールできます">
-${homeHighlights.map(([category, date, title, href]) => `<li><a href="${href}"><small>${category} ／ <time datetime="${date}">${date.replace('-', '年')}月</time></small><strong>${esc(title)}</strong></a></li>`).join('')}
-</ul></div></section>
+
+<section class="home-proof proof-photo" aria-labelledby="home-proof-title"><div class="wrap">
+<div class="home-proof-head"><h2 id="home-proof-title">受賞・登壇・メディア掲載</h2><div class="home-proof-nav"><a href="news.html">お知らせ一覧 →</a><button type="button" id="proof-pause" aria-controls="home-proof-track" hidden>一時停止</button></div></div>
+<div class="proof-window" id="home-proof-track" tabindex="0" aria-label="受賞・登壇・メディア掲載。横にスクロールできます"><div class="proof-belt">
+${[false,true].map(copy => `<ul class="proof-group"${copy ? ' aria-hidden="true"' : ''}>${homeHighlights.map(([category,date,title,href,image]) => `<li><a href="${href}"${copy ? ' tabindex="-1"' : ''}><img src="${A(image)}" alt="" loading="lazy" decoding="async"><span><small>${category} ／ <time datetime="${date}">${date.replace('-', '年')}月</time></small><strong>${esc(title)}</strong></span></a></li>`).join('')}</ul>`).join('')}
+</div></div></div></section>
 <script>
 (() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const button = document.getElementById('proof-pause');
   const track = document.getElementById('home-proof-track');
-  for (const button of document.querySelectorAll('[data-proof-step]')) {
-    button.hidden = false;
-    button.addEventListener('click', () => {
-      const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
-      const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
-      track.scrollBy({ left: step * Number(button.dataset.proofStep), behavior });
-    });
-  }
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    const paused = track.classList.toggle('is-paused');
+    button.textContent = paused ? '再生' : '一時停止';
+  });
 })();
 </script>
+<section class="home-growth" aria-labelledby="home-growth-title"><div class="wrap home-growth-grid">
+<div><img class="home-growth-logo" src="assets/gp-logo-horizontal.png" alt="GROWTH PLUS+" loading="lazy">
+<h2 id="home-growth-title">営業の365日。</h2><p>成果が出るまでの迷いも、次の一歩も。営業パーソンの一年を通して、AIが日々の営業活動をどう支えるかをご覧ください。</p>
+<div class="home-growth-links"><a class="btn" href="sites/growth-pd/index.html">営業パーソンの物語を見る →</a><a href="sites/growth/index.html">GROWTH PLUS+ の詳細</a></div></div>
+<video controls playsinline preload="none" poster="assets/video/poster/sp-prologue.jpg" aria-label="営業パーソンの一年 プロローグ"><source src="assets/video/sp-prologue.mp4" type="video/mp4"></video>
+</div></section>
 <div class="wrap"><p class="home-intro">山梨・甲府の株式会社メディアブレイン。複合機やICTでオフィスを支え、AI・DX、営業支援、ホームページ制作で中小企業の仕事を前に進めます。カスタマーハラスメント対策、人財育成、インナーブランディングを通じて、人が安心して力を発揮できる職場づくりにも伴走します。</p></div>
 
 <section><div class="wrap">
@@ -1696,7 +1691,7 @@ ${ofStrip([[2, '', '84% 40%'], [9, '', '62% 45%'], [6, '', '54% 40%'], [1, '', '
 <section class="soft"><div class="wrap">
 ${sh('Pick up', '注目のコンテンツ')}
 <div class="pick">
-<a class="pcard hotc rv" href="e1000.html"><div class="hn" aria-hidden="true"><span>1</span><span>0</span><span>0</span><span>0</span></div><div class="tx"><small>ENTREPRENEURSHIP 1000</small><b>1000社。1000人のアントレプレナー。<br>私たちが本気でやろうとしていること。</b></div></a>
+<a class="pcard hotc entre-banner" href="e1000.html#entre-join"><div class="hn" aria-hidden="true">1000</div><div class="tx"><small>ENTREPRENEURSHIP 1000</small><b>「この街をこうしたい」<br>その想いから、始めよう。</b><span>挑戦に参加する →</span></div></a>
 <div class="pcol"><a class="pcard gpc rv" href="service.html#k-sales"><img class="gl" src="${A('gp-logo-horizontal.png')}" alt="GROWTH PLUS+"><div class="tx"><small>NEW SERVICE</small><b>営業にAIを実装する。<br><span>社員の幸せと営業成果を、両立させる。</span></b></div></a>
 <a class="pcard rv" href="book.html">${ofi(10, '', '60% 40%')}<div class="tx"><small>BOOK</small><b>「人生」も「会社」も一度ぜんぶ失ったからズバ抜けて働きがいのある職場を作ってみた</b></div></a></div>
 </div>
@@ -3071,9 +3066,11 @@ page('ai-search.html', 'AI検索 無料診断｜ChatGPTやGeminiに、会社を�
 <p class="lead rv" style="max-width:820px">メディアブレインのホームページも、この6つの観点で見直しました。会社の説明文、数字の表示、構造化データ、AI向けの案内ファイルなどを整えています。自社で試して分かったことを、そのまま診断と改善に生かします。</p>
 <div class="gp-cta rv" style="margin-top:32px"><a class="btn" href="${WEB_CTA}">無料診断を申し込む →</a><a class="btn line" href="web.html">ホームページ制作（売れるHP）を見る</a></div></div></section>`);
 
-page('growth360.html','GROWTH 360｜会社の成長を、360度から支えるシリーズ', 'GROWTH PLUS+、GROWTH LAB、GROWTH PRINTER、GROWTH CYBER PROTECT、GROWTH MEDIA。営業・お店・印刷・セキュリティ・社内報まで、会社の成長を360度から支えるメディアブレインのシリーズです。', bigHero('GROWTH 360', 'GROWTH <span class="g360-n">360</span>', '営業、お店、印刷、セキュリティ、社内報。会社の成長を、360度から支えるメディアブレインのシリーズです。', STK('jp-handshake.jpg', 'svc-hero2.jpg')) + `
+page('growth360.html','GROWTH 360｜会社の成長を、360度から支えるシリーズ', 'GROWTH PLUS+、GROWTH LAB、GROWTH PRINTER、GROWTH CYBER PROTECT、GROWTH MEDIA。営業・お店・印刷・セキュリティ・社内報まで、会社の成長を360度から支えるメディアブレインのシリーズです。', `
+<section class="growth-opening"><img src="assets/stock/svc-hero2.webp" alt="" fetchpriority="high"><div class="wrap growth-opening-copy"><p>メディアブレインの成長支援シリーズ</p>
+<h1>GROWTH <em>360</em></h1><h2>会社の成長は、<br>いくつもの現場から。</h2><p>営業、店舗、印刷、セキュリティ、社内報。いま取り組みたい課題から、会社に合う支援を選べます。</p><a class="btn white" href="#growth-services">5つのサービスを見る ↓</a></div></section>
 <section><div class="wrap"><div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / GROWTH 360</div>
-<div class="g360-list">${G360.map((g, i) => `<a class="g360-c rv${g.soon ? ' is-soon' : ''}" href="${g.href}"><span class="g360-im">${STK(g.img) ? `<img src="assets/stock/${STK(g.img)}" alt="" loading="lazy">` : ''}<em>${String(i + 1).padStart(2, '0')}</em>${g.soon ? '<i class="g360-soon">COMING SOON</i>' : ''}</span><span class="g360-tx"><small>${g.en}</small><b>${esc(g.n)}${g.sub ? `<span>（${esc(g.sub)}）</span>` : ''}</b><strong>${esc(g.h)}</strong><span class="g360-p">${esc(g.p)}</span><u>${g.soon ? 'いまのセキュリティ対策を見る →' : '詳しく見る →'}</u></span></a>`).join('')}</div>
+<div class="g360-list growth-catalog" id="growth-services">${G360.map((g, i) => `<a class="g360-c rv${g.soon ? ' is-soon' : ''}" href="${g.href}"><span class="g360-im">${STK(g.img) ? `<img src="assets/stock/${STK(g.img)}" alt="" loading="lazy">` : ''}<em>${String(i + 1).padStart(2, '0')}</em>${g.soon ? '<i class="g360-soon">COMING SOON</i>' : ''}</span><span class="g360-tx"><small>${g.en}</small><b>${esc(g.n)}${g.sub ? `<span>（${esc(g.sub)}）</span>` : ''}</b><strong>${esc(g.h)}</strong><span class="g360-p">${esc(g.p)}</span><u>${g.soon ? 'いまのセキュリティ対策を見る →' : '詳しく見る →'}</u></span></a>`).join('')}</div>
 <div class="post-cta rv" style="max-width:none;margin-top:48px"><p>どのサービスから始めればいいか分からない場合も、お気軽にご相談ください。会社の状況をうかがって、合う組み合わせをご提案します。</p><a class="btn" href="contact.html?kind=consult&amp;ref=${encodeURIComponent('GROWTH 360 の相談')}">GROWTH 360 を相談する →</a></div></div></section>`);
 
 // ---------- growth-cyber-protect.html（GROWTH CYBER PROTECT。2026-11-18） ----------
