@@ -60,8 +60,9 @@ const SNS = {
 const PRIVACY = 'privacy.html';
 // 企業定義文（トップのキャッチコピーの下と Organization の description で共用。事業名はサイト内に実在するもののみ）
 const CO_DEF = '株式会社メディアブレインは、山梨県甲府市に本社を置く、企業の経営課題を解決するOA・ICT総合商社です。AIアプリ開発、DX支援、営業支援、ホームページ制作、カスタマーハラスメント対策、人財育成、インナーブランディングなどを通じて、中小企業の成長と働く人の幸せを支援しています。「日本でいちばん大切にしたい会社」大賞 審査員特別賞を受賞しています。';
+const ORG_ID = `${SITE}#organization`;
 const ORG = JSON.stringify({
-  '@context': 'https://schema.org', '@type': 'Organization', name: '株式会社メディアブレイン', alternateName: 'mediaBRAIN',
+  '@context': 'https://schema.org', '@type': 'Organization', '@id': ORG_ID, name: '株式会社メディアブレイン', alternateName: 'mediaBRAIN',
   url: SITE, logo: `${SITE}assets/logo.png`, telephone: '+81-55-268-2960',
   address: { '@type': 'PostalAddress', postalCode: '400-0046', addressRegion: '山梨県', addressLocality: '甲府市', streetAddress: '下石田2-14-8', addressCountry: 'JP' },
   founder: { '@type': 'Person', name: '黒田 啓彰' }, foundingDate: '2008-05-12', sameAs: Object.values(SNS),
@@ -71,7 +72,9 @@ const ORG = JSON.stringify({
   knowsAbout: ['OA機器・複合機', 'ICTソリューション', 'AIアプリ開発', 'DX支援', '営業支援', 'ホームページ制作', 'カスタマーハラスメント対策', '人財育成', 'インナーブランディング'],
 });
 // 代表者（会社概要の「代表者」「役員」欄と同じ）
-const PERSON = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: '黒田 啓彰', jobTitle: '代表取締役', worksFor: { '@type': 'Organization', name: '株式会社メディアブレイン', url: SITE }, url: `${SITE}company.html` });
+const PERSON = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: '黒田 啓彰', jobTitle: '代表取締役', worksFor: { '@type': 'Organization', '@id': ORG_ID, name: '株式会社メディアブレイン', url: SITE }, url: `${SITE}company.html` });
+// 全ページ共通の Organization（index・company の ORG と同じ @id。値は ORG と同じ事実のみ）
+const ORG_REF = (() => { const o = JSON.parse(ORG); return JSON.stringify({ '@context': o['@context'], '@type': o['@type'], '@id': o['@id'], name: o.name, alternateName: o.alternateName, url: o.url, logo: o.logo, telephone: o.telephone, address: o.address, founder: o.founder, foundingDate: o.foundingDate }); })();
 const WEBSITE = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: '株式会社メディアブレイン', alternateName: 'mediaBRAIN', url: SITE, inLanguage: 'ja' });
 const decEnt = (t) => t.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 const PARENT = [[/^recruit-/, ['採用情報', 'recruit.html']], [/^works\//, ['導入実績', 'works.html']], [/^blog\//, ['ブログ', 'blog.html']], [/^news\//, ['お知らせ', 'news.html']], [/^business-/, ['事業案内', 'business.html']], [/^solutions\//, ['課題から探す', 'solutions.html']], [/^jindo\//,['人道', 'jindo.html']]];
@@ -175,6 +178,8 @@ const page = (file, title, desc, body, { noCta = false, splashOn = false, css = 
   if (!noindex) sitemap.push(file);
   if (body.includes('<!--STORY:')) STORY_PENDING.push(file);
   let html = head(`${title} | 株式会社メディアブレイン`, desc, css, cls, file, noindex) + (splashOn ? splash : '') + header(file) + body + (noCta ? '' : cta) + footer;
+  // Organization の JSON-LD（index・company は完全版を head で出力済み。vision.html は変えない）
+  if (!['index.html', 'company.html', 'vision.html'].includes(file)) html = html.replace('</head>', `<script type="application/ld+json">${ORG_REF}</script></head>`);
   // フリー素材の写真は WebP 版があればそちらを使う（OGP の絶対URLはJPGのまま）
   html = html.replace(/(?<!\.com\/)assets\/stock\/((?:svc|jp)-[a-z0-9-]+)\.jpg/g, (m, n) => existsSync(join(OUT, 'assets/stock', n + '.webp')) ? `assets/stock/${n}.webp` : m);
   // vision.html は変えない（共通の問い合わせ帯に足した受付時間を外す）
