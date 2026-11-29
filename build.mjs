@@ -55,6 +55,13 @@ const SNS = {
   YouTube: 'https://www.youtube.com/channel/UCflxncX5TEt5ttzU-7Cg0mg/videos',
 };
 const PRIVACY = 'privacy.html';
+// AIコンシェルジュ「ヒカリ」の入口（右下の浮きボタン・お問い合わせページ・課題ページ末）。URL はここ1か所。
+// 空文字 '' にすると入口がすべて消える（公開のときに本番の URL へ切り替える）。今は社内LANでの試験用（2026-11-29）
+const HIKARI_URL = 'http://192.168.12.171:4420/hikari';
+// 入口のリンク: 新しいタブで開き、?from=<ページのパス> でヒカリ側に入口ページを知らせる（ヒカリの assist.js が受ける）。クリックは app.js が cta_click（position: hikari）で数える
+const hkLink = (file, cls, inner, label) => HIKARI_URL ? `<a class="${cls}" href="${HIKARI_URL}?from=${encodeURIComponent('/' + file)}" target="_blank" rel="noopener" data-hikari${label ? ` aria-label="${label}"` : ''}>${inner}</a>` : '';
+// 紹介文はヒカリのページに書いてあることだけ（価格・契約はお約束しない、もヒカリのページの記載どおり）
+const HK_LEAD = 'コピー機・パソコン・トナーから、セキュリティ・ホームページ・AIまで。法人のお客様向けのAIご相談窓口「ヒカリ」がご要望を伺い、担当におつなぎします（価格や契約のお約束はしません）。';
 // 企業定義文（トップのキャッチコピーの下と Organization の description で共用。事業名はサイト内に実在するもののみ）
 const CO_DEF = '株式会社メディアブレインは、山梨県甲府市に本社を置く、企業の経営課題を解決するOA・ICT総合商社です。AIアプリ開発、DX支援、営業支援、ホームページ制作、カスタマーハラスメント対策、人財育成、インナーブランディングなどを通じて、中小企業の成長と働く人の幸せを支援しています。「日本でいちばん大切にしたい会社」大賞 審査員特別賞を受賞しています。';
 const ORG_ID = `${SITE}#organization`;
@@ -192,6 +199,8 @@ const page = (file, title, desc, body, { noCta = false, splashOn = false, css = 
     const tr = body.includes('kind=trial');
     html = html.replace('<a href="recruit.html"><small>RECRUIT</small>採用情報</a><a class="on" href="contact.html"><small>CONTACT</small>お問い合わせ</a>', `<a href="contact.html?kind=docs"><small>DOCS</small>資料請求</a><a class="on" href="contact.html?kind=${tr ? 'trial' : 'consult'}"><small>${tr ? 'FREE' : 'CONTACT'}</small>${tr ? '無料診断' : '相談する'}</a>`).replace('aria-label="お問い合わせ・採用"', 'aria-label="お問い合わせ"');
   }
+  // AIコンシェルジュ ヒカリの浮きボタン（右下。課題ページの「この課題を相談する」ボタンがあるときは、その上に）
+  if (HIKARI_URL && !['vision.html', 'contact.html', 'thanks.html'].includes(file)) html = html.replace('<nav class="dock"', hkLink(file, 'hk-fab' + (body.includes('class="fcta"') ? ' hk-up' : ''), '<small>AIに相談</small><b>ヒカリ</b>', 'AIコンシェルジュ ヒカリに相談する（新しいタブで開きます）') + '<nav class="dock"');
   // pages in a subfolder (e.g. blog/<slug>.html): prefix relative links with ../
   const up = '../'.repeat(file.split('/').length - 1);
   if (up) {
@@ -1397,7 +1406,7 @@ const CONTACT_FAQ = [
   ['個人でも問い合わせできますか？', 'このフォームは法人のお客様向けです。個人のお客様への直接販売は行っておりません。'],
 ];
 page('contact.html', 'お問い合わせ｜OA機器・ICT・HPのご相談', 'OA機器・複合機、ICT、ホームページ、採用のご相談はこちら。電話 055-268-2960。山梨県甲府市のメディアブレイン。', phero('Contact', 'お問い合わせ', 'OA機器・ICT・ホームページ・採用など、お気軽にご相談ください。') + `
-<section><div class="wrap"><p>お電話でのお問い合わせ　<a class="tel" href="tel:${TEL}">${TEL}</a></p>
+<section><div class="wrap"><p>お電話でのお問い合わせ　<a class="tel" href="tel:${TEL}">${TEL}</a></p>${HIKARI_URL ? `<div class="hk-box"><p><b>AIコンシェルジュ「ヒカリ」に相談する</b>${HK_LEAD}</p>${hkLink('contact.html', 'btn line', 'AIコンシェルに相談 ↗')}</div>` : ''}
 <p class="note">受付時間 月〜金 9:30〜18:00。土日祝日・年末年始・夏期休暇中は、翌営業日以降の対応となります。内容によっては、メール以外の方法でご回答する場合があります。法人のお客様向けのフォームです（個人のお客様への直接販売は行っておりません）。</p>
 <form data-form="contact" novalidate>
 <label>お問い合わせ種別<small>必須</small><select name="kind" required><option value="">選択してください</option>${opt([['docs', '資料請求'], ['trial', '無料診断・無料試算・無料デモの申し込み'], ['quote', 'お見積り依頼'], ['consult', 'ご相談（導入・制作・経営など）'], ['partner', 'ご販売店様（卸）のご相談'], ['other', 'その他']])}</select></label>
@@ -1889,7 +1898,7 @@ ${(() => { const bl = posts.filter((p) => p.body.includes(`solutions/${s.slug}.h
 ${siteSec(sts)}
 ${same.length ? `<section${sts.length ? ' class="soft"' : ''}><div class="wrap">${sh('Related', `「${SCAT[s.cat].ja}」のほかの課題`, `solutions.html#sc-${s.cat}`)}<div class="grid3">${same.map(solLink).join('')}</div></div></section>` : ''}
 ${SL_SOL[s.slug] ? storyMark(SL_SOL[s.slug], 3, 'MB STARLIGHT', 'あわせて読みたい') : ''}
-<section><div class="wrap"><div class="post-cta" style="max-width:none"><p>課題がいくつも重なっている場合は、まとめてご相談ください。OA・ICT・ホームページ・人と組織づくりまで、窓口ひとつでお受けします（お電話 ${TEL}）。</p><div class="sol-qcta" data-pos="end">${qBtns()}</div>${CTA_NOTE}<p style="margin-top:12px"><a href="consulting.html" style="color:var(--red);font-weight:700">代表によるコンサルティング →</a></p></div>
+<section><div class="wrap"><div class="post-cta" style="max-width:none"><p>課題がいくつも重なっている場合は、まとめてご相談ください。OA・ICT・ホームページ・人と組織づくりまで、窓口ひとつでお受けします（お電話 ${TEL}）。</p><div class="sol-qcta" data-pos="end">${qBtns()}</div>${CTA_NOTE}${HIKARI_URL ? `<p class="hk-alt">${hkLink(`solutions/${s.slug}.html`, '', 'AIコンシェルに相談 ↗')}<span>AIコンシェルジュ「ヒカリ」が、ご要望を伺って担当におつなぎします（新しいタブで開きます）。</span></p>` : ''}<p style="margin-top:12px"><a href="consulting.html" style="color:var(--red);font-weight:700">代表によるコンサルティング →</a></p></div>
 <nav class="pnav" aria-label="前後の課題">${nb[0] ? `<a href="solutions/${nb[0].slug}.html">← ${esc(nb[0].title)}</a>` : '<span></span>'}<a href="solutions.html">一覧へ</a>${nb[1] ? `<a href="solutions/${nb[1].slug}.html">${esc(nb[1].title)} →</a>` : '<span></span>'}</nav>
 <a class="fcta" href="contact.html?kind=consult&amp;topic=${s.topic}&amp;ref=${encodeURIComponent(s.title)}">この課題を相談する</a><script type="application/ld+json">${ld}</script></div></section>`);
   });

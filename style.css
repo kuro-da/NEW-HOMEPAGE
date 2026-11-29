@@ -3094,3 +3094,23 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
 @media (max-width:900px){.home .spx-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.home .spx-g.hx{grid-template-columns:none;grid-auto-columns:70%}}
 .svh:has(img[src*="jp-app"]) .svh-h{font-size:clamp(40px,5vw,72px)}
+/* AIコンシェルジュ ヒカリの入口（build.mjs の HIKARI_URL が空なら出ない） */
+.hk-fab{position:fixed;right:20px;bottom:20px;z-index:79;display:grid;justify-items:center;gap:2px;background:#fff;color:var(--ink);border:1px solid var(--red);padding:9px 16px;box-shadow:0 8px 24px rgba(0,0,0,.14);line-height:1.2;transition:.25s}
+.hk-fab small{font-size:11px;font-weight:700;color:var(--red);letter-spacing:.06em}
+.hk-fab b{font-size:15px;font-weight:900}
+.hk-fab:hover{background:var(--red);color:#fff}
+.hk-fab:hover small{color:#ffd2cf}
+.hk-fab.hk-up{bottom:84px}
+.hk-box{margin:20px 0 8px;padding:18px 20px;border:1px solid var(--line);background:var(--pink);display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.hk-box p{flex:1 1 320px;font-size:14px;line-height:1.8}
+.hk-box p b{display:block;font-size:15px}
+.hk-alt{font-weight:400 !important;font-size:13px;line-height:1.8}
+.hk-alt a{font-weight:700;color:var(--red);text-decoration:underline;margin-right:10px}
+@media (max-width:900px){.hk-fab.hk-up{bottom:20px}}
+@media (max-width:760px){
+  .hk-fab{right:12px;bottom:calc(68px + env(safe-area-inset-bottom));padding:7px 10px;border-radius:999px}
+  .hk-fab.hk-up{bottom:calc(68px + env(safe-area-inset-bottom))}
+  .hk-fab small{font-size:10px}
+  .hk-fab b{font-size:13px}
+}
+@media print{.hk-fab{display:none}}

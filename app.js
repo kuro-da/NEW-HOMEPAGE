@@ -71,7 +71,8 @@ const ctaPos=a=>{const d=a.closest('[data-pos]');if(d)return d.dataset.pos;if(a.
 document.addEventListener('click',e=>{
   const a=e.target.closest('a');if(!a)return;
   const h=a.getAttribute('href')||'';
-  if(h.startsWith('tel:'))dl('tel_click',{page_type:pageType,position:ctaPos(a)});
+  if(a.hasAttribute('data-hikari'))dl('cta_click',{href:h,text:a.textContent.trim(),kind:'hikari',page_type:pageType,position:'hikari'}); // AIコンシェルジュ ヒカリの入口
+  else if(h.startsWith('tel:'))dl('tel_click',{page_type:pageType,position:ctaPos(a)});
   else if(/^(\.\.\/)*(contact|entry|selfcheck)\.html|job_offer\.html.*#entry/.test(h)){const k=(/[?&]kind=([a-z]+)/.exec(h)||[])[1]||'';dl('cta_click',{href:h,text:a.textContent.trim(),kind:k,page_type:pageType,position:ctaPos(a)})}
 });
 if(/thanks\.html$/.test(location.pathname)){const q=new URLSearchParams(location.search);dl('thanks_view',{form:q.get('t')||'',kind:q.get('k')||'',topic:q.get('tp')||''})}
