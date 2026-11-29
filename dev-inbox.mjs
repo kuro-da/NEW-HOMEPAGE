@@ -21,7 +21,7 @@ const AUDIO = { 'audio/webm': 'webm', 'video/webm': 'webm', 'audio/ogg': 'ogg', 
 const BANDS = { am: [10, 12], pm: [13, 15], late: [15, 17] };
 const TIMES = { am: '午前（10:00〜12:00）', pm: '午後（13:00〜15:00）', late: '夕方（15:00〜17:00）', any: '時間はいつでも' };
 const KINDS = { docs: '資料請求', trial: '無料診断・無料試算・無料デモの申し込み', quote: 'お見積り依頼', consult: '導入のご相談', partner: 'ご販売店様（卸）のご相談', other: 'その他' };
-const TOPICS = { sales: '営業AI（GROWTH PLUS+・AIテレアポ）', energy: '節電（アイグリーズ）', web: 'ホームページ', people: 'カスハラ対策', ai: 'AI活用・AIアプリ開発', training: '人財育成・研修（COMMUNIA）', brand: 'インナーブランディング', outer: 'アウターブランディング', newsletter: '社内報制作', consulting: '経営・組織づくり（コンサルティング）', office: '複合機・OA機器', ict: 'ICT・セキュリティ', place: '場づくり（サイネージ・ビッグパッド・家具）', food: '飲食事業', other: 'その他' };
+const TOPICS = { sales: '営業AI（GROWTH PLUS+・AIテレアポ）', energy: '節電（アイグリーズ）', web: 'ホームページ', people: 'カスハラ対策', ai: 'AI活用・AIアプリ開発', training: '人財育成・研修（COMMUNIA）', brand: 'インナーブランディング', outer: 'アウターブランディング', newsletter: '社内報制作', consulting: '経営・組織づくり（コンサルティング）', office: '複合機・OA機器', ict: 'ICT・セキュリティ', place: '場づくり（サイネージ・ビッグパッド・家具）', food: '飲食事業', field: '店舗・製造・物流・ヘルスケアの機器', other: 'その他' };
 const CLIENTS = { yes: 'あり', no: 'はじめて', unknown: '分からない' };
 const VIAS = { mail: 'メール', tel: '電話', online: 'オンライン', visit: '訪問' };
 const WEEK = '日月火水木金土';
@@ -59,7 +59,8 @@ async function send(req, res) {
     const hm = (n) => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
     if (!slots.some((s) => s.date === d && s.time === tm && s.start === st)) slots.push({ date: d, time: tm, start: st, label: st ? `${day}${st}〜${hm(mm + 60)}` : `${day}${TIMES[tm]}` });
   }
-  if (['consult', 'trial', 'quote'].includes(kind) && slots.length < 1) return json(res, 400, { ok: false });
+  if (['consult', 'quote'].includes(kind) && slots.length < 1) return json(res, 400, { ok: false }); // 2026-11-29 send.php と同じ（無料診断・資料請求は希望日なしで可）
+  if ((f('type', 10) || (fd.has('status') || fd.has('kana') ? 'entry' : 'contact')) === 'contact' && !f('company', 200)) return json(res, 400, { ok: false });
   let voice = null;
   const v = fd.get('voice');
   if (v && typeof v === 'object' && v.size) {

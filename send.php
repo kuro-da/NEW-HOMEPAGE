@@ -61,13 +61,13 @@ $kinds = [
 ];
 $topics = [
     'sales' => '営業AI（GROWTH PLUS+・AIテレアポ）', 'energy' => '節電（アイグリーズ）', 'web' => 'ホームページ', 'people' => 'カスハラ対策', 'ai' => 'AI活用・AIアプリ開発', 'training' => '人財育成・研修（COMMUNIA）', 'brand' => 'インナーブランディング', 'outer' => 'アウターブランディング', 'newsletter' => '社内報制作', 'consulting' => '経営・組織づくり（コンサルティング）',
-    'office' => '複合機・OA機器', 'ict' => 'ICT・セキュリティ', 'place' => '場づくり（サイネージ・ビッグパッド・家具）', 'food' => '飲食事業', 'other' => 'その他',
+    'office' => '複合機・OA機器', 'ict' => 'ICT・セキュリティ', 'place' => '場づくり（サイネージ・ビッグパッド・家具）', 'food' => '飲食事業', 'field' => '店舗・製造・物流・ヘルスケアの機器', 'other' => 'その他',
 ];
 $statuses = ['student' => '在学中', 'working' => '在職中', 'off' => '離職中', 'other' => 'その他'];
 $clients = ['yes' => 'あり', 'no' => 'はじめて', 'unknown' => '分からない'];
 $vias = ['mail' => 'メール', 'tel' => '電話', 'online' => 'オンライン', 'visit' => '訪問'];
 
-// preferred dates for the proposal meeting (weekdays, tomorrow .. 90 days ahead). 1 or more is required (2026-10-18) for consult / trial / quote
+// preferred dates for the proposal meeting (weekdays, tomorrow .. 90 days ahead). 1 or more is required (2026-10-18) for consult / quote. trial (free check) and docs need only company, name, e-mail and consent (2026-11-29)
 $times = ['am' => '午前（10:00〜12:00）', 'pm' => '午後（13:00〜15:00）', 'late' => '夕方（15:00〜17:00）', 'any' => '時間はいつでも'];
 $bands = ['am' => [10, 12], 'pm' => [13, 15], 'late' => [15, 17]];
 $week = ['日', '月', '火', '水', '木', '金', '土'];
@@ -97,7 +97,7 @@ if ($type === 'contact') {
         $slots[$d . $t . $s] ??= ['date' => $d, 'time' => $t, 'start' => $s, 'label' => $slotLabel];
     }
     $slots = array_values($slots);
-    if (in_array($kind, ['consult', 'trial', 'quote'], true) && count($slots) < 1) {
+    if (in_array($kind, ['consult', 'quote'], true) && count($slots) < 1) {
         done(false, 400);
     }
 }
@@ -127,6 +127,9 @@ if ($type === 'contact' && is_array($up) && ($up['error'] ?? UPLOAD_ERR_NO_FILE)
 $id = 'HP-' . date('Ymd') . '-' . bin2hex(random_bytes(3));
 $label = $kinds[$kind] ?? $kind;
 $company = $type === 'contact' ? str_replace(["\r", "\n"], ' ', field('company', 200)) : '';
+if ($type === 'contact' && $company === '') {
+    done(false, 400); // company is required on the contact form (all kinds)
+}
 $topic = field('topic', 20);
 $client = field('client', 10);
 $via = field('via', 10);

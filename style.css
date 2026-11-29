@@ -3008,3 +3008,47 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
   .tabs:not(.bcat) button{flex:none;padding:10px 10px;white-space:nowrap}
 }
 .st2-fold summary small{color:#ff5d52}
+
+/* ---------- 2026-11-29 問い合わせ・応募の導線 ---------- */
+/* 申込ボタンのそばの一言 */
+.cta-note{font-size:12.5px;line-height:1.8;color:var(--mute);margin-top:10px;max-width:640px;position:relative;z-index:1}
+.post-cta .sol-qcta{margin-top:0;flex-basis:100%}
+.post-cta .cta-note{flex-basis:100%;margin-top:0}
+/* 問い合わせフォーム: 任意の項目の折りたたみ */
+.f-more{border:1px solid var(--line);padding:0 18px;margin:8px 0 18px;background:#fff}
+.f-more>summary{cursor:pointer;font-weight:700;font-size:14px;padding:14px 0;color:var(--red);list-style:none}
+.f-more>summary::-webkit-details-marker{display:none}
+.f-more>summary::before{content:'＋ '}
+.f-more[open]>summary::before{content:'－ '}
+.f-more:not(.lt){border:0;padding:0;background:none}
+.f-more:not(.lt)>summary{display:none}
+.f-more-in{padding-bottom:6px}
+.f-note{font-size:13px;line-height:1.8;color:var(--mute);margin:14px 0 4px}
+.f-note:empty{display:none}
+/* 本文途中のセルフチェックの入口 */
+.sck-band{padding-block:clamp(28px,4vw,44px)}
+.sck-in{display:grid;grid-template-columns:auto 1fr auto;gap:6px 24px;align-items:center;padding:22px 26px;border:2px solid var(--red);background:#fff;color:var(--ink);transition:background .25s}
+.sck-in:hover{background:var(--pink);color:var(--ink)}
+.sck-in small{font-family:var(--en);font-size:12px;letter-spacing:.18em;color:var(--red);font-weight:700}
+.sck-in b{font-size:18px;font-weight:900}
+.sck-in span{grid-column:1/3;font-size:13.5px;line-height:1.8;color:var(--mute)}
+.sck-in em{grid-row:1/3;grid-column:3;font-style:normal;font-weight:900;color:var(--red);white-space:nowrap}
+@media (max-width:760px){.sck-in{grid-template-columns:1fr;padding:18px}.sck-in span{grid-column:1}.sck-in em{grid-row:auto;grid-column:1}}
+/* 職種の1行まとめ（仕事内容・給与・休み） */
+.jb-sum{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 12px;font-size:13px;line-height:1.7;color:var(--ink)}
+.jb-sum span{display:inline-flex;gap:6px}
+.jb-sum b{color:var(--red);font-weight:900;white-space:nowrap}
+.card .jb-sum{margin:8px 0 0;font-size:12.5px}
+.jb-more{margin-top:22px;font-size:13.5px;font-weight:700;display:flex;flex-wrap:wrap;gap:6px 18px}
+.jb-more a{color:var(--red);text-decoration:underline;text-underline-offset:4px}
+/* 送信後の次の一歩 */
+.th-next .bz-link small.sol-k{display:block}
+/* recruit.html: スマホでは写真の連続を詰めて、募集職種を早めに出す */
+@media (max-width:760px){
+  #why .why-im{display:none}
+  #why .grid4{gap:14px}
+  #workplace .ofs{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:42%;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px}
+  #workplace .ofs figure{scroll-snap-align:start;grid-column:auto!important}
+  #workplace .ofs img{aspect-ratio:4/5!important}
+  #workplace .ofs figcaption{display:none}
+}

@@ -99,3 +99,27 @@ export const MID_JOBS = [
     qual: '不問（未経験可）<small>なぜ未経験者大歓迎なのか → <a href="recruit-ai-story.html" target="_blank" rel="noopener">ストーリーを読む ↗</a></small>',
     exp: '不問<small>あれば歓迎：Web系の開発経験（Python、JavaScript／TypeScriptなど）、API連携の経験</small>' },
 ].map((j) => ({ ...j, rows: midRows(j) }));
+
+// ---------- 共有（build.mjs・sites/recruit/_tools/gen-recruit.mjs・試作サイトで使う。2026-11-29） ----------
+// 募集要項の最終更新日（JobPosting の datePosted。recruit.html と採用サイトの職種ページで同じ値を使う）
+export const JOB_DATE = '2026-11-27';
+// 採用サイト（sites/recruit）に職種ページがある新卒職種
+export const JOB_PAGE = { consulting: 'job-office-consulting.html', dealer: 'job-dealer-sales.html', ai: 'job-ai.html' };
+// 応募フォーム（採用サイトの entry）の職種キー。?job=<キー> で選択済みになる
+export const jobKey = (j, mid = false) => `${mid ? 'mid' : 'new'}-${j.k}`;
+// 職種カードの1行まとめ（仕事内容・給与・休み。値は上の募集要項のまま）
+export const JOB_HOLIDAY_SHORT = COMMON.holiday.split('、').slice(0, 2).join('・');
+export const jobSummary = (j) => [['仕事', j.name + (j.sub ? `（${j.sub}）` : '')], ['給与', j.salary], ['休み', JOB_HOLIDAY_SHORT]];
+// キャリア採用のポジション（recruit-career-*.html。給与・待遇は応相談のため JobPosting は出さない）
+export const CAREER_POS = [['career-sales', '営業部門のトップ・サブ候補'], ['career-leader', '各部門・各事業のリーダー候補'], ['career-entrepreneur', '起業家を目指す人']];
+// 構造化データ JobPosting（1職種につき1つ。validThrough は期限未定のため入れない。応募は採用サイトのフォーム）
+export const jobPosting = (j, { site = 'https://www.media-b.com/', url = '' } = {}) => {
+  const tx = (h) => String(h).replace(/<br>/g, ' ').replace(/<small>[\s\S]*?<\/small>/g, '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  const n = (v) => +v.replace(/,/g, '');
+  const m = String(j.salary).match(/([\d,]+)円?(?:〜([\d,]+))?円/);
+  return { '@context': 'https://schema.org', '@type': 'JobPosting', title: j.title, description: [j.lead, j.work].filter(Boolean).map((x) => '<p>' + tx(x) + '</p>').join(''), datePosted: JOB_DATE, employmentType: 'FULL_TIME', directApply: true,
+    ...(url ? { url } : {}),
+    hiringOrganization: { '@type': 'Organization', name: '株式会社メディアブレイン', sameAs: site, logo: site + 'assets/logo.png' },
+    jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', streetAddress: '下石田2-14-8', addressLocality: '甲府市', addressRegion: '山梨県', postalCode: '400-0046', addressCountry: 'JP' } },
+    ...(m ? { baseSalary: { '@type': 'MonetaryAmount', currency: 'JPY', value: { '@type': 'QuantitativeValue', ...(m[2] ? { minValue: n(m[1]), maxValue: n(m[2]) } : { value: n(m[1]) }), unitText: 'MONTH' } } } : {}) };
+};

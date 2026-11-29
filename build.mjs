@@ -22,7 +22,7 @@ import { jindo, JINDO_CATCH } from './data/jindo.mjs';
 import { nlIssues } from './data/newsletter.mjs';
 import { slPosts } from './data/starlight.mjs';
 import { KK_INTRO, KK_WORDS, KK_THANKS, KK_VOICES } from './data/kokoroe.mjs';
-import { NEW_JOBS, JOB_NOTES, MID_JOBS } from './data/jobs.mjs';
+import { NEW_JOBS, JOB_NOTES, MID_JOBS, JOB_DATE, JOB_PAGE, jobKey, jobSummary, jobPosting } from './data/jobs.mjs';
 const OUT = dirname(fileURLToPath(import.meta.url));
 const TEL = '055-268-2960';
 const A = (f) => `assets/${f}`;
@@ -122,6 +122,10 @@ const header = (cur) => `<header><div class="wrap bar">
 <nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'works.html' && cur.startsWith('works/')) || (h === 'service.html' && /^(office-design|products[\/.]|solutions|inner-branding|branding|consulting|ai-dev|ai-teleapo|industry|selfcheck)/.test(cur)) || (h === 'jindo.html' && cur.startsWith('jindo/')) || (h === 'recruit.html' && cur.startsWith('recruit-')) ? ' class="on"' : ''}>${t}</a>${sub.length ? subHtml(sub) : ''}</li>`).join('')}</ul>${HS}</nav>
 <div class="hr"><a class="tel h" href="tel:${TEL}">${TEL}</a><a class="btn s" href="contact.html">お問い合わせ</a><button class="menu" id="menu" aria-label="メニュー" aria-controls="nav" aria-expanded="false">MENU</button></div></div></header><main>`;
 
+// 申込ボタンのそばの一言（フォームの実際の動きだけで書く。所要時間・料金は書かない。2026-11-29）
+const CTA_NOTE = '<p class="cta-note">資料請求・無料診断は、会社名・お名前・メールアドレスだけで申し込めます。ご連絡の方法（メール・電話など）はフォームで選べます。</p>';
+// 本文途中のセルフチェックの入口（課題・商品ページ）
+const sckBand = (lead) => `<section class="sck-band"><div class="wrap"><a class="sck-in rv" href="selfcheck.html"><small>SELF CHECK</small><b>かんたんセルフチェック</b><span>${lead}</span><em>チェックしてみる →</em></a></div></section>`;
 const cta = `<section class="cta-band"><div class="wrap">
 <small class="rv">CONTACT</small><h2 class="rv">その挑戦、一緒に楽しみましょう。</h2>
 <p class="rv">OA機器・ICT・ホームページ・採用まで。まずはお気軽にご相談ください。</p>
@@ -186,6 +190,11 @@ const page = (file, title, desc, body, { noCta = false, splashOn = false, css = 
   if (file === 'vision.html') html = html.replace(/<p class="cta-hr rv">[^<]*<\/p>/, '');
   // 採用のページはスマホ下部のボタンをエントリー優先に
   if (/^(recruit|entry)/.test(file)) html = html.replace('<a href="recruit.html"><small>RECRUIT</small>採用情報</a><a class="on" href="contact.html"><small>CONTACT</small>お問い合わせ</a>', `<a href="recruit.html#jobs"><small>JOBS</small>募集職種</a><a class="on" href="${RU('entry')}"><small>ENTRY</small>エントリー</a>`);
+  // サービス・課題・商品のページは「電話／資料請求／無料診断（無料診断の入口がないページは相談）」に（2026-11-29）。関心分野は下の「問い合わせリンクの初期値」で付く
+  else if (/^(solutions|products|industry|ai-dev)\/|^(service|solutions|products|selfcheck|web|ai-dev|ai-teleapo|ai-search|growth360|growth-cyber-protect|consulting|branding|inner-branding|newsletter-service|office-design|business|business-am|business-it)\.html$/.test(file)) {
+    const tr = body.includes('kind=trial');
+    html = html.replace('<a href="recruit.html"><small>RECRUIT</small>採用情報</a><a class="on" href="contact.html"><small>CONTACT</small>お問い合わせ</a>', `<a href="contact.html?kind=docs"><small>DOCS</small>資料請求</a><a class="on" href="contact.html?kind=${tr ? 'trial' : 'consult'}"><small>${tr ? 'FREE' : 'CONTACT'}</small>${tr ? '無料診断' : '相談する'}</a>`).replace('aria-label="お問い合わせ・採用"', 'aria-label="お問い合わせ"');
+  }
   // pages in a subfolder (e.g. blog/<slug>.html): prefix relative links with ../
   const up = '../'.repeat(file.split('/').length - 1);
   if (up) {
@@ -808,7 +817,7 @@ products.forEach((p) => {
   page(`products/${p.slug}.html`, `${p.name}｜取扱商品・サービス`, esc(`${p.name}。${p.catch} 山梨県甲府市のメディアブレイン。お見積り・資料請求はお気軽に。`), `<div class="phero" data-en="${p.en}"><div class="wrap">
 <div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / <a href="products.html">取り扱い商品・サービス</a> / ${esc(p.name)}</div><div class="en-l">${p.en.toUpperCase()}</div><h1>${esc(p.name)}</h1>${p.flag ? `<p class="pd-flag">${p.flag}</p>` : ''}<p class="lead" style="margin-top:16px">${p.catch}</p></div></div>
 <section><div class="wrap split"><div class="im pd-im rv"><img src="${PD(p.img)}" alt="${esc(p.name)}"></div><div class="rv">${sh('About', '商品・サービスについて')}${p.lead.map((t) => `<p class="bz-p">${t}</p>`).join('')}
-<div class="pd-cta">${btns()}</div></div></div></section>
+<div class="pd-cta" data-pos="hero">${btns()}</div>${CTA_NOTE}</div></div></section>
 <section class="soft"><div class="wrap">${sh('Feature', '特長')}
 <div class="bz-st">${p.features.map(([h, t], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${h}</h3><p>${t}</p></div>`).join('')}</div>
 ${p.figs ? `<div class="pd-figs">${p.figs.map(([f, c]) => `<figure class="rv"><img src="${PD(f)}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('')}</div>` : ''}</div></section>
@@ -821,6 +830,7 @@ ${p.links ? `<div class="pd-lk rv">${p.links.map(([u, t]) => `<a href="${u}" tar
 <section${p.makers || p.models || p.table || p.links ? ' class="soft"' : ''}><div class="wrap split" style="align-items:start"><div class="pd-for rv"><h3>こんな方に</h3><ul class="pain">${p.forWho.map((t) => `<li>${t}</li>`).join('')}</ul></div>
 <div class="rv">${sh('Contact', 'お問い合わせ窓口')}<dl class="co"><dt>窓口</dt><dd>${PD_WIN[p.win]}</dd><dt>電話</dt><dd><a href="tel:${TEL}">${TEL}</a>（FAX 055-268-2961）</dd><dt>受付時間</dt><dd>月〜金 9:30〜18:00</dd>${(p.info || []).map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>${p.note ? `<p class="note">${p.note}</p>` : ''}</div></div></section>
 ${rel.length ? `<section><div class="wrap">${sh('Case Study', '関連する導入実績', 'works.html')}<div class="grid3">${rel.map(wcard).join('')}</div></div></section>` : ''}
+${sckBand('この商品で解決できることか迷ったら。当てはまるものを選ぶだけで、近い課題と解決の進め方がわかります。入力した内容は外部に送信されません。')}
 ${solSec(solsFor(p.slug))}
 ${siteSec(sitesForPcat((PCATS.find((c) => c.items.includes(p.slug)) || {}).id), 'あわせて見たい専門サイト', ' soft')}
 ${p.uses?.length ? `<section class="soft"><div class="wrap">${sh('Scenes', 'こんな場面に')}<div class="ind-sc">${p.uses.map(([h, d], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${esc(h)}</h3><p>${esc(d)}</p></div>`).join('')}</div></div></section>` : ''}
@@ -836,6 +846,8 @@ ${todoBox(p.todo || [])}
 
 // ---------- products/<slug>.html（シャープ法人向け商品の簡易版。データは data/catalog.mjs の lineup。型番・価格・性能値は書かない） ----------
 const PCAT_OF = (slug) => PCATS.find((c) => c.items.includes(slug));
+const PCAT_TOPIC = { print: 'office', supply: 'office', ict: 'ict', device: 'ict', security: 'ict', ai: 'ai', meeting: 'place', display: 'place', env: 'place', energy: 'energy', web: 'web', people: 'sales', store: 'field', factory: 'field', health: 'field' };
+const pdTopic = (p) => (p.koto && p.koto !== 'other' ? p.koto : PCAT_TOPIC[PCAT_OF(p.slug)?.id] || 'other');
 const PL_BC = (c, n, u) => JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['ホーム', SITE], ['サービス', SITE + 'service.html'], ['取り扱い商品・サービス', SITE + 'products.html'], ...(n ? [[n, u]] : [])].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
 // officeItems（data/office-items.mjs）はメーカーを問わない一般の商品。シャープの表記・公式リンクを出さない
 [...lineup, ...officeItems].forEach((p) => {
@@ -844,7 +856,8 @@ const PL_BC = (c, n, u) => JSON.stringify({ '@context': 'https://schema.org', '@
   const own = solsFor(p.slug);
   const ss = own.length ? own : pc.sol.map((s) => SOLN[s]).filter(Boolean);
   const sib = pc.items.filter((x) => x !== p.slug).map(ITEM).filter(Boolean);
-  const btns = `<a class="btn" href="contact.html?kind=quote&amp;topic=${p.koto}&amp;ref=${encodeURIComponent(p.name + "のお見積り")}">お見積り・導入のご相談 →</a><a class="btn line" href="contact.html?kind=docs&amp;topic=${p.koto}&amp;ref=${encodeURIComponent(p.name + "の資料")}">カタログ・資料を請求する →</a>`;
+  const tp = pdTopic(p);
+  const btns = `<a class="btn" href="contact.html?kind=quote&amp;topic=${tp}&amp;ref=${encodeURIComponent(p.name + "のお見積り")}">お見積り・導入のご相談 →</a><a class="btn line" href="contact.html?kind=docs&amp;topic=${tp}&amp;ref=${encodeURIComponent(p.name + "の資料")}">カタログ・資料を請求する →</a>`;
   const url = `${SITE}products/${p.slug}.html`;
   page(`products/${p.slug}.html`, `${p.name}${sp ? '（シャープ）' : ''}｜取り扱い商品・サービス`, esc(`${p.name}${sp ? '（シャープの法人向け商品）' : ''}。${p.desc} 山梨県甲府市のメディアブレインが、導入のご相談・お見積りを承ります。`), `<div class="phero" data-en="${p.en}"><div class="wrap">
 <div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / <a href="products.html">取り扱い商品・サービス</a> / <a href="products.html#pc-${pc.id}">${esc(pc.ja)}</a> / ${esc(p.name)}</div><div class="en-l">${p.en.toUpperCase()}</div><h1>${esc(p.name)}</h1>${sp ? '<p class="pd-flag">シャープの法人向け商品</p>' : ''}<p class="lead" style="margin-top:16px">${esc(p.desc)}</p></div></div>
@@ -852,11 +865,12 @@ const PL_BC = (c, n, u) => JSON.stringify({ '@context': 'https://schema.org', '@
 <p class="bz-p">${sp ? `メディアブレインでは、${esc(p.name)}を、シャープの法人向け商品として取り扱っています。機種・仕様・最新の情報は、シャープ公式サイトでご確認ください。` : `メディアブレインでは、${esc(p.name)}を取り扱っています。メーカーや機種は、使い方とご予算に合わせてご提案します。`}</p>
 <p class="bz-p">導入の目的、ご予算、設置する場所や使う人数などをお聞きし、機種選びからお見積りまでご案内します。ほかの機器やサービスとあわせてのご相談もお受けします。</p>
 ${p.url ? `<div class="pd-lk"><a href="${p.url}" target="_blank" rel="noopener">${esc(p.name)}（${p.srcName}） ↗</a>${p.url2 ? `<a href="${p.url2[0]}" target="_blank" rel="noopener">${esc(p.url2[1])} ↗</a>` : ''}</div>` : ''}
-<div class="pd-cta">${btns}</div></div>
+<div class="pd-cta" data-pos="hero">${btns}</div>${CTA_NOTE}</div>
 <div class="pd-for rv"><h3>こんな課題に</h3><ul class="pain">${ss.map((s) => `<li><a href="solutions/${s.slug}.html">${esc(s.title)}</a></li>`).join('')}</ul>
 <dl class="co" style="margin-top:22px"><dt>窓口</dt><dd>${PD_WIN.oc}</dd><dt>電話</dt><dd><a href="tel:${TEL}">${TEL}</a></dd><dt>受付時間</dt><dd>月〜金 9:30〜18:00</dd></dl></div></div></section>
 ${p.uses?.length ? `<section class="soft"><div class="wrap">${sh('Scenes', 'こんな場面に')}<div class="ind-sc">${p.uses.map(([h, d], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${esc(h)}</h3><p>${esc(d)}</p></div>`).join('')}</div></div></section>` : ''}
 ${indFor(p.slug) ? `<section style="padding-block:32px 0"><div class="wrap">${indFor(p.slug)}</div></section>` : ''}
+${sckBand('この商品で解決できることか迷ったら。当てはまるものを選ぶだけで、近い課題と解決の進め方がわかります。入力した内容は外部に送信されません。')}
 ${solSec(ss, own.length ? 'この商品で解決できる課題' : 'この分野の課題')}
 ${faqSec(p.faq)}
 ${siteSec(sitesForPcat(pc.id), 'あわせて見たい専門サイト')}
@@ -1044,24 +1058,16 @@ const JOBS = [
 ];
 // 募集要項（新卒・正社員）。データは data/jobs.mjs
 // 募集要項の構造化データ（JobPosting）。値は data/jobs.mjs のまま。datePosted は募集要項の最終更新日（data/jobs.mjs のコメント 2026-11-27）
-const JOB_DATE = '2026-11-27';
-const jobLd = (JS) => {
-  const tx = (h) => decEnt(String(h).replace(/<br>/g, ' ').replace(/<small>[\s\S]*?<\/small>/g, '').replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
-  const n = (v) => +v.replace(/,/g, '');
-  return '<script type="application/ld+json">' + JSON.stringify(JS.map((j) => {
-    const m = String(j.salary).match(/([\d,]+)円?(?:〜([\d,]+))?円/);
-    return { '@context': 'https://schema.org', '@type': 'JobPosting', title: j.title, description: [j.lead, j.work].filter(Boolean).map((x) => '<p>' + tx(x) + '</p>').join(''), datePosted: JOB_DATE, employmentType: 'FULL_TIME',
-      hiringOrganization: { '@type': 'Organization', name: '株式会社メディアブレイン', sameAs: SITE, logo: SITE + 'assets/logo.png' },
-      jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', streetAddress: '下石田2-14-8', addressLocality: '甲府市', addressRegion: '山梨県', postalCode: '400-0046', addressCountry: 'JP' } },
-      ...(m ? { baseSalary: { '@type': 'MonetaryAmount', currency: 'JPY', value: { '@type': 'QuantitativeValue', ...(m[2] ? { minValue: n(m[1]), maxValue: n(m[2]) } : { value: n(m[1]) }), unitText: 'MONTH' } } } : {}) };
-  })).replace(/</g, '\\u003c') + '</script>';
-};
+// 1職種につき1つ: 採用サイトに職種ページがある新卒職種（JOB_PAGE）は、そのページ側で出す（sites/recruit/_tools/gen-recruit.mjs）
+const jobLd = (JS) => '<script type="application/ld+json">' + JSON.stringify(JS.map((j) => jobPosting(j, { site: SITE }))).replace(/</g, '\\u003c') + '</script>';
+const ENTRY_JOB = (key) => `${RECRUIT_BASE}job_offer.html?job=${key}#entry`;
+const jobSumHtml = (j) => `<p class="jb-sum">${jobSummary(j).map(([t, d]) => `<span><b>${t}</b>${d}</span>`).join('')}</p>`;
 const jobAccs = (JS = NEW_JOBS, pre = 'job-', ld = false) => `<div class="jb-tabs rv">${JS.map((j, i) => `<a href="#${pre}${j.k}"><small>JOB ${String(i + 1).padStart(2, '0')}</small>${j.name}${j.sub ? `<span>${j.sub}</span>` : ''}</a>`).join('')}</div>
 ${JS.map((j, i) => `<details class="jb-acc rv" id="${pre}${j.k}"${i ? '' : ' open'}><summary><small>${j.en}</small><b>${j.title}</b><span class="jb-tg">${j.tag}</span><span class="jb-sal">${j.salary}</span></summary>
 ${pre === 'job-' && j.k === 'ai' ? `<a class="ais-bn" href="recruit-ai-story.html" target="_blank" rel="noopener"><small>STORY</small><b>社長も、AIの素人だった。</b><span>未経験者大歓迎の理由を読む ↗</span></a>` : ''}
-<dl class="cr-tbl">${j.rows.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>
-<div class="gp-cta" style="margin-top:24px"><a class="btn" href="${pre === 'job-' && RECRUIT_PAGES[j.k] ? `${RECRUIT_BASE}job_offer.html?job=${RECRUIT_PAGES[j.k].replace(/^job-|.html$/g, '')}#entry` : RU('entry')}">この職種にエントリー →</a></div></details>`).join('')}
-<dl class="jb-notes rv">${JOB_NOTES.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>${ld ? jobLd(JS) : ''}`;
+${jobSumHtml(j)}<dl class="cr-tbl">${j.rows.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>
+<div class="gp-cta" style="margin-top:24px"><a class="btn" href="${ENTRY_JOB(jobKey(j, pre === 'cj-'))}">この職種にエントリー →</a></div></details>`).join('')}
+<dl class="jb-notes rv">${JOB_NOTES.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>${ld ? jobLd(pre === 'cj-' ? JS : JS.filter((j) => !JOB_PAGE[j.k])) : ''}`;
 const jobReqSec = `<section id="req"><div class="wrap">${sh('Requirements', '募集要項')}
 <p class="lead rv" style="margin:-12px 0 28px">新卒採用（正社員）の募集要項です。職種を選ぶと、くわしい内容が開きます。<a href="recruit-shinsotsu.html" style="color:var(--red);font-weight:700;margin-left:.5em">新卒採用ページへ →</a></p>
 ${jobAccs(NEW_JOBS, 'job-', true)}
@@ -1085,11 +1091,11 @@ const crReqTbl = (job) => `<dl class="cr-tbl rv">${[
 const crFlowSec = `<section><div class="wrap">${sh('Selection Flow', '選考の流れ')}
 <p class="lead rv" style="margin:-12px 0 28px">まずは、カジュアルにお話ししましょう。</p>
 <ol class="cr-flow">${[['エントリー', '応募フォームに必要事項を入力して送信してください。職種が決まっていない方は「まずは話を聞いてみたい」を選べます。'], ['カジュアル面談', '選考の前に、仕事内容や職場の様子をお話しします。'], ['面接', ''], ['内定', '']].map(([b, p], i) => `<li class="rv"><small>STEP ${String(i + 1).padStart(2, '0')}</small><b>${b}</b>${p ? `<span>${p}</span>` : ''}</li>`).join('')}</ol></div></section>`;
-const crCta = (n, alt, pos, h) => `<section class="cr-cta"><div class="cr-bg">${ofi(n, alt, pos, '100vw')}</div><div class="wrap cr-hc">
+const crCta = (n, alt, pos, h, job = '') => `<section class="cr-cta"><div class="cr-bg">${ofi(n, alt, pos, '100vw')}</div><div class="wrap cr-hc">
 <p class="cr-en rv">JOIN US</p>
 <h2 class="cr-h rv">${h}</h2>
 <p class="cr-lead rv">応募前の質問や、話を聞いてみたいだけでも歓迎です。</p>
-<div class="cr-hb rv"><a class="btn white" href="${RU('entry')}">キャリア採用でエントリー →</a><a class="btn line-w" href="contact.html?kind=other">採用について問い合わせる</a></div>
+<div class="cr-hb rv"><a class="btn white" href="${job ? ENTRY_JOB(job) : RU('entry')}">${job ? 'このポジションでエントリー' : 'キャリア採用でエントリー'} →</a><a class="btn line-w" href="contact.html?kind=other">採用について問い合わせる</a></div>
 <p class="cr-tel rv">お電話でのご相談　<a href="tel:${TEL}">${TEL}</a></p></div></section>`;
 // キャリア採用のポジション（2026-10-14 黒田さん依頼: 営業部門のトップ・サブ／リーダー候補／起業家を目指す人）
 const CR_POS = [
@@ -1166,7 +1172,8 @@ page('recruit.html','採用情報｜山梨・甲府で働く', 'メディアブ�
 <section id="workplace" style="padding-top:0"><div class="wrap">${sh('Workplace', '職場の雰囲気')}
 ${ofStrip([[4, 'デスクで話す社員', '50% 40%'], [10, 'ミーティングスペースでの打合せ', '60% 40%'], [7, '席での打合せ', '40% 40%'], [8, 'オフィスでの一コマ', '45% 35%']], 'cap')}</div></section>
 <section class="soft" id="jobs"><div class="wrap">${sh('Open Positions', '募集中の職種', RU('list'))}
-<div class="grid4">${JOBS.map(([k, h, p, chips, img]) => `<a href="${NEW_JOBS.some((j) => j.k === k) ? `#job-${k}` : RU(k)}" class="card rv"><div class="im"><img src="${A(img)}" alt="${h}" loading="lazy"></div><h3>${h}</h3><p>${p}</p><div class="chips">${chips.map((c) => `<span>${c}</span>`).join('')}</div></a>`).join('')}</div>
+<div class="grid4 jb-cards">${JOBS.map(([k, h, p, chips, img]) => { const nj = NEW_JOBS.find((j) => j.k === k); return `<a href="${nj ? `#job-${k}` : RU(k)}" class="card rv"><div class="im"><img src="${A(img)}" alt="${h}" loading="lazy"></div><h3>${h}</h3>${nj ? jobSumHtml(nj) : ''}<p>${p}</p><div class="chips">${chips.map((c) => `<span>${c}</span>`).join('')}</div></a>`; }).join('')}</div>
+<p class="jb-more rv">キャリア採用の職種：${MID_JOBS.map((j) => `<a href="#cj-${j.k}">${j.name}</a>`).join('')}</p>
 <div class="gp-cta" style="margin-top:40px"><a class="btn" href="${RU('entry')}">気軽にエントリー →</a><a class="btn line" href="${RU('list')}">採用サイトで詳しく見る</a></div>
 <p class="note" style="margin-top:14px;font-size:12.5px;color:var(--mute)">応募は採用サイトのエントリーフォームで受け付けています。職種が決まっていない方は「まずは話を聞いてみたい」を選んでください。</p>
 <a class="cr-jump rv" href="recruit-shinsotsu.html"><small>NEW GRADUATES</small><b>新卒採用　アントレプレナーを、目指さないか。</b><span>新卒採用ページへ →</span></a>
@@ -1327,7 +1334,7 @@ for (const c of CR_PAGES) {
 <p class="cr-en rv">CAREER ／ ${c.en.toUpperCase()}</p>
 <h2 class="cr-h rv"><small>キャリア採用｜${c.ja}</small>${c.h}</h2>
 <p class="cr-lead rv">${c.lead}</p>
-<div class="cr-hb rv"><a class="btn white" href="${RU('entry')}">このポジションでエントリー →</a><a class="btn line-w" href="#cr-req">募集要項を見る</a></div></div></section>
+<div class="cr-hb rv"><a class="btn white" href="${ENTRY_JOB('career-' + c.file.replace(/^recruit-career-|.html$/g, ''))}">このポジションでエントリー →</a><a class="btn line-w" href="#cr-req">募集要項を見る</a></div></div></section>
 
 <section class="cr-msg"><div class="wrap">${sh('Message', '代表・黒田の言葉から')}
 <div class="cr-mg"><div class="cr-mi rv">${ofi(c.msgImg[0], c.msgImg[1], c.msgImg[2], '(max-width:760px) 100vw, 40vw')}</div>
@@ -1358,7 +1365,7 @@ ${crFlowSec}
 <section class="soft"><div class="wrap">${sh('Other Positions', 'ほかのキャリア採用ポジション', 'recruit.html#career')}
 ${crPosCards(c.file)}</div></section>
 
-${crCta(c.cta[0], c.cta[1], c.cta[2], 'その経験を、<br>一緒に、次の挑戦へ。')}`, { noCta: true });
+${crCta(c.cta[0], c.cta[1], c.cta[2], 'その経験を、<br>一緒に、次の挑戦へ。', 'career-' + c.file.replace(/^recruit-career-|.html$/g, ''))}`, { noCta: true });
 }
 
 // ---------- entry / contact forms (posted to send.php, which mails info@media-b.com) ----------
@@ -1384,7 +1391,9 @@ const CONTACT_FAQ = [
   ['当社と取引がなくても問い合わせできますか？', 'はい。はじめての方からのご相談もお受けしています。フォームの「当社とのお取引」で「はじめて」をお選びください。'],
   ['まだ何を頼むか決まっていません。相談だけでもいいですか？', 'はい。「いま困っていること」をお書きいただければ、整理するところからご一緒します。文章にしにくいときは、声のメッセージ（任意・3分まで）でもお伝えいただけます。'],
   ['希望日を選んだら、その日に決まりますか？', 'まだ確定ではありません。いただいた候補をもとに担当者が日程を決め、メールでご連絡します。オンライン・ご訪問のどちらでも対応します。'],
-  ['資料請求だけでも希望日を入れる必要がありますか？', 'いいえ。お問い合わせ種別で「資料請求」を選ぶと、希望日の欄は表示されません。'],
+  ['資料請求だけでも希望日を入れる必要がありますか？', 'いいえ。お問い合わせ種別で「資料請求」を選ぶと、希望日の欄は表示されません。「無料診断・無料試算・無料デモ」では、希望日は任意です。'],
+  ['資料請求や無料診断の申し込みでは、何を入力すればいいですか？', '必須は、会社名・ご担当者名・メールアドレスと、個人情報の取扱いへの同意だけです。ほかの項目は任意です。'],
+  ['電話で連絡がきますか？', 'フォームの「ご希望の連絡方法」で、メール・電話・オンライン・ご訪問からお選びいただけます。'],
   ['いつ返事がもらえますか？', '受付時間は月〜金 9:30〜18:00です。土日祝日・年末年始・夏期休暇中にいただいたお問い合わせは、翌営業日以降のご連絡となります。'],
   ['個人でも問い合わせできますか？', 'このフォームは法人のお客様向けです。個人のお客様への直接販売は行っておりません。'],
 ];
@@ -1393,17 +1402,20 @@ page('contact.html', 'お問い合わせ｜OA機器・ICT・HPのご相談', 'OA
 <p class="note">受付時間 月〜金 9:30〜18:00。土日祝日・年末年始・夏期休暇中は、翌営業日以降の対応となります。内容によっては、メール以外の方法でご回答する場合があります。法人のお客様向けのフォームです（個人のお客様への直接販売は行っておりません）。</p>
 <form data-form="contact" novalidate>
 <label>お問い合わせ種別<small>必須</small><select name="kind" required><option value="">選択してください</option>${opt([['docs', '資料請求'], ['trial', '無料診断・無料試算・無料デモの申し込み'], ['quote', 'お見積り依頼'], ['consult', 'ご相談（導入・制作・経営など）'], ['partner', 'ご販売店様（卸）のご相談'], ['other', 'その他']])}</select></label>
-<label>ご関心のあるコト<select name="topic" data-l="関心分野"><option value="">選択してください</option>${opt([['sales', '営業が育ち、売上が伸びる（GROWTH PLUS+・AIテレアポ）'], ['energy', '電気代を減らしたい（節電・アイグリーズ）'], ['web', '問い合わせ・応募が来るHP'], ['people', 'カスハラ対策'], ['office', '複合機・プリンター・OA機器'], ['ict', 'ビジネスフォン・PC・セキュリティ'], ['place', 'デジタルサイネージ・ビッグパッド・オフィス家具'], ['brand', 'インナーブランディング'], ['outer', 'アウターブランディング（ロゴ・会社案内・HP・動画・イベント）'], ['newsletter', '社内報制作'], ['ai', 'AI活用・AIアプリ開発'], ['training', '人財育成・研修（COMMUNIA）'], ['consulting', '経営・組織づくり（代表によるコンサルティング）'], ['food', '飲食事業（キッチンカー・店舗）'], ['other', 'その他']])}</select></label>
 <label>会社名<small>必須</small><input name="company" data-l="会社名" autocomplete="organization" required></label>
 <label>ご担当者名<small>必須</small><input name="name" data-l="お名前" autocomplete="name" required></label>
 <label>メールアドレス<small>必須</small><input name="email" data-l="メール" type="email" autocomplete="email" required></label>
+<details class="f-more" data-more open><summary>ほかの項目も入力する（すべて任意）</summary><div class="f-more-in">
+<label>ご関心のあるコト<select name="topic" data-l="関心分野"><option value="">選択してください</option>${opt([['sales', '営業が育ち、売上が伸びる（GROWTH PLUS+・AIテレアポ）'], ['energy', '電気代を減らしたい（節電・アイグリーズ）'], ['web', '問い合わせ・応募が来るHP'], ['people', 'カスハラ対策'], ['office', '複合機・プリンター・OA機器'], ['ict', 'ビジネスフォン・PC・セキュリティ'], ['place', 'デジタルサイネージ・ビッグパッド・オフィス家具'], ['brand', 'インナーブランディング'], ['outer', 'アウターブランディング（ロゴ・会社案内・HP・動画・イベント）'], ['newsletter', '社内報制作'], ['ai', 'AI活用・AIアプリ開発'], ['training', '人財育成・研修（COMMUNIA）'], ['consulting', '経営・組織づくり（代表によるコンサルティング）'], ['food', '飲食事業（キッチンカー・店舗）'], ['field', '店舗・製造・物流・ヘルスケアの機器（POS・IoTなど）'], ['other', 'その他']])}</select></label>
 <label>電話番号<input name="tel" data-l="電話" type="tel" autocomplete="tel"></label>
 <label>当社とのお取引<select name="client" data-l="お取引"><option value="">選択してください</option>${opt([['yes', 'あり（担当者がいる）'], ['no', 'はじめて'], ['unknown', '分からない']])}</select></label>
 <label>ご希望の連絡方法<select name="via" data-l="連絡方法"><option value="">選択してください</option>${opt([['mail', 'メール'], ['tel', '電話'], ['online', 'オンラインで話したい'], ['visit', '来てほしい']])}</select></label>
 <label>お問い合わせ内容（いま困っていること）<textarea name="msg" data-l="内容" placeholder="困っていること、対象の業務、ご希望の時期などをお書きください"></textarea></label><input type="hidden" name="sc">
 <div class="vm" data-voice hidden><p class="vm-h">文章にしにくいときは、声でお伝えください<small>任意・3分まで</small></p><p class="vm-n">ボタンを押して話し、終わったら「止める」。聞き直してから送信できます。録音はこのフォームの送信時に、ほかの内容と一緒に当社へ届きます。</p><div class="vm-c"><button type="button" class="btn line vm-rec">● 録音する</button><span class="vm-t" aria-live="polite"></span><audio class="vm-a" controls hidden></audio><button type="button" class="vm-x" hidden>録り直す</button></div></div>
 <fieldset class="slots" data-slots><legend>ご提案のお打ち合わせ 希望日<small data-slot-req>1つ以上</small></legend><p class="note" style="margin-top:0">平日の候補を1〜3つお選びください。担当者が日程を決めて、メールでご連絡します（オンライン・ご訪問のどちらでも）。</p>${[1, 2, 3].map((i) => `<div class="slot"><span>第${i}希望</span><input type="date" name="slot${i}_date" data-l="第${i}希望" aria-label="第${i}希望の日付"><select name="slot${i}_time" aria-label="第${i}希望の時間帯">${opt([['any', '時間はいつでも'], ['am', '午前（10:00〜12:00）'], ['pm', '午後（13:00〜15:00）'], ['late', '夕方（15:00〜17:00）']])}</select><select name="slot${i}_start" aria-label="第${i}希望の開始時刻" data-start hidden><option value="">開始時刻はおまかせ</option></select><input type="time" name="slot${i}_custom" step="600" aria-label="第${i}希望の開始時刻（自由入力）" data-custom hidden></div>`).join('')}<p class="note" style="margin:0">お打ち合わせは1時間です。時間帯を選ぶと開始時刻も選べます（「その他の時刻」で10:30なども指定できます）。</p></fieldset>
+</div></details>
 ${consent}${hp}
+<p class="f-note" data-fnote aria-live="polite"></p>
 <button class="btn f-sub" type="submit">送信する →</button><p class="fs" role="status" aria-live="polite"></p></form></div></section>
 ${faqSec(CONTACT_FAQ, ' class="soft"')}`, { noCta: true });
 
@@ -1411,7 +1423,27 @@ page('thanks.html', '送信ありがとうございました', 'フォームの�
 <section><div class="wrap"><p class="lead" style="max-width:720px">内容を受け付けました。担当者より、営業日にあわせてご連絡いたします。土日祝日・年末年始・夏期休暇中は、翌営業日以降のご連絡となります。お急ぎの場合は、お電話ください。</p>
 <p class="note" style="max-width:720px;margin-top:16px">ご入力いただいたメールアドレスに、受付番号を記載した確認メールをお送りしました。届かない場合は、迷惑メールのフォルダをご確認いただくか、お電話でお問い合わせください。</p>
 <p style="margin-top:20px"><a class="tel" href="tel:${TEL}">${TEL}</a></p>
-<p style="margin-top:32px"><a class="btn" href="index.html">トップページへ戻る</a></p></div></section>`, { noCta: true, noindex: true });
+<p style="margin-top:32px"><a class="btn line" href="index.html">トップページへ戻る</a></p></div></section>
+${(() => {
+  // 次の一歩（申込種別 k・関心分野 tp に合わせて出し分け。2026-11-29）。中身はサイト内の既存ページだけ
+  const SV = { sales: ['service.html#k-sales', '営業が育ち、売上が伸びる'], energy: ['service.html#k-energy', '電気代を減らす（節電）'], web: ['web.html', '売れるHP（ホームページ制作）'], people: ['service.html#k-people', 'カスハラ対策'], office: ['service.html#k-office', 'OA・複合機'], ict: ['service.html#k-ict', 'ICT・セキュリティ'], place: ['service.html#k-place', '場づくり（サイネージ・ビッグパッド・家具）'], brand: ['inner-branding.html', 'インナーブランディング'], outer: ['branding.html', 'ブランディング（インナー・アウター）'], newsletter: ['newsletter-service.html', '社内報制作'], ai: ['ai-dev.html', 'AIアプリ開発'], training: ['service.html#k-people', '人と組織づくり'], consulting: ['consulting.html', '代表によるコンサルティング'], food: ['business-food.html', '飲食事業'], field: ['products.html#pc-store', '店舗・製造・物流の商品'] };
+  const WK0 = Object.fromEntries(Object.keys(SV).map((t) => [t, cases.filter((c) => c.topic === t).slice(0, 2).map((c) => [`works/${c.slug}.html`, c.name])]));
+  const data = JSON.stringify({ sv: SV, wk: WK0 }).replace(/</g, '\\u003c');
+  return `<section class="soft th-next" id="next"><div class="wrap">${sh('Next', 'お返事までのあいだに')}
+<p class="lead rv" data-th-lead style="margin:-12px 0 28px">ご連絡の前に、よろしければこちらもご覧ください。</p>
+<div class="grid3" data-th-cards>
+<a class="bz-link rv" href="works.html" data-th="wk"><small class="sol-k">CASE</small><b>導入事例を見る</b><span>山梨県内のお客様の導入事例をまとめています。</span><i>VIEW</i></a>
+<a class="bz-link rv" href="selfcheck.html"><small class="sol-k">SELF CHECK</small><b>かんたんセルフチェック</b><span>当てはまるものを選ぶだけで、近い課題と解決の進め方がわかります。お打ち合わせ前の整理にも使えます。</span><i>VIEW</i></a>
+<a class="bz-link rv" href="service.html" data-th="sv"><small class="sol-k">SERVICE</small><b>サービス一覧</b><span>OA機器・ICT・ホームページ・人と組織づくりまで、窓口ひとつでお受けしています。</span><i>VIEW</i></a>
+</div>
+<p class="rv" style="margin-top:24px"><a href="solutions.html" style="color:var(--red);font-weight:700">課題から探す →</a>　<a href="blog.html" style="color:var(--red);font-weight:700">お役立ちブログ →</a></p></div></section>
+<script>(function(){var D=${data},q=new URLSearchParams(location.search),k=q.get('k')||'',tp=q.get('tp')||'',t=q.get('t')||'';
+var sec=document.getElementById('next');if(t==='entry'){sec.querySelector('[data-th-lead]').textContent='メディアブレインのことを、もう少し知っていただけたらうれしいです。';sec.querySelector('[data-th-cards]').innerHTML='<a class="bz-link" href="recruit.html#jobs"><small class="sol-k">JOBS</small><b>募集中の職種</b><span>仕事内容・給与・休みをまとめています。</span><i>VIEW</i></a><a class="bz-link" href="vision.html"><small class="sol-k">VISION</small><b>ビジョン</b><span>経営理念・心得・ブランドビジョン。</span><i>VIEW</i></a><a class="bz-link" href="story/index.html"><small class="sol-k">MB STORY</small><b>社内報</b><span>社内の様子や社員を紹介しています。</span><i>VIEW</i></a>';return}
+var lead={docs:'資料をご用意するあいだに、導入事例やセルフチェックもご覧ください。',trial:'診断・試算の準備のあいだに、導入事例やセルフチェックもご覧ください。',consult:'お打ち合わせの前に、セルフチェックで気になることを整理しておくと、話が早く進みます。',quote:'お見積りのご連絡の前に、関連する導入事例もご覧ください。'}[k];if(lead)sec.querySelector('[data-th-lead]').textContent=lead;
+var sv=D.sv[tp],a=sec.querySelector('[data-th=sv]');if(sv){a.href=sv[0];a.querySelector('b').textContent=sv[1];a.querySelector('span').textContent='ご関心のある分野のページです。使える商品・サービスと進め方をまとめています。';}
+var wk=D.wk[tp]||[],w=sec.querySelector('[data-th=wk]');if(wk.length){w.href=wk[0][0];w.querySelector('b').textContent='導入事例：'+wk[0][1];w.querySelector('span').textContent='ご関心の分野に近い導入事例です。ほかの事例は導入実績の一覧でご覧いただけます。';}
+})();</script>`;
+})()}`, { noCta: true, noindex: true });
 
 // ---------- ENTREPRENEURSHIP 1000（2026-10-29 黒田さん「前のほうがいい」で本番デザインに戻した。新デザイン案は e1000-v2.html） (manifesto; text from 「私たちが本気でやろうとしていることは」) ----------
 const ln = (...t) => t.map((x) => `<span class="rv">${x}</span>`).join('');
@@ -1866,13 +1898,17 @@ ${fig}</div>
 ${c.ba ? `<div class="st2-ba"><div class="st2-b"><small>BEFORE</small><ul>${c.ba.before.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div><div class="st2-arw" aria-hidden="true"></div><div class="st2-a"><small>AFTER</small><ul>${c.ba.after.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div></div>` : ''}</article>`; }).join('\n')}
 <p class="st2-next rv">ここからは、この課題の要点と解決の進め方をまとめています。</p></div></section>`;
   solutions.forEach((s, i) => {
+    const REF = encodeURIComponent(s.title);
+    const cLink = (k, ref = REF) => `contact.html?kind=${k}&amp;topic=${s.topic}&amp;ref=${ref}`;
+    const trialLabel = s.kind === 'trial' ? `${s.first}を申し込む` : '無料診断・試算を申し込む';
+    const qBtns = (white = false) => `<a class="btn${white ? ' white' : ''}" href="${cLink('consult')}">この課題を相談する →</a><a class="btn ${white ? 'line-w' : 'line'}" href="${cLink('docs', encodeURIComponent(s.title + 'の資料'))}">資料を請求する</a><a class="btn ${white ? 'line-w' : 'line'}" href="${cLink('trial')}">${esc(trialLabel)}</a>`;
     const means0 = s.means.map(ITEM).filter(Boolean); const means = [...means0, ...(s.extra || []).filter(([h]) => !means0.some(([h0]) => h0 === h))];
     const oi = SOL_ORDER.indexOf(s), nb = [SOL_ORDER[oi - 1], SOL_ORDER[oi + 1]];
     const sts = sitesForSols([s.slug]); const same = SOL_ORDER.filter((x) => x.cat === s.cat && x !== s).slice(0, 3);
     const meansTag = [...s.means.map((m) => [m, ITEM(m)]).filter(([, it]) => it), ...(s.extra || []).map((e) => [null, e])].filter(([, it], i, a) => a.findIndex(([, y]) => y[0] === it[0]) === i);
     const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: s.title, description: s.lead, url: `${SITE}solutions/${s.slug}.html`, author: { '@type': 'Organization', name: '株式会社メディアブレイン', url: SITE }, publisher: { '@type': 'Organization', name: '株式会社メディアブレイン' } });
     page(`solutions/${s.slug}.html`, `${s.title}｜課題から探す`, esc(s.lead), `<div class="phero" data-en="Solutions"><div class="wrap">
-<div class="crumb"><a href="index.html">HOME</a> / <a href="solutions.html">課題から探す</a> / <a href="solutions.html#sc-${s.cat}">${esc(SCAT[s.cat].ja)}</a></div><div class="en-l">${s.n} ${s.en}</div><h1 style="font-size:clamp(24px,3.4vw,42px)">${esc(s.title)}</h1><p>${esc(s.lead)}</p><div class="sol-qcta"><a class="btn" href="contact.html?kind=consult&amp;topic=${s.topic}&amp;ref=${encodeURIComponent(s.title)}">この課題を相談する →</a><a class="btn line" href="contact.html?kind=docs&amp;topic=${s.topic}&amp;ref=${encodeURIComponent(s.title + 'の資料')}">資料を請求する</a><a class="sol-tel" href="tel:${TEL}">TEL ${TEL}</a></div>
+<div class="crumb"><a href="index.html">HOME</a> / <a href="solutions.html">課題から探す</a> / <a href="solutions.html#sc-${s.cat}">${esc(SCAT[s.cat].ja)}</a></div><div class="en-l">${s.n} ${s.en}</div><h1 style="font-size:clamp(24px,3.4vw,42px)">${esc(s.title)}</h1><p>${esc(s.lead)}</p><div class="sol-qcta" data-pos="hero">${qBtns()}<a class="sol-tel" href="tel:${TEL}">TEL ${TEL}</a></div>${CTA_NOTE}
 ${!(s.story?.chapters || []).some((c) => c.photo || c.img) && SOL_BAN[s.cat] ? `<div class="sol-ban"><img src="assets/stock/${SOL_BAN[s.cat]}" alt="" width="1600" height="900"></div>` : ''}<nav class="sol-jump" aria-label="このページの内容">${SMODE[s.slug] ? `<a class="sm" href="solutions/story/${s.slug}.html"><small>STORY MODE</small>物語で読む</a>` : ''}${s.story ? `<a href="solutions/${s.slug}.html#st2-1"><small>STORY</small>よくあるケースを読む</a>` : ''}<a href="solutions/${s.slug}.html#means"><small>MEANS</small>使える商品・サービス<i>${means.length}</i></a>${sts.length ? `<a href="solutions/${s.slug}.html#site"><small>SITES</small>専門サイト<i>${sts.length}</i></a>` : ''}<a class="on" href="contact.html?kind=consult&amp;topic=${s.topic}&amp;ref=${encodeURIComponent(s.title)}"><small>CONTACT</small>この課題を相談する</a></nav></div></div>
 ${SMODE[s.slug] ? smBand(s) : ''}${s.slug === 'women-workplace' ? featBand('声の聞き方、設備の見直し、制度を使いやすくする工夫、仕事の任せ方。実務のヒントを読みものにまとめました。') : ''}<section class="kz"><div class="wrap kz-g"><div class="kz-n rv"><b>${s.n}</b><span>${s.en}</span></div><div class="kz-b">
 <div class="rv"><h4>こんなお悩みはありませんか</h4><ul class="pain sol-chk">${s.pain.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>
@@ -1880,7 +1916,8 @@ ${SMODE[s.slug] ? smBand(s) : ''}${s.slug === 'women-workplace' ? featBand('声�
 <div class="rv"><h4>解決の進め方</h4><ol class="flow">${s.steps.map(([b, p], j) => `<li><b>${String(j + 1).padStart(2, '0')}</b><span>${esc(b)}<small style="display:block;font-weight:400;margin-top:4px">${esc(p)}</small></span></li>`).join('')}</ol></div>
 <div class="kz-f rv"><div class="first"><small>最初の一歩</small><b>${esc(s.first)}</b></div><a class="btn" href="contact.html?kind=consult&amp;topic=${s.topic}&amp;ref=${encodeURIComponent(s.title)}">この課題を相談する →</a></div>
 </div></div></section>
-<section class="sol-mid"><div class="wrap rv"><p class="sol-mid-h">1つでも当てはまったら、<br>まずは今の状況をお聞かせください。</p><p>原因の整理から、使える手段の比較まで。売り込みの前に、一緒に考えます。</p><div class="sol-qcta"><a class="btn white" href="contact.html?kind=consult&amp;topic=${s.topic}&amp;ref=${encodeURIComponent(s.title)}">この課題を相談する →</a><a class="sol-tel" href="tel:${TEL}">TEL ${TEL}</a></div><small>最初の一歩：${esc(s.first)}</small></div></section>
+<section class="sol-mid"><div class="wrap rv"><p class="sol-mid-h">1つでも当てはまったら、<br>まずは今の状況をお聞かせください。</p><p>原因の整理から、使える手段の比較まで。売り込みの前に、一緒に考えます。</p><div class="sol-qcta" data-pos="mid">${qBtns(true)}<a class="sol-tel" href="tel:${TEL}">TEL ${TEL}</a></div><small>最初の一歩：${esc(s.first)}</small></div></section>
+${sckBand('ほかにも気になることがあれば、当てはまるものを選ぶだけで、近い課題と解決の進め方がわかります。入力した内容は外部に送信されません。')}
 <section class="soft" id="means"><div class="wrap">${sh('Means', '解決に使える商品・サービス', 'products.html')}
 <div class="grid4">${meansTag.map(([m, it]) => itemLink(it, kindTag(m, it[0]))).join('')}</div></div></section>
 ${s.feature ? (() => { const f = s.feature; return `<section class="soft" id="feature"><div class="wrap">${sh(f.en, f.h)}<div class="split" style="align-items:start"><div class="rv"><p class="bz-p">${esc(f.lead)}</p>${f.also ? `<p class="svf-sg" style="margin-top:20px">ほかの法人向けメニュー</p><ul class="pain">${f.also.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<div class="cat-sol" style="margin-top:18px">${f.links.map(([h, n]) => `<a href="${h}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}>${esc(n)}</a>`).join('')}</div>${f.contact ? `<p class="note" style="margin-top:12px">お問い合わせ先：${esc(f.contact)}</p>` : ''}</div><div class="pd-for rv"><h3>${esc(f.listTitle)}</h3><ol class="flow">${f.list.map((x, i) => `<li><b>${String(i + 1).padStart(2, '0')}</b>${esc(x)}</li>`).join('')}</ol>${f.note ? `<p class="note" style="margin-top:14px">${esc(f.note)}</p>` : ''}</div></div></div></section>`; })() : ''}
@@ -1890,7 +1927,7 @@ ${(() => { const bl = posts.filter((p) => p.body.includes(`solutions/${s.slug}.h
 ${siteSec(sts)}
 ${same.length ? `<section${sts.length ? ' class="soft"' : ''}><div class="wrap">${sh('Related', `「${SCAT[s.cat].ja}」のほかの課題`, `solutions.html#sc-${s.cat}`)}<div class="grid3">${same.map(solLink).join('')}</div></div></section>` : ''}
 ${SL_SOL[s.slug] ? storyMark(SL_SOL[s.slug], 3, 'MB STARLIGHT', 'あわせて読みたい') : ''}
-<section><div class="wrap"><div class="post-cta" style="max-width:none"><p>課題がいくつも重なっている場合は、まとめてご相談ください。OA・ICT・ホームページ・人と組織づくりまで、窓口ひとつでお受けします（お電話 ${TEL}）。</p><a class="btn" href="contact.html?kind=consult&amp;topic=${s.topic}&amp;ref=${encodeURIComponent(s.title)}">お問い合わせ →</a><a class="btn line" href="consulting.html">代表によるコンサルティング</a></div>
+<section><div class="wrap"><div class="post-cta" style="max-width:none"><p>課題がいくつも重なっている場合は、まとめてご相談ください。OA・ICT・ホームページ・人と組織づくりまで、窓口ひとつでお受けします（お電話 ${TEL}）。</p><div class="sol-qcta" data-pos="end">${qBtns()}</div>${CTA_NOTE}<p style="margin-top:12px"><a href="consulting.html" style="color:var(--red);font-weight:700">代表によるコンサルティング →</a></p></div>
 <nav class="pnav" aria-label="前後の課題">${nb[0] ? `<a href="solutions/${nb[0].slug}.html">← ${esc(nb[0].title)}</a>` : '<span></span>'}<a href="solutions.html">一覧へ</a>${nb[1] ? `<a href="solutions/${nb[1].slug}.html">${esc(nb[1].title)} →</a>` : '<span></span>'}</nav>
 <a class="fcta" href="contact.html?kind=consult&amp;topic=${s.topic}&amp;ref=${encodeURIComponent(s.title)}">この課題を相談する</a><script type="application/ld+json">${ld}</script></div></section>`);
   });
@@ -3089,13 +3126,16 @@ ${todoBox(['初期費用・最低契約期間・最低台数・サーバー向�
   let nLinks = 0, nPages = 0;
   for (const f of walkC('')) {
     let html = readFileSync(join(OUT, f), 'utf8'); const orig = html;
-    const used = [...html.matchAll(/contact\.html\?kind=([a-z]+)(?:&amp;topic=([a-z]+))?"/g)];
+    // ref 付きのリンク（課題・商品のボタン）も数える。topic=other は他にあればそちらを優先（2026-11-29）
+    const used = [...html.matchAll(/contact\.html\?kind=([a-z]+)(?:&amp;topic=([a-z]+))?(?:&amp;[^"]*)?"/g)].map((m) => (m[2] === 'other' && /topic=(?!other)[a-z]/.test(html) ? [m[0], m[1], ''] : m));
     let kind = '', topic = '';
     const top = (arr) => { const c = {}; arr.filter(Boolean).forEach((x) => (c[x] = (c[x] || 0) + 1)); return Object.entries(c).sort((a, b) => b[1] - a[1])[0]?.[0] || ''; };
     const def = CONTACT_DEF.find(([re]) => re.test(f));
     if (def) [, kind, topic] = def;
     else if (f !== 'index.html') { const wt = used.filter((m) => m[2]); topic = top(wt.map((m) => m[2])); if (topic) { const k = top(wt.map((m) => m[1])); kind = ['partner', 'other'].includes(k) ? k : 'consult'; } }
     if (kind) html = html.replace(/href="((?:\.\.\/)*contact\.html)"/g, (_, h) => { nLinks++; return `href="${h}?kind=${kind}${topic ? `&amp;topic=${topic}` : ''}"`; });
+    // 種別だけのリンク（スマホ下部のバー・帯の「資料請求」など）にも、そのページの関心分野を付ける
+    if (topic && topic !== 'other') html = html.replace(/href="((?:\.\.\/)*contact\.html\?kind=[a-z]+)"/g, (_, h) => { nLinks++; return `href="${h}&amp;topic=${topic}"`; });
     if (html !== orig) { writeFileSync(join(OUT, f), html); nPages++; }
   }
   console.log(`contact defaults: ${nLinks} links on ${nPages} pages`);

@@ -1,6 +1,8 @@
 // 採用サイト（sites/recruit）の募集要項ページを生成する（フェーズB）
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+// 募集要項の正は data/jobs.mjs（給与・datePosted・職種一覧。2026-11-29）
+import { NEW_JOBS, MID_JOBS, JOB_PAGE, CAREER_POS, jobKey, jobSummary, jobPosting } from '../../../data/jobs.mjs';
 const DIR = 'C:/Users/kuroda/Desktop/CLAUDE OAK/NEW-HOMEPAGE/sites/recruit';
 const src = readFileSync(join(DIR, '_original/job_offer.html'), 'utf8');
 
@@ -145,9 +147,19 @@ const notes = `試用期間：6ヶ月<br>
 ☆就職氷河期世代の方で、正社員として働く機会に恵まれなかった方を歓迎します。`;
 
 // --- 応募フォーム：応募職種の選択肢を差し替え、id を付ける ---
-const jobOptions = [...JOBS.map((j) => j.sub ? `${j.short}（${j.sub}）` : j.short), TALK];
+// 2026-11-29: data/jobs.mjs の全職種（新卒・キャリア）＋キャリアのポジション＋セールスサポート。?job=<キー> で選択済みにする
+const SUPPORT = JOBS.find((j) => j.slug === 'sales-support');
+const OPT_GROUPS = [
+  ['新卒採用', NEW_JOBS.map((j) => [jobKey(j), `【新卒】${j.title}`])],
+  ['キャリア採用', [...MID_JOBS.map((j) => [jobKey(j, true), `【キャリア】${j.title}`]), ...CAREER_POS.map(([k, n]) => [k, `【キャリア】${n}`])]],
+  ['そのほか', [['sales-support', `${SUPPORT.short}（${SUPPORT.sub}）`], ['talk', TALK]]],
+];
+const OPT = Object.fromEntries(OPT_GROUPS.flatMap(([, xs]) => xs));
+// 以前のリンク（?job=dealer-sales など）も受ける
+const OPT_ALIAS = { 'dealer-sales': 'new-dealer', 'office-consulting': 'new-consulting', ai: 'new-ai' };
+const optOf = (k) => OPT[OPT_ALIAS[k] || k];
 formPart = formPart.replace(/<select([^>]*)name="menu-566">[\s\S]*?<\/select>/, (m, attrs) =>
-  `<select${attrs}name="menu-566" id="apply-job">${jobOptions.map((o) => `<option value="${o}">${o}</option>`).join('')}</select>`);
+  `<select${attrs}name="menu-566" id="apply-job"><option value="">選択してください</option>${OPT_GROUPS.map(([g, xs]) => `<optgroup label="${g}">${xs.map(([, o]) => `<option value="${o}">${o}</option>`).join('')}</optgroup>`).join('')}</select>`);
 if (!formPart.includes('id="apply-job"')) throw new Error('form select not replaced');
 // 2026-11-05 黒田さん指示: エントリーを送れるようにする（form.php。送信後は thanks.html）
 formPart = formPart.replace(/<form class="wpcf7-form init"[^>]*>/, '<form class="wpcf7-form init" aria-label="エントリーフォーム" novalidate="novalidate" action="form.php" method="post" data-site-form="recruit" data-thanks="thanks.html">') + '<script src="../../assets/site-form.js" defer></script>';
@@ -157,7 +169,7 @@ formPart = formPart.replace('<h2>エントリーフォーム</h2>', '<h2>エン�
 
 const preselect = `<script>
 (function(){
-  var map = ${JSON.stringify(Object.fromEntries(JOBS.map((j, i) => [j.slug, jobOptions[i]]).concat([['talk', TALK]])))};
+  var map = ${JSON.stringify(Object.fromEntries([...Object.keys(OPT), ...Object.keys(OPT_ALIAS)].map((k) => [k, optOf(k)])))};
   var m = location.search.match(/[?&]job=([a-z-]+)/);
   if (!m || !map[m[1]]) return;
   var sel = document.getElementById('apply-job');
@@ -195,6 +207,8 @@ const photoBand = `<div class="rb-photos" aria-hidden="true">
 <img src="${IMG('img--flowing_img_04-2.webp')}" alt="" loading="lazy"><img src="${IMG('img--flowing_img_02.webp')}" alt="" loading="lazy"><img src="${IMG('img--flowing_img_03-2.webp')}" alt="" loading="lazy"><img src="${IMG('img--flowing_img_01-2.webp')}" alt="" loading="lazy">
 </div>`;
 
+const salRow = (j) => (NJ(j) ? j.rows.map((r) => (r[0] === '給与' ? ['給与', NJ(j).salary] : r)) : j.rows);
+const sumHtml = (j) => (NJ(j) ? `<p class="rb-sum">${jobSummary(NJ(j)).map(([t, d]) => `<span><b>${t}</b>${d}</span>`).join('')}</p>` : '');
 const tableHtml = (rows) => `<table><tbody>
 ${rows.map(([th, td]) => `<tr><th>${th}</th><td>${td}</td></tr>`).join('\n')}
 <tr><th>特記事項</th><td>${notes}</td></tr>
@@ -202,7 +216,9 @@ ${rows.map(([th, td]) => `<tr><th>${th}</th><td>${td}</td></tr>`).join('\n')}
 
 const strip = (s) => s.replace(/<span class="rb-tbc">【要確認】<\/span>/g, '').replace(/<br>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
+const NJ = (j) => NEW_JOBS.find((x) => JOB_PAGE[x.k] === j.file);
 const jsonLd = (j) => {
+  if (NJ(j)) return `<script type="application/ld+json">${JSON.stringify(jobPosting(NJ(j))).replace(/</g, '\\u003c')}</script>`;
   const o = {
     '@context': 'https://schema.org/', '@type': 'JobPosting',
     title: j.name,
@@ -231,8 +247,9 @@ const listBody = `<div class="job_recruit" id="job_offer">
 <h2 class="rb-title"><span class="jp">募集中の職種</span><span class="en">OPEN POSITIONS</span></h2>
 <p class="rb-lead">いま募集しているのは、次の4つの職種です。気になる職種を選んで、募集要項をご覧ください。<br>職種が決まっていない方は、エントリーフォームで「${TALK}」を選んでください。</p>
 <div class="rb-jobs">
-${JOBS.map((j, i) => `<a class="rb-job" href="${j.file}"><div class="im"><img src="${IMG(j.img)}" alt="${j.short}の仕事" loading="lazy"></div><div class="bd"><span class="no">JOB 0${i + 1}</span><h3>${j.short}${j.sub ? `<small>${j.sub}</small>` : ''}</h3><div class="rb-chips">${j.chips.map((c) => `<span>${c}</span>`).join('')}</div><p>${j.card}</p><span class="more">募集要項を見る</span></div></a>`).join('\n')}
+${JOBS.map((j, i) => `<a class="rb-job" href="${j.file}"><div class="im"><img src="${IMG(j.img)}" alt="${j.short}の仕事" loading="lazy"></div><div class="bd"><span class="no">JOB 0${i + 1}</span><h3>${j.short}${j.sub ? `<small>${j.sub}</small>` : ''}</h3><div class="rb-chips">${j.chips.map((c) => `<span>${c}</span>`).join('')}</div>${sumHtml(j)}<p>${j.card}</p><span class="more">募集要項を見る</span></div></a>`).join('\n')}
 </div>
+<p class="rb-note">キャリア採用（総合職・内勤営業・OA機器の保守・フロントエンドエンジニア・AI開発エンジニアなど）の募集要項は、<a href="../../recruit.html#cr-req">メディアブレインの採用情報</a>でご覧いただけます。応募は、下のエントリーフォームで職種を選んでください。</p>
 </section>
 
 <section class="rb-sec soft"><div class="rb-in">
@@ -266,13 +283,13 @@ writeFileSync(join(DIR, 'job_offer.html'),
 // --- 職種ページ ---
 for (const j of JOBS) {
   const others = JOBS.filter((o) => o !== j);
-  const applyHref = `job_offer.html?job=${j.slug}#entry`;
+  const applyHref = `job_offer.html?job=${NJ(j) ? jobKey(NJ(j)) : j.slug}#entry`;
   const body = `<div class="job_recruit" id="job_offer">
 <div class="mv_box rb-mv-short" style="background-image:url(${OFC(j.slug)})"><h1><small>JOB DESCRIPTION</small>${j.short}${j.sub ? `<br><small style="letter-spacing:.05em;margin:.6em 0 0">${j.sub}</small>` : ''}</h1></div>
 <div class="rb-joblead"><p>${j.lead}</p></div>
 <section><div class="content_width">
 <h2 class="rb-h2">募集要項</h2>
-${tableHtml(j.rows)}
+${sumHtml(j)}${tableHtml(salRow(j))}
 ${j.rows.some((r) => r[1].includes('rb-tbc')) ? `<p class="rb-note">※就業時間・賞与・諸手当・休日・保険・福利厚生・特記事項は、既存の求人票（全職種共通）の内容です。【要確認】の項目は、確認が取れしだい掲載します。</p>` : ''}
 <div class="rb-apply"><a class="rb-btn" href="${applyHref}">この職種に応募する</a></div>
 </div></section>

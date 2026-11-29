@@ -63,13 +63,18 @@ catOpen();addEventListener('hashchange',catOpen);
 
 // measurement events (GTM / GA4 read window.dataLayer once a container is added to the pages)
 const dl=(event,p={})=>{(window.dataLayer=window.dataLayer||[]).push({event,...p})};
+// ページ種別（solution / product / service / recruit / ...）と、ボタンの位置（hero / mid / end / dock）
+const pageType=(()=>{const p=location.pathname.replace(/^.*NEW-HOMEPAGE\//,'').replace(/^\//,'');
+  const m=/(^|\/)(solutions|products|industry|works|blog|news|jindo)\//.exec(p);if(m)return{solutions:'solution',products:'product'}[m[2]]||m[2];
+  return /recruit|entry/.test(p)?'recruit':/(^|\/)(index\.html)?$/.test(p)?'top':/(service|solutions|products|web|ai-|growth|consulting|branding|newsletter-service|office-design|business)/.test(p)?'service':/selfcheck/.test(p)?'selfcheck':/contact|thanks/.test(p)?'contact':'other'})();
+const ctaPos=a=>{const d=a.closest('[data-pos]');if(d)return d.dataset.pos;if(a.closest('.dock'))return'dock';if(a.closest('.fcta,.post-cta,.cta-band,.cr-cta,footer'))return'end';if(a.closest('.phero,.svh,.cr-hero,.ns-hero'))return'hero';return'mid'};
 document.addEventListener('click',e=>{
   const a=e.target.closest('a');if(!a)return;
   const h=a.getAttribute('href')||'';
-  if(h.startsWith('tel:'))dl('tel_click');
-  else if(/^(\.\.\/)*(contact|entry)\.html/.test(h))dl('cta_click',{href:h,text:a.textContent.trim()});
+  if(h.startsWith('tel:'))dl('tel_click',{page_type:pageType,position:ctaPos(a)});
+  else if(/^(\.\.\/)*(contact|entry|selfcheck)\.html|job_offer\.html.*#entry/.test(h)){const k=(/[?&]kind=([a-z]+)/.exec(h)||[])[1]||'';dl('cta_click',{href:h,text:a.textContent.trim(),kind:k,page_type:pageType,position:ctaPos(a)})}
 });
-if(/thanks\.html$/.test(location.pathname))dl('thanks_view',{form:new URLSearchParams(location.search).get('t')||''});
+if(/thanks\.html$/.test(location.pathname)){const q=new URLSearchParams(location.search);dl('thanks_view',{form:q.get('t')||'',kind:q.get('k')||'',topic:q.get('tp')||''})}
 
 // contact / entry forms: POST to send.php (mails info@media-b.com), then thanks.html
 document.querySelectorAll('form[data-form]').forEach(f=>{
@@ -84,7 +89,17 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   // 提案のお打ち合わせ 希望日: 平日・明日〜90日後。相談・見積・無料診断は1つ以上（2026-10-18 黒田さん: 1つでも可）、資料請求では出さない
   const sl=f.querySelector('[data-slots]'),ds=sl?[...sl.querySelectorAll('input[type=date]')]:[];
   const ymd=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
-  const need=()=>['consult','trial','quote'].includes(f.elements.kind?.value);
+  // 2026-11-29: 無料診断（trial）は希望日も任意に。必須は 会社名・お名前・メール・同意だけ（相談・見積は従来どおり1つ以上）
+  const need=()=>['consult','quote'].includes(f.elements.kind?.value);
+  // 資料請求・無料診断では、任意の項目を折りたたむ（開いて入力もできる）。ボタンのそばの一言も種別に合わせる
+  const more=f.querySelector('[data-more]'),fn=f.querySelector('[data-fnote]');let moreTouched=false;
+  more?.querySelector('summary').addEventListener('click',()=>{moreTouched=true});
+  const light=()=>['docs','trial'].includes(f.elements.kind?.value);
+  const NOTE={docs:'必須は会社名・お名前・メールアドレスと同意だけです。担当者から、営業日にあわせてご連絡します。ご連絡の方法（メール・電話など）は「ほかの項目」で選べます。',trial:'必須は会社名・お名前・メールアドレスと同意だけです。希望日やご連絡の方法（メール・電話など）は「ほかの項目」で選べます（任意）。',consult:'希望日は確定ではありません。担当者が日程を決めて、メールでご連絡します。',quote:'希望日は確定ではありません。担当者が日程を決めて、メールでご連絡します。'};
+  const syncMore=()=>{if(more){more.classList.toggle('lt',light());if(!moreTouched)more.open=!light()}if(fn)fn.textContent=NOTE[f.elements.kind?.value]||''};
+  f.elements.kind?.addEventListener('change',syncMore);syncMore();
+  // 入力エラーの項目（GA4 の form_error）。閉じた中の項目なら開く
+  f.addEventListener('invalid',e=>{const x=e.target;if(more&&more.contains(x))more.open=true;dl('form_error',{form:type,field:x.name||'',kind:f.elements.kind?.value||''})},true);
   const slotCheck=()=>{const v=ds.filter(x=>x.value);ds.forEach(x=>{const d=x.value&&new Date(x.value+'T00:00');x.setCustomValidity(d&&(d.getDay()%6===0)?'土日・祝日以外の平日をお選びください':'')});
     if(ds[0]&&!sl.hidden&&need()&&!v.length&&!ds.some(x=>x.validationMessage))ds[0].setCustomValidity('候補日を1つ以上お選びください')};
   if(sl){const t=new Date();t.setDate(t.getDate()+1);const m=new Date();m.setDate(m.getDate()+90);ds.forEach(x=>{x.min=ymd(t);x.max=ymd(m)});
@@ -136,7 +151,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
       const j=await r.json();
       if(!r.ok||!j.ok)throw new Error('send failed');
       dl('form_submit',{form:type,kind:f.elements.kind?.value||'',topic:f.elements.topic?.value||''});
-      location.href='thanks.html?t='+type;
+      location.href='thanks.html?t='+type+(f.elements.kind?.value?'&k='+encodeURIComponent(f.elements.kind.value):'')+(f.elements.topic?.value?'&tp='+encodeURIComponent(f.elements.topic.value):'');
     }catch(_){
       // never lose a lead silently: offer the phone number and a ready-made e-mail
       const lines=[...f.elements].filter(x=>x.name&&!['website','ts','agree'].includes(x.name)&&!/^slot\d_(time|start|custom)$/.test(x.name)&&x.value).map(x=>{const t=/^slot(\d)_date$/.exec(x.name),E=k=>f.elements['slot'+t[1]+'_'+k],st=t&&(E('start').value==='custom'?E('custom').value:E('start').value);return t?`${x.dataset.l}: ${x.value} ${E('time').selectedOptions[0].text}${st?` ${st}開始（1時間）`:''}`:`${x.dataset.l||x.name}: ${x.value}`});
@@ -352,6 +367,9 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     try { sessionStorage.setItem('sck', c.slice(0, 8).map((i) => `・${i.dataset.p}（${i.dataset.c}）`).join('\n')); } catch (_) {}
   };
   f.addEventListener('change', up); up();
+  // GA4: セルフチェックの完了（結果から相談・課題ページへ進んだとき。1回だけ）
+  let sent = false;
+  r.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a || sent || a.classList.contains('sck-x')) return; const c = [...f.querySelectorAll('input:checked')]; if (!c.length) return; sent = true; dl('selfcheck_complete', { count: c.length, cats: [...new Set(c.map((i) => i.closest('.sck-g')?.id.replace('sk-', '')))].join(','), next: a.id === 'sck-go' ? 'contact' : 'solution' }); });
   // 2段階: STEP1 で分野を選ぶと、その分野のチェックリストだけを出す（JSが動かない環境では全分野を並べたまま）
   const pick = document.getElementById('sck-pick'), gs = [...f.querySelectorAll('.sck-g')], tiles = [...pick.querySelectorAll('[data-cat]')];
   const count = () => tiles.forEach((t) => { const k = f.querySelectorAll(`#sk-${t.dataset.cat} input:checked`).length; t.querySelector('[data-n]').textContent = k ? `・${k}件選択` : ''; t.classList.toggle('has', k > 0); });
