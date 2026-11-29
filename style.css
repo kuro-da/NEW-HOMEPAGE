@@ -3096,10 +3096,10 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
 .svh:has(img[src*="jp-app"]) .svh-h{font-size:clamp(40px,5vw,72px)}
 /* AIコンシェルジュ ヒカリの入口（build.mjs の HIKARI_URL が空なら出ない） */
 .hk-fab{position:fixed;right:20px;bottom:20px;z-index:79;display:grid;justify-items:center;gap:2px;background:#fff;color:var(--ink);border:1px solid var(--red);padding:9px 16px;box-shadow:0 8px 24px rgba(0,0,0,.14);line-height:1.2;transition:.25s}
-.hk-fab small{font-size:11px;font-weight:700;color:var(--red);letter-spacing:.06em}
-.hk-fab b{font-size:15px;font-weight:900}
-.hk-fab:hover{background:var(--red);color:#fff}
-.hk-fab:hover small{color:#ffd2cf}
+.hk-fab small{font-size:11px;font-weight:700;color:#a4231b;letter-spacing:.06em}
+.hk-fab b{font-size:15px;font-weight:900;color:#241b19}
+.hk-fab:hover,.hk-fab:focus-visible{background:#fff1ef;color:#241b19}
+.hk-fab:focus-visible{outline:2px solid #a4231b;outline-offset:3px}
 .hk-fab.hk-up{bottom:84px}
 .hk-box{margin:20px 0 8px;padding:18px 20px;border:1px solid var(--line);background:var(--pink);display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
 .hk-box p{flex:1 1 320px;font-size:14px;line-height:1.8}
@@ -3141,20 +3141,20 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
 .hk-pop{height:min(600px,calc(100vh - 110px));border-radius:12px;overflow:hidden}
 .hk-pop-h img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #fff}
 .hk-pop-h b small{display:block;font-size:11px;font-weight:700;opacity:.9}
-.hk-log{flex:1;overflow-y:auto;padding:16px 14px;background:#f7f5f3;display:flex;flex-direction:column;gap:12px}
+.hk-log{flex:1;overflow-y:auto;padding:16px 14px;background:#f7f5f3;color:#241b19;display:flex;flex-direction:column;gap:12px}
 .hk-m{display:flex;gap:8px;align-items:flex-start;max-width:92%}
 .hk-m img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none}
-.hk-m p{background:#fff;border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:10px 12px;font-size:14px;line-height:1.7;margin:0}
+.hk-m p{background:#fff;color:#241b19;border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:10px 12px;font-size:14px;line-height:1.7;margin:0}
 .hk-m p a{color:var(--red);font-weight:700}
 .hk-m.me{align-self:flex-end}
 .hk-m.me p{background:var(--red);color:#fff;border-color:var(--red);border-radius:14px 4px 14px 14px}
-.hk-foot{padding:12px;border-top:1px solid var(--line);background:#fff;max-height:55%;overflow-y:auto}
+.hk-foot{padding:12px;border-top:1px solid var(--line);background:#fff;color:#241b19;max-height:55%;overflow-y:auto}
 .hk-foot:empty{display:none}
 .hk-ch{display:flex;flex-wrap:wrap;gap:8px}
 .hk-ch button{border:1px solid var(--red);background:#fff;color:var(--red);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer;line-height:1.4}
 .hk-ch button:hover{background:var(--red);color:#fff}
 .hk-foot form{display:grid;gap:8px}
-.hk-foot textarea,.hk-foot input:not([type=checkbox]){width:100%;border:1px solid #c9c4bf;border-radius:6px;padding:10px 12px;font-size:16px;font-family:inherit}
+.hk-foot textarea,.hk-foot input:not([type=checkbox]){width:100%;border:1px solid #c9c4bf;border-radius:6px;padding:10px 12px;font-size:16px;font-family:inherit;background:#fff;color:#241b19}
 .hk-foot .btn{justify-self:end;padding:10px 22px}
 .hk-ag{font-size:13px;display:flex;gap:6px;align-items:center}
 .hk-ag a{color:var(--red);text-decoration:underline}
