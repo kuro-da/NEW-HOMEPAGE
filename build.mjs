@@ -1633,6 +1633,19 @@ const homeHighlights = [
   ['メディア掲載', '2026-08', '『日経トップリーダー』で代表の著書を紹介', 'news/2026-08-nikkei-top-leader.html', 'news/2026-08-nikkei-top-leader-1-thumb.jpg'],
 ];
 page('index.html', '山梨・甲府のOA・ICT、AI・DX支援', '山梨県甲府市の株式会社メディアブレイン。複合機・ICTからAI・DX、営業支援、ホームページ制作、人財育成まで、中小企業の経営と働く人を支えます。', `
+<dialog class="mb-opening" id="mb-opening" aria-labelledby="mb-opening-title">
+<div class="mb-opening-media" aria-hidden="true">
+<video muted playsinline preload="none" poster="assets/stock/svc-hero2.webp" data-src="assets/stock/svc-hero2.mp4"></video>
+<img class="mb-opening-photo" src="assets/office-2026/office-11-800.webp" alt="">
+<img class="mb-opening-inset" src="assets/office-2026/office-4-800.webp" alt="">
+</div>
+<div class="mb-opening-body">
+<p class="mb-opening-brand">MEDIABRAIN <span>／</span> オルタナティブカンパニー</p>
+<div class="mb-opening-copy" id="mb-opening-title"><span>その当たり前を、揺らせ。</span><span>誰かの今日を、少し良くする。</span><span>その先に、笑顔を。</span></div>
+<div class="mb-opening-controls"><span class="mb-opening-progress" aria-hidden="true"></span><button type="button" autofocus>トップへ進む <span aria-hidden="true">↗</span></button></div>
+</div>
+</dialog>
+<script src="opening.js"></script>
 <div class="slider" data-manual>
 <div class="slides">
 <div class="slide hero1 on" data-label="“こうなりたい”を、起こす会社。"><picture><source media="(max-width:760px)" srcset="${A('hero-sp-clean.webp')}"><img src="${A('hero1-clean.webp')}" alt="" fetchpriority="high"></picture>
