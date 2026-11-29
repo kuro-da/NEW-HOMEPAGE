@@ -993,8 +993,7 @@ page('company.html', '会社概要', '山梨県甲府市下石田に本社を置
 <dt>物流センター</dt><dd>山梨県南アルプス市桃園1717-1</dd>
 <dt>認定</dt><dd>2025 健康優良法人／パートナーシップ構築宣言／ユースエール認定</dd>
 <dt>受賞</dt><dd>第15回 日本でいちばん大切にしたい会社大賞 審査員特別賞</dd>
-<dt>グループ会社</dt><dd>${GROUP_COS.filter((c) => c.id !== 'mediabrain').map((c) => c.name).join('、')}（<a href="group.html">MBグループ</a>）</dd></dl>
-<div class="co-ph" style="margin-top:56px"><div class="im rv co-ph-w"><img src="${A('company-hero.jpg')}" alt="本社で働く社員" loading="lazy"></div></div></div></section>
+<dt>グループ会社</dt><dd>${GROUP_COS.filter((c) => c.id !== 'mediabrain').map((c) => c.name).join('、')}（<a href="group.html">MBグループ</a>）</dd></dl></div></section>
 <section class="soft" id="history"><div class="wrap">${sh('History', '沿革')}
 <ol class="co-hist rv">${[
   // 出典: 現行サイトの沿革（media-b.com/outline/）。2025年以降は新HPのお知らせ
@@ -1989,7 +1988,7 @@ page('inner-branding.html', 'インナーブランディング｜理念を社員
 <section style="padding-top:0"><div class="wrap"><a class="bz-link rv" href="branding.html" style="display:block"><b>インナーとアウターの違い、なぜインナーから始めるのか</b><span>2つのブランディングの違いと、社内から始めたほうがブランドが強くなる理由を詳しくご説明しています。</span><i>VIEW</i></a></div></section>
 <div class="bz-wide rv"><img src="${A('stock/meeting-listen.jpg')}" alt="会議で話に耳を傾ける人たち" loading="lazy"></div>
 <section class="soft"><div class="wrap">${sh('Process', '理念づくりから、インナーからアウターへ')}
-<ol class="ib-steps">${[['理念づくり', '経営者の想いをお聞きし、社員が覚えやすく、行動に移しやすい理念・心得の言葉にまとめます。'], ['仕組みづくり', '理念が評価・会議・日々の仕事の判断に生きるように、社内の仕組みに落とし込みます。'], ['組織づくり', '理念を共有できるチームと、役割・関係づくりを進めます。'], ['実装支援', '決めたことが現場で動くまで、研修やワークショップを交えて伴走します。'], ['社内報の導入', '社内報で社員の声と取り組みを発信し、理念に触れる機会を続けてつくります。'], ['インナーからアウターへ', '社内で育てた言葉と姿を、採用ページ・ホームページ・会社案内へ広げ、社外に伝わるブランドにします。']].map(([b, p], i) => `<li class="bz-link rv"><small style="font-family:var(--en);font-size:11px;letter-spacing:.2em;color:var(--red)">STEP ${String(i + 1).padStart(2, '0')}</small><b>${b}</b><span>${p}</span></li>`).join('')}</ol>
+<ol class="ib-steps">${[['理念づくり', '経営者の想いをお聞きし、社員が覚えやすく、行動に移しやすい理念・心得の言葉にまとめます。'], ['仕組みづくり', '理念が評価・会議・日々の仕事の判断に生きるように、社内の仕組みに落とし込みます。'], ['組織づくり', '理念を共有できるチームと、役割・関係づくりを進めます。'], ['実装支援', '決めたことが現場で動くまで、研修やワークショップを交えて伴走します。'], ['社内報の導入', '社内報で社員の声と取り組みを発信し、理念に触れる機会を続けてつくります。'], ['インナーからアウターへ', '社内で育てた言葉と姿を、採用ページ・ホームページ・会社案内へ広げ、社外に伝わるブランドにします。']].map(([b, p], i) => `<li class="bz-link rv"><small style="font-family:var(--en);font-size:12px;letter-spacing:.2em;color:var(--red)">STEP ${String(i + 1).padStart(2, '0')}</small><b>${b}</b><span>${p}</span></li>`).join('')}</ol>
 <div class="split" style="margin-top:40px"><div class="im rv"><img src="${A('stock/team-docs.jpg')}" alt="資料を囲んで打ち合わせをする人たち" loading="lazy" style="aspect-ratio:4/3"></div><p class="rv">代表・黒田だけでなく、メディアブレインのインナーブランディングを担ってきたメンバーがチームでご支援します。</p></div></div></section>
 <section><div class="wrap">${sh('Our Practice', 'メディアブレインでの取り組み')}
 <div class="split" style="margin:-16px 0 40px"><p class="lead rv">メディアブレインでは、経営理念・8つの心得・ブランドビジョンを言葉とイラストで表し、社内報で社員の声を発信しています。</p><div class="im rv"><img src="${A('story/202510-p1.jpg')}" alt="社内報 MB STORY の紙面" loading="lazy" style="max-height:420px;object-position:top"></div></div>
@@ -2016,7 +2015,7 @@ ${[['お客様が会うのは、広告ではなく社員だから', 'どれだ�
 
 ${STK('jp-meeting.jpg') ? `<section style="padding-block:0"><div class="wrap"><figure class="ad-fig rv"><img src="assets/stock/${STK('jp-meeting.jpg')}" alt="" loading="lazy"></figure></div></section>` : ''}
 <section><div class="wrap">${sh('Flow', 'インナーから、アウターへ')}
-<ol class="ib-steps">${[['想いを言葉にする', '経営者の想いをお聞きし、理念・心得・ビジョンの言葉にまとめます。'], ['社内に根づかせる', '仕組み・研修・社内報で、言葉が毎日の仕事に生きる状態をつくります。'], ['社員の姿を集める', '社内報などを通して、理念が行動になっている社員の姿や言葉を集めます。'], ['社外に伝える', '集めた言葉と姿をもとに、ロゴ・会社案内・ホームページ・採用サイトをつくります。'], ['選ばれ、続く', '共感したお客様と仲間が集まり、その声がまた社内の誇りになります。']].map(([b, p], i) => `<li class="bz-link rv"><small style="font-family:var(--en);font-size:11px;letter-spacing:.2em;color:var(--red)">STEP ${String(i + 1).padStart(2, '0')}</small><b>${b}</b><span>${p}</span></li>`).join('')}</ol></div></section>
+<ol class="ib-steps">${[['想いを言葉にする', '経営者の想いをお聞きし、理念・心得・ビジョンの言葉にまとめます。'], ['社内に根づかせる', '仕組み・研修・社内報で、言葉が毎日の仕事に生きる状態をつくります。'], ['社員の姿を集める', '社内報などを通して、理念が行動になっている社員の姿や言葉を集めます。'], ['社外に伝える', '集めた言葉と姿をもとに、ロゴ・会社案内・ホームページ・採用サイトをつくります。'], ['選ばれ、続く', '共感したお客様と仲間が集まり、その声がまた社内の誇りになります。']].map(([b, p], i) => `<li class="bz-link rv"><small style="font-family:var(--en);font-size:12px;letter-spacing:.2em;color:var(--red)">STEP ${String(i + 1).padStart(2, '0')}</small><b>${b}</b><span>${p}</span></li>`).join('')}</ol></div></section>
 
 ${STK('jp-handshake.jpg') ? `<section style="padding-block:0 40px"><div class="wrap"><figure class="ad-fig rv"><img src="assets/stock/${STK('jp-handshake.jpg')}" alt="" loading="lazy"></figure></div></section>` : ''}
 <section class="soft"><div class="wrap">${sh('Our Practice', 'メディアブレインが、自社でやってきたこと')}
