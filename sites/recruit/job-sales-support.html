@@ -127,7 +127,7 @@
 ☆就職氷河期世代の方で、正社員として働く機会に恵まれなかった方を歓迎します。</td></tr>
 </tbody></table>
 <p class="rb-note">※就業時間・賞与・諸手当・休日・保険・福利厚生・特記事項は、既存の求人票（全職種共通）の内容です。【要確認】の項目は、確認が取れしだい掲載します。</p>
-<div class="rb-apply"><a class="rb-btn" href="job_offer.html?job=sales-support#entry">この職種に応募する</a></div>
+<div class="rb-apply"><span class="rb-btns"><a class="rb-btn" href="job_offer.html?job=sales-support#entry">この職種に応募する</a><a class="rb-btn line" href="job_offer.html?job=talk#entry">まずは話を聞いてみる（カジュアル面談）</a></span></div>
 </div></section>
 <div class="rb-photos" aria-hidden="true">
 <img src="assets/wp-content/themes/mb-recruit/images/img--flowing_img_04-2.webp" alt="" loading="lazy"><img src="assets/wp-content/themes/mb-recruit/images/img--flowing_img_02.webp" alt="" loading="lazy"><img src="assets/wp-content/themes/mb-recruit/images/img--flowing_img_03-2.webp" alt="" loading="lazy"><img src="assets/wp-content/themes/mb-recruit/images/img--flowing_img_01-2.webp" alt="" loading="lazy">
@@ -135,7 +135,7 @@
 <section class="rb-sec soft" id="flow"><div class="rb-in">
 <h2 class="rb-title"><span class="jp">選考の流れ</span><span class="en">SELECTION FLOW</span></h2>
 <ol class="rb-flow">
-<li><h3>エントリー</h3><p>応募フォームに必要事項を入力して送信してください。職種が決まっていない方は「まずは話を聞いてみたい」を選べます。</p></li>
+<li><h3>エントリー</h3><p>応募フォームに必要事項を入力して送信してください。職種が決まっていない方は「まずは話を聞いてみたい」を選べます。応募の前に、カジュアル面談（話を聞くだけ）も受け付けています。</p></li>
 <li><h3>カジュアル面談</h3><p>選考の前に、仕事内容や職場の様子をお話しします。<br><span class="rb-tbc">【要確認】</span>実施の有無・形式（来社／オンライン）</p></li>
 <li><h3>面接</h3><p><span class="rb-tbc">【要確認】</span>面接の回数・面接担当者・適性検査の有無</p></li>
 <li><h3>内定</h3><p><span class="rb-tbc">【要確認】</span>内定までの期間の目安・入社日の相談方法</p></li>
@@ -146,16 +146,22 @@
 <section class="rb-sec">
 <h2 class="rb-title"><span class="jp">ほかの募集職種</span><span class="en">OTHER POSITIONS</span></h2>
 <div class="rb-others"><a href="job-dealer-sales.html">内勤営業（ディーラー営業） →</a><a href="job-office-consulting.html">オフィスコンサルティング（外勤営業） →</a><a href="job-ai.html">AI開発エンジニア →</a></div>
-<p class="rb-apply"><span class="rb-btns"><a class="rb-btn" href="job_offer.html?job=sales-support#entry">この職種に応募する</a><a class="rb-btn line" href="job_offer.html">職種一覧へ戻る</a></span></p>
+<p class="rb-apply"><span class="rb-btns"><a class="rb-btn" href="job_offer.html?job=sales-support#entry">この職種に応募する</a><a class="rb-btn line" href="job_offer.html?job=talk#entry">まずは話を聞いてみる（カジュアル面談）</a><a class="rb-btn line" href="job_offer.html">職種一覧へ戻る</a></span></p>
 </section>
 </div><div class="rb-apply-bar"><a href="job_offer.html?job=sales-support#entry">この職種に応募する</a></div>
 <script>
 (function(){
   var map = {"new-consulting":"【新卒】コンサルティング型提案営業（外勤営業）","new-ai":"【新卒】AI開発エンジニア","new-dealer":"【新卒】ビジネスパートナー（内勤営業・OAディーラー向け）","new-general":"【新卒】総合職","mid-general":"【キャリア】総合職（将来の管理職・幹部候補）","mid-consulting":"【キャリア】コンサルティング提案型営業（外勤営業）","mid-dealer":"【キャリア】内勤営業（山梨県甲府市）","mid-maint":"【キャリア】OA機器の保守・メンテナンス","mid-front":"【キャリア】フロントエンドエンジニア（コーダー）","mid-ai":"【キャリア】AI開発エンジニア（未経験可）","career-sales":"【キャリア】営業部門のトップ・サブ候補","career-leader":"【キャリア】各部門・各事業のリーダー候補","career-entrepreneur":"【キャリア】起業家を目指す人","sales-support":"セールスサポート（受注発注・見積作成・営業アシスタント）","talk":"まずは話を聞いてみたい","dealer-sales":"【新卒】ビジネスパートナー（内勤営業・OAディーラー向け）","office-consulting":"【新卒】コンサルティング型提案営業（外勤営業）","ai":"【新卒】AI開発エンジニア"};
   var m = location.search.match(/[?&]job=([a-z-]+)/);
+  var sel = document.getElementById('apply-job'), typ = document.getElementById('apply-type');
+  // 種別は職種に合わせて選ぶ（新卒の職種→新卒採用、キャリア・セールスサポート→中途採用、話を聞く→カジュアル面談）。自分で選んだ後は変えない
+  var touched = false;
+  var typeOf = function(v){ return !v ? '' : v === "まずは話を聞いてみたい" ? "カジュアル面談（話を聞くだけ）" : v.indexOf('【新卒】') === 0 ? '新卒採用' : '中途採用'; };
+  if (typ) typ.addEventListener('change', function(){ touched = true; });
+  if (sel && typ) sel.addEventListener('change', function(){ if (!touched) typ.value = typeOf(sel.value); });
   if (!m || !map[m[1]]) return;
-  var sel = document.getElementById('apply-job');
   if (sel) sel.value = map[m[1]];
+  if (typ && sel) typ.value = typeOf(sel.value);
 })();
 </script>
 <footer id="footer" class="footer">

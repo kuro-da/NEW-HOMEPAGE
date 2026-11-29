@@ -93,6 +93,10 @@ foreach ($_POST as $key => $value) {
 if ($name === '' || ($email === '' && $tel === '')) {
     done(false, 400);
 }
+// 採用サイト: 必須は名前・フリガナ・電話かメール。住所は任意（2026-11-29 黒田さん決定）
+if ($site === 'recruit' && clean($_POST['your-kana'] ?? '', 400) === '') {
+    done(false, 400);
+}
 
 $conf = SITES[$site];
 $no = date('ymd') . '-' . strtoupper(substr(bin2hex(random_bytes(3)), 0, 5));

@@ -1058,6 +1058,8 @@ const JOBS = [
 // 1職種につき1つ: 採用サイトに職種ページがある新卒職種（JOB_PAGE）は、そのページ側で出す（sites/recruit/_tools/gen-recruit.mjs）
 const jobLd = (JS) => '<script type="application/ld+json">' + JSON.stringify(JS.map((j) => jobPosting(j, { site: SITE }))).replace(/</g, '\\u003c') + '</script>';
 const ENTRY_JOB = (key) => `${RECRUIT_BASE}job_offer.html?job=${key}#entry`;
+// 2026-11-29 黒田さん決定: カジュアル面談（話を聞くだけ）を受け付ける。応募ボタンの近くに入口を置く（採用サイトのフォームで種別も自動で選ばれる）
+const TALK_URL = ENTRY_JOB('talk');
 const jobSumHtml = (j) => `<p class="jb-sum">${jobSummary(j).map(([t, d]) => `<span><b>${t}</b>${d}</span>`).join('')}</p>`;
 const jobAccs = (JS = NEW_JOBS, pre = 'job-', ld = false) => `<div class="jb-tabs rv">${JS.map((j, i) => `<a href="#${pre}${j.k}"><small>JOB ${String(i + 1).padStart(2, '0')}</small>${j.name}${j.sub ? `<span>${j.sub}</span>` : ''}</a>`).join('')}</div>
 ${JS.map((j, i) => `<details class="jb-acc rv" id="${pre}${j.k}"${i ? '' : ' open'}><summary><small>${j.en}</small><b>${j.title}</b><span class="jb-tg">${j.tag}</span><span class="jb-sal">${j.salary}</span></summary>
@@ -1092,7 +1094,7 @@ const crCta = (n, alt, pos, h, job = '') => `<section class="cr-cta"><div class=
 <p class="cr-en rv">JOIN US</p>
 <h2 class="cr-h rv">${h}</h2>
 <p class="cr-lead rv">応募前の質問や、話を聞いてみたいだけでも歓迎です。</p>
-<div class="cr-hb rv"><a class="btn white" href="${job ? ENTRY_JOB(job) : RU('entry')}">${job ? 'このポジションでエントリー' : 'キャリア採用でエントリー'} →</a><a class="btn line-w" href="contact.html?kind=other">採用について問い合わせる</a></div>
+<div class="cr-hb rv"><a class="btn white" href="${job ? ENTRY_JOB(job) : RU('entry')}">${job ? 'このポジションでエントリー' : 'キャリア採用でエントリー'} →</a><a class="btn line-w" href="${TALK_URL}">まずは話を聞いてみる（カジュアル面談）</a><a class="btn line-w" href="contact.html?kind=other">採用について問い合わせる</a></div>
 <p class="cr-tel rv">お電話でのご相談　<a href="tel:${TEL}">${TEL}</a></p></div></section>`;
 // キャリア採用のポジション（2026-10-14 黒田さん依頼: 営業部門のトップ・サブ／リーダー候補／起業家を目指す人）
 const CR_POS = [
@@ -1106,7 +1108,7 @@ const careerSec = `<section class="cr-hero" id="career"><div class="cr-bg">${ofi
 <p class="cr-en rv">CAREER RECRUITMENT</p>
 <h2 class="cr-h rv"><small>キャリア採用</small>これまでのキャリアを、<br><em>この街の当事者</em><span class="nw">として生かす。</span></h2>
 <p class="cr-lead rv">経験を積んできた方の入社を歓迎しています。ゆくゆく管理職・幹部を目指す総合職も募集中です。管理職・スペシャリスト・幹部クラスは、給与・待遇をご経験とご希望をうかがってご相談して決めます。</p>
-<div class="cr-hb rv"><a class="btn white" href="${RU('entry')}">キャリア採用でエントリー →</a><a class="btn line-w" href="#cr-req">募集要項を見る</a></div></div></section>
+<div class="cr-hb rv"><a class="btn white" href="${RU('entry')}">キャリア採用でエントリー →</a><a class="btn line-w" href="${TALK_URL}">まずは話を聞いてみる（カジュアル面談）</a><a class="btn line-w" href="#cr-req">募集要項を見る</a></div></div></section>
 
 <section class="cr-msg"><div class="wrap">${sh('Message', '代表・黒田の言葉から')}
 <div class="cr-mg"><div class="cr-mi rv">${ofi(6, '打合せで話す社員', '54% 40%', '(max-width:760px) 100vw, 40vw')}</div>
@@ -1171,7 +1173,7 @@ ${ofStrip([[4, 'デスクで話す社員', '50% 40%'], [10, 'ミーティング�
 <section class="soft" id="jobs"><div class="wrap">${sh('Open Positions', '募集中の職種', RU('list'))}
 <div class="grid4 jb-cards">${JOBS.map(([k, h, p, chips, img]) => { const nj = NEW_JOBS.find((j) => j.k === k); return `<a href="${nj ? `#job-${k}` : RU(k)}" class="card rv"><div class="im"><img src="${A(img)}" alt="${h}" loading="lazy"></div><h3>${h}</h3>${nj ? jobSumHtml(nj) : ''}<p>${p}</p><div class="chips">${chips.map((c) => `<span>${c}</span>`).join('')}</div></a>`; }).join('')}</div>
 <p class="jb-more rv">キャリア採用の職種：${MID_JOBS.map((j) => `<a href="#cj-${j.k}">${j.name}</a>`).join('')}</p>
-<div class="gp-cta" style="margin-top:40px"><a class="btn" href="${RU('entry')}">気軽にエントリー →</a><a class="btn line" href="${RU('list')}">採用サイトで詳しく見る</a></div>
+<div class="gp-cta" style="margin-top:40px"><a class="btn" href="${RU('entry')}">気軽にエントリー →</a><a class="btn line" href="${TALK_URL}">まずは話を聞いてみる（カジュアル面談）</a><a class="btn line" href="${RU('list')}">採用サイトで詳しく見る</a></div>
 <p class="note" style="margin-top:14px;font-size:12.5px;color:var(--mute)">応募は採用サイトのエントリーフォームで受け付けています。職種が決まっていない方は「まずは話を聞いてみたい」を選んでください。</p>
 <a class="cr-jump rv" href="recruit-shinsotsu.html"><small>NEW GRADUATES</small><b>新卒採用　アントレプレナーを、目指さないか。</b><span>新卒採用ページへ →</span></a>
 <a class="cr-jump rv" href="#career"><small>CAREER</small><b>経験を生かしたい方へ　キャリア採用</b><span>管理職・スペシャリスト・幹部クラスも募集 →</span></a></div></section>
@@ -1193,7 +1195,7 @@ ${storyMark('naka', 3, 'Inside', 'MBの中の人（MB STARLIGHT）')}`);
 <p class="cr-en rv">AI ENGINEER ／ NO EXPERIENCE WELCOME</p>
 <h2 class="cr-h rv"><small>AI開発エンジニア｜未経験者大歓迎</small>社長も、<br><em>AIの素人</em><span class="nw">だった。</span></h2>
 <p class="cr-lead rv">代表・黒田は、AIについては素人でした。いまは、AIと一緒にホームページやゲーム、社内の業務アプリをつくっています。<br>だから、未経験の方を大歓迎します。その理由をお話しします。</p>
-<div class="cr-hb rv"><a class="btn white" href="${AI_ENTRY}">AI開発エンジニアに応募する →</a><a class="btn line-w" href="#why">未経験者大歓迎の理由</a></div></div></section>
+<div class="cr-hb rv"><a class="btn white" href="${AI_ENTRY}">AI開発エンジニアに応募する →</a><a class="btn line-w" href="${TALK_URL}">まずは話を聞いてみる（カジュアル面談）</a><a class="btn line-w" href="#why">未経験者大歓迎の理由</a></div></div></section>
 
 ${ch(1, 'Before', 'はじまりは、<br><span class="nw">AIの素人。</span>', `<p class="ais-p rv">メディアブレインは、OA機器・ICTの会社です。代表の黒田も、AIの専門家ではありませんでした。AIについては、まったくの素人です。</p>
 <p class="ais-p rv">それでも、まず使ってみました。知っているか、知らないか。そのうえで、やるか、やらないか。黒田が毎朝社員に送っている言葉のとおりです。</p>
@@ -1238,7 +1240,7 @@ ${ch(3, 'Discovery', '「これは、<br><span class="nw">誰にでもできる�
 <p class="cr-en rv">JOIN US</p>
 <h2 class="cr-h rv">AIの素人から、<br><span class="nw">一緒に始めよう。</span></h2>
 <p class="cr-lead rv">応募前の質問や、話を聞いてみたいだけでも歓迎です。</p>
-<div class="cr-hb rv"><a class="btn white" href="${AI_ENTRY}">AI開発エンジニアに応募する →</a><a class="btn line-w" href="contact.html?kind=other">採用について問い合わせる</a></div>
+<div class="cr-hb rv"><a class="btn white" href="${AI_ENTRY}">AI開発エンジニアに応募する →</a><a class="btn line-w" href="${TALK_URL}">まずは話を聞いてみる（カジュアル面談）</a><a class="btn line-w" href="contact.html?kind=other">採用について問い合わせる</a></div>
 <p class="cr-tel rv">お電話でのご相談　<a href="tel:${TEL}">${TEL}</a></p></div></section>`);
 }
 
@@ -1252,7 +1254,7 @@ ${ch(3, 'Discovery', '「これは、<br><span class="nw">誰にでもできる�
 <p class="cr-en rv">NEW GRADUATES ／ ENTREPRENEURSHIP 1000</p>
 <h2 class="cr-h rv"><small>新卒採用</small>アントレプレナーを、<br><em>目指さないか。</em></h2>
 <p class="cr-lead rv">メディアブレインは「1000社。1000人のアントレプレナー。」を、本気で目指している会社です。<br>社会に出る最初の一歩を、その1000人の一人になるための一歩にしませんか。</p>
-<div class="cr-hb rv"><a class="btn white" href="${RU('entry')}">新卒採用にエントリー →</a><a class="btn line-w" href="#ns-jobs">募集職種を見る</a></div></div></section>
+<div class="cr-hb rv"><a class="btn white" href="${RU('entry')}">新卒採用にエントリー →</a><a class="btn line-w" href="${TALK_URL}">まずは話を聞いてみる（カジュアル面談）</a><a class="btn line-w" href="#ns-jobs">募集職種を見る</a></div></div></section>
 
 <section class="ns-mani"><div class="wrap">
 <p class="ns-en rv">MANIFESTO</p>
@@ -1281,7 +1283,7 @@ ${crFlowSec}
 <p class="cr-en rv">JOIN US</p>
 <h2 class="cr-h rv">1000人のアントレプレナー。<br><span class="nw">その一人へ。</span></h2>
 <p class="cr-lead rv">応募前の質問や、話を聞いてみたいだけでも歓迎です。</p>
-<div class="cr-hb rv"><a class="btn white" href="${RU('entry')}">新卒採用にエントリー →</a><a class="btn line-w" href="contact.html?kind=other">採用について問い合わせる</a></div>
+<div class="cr-hb rv"><a class="btn white" href="${RU('entry')}">新卒採用にエントリー →</a><a class="btn line-w" href="${TALK_URL}">まずは話を聞いてみる（カジュアル面談）</a><a class="btn line-w" href="contact.html?kind=other">採用について問い合わせる</a></div>
 <p class="cr-tel rv">お電話でのご相談　<a href="tel:${TEL}">${TEL}</a></p></div></section>`);
 }
 
@@ -1331,7 +1333,7 @@ for (const c of CR_PAGES) {
 <p class="cr-en rv">CAREER ／ ${c.en.toUpperCase()}</p>
 <h2 class="cr-h rv"><small>キャリア採用｜${c.ja}</small>${c.h}</h2>
 <p class="cr-lead rv">${c.lead}</p>
-<div class="cr-hb rv"><a class="btn white" href="${ENTRY_JOB('career-' + c.file.replace(/^recruit-career-|.html$/g, ''))}">このポジションでエントリー →</a><a class="btn line-w" href="#cr-req">募集要項を見る</a></div></div></section>
+<div class="cr-hb rv"><a class="btn white" href="${ENTRY_JOB('career-' + c.file.replace(/^recruit-career-|.html$/g, ''))}">このポジションでエントリー →</a><a class="btn line-w" href="${TALK_URL}">まずは話を聞いてみる（カジュアル面談）</a><a class="btn line-w" href="#cr-req">募集要項を見る</a></div></div></section>
 
 <section class="cr-msg"><div class="wrap">${sh('Message', '代表・黒田の言葉から')}
 <div class="cr-mg"><div class="cr-mi rv">${ofi(c.msgImg[0], c.msgImg[1], c.msgImg[2], '(max-width:760px) 100vw, 40vw')}</div>
@@ -1666,7 +1668,7 @@ ${sh('News', 'お知らせ', 'news.html')}
 <div class="gate-r">${ofi(8, '', '12% 30%')}
 <div class="gate-in"><small class="rv">RECRUIT ／ 採用情報</small><h2 class="rv">ズバ抜けて働きがいのある職場で、<br>一緒に挑戦しませんか。</h2>
 <ul class="gate-l">${JOBS.map(([k, h]) => `<li class="rv"><a href="${RU(k)}">${h}<em aria-hidden="true">→</em></a></li>`).join('')}</ul>
-<div class="gate-b rv"><a class="btn white" href="${RU('entry')}">気軽にエントリー →</a><a class="btn line-w" href="recruit.html">採用情報を見る</a></div></div></div></section>
+<div class="gate-b rv"><a class="btn white" href="${RU('entry')}">気軽にエントリー →</a><a class="btn line-w" href="${TALK_URL}">まずは話を聞いてみる（カジュアル面談）</a><a class="btn line-w" href="recruit.html">採用情報を見る</a></div></div></div></section>
 ${storyMark('@media', 0, 'OUR MEDIA', '')}
 <section class="spx"><div class="wrap">${sh('Specialty Sites', '専門サイト')}
 <div class="spx-g hx">${[...SPEC_SITES, ['sites/senyo/index.html', '肉処 千与', '大切な人と過ごす、特別なひととき'], ['sites/marimo/index.html', 'marimo café &amp; dining', 'あなたにとって、ちょうどいい居心地を']].map(([h, t, p], i) => `<a href="${h}" class="spx-c rv"><span class="spx-im"><img src="${SPEC_IMG[h] || ''}" alt="" loading="lazy"></span><span class="spx-tx"><i>${String(i + 1).padStart(2, '0')}</i><b>${t}</b><span>${p}</span><em>サイトを見る →</em></span></a>`).join('')}</div></div></section>`, { noCta: true, cls: ' class="home"' });

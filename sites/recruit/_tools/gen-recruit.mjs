@@ -165,15 +165,58 @@ if (!formPart.includes('id="apply-job"')) throw new Error('form select not repla
 formPart = formPart.replace(/<form class="wpcf7-form init"[^>]*>/, '<form class="wpcf7-form init" aria-label="エントリーフォーム" novalidate="novalidate" action="form.php" method="post" data-site-form="recruit" data-thanks="thanks.html">') + '<script src="../../assets/site-form.js" defer></script>';
 formPart = formPart.replace(/<p class="copy-notice"[^>]*>確認用コピーのため送信できません<\/p>\s*/, '');
 if (!formPart.includes('data-site-form="recruit"') || formPart.includes('確認用コピーのため送信できません')) throw new Error('form not wired');
-formPart = formPart.replace('<h2>エントリーフォーム</h2>', '<h2>エントリーフォーム</h2>\n<p class="rb-lead" style="margin-bottom:10px">応募はこのフォームで受け付けています。職種が決まっていない方は「まずは話を聞いてみたい」を選んでください。</p>');
+formPart = formPart.replace('<h2>エントリーフォーム</h2>', '<h2>エントリーフォーム</h2>\n<p class="rb-lead" style="margin-bottom:10px">応募はこのフォームで受け付けています。職種が決まっていない方や、まずは話だけ聞きたい方は、応募職種で「まずは話を聞いてみたい」を選んでください（種別は「カジュアル面談（話を聞くだけ）」になります）。</p>');
+
+// 2026-11-29 黒田さん決定: カジュアル面談（話を聞くだけ）を受け付ける／住所は任意。必須は名前・フリガナ・電話かメールのどちらか
+const CASUAL = 'カジュアル面談（話を聞くだけ）';
+const TYPES = ['新卒採用', '中途採用', CASUAL, 'インターン', '会社見学'];
+formPart = formPart.replace(/<select([^>]*)name="menu-19">[\s\S]*?<\/select>/, (m, attrs) =>
+  `<select${attrs}name="menu-19" id="apply-type"><option value="">選択してください</option>${TYPES.map((t) => `<option value="${t}">${t}</option>`).join('')}</select>`);
+if (!formPart.includes('id="apply-type"')) throw new Error('type select not replaced');
+const unrequire = (name, badge, note = '') => {
+  const i = formPart.indexOf(`name="${name}"`);
+  const th = formPart.lastIndexOf('<span class="required">必須<span></span></span>', i);
+  if (i < 0 || th < 0) throw new Error('field not found: ' + name);
+  const inputStart = formPart.lastIndexOf('<', i);
+  const inputEnd = formPart.indexOf('/>', i) + 2;
+  const input = formPart.slice(inputStart, inputEnd).replace(' wpcf7-validates-as-required', '').replace('aria-required="true" ', '');
+  formPart = formPart.slice(0, th) + badge + formPart.slice(th + '<span class="required">必須<span></span></span>'.length, inputStart) + input + note + formPart.slice(inputEnd);
+};
+unrequire('your-ad', '<span class="any">任意<span></span></span>');
+const EITHER = '<span class="required">どちらか必須<span></span></span>';
+const EITHER_NOTE = '<small class="rb-either" style="display:block;margin-top:4px;font-size:12px;color:#555">電話番号かメールアドレスの、どちらかをご入力ください。</small>';
+unrequire('your-tel', EITHER, EITHER_NOTE);
+unrequire('your-email', EITHER, EITHER_NOTE);
+// 電話・メールのどちらもない時は送らない（assets/site-form.js より先に止める）
+formPart = formPart.replace('<script src="../../assets/site-form.js" defer></script>', `<script>
+(function(){
+  var f = document.querySelector('form[data-site-form="recruit"]');
+  if (!f) return;
+  f.addEventListener('submit', function(e){
+    var t = f.querySelector('[name="your-tel"]'), m = f.querySelector('[name="your-email"]');
+    if (t && m && !t.value.trim() && !m.value.trim()) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      var msg = f.querySelector('.sf-msg');
+      if (msg) { msg.textContent = '電話番号かメールアドレスの、どちらかを入力してください。'; msg.style.color = '#DB1D16'; }
+      t.focus();
+    }
+  });
+})();
+</script><script src="../../assets/site-form.js" defer></script>`);
 
 const preselect = `<script>
 (function(){
   var map = ${JSON.stringify(Object.fromEntries([...Object.keys(OPT), ...Object.keys(OPT_ALIAS)].map((k) => [k, optOf(k)])))};
   var m = location.search.match(/[?&]job=([a-z-]+)/);
+  var sel = document.getElementById('apply-job'), typ = document.getElementById('apply-type');
+  // 種別は職種に合わせて選ぶ（新卒の職種→新卒採用、キャリア・セールスサポート→中途採用、話を聞く→カジュアル面談）。自分で選んだ後は変えない
+  var touched = false;
+  var typeOf = function(v){ return !v ? '' : v === ${JSON.stringify(TALK)} ? ${JSON.stringify(CASUAL)} : v.indexOf('【新卒】') === 0 ? '新卒採用' : '中途採用'; };
+  if (typ) typ.addEventListener('change', function(){ touched = true; });
+  if (sel && typ) sel.addEventListener('change', function(){ if (!touched) typ.value = typeOf(sel.value); });
   if (!m || !map[m[1]]) return;
-  var sel = document.getElementById('apply-job');
   if (sel) sel.value = map[m[1]];
+  if (typ && sel) typ.value = typeOf(sel.value);
 })();
 </script>`;
 
@@ -181,7 +224,7 @@ const preselect = `<script>
 const flow = (withLink) => `<section class="rb-sec soft" id="flow"><div class="rb-in">
 <h2 class="rb-title"><span class="jp">選考の流れ</span><span class="en">SELECTION FLOW</span></h2>
 <ol class="rb-flow">
-<li><h3>エントリー</h3><p>応募フォームに必要事項を入力して送信してください。職種が決まっていない方は「${TALK}」を選べます。</p></li>
+<li><h3>エントリー</h3><p>応募フォームに必要事項を入力して送信してください。職種が決まっていない方は「${TALK}」を選べます。応募の前に、カジュアル面談（話を聞くだけ）も受け付けています。</p></li>
 <li><h3>カジュアル面談</h3><p>選考の前に、仕事内容や職場の様子をお話しします。<br>${TBC}実施の有無・形式（来社／オンライン）</p></li>
 <li><h3>面接</h3><p>${TBC}面接の回数・面接担当者・適性検査の有無</p></li>
 <li><h3>内定</h3><p>${TBC}内定までの期間の目安・入社日の相談方法</p></li>
@@ -197,7 +240,7 @@ const faq = `<section class="rb-sec" id="faq">
 <details><summary>年齢の条件はありますか？</summary><div class="a">65歳未満の方を募集しています（定年が65歳のため）。</div></details>
 <details><summary>休日はどのくらいありますか？</summary><div class="a">完全週休2日制（土・日）と祝日のほか、夏季休暇、年末年始休暇、年次有給休暇（時間単位で取れます）、バースデー休暇、5連休制度があります。週休3日制（試験導入。月2〜4回の公休）もあり、5連休制度とあわせて入社から1年経過後に使えます。</div></details>
 <details><summary>転勤はありますか？</summary><div class="a">転勤・出向はありません。</div></details>
-<details><summary>応募の前に、話を聞いたり会社を見学したりできますか？</summary><div class="a">できます。応募フォームの「応募職種」で「${TALK}」を、「種別」で「会社見学」を選んで送信してください。お電話（055-268-2960）でもご相談いただけます。${TBC}電話の受付時間・採用担当の窓口名</div></details>
+<details><summary>応募の前に、話を聞いたり会社を見学したりできますか？</summary><div class="a">できます。応募フォームの「応募職種」で「${TALK}」を、「種別」で「カジュアル面談（話を聞くだけ）」か「会社見学」を選んで送信してください（<a href="job_offer.html?job=talk#entry">話を聞くだけの申し込みはこちら</a>）。お電話（055-268-2960）でもご相談いただけます。${TBC}電話の受付時間・採用担当の窓口名</div></details>
 <details><summary>応募してから、どのくらいで連絡がありますか？</summary><div class="a">${TBC}連絡までの日数の目安と、連絡の方法（メール／電話）</div></details>
 <details><summary>面接に必要な持ち物や服装は？</summary><div class="a">${TBC}履歴書・職務経歴書の要否、服装の目安</div></details>
 <details><summary>インターンシップはありますか？</summary><div class="a">あります。応募フォームの「種別」で「インターン」を選んでお問い合わせください。${TBC}今年度の実施時期・内容</div></details>
@@ -291,14 +334,14 @@ for (const j of JOBS) {
 <h2 class="rb-h2">募集要項</h2>
 ${sumHtml(j)}${tableHtml(salRow(j))}
 ${j.rows.some((r) => r[1].includes('rb-tbc')) ? `<p class="rb-note">※就業時間・賞与・諸手当・休日・保険・福利厚生・特記事項は、既存の求人票（全職種共通）の内容です。【要確認】の項目は、確認が取れしだい掲載します。</p>` : ''}
-<div class="rb-apply"><a class="rb-btn" href="${applyHref}">この職種に応募する</a></div>
+<div class="rb-apply"><span class="rb-btns"><a class="rb-btn" href="${applyHref}">この職種に応募する</a><a class="rb-btn line" href="job_offer.html?job=talk#entry">まずは話を聞いてみる（カジュアル面談）</a></span></div>
 </div></section>
 ${photoBand}
 ${flow(true)}
 <section class="rb-sec">
 <h2 class="rb-title"><span class="jp">ほかの募集職種</span><span class="en">OTHER POSITIONS</span></h2>
 <div class="rb-others">${others.map((o) => `<a href="${o.file}">${o.short}${o.sub ? `（${o.sub}）` : ''} →</a>`).join('')}</div>
-<p class="rb-apply"><span class="rb-btns"><a class="rb-btn" href="${applyHref}">この職種に応募する</a><a class="rb-btn line" href="job_offer.html">職種一覧へ戻る</a></span></p>
+<p class="rb-apply"><span class="rb-btns"><a class="rb-btn" href="${applyHref}">この職種に応募する</a><a class="rb-btn line" href="job_offer.html?job=talk#entry">まずは話を聞いてみる（カジュアル面談）</a><a class="rb-btn line" href="job_offer.html">職種一覧へ戻る</a></span></p>
 </section>
 </div>`;
   const desc = j.desc || strip(j.lead);

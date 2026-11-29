@@ -119,7 +119,7 @@ const html = `<!doctype html>
 <p class="zk-lab rv">新卒の募集職種</p>
 <div class="zk-jg">${NEW_JOBS.map((j, i) => `<a class="zk-job rv" href="${JOB_HREF(j)}"><small>JOB ${String(i + 1).padStart(2, '0')}</small><b>${j.name}</b><span>${j.lead}</span><em>${j.salary}</em><i>募集要項を見る →</i></a>`).join('')}</div>
 ${MID_ROW}
-<div class="zk-btns rv"><a class="zk-b" href="../recruit/job_offer.html#entry">エントリーする →</a><a class="zk-b line" href="../../contact.html?kind=other">まずは話を聞いてみたい</a><a class="zk-b line" href="../../recruit.html#career">キャリア採用（中途）</a></div></div></section>
+<div class="zk-btns rv"><a class="zk-b" href="../recruit/job_offer.html#entry">エントリーする →</a><a class="zk-b line" href="../recruit/job_offer.html?job=talk#entry">まずは話を聞いてみる（カジュアル面談）</a><a class="zk-b line" href="../../recruit.html#career">キャリア採用（中途）</a></div></div></section>
 
 <section class="zk-rel"><div class="zk-w">
 <h2 class="zk-bigen dark rv">RELATED</h2>

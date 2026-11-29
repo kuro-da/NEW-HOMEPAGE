@@ -187,7 +187,7 @@ ${MID_ROW}
 <ul>${MEDICOS.map((m) => `<li>${m}</li>`).join('')}</ul>
 <dl class="wg-terms"><dt>待遇（仮）</dt><dd>${TERMS_FULL}</dd><dd>${TERMS_PART}</dd></dl></div></div></div>
 
-<div class="zk-btns rv"><a class="zk-b" href="${ENTRY}">エントリーする →</a><a class="zk-b line" href="../../contact.html?kind=other">まずは話を聞いてみたい</a><a class="zk-b line" href="../../recruit.html#career">キャリア採用（中途）</a></div></div></section>
+<div class="zk-btns rv"><a class="zk-b" href="${ENTRY}">エントリーする →</a><a class="zk-b line" href="../recruit/job_offer.html?job=talk#entry">まずは話を聞いてみる（カジュアル面談）</a><a class="zk-b line" href="../../recruit.html#career">キャリア採用（中途）</a></div></div></section>
 
 <section class="zk-rel"><div class="zk-w">
 <h2 class="zk-bigen dark rv">RELATED</h2>
