@@ -164,11 +164,11 @@ const AI_GRP_OF = (sl) => { const k = String(sl).replace(/^ai-/, ''); const m = 
 const AI_GOF = { knowledge: 'docs', document: 'docs', reading: 'docs', chat: 'customer', sales: 'sales', app: 'app', custom: 'app', literacy: 'app' };
 const faqSec = (faq, cls = '') => faq?.length ? `<section${cls}><div class="wrap">${sh('FAQ', 'よくあるご質問')}<div class="faq">${faq.map(([q, an]) => `<details class="rv"><summary>${esc(q)}</summary><p>${esc(an)}</p></details>`).join('')}</div><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, an]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: an } })) })}</script></div></section>` : '';
 const G360 = [
-  { n: 'GROWTH PLUS+', en: 'SALES', h: '営業が育ち、売上が伸びる', p: '一人ひとりの成長を支える、営業の成長支援アプリケーション。AIが個性に合わせて声をかけ、朝・昼・夜の短いサイクルで行動を習慣に変えます。', href: 'sites/growth/index.html', img: 'svc-sales2.webp' },
-  { n: 'GROWTH LAB', en: 'SHOP', h: '山梨のお店を、デジタルで育てる', p: 'まずはGoogleマップ（MEO）診断で、ビジネスプロフィール・地図での表示・口コミを調べ、KGI・KPIまで入った現状レポートをお渡しします。お店の現場を知る私たちが、一緒に考えます。', href: 'sites/growth-lab/index.html', img: 'jp-counter.webp' },
-  { n: 'GROWTH PRINTER', en: 'PRINT', sub: 'Gプリ', h: '初期費用0円で、プリンターを', p: '本体費用と導入費用が無料で、初期費用0円で導入できるプリンターのサービス（導入には一部条件があります）。', href: 'products/gift-printer.html', img: 'jp-accounting.webp' },
-  { n: 'GROWTH CYBER PROTECT', en: 'SECURITY', h: '会社の情報を、守り続ける', p: 'Acronis のセキュリティとバックアップを使い、ウイルス対策・パソコンの管理・データの復元を1つの画面で。1台・月額500円（税抜）から始められます。', href: 'growth-cyber-protect.html', img: 'svc-security.webp' },
-  { n: 'GROWTH MEDIA', en: 'MEDIA', sub: '社内報', h: '会社の想いを、伝わる形に', p: '紙の社内報、デジタルブック、Webまで。会社の考え方と社員の様子を伝える社内報を、企画から制作します。', href: 'newsletter-service.html', img: 'jp-booklet.webp' },
+  { n: 'GROWTH PLUS+', en: 'SALES', h: '営業が育ち、売上が伸びる', p: '一人ひとりの成長を支える、営業の成長支援アプリケーション。AIが個性に合わせて声をかけ、朝・昼・夜の短いサイクルで行動を習慣に変えます。', href: 'sites/growth/index.html', img: 'stock/svc-sales2.webp' },
+  { n: 'GROWTH LAB', en: 'SHOP', h: '山梨のお店を、デジタルで育てる', p: 'まずはGoogleマップ（MEO）診断で、ビジネスプロフィール・地図での表示・口コミを調べ、KGI・KPIまで入った現状レポートをお渡しします。お店の現場を知る私たちが、一緒に考えます。', href: 'sites/growth-lab/index.html', img: 'business/food-marimo-1200.jpg', imgAlt: 'marimo caf? & dining???' },
+  { n: 'GROWTH PRINTER', en: 'PRINT', sub: 'Gプリ', h: '初期費用0円で、プリンターを', p: '本体費用と導入費用が無料で、初期費用0円で導入できるプリンターのサービス（導入には一部条件があります）。', href: 'products/gift-printer.html', img: 'stock/jp-accounting.webp' },
+  { n: 'GROWTH CYBER PROTECT', en: 'SECURITY', h: '会社の情報を、守り続ける', p: 'Acronis のセキュリティとバックアップを使い、ウイルス対策・パソコンの管理・データの復元を1つの画面で。1台・月額500円（税抜）から始められます。', href: 'growth-cyber-protect.html', img: 'stock/svc-security.webp' },
+  { n: 'GROWTH MEDIA', en: 'MEDIA', sub: '社内報', h: '会社の想いを、伝わる形に', p: '紙の社内報、デジタルブック、Webまで。会社の考え方と社員の様子を伝える社内報を、企画から制作します。', href: 'newsletter-service.html', img: 'stock/jp-booklet.webp' },
 ];
 const phero = (en, ja, lead) => `<div class="phero" data-en="${en}"><div class="wrap">
 <div class="crumb"><a href="index.html">HOME</a> / ${ja}</div><div class="en-l">${en.toUpperCase()}</div><h1>${ja}</h1>${lead ? `<p class="lead" style="margin-top:16px">${lead}</p>` : ''}</div></div>`;
@@ -2140,7 +2140,7 @@ page('newsletter-service.html', '社内報・広報誌制作｜採用・社内�
 
 <div class="ns-telop" aria-hidden="true"><div>${nsTelop}${nsTelop}</div></div>
 
-<section><div class="wrap">${sh('Paper & Web', '紙でも、Webでも')}
+<section><div class="wrap">${sh('Paper <span class="heading-amp">&amp;</span> Web', '紙でも、Webでも')}
 <div class="br-vs">
 <div class="rv"><small>PAPER</small><h3>紙の社内報</h3><p>手に取ってじっくり読める、紙ならではのよさがあります。パソコンを使わない職場の方やご家族にも届き、手元に残ります。デザインから印刷まで承ります。</p></div>
 <div class="rv"><small>WEB</small><h3>Web社内報・デジタルブック</h3><p>スマホでいつでも読め、発行の手間と費用を抑えられます。どの記事が読まれているかが分かり、次の号の企画に生かせます。社外に公開して、採用や会社の発信に使うこともできます。</p></div>
@@ -3077,7 +3077,7 @@ page('growth360.html','GROWTH 360｜会社の成長を、360度から支える�
 <section class="growth-opening"><img src="assets/stock/svc-hero2.webp" alt="" fetchpriority="high"><div class="wrap growth-opening-copy"><p>メディアブレインの成長支援シリーズ</p>
 <h1>GROWTH <em>360</em></h1><h2>会社の成長は、<br>いくつもの現場から。</h2><p>営業、店舗、印刷、セキュリティ、社内報。いま取り組みたい課題から、会社に合う支援を選べます。</p><a class="btn white" href="#growth-services">5つのサービスを見る ↓</a></div></section>
 <section><div class="wrap"><div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / GROWTH 360</div>
-<div class="g360-list growth-catalog" id="growth-services">${G360.map((g, i) => `<a class="g360-c rv${g.soon ? ' is-soon' : ''}" href="${g.href}"><span class="g360-im">${STK(g.img) ? `<img src="assets/stock/${STK(g.img)}" alt="" loading="lazy">` : ''}<em>${String(i + 1).padStart(2, '0')}</em>${g.soon ? '<i class="g360-soon">COMING SOON</i>' : ''}</span><span class="g360-tx"><small>${g.en}</small><b>${esc(g.n)}${g.sub ? `<span>（${esc(g.sub)}）</span>` : ''}</b><strong>${esc(g.h)}</strong><span class="g360-p">${esc(g.p)}</span><u>${g.soon ? 'いまのセキュリティ対策を見る →' : '詳しく見る →'}</u></span></a>`).join('')}</div>
+<div class="g360-list growth-catalog" id="growth-services">${G360.map((g, i) => `<a class="g360-c rv${g.soon ? ' is-soon' : ''}" href="${g.href}"><span class="g360-im"><img src="${A(g.img)}" alt="${esc(g.imgAlt || '')}" loading="lazy"><em>${String(i + 1).padStart(2, '0')}</em>${g.soon ? '<i class="g360-soon">COMING SOON</i>' : ''}</span><span class="g360-tx"><small>${g.en}</small><b>${esc(g.n)}${g.sub ? `<span>（${esc(g.sub)}）</span>` : ''}</b><strong>${esc(g.h)}</strong><span class="g360-p">${esc(g.p)}</span><u>${g.soon ? 'いまのセキュリティ対策を見る →' : '詳しく見る →'}</u></span></a>`).join('')}</div>
 <div class="post-cta rv" style="max-width:none;margin-top:48px"><p>どのサービスから始めればいいか分からない場合も、お気軽にご相談ください。会社の状況をうかがって、合う組み合わせをご提案します。</p><a class="btn" href="contact.html?kind=consult&amp;ref=${encodeURIComponent('GROWTH 360 の相談')}">GROWTH 360 を相談する →</a></div></div></section>`);
 
 // ---------- growth-cyber-protect.html（GROWTH CYBER PROTECT。2026-11-18） ----------

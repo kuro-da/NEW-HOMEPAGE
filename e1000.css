@@ -28,9 +28,9 @@ body.e footer{background:#000}
 @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* marquee */
-.e-marq{border-block:1px solid #222;overflow:hidden;padding:18px 0;background:#000}
-.e-marq div{display:flex;gap:56px;width:max-content;white-space:nowrap;animation:run 40s linear infinite;font-family:var(--en);font-weight:700;font-size:clamp(18px,2.4vw,32px);letter-spacing:.02em}
-.e-marq span::after{content:"▲";margin-left:56px;color:var(--ember);font-size:.5em;vertical-align:middle}
+.e-marq{border-block:1px solid #222;overflow:hidden;padding:11px 0;background:#000}
+.e-marq div{display:flex;gap:36px;width:max-content;white-space:nowrap;animation:run 40s linear infinite;font-family:var(--en);font-weight:700;font-size:clamp(14px,1.8vw,23px);letter-spacing:.02em}
+.e-marq span::after{content:"▲";margin-left:36px;color:var(--ember);font-size:.5em;vertical-align:middle}
 .e-marq span:nth-child(even){color:transparent;-webkit-text-stroke:1px #777}
 @keyframes run{to{transform:translateX(-50%)}}
 

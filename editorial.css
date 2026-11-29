@@ -16,7 +16,7 @@
 .entre-banner .tx b { line-height: 1.22; }
 .growth-opening > img { object-position: center 48%; }
 .growth-opening::before { background: linear-gradient(90deg, #10251f 0%, rgb(16 37 31 / 87%) 42%, rgb(16 37 31 / 24%)); }
-.growth-opening-copy h1 { letter-spacing: -.035em; }
+.growth-opening-copy h1 { font-size: clamp(2.5rem, 5.9vw, 5.5rem); letter-spacing: -.035em; }
 .growth-opening-copy h1 em { color: #c6e29f; font-style: normal; }
 .growth-opening-copy h2 { font-size: clamp(1.3rem, 3.1vw, 3rem); line-height: 1.23; margin: 0 0 .55em; }
 .growth-catalog { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
@@ -72,7 +72,7 @@
 .home-help span { font-size: .75rem; line-height: 1.45; color: #625953; }
 .home-news { padding-top: clamp(16px, 2vw, 26px); }
 .home-news .sh { margin-bottom: 22px; }
-main:has(> .proof-photo) :is(.sh h2, .tband-t h2) { font-size: clamp(26px, 3.4vw, 44px); }
+main:has(> .proof-photo) :is(.sh h2, .tband-t h2) { font-size: clamp(24px, 3.2vw, 40px); }
 main:has(> .proof-photo) :is(.gate h2, .mf h2) { font-size: clamp(24px, 3.65vw, 48px); }
 main:has(> .proof-photo) :is(.tile h3, .grid3 .card h3, .trio h3) { font-size: clamp(16px, 1.6vw, 20px); }
 main:has(> .proof-photo) :is(.ncards .ncard .im, .tiles .tile .im, .grid3 .card .im) { aspect-ratio: 16 / 9; }
