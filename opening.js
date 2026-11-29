@@ -15,6 +15,7 @@
     if (closing) return;
     closing = true;
     clearTimeout(timer);
+    if (restoreFocus) opening.classList.add('is-skipping');
     opening.classList.add('is-leaving');
     setTimeout(() => {
       video.pause();
@@ -24,7 +25,7 @@
         title?.setAttribute('tabindex', '-1');
         title?.focus({ preventScroll: true });
       }
-    }, reducedMotion ? 0 : 420);
+    }, reducedMotion ? 0 : restoreFocus ? 240 : 3000);
   }
 
   photo.src = photo.dataset.src;
@@ -39,5 +40,5 @@
     video.src = video.dataset.src;
     video.play().catch(() => {});
   }
-  timer = setTimeout(finish, reducedMotion ? 2700 : 5200);
+  timer = setTimeout(finish, reducedMotion ? 2700 : 5500);
 })();

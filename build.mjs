@@ -1639,9 +1639,9 @@ page('index.html', '山梨・甲府のOA・ICT、AI・DX支援', '山梨県甲�
 <video muted playsinline preload="none" data-src="assets/stock/svc-hero2.mp4"></video>
 </div>
 <div class="mb-opening-body">
-<p class="mb-opening-brand">山梨から</p>
+<p class="mb-opening-brand">山梨から、働く人へ。</p>
 <div class="mb-opening-copy">
-<p>誰かの今日が、<br>少し良くなるほうへ。</p>
+<p>仕事を終えた人が、<br>笑って帰れる街へ。</p>
 <p>“こうなりたい”を、<br>起こす会社。<small>株式会社メディアブレイン</small></p>
 </div>
 <div class="mb-opening-controls"><span class="mb-opening-progress" aria-hidden="true"></span><button type="button" autofocus>トップへ進む <span aria-hidden="true">↗</span></button></div>
