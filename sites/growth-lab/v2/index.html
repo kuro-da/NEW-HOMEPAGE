@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Googleマップ（MEO）診断｜山梨のお店の現状レポート｜Growth Lab（メディアブレイン）</title>
+<meta name="description" content="山梨のお店向けの「Googleマップ（MEO）診断」。Googleビジネスプロフィールの情報、地図での表示、口コミ・写真、近くの競合を調べ、来店・予約につなげるゴール（KGI）と数字（KPI）を現状レポートにまとめてお渡しします。Googleのガイドラインに沿って進めます。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Growth Lab｜山梨のお店のGoogleマップ（MEO）診断">
+<meta property="og:description" content="Googleビジネスプロフィール・地図での表示・口コミを調べ、KGI・KPIまでまとめた現状レポートをお渡しします。">
+<meta property="og:image" content="../../../assets/business/food-marimo-1.jpg">
+<link rel="icon" href="../assets/wp-content/uploads/2021/04/cropped-favicon-1-32x32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/wp-content/uploads/2021/04/cropped-favicon-1-180x180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --paper:#efefea;--line:rgba(17,17,17,.09);--ink:#111;--sub:#555;
+  --g:#07964a;--g-deep:#05612f;--g-pale:#d8efe0;--red:#DB1D16;--white:#fff;
+  --en:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --ja:'Noto Sans JP','Hiragino Sans',sans-serif;
+  --pad:clamp(16px,4vw,56px);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--ja);color:var(--ink);background:var(--paper);line-height:1.8;font-size:16px;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.grid-bg{background-color:var(--paper);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.tbc{display:inline-block;background:#fff4c2;color:#6b4e00;border:1px dashed #b8901a;font-size:.8em;font-weight:700;padding:0 6px;margin:0 2px;line-height:1.6;vertical-align:1px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px var(--pad);transition:background .3s,box-shadow .3s}
+.hd.is-solid{background:rgba(239,239,234,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
+.hd-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.hd-logo b{font-family:var(--en);font-weight:900;font-size:22px;letter-spacing:-.04em;line-height:1}
+.hd-logo span{display:inline-block;background:var(--red);color:#fff;font:800 10px/1 var(--en);letter-spacing:.06em;padding:5px 6px}
+.hd-nav{display:flex;gap:22px;font-weight:700;font-size:13px}
+.hd-nav a{text-decoration:none}
+.hd-nav a:hover{color:var(--g)}
+.hd-cta{display:inline-flex;align-items:center;gap:8px;background:var(--g);color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:10px 18px;border-radius:999px;white-space:nowrap}
+.hd-cta:hover{background:var(--g-deep)}
+@media (max-width:980px){.hd-nav{display:none}}
+@media (max-width:420px){.hd-logo b{font-size:19px}.hd-cta{padding:9px 13px;font-size:12px}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--g);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:16px 30px;border-radius:999px;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--g-deep)}
+.btn .arr{transition:transform .2s}
+.btn:hover .arr{transform:translateX(4px)}
+.btn.big{font-size:17px;padding:18px 34px;box-shadow:6px 6px 0 var(--ink)}
+.btn.big:hover{box-shadow:4px 4px 0 var(--ink)}
+
+/* hero */
+.hero{position:relative;padding:92px var(--pad) clamp(48px,7vw,88px);overflow:hidden}
+.hero-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:center}
+.who{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--ink);font-weight:700;font-size:14px;padding:6px 14px;margin-bottom:22px}
+.who i{width:8px;height:8px;border-radius:50%;background:var(--red)}
+.hero h1{font-size:clamp(28px,3.7vw,48px);font-weight:900;line-height:1.35;letter-spacing:.01em;margin-bottom:20px}
+.nw{display:inline-block}
+@media(max-width:340px){.hero h1{font-size:25px}}
+.hero h1 em{font-style:normal;color:var(--g);background:linear-gradient(transparent 70%,var(--g-pale) 70%)}
+.hero .lead{font-size:clamp(15px,1.4vw,17px);color:#333;max-width:34em;margin-bottom:22px}
+.gets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;list-style:none}
+.gets li{font-size:13px;font-weight:700;background:var(--g-pale);color:var(--g-deep);padding:5px 12px;border-radius:999px}
+.hero-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.hero-act small{font-size:13px;color:var(--sub);line-height:1.6}
+.hero-vis{position:relative;min-height:440px}
+.hero-vis .photo{position:absolute;right:0;top:0;width:62%;aspect-ratio:1/1.1;border-radius:44% 56% 52% 48%/56% 44% 56% 44%;overflow:hidden;animation:morph 12s ease-in-out infinite}
+.hero-vis .photo img{width:100%;height:100%;object-fit:cover}
+@keyframes morph{50%{border-radius:42% 58% 60% 40%/52% 40% 60% 48%}}
+.paper{background:#fff;border:2px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:22px}
+.hero-vis .paper{position:absolute;left:0;bottom:0;width:68%;transform:rotate(-3deg)}
+.pp-top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:14px;gap:8px}
+.pp-top b{font-size:15px;font-weight:900}
+.pp-top span{font:800 11px/1 var(--en);letter-spacing:.1em;color:var(--g)}
+.ln{height:8px;background:#e6e6df;border-radius:4px;margin:7px 0}
+.ln.s{width:62%}.ln.m{width:82%}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.kpis div{border:1.5px solid #cfcfc8;padding:8px;font-size:11px;font-weight:700;color:var(--sub);line-height:1.4}
+.kpis div::after{content:"";display:block;height:14px;margin-top:6px;border-bottom:2px dashed #cfcfc8}
+.bars{display:flex;align-items:flex-end;gap:6px;height:56px;border-bottom:1.5px solid #cfcfc8;padding:0 4px}
+.bars i{flex:1;background:repeating-linear-gradient(45deg,#e6e6df 0 4px,#f3f3ee 4px 8px);border:1.5px dashed #cfcfc8;border-bottom:0}
+@media (max-width:900px){
+  .hero-in{grid-template-columns:1fr}
+  .hero-vis{min-height:0;height:min(92vw,420px)}
+}
+
+/* sections */
+.sec{position:relative;padding:clamp(72px,10vw,140px) 0}
+.sec-head{margin-bottom:clamp(32px,5vw,60px)}
+.sec-no{font:900 clamp(14px,1.3vw,17px)/1 var(--en);letter-spacing:.08em;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-no::before{content:"";width:34px;height:2px;background:currentColor}
+.sec-en{display:block;font:900 clamp(48px,9vw,132px)/.85 var(--en);letter-spacing:-.055em;color:var(--g);margin-bottom:16px}
+.sec-ja{font-size:clamp(22px,2.8vw,34px);font-weight:900;line-height:1.5}
+.sec-lead{margin-top:14px;max-width:44em;color:#333}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.is-in{opacity:1;transform:none}
+
+/* what you learn */
+.learn{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none}
+.learn li{background:#fff;border:2px solid var(--ink);padding:22px 18px;display:flex;flex-direction:column;gap:10px}
+.learn .no{font:900 13px/1 var(--en);color:var(--g);letter-spacing:.08em}
+.learn h3{font-size:17px;font-weight:900;line-height:1.45}
+.learn p{font-size:14px;color:#333;line-height:1.75}
+.learn .ex{margin-top:auto;padding-top:10px;border-top:1px dashed #cfcfc8;font-size:12.5px;color:var(--sub);line-height:1.6}
+@media (max-width:900px){.learn{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.learn{grid-template-columns:1fr}}
+
+/* KGI / KPI */
+.kk{background:var(--ink);color:#fff}
+.kk .sec-en{color:var(--g)}
+.kk .sec-lead{color:#ddd}
+.tree{display:grid;grid-template-columns:1fr auto 2.2fr;gap:20px;align-items:stretch}
+.goal{border:2px solid var(--g);padding:24px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.goal .tag,.kpi .tag{font:900 12px/1 var(--en);letter-spacing:.12em;color:var(--g)}
+.goal b{font-size:clamp(20px,2.2vw,26px);font-weight:900;line-height:1.4}
+.goal p{font-size:14px;color:#ccc}
+.arrow{align-self:center;font:900 28px/1 var(--en);color:var(--g)}
+.kpi-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;list-style:none}
+.kpi{border:1.5px solid rgba(255,255,255,.28);padding:16px;display:flex;flex-direction:column;gap:6px}
+.kpi b{font-size:15px;font-weight:700}
+.kpi span{font-size:12.5px;color:#bbb;line-height:1.6}
+.kpi i{display:block;height:18px;margin-top:auto;border-bottom:2px dashed rgba(255,255,255,.3)}
+.learn-sub{margin-top:14px;border:2px dashed var(--ink);padding:16px 20px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.learn-sub b{font-size:15px;font-weight:900;color:var(--g-deep)}
+.learn-sub p{flex:1 1 300px;font-size:14px;color:#333}
+.guide{margin-top:14px;font-size:13px;color:var(--sub)}
+.gp-map{grid-column:1/-1;background:var(--g-pale);border-left:6px solid var(--g);padding:14px 18px}
+.gp-map p{font-size:14px;line-height:1.75}
+.kk-note{margin-top:22px;font-size:13px;color:#bbb}
+@media (max-width:900px){.tree{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}.kpi-list{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:420px){.kpi-list{grid-template-columns:1fr}}
+
+/* sample report */
+.sample{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,64px);align-items:start}
+.sample-side p{color:#333;margin-bottom:14px}
+.toc{list-style:none;counter-reset:t;margin:18px 0 26px;border-top:2px solid var(--ink)}
+.toc li{counter-increment:t;display:flex;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid #cfcfc8;font-weight:700;font-size:15px}
+.toc li::before{content:counter(t,decimal-leading-zero);font:900 13px/1 var(--en);color:var(--g)}
+.sheets{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sheets .paper{padding:20px;box-shadow:8px 8px 0 var(--ink)}
+.sheets .paper:nth-child(2){transform:translateY(28px)}
+.sheets h4{font-size:13px;font-weight:900;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
+.sheets h4 span{font:800 10px/1.6 var(--en);color:var(--g);letter-spacing:.1em}
+.map{height:96px;border:1.5px dashed #cfcfc8;background:repeating-linear-gradient(0deg,transparent 0 15px,#eeeee8 15px 16px),repeating-linear-gradient(90deg,transparent 0 15px,#eeeee8 15px 16px);position:relative;margin-bottom:10px}
+.map::after{content:"";position:absolute;left:46%;top:30%;width:14px;height:14px;border-radius:50% 50% 50% 0;background:var(--red);transform:rotate(-45deg)}
+.stars{display:flex;gap:4px;margin:8px 0}
+.stars i{width:14px;height:14px;border:1.5px solid #cfcfc8;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);background:#e6e6df}
+.tbl{width:100%;border-collapse:collapse;font-size:11px;margin-top:6px}
+.tbl th,.tbl td{border:1.5px solid #cfcfc8;padding:6px;text-align:left;font-weight:700;color:var(--sub)}
+.tbl td{color:#bbb}
+.steps3{list-style:none;display:grid;gap:6px;margin-top:6px}
+.steps3 li{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:var(--sub)}
+.steps3 li b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--g);color:#fff;font:800 10px/1 var(--en)}
+.steps3 li i{flex:1;height:8px;background:#e6e6df;border-radius:4px}
+.sample-note{grid-column:1/-1;font-size:13px;color:var(--sub);margin-top:30px}
+@media (max-width:900px){.sample{grid-template-columns:1fr}.sample-note{margin-top:20px}}
+@media (max-width:520px){.sheets{grid-template-columns:1fr}.sheets .paper:nth-child(2){transform:none}}
+
+/* mid cta */
+.midcta{background:var(--g);color:#fff;padding:clamp(40px,6vw,64px) 0}
+.midcta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px}
+.midcta p{font-size:clamp(18px,2vw,24px);font-weight:900;line-height:1.5;flex:1 1 320px}
+.midcta .btn{background:#fff;color:var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.midcta .btn:hover{background:var(--ink);color:#fff}
+@media (max-width:600px){.midcta .btn{width:100%}}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;list-style:none;counter-reset:f}
+.flow li{position:relative;background:#fff;border:2px solid var(--ink);padding:24px 20px}
+.flow li:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;width:10px;height:10px;border-top:3px solid var(--ink);border-right:3px solid var(--ink);transform:translateY(-50%) rotate(45deg);z-index:2;background:var(--paper)}
+.flow .no{font:900 clamp(32px,3.6vw,48px)/1 var(--en);color:var(--g);letter-spacing:-.04em;margin-bottom:12px}
+.flow h3{font-size:18px;font-weight:900;margin-bottom:8px}
+.flow p{font-size:14px;color:#333}
+.flow small{display:block;margin-top:10px;font-size:12.5px;color:var(--sub)}
+@media (max-width:900px){.flow{grid-template-columns:1fr 1fr}.flow li:nth-child(2)::after{display:none}}
+@media (max-width:560px){.flow{grid-template-columns:1fr}.flow li::after{display:none}}
+
+/* for */
+.for{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:center}
+.genres{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:20px 0}
+.genres li{background:#fff;border:2px solid var(--ink);font-weight:700;font-size:14px;padding:8px 14px}
+.for p{color:#333;margin-bottom:12px}
+.mrm{position:relative}
+.mrm img{width:100%;aspect-ratio:4/3;object-fit:cover;border:2px solid var(--ink)}
+.mrm figcaption{position:absolute;left:-10px;bottom:18px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:8px 14px;max-width:calc(100% - 20px)}
+.award{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;border-left:4px solid var(--red);padding:4px 0 4px 12px;color:#333}
+@media (max-width:900px){.for{grid-template-columns:1fr}.mrm figcaption{left:0}}
+
+/* faq */
+.faq{max-width:900px;border-top:2px solid var(--ink)}
+.faq details{border-bottom:2px solid var(--ink)}
+.faq summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:baseline;padding:20px 40px 20px 0;font-weight:900;font-size:clamp(16px,1.6vw,18px);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";font:900 18px/1 var(--en);color:var(--g)}
+.faq summary::after{content:"+";position:absolute;right:6px;top:18px;font:700 24px/1 var(--en)}
+.faq details[open] summary::after{content:"−"}
+.faq .a{padding:0 0 22px 30px;color:#333}
+
+/* apply */
+.ap{background:var(--g);color:#fff}
+.ap .sec-en{color:#fff}
+.ap-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,72px);align-items:start}
+.ap-side h2{font-size:clamp(22px,2.6vw,32px);font-weight:900;line-height:1.5;margin-bottom:16px}
+.ap-side p{margin-bottom:14px}
+.ap-side ul{list-style:none;margin:18px 0;display:grid;gap:8px}
+.ap-side li{display:flex;gap:10px;align-items:baseline;font-weight:700}
+.ap-side li::before{content:"";flex:0 0 10px;height:10px;background:#fff;border-radius:50%;transform:translateY(-1px)}
+.ap-side .tbc{color:#6b4e00}
+.ap-tel{display:inline-block;margin-top:10px;background:#fff;color:var(--ink);padding:14px 20px;text-decoration:none}
+.ap-tel small{display:block;font-size:12px;font-weight:700}
+.ap-tel b{font:900 clamp(24px,3vw,34px)/1.1 var(--en)}
+.form{background:#fff;color:var(--ink);padding:clamp(22px,3.5vw,40px);border:2px solid var(--ink);box-shadow:12px 12px 0 var(--ink)}
+.f-row{margin-bottom:20px;border:0;min-width:0}
+.f-lab{display:block;font-weight:700;font-size:14px;margin-bottom:8px}
+.f-lab .req,.f-lab .opt,.f-lab .eith{font-size:11px;font-weight:700;padding:2px 7px;margin-left:6px;vertical-align:1px}
+.f-lab .req{background:var(--red);color:#fff}
+.f-lab .eith{background:#fff;color:var(--red);border:1.5px solid var(--red)}
+.f-lab .opt{background:#e4e4e0}
+.f-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f-pair .f-row{margin-bottom:6px}
+.f-hint{font-size:12.5px;color:var(--sub);margin:0 0 20px}
+.form input[type=text],.form input[type=email],.form input[type=tel],.form textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:2px solid #cfcfc8;background:#fafaf7;border-radius:0}
+.form input:focus,.form textarea:focus{outline:none;border-color:var(--g);background:#fff}
+.chk{display:flex;flex-wrap:wrap;gap:8px}
+.chk label{display:inline-flex;align-items:center;gap:8px;border:2px solid #cfcfc8;padding:8px 12px;font-size:14px;cursor:pointer;background:#fafaf7}
+.chk label:has(input:checked){border-color:var(--g);background:var(--g-pale)}
+.chk input{accent-color:var(--g);width:16px;height:16px}
+.f-opt{border-top:1px dashed #cfcfc8;padding-top:18px;margin-top:4px}
+.f-opt>p{font-size:13px;font-weight:700;color:var(--sub);margin-bottom:14px}
+.f-send{text-align:center;margin-top:8px}
+.f-send .btn{width:100%;max-width:380px;background:var(--ink)}
+.f-send .btn:hover{background:var(--g-deep)}
+.f-note{font-size:12.5px;color:var(--sub);margin-top:12px;text-align:center}
+@media (max-width:900px){.ap-grid{grid-template-columns:1fr}.form{box-shadow:8px 8px 0 var(--ink)}}
+@media (max-width:520px){.f-pair{grid-template-columns:1fr;gap:0}}
+#apply{scroll-margin-top:60px}
+
+/* footer */
+.ft{background:var(--ink);color:#fff;padding:56px 0 40px}
+.ft-big{font:900 clamp(40px,11.5vw,168px)/1 var(--en);letter-spacing:-.05em;color:var(--g);margin-bottom:28px;white-space:nowrap;padding-bottom:.04em}
+.ft-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;font-size:13px}
+.ft-row a{text-decoration:none}
+.ft-row .mb{display:inline-flex;align-items:center;gap:12px;background:#fff;padding:10px 14px}
+.ft-row .mb img{height:22px;width:auto}
+.ft-row .mb span{color:var(--ink);font-size:12px;font-weight:700}
+.ft-row small{color:#aaa}
+
+/* sticky apply (PC: after scroll / SP: always) */
+.sbar{position:fixed;right:20px;bottom:20px;z-index:60;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}
+.sbar.is-show{opacity:1;transform:none;pointer-events:auto}
+.sbar a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--g);color:#fff;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+@media (max-width:768px){
+  .sbar,.sbar.is-show{left:0;right:0;bottom:0;opacity:1;transform:none;pointer-events:auto;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);box-shadow:0 -2px 12px rgba(0,0,0,.12)}
+  .sbar a{display:flex;width:100%;border-radius:8px;box-shadow:none;font-size:16px}
+  body{padding-bottom:76px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body id="top">
+
+<header class="hd" id="hd">
+  <a class="hd-logo" href="#top" aria-label="Growth Lab 初期診断 ページの先頭へ"><b>GROWTH LAB</b><span>by MB</span></a>
+  <nav class="hd-nav" aria-label="ページ内">
+    <a href="#learn">分かること</a><a href="#kgi">KGI・KPI</a><a href="#sample">レポート見本</a><a href="#flow">流れ</a><a href="#faq">よくある質問</a>
+  </nav>
+  <a class="hd-cta" href="#apply" data-cta="header">マップ診断を申し込む <span aria-hidden="true">→</span></a>
+</header>
+
+<main>
+<!-- ===== HERO ===== -->
+<section class="hero grid-bg" aria-labelledby="hero-h">
+  <div class="hero-in">
+    <div>
+      <p class="who"><i aria-hidden="true"></i>山梨のお店のための「Googleマップ（MEO）診断」</p>
+      <h1 id="hero-h"><span class="nw">お店の</span><span class="nw"><em>Googleマップ</em>の</span><br><span class="nw">「いま」を、</span><span class="nw">現状レポートで</span><br><span class="nw">お渡しします。</span></h1>
+      <p class="lead">地図に出ているか、口コミや写真は選ばれる形か。Googleビジネスプロフィールを中心に調べ、来店・予約につなげる数字（KGI・KPI）まで整理します。</p>
+      <ul class="gets" aria-label="レポートに入ること">
+        <li>ビジネスプロフィール</li><li>地図での表示</li><li>口コミ</li><li>写真・投稿</li><li>近くの競合</li><li>KGI・KPI</li>
+      </ul>
+      <div class="hero-act">
+        <a class="btn big" href="#apply" data-cta="hero">Googleマップ診断を申し込む <span class="arr" aria-hidden="true">→</span></a>
+        <small>必須の入力は4項目です。<br>料金：<span class="tbc">【要確認】</span></small>
+      </div>
+    </div>
+    <div class="hero-vis" aria-hidden="true">
+      <div class="photo"><img src="../../../assets/business/food-marimo-1.jpg" alt="" width="1600" height="1201" fetchpriority="high"></div>
+      <div class="paper">
+        <div class="pp-top"><b>Googleマップ 現状レポート</b><span>GROWTH LAB</span></div>
+        <div class="ln m"></div><div class="ln s"></div>
+        <div class="kpis"><div>表示回数</div><div>ルート</div><div>電話</div></div>
+        <div class="bars"><i style="height:40%"></i><i style="height:55%"></i><i style="height:35%"></i><i style="height:70%"></i><i style="height:60%"></i><i style="height:85%"></i></div>
+        <div class="ln m" style="margin-top:12px"></div><div class="ln s"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LEARN ===== -->
+<section class="sec grid-bg" id="learn" aria-labelledby="learn-h" style="padding-top:clamp(40px,6vw,80px)">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-no">01 — 診断で分かること</p>
+      <span class="sec-en rv" aria-hidden="true">CHECK.</span>
+      <h2 class="sec-ja rv" id="learn-h">Googleマップで、<br>お店がどう見えているか。</h2>
+      <p class="sec-lead rv">Googleマップでお店を探す人の目線で、Googleビジネスプロフィールを中心に確かめます。</p>
+    </div>
+    <ul class="learn">
+      <li class="rv"><span class="no">01</span><h3>ビジネスプロフィールの充実度</h3><p>営業時間・定休日・メニューやサービス・説明文など、必要な情報がそろっていて、今の内容になっているか。</p><p class="ex">例：情報の抜け、古いままの情報</p></li>
+      <li class="rv"><span class="no">02</span><h3>主なキーワードで地図に出るか</h3><p>「地域名＋業種」など、お客様が使いそうな言葉で探したとき、地図のどのあたりに出るか（順位の見え方）。</p><p class="ex">例：調べる言葉と場所を決めて確認</p></li>
+      <li class="rv"><span class="no">03</span><h3>口コミの数・評価・返信</h3><p>口コミの件数と評価、よく出てくる言葉。届いた口コミに返信できているか。</p><p class="ex">例：件数と評価、返信の有無</p></li>
+      <li class="rv"><span class="no">04</span><h3>写真・投稿の更新</h3><p>外観・店内・料理や商品の写真がそろっているか。投稿や写真の更新が続いているか。</p><p class="ex">例：写真の種類と数、最後の更新</p></li>
+      <li class="rv"><span class="no">05</span><h3>近くの競合との比較</h3><p>同じ地域・同じ業種のお店と、情報・口コミ・写真の充実度を比べます。</p><p class="ex">例：地図で並んで出てくるお店</p></li>
+      <li class="rv"><span class="no">06</span><h3>ルート検索・電話につながる流れ</h3><p>プロフィールを見た人が、電話・ルート検索・予約・Webサイトへ進みやすくなっているか。</p><p class="ex">例：予約や電話のボタン、Webサイトの設定</p></li>
+    </ul>
+    <div class="learn-sub rv"><b>MEO を支えるもの</b><p>Instagram などの SNS とホームページも、プロフィールの情報とそろっているか、予約や電話につながるかを合わせて見ます。</p></div>
+    <p class="guide rv">※ Googleのガイドラインに沿って進めます。順位の保証はしません。口コミの見返りなど、ガイドラインに反する方法は使いません。</p>
+  </div>
+</section>
+
+<!-- ===== KGI / KPI ===== -->
+<section class="sec kk" id="kgi" aria-labelledby="kgi-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-no">02 — ゴールと数字の設計</p>
+      <span class="sec-en rv" aria-hidden="true">KGI / KPI</span>
+      <h2 class="sec-ja rv" id="kgi-h">「何を、どこまで」を、<br>数字で決めます。</h2>
+      <p class="sec-lead rv">来店・予約・売上をゴール（KGI）にして、Googleビジネスプロフィールで見られる数字（KPI）につなげます。毎月どこを見ればよいかが分かるので、打ち手の良し悪しを確かめられます。</p>
+    </div>
+    <div class="tree rv">
+      <div class="goal"><span class="tag">KGI ゴール</span><b>来店・予約・売上</b><p>お店として目指すゴール。お店の状況をうかがって決めます。</p></div>
+      <div class="arrow" aria-hidden="true">←</div>
+      <ul class="kpi-list" aria-label="KPIの例">
+        <li class="kpi"><span class="tag">KPI</span><b>表示回数</b><span>検索・マップでプロフィールが表示された回数</span><i aria-hidden="true"></i></li>
+        <li class="kpi"><span class="tag">KPI</span><b>検索語句</b><span>お店が表示されたときに使われた言葉</span><i aria-hidden="true"></i></li>
+        <li class="kpi"><span class="tag">KPI</span><b>ルート</b><span>プロフィールからのルート検索の数</span><i aria-hidden="true"></i></li>
+        <li class="kpi"><span class="tag">KPI</span><b>電話</b><span>プロフィールから電話がかかった数</span><i aria-hidden="true"></i></li>
+        <li class="kpi"><span class="tag">KPI</span><b>Webサイトへのクリック</b><span>プロフィールからホームページへ進んだ数</span><i aria-hidden="true"></i></li>
+        <li class="kpi"><span class="tag">KPI</span><b>口コミ</b><span>口コミの件数・評価・返信</span><i aria-hidden="true"></i></li>
+      </ul>
+    </div>
+    <p class="kk-note">※ KPI は Googleビジネスプロフィールの「パフォーマンス」で見られる数字を中心に、業種やお店に合わせて選びます。</p>
+  </div>
+</section>
+
+<!-- ===== SAMPLE ===== -->
+<section class="sec grid-bg" id="sample" aria-labelledby="sample-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-no">03 — レポート見本</p>
+      <span class="sec-en rv" aria-hidden="true">REPORT.</span>
+      <h2 class="sec-ja rv" id="sample-h"><span class="nw">お渡しするのは、</span><br><span class="nw">こんなレポートです。</span></h2>
+    </div>
+    <div class="sample">
+      <div class="sample-side rv">
+        <p>調べた結果を、お店ごとに1つのレポートにまとめます。専門用語はできるだけ使わず、「次に何をするか」が分かる形にします。</p>
+        <ol class="toc" aria-label="レポートの主な中身">
+          <li>いまのGoogleマップのまとめ</li>
+          <li>ビジネスプロフィールの情報</li>
+          <li>地図での表示と、近くの競合</li>
+          <li>口コミ・写真・投稿</li>
+          <li>KGI・KPI の設計</li>
+          <li>優先して取り組むこと（SNS・HP を含む）</li>
+        </ol>
+        <a class="btn" href="#apply" data-cta="sample">自分のお店で診断を受ける <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <div class="sheets rv" aria-hidden="true">
+        <div class="paper">
+          <h4>Googleマップ<span>MEO</span></h4>
+          <div class="map"></div>
+          <div class="ln m"></div><div class="ln s"></div>
+          <h4 style="margin-top:14px">口コミ<span>REVIEW</span></h4>
+          <div class="stars"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="ln m"></div><div class="ln s"></div>
+        </div>
+        <div class="paper">
+          <h4>KGI・KPI<span>GOAL</span></h4>
+          <table class="tbl"><tr><th>項目</th><th>いま</th><th>目安</th></tr><tr><th>来店・予約</th><td>—</td><td>—</td></tr><tr><th>表示回数</th><td>—</td><td>—</td></tr><tr><th>ルート</th><td>—</td><td>—</td></tr><tr><th>電話</th><td>—</td><td>—</td></tr></table>
+          <h4 style="margin-top:14px">優先して取り組むこと<span>NEXT</span></h4>
+          <ol class="steps3"><li><b>1</b><i></i></li><li><b>2</b><i></i></li><li><b>3</b><i></i></li></ol>
+        </div>
+      </div>
+      <p class="sample-note">※ 枠だけの見本です。実際の項目や中身は、お店ごとに変わります。</p>
+    </div>
+  </div>
+</section>
+
+<section class="midcta" aria-label="初期診断のお申し込み">
+  <div class="wrap">
+    <p>まずは、Googleマップでのお店の「いま」を知るところから。</p>
+    <a class="btn" href="#apply" data-cta="mid">Googleマップ診断を申し込む <span class="arr" aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<!-- ===== FLOW ===== -->
+<section class="sec grid-bg" id="flow" aria-labelledby="flow-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-no">04 — 流れ</p>
+      <span class="sec-en rv" aria-hidden="true">FLOW.</span>
+      <h2 class="sec-ja rv" id="flow-h">申し込みから報告まで、<br>4つのステップです。</h2>
+    </div>
+    <ol class="flow">
+      <li class="rv"><div class="no">01</div><h3>お申し込み</h3><p>このページのフォームから、店名と連絡先をお送りください。</p></li>
+      <li class="rv"><div class="no">02</div><h3>ヒアリング</h3><p>お店の場所や客層、いま困っていること、目指したい姿をうかがいます。</p><small>方法：<span class="tbc">【要確認】</span>（訪問・オンライン・電話）</small></li>
+      <li class="rv"><div class="no">03</div><h3>現状レポート</h3><p>Googleビジネスプロフィールを中心に、地図での表示・口コミ・写真・近くの競合を調べ、レポートにまとめます。</p><small>お届けまで：<span class="tbc">【要確認】</span></small></li>
+      <li class="rv"><div class="no">04</div><h3>報告・ご提案</h3><p>レポートの中身をご説明し、優先して取り組むことをご提案します。</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== FOR ===== -->
+<section class="sec grid-bg" id="for" aria-labelledby="for-h" style="padding-top:0">
+  <div class="wrap for">
+    <div class="rv">
+      <p class="sec-no">05 — 対象のお店</p>
+      <h2 class="sec-ja" id="for-h">山梨で、お客様を迎えるお店へ。</h2>
+      <ul class="genres" aria-label="主な業種">
+        <li>飲食・カフェ</li><li>美容・サロン</li><li>小売・物販</li><li>車の販売・整備</li><li>治療院・医療・介護</li><li>教室・スクール・スポーツ施設</li>
+      </ul>
+      <p>ここにない業種でも、店舗でお客様を迎えるお仕事であればご相談ください。</p>
+      <p>メディアブレインは、自社でもカフェ「marimo café &amp; dining」などの飲食店を運営しています。お店を営む立場から、無理なく続けられる打ち手を考えます。</p>
+      <span class="award">第15回「日本でいちばん大切にしたい会社」大賞 審査委員会特別賞（2025年3月）受賞 ― メディアブレイン</span>
+    </div>
+    <figure class="mrm rv">
+      <img src="../../../assets/news/2026-03-marimo-cafe-dining-1-1200.jpg" alt="緑に囲まれた marimo café &amp; dining の入り口と看板" loading="lazy">
+      <figcaption>自社で運営する marimo café &amp; dining</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="sec grid-bg" id="faq" aria-labelledby="faq-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-no">06 — よくある質問</p>
+      <span class="sec-en rv" aria-hidden="true">FAQ.</span>
+      <h2 class="sec-ja rv" id="faq-h">お申し込みの前に。</h2>
+    </div>
+    <div class="faq">
+      <details><summary>地図での上位表示は保証されますか？</summary><div class="a"><p>保証はしません。地図での順位は Google が決めるものです。Googleのガイドラインに沿って、お店の情報・口コミへの返信・写真などを整えることを続けます。</p></div></details>
+      <details><summary>Googleビジネスプロフィールがまだないお店でも申し込めますか？</summary><div class="a"><p>はい。その場合は、登録の状況を確かめるところから始めます。</p></div></details>
+      <details><summary>料金はかかりますか？</summary><div class="a"><p><span class="tbc">【要確認】</span>Googleマップ診断（初期診断）の料金（無料か有料か）は確認中です。</p></div></details>
+      <details><summary>レポートが届くまで、どのくらいかかりますか？</summary><div class="a"><p><span class="tbc">【要確認】</span>お申し込みからレポートをお届けするまでの日数は確認中です。</p></div></details>
+      <details><summary>どんな業種が対象ですか？</summary><div class="a"><p>飲食・美容・小売・車の販売や整備・治療院・教室など、山梨で店舗を営むお店が対象です。ここにない業種も、フォームの「その他」からお申し込みください。</p></div></details>
+      <details><summary>しつこい営業はありませんか？</summary><div class="a"><p>報告の場でご提案はしますが、取り組むかどうかはお店で決めていただけます。お断りいただいても大丈夫です。<span class="tbc">【要確認】</span></p></div></details>
+      <details><summary>何を用意すればよいですか？</summary><div class="a"><p>店名と連絡先があれば申し込めます。Googleマップやホームページ、Instagram の URL を入れていただくと、調べる範囲をすぐに決められます。</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== APPLY ===== -->
+<section class="sec ap" id="apply" aria-labelledby="apply-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-no">07 — お申し込み</p>
+      <span class="sec-en rv" aria-hidden="true">APPLY.</span>
+    </div>
+    <div class="ap-grid">
+      <div class="ap-side rv">
+        <h2 id="apply-h">Googleマップ診断を申し込む</h2>
+        <p>必須は「店名・業種・お名前・連絡先」の4つだけです。分かる範囲でご入力ください。</p>
+        <ul>
+          <li>Googleマップ（ビジネスプロフィール）を中心に確認</li>
+          <li>KGI・KPI まで入った現状レポート</li>
+          <li>報告の場で、優先して取り組むことをご提案</li>
+        </ul>
+        <p>料金：<span class="tbc">【要確認】</span>　お届けまで：<span class="tbc">【要確認】</span></p>
+        <a class="ap-tel" href="tel:0552682960"><small>お電話でのお申し込み</small><b>055-268-2960</b></a>
+      </div>
+      <form class="form rv" id="diag-form" action="../form.php" method="post" data-site-form="growth-lab">
+        <div data-label="お申し込み内容"><input type="hidden" name="topic" value="Googleマップ（MEO）診断"></div>
+        <div data-label="流入元（utm_source）"><input type="hidden" name="utm_source"></div>
+        <div data-label="流入の種類（utm_medium）"><input type="hidden" name="utm_medium"></div>
+        <div data-label="キャンペーン（utm_campaign）"><input type="hidden" name="utm_campaign"></div>
+        <div class="f-row"><label class="f-lab" for="f-company">店名<span class="req">必須</span></label><input id="f-company" type="text" name="company" placeholder="例：山梨食堂" autocomplete="organization" required></div>
+        <fieldset class="f-row"><legend class="f-lab">業種<span class="req">必須</span></legend>
+          <div class="chk">
+            <label><input type="radio" name="genre" value="food" required>飲食・カフェ</label>
+            <label><input type="radio" name="genre" value="beauty">美容・サロン</label>
+            <label><input type="radio" name="genre" value="retail">小売・物販</label>
+            <label><input type="radio" name="genre" value="car">車の販売・整備</label>
+            <label><input type="radio" name="genre" value="care">治療院・医療・介護</label>
+            <label><input type="radio" name="genre" value="school">教室・スクール・スポーツ施設</label>
+            <label><input type="radio" name="genre" value="other">その他</label>
+          </div></fieldset>
+        <div class="f-row"><label class="f-lab" for="f-name">お名前<span class="req">必須</span></label><input id="f-name" type="text" name="name" placeholder="例：山田 太郎" autocomplete="name" required></div>
+        <div class="f-pair">
+          <div class="f-row"><label class="f-lab" for="f-email" data-label="メールアドレス">メールアドレス<span class="eith">どちらか必須</span></label><input id="f-email" type="email" name="email" placeholder="例：info@example.com" autocomplete="email" required data-either></div>
+          <div class="f-row"><label class="f-lab" for="f-tel" data-label="電話番号">電話番号<span class="eith">どちらか必須</span></label><input id="f-tel" type="tel" name="tel" placeholder="例：055-268-2960" autocomplete="tel" required data-either></div>
+        </div>
+        <p class="f-hint">メールか電話番号の、どちらか一方をご入力ください。</p>
+        <div class="f-opt">
+          <p>ここから下は任意です（分かる範囲で）</p>
+          <fieldset class="f-row"><legend class="f-lab">どこで知りましたか<span class="opt">任意</span></legend>
+            <div class="chk">
+              <label><input type="radio" name="found" value="instagram">Instagram</label>
+              <label><input type="radio" name="found" value="google">Googleの検索・マップ</label>
+              <label><input type="radio" name="found" value="referral">ご紹介・弊社スタッフから</label>
+              <label><input type="radio" name="found" value="other">その他</label>
+            </div></fieldset>
+          <div class="f-row"><label class="f-lab" for="f-area">所在地（市町村）<span class="opt">任意</span></label><input id="f-area" type="text" name="area" placeholder="例：甲府市"></div>
+          <div class="f-row"><label class="f-lab" for="f-url">GoogleマップのURL（なければホームページ）<span class="opt">任意</span></label><input id="f-url" type="text" name="url" inputmode="url" placeholder="例：https://…"></div>
+          <div class="f-row"><label class="f-lab" for="f-sns">Instagram などの SNS<span class="opt">任意</span></label><input id="f-sns" type="text" name="sns" placeholder="例：@yamanashi_shokudo"></div>
+          <div class="f-row"><label class="f-lab" for="f-worry">いちばんの困りごと<span class="opt">任意</span></label><textarea id="f-worry" name="worry" rows="3" placeholder="例：新しいお客様がなかなか増えない"></textarea></div>
+        </div>
+        <div class="f-send">
+          <button type="submit" class="btn">Googleマップ診断を申し込む <span class="arr" aria-hidden="true">→</span></button>
+          <p class="f-note">いただいた情報は、ご連絡と診断のために使います。<a href="../../../privacy.html">個人情報の取り扱い</a></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <p class="ft-big" aria-hidden="true">GROWTH LAB.</p>
+    <div class="ft-row">
+      <a class="mb" href="../../../index.html"><img src="../../../assets/logo.png" alt="メディアブレイン" width="320" height="40"><span>トップページへ</span></a>
+      <nav aria-label="Growth Lab" style="display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px"><a href="../index.html">Growth Lab のサービス紹介</a><a href="../../../solutions.html">課題から探す</a><a href="../../../business-food.html">飲食事業部</a></nav>
+      <small>© 2025 Growth Lab ／ メディアブレイン — 山梨県</small>
+    </div>
+  </div>
+</footer>
+
+<div class="sbar" id="sbar"><a href="#apply" data-cta="sticky">Googleマップ診断を申し込む <span aria-hidden="true">→</span></a></div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = document.querySelectorAll('.rv');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function(e){ e.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    items.forEach(function(e){ io.observe(e); });
+  }
+
+  /* header + PC floating button (SP は CSS で常に表示) */
+  var hd = document.getElementById('hd'), sb = document.getElementById('sbar'), ap = document.getElementById('apply'), near = false;
+  function onScroll(){
+    var y = window.scrollY || 0;
+    hd.classList.toggle('is-solid', y > 40);
+    sb.classList.toggle('is-show', y > 480 && !near);
+  }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(e){ near = e[0].isIntersecting; onScroll(); }, { rootMargin: '0px 0px -20% 0px' }).observe(ap);
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* どのボタンから申し込みへ来たか（計測用） */
+  document.querySelectorAll('[data-cta]').forEach(function(a){
+    a.addEventListener('click', function(){ (window.dataLayer = window.dataLayer || []).push({ event: 'cta_click', cta: a.getAttribute('data-cta') }); });
+  });
+
+  /* メールか電話のどちらか必須: 片方が入ったら、もう片方の required を外す */
+  var either = [].slice.call(document.querySelectorAll('[data-either]'));
+  function sync(){
+    var any = either.some(function(el){ return el.value.trim() !== ''; });
+    either.forEach(function(el){ el.required = !any; });
+  }
+  either.forEach(function(el){ el.addEventListener('input', sync); });
+  document.getElementById('diag-form').addEventListener('reset', function(){ setTimeout(sync, 0); });
+  sync();
+})();
+</script>
+<script>
+/* 入口の計測: UTM を sessionStorage に残し、フォームの hidden と「どこで知りましたか」に入れる。
+   Instagram から来た人（utm_source=instagram か、リファラーが instagram）には、FV の見出し・リード・ボタンの文言を変える */
+(function(){
+  var K = 'gl_utm', u = {}, q = new URLSearchParams(location.search);
+  try { u = JSON.parse(sessionStorage.getItem(K) || '{}') || {}; } catch (e) {}
+  if (q.get('utm_source') || q.get('utm_medium') || q.get('utm_campaign')) {
+    u = { utm_source: (q.get('utm_source') || '').toLowerCase(), utm_medium: (q.get('utm_medium') || '').toLowerCase(), utm_campaign: q.get('utm_campaign') || '' };
+  }
+  var ref = document.referrer || '';
+  if (!u.utm_source && /instagram.com/i.test(ref)) u = { utm_source: 'instagram', utm_medium: 'referral', utm_campaign: '' };
+  try { sessionStorage.setItem(K, JSON.stringify(u)); } catch (e) {}
+
+  var src = u.utm_source || '', med = u.utm_medium || '';
+  var found = /^(instagram|ig)$/.test(src) ? 'instagram'
+    : /^(google|gbp)$/.test(src) || med === 'gbp' ? 'google'
+    : /^(sales|referral|meishi)$/.test(src) || /^(qr|referral|sales)$/.test(med) ? 'referral' : '';
+
+  var form = document.querySelector('form[data-site-form="growth-lab"]');
+  if (form) {
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function(n){ var el = form.querySelector('input[name="' + n + '"]'); if (el) el.value = u[n] || ''; });
+    if (found) { var r = form.querySelector('input[name="found"][value="' + found + '"]'); if (r) { r.checked = true; r.defaultChecked = true; } }
+  }
+
+  if (found === 'instagram') {
+    document.documentElement.classList.add('from-ig');
+    var h = document.getElementById('hero-h'), lead = document.querySelector('.hero .lead');
+    if (h) h.innerHTML = '<span class="nw">Instagramを</span><span class="nw">見てくれたお店へ。</span><br><span class="nw">お店の</span><span class="nw"><em>Googleマップの今</em>を、</span><br><span class="nw">レポートで</span><span class="nw">お渡しします。</span>';
+    if (lead) lead.textContent = '投稿だけでは見えにくい、Googleマップでの見え方を調べます。地図に出るか、口コミや写真は選ばれる形か。ゴール（KGI）と日々見る数字（KPI）までまとめます。';
+    document.querySelectorAll('[data-cta="hero"],[data-cta="sticky"]').forEach(function(a){
+      if (a.firstChild && a.firstChild.nodeType === 3) a.firstChild.nodeValue = 'お店のマップ診断を申し込む ';
+    });
+  }
+})();
+</script>
+<script src="../../../assets/site-form.js" defer></script>
+</body>
+</html>

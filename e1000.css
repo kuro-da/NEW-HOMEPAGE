@@ -464,3 +464,7 @@ body.e .quote b{font-size:clamp(20px,3.6vw,48px)}
 
 /* shimmer keeps the monochrome pieces monochrome (separate end value for the grayscale amount) */
 @keyframes shimmer{from{filter:grayscale(var(--g,.5)) brightness(var(--b,.4))}to{filter:grayscale(var(--g2,var(--g,.5))) brightness(var(--b2,.9))}}
+
+/* 02 当事者: 社員の集合写真（2026-10-14）。人物とロゴが見えるよう上寄せ */
+.ch.ph.grp::before{background-position:center 24%}
+@media (max-width:760px){.ch.ph.grp::before{background-image:var(--bg-sp);background-position:50% 30%}}

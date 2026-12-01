@@ -5,6 +5,8 @@ const DIR = 'C:/Users/kuroda/Desktop/CLAUDE OAK/NEW-HOMEPAGE/sites/recruit';
 const src = readFileSync(join(DIR, '_original/job_offer.html'), 'utf8');
 
 const IMG = (f) => `assets/wp-content/themes/mb-recruit/images/${f}`;
+// 募集要項の見出し写真: 社内の写真（../../assets/office-2026/。2026-10-14 黒田さん提供・掲載許可済み）。以前の Unsplash（images/opt/mv_job-*.jpg）は残してある
+const OFC = (k) => `../../assets/office-2026/office-${{ offer: 4, 'dealer-sales': 2, 'office-consulting': 3, ai: 1, 'sales-support': 9 }[k]}-1600.webp`;
 const TODAY = '2026-10-10';
 const TBC = '<span class="rb-tbc">【要確認】</span>';
 
@@ -18,81 +20,88 @@ let formPart = src.slice(src.indexOf('<div id="entry">'), src.indexOf('<script>'
 
 // 応募職種の選択肢（4職種＋まずは話を聞いてみたい）
 const JOBS = [
+  // 給与は 2026-10-29 黒田さん指示で年俸制（営業2職種 月額235,000円、AI開発 月額235,000〜250,000円）。3職種の募集要項は「求人掲載案_叩き台.xlsx」（2026-10-28 黒田さん提供）から。セールスサポートは未掲載のため従来のまま
   {
     slug: 'dealer-sales', file: 'job-dealer-sales.html', name: '内勤営業（ディーラー営業）', short: '内勤営業', sub: 'ディーラー営業',
-    img: 'img--bp_member-03.webp', chips: ['正社員', '新卒・中途', '未経験歓迎'],
+    img: 'img--bp_member-03.webp', chips: ['正社員', '新卒', '未経験歓迎'],
     card: '全国のOA機器販売店（ディーラー）へ、プリンター消耗品やSHARP製品、IT商材を提案する内勤の法人営業です。既存のお取引先が中心で、未経験から始められます。',
     lead: '全国のOA機器ディーラーへ、プリンター消耗品やSHARP製品をはじめとするIT商材を提案する、内勤の法人営業です。既存のお取引先へのご提案が中心で、教育体制も整っているため、営業が初めての方も安心して始められます。',
     employmentType: 'FULL_TIME',
-    salary: { min: 200000, max: 300000 },
+    salary: { min: 235000, max: 235000 },
     rows: [
-      ['募集職種', '内勤営業（ディーラー営業）'],
-      ['採用区分', '新卒採用・中途採用'],
+      ['募集職種', '内勤営業（OAディーラー向け）'],
+      ['採用区分', '新卒採用'],
       ['雇用形態', '正社員（フルタイム）'],
-      ['募集人数', '3名'],
+      ['募集人数', '若干名'],
       ['仕事内容', `全国のOA機器ディーラー様へ、プリンター消耗品やSHARP製品をはじめ、IT商材などさまざまな商品をご提案し、お取引先様に貢献する仕事です。<br>
 お取引先様は上場企業から、ご夫婦で経営されているお店まで多岐にわたります。<br>
 既存のお客様へのご提案がほとんどで、教育体制も整っているため、営業未経験でも安心して働けます。<br><br>
 ・法人営業<br>・対象顧客：既存顧客<br>・営業スタイル：提案型／ルート型<br>・継続型営業<br>・内勤営業`],
-      ['就業場所', '山梨県甲府市下石田2-14-8（一部テレワーク）'],
-      ['応募資格', '65歳未満（定年が65歳のため）'],
+      ['就業場所', '山梨県甲府市下石田2-14-8'],
       ['就業時間', '9時〜18時'],
-      ['給与', '月給 200,000〜300,000円<br>※能力に応じて決定'],
-      ['賞与', '年2回（7月・12月）※業績連動'],
+      ['給与', '年俸制（月額 235,000円）'],
+      ['賞与', '年2回（7月・12月）※業績連動、または年俸制'],
       ['諸手当', '通勤手当・役職手当・業務手当・家族手当・報奨手当・資格手当'],
       ['休日・休暇', '完全週休2日制（土・日）、祝日、夏季休暇、年末年始休暇、<br>年次有給休暇（時間有給制度あり）、バースデー休暇、5連休制度、週休3日制（試験導入）'],
-      ['資格', 'パソコン（Word、Excel）操作ができる方'],
+      ['応募資格', 'パソコン（Word、Excel）操作ができる方'],
       ['経験', '不問'],
       ['加入保険等', '労災保険・雇用保険・厚生年金・健康保険'],
       ['その他福利厚生', '退職金制度・各種研修・資格取得補助・週休3日制・5連休制度・バースデー休暇・Family制度'],
     ],
   },
   {
-    slug: 'office-consulting', file: 'job-office-consulting.html', name: 'オフィスコンサルティング', short: 'オフィスコンサルティング', sub: '',
-    img: 'img--am_member-01.webp', chips: ['募集中'],
-    card: `${TBC}仕事内容の紹介文（確認後に掲載します）`,
-    lead: `${TBC}職種の紹介文は、内容を確認してから掲載します。`,
-    desc: '株式会社メディアブレイン（山梨県甲府市）のオフィスコンサルティング職の募集です。仕事内容・給与などの詳細は、採用サイトの募集要項をご覧ください。',
+    slug: 'office-consulting', file: 'job-office-consulting.html', name: 'オフィスコンサルティング（外勤営業）', short: 'オフィスコンサルティング', sub: '外勤営業',
+    img: 'img--am_member-01.webp', chips: ['正社員', '新卒', '未経験歓迎'],
+    card: '企業・団体・医療機関・官公庁のお客様へ、OA機器やIT・Webのサービスを組み合わせて提案する外勤の法人営業です。未経験から始められます。',
+    lead: '一般企業や法人団体、医療関係・官公庁など、あらゆるお取引先様の課題解決に貢献する外勤の法人営業です。OA機器やITコンテンツ・サービス、Webコンテンツ・マーケティングなどを活用し、それぞれのお客様に合ったサービスや製品をご提案します。教育体制も整っているため、営業が初めての方も安心して始められます。',
+    employmentType: 'FULL_TIME',
+    salary: { min: 235000, max: 235000 },
     rows: [
-      ['募集職種', 'オフィスコンサルティング'],
-      ['採用区分', `${TBC}新卒／中途`],
-      ['雇用形態', `${TBC}`],
-      ['募集人数', `${TBC}`],
-      ['仕事内容', `${TBC}具体的な仕事内容・対象のお客様・営業スタイル`],
-      ['就業場所', `山梨県甲府市下石田2-14-8（本社）<br>${TBC}テレワーク・外出の有無`],
-      ['応募資格', '65歳未満（定年が65歳のため）'],
+      ['募集職種', 'コンサルティング提案型営業（外勤営業）'],
+      ['採用区分', '新卒採用'],
+      ['雇用形態', '正社員（フルタイム）'],
+      ['募集人数', '若干名'],
+      ['仕事内容', `一般企業や法人団体等、医療関係・官公庁などあらゆるお取引先様の課題解決に貢献する仕事です。<br>
+現在、IT需要の拡大により、お困りごとのご相談などが増えています。<br>
+そのようなお客様に、OA機器やITコンテンツ・サービス、Webコンテンツ・マーケティング等を活用し、それぞれに適したサービスや製品をご提案します。<br>
+教育体制も整っているため、営業職未経験の方も安心して活躍できます。<br><br>
+・法人営業<br>・対象顧客：既存／新規顧客<br>・営業スタイル：提案型／ルート型<br>・継続型営業<br>・外勤営業`],
+      ['就業場所', '山梨県甲府市下石田2-14-8'],
       ['就業時間', '9時〜18時'],
-      ['給与', `${TBC}`],
-      ['賞与', '年2回（7月・12月）※業績連動'],
+      ['給与', '年俸制（月額 235,000円）'],
+      ['賞与', '年2回（7月・12月）※業績連動、または年俸制'],
       ['諸手当', '通勤手当・役職手当・業務手当・家族手当・報奨手当・資格手当'],
       ['休日・休暇', '完全週休2日制（土・日）、祝日、夏季休暇、年末年始休暇、<br>年次有給休暇（時間有給制度あり）、バースデー休暇、5連休制度、週休3日制（試験導入）'],
-      ['資格', `${TBC}必要な資格（普通自動車運転免許など）`],
-      ['経験', `${TBC}`],
+      ['応募資格', '不問'],
+      ['経験', '不問'],
       ['加入保険等', '労災保険・雇用保険・厚生年金・健康保険'],
       ['その他福利厚生', '退職金制度・各種研修・資格取得補助・週休3日制・5連休制度・バースデー休暇・Family制度'],
     ],
   },
   {
-    slug: 'ai', file: 'job-ai.html', name: 'AI開発', short: 'AI開発', sub: '',
-    img: 'img--it_member-01-2.webp', chips: ['募集中'],
-    card: `${TBC}仕事内容の紹介文（確認後に掲載します）`,
-    lead: `${TBC}職種の紹介文は、内容を確認してから掲載します。`,
-    desc: '株式会社メディアブレイン（山梨県甲府市）のAI開発職の募集です。仕事内容・給与などの詳細は、採用サイトの募集要項をご覧ください。',
+    slug: 'ai', file: 'job-ai.html', name: 'AI開発エンジニア', short: 'AI開発エンジニア', sub: '',
+    img: 'img--it_member-01-2.webp', chips: ['正社員', '未経験者大歓迎'],
+    card: '企業向けに、AI・生成AIを活用した業務システムやツールの設計・開発を担当します。既存サービスへのAI機能の組み込みも行います。',
+    lead: '企業向けのAIを活用したシステム・サービスの開発をお任せします。AI・生成AIを活用した業務システム・ツールの設計と開発、社内外の課題のヒアリングとAI活用の提案、既存サービスへのAI機能の組み込みを担当します。',
+    employmentType: 'FULL_TIME',
+    salary: { min: 235000, max: 250000 },
     rows: [
-      ['募集職種', 'AI開発'],
-      ['採用区分', `${TBC}新卒／中途`],
-      ['雇用形態', `${TBC}`],
-      ['募集人数', `${TBC}`],
-      ['仕事内容', `${TBC}開発の対象（社内向け・お客様向けのサービスなど）、使用する技術、チーム体制`],
-      ['就業場所', `山梨県甲府市下石田2-14-8（本社）<br>${TBC}テレワークの有無`],
-      ['応募資格', '65歳未満（定年が65歳のため）'],
+      ['募集職種', 'AI開発エンジニア'],
+      ['雇用形態', '正社員（フルタイム）'],
+      ['募集人数', '若干名'],
+      ['仕事内容', `＜＜未経験者大歓迎！＞＞<br>
+企業向けのAIを活用したシステム・サービスの開発をお任せします。<br><br>
+・AI／生成AIを活用した業務システム・ツールの設計、開発<br>
+・社内外の課題ヒアリングと、AI活用の提案<br>
+・既存サービス（Web制作・OA／IT商材等）へのAI機能の組み込み`],
+      ['就業場所', '山梨県甲府市下石田2-14-8'],
       ['就業時間', '9時〜18時'],
-      ['給与', `${TBC}`],
-      ['賞与', '年2回（7月・12月）※業績連動'],
+      ['給与', '年俸制（月額 235,000〜250,000円）<br>※能力に応じて決定'],
+      ['賞与', '年2回（7月・12月）※業績連動、または年俸制'],
       ['諸手当', '通勤手当・役職手当・業務手当・家族手当・報奨手当・資格手当'],
       ['休日・休暇', '完全週休2日制（土・日）、祝日、夏季休暇、年末年始休暇、<br>年次有給休暇（時間有給制度あり）、バースデー休暇、5連休制度、週休3日制（試験導入）'],
-      ['資格', `${TBC}`],
-      ['経験', `${TBC}必要な経験・歓迎するスキル`],
+      ['応募資格', '不問（未経験者大歓迎）<br><a href="../../recruit-ai-story.html" target="_blank" rel="noopener">なぜ未経験者大歓迎なのか（ストーリーを読む）↗</a>'],
+      ['経験', '不問<br>あれば歓迎：Web系の開発経験（Python、JavaScript／TypeScriptなど）、API連携の経験'],
       ['加入保険等', '労災保険・雇用保険・厚生年金・健康保険'],
       ['その他福利厚生', '退職金制度・各種研修・資格取得補助・週休3日制・5連休制度・バースデー休暇・Family制度'],
     ],
@@ -128,8 +137,7 @@ const notes = `試用期間：6ヶ月<br>
 転勤・出向はありません<br>
 ＜休日制度について＞<br>
 週休3日制および5連休制度は、入社から1年経過後に使えます。<br>
-週休3日制…試験導入の段階のため、月2〜4回、公休が取得できる制度です。<br>
-週休3日制の場合、年間休日は「152日」となります。賃金は変わりません。<br>
+週休3日制…試験導入段階のため、月2〜4回、公休が取得できる制度です。週休3日制の場合、年間休日は「152日」となります。賃金は変更ありません。<br>
 ＜その他福利厚生＞<br>
 ファミリー制度…社員本人、ご家族、ご友人等のお祝い金を年1万円まで支給<br>
 資格取得手当…資格取得にかかる費用と、合格時のお祝い金を支給（対象の資格は社内で定めたものです）<br>
@@ -141,7 +149,10 @@ const jobOptions = [...JOBS.map((j) => j.sub ? `${j.short}（${j.sub}）` : j.sh
 formPart = formPart.replace(/<select([^>]*)name="menu-566">[\s\S]*?<\/select>/, (m, attrs) =>
   `<select${attrs}name="menu-566" id="apply-job">${jobOptions.map((o) => `<option value="${o}">${o}</option>`).join('')}</select>`);
 if (!formPart.includes('id="apply-job"')) throw new Error('form select not replaced');
-if (!formPart.includes('確認用コピーのため送信できません')) throw new Error('form disable lost');
+// 2026-11-05 黒田さん指示: エントリーを送れるようにする（form.php。送信後は thanks.html）
+formPart = formPart.replace(/<form class="wpcf7-form init"[^>]*>/, '<form class="wpcf7-form init" aria-label="エントリーフォーム" novalidate="novalidate" action="form.php" method="post" data-site-form="recruit" data-thanks="thanks.html">') + '<script src="../../assets/site-form.js" defer></script>';
+formPart = formPart.replace(/<p class="copy-notice"[^>]*>確認用コピーのため送信できません<\/p>\s*/, '');
+if (!formPart.includes('data-site-form="recruit"') || formPart.includes('確認用コピーのため送信できません')) throw new Error('form not wired');
 formPart = formPart.replace('<h2>エントリーフォーム</h2>', '<h2>エントリーフォーム</h2>\n<p class="rb-lead" style="margin-bottom:10px">応募はこのフォームで受け付けています。職種が決まっていない方は「まずは話を聞いてみたい」を選んでください。</p>');
 
 const preselect = `<script>
@@ -170,9 +181,9 @@ ${withLink ? `<p class="rb-apply"><a class="rb-btn line" href="job_offer.html#fa
 const faq = `<section class="rb-sec" id="faq">
 <h2 class="rb-title"><span class="jp">よくある質問</span><span class="en">FAQ</span></h2>
 <div class="rb-faq">
-<details><summary>営業の経験がなくても応募できますか？</summary><div class="a">内勤営業（ディーラー営業）は経験不問です。既存のお客様へのご提案が中心で、教育体制も整っています。<br>ほかの職種で必要な経験は、各職種の募集要項をご覧ください。${TBC}オフィスコンサルティング・AI開発・セールスサポートの経験の条件</div></details>
+<details><summary>営業の経験がなくても応募できますか？</summary><div class="a">内勤営業（ディーラー営業）とオフィスコンサルティング（外勤営業）は経験不問です。教育体制も整っています。<br>AI開発エンジニア・セールスサポートで必要な経験は、各職種の募集要項をご覧ください。</div></details>
 <details><summary>年齢の条件はありますか？</summary><div class="a">65歳未満の方を募集しています（定年が65歳のため）。</div></details>
-<details><summary>休日はどのくらいありますか？</summary><div class="a">完全週休2日制（土・日）と祝日のほか、夏季休暇、年末年始休暇、年次有給休暇（時間単位で取れます）、バースデー休暇、5連休制度があります。週休3日制も試験導入しており、使う場合の年間休日は152日です（週休3日制と5連休制度は、入社から1年経過後に使えます）。</div></details>
+<details><summary>休日はどのくらいありますか？</summary><div class="a">完全週休2日制（土・日）と祝日のほか、夏季休暇、年末年始休暇、年次有給休暇（時間単位で取れます）、バースデー休暇、5連休制度があります。週休3日制（試験導入。月2〜4回の公休）もあり、5連休制度とあわせて入社から1年経過後に使えます。</div></details>
 <details><summary>転勤はありますか？</summary><div class="a">転勤・出向はありません。</div></details>
 <details><summary>応募の前に、話を聞いたり会社を見学したりできますか？</summary><div class="a">できます。応募フォームの「応募職種」で「${TALK}」を、「種別」で「会社見学」を選んで送信してください。お電話（055-268-2960）でもご相談いただけます。${TBC}電話の受付時間・採用担当の窓口名</div></details>
 <details><summary>応募してから、どのくらいで連絡がありますか？</summary><div class="a">${TBC}連絡までの日数の目安と、連絡の方法（メール／電話）</div></details>
@@ -214,7 +225,7 @@ const tail = (barHtml) => `${barHtml}\n${preselect}\n${footerPart}`;
 
 // --- 職種一覧（job_offer.html） ---
 const listBody = `<div class="job_recruit" id="job_offer">
-<div class="mv_box rb-mv-short" style="background-image:url(${IMG('opt/mv_job-offer.jpg')})"><h1><small>RECRUITMENT</small>採用情報</h1></div>
+<div class="mv_box rb-mv-short" style="background-image:url(${OFC('offer')})"><h1><small>RECRUITMENT</small>採用情報</h1></div>
 
 <section class="rb-sec" id="jobs">
 <h2 class="rb-title"><span class="jp">募集中の職種</span><span class="en">OPEN POSITIONS</span></h2>
@@ -227,7 +238,7 @@ ${JOBS.map((j, i) => `<a class="rb-job" href="${j.file}"><div class="im"><img sr
 <section class="rb-sec soft"><div class="rb-in">
 <h2 class="rb-title"><span class="jp">全職種に共通の制度</span><span class="en">BENEFITS</span></h2>
 <div class="rb-split">
-<div class="rb-card"><h3>休日・休暇</h3><p>完全週休2日制（土・日）、祝日、夏季休暇、年末年始休暇、年次有給休暇（時間有給制度あり）、バースデー休暇、5連休制度。週休3日制も試験導入しています（使う場合の年間休日は152日）。</p></div>
+<div class="rb-card"><h3>休日・休暇</h3><p>完全週休2日制（土・日）、祝日、夏季休暇、年末年始休暇、年次有給休暇（時間有給制度あり）、バースデー休暇、5連休制度。週休3日制（試験導入）もあります。</p></div>
 <div class="rb-card"><h3>福利厚生</h3><p>退職金制度、各種研修、資格取得補助、ファミリー制度（お祝い金を年1万円まで支給）、インフルエンザワクチン接種補助。転勤・出向はありません。</p></div>
 </div>
 <p class="rb-note">※既存の求人票（全職種共通）の内容です。職種ごとの条件は、各職種の募集要項をご覧ください。</p>
@@ -249,7 +260,7 @@ ${formPart}
 </div>`;
 
 writeFileSync(join(DIR, 'job_offer.html'),
-  head('採用情報（募集中の職種）', 'メディアブレイン（山梨県甲府市）の採用情報。内勤営業（ディーラー営業）、オフィスコンサルティング、AI開発、セールスサポートの4職種を募集しています。')
+  head('採用情報（募集中の職種）', 'メディアブレイン（山梨県甲府市）の採用情報。内勤営業（ディーラー営業）、オフィスコンサルティング（外勤営業）、AI開発エンジニア、セールスサポートの4職種を募集しています。')
   + headerPart + listBody + tail(bar('#entry', 'エントリーする')));
 
 // --- 職種ページ ---
@@ -257,7 +268,7 @@ for (const j of JOBS) {
   const others = JOBS.filter((o) => o !== j);
   const applyHref = `job_offer.html?job=${j.slug}#entry`;
   const body = `<div class="job_recruit" id="job_offer">
-<div class="mv_box rb-mv-short" style="background-image:url(${IMG(`opt/mv_job-${j.slug}.jpg`)})"><h1><small>JOB DESCRIPTION</small>${j.short}${j.sub ? `<br><small style="letter-spacing:.05em;margin:.6em 0 0">${j.sub}</small>` : ''}</h1></div>
+<div class="mv_box rb-mv-short" style="background-image:url(${OFC(j.slug)})"><h1><small>JOB DESCRIPTION</small>${j.short}${j.sub ? `<br><small style="letter-spacing:.05em;margin:.6em 0 0">${j.sub}</small>` : ''}</h1></div>
 <div class="rb-joblead"><p>${j.lead}</p></div>
 <section><div class="content_width">
 <h2 class="rb-h2">募集要項</h2>

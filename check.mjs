@@ -10,6 +10,18 @@ const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (SKIP
 const BANNED = ['大賞受賞', '月20万本', '候ふ', 'なりけり', '汝', '其の', '然らば', '誠に', '至高', '究極の', '圧倒的'];
 const COLORS = new Set(['#db1d16', '#ce3c2c', '#fff', '#ffffff', '#000', '#000000']);
 const out = { missing: [], hash: [], banned: [], big: [] };
+const SITES = { missing: [], big: [] };
+const walkAll = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.name === 'node_modules' || e.name === '.git' || e.name.startsWith('_') ? [] : e.isDirectory() ? walkAll(join(d, e.name)) : e.name.endsWith('.html') ? [join(d, e.name)] : []));
+for (const f of walkAll(join(ROOT, 'sites'))) {
+  const rel = relative(ROOT, f).replace(/\\/g, '/'); const html = readFileSync(f, 'utf8');
+  for (const [, u] of html.matchAll(/(?:href|src)="([^"]*)"/g)) {
+    // 「/」始まりは本番ドメイン直下を指す移行元のリンク（公開時のリダイレクト表で扱う）なので数えない
+    if (!u || /^(https?:|mailto:|tel:|#|data:|javascript:|\/)/.test(u) || u.includes('${')) continue;
+    let p; try { p = join(dirname(f), decodeURI(u.split(/[?#]/)[0])); } catch { continue; }
+    if (!existsSync(p)) SITES.missing.push(`${rel} -> ${u}`);
+    else if (/\.(jpe?g|png|webp|gif)$/i.test(p) && statSync(p).size > 512000) SITES.big.push(`${rel} -> ${u}`);
+  }
+}
 for (const f of walk(ROOT)) {
   const rel = relative(ROOT, f).replace(/\\/g, '/');
   const html = readFileSync(f, 'utf8');
@@ -28,4 +40,5 @@ const colors = [...new Set([...css.matchAll(/#[0-9a-f]{3,8}\b/gi)].map((m) => m[
 const uniq = (a) => [...new Set(a)];
 const show = (name, a, n = 10) => { a = uniq(a); console.log(`${name}: ${a.length}`); a.slice(0, n).forEach((x) => console.log('  ' + x)); };
 show('参照切れ', out.missing); show('href="#"', out.hash); show('禁止表現', out.banned); show('500KB超の画像', out.big);
+show('専門サイト(sites/) 参照切れ', SITES.missing, 5); show('専門サイト(sites/) 500KB超の画像', SITES.big, 5);
 console.log(`style.css の色（許可リスト外・参考）: ${colors.length} 種 ${colors.slice(0, 12).join(' ')}`);

@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<!-- GROWTH PLUS+ 専用サイト 別案（黒基調・読む構成）。前の案は仮名称「ide」= sites/growth/index.html -->
+<title>GROWTH PLUS+｜小さな一日を、積み重ねる。｜メディアブレイン</title>
+<meta name="description" content="朝、今日やることを決める。昼、少しだけ振り返る。夜、できたことを数える。GROWTH PLUS+ は、毎日の小さな行動を習慣に変え、一人ひとりの成長を支える営業の成長支援アプリケーションです。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="メディアブレイン">
+<meta property="og:title" content="GROWTH PLUS+｜小さな一日を、積み重ねる。">
+<meta property="og:description" content="毎日の小さな行動を習慣に変え、一人ひとりの成長を支える営業の成長支援アプリケーション。">
+<meta property="og:image" content="../../assets/stock/team-docs.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icon-mb.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bk:#0b0b0b;--bk2:#141414;--wh:#f2efe9;--mute:rgba(242,239,233,.55);--line:rgba(242,239,233,.16);--red:#CE3C2C;
+  --serif:'Noto Serif JP',serif;--en:'EB Garamond',Georgia,serif;--sans:'Noto Sans JP',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bk);color:var(--wh);font-family:var(--serif);font-weight:300;line-height:2.2;letter-spacing:.06em;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.in{width:min(1080px,100% - 40px);margin-inline:auto}
+.en{font-family:var(--en);font-style:italic;letter-spacing:.04em}
+.fade{opacity:0;transform:translateY(14px);transition:opacity 1.6s ease,transform 1.6s ease}
+.fade.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 24px;mix-blend-mode:difference}
+.hd .lg{font-family:var(--en);font-size:18px;letter-spacing:.12em;text-decoration:none}
+.hd .lg b{font-weight:500}
+.hd nav{display:flex;gap:22px;font-family:var(--en);font-size:15px}
+.hd nav a{text-decoration:none;opacity:.85}.hd nav a:hover{opacity:1}
+@media (max-width:760px){.hd nav a:not(.dl){display:none}}
+
+/* day counter */
+.day{position:fixed;right:24px;bottom:20px;z-index:40;font-family:var(--en);text-align:right;line-height:1.2;pointer-events:none;opacity:0;transition:opacity .8s}
+.day.on{opacity:1}
+.day b{display:block;font-size:44px;font-weight:400;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.day small{font-size:12px;letter-spacing:.2em;color:var(--mute)}
+@media (max-width:760px){.day b{font-size:30px}.day{right:16px;bottom:14px}}
+
+/* opening */
+.op{min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px 20px}
+.op p{font-size:clamp(16px,2vw,20px);line-height:2.6}
+.op p+p{margin-top:2.4em}
+.op .sub{margin-top:4em;font-size:12px;color:var(--mute);letter-spacing:.24em;font-family:var(--sans)}
+.op .scroll{display:block;margin:28px auto 0;width:1px;height:64px;background:linear-gradient(var(--wh),transparent);animation:sc 2.4s infinite}
+@keyframes sc{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* title */
+.tt{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden}
+.tt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.35) brightness(.55)}
+.tt .c{position:relative;padding:0 20px}
+.tt .awd{font-family:var(--sans);font-size:12px;letter-spacing:.18em;color:var(--mute);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0;display:inline-block}
+.tt h1{font-family:var(--en);font-weight:400;font-size:clamp(46px,9vw,120px);line-height:1.05;letter-spacing:.06em;margin:36px 0 20px}
+.tt h1 i{color:var(--red);font-style:normal}
+.tt .cp{font-size:clamp(17px,2.2vw,24px);letter-spacing:.2em}
+.tt .by{margin-top:18px;font-family:var(--en);font-style:italic;color:var(--mute);font-size:16px}
+
+/* book */
+.book{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;z-index:0}
+.chs{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh}
+.ch{min-height:100vh;padding:28vh 20px 20vh;display:flex;flex-direction:column;align-items:flex-start}
+.ch .box{width:min(560px,100%);margin-left:max(6vw,0px)}
+.ch:nth-child(even) .box{margin-left:auto;margin-right:max(6vw,0px)}
+.ch .lb{font-family:var(--en);font-style:italic;font-size:15px;color:var(--mute);letter-spacing:.1em}
+.ch .lb b{font-style:normal;font-weight:400;color:var(--wh);font-size:13px;letter-spacing:.3em;margin-left:12px}
+.ch h2{font-weight:400;font-size:clamp(22px,3vw,32px);line-height:1.8;margin:18px 0 28px;letter-spacing:.1em}
+.ch p{font-size:clamp(15px,1.6vw,17px);line-height:2.5}
+.ch p+p{margin-top:1.8em}
+.ch .ai{margin-top:2em;border-left:1px solid var(--red);padding:4px 0 4px 18px;font-family:var(--sans);font-size:14px;line-height:2;color:var(--wh)}
+.ch .ai small{display:block;font-family:var(--en);font-style:italic;color:var(--red);font-size:13px;letter-spacing:.08em}
+
+/* statement */
+.st{min-height:90vh;display:grid;place-items:center;text-align:center;padding:120px 20px;background:var(--bk)}
+.st h2{font-weight:400;font-size:clamp(24px,3.6vw,40px);line-height:2;letter-spacing:.14em}
+.st h2 em{font-style:normal;color:var(--red)}
+.st p{margin-top:2.4em;color:var(--mute);font-size:15px}
+.st .en{display:block;margin-top:2.4em;font-size:20px;color:var(--wh)}
+
+/* section common */
+.sec{padding:140px 0;border-top:1px solid var(--line)}
+.hd2{display:flex;align-items:baseline;gap:24px;margin-bottom:64px}
+.hd2 .en{font-size:clamp(28px,4vw,44px);font-weight:400}
+.hd2 span{font-family:var(--sans);font-size:12px;letter-spacing:.24em;color:var(--mute)}
+
+/* people */
+.pp{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.pp figure{overflow:hidden}
+.pp img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(1) brightness(.8);transition:filter 1.2s,transform 1.6s}
+.pp article:hover img{filter:grayscale(0) brightness(.9);transform:scale(1.03)}
+.pp .rl{margin-top:22px;font-family:var(--en);font-style:italic;color:var(--mute);font-size:15px}
+.pp h3{font-weight:400;font-size:19px;line-height:1.9;margin:8px 0 14px}
+.pp p{font-size:14px;line-height:2.2;color:var(--mute)}
+.pp p b{color:var(--wh);font-weight:400}
+@media (max-width:860px){.pp{grid-template-columns:1fr;gap:64px}}
+
+/* about */
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.ab .lead{font-size:clamp(18px,2.2vw,22px);line-height:2.3}
+.ab .lead b{font-weight:600}
+.ab ol{list-style:none;border-top:1px solid var(--line)}
+.ab li{border-bottom:1px solid var(--line);padding:26px 0;display:grid;grid-template-columns:56px 1fr;gap:4px 10px}
+.ab li .en{font-size:26px;color:var(--red);grid-row:span 2;line-height:1.4}
+.ab li h3{font-weight:400;font-size:18px}
+.ab li p{font-size:14px;color:var(--mute);line-height:2.1}
+.fml{margin-top:48px;font-family:var(--sans);font-size:14px;color:var(--mute);line-height:2}
+.fml b{display:block;font-family:var(--serif);font-weight:400;color:var(--wh);font-size:clamp(17px,2vw,21px);letter-spacing:.12em;margin-bottom:8px}
+.fml b i{font-style:normal;color:var(--red)}
+.scr{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:96px}
+.scr figure{background:var(--bk2);padding:10px}
+.scr figcaption{font-family:var(--sans);font-size:13px;color:var(--mute);margin-top:14px;letter-spacing:.06em}
+.scr figcaption i{font-family:var(--en);font-style:italic;color:var(--wh);margin-right:12px;font-size:15px}
+@media (max-width:860px){.ab,.scr{grid-template-columns:1fr;gap:48px}}
+
+/* voice */
+.vo{display:grid;gap:110px}
+.vq{display:grid;grid-template-columns:200px 1fr;gap:48px}
+.vq .who{font-family:var(--sans);font-size:13px;color:var(--mute);line-height:1.9;border-top:1px solid var(--red);padding-top:14px}
+.vq .who b{display:block;font-family:var(--en);font-weight:400;font-style:italic;color:var(--wh);font-size:22px;letter-spacing:.06em}
+.vq blockquote{font-size:clamp(17px,2.1vw,22px);line-height:2.4}
+.vq .ba{margin-top:28px;font-family:var(--sans);font-size:13px;line-height:2;color:var(--mute);display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.vq .ba i{display:block;font-family:var(--en);font-style:italic;font-size:14px;color:var(--wh);margin-bottom:2px}
+.nums{display:flex;gap:64px;margin-bottom:28px;flex-wrap:wrap}
+.nums div{font-family:var(--en);font-size:clamp(48px,7vw,84px);line-height:1;color:var(--wh)}
+.nums small{display:block;font-family:var(--sans);font-size:12px;color:var(--mute);margin-top:12px;letter-spacing:.1em}
+.vnote{margin-top:72px;font-family:var(--sans);font-size:12px;color:var(--mute)}
+@media (max-width:760px){.vq{grid-template-columns:1fr;gap:20px}.vq .ba{grid-template-columns:1fr}}
+
+/* roots */
+.rt{position:relative;min-height:80vh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:120px 20px}
+.rt img{position:absolute;left:0;width:100%;object-fit:cover;filter:brightness(.35) grayscale(.3)}
+.rt .c{position:relative;max-width:680px}
+.rt small{font-family:var(--sans);font-size:12px;letter-spacing:.2em;color:var(--mute)}
+.rt h2{font-weight:400;font-size:clamp(22px,3vw,32px);line-height:2;margin:24px 0}
+.rt p{font-size:15px;line-height:2.4;color:rgba(242,239,233,.8)}
+
+/* faq */
+.fq{max-width:820px}
+.fq details{border-bottom:1px solid var(--line)}
+.fq details:first-child{border-top:1px solid var(--line)}
+.fq summary{list-style:none;cursor:pointer;padding:24px 40px 24px 0;position:relative;font-size:16px}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary::after{content:"+";position:absolute;right:4px;top:18px;font-family:var(--en);font-size:24px;color:var(--mute)}
+.fq details[open] summary::after{content:"−"}
+.fq details p{padding:0 0 26px;font-family:var(--sans);font-size:14px;line-height:2.1;color:var(--mute)}
+
+/* end */
+.end{min-height:100vh;display:grid;place-items:center;text-align:center;padding:140px 20px;border-top:1px solid var(--line)}
+.end .en{font-size:clamp(20px,2.6vw,28px);color:var(--mute)}
+.end h2{font-weight:400;font-size:clamp(26px,4vw,44px);line-height:1.9;letter-spacing:.14em;margin:28px 0}
+.end p{font-size:15px;color:var(--mute);line-height:2.3}
+.cta{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:48px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 36px;font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:.12em;text-decoration:none;border:1px solid var(--wh);transition:background .4s,color .4s}
+.btn:hover{background:var(--wh);color:var(--bk)}
+.btn.r{background:var(--red);border-color:var(--red);color:#fff}.btn.r:hover{background:#fff;border-color:#fff;color:var(--red)}
+.end .alt{display:block;margin-top:40px;font-family:var(--sans);font-size:13px;color:var(--mute)}
+
+.ft{border-top:1px solid var(--line);padding:32px 24px;font-family:var(--sans);font-size:12px;color:var(--mute);display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+.ft a{text-decoration:none}.ft a:hover{color:var(--wh)}
+
+/* ===== motion (v2) ===== */
+.grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
+.bar{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:left;transform:scaleX(0);background:var(--red);z-index:70}
+.chars .c{display:inline-block;opacity:0;transform:translateY(.6em);filter:blur(6px);transition:opacity 1s ease,transform 1s ease,filter 1s ease;transition-delay:calc(var(--i) * 45ms)}
+.chars.on .c{opacity:1;transform:none;filter:none}
+.fade{filter:blur(4px)}.fade.on{filter:none}
+.tt .media,.rt .media{position:absolute;inset:0;overflow:hidden}
+.tt .media>*{animation:kb 24s ease-in-out infinite alternate}
+.tt .media>img,.tt .media>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.35) brightness(.55)}
+@keyframes kb{0%{transform:scale(1.02) translate(0,0)}100%{transform:scale(1.16) translate(-2%,-3%)}}
+.tt h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom}
+.tt h1 .w>span{display:inline-block;transform:translateY(105%);transition:transform 1.4s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i) * 90ms)}
+.tt h1.on .w>span{transform:none}
+.tt .line{display:block;width:0;height:1px;background:var(--red);margin:28px auto 0;transition:width 2s ease .6s}
+.tt .line.on{width:120px}
+.stage .m{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease}
+.stage .m.on{opacity:1}
+.stage .m>img,.stage .m>video{width:100%;height:100%;object-fit:cover;filter:brightness(.4) saturate(.8);animation:kb2 18s ease-in-out infinite alternate}
+.stage .m:nth-child(even)>*{animation-name:kb3}
+@keyframes kb2{0%{transform:scale(1.05) translate(1%,0)}100%{transform:scale(1.18) translate(-2%,-2%)}}
+@keyframes kb3{0%{transform:scale(1.18) translate(-2%,1%)}100%{transform:scale(1.05) translate(1%,-1%)}}
+.stage::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.6) 100%)}
+.clock{position:absolute;left:max(6vw,20px);bottom:9vh;z-index:2;font-family:var(--en);line-height:1;color:rgba(242,239,233,.9)}
+.clock b{display:block;font-weight:400;font-size:clamp(56px,10vw,140px);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.clock small{display:block;font-style:italic;font-size:16px;color:var(--mute);margin-top:10px;letter-spacing:.1em}
+.prog{position:absolute;right:max(3vw,14px);top:50%;transform:translateY(-50%);z-index:2;display:grid;gap:14px}
+.prog i{display:block;width:6px;height:6px;border-radius:50%;background:rgba(242,239,233,.3);transition:background .6s,transform .6s}
+.prog i.on{background:var(--red);transform:scale(1.6)}
+@media (max-width:760px){.clock{bottom:auto;top:140px}.clock b{font-size:56px}.ch{padding-top:40vh}}
+.mq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;white-space:nowrap}
+.mq div{display:inline-block;animation:mq 40s linear infinite;font-family:var(--en);font-style:italic;font-size:clamp(28px,4vw,56px);color:rgba(242,239,233,.22)}
+.mq div span{margin:0 .6em}.mq div em{color:var(--red);font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+.lit .w2{color:rgba(242,239,233,.16);transition:color .5s}
+.lit .w2.on{color:var(--wh)}
+.lit em .w2.on{color:var(--red)}
+.reveal{clip-path:inset(100% 0 0 0);transition:clip-path 1.6s cubic-bezier(.7,0,.2,1)}
+.reveal.on{clip-path:inset(0 0 0 0)}
+.pp article:nth-child(2) .reveal{transition-delay:.2s}.pp article:nth-child(3) .reveal{transition-delay:.4s}
+.par{will-change:transform}
+.hd2 .en{position:relative}
+.hd2 .en::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:0;background:var(--red);transition:width 1.4s ease .3s}
+.hd2.on .en::after{width:100%}
+.count{font-variant-numeric:tabular-nums}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::before{content:"";position:absolute;inset:0;background:var(--wh);transform:scaleX(0);transform-origin:right;transition:transform .6s cubic-bezier(.7,0,.2,1);z-index:-1}
+.btn:hover{background:transparent}.btn:hover::before{transform:scaleX(1);transform-origin:left}
+.btn.r:hover{background:var(--red)}
+.cur{position:fixed;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;border:1px solid rgba(242,239,233,.6);border-radius:50%;pointer-events:none;z-index:80;transition:width .3s,height .3s,margin .3s,background .3s;mix-blend-mode:difference}
+.cur.big{width:80px;height:80px;margin:-40px 0 0 -40px;background:rgba(255,255,255,.9)}
+@media (hover:none){.cur{display:none}}
+@media (prefers-reduced-motion:reduce){.grain,.mq div,.tt .media>*,.stage .m>*{animation:none}.chars .c,.tt h1 .w>span{opacity:1;transform:none;filter:none;transition:none}.reveal{clip-path:none}.lit .w2{color:var(--wh)}}
+.rt .media>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.35) grayscale(.3)}
+.stage .m>video{display:block}
+
+/* ===== v3: 文字の動き・主人公切替・モード切替 ===== */
+.lines .ln{display:block;overflow:hidden}
+.lines .ln>span{display:block;transform:translateY(110%);opacity:0;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity 1.2s;transition-delay:calc(var(--i) * 160ms + .2s)}
+.lines.on .ln>span{transform:none;opacity:1}
+.chars .c{transform:translateY(.6em) rotate(4deg)}
+.ch h2.chars .c{transition-duration:1.1s;transition-delay:calc(var(--i) * 55ms)}
+.type .tx::after{content:"";display:inline-block;width:1px;height:1em;background:var(--red);margin-left:3px;vertical-align:-2px;animation:blink .9s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.clock b{display:block;overflow:hidden}
+.clock b span{display:inline-block}
+.clock.tick b span{animation:roll .7s cubic-bezier(.2,.8,.2,1)}
+.clock.tick small{animation:fin .9s ease}
+@keyframes roll{0%{transform:translateY(100%);opacity:0;filter:blur(6px)}100%{transform:none;opacity:1;filter:none}}
+@keyframes fin{0%{opacity:0;letter-spacing:.5em}100%{opacity:1}}
+.tt h1{animation:breathe 9s ease-in-out 3s infinite alternate}
+@keyframes breathe{0%{letter-spacing:.06em}100%{letter-spacing:.12em}}
+.mq div{transition:transform .2s}
+.mq.sk{transform:skewX(var(--sk,0deg));contain:paint}
+html{overflow-x:hidden}
+@supports (overflow-x:clip){html{overflow-x:clip}}
+html{overflow-anchor:none}
+[data-side].chs{display:none}
+body[data-side=player] .chs[data-side=player],body[data-side=manager] .chs[data-side=manager],body[data-side=executive] .chs[data-side=executive]{display:block}
+.pick{min-height:80vh;display:grid;place-content:center;text-align:center;padding:120px 20px;gap:10px}
+.pick .en{font-size:22px;color:var(--mute)}
+.pick h2{font-weight:400;font-size:clamp(24px,3.4vw,38px);letter-spacing:.14em;margin:10px 0 40px}
+.pk{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+.pk button,.who2 button{font:inherit;cursor:pointer;color:var(--wh);background:transparent;border:1px solid var(--line)}
+.pk button{min-width:240px;padding:26px 28px;font-size:18px;letter-spacing:.14em;text-align:left;transition:border-color .4s,background .4s}
+.pk button small{display:block;font-family:var(--en);font-style:italic;font-size:15px;color:var(--mute);letter-spacing:.06em}
+.pk button:hover{border-color:var(--wh)}
+.pk button[aria-pressed=true]{border-color:var(--red);background:rgba(206,60,44,.12)}
+.pk button[aria-pressed=true] small{color:var(--red)}
+.who2{position:absolute;right:max(6vw,20px);bottom:9vh;z-index:3;display:flex;border:1px solid var(--line);font-family:var(--en)}
+.who2 button{border:0;padding:8px 16px;font-family:var(--en);font-size:15px;color:var(--mute)}
+.who2 button[aria-pressed=true]{background:var(--wh);color:var(--bk)}
+@media (max-width:760px){.who2{bottom:auto;top:84px;right:auto;left:50%;transform:translateX(-50%);white-space:nowrap}.who2 button{padding:8px 10px;font-size:13px}.pk button{min-width:0;width:100%}}
+.stage .m{pointer-events:none}
+.chs.swap{animation:swapin 1s ease}
+@keyframes swapin{0%{opacity:0}100%{opacity:1}}
+.modesw{position:fixed;left:20px;bottom:20px;z-index:65;display:flex;align-items:center;gap:12px;padding:10px 18px 10px 14px;background:rgba(242,239,233,.94);color:#0b0b0b;text-decoration:none;font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.06em;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .3s}
+.modesw:hover{transform:translateY(-2px)}
+.modesw small{display:block;font-family:var(--en);font-style:italic;font-size:11px;letter-spacing:.1em;color:#CE3C2C;line-height:1.2}
+.modesw .dot{width:26px;height:26px;border-radius:50%;background:conic-gradient(#0b0b0b 0 50%,#CE3C2C 50% 100%);animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:760px){.modesw{left:12px;bottom:12px;padding:8px 14px 8px 10px;font-size:12px}}
+.wipe{position:fixed;inset:0;z-index:90;background:#f7f2ec;transform:scaleY(0);transform-origin:bottom;transition:transform .7s cubic-bezier(.7,0,.2,1);pointer-events:none}
+.wipe.on{transform:scaleY(1)}
+.wipe.out{transform:scaleY(0);transform-origin:top}
+@media (prefers-reduced-motion:reduce){.lines .ln>span{transform:none;opacity:1;transition:none}.tt h1,.modesw .dot{animation:none}.clock.tick b span,.clock.tick small{animation:none}}
+@media (max-width:760px){.grain{display:none}}
+.stage .m>img:not([src]){visibility:hidden}
+
+/* ===== 没入 v5: 章の幕・セルフチェック ===== */
+.card{position:fixed;inset:0;z-index:85;background:#0b0b0b;display:grid;place-content:center;text-align:center;gap:14px;opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 1.2s}
+.card.on{opacity:1;visibility:visible;transition:none}
+.card small{font-family:var(--en);letter-spacing:.34em;color:var(--red);font-size:14px}
+.card b{font-weight:400;font-size:clamp(26px,4.4vw,52px);letter-spacing:.18em}
+.card i{font-family:var(--en);color:var(--mute);font-size:17px}
+.card.on b{animation:cardin 1.6s cubic-bezier(.2,.8,.2,1)}
+@keyframes cardin{0%{letter-spacing:.6em;opacity:0;filter:blur(8px)}100%{letter-spacing:.18em;opacity:1;filter:none}}
+.chk{padding:140px 20px;border-top:1px solid var(--line)}
+.ck{display:none;max-width:760px;margin:0 auto}
+body[data-side=player] .ck[data-side=player],body[data-side=manager] .ck[data-side=manager],body[data-side=executive] .ck[data-side=executive]{display:block}
+.ck .en{font-size:18px;color:var(--mute)}
+.ck h2{font-weight:400;font-size:clamp(22px,3vw,34px);line-height:1.9;letter-spacing:.12em;margin:14px 0 40px}
+.ck ul{list-style:none;display:grid;gap:12px}
+.ck li button{width:100%;text-align:left;font:inherit;font-size:16px;color:var(--wh);background:transparent;border:1px solid var(--line);padding:20px 22px 20px 60px;cursor:pointer;position:relative;line-height:1.8;transition:border-color .4s,background .4s}
+.ck li button i{position:absolute;left:22px;top:20px;font-family:var(--en);color:var(--mute)}
+.ck li button::after{content:"";position:absolute;right:22px;top:50%;width:18px;height:18px;margin-top:-9px;border:1px solid var(--mute);border-radius:50%;transition:background .3s,border-color .3s}
+.ck li button:hover{border-color:var(--wh)}
+.ck li button[aria-pressed=true]{border-color:var(--red);background:rgba(206,60,44,.12)}
+.ck li button[aria-pressed=true]::after{background:var(--red);border-color:var(--red);box-shadow:0 0 0 4px rgba(206,60,44,.25)}
+.ck .res{margin-top:32px;font-size:clamp(17px,2vw,20px);line-height:2.1;min-height:4.2em;transition:opacity .4s}
+.ck .res b{color:var(--red);font-weight:400}
+.ckc{max-width:760px;margin:24px auto 0;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.ckc small{font-family:var(--sans);font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.card{display:none}}
+
+/* ===== v6: 物語の深掘り ===== */
+.mono{margin-top:2.2em;font-size:clamp(16px,1.9vw,19px);line-height:2.2;color:var(--wh);padding-left:18px;border-left:1px solid rgba(242,239,233,.4);font-style:normal}
+.cast{position:relative;z-index:1;padding:22vh 20px 0;margin-left:max(6vw,0px);font-size:15px;color:var(--mute)}
+.cast small{display:block;font-family:var(--en);font-style:italic;font-size:14px;color:var(--red);letter-spacing:.1em}
+.fic{position:relative;z-index:1;padding:0 20px 12vh;margin-left:max(6vw,0px);font-family:var(--sans);font-size:12px;color:var(--mute)}
+.clock b{white-space:nowrap}
+
+/* ===== v7: 最後にほかの視点を選ぶ ===== */
+.other{padding:120px 20px 140px;border-top:1px solid var(--line);text-align:center}
+.other .en{font-size:20px;color:var(--mute)}
+.other h2{font-weight:400;font-size:clamp(22px,3vw,34px);line-height:1.9;letter-spacing:.14em;margin:12px 0 44px}
+.oc{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;max-width:1000px;margin:0 auto}
+body[data-side=player] .ocd[data-side=player],body[data-side=manager] .ocd[data-side=manager],body[data-side=executive] .ocd[data-side=executive]{display:none}
+.ocd{position:relative;flex:1 1 360px;max-width:480px;min-height:300px;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;padding:28px;font:inherit;color:var(--wh);background:#000;border:1px solid var(--line);cursor:pointer;transition:border-color .5s}
+.ocd .bg{position:absolute;inset:0;z-index:-1}
+.ocd .bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.38) grayscale(.6);transition:filter 1s,transform 2.4s ease;transform:scale(1.03)}
+.ocd:hover,.ocd:focus-visible{border-color:var(--red);outline:none}
+.ocd:hover .bg img,.ocd:focus-visible .bg img{filter:brightness(.55) grayscale(0);transform:scale(1.1)}
+.ocd small{font-family:var(--en);letter-spacing:.24em;color:var(--red);font-size:13px}
+.ocd b{font-weight:400;font-size:clamp(20px,2.2vw,26px);letter-spacing:.12em;margin:6px 0 4px}
+.ocd .w{font-family:var(--sans);font-size:12px;color:var(--mute)}
+.ocd .l{font-size:15px;line-height:2;margin-top:10px}
+.ocd em{font-style:normal;font-family:var(--sans);font-size:13px;letter-spacing:.12em;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.ocd:hover em{color:#FF9C8F}
+.other .ov{display:inline-block;margin-top:40px;font-family:var(--sans);font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:4px}
+.other .ov:hover{color:var(--wh)}
+</style>
+</head>
+<body data-side="player">
+<div class="grain" aria-hidden="true"></div><div class="bar" id="bar" aria-hidden="true"></div><div class="cur" id="cur" aria-hidden="true"></div>
+
+<header class="hd">
+<a class="lg" href="#top"><b>GROWTH PLUS+</b></a>
+<nav aria-label="ページ内"><a href="#days">Days</a><a href="#people">People</a><a href="#about">About</a><a href="#voice">Voice</a><a class="dl" href="../../contact.html?kind=trial&amp;topic=sales">Contact</a></nav>
+</header>
+
+<div class="day" id="dayc" aria-hidden="true"><b id="dayn">001</b><small>DAYS OF GROWTH</small></div>
+
+<main id="top">
+
+<section class="op">
+<div>
+<p class="chars">朝、今日やることを決める。<br>昼、少しだけ立ち止まる。<br>夜、できたことを数える。</p>
+<p class="chars">特別なことは、何もしていない。<br>けれど、昨日と同じ一日は<br>一度もなかった。</p>
+<p class="sub fade">SCROLL<span class="scroll"></span></p>
+</div>
+</section>
+
+<section class="tt">
+<div class="media"><video muted loop playsinline preload="none" data-poster="../../assets/stock/walk-tablet.jpg"><source data-src="../../assets/video/pd-sunrise.mp4" type="video/mp4"></video></div>
+<div class="c">
+<span class="awd fade">「日本でいちばん大切にしたい会社」大賞 審査員特別賞 受賞企業がつくった</span>
+<h1 class="split">GROWTH<br>PLUS<i>+</i></h1>
+<p class="cp fade">小さな一日を、積み重ねる。</p>
+<p class="by fade">Grow people. Grow business.</p>
+<span class="line fade"></span>
+</div>
+</section>
+
+<section class="book" id="days" aria-label="一日の物語">
+<div class="stage">
+<div class="m on" data-side="player" data-i="0"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/sp-prologue.jpg"><source data-src="../../assets/video/sp-prologue.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="player" data-i="1"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/sp-morning.jpg"><source data-src="../../assets/video/sp-morning.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="player" data-i="2"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/pd-crossing.jpg"><source data-src="../../assets/video/pd-crossing.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="player" data-i="3"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/sp-night.jpg"><source data-src="../../assets/video/sp-night.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="player" data-i="4"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/sp-setback.jpg"><source data-src="../../assets/video/sp-setback.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="player" data-i="5"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/pd-meeting.jpg"><source data-src="../../assets/video/pd-meeting.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="player" data-i="6"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/sp-win.jpg"><source data-src="../../assets/video/sp-win.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="player" data-i="7"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/sp-mentor.jpg"><source data-src="../../assets/video/sp-mentor.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="manager" data-i="0"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/mg-prologue.jpg"><source data-src="../../assets/video/mg-prologue.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="manager" data-i="1"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/mg-alone.jpg"><source data-src="../../assets/video/mg-alone.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="manager" data-i="2"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/mg-team-morning.jpg"><source data-src="../../assets/video/mg-team-morning.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="manager" data-i="3"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/mg-notice.jpg"><source data-src="../../assets/video/mg-notice.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="manager" data-i="4"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/mg-prepare.jpg"><source data-src="../../assets/video/mg-prepare.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="manager" data-i="5"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/mg-1on1.jpg"><source data-src="../../assets/video/mg-1on1.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="manager" data-i="6"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/mg-window.jpg"><source data-src="../../assets/video/mg-window.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="manager" data-i="7"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/mg-propose.jpg"><source data-src="../../assets/video/mg-propose.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="executive" data-i="0"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/ex-prologue.jpg"><source data-src="../../assets/video/ex-prologue.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="executive" data-i="1"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/pd-sunrise.jpg"><source data-src="../../assets/video/pd-sunrise.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="executive" data-i="2"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/ex-graph.jpg"><source data-src="../../assets/video/ex-graph.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="executive" data-i="3"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/ex-board.jpg"><source data-src="../../assets/video/ex-board.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="executive" data-i="4"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/pd-team.jpg"><source data-src="../../assets/video/pd-team.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="executive" data-i="5"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/ex-walk.jpg"><source data-src="../../assets/video/ex-walk.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="executive" data-i="6"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/ex-talk.jpg"><source data-src="../../assets/video/ex-talk.mp4" type="video/mp4"></video></div>
+<div class="m" data-side="executive" data-i="7"><video muted loop playsinline preload="none" data-poster="../../assets/video/poster/mg-celebrate.jpg"><source data-src="../../assets/video/mg-celebrate.mp4" type="video/mp4"></video></div>
+<div class="clock"><b id="clk"><span>08:45</span></b><small id="clks">Morning</small></div>
+<div class="prog"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<div class="chs" data-side="player">
+<p class="cast fade"><small>Main character</small>佐藤 拓也（営業・入社3年目）</p>
+<article class="ch" data-i="0" data-t="DAY 0" data-s="Prologue"><div class="box">
+<p class="lb fade">Prologue<b>月末の夜</b></p>
+<h2 class="chars">また、<br>届かなかった。</h2>
+<p class="lines">月末の夜、誰もいないフロアで、もう一度数字を見直す。<br>今月も、目標には届かなかった。</p>
+<p class="lines">頑張っていないわけじゃない。<br>ただ、何を変えればいいのかが分からない。</p>
+<p class="mono fade">「次は頑張ります」。その言葉を、もう何回言っただろう。</p>
+<p class="lines">頭の中で、上司の「もっと数を回せ」が繰り返される。<br>分かっている。分かっているから、余計に苦しい。</p>
+</div></article>
+<article class="ch" data-i="1" data-t="08:45" data-s="Day 1 · Morning"><div class="box">
+<p class="lb fade">Day 1 · Morning<b>はじめての宣言</b></p>
+<h2 class="chars">今日の自分に、<br>小さな約束をする。</h2>
+<p class="lines">新しく始まったアプリに、今日の行動目標を打ち込む。<br>電話を20件。訪問を5件。提案書を3通。</p>
+<p class="lines">上司に言われた数字ではない。<br>今月の目標から逆算した、自分で決めた数字だ。</p>
+<p class="ai fade type"><small>AI coaching</small>今朝の宣言、いいですね。製造業のお客様への訪問は、あなたの得意な形です。</p>
+<p class="lines">正直、同じことを上司に言われたら「分かってますよ」と返していたかもしれない。<br>画面の向こうのAIには、なぜか素直にうなずけた。</p>
+<p class="ai fade type"><small>AI coaching</small>午前中に電話をまとめると、午後の訪問に集中できます。あなたの記録では、そのほうが話が前に進んでいます。</p>
+</div></article>
+<article class="ch" data-i="2" data-t="12:30" data-s="Noon"><div class="box">
+<p class="lb fade">Noon<b>30秒の記録</b></p>
+<h2 class="chars">あと、どれくらい。<br>それが分かるだけで、<br>午後は少し変わる。</h2>
+<p class="lines">移動の合間に、午前の行動をひとつ記録する。<br>かかる時間は30秒ほど。</p>
+<p class="lines">足りない分が見えれば、<br>残りの半日の動き方を、自分で選び直せる。</p>
+<p class="ai fade type"><small>AI coaching</small>午前の電話は、予定より少し少なめです。移動の前に、あと3件かけてみませんか。</p>
+<p class="lines">「まだそれだけ？」と言われたら、きっとむっとした。<br>「あと3件」なら、やってみようと思える。</p>
+</div></article>
+<article class="ch" data-i="3" data-t="19:10" data-s="Night"><div class="box">
+<p class="lb fade">Night<b>夜の振り返り</b></p>
+<h2 class="chars">詰められるためではなく、<br>明日の自分のために。</h2>
+<p class="lines">一日の終わりに、できたことと、できなかったことを並べる。</p>
+<p class="lines">記録が積み重なるうちに、AIが行動と成果のつながりを見つけていく。<br>製造業の訪問は、話が前に進みやすい。<br>自分でも気づいていなかった「勝ちパターン」が、言葉になった。</p>
+<p class="ai fade type"><small>AI coaching</small>今日いちばん良かったのは、2件目の訪問で次の約束を取れたことです。明日も同じ聞き方を試してみましょう。</p>
+<p class="lines">褒められるために働いているわけじゃない。<br>でも、ちゃんと見てくれている相手がいると、明日の準備をしたくなる。</p>
+</div></article>
+<article class="ch" data-i="4" data-t="DAY 9" data-s="Setback"><div class="box">
+<p class="lb fade">Setback<b>うまくいかない日</b></p>
+<h2 class="chars">宣言どおりに、<br>いかない日もある。</h2>
+<p class="lines">電話はつながらず、訪問は延期になった。<br>画面の数字は、宣言の半分にも届かない。</p>
+<p class="lines">それでも、夜の振り返りで責められることはなかった。</p>
+<p class="ai fade type"><small>AI coaching</small>今日は思うように進みませんでしたね。それでも昨日より、電話を1件多くかけています。</p>
+<p class="mono fade">責められないと、正直に書ける。正直に書くと、次の手が見えてくる。</p>
+<p class="ai fade type"><small>AI coaching</small>延期になった訪問は、来週の火曜に空きがあります。今のうちに候補日を送っておきませんか。</p>
+<p class="lines">もし「だから言っただろう」と言われていたら、<br>たぶん今日は、もう何もしなかった。</p>
+</div></article>
+<article class="ch" data-i="5" data-t="FRI" data-s="Weekly 1on1"><div class="box">
+<p class="lb fade">Weekly 1on1<b>上司との面談</b></p>
+<h2 class="chars">「最近どう？」から、<br>はじまる面談。</h2>
+<p class="lines">上司の手元には、直近3週間の宣言と実績、<br>そしてAIが下書きした準備メモがある。</p>
+<p class="lines">叱られると思っていた面談で、<br>「製造業、強いね。次はどこを狙う？」と聞かれた。</p>
+<p class="lines">面談の前、AIからひとこと届いていた。</p>
+<p class="ai fade type"><small>AI coaching</small>面談では、うまくいったことから話してみましょう。製造業での進め方は、チームの参考にもなります。</p>
+<p class="lines">同じデータを見ながら話すから、上司の質問が、責められているように聞こえない。</p>
+</div></article>
+<article class="ch" data-i="6" data-t="DAY 30" data-s="Month end"><div class="box">
+<p class="lb fade">Month end<b>ひと月後</b></p>
+<h2 class="chars">「これで、<br>あっているんだ」</h2>
+<p class="lines">月末の夜。先月より、少しだけ数字が伸びていた。<br>理由は、自分で説明できる。</p>
+<p class="lines">隣の席から、小さな拍手が聞こえた。</p>
+<p class="ai fade type"><small>AI coaching</small>今月は、自分で決めた約束を守れた日が先月より増えました。来月も続けたいことを、ひとつ選びましょう。</p>
+<p class="lines">AIの言葉は、いつも「次の一歩」で終わる。<br>だから、終わった月を引きずらずにすむ。</p>
+</div></article>
+<article class="ch" data-i="7" data-t="DAY 365" data-s="Someday"><div class="box">
+<p class="lb fade">Someday<b>教える側へ</b></p>
+<h2 class="chars">小さな一日を、<br>今度は誰かに手渡す。</h2>
+<p class="lines">一年後。入ったばかりの後輩が、<br>あの頃の自分と同じ顔で、画面を見ている。</p>
+<p class="lines">「まず、明日の約束をひとつ決めよう」。<br>特別な才能はいらない。毎日を積み重ねるやり方なら、教えられる。</p>
+<p class="lines">後輩の画面にも、AIのひとことが届く。<br>「上司に言われるとカチンとくるんですけど、これだと素直に聞けるんですよね」。<br>後輩が笑う。自分も、そうだった。</p>
+<p class="ai fade type"><small>AI coaching</small>後輩の方の宣言に、ひとこと添えてみませんか。あなたが最初の頃に助けられた言葉でもかまいません。</p>
+</div></article>
+<p class="fic">※この物語はフィクションです。登場する人物・会社は架空のものです。</p>
+</div>
+<div class="chs" data-side="manager">
+<p class="cast fade"><small>Main character</small>高橋 健一（営業課長）</p>
+<article class="ch" data-i="0" data-t="MON" data-s="Prologue"><div class="box">
+<p class="lb fade">Prologue<b>月曜の会議</b></p>
+<h2 class="chars">気づけば、<br>声を荒げていた。</h2>
+<p class="lines">月曜の営業会議。数字の足りない部下に、<br>「で、どうするの」と強く言ってしまった。</p>
+<p class="lines">会議室が静かになる。<br>誰も目を合わせない。</p>
+<p class="lines">言ったあとで思い出した。<br>自分も若い頃、同じ言葉を言われて、腹を立てていた。</p>
+</div></article>
+<article class="ch" data-i="1" data-t="21:40" data-s="That night"><div class="box">
+<p class="lb fade">That night<b>退職の相談</b></p>
+<h2 class="chars">「少し、<br>お時間いいですか」</h2>
+<p class="lines">その夜、若手のひとりから退職の相談を受けた。</p>
+<p class="lines">自分がプレーヤーだった頃は、背中を見せれば部下は育った。<br>そのやり方が、もう通じない。</p>
+<p class="mono fade">自分の数字で手一杯で、部下の何を見ていたのだろう。</p>
+<p class="ai fade type"><small>AI coaching</small>今日の会議のあと、チームの昼の記録が少なくなっています。明日の朝は、まず一人ずつの宣言にひとこと返してみませんか。</p>
+<p class="lines">誰かにこう言われたら、言い訳をしていたと思う。<br>AIに言われると、不思議と「そうだな」と思えた。</p>
+</div></article>
+<article class="ch" data-i="2" data-t="08:30" data-s="Morning"><div class="box">
+<p class="lb fade">Morning<b>チームの朝</b></p>
+<h2 class="chars">チームの宣言が、<br>届く。</h2>
+<p class="lines">始業前、メンバーそれぞれの今日の宣言が並ぶ。<br>電話の件数、訪問の予定、提案書の数。</p>
+<p class="lines">一人ずつ聞いて回らなくても、<br>チームの一日が見えている。</p>
+<p class="ai fade type"><small>AI coaching</small>山田さんは今週、訪問の宣言が少なめです。昼に一言かけてみませんか。</p>
+<p class="lines">部下の名前を挙げての提案なのに、責められている気がしない。<br>叱るための数字ではなく、次の行動の提案だからだ。</p>
+</div></article>
+<article class="ch" data-i="3" data-t="13:00" data-s="Noon"><div class="box">
+<p class="lb fade">Noon<b>早めのひと声</b></p>
+<h2 class="chars">数字が落ちる前に、<br>気づける。</h2>
+<p class="lines">月末に結果を見て、慌てて声をかける。<br>そんな毎月を、繰り返さなくていい。</p>
+<p class="lines">行動量の変化は、日々の記録にあらわれる。<br>「午後、一緒に回ろうか」。小さな変化のうちに、声をかけた。</p>
+<p class="ai fade type"><small>AI coaching</small>山田さんは、訪問の前に資料を作り込みすぎる傾向があります。「一緒に回ろう」の一言が合いそうです。</p>
+<p class="lines">山田さんの画面にも、AIからひとこと届いていた。<br>「今日は1件、先輩と同行してみませんか」。<br>自分が言うより、ずっと素直に受け取ってもらえたようだ。</p>
+</div></article>
+<article class="ch" data-i="4" data-t="18:30" data-s="Evening"><div class="box">
+<p class="lb fade">Evening<b>1on1の準備</b></p>
+<h2 class="chars">準備に追われない、<br>1on1。</h2>
+<p class="lines">面談の前に、AIが直近3週間の宣言と実績を読み、<br>準備メモを下書きする。</p>
+<p class="lines">「この人は、まず話を聞いてほしいタイプ」。<br>気質に合わせた入り方のヒントもある。自分の経験だけに頼らなくていい。</p>
+<p class="ai fade type"><small>AI coaching</small>明日の面談は、先に先週の良かった点をひとつ伝えると、話しやすくなりそうです。</p>
+<p class="lines">準備メモを読みながら、苦笑した。<br>新人の頃、こう言ってくれる上司がほしかった。</p>
+</div></article>
+<article class="ch" data-i="5" data-t="FRI" data-s="Weekly 1on1"><div class="box">
+<p class="lb fade">Weekly 1on1<b>面談</b></p>
+<h2 class="chars">詰めない。<br>でも、ごまかさない。</h2>
+<p class="lines">「どうなっている？」ではなく、<br>「次にどうする？」から話す。</p>
+<p class="lines">数字という共通の言葉があるから、責めずに、まっすぐ向き合える。<br>あの夜とは違う顔で、部下が本音を話しはじめた。</p>
+<p class="lines">「AIに言われると、なんか素直に聞けるんですよね」と部下が笑った。<br>「上司に言われると、ちょっとイラっとするんですけど」。<br>正直すぎる一言に、こちらも思わず笑った。</p>
+<p class="ai fade type"><small>AI coaching</small>今日決めた次の一手を、本人の明日の宣言に入れておきましょう。</p>
+</div></article>
+<article class="ch" data-i="6" data-t="DAY 40" data-s="Conflict"><div class="box">
+<p class="lb fade">Conflict<b>手放す怖さ</b></p>
+<h2 class="chars">自分でやった方が、<br>早い。</h2>
+<p class="lines">大きな商談が来た。いつもなら、自分が出ていく場面だ。</p>
+<p class="lines">任せるのは怖い。けれど、任せなければ人は育たない。<br>記録を見ると、彼女はこの業界の訪問をいちばん重ねていた。</p>
+<p class="mono fade">「任せるよ。困ったら、一緒に考えよう」</p>
+<p class="ai fade type"><small>AI coaching</small>この商談の業界は、彼女の訪問の記録がチームでいちばん多い分野です。任せる場合は、最初の打合せだけ同席する方法もあります。</p>
+<p class="lines">背中を押してくれたのは、勘ではなく、記録だった。</p>
+</div></article>
+<article class="ch" data-i="7" data-t="DAY 365" data-s="Someday"><div class="box">
+<p class="lb fade">Someday<b>任せられるチーム</b></p>
+<h2 class="chars">任せられる、<br>チームになった。</h2>
+<p class="lines">一年後の月曜の会議。<br>声を荒げる人は、もういない。</p>
+<p class="lines">メンバーが自分で振り返り、自分で次の一手を提案している。<br>空いた時間で、もう一度、人を育てることに向き合える。</p>
+<p class="lines">細かな声かけをAIが受け持ってくれる分、<br>自分は、人にしかできない話に時間を使えるようになった。</p>
+</div></article>
+<p class="fic">※この物語はフィクションです。登場する人物・会社は架空のものです。</p>
+</div>
+<div class="chs" data-side="executive">
+<p class="cast fade"><small>Main character</small>中村 誠（社長）</p>
+<article class="ch" data-i="0" data-t="23:10" data-s="Prologue"><div class="box">
+<p class="lb fade">Prologue<b>社長室の夜</b></p>
+<h2 class="chars">エースが、<br>辞めると言った。</h2>
+<p class="lines">売上の多くを支えてきた営業から、退職の申し出があった。</p>
+<p class="lines">窓の外の明かりを見ながら考える。<br>彼が抜けたら、この会社の売上は、どうなるのか。</p>
+<p class="mono fade">人に頼っていたのではない。人に、任せきりにしていたのだ。</p>
+<p class="lines">誰に相談すればいいのか。<br>社長という立場は、弱音を吐ける相手が少ない。</p>
+</div></article>
+<article class="ch" data-i="1" data-t="07:30" data-s="Next morning"><div class="box">
+<p class="lb fade">Next morning<b>会社の今</b></p>
+<h2 class="chars">朝いちばんに、<br>会社の今が見える。</h2>
+<p class="lines">出社前に、ダッシュボードを開く。<br>部署ごとの目標に対する進み具合が、ひと目で分かる。</p>
+<p class="lines">報告を待たなくても、<br>どこが順調で、どこに手が必要かが見えている。</p>
+<p class="ai fade type"><small>AI coaching</small>営業2課は、今週の訪問の宣言が先週より増えています。</p>
+<p class="ai fade type"><small>AI coaching</small>エースの方の担当先のうち、ほかの営業も訪問したことがある会社が見えています。引き継ぎの候補から話し合ってみませんか。</p>
+<p class="lines">役員に言われたら「分かっている」と返してしまいそうな指摘も、<br>画面の言葉なら、落ち着いて読める。</p>
+</div></article>
+<article class="ch" data-i="2" data-t="10:00" data-s="Turning point"><div class="box">
+<p class="lb fade">Turning point<b>勝ちパターンを残す</b></p>
+<h2 class="chars">エースが辞めても、<br>売上が消えない。</h2>
+<p class="lines">彼が残る最後の数か月、その行動と成果のつながりを、<br>データとして会社に残していった。</p>
+<p class="lines">どの業界に、どんな順番で、どれだけ足を運んでいたのか。<br>「あの人だからできた」が、「誰でも学べるやり方」に変わっていく。</p>
+<p class="ai fade type"><small>AI coaching</small>彼の訪問には特徴があります。最初の訪問で、相手の現場を見せてもらっていることです。</p>
+<p class="lines">本人も言葉にしていなかったやり方が、ようやく会社のものになった。</p>
+</div></article>
+<article class="ch" data-i="3" data-t="16:00" data-s="Afternoon"><div class="box">
+<p class="lb fade">Afternoon<b>想いをつなぐ</b></p>
+<h2 class="chars">想いが、<br>現場の一歩につながる。</h2>
+<p class="lines">年間の目標から、今月の指標、今日の行動までが<br>一本の線でつながっている。</p>
+<p class="lines">社長が語る言葉と、現場が毎日積み重ねる行動が、<br>同じ方向を向いていく。</p>
+<p class="ai fade type"><small>AI coaching</small>今月の方針に関係する行動の宣言が、先週から増えています。朝礼で、その社員の名前を挙げてみませんか。</p>
+</div></article>
+<article class="ch" data-i="4" data-t="MON" data-s="Monthly meeting"><div class="box">
+<p class="lb fade">Monthly meeting<b>会議が変わる</b></p>
+<h2 class="chars">会議が、責める場から<br>考える場へ。</h2>
+<p class="lines">結果だけを並べる会議では、<br>言い訳と反省が増えるだけだった。</p>
+<p class="lines">行動の記録があるから、<br>「次にどうするか」を全員で考えられる。</p>
+<p class="lines">社長が言えば命令に聞こえる言葉も、<br>データとAIの提案から始めると、議論になる。</p>
+<p class="ai fade type"><small>AI coaching</small>今月は、訪問から提案までの間が空いている案件が目立ちます。会議では、その理由を現場に聞いてみましょう。</p>
+</div></article>
+<article class="ch" data-i="5" data-t="15:00" data-s="On the floor"><div class="box">
+<p class="lb fade">On the floor<b>現場を歩く</b></p>
+<h2 class="chars">報告を聞きに、<br>ではなく。</h2>
+<p class="lines">数字の確認は、もう画面で済む。<br>だから現場には、声をかけに行く。</p>
+<p class="lines">「最近、製造業の訪問を頑張ってるね」。<br>行動を見ているから、言葉が具体的になる。</p>
+<p class="lines">若い社員が、こっそり教えてくれた。<br>「上司に言われるとムッとすることも、AIから言われると、そうかもって思えるんです」。<br>叱るより、気づかせる。会社に足りなかったのは、それだった。</p>
+</div></article>
+<article class="ch" data-i="6" data-t="DAY 180" data-s="Change"><div class="box">
+<p class="lb fade">Change<b>社員の表情</b></p>
+<h2 class="chars">社員の表情が、<br>変わってきた。</h2>
+<p class="lines">月末に下を向く人が減り、<br>「次はこうしてみます」と話す人が増えた。</p>
+<p class="lines">社員の幸せと、会社の成長。<br>どちらかを選ばなくていいのかもしれない、と思えた。</p>
+<p class="ai fade type"><small>AI coaching</small>今月、振り返りに「次にやること」を書いた社員が増えています。</p>
+<p class="lines">誰かに言われて動くのではなく、自分で気づいて動く。<br>その小さな変化が、会社の空気を変えていた。</p>
+</div></article>
+<article class="ch" data-i="7" data-t="DAY 365" data-s="Someday"><div class="box">
+<p class="lb fade">Someday<b>人が育つ会社</b></p>
+<h2 class="chars">人が育つ会社は、<br>強い。</h2>
+<p class="lines">一年後。新しいエースが、何人も育っていた。<br>誰か一人に頼る会社では、もうない。</p>
+<p class="lines">社員が自分で考え、自分で動き、自分で育っていく。<br>その仕組みを、次の世代へ手渡していく。</p>
+<p class="lines">AIは、社長の代わりに叱る道具ではない。<br>一人ひとりの「やってみよう」を、毎日そっと後押しする道具だった。</p>
+</div></article>
+<p class="fic">※この物語はフィクションです。登場する人物・会社は架空のものです。</p>
+</div>
+</section>
+<section class="chk" id="check">
+<div class="ck" data-side="player">
+<p class="en fade">SALESPERSON SIGHT — Check</p>
+<h2 class="chars">あなたの毎日にも、<br>当てはまりますか。</h2>
+<ul><li class="fade"><button type="button" aria-pressed="false"><i>i.</i>何を変えれば数字が上がるのか、分からない時がある</button></li><li class="fade"><button type="button" aria-pressed="false"><i>ii.</i>振り返りを、つい後回しにしてしまう</button></li><li class="fade"><button type="button" aria-pressed="false"><i>iii.</i>面談が、結果の確認だけで終わることが多い</button></li></ul>
+<p class="res" aria-live="polite">当てはまるものを選んでください。</p>
+</div>
+<div class="ck" data-side="manager">
+<p class="en fade">MANAGEMENT SIGHT — Check</p>
+<h2 class="chars">あなたの毎日にも、<br>当てはまりますか。</h2>
+<ul><li class="fade"><button type="button" aria-pressed="false"><i>i.</i>部下の行動量の変化に、月末まで気づけないことがある</button></li><li class="fade"><button type="button" aria-pressed="false"><i>ii.</i>1on1の準備に、時間をかけられない</button></li><li class="fade"><button type="button" aria-pressed="false"><i>iii.</i>強く言うか、言わないかで迷うことがある</button></li></ul>
+<p class="res" aria-live="polite">当てはまるものを選んでください。</p>
+</div>
+<div class="ck" data-side="executive">
+<p class="en fade">EXECUTIVE SIGHT — Check</p>
+<h2 class="chars">あなたの毎日にも、<br>当てはまりますか。</h2>
+<ul><li class="fade"><button type="button" aria-pressed="false"><i>i.</i>売上の多くを、特定の営業に頼っている</button></li><li class="fade"><button type="button" aria-pressed="false"><i>ii.</i>現場の状況を、報告を待たないと把握できない</button></li><li class="fade"><button type="button" aria-pressed="false"><i>iii.</i>会社の想いが、現場まで届いているか分からない</button></li></ul>
+<p class="res" aria-live="polite">当てはまるものを選んでください。</p>
+</div>
+<div class="ckc fade"><a class="btn r" href="../../contact.html?kind=trial&amp;topic=sales">無料の「組織診断」を申し込む</a><small>結果報告書と改善提案1点を、無償で48時間以内にお届けします。</small></div>
+</section>
+<section class="other" id="other">
+<p class="en fade">Another sight.</p>
+<h2 class="chars">同じ一年を、<br>ほかの視点からも。</h2>
+<div class="oc">
+<button type="button" class="ocd fade" data-side="player" data-other><span class="bg"><img src="../../assets/video/poster/sp-prologue.jpg" alt="" loading="lazy"></span><small>SALESPERSON SIGHT</small><b>営業パーソンの一年</b><span class="w">佐藤 拓也（営業・入社3年目）</span><span class="l">また、届かなかった。月末の夜から始まる一年。</span><em>この物語を見る →</em></button>
+<button type="button" class="ocd fade" data-side="manager" data-other><span class="bg"><img src="../../assets/video/poster/mg-prologue.jpg" alt="" loading="lazy"></span><small>MANAGEMENT SIGHT</small><b>マネージャーの一年</b><span class="w">高橋 健一（営業課長）</span><span class="l">気づけば、声を荒げていた。月曜の会議から始まる一年。</span><em>この物語を見る →</em></button>
+<button type="button" class="ocd fade" data-side="executive" data-other><span class="bg"><img src="../../assets/video/poster/ex-prologue.jpg" alt="" loading="lazy"></span><small>EXECUTIVE SIGHT</small><b>経営者の一年</b><span class="w">中村 誠（社長）</span><span class="l">エースが、辞めると言った。社長室の夜から始まる一年。</span><em>この物語を見る →</em></button>
+</div>
+<a class="ov" href="../growth/index.html#hero">機能・画面・現場の声を、まとめて見る →</a>
+</section>
+
+<div class="mq" aria-hidden="true"><div><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em><span>Grow people.</span><em>+</em><span>Grow business.</span><em>+</em></div></div>
+<section class="st">
+<div>
+<h2 class="lit">良いマネージャーがいる部署しか、<br>人が育たない。<br>だから、マネジメントを<br>“人の手腕”から<em>“仕組み”</em>へ。</h2>
+<p class="fade">面倒な管理は、仕組みで半自動化。<br>空いた時間で、マネージャーは人を育て、社員は自ら成長する。</p>
+<span class="en fade">— GROWTH PLUS+</span>
+</div>
+</section>
+
+<section class="sec" id="people"><div class="in">
+<div class="hd2 fade"><p class="en scr">People</p><span>それぞれの場所で、それぞれの悩み</span></div>
+<div class="pp">
+<article class="fade"><figure class="reveal"><img src="../../assets/stock/headset-smile.jpg" alt="ヘッドセットで電話をする営業担当" loading="lazy" style="object-position:70% 30%"></figure>
+<p class="rl">The salesperson</p><h3 class="chars">頑張っているのに、<br>何を変えればいいのか分からない。</h3>
+<p>結果が出るまで、努力は誰にも見えない。GROWTH PLUS+ は、毎日の行動と成果のつながりを見える形にします。<b>自分の勝ちパターンが分かれば、迷わず動ける。</b></p></article>
+<article class="fade"><figure class="reveal"><img src="../../assets/stock/gp-1on1.jpg" alt="書類を見ながら部下と話し合う上司" loading="lazy" style="object-position:55% 40%"></figure>
+<p class="rl">The manager</p><h3 class="chars">自分の数字で手一杯。<br>部下と向き合う時間がない。</h3>
+<p>強く言えば辞めてしまう。言わなければ数字が落ちる。進捗の確認は仕組みに任せ、AIが1on1の準備を手伝います。<b>空いた時間は、人のために。</b></p></article>
+<article class="fade"><figure class="reveal"><img src="../../assets/stock/gp-exec-talk.jpg" alt="オフィスで社員と話す経営者" loading="lazy" style="object-position:55% 30%"></figure>
+<p class="rl">The president</p><h3 class="chars">エースが辞めたら、<br>売上はどうなるのか。</h3>
+<p>想いを伝えているつもりでも、現場に届いている実感がない。目標から日々の行動までが一本の線でつながれば、<b>社長の想いと現場の一歩が、同じ方向を向く。</b></p></article>
+</div>
+</div></section>
+
+<section class="sec" id="about"><div class="in">
+<div class="hd2 fade"><p class="en scr">About</p><span>GROWTH PLUS+ とは</span></div>
+<div class="ab">
+<div class="fade">
+<p class="lead">社員の幸せと営業成果を両立させる『成長支援アプリケーション』。<br>数字を管理するのではなく、一人ひとりの<b>成長を支える</b>アプリです。</p>
+<div class="fml"><b>売上 ＝ <i>商談数</i> × <i>受注率</i> × 単価</b>AIテレアポが一次架電を24時間代行し、見込みのある相手だけを人へつなぎます。GROWTH PLUS+ が行動を習慣に変え、受注率を育てます。AIテレアポは、メディアブレイン自身が日々のアポ獲得に使っているツールです。</div>
+</div>
+<ol class="fade">
+<li><span class="en">i.</span><h3>AI × 個性理解</h3><p>AIが社員の個性や価値観を理解し、その人に合った声をかける。人を変えるのではなく、人の可能性を引き出す。</p></li>
+<li><span class="en">ii.</span><h3>朝・昼・夜の高速PDCA</h3><p>朝の宣言、昼の進捗、夜の振り返り。日々の習慣が、小さな成長を積み重ねていく。</p></li>
+<li><span class="en">iii.</span><h3>人を大切にする経営思想</h3><p>従業員とその家族の幸せを願い、業績を伸ばしてきたメディアブレインのノウハウをシステムにしました。</p></li>
+<li><span class="en">iv.</span><h3>ランキングも、監視もしない</h3><p>「誰が1位か」ではなく、一人ひとりが自分の目標にどこまで近づいたかを見える形にします。</p></li>
+</ol>
+</div>
+<div class="scr">
+<figure class="fade par"><img src="../../assets/gp-screen-dashboard.jpg" alt="GROWTH PLUS+ 売上ダッシュボードの画面" loading="lazy"><figcaption><i>Dashboard</i>チーム全員の進捗を、目標比で一目で。</figcaption></figure>
+<figure class="fade par"><img src="../../assets/gp-screen-1on1.jpg" alt="GROWTH PLUS+ 1on1記録の画面" loading="lazy"><figcaption><i>1on1 support</i>AIが下書きする、納得できる1on1。</figcaption></figure>
+</div>
+</div></section>
+
+<section class="sec" id="voice"><div class="in">
+<div class="hd2 fade"><p class="en scr">Voice</p><span>現場の声</span></div>
+<div class="vo">
+<div class="vq fade">
+<div class="who"><b>Y.I.</b>営業マネージャー<br>管理職5年</div>
+<div>
+<div class="nums"><div><span class="count" data-to="2.7" data-dec="1">2.7</span><span style="font-size:.4em">倍</span><small>個人の案件創出額（先月比）</small></div><div>0→<span class="count" data-to="80" data-dec="0">80</span><span style="font-size:.4em">%</span><small>1on1実施率</small></div></div>
+<blockquote>感覚や経験に頼っていたフィードバックを、共通の言葉とコーチングでそろえられました。結果だけを詰めるのではなく、『最近どう？』と雑談から入れるようになり、メンバーも身構えずに話を聞いてくれます。</blockquote>
+<div class="ba"><p><i>Before</i>メンバーとの向き合い方に決まったやり方がなく、行動量の変化に気づけず、フォローが遅れがちだった。</p><p><i>After</i>アプローチ件数の減少を前もって察知し、早めにフォローできるようになった。</p></div>
+</div>
+</div>
+<div class="vq fade">
+<div class="who"><b>T.Y.</b>営業職<br>入社3年目</div>
+<div>
+<blockquote>手軽で負担なく続けられています。見積獲得の数字が出ない時には、商談のトーク内容を変えるなど、次の一手につなげることができました。</blockquote>
+<div class="ba"><p><i>Before</i>リモートでの業務が多く、お互いの動きが見えにくかった。</p><p><i>After</i>日々の振り返りと数値比較が習慣になり、見積獲得などの成果につながった。</p></div>
+</div>
+</div>
+<div class="vq fade">
+<div class="who"><b>S.T.</b>営業職<br>入社2年目</div>
+<div>
+<blockquote>前月より数値が上がっていると実感できた時は、やる気につながりました。1on1で悩みや方向性を相談して、『これであっているんだ』と確かめながら歩めています。</blockquote>
+<div class="ba"><p><i>Before</i>件数を手作業でメモしていて、週・月単位での振り返りが難しかった。</p><p><i>After</i>「あとどれくらい必要か」を自分で確かめられるようになり、自信を持って動けている。</p></div>
+</div>
+</div>
+</div>
+<p class="vnote fade">導入現場の声より。効果は組織・運用により異なります。</p>
+</div></section>
+
+<div class="mq" aria-hidden="true"><div><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em><span>Small days.</span><em>+</em><span>Big growth.</span><em>+</em></div></div>
+<section class="rt">
+<div class="media"><video muted loop playsinline preload="none" data-poster="../../assets/stock/gp-team-talk.jpg"><source data-src="../../assets/video/pd-team.mp4" type="video/mp4"></video></div>
+<div class="c">
+<small class="fade">OUR ROOTS</small>
+<h2 class="chars">「社員を大切にする」が、<br>このアプリの根本にある。</h2>
+<p class="fade">GROWTH PLUS+ は、2025年3月に「日本でいちばん大切にしたい会社」大賞 審査員特別賞を受賞したメディアブレインが開発しています。山梨から、地方の中小企業を元気に。人を大切にする経営を、日本中の営業組織へ。</p>
+</div>
+</section>
+
+<section class="sec" id="faq"><div class="in">
+<div class="hd2 fade"><p class="en scr">Questions</p><span>よくあるご質問</span></div>
+<div class="fq fade">
+<details><summary>導入までどのくらいかかりますか？</summary><p>最短2週間で運用を開始できます。目標（KGI・KPI・KAI）の初期設定は弊社が伴走しますので、専任担当者は不要です。</p></details>
+<details><summary>既存のSFA／CRMとは何が違いますか？</summary><p>SFA／CRMが「数値の管理」を目的とするのに対し、GROWTH PLUS+ は「行動習慣の形成と人の成長」が目的です。既存ツールとの併用も可能です。</p></details>
+<details><summary>ITに不慣れな社員でも使えますか？</summary><p>はい。日々の入力は1回30秒程度で完了するシンプルな設計です。スマートフォンからも利用できます。</p></details>
+<details><summary>社員から「監視される」と思われませんか？</summary><p>監視のためのシステムではありません。本人の目標・行動・成長を見える化し、1on1や改善支援につなげる仕組みです。「詰める」ためではなく、「育てる」ために使います。</p></details>
+<details><summary>マネージャーの仕事が増えませんか？</summary><p>確認のためのマネジメントを減らします。「どうなっている？」ではなく「次にどうする？」という前向きな対話に時間を使えるようになります。</p></details>
+<details><summary>料金体系を教えてください。</summary><p>ご利用人数・組織規模に応じたプランをご用意しています。詳細は資料をご覧いただくか、お気軽にお問い合わせください。</p></details>
+</div>
+</div></section>
+
+<section class="end">
+<div>
+<p class="en fade">Tomorrow is another day.</p>
+<h2 class="chars">あなたの会社の、<br>明日の一日から。</h2>
+<p class="fade">まずは資料と無料デモで、GROWTH PLUS+ を体験してください。<br>導入から最短2週間で運用を開始できます。<br>「組織診断」結果報告書と改善提案1点を、無償で48時間以内にお届けします。</p>
+<div class="cta fade"><a class="btn r" href="../../contact.html?kind=trial&amp;topic=sales">資料をダウンロード（無料）</a><a class="btn" href="../../contact.html?kind=trial&amp;topic=sales">無料デモを申し込む</a></div>
+<a class="alt fade" href="../growth/index.html#hero">詳しい機能紹介のページはこちら →</a>
+</div>
+</section>
+
+</main>
+<a class="modesw" href="../growth/index.html#hero" data-go><span class="dot"></span><span><small>STANDARD MODE</small>通常ページで見る</span></a>
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+<div class="card" id="card" aria-hidden="true"><small id="cardEn"></small><b id="cardJa"></b><i>Eight scenes from a year.</i></div>
+
+<footer class="ft">
+<span>GROWTH PLUS+ ― 社員の幸せと営業成果を両立させる成長支援アプリケーション</span>
+<span><a href="../../index.html">株式会社メディアブレイン</a>　<a href="../../privacy.html">プライバシーポリシー</a>　© 2026 MediaBrain Inc.</span>
+</footer>
+
+<script>
+/* 軽量化: 動画と背景写真は出番の直前に読み込む。スマホ・データ節約・動きを減らす設定では動画を読まず写真だけ */
+(function(){
+  var c=navigator.connection||{},noVideo=window.matchMedia('(max-width:760px)').matches||c.saveData||/2g|3g/.test(c.effectiveType||'')||window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var play=HTMLMediaElement.prototype.play;
+  function prep(el){if(!el)return;el.querySelectorAll('img[data-src]').forEach(function(i){i.src=i.dataset.src;i.removeAttribute('data-src')});el.querySelectorAll('video').forEach(function(v){if(v.dataset.poster){v.poster=v.dataset.poster;v.removeAttribute('data-poster')}})}
+  function load(v,buffer){if(noVideo||v.dataset.ld)return;var s=v.querySelector('source');if(!s||!s.dataset.src)return;s.src=s.dataset.src;v.dataset.ld='1';v.preload=buffer?'auto':'metadata';v.load()}
+  document.querySelectorAll('video').forEach(function(v){v.play=function(){if(noVideo)return Promise.reject(new Error('no video'));prep(v.parentNode);load(v);return play.call(v)}});
+  // 物語: 表示中の場面と、その次の場面だけ準備
+  function around(m){prep(m);var side=m.getAttribute('data-side'),i=+m.getAttribute('data-i'),nx=document.querySelector('.stage .m[data-side='+side+'][data-i="'+(i+1)+'"]');prep(nx);if(nx){var v=nx.querySelector('video');if(v)load(v,true)}}
+  if('MutationObserver' in window){new MutationObserver(function(ms){ms.forEach(function(r){if(r.target.classList.contains('on'))around(r.target)})}).observe(document.querySelector('.stage'),{subtree:true,attributes:true,attributeFilter:['class']})}
+  // 物語の外（タイトル・背景）は近づいたら準備
+  var outs=[].slice.call(document.querySelectorAll('.tt,.rt'));
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);prep(e.target)}})},{rootMargin:'600px 0px'});outs.forEach(function(o){io.observe(o)})}else{outs.forEach(prep)}
+  // 物語の区間に近づいたら最初の場面を準備
+  var book=document.getElementById('days');
+  if(book&&'IntersectionObserver' in window){var bo=new IntersectionObserver(function(es){if(es[0].isIntersecting){bo.disconnect();var m=document.querySelector('.stage .m.on');if(m)around(m)}},{rootMargin:'800px 0px'});bo.observe(book)}
+})();
+</script>
+<script>
+(function(){
+  var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 一文字ずつ・単語ごとに分割
+  document.querySelectorAll('.chars').forEach(function(p){var i=0;p.innerHTML=p.innerHTML.split(/(<br>)/).map(function(t){return t==='<br>'?t:Array.from(t.trim()).map(function(c){return '<span class="c" style="--i:'+(i++)+'">'+c+'</span>'}).join('')}).join('')});
+  document.querySelectorAll('.split').forEach(function(h){var i=0;h.innerHTML=h.innerHTML.split(/(<br>|<i>\+<\/i>)/).map(function(t){if(t==='<br>')return t;if(t.indexOf('<i>')===0)return '<span class="w"><span style="--i:'+(i++)+'"><i>+</i></span></span>';return Array.from(t).map(function(c){return '<span class="w"><span style="--i:'+(i++)+'">'+c+'</span></span>'}).join('')}).join('')});
+  document.querySelectorAll('.lit').forEach(function(h){h.innerHTML=h.innerHTML.replace(/([^<>\s])(?![^<]*>)/g,'<span class="w2">$1</span>')});
+  var obs=document.querySelectorAll('.fade,.chars,.split,.reveal,.hd2');
+  if(!('IntersectionObserver' in window)||rm){obs.forEach(function(e){e.classList.add('on')})}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'});obs.forEach(function(e){io.observe(e)})}
+  // 物語：背景・時刻・進捗
+  var ms=document.querySelectorAll('.stage .m'),dots=document.querySelectorAll('.prog i'),clk=document.getElementById('clk'),clks=document.getElementById('clks');
+  if('IntersectionObserver' in window){var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var i=e.target.getAttribute('data-i');ms.forEach(function(m){var on=m.getAttribute('data-i')===i&&m.getAttribute('data-side')===document.body.getAttribute('data-side');m.classList.toggle('on',on);var v=m.querySelector('video');if(v){if(on){v.play().catch(function(){})}else{v.pause()}}});dots.forEach(function(d,k){d.classList.toggle('on',String(k)===i)});if(window.pdClock){window.pdClock(e.target.getAttribute('data-t'),e.target.getAttribute('data-s'))}})},{rootMargin:'-45% 0px -45% 0px'});document.querySelectorAll('.ch').forEach(function(c){co.observe(c)})}
+  // 物語の外の動画は、画面に入っている間だけ再生
+  var fvs=[].slice.call(document.querySelectorAll('video')).filter(function(v){return !v.closest('.stage')});
+  function vids(){fvs.forEach(function(v){var r=v.parentNode.getBoundingClientRect(),inv=r.bottom>0&&r.top<window.innerHeight;if(inv&&!rm){if(v.paused)v.play().catch(function(){})}else if(!v.paused){v.pause()}})}
+  // 数字のカウントアップ
+  var cs=document.querySelectorAll('.count');
+  if('IntersectionObserver' in window&&!rm){cs.forEach(function(c){c.textContent=(0).toFixed(+c.dataset.dec)});var ko=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;ko.unobserve(e.target);var el=e.target,to=parseFloat(el.dataset.to),dec=+el.dataset.dec,t0=null;function st(t){t0=t0||t;var p=Math.min(1,(t-t0)/1800);p=1-Math.pow(1-p,3);el.textContent=(to*p).toFixed(dec);if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)})},{threshold:.6});cs.forEach(function(c){ko.observe(c)})}
+  // スクロール連動（進捗バー・日数・灯る文字・視差）
+  var book=document.getElementById('days'),dc=document.getElementById('dayc'),dn=document.getElementById('dayn'),bar=document.getElementById('bar');
+  var lits=document.querySelectorAll('.lit'),pars=document.querySelectorAll('.par');
+  function tick(){var h=window.innerHeight,de=document.documentElement;bar.style.transform='scaleX('+(de.scrollTop/Math.max(1,de.scrollHeight-h))+')';
+    var r=book.getBoundingClientRect(),p=(h*.5-r.top)/r.height;dc.classList.toggle('on',p>0&&p<1.15);dn.textContent=String(Math.max(1,Math.min(365,Math.round(1+364*Math.min(1,Math.max(0,p)))))).padStart(3,'0');
+    vids();if(rm){lits.forEach(function(l){l.querySelectorAll('.w2').forEach(function(w){w.classList.add('on')})});return}
+    lits.forEach(function(l){var lr=l.getBoundingClientRect(),q=(h*.85-lr.top)/(lr.height+h*.35),ws=l.querySelectorAll('.w2'),n=Math.round(ws.length*Math.max(0,Math.min(1,q)));ws.forEach(function(w,k){w.classList.toggle('on',k<n)})});
+    vids();pars.forEach(function(el){var pr=el.getBoundingClientRect(),c=pr.top+pr.height/2-h/2,sp=parseFloat(el.dataset.sp||'-.06');el.style.transform='translateY('+(c*sp)+'px)'})}
+  var tk=false;window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){tick();tk=false})}},{passive:true});window.addEventListener('resize',tick);tick();
+  // カーソル
+  var cur=document.getElementById('cur');
+  if(cur&&window.matchMedia('(hover:hover)').matches&&!rm){var x=-100,y=-100,cx=-100,cy=-100;addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY});(function lp(){cx+=(x-cx)*.18;cy+=(y-cy)*.18;cur.style.transform='translate('+cx+'px,'+cy+'px)';requestAnimationFrame(lp)})();document.querySelectorAll('a,summary,button').forEach(function(a){a.addEventListener('mouseenter',function(){cur.classList.add('big')});a.addEventListener('mouseleave',function(){cur.classList.remove('big')})})}else if(cur){cur.remove()}
+})();
+</script>
+<script>
+(function(){
+  var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches,body=document.body;
+  var IO='IntersectionObserver' in window;
+  function watch(els,fn,opt){if(!IO||rm){els.forEach(function(e){fn(e)});return}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){o.unobserve(e.target);fn(e.target)}})},opt||{rootMargin:'0px 0px -12% 0px'});els.forEach(function(e){o.observe(e)})}
+  // 本文を一行ずつ
+  var ls=[].slice.call(document.querySelectorAll('.lines'));
+  ls.forEach(function(p){p.innerHTML=p.innerHTML.split('<br>').map(function(t,i){return '<span class="ln"><span style="--i:'+i+'">'+t+'</span></span>'}).join('')});
+  watch(ls,function(e){e.classList.add('on')});
+  // AIの声かけをタイプ表示
+  var ts=[].slice.call(document.querySelectorAll('.type'));
+  ts.forEach(function(p){var sm=p.querySelector('small'),txt=p.textContent.replace(sm.textContent,'');p.dataset.full=txt;p.innerHTML='';p.appendChild(sm);var sp=document.createElement('span');sp.className='tx';p.appendChild(sp);if(rm)sp.textContent=txt});
+  if(!rm)watch(ts,function(p){var sp=p.querySelector('.tx'),full=p.dataset.full,i=0;(function step(){sp.textContent=full.slice(0,++i);if(i<full.length)setTimeout(step,45)})()},{rootMargin:'0px 0px -30% 0px'});
+  // 英字見出しのスクランブル
+  var G='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+';
+  function scramble(el){var f=el.dataset.t||(el.dataset.t=el.textContent),n=0,max=f.length*3;(function st(){el.textContent=f.split('').map(function(c,k){return k<n/3||c===' '?c:G[Math.floor(Math.random()*G.length)]}).join('');if(++n<=max)requestAnimationFrame(st);else el.textContent=f})()}
+  var scs=[].slice.call(document.querySelectorAll('.scr'));
+  if(!rm){watch(scs,scramble);scs.forEach(function(e){e.parentNode.addEventListener('mouseenter',function(){scramble(e)})});document.querySelectorAll('.hd nav a').forEach(function(a){a.addEventListener('mouseenter',function(){scramble(a)})})}
+  // 時計：数字が転がる
+  var clock=document.querySelector('.clock'),clk=document.getElementById('clk'),clks=document.getElementById('clks');
+  window.pdClock=function(t,l){if(clk.textContent===t&&clks.textContent===l)return;clk.innerHTML=t.split('').map(function(c,i){return '<span style="animation-delay:'+(i*60)+'ms">'+c+'</span>'}).join('');clks.textContent=l;clock.classList.remove('tick');void clock.offsetWidth;clock.classList.add('tick')};
+  // 流れる帯：スクロールの速さで傾く
+  var mqs=document.querySelectorAll('.mq'),ly=window.scrollY,sk=0;
+  if(!rm){mqs.forEach(function(m){m.classList.add('sk')});(function lp(){var y=window.scrollY,v=y-ly;ly=y;var de=document.documentElement,atEdge=y<=0||y>=de.scrollHeight-innerHeight-2;sk+=((atEdge?0:Math.max(-6,Math.min(6,v*.3)))-sk)*.1;mqs.forEach(function(m){m.style.setProperty('--sk',sk.toFixed(2)+'deg')});requestAnimationFrame(lp)})()}
+  // 視点の切り替え（SALESPERSON SIGHT / MANAGEMENT SIGHT）
+  var ms=document.querySelectorAll('.stage .m'),dots=document.querySelectorAll('.prog i');
+  function setSide(side,jump){body.setAttribute('data-side',side);
+    document.querySelectorAll('button[data-side]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-side')===side))});
+    var chs=document.querySelector('.chs[data-side='+side+']');chs.classList.remove('swap');void chs.offsetWidth;chs.classList.add('swap');
+    ms.forEach(function(m){var on=m.getAttribute('data-side')===side&&m.getAttribute('data-i')==='0';m.classList.toggle('on',on);var v=m.querySelector('video');if(v){if(on){v.play().catch(function(){})}else{v.pause()}}});
+    dots.forEach(function(d,k){d.classList.toggle('on',k===0)});
+    var first=chs.querySelector('.ch');window.pdClock(first.getAttribute('data-t'),first.getAttribute('data-s'));
+    chs.querySelectorAll('.lines,.chars,.fade').forEach(function(e){e.classList.add('on')});
+    try{history.replaceState(null,'',(side==='manager'?'?sight=management':side==='executive'?'?sight=executive':location.pathname)+(jump?'#days':''))}catch(e){}
+    if(jump){document.getElementById('days').scrollIntoView({behavior:rm?'auto':'smooth'})}}
+  document.querySelectorAll('button[data-side]').forEach(function(b){b.addEventListener('click',function(){setSide(b.getAttribute('data-side'),!!b.closest('.pk'))})});
+  if(/sight=management/.test(location.search))setSide('manager',false);if(/sight=executive/.test(location.search))setSide('executive',false);
+  // モード切替：幕を下ろしてから移動
+  var wipe=document.getElementById('wipe');
+  document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(e){if(rm||e.metaKey||e.ctrlKey)return;e.preventDefault();wipe.classList.add('on');setTimeout(function(){location.href=a.href},650)})});
+  addEventListener('pageshow',function(){wipe.classList.remove('on')});
+})();
+</script>
+<script>
+(function(){
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,body=document.body;
+  var L={player:['SALESPERSON SIGHT','営業パーソンの一年'],manager:['MANAGEMENT SIGHT','マネージャーの一年'],executive:['EXECUTIVE SIGHT','経営者の一年']};
+  var card=document.getElementById('card');
+  function show(side){if(rm)return;card.querySelector('#cardEn').textContent=L[side][0];card.querySelector('#cardJa').textContent=L[side][1];card.classList.add('on');setTimeout(function(){card.classList.remove('on')},1900)}
+  // 入口で選んで来たときは、章の幕から始める
+  var q=location.search,side=/sight=management/.test(q)?'manager':/sight=executive/.test(q)?'executive':'player';
+  if(/sight=/.test(q)||/\/growth(-start)?\//.test(document.referrer))show(side);
+  // 視点を切り替えたときも幕を出す
+  document.querySelectorAll('.pk button[data-side]').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-side'))})});
+  // セルフチェック
+  var R=['当てはまるものを選んでください。','<b>ひとつ、当てはまりました。</b><br>小さな仕組みから整えると、毎日が少し変わります。','<b>ふたつ、当てはまりました。</b><br>その悩みは、個人の努力より「仕組み」で解決できることが多いものです。','<b>すべて、当てはまりました。</b><br>GROWTH PLUS+ が、いちばん力を発揮できる状態です。まずは無料の組織診断から。'];
+  document.querySelectorAll('.ck').forEach(function(ck){var bs=ck.querySelectorAll('li button'),res=ck.querySelector('.res');
+    bs.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));var n=ck.querySelectorAll('li button[aria-pressed=true]').length;res.style.opacity=0;setTimeout(function(){res.innerHTML=R[n];res.style.opacity=1},200)})})});
+})();
+</script>
+<script>
+(function(){
+  var card=document.getElementById('card'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var L={player:['SALESPERSON SIGHT','営業パーソンの一年'],manager:['MANAGEMENT SIGHT','マネージャーの一年'],executive:['EXECUTIVE SIGHT','経営者の一年']};
+  document.querySelectorAll('[data-other]').forEach(function(b){b.addEventListener('click',function(){
+    var side=b.getAttribute('data-side'),days=document.getElementById('days');
+    if(rm){days.scrollIntoView();return}
+    card.querySelector('#cardEn').textContent=L[side][0];card.querySelector('#cardJa').textContent=L[side][1];card.classList.add('on');
+    setTimeout(function(){window.scrollTo({top:days.getBoundingClientRect().top+window.scrollY,behavior:'instant'})},400);
+    setTimeout(function(){card.classList.remove('on')},1900)})});
+})();
+</script>
+</body>
+</html>

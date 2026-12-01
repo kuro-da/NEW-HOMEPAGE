@@ -1,607 +1,698 @@
 <!DOCTYPE html>
 <html lang="ja">
-
-<head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# article: http://ogp.me/ns/article#">
-  <meta name="robots" content="noindex,nofollow">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
-  
-  <!--[if lt IE 9]>
-	<script src="assets/wp-content/themes/habakiri/js/html5shiv.min.js"></script>
-	<![endif]-->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
-	
-
-
-  <title>COMMUNIA｜人と組織の可能性をひらく人財育成プロジェクト｜メディアブレイン</title>
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COMMUNIA｜人と組織の可能性をひらく人財育成プロジェクト｜メディアブレイン</title>
 <meta name="description" content="COMMUNIA(コミュニア)は、メディアブレインの人財育成プロジェクトです。新入社員のビジネスマナーから管理職の指導力向上、営業社員の成果アップまで、「伝える力」「聴く力」「信頼を築く力」を磨く研修を行います。">
-<!-- phaseB:start -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="COMMUNIA｜メディアブレイン">
+<meta property="og:title" content="COMMUNIA｜人と組織の可能性をひらく人財育成プロジェクト｜メディアブレイン">
+<meta property="og:description" content="COMMUNIA(コミュニア)は、メディアブレインの人財育成プロジェクトです。新入社員のビジネスマナーから管理職の指導力向上、営業社員の成果アップまで、「伝える力」「聴く力」「信頼を築く力」を磨く研修を行います。">
+<meta property="og:image" content="img/trainer-a.webp">
+<meta name="twitter:card" content="summary_large_image">
+<!-- 【要確認】og:image は公開時のドメインに合わせて絶対URLにする -->
+<link rel="icon" href="assets/wp-content/themes/pcs/images/communia_logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --ink:#141210;--ink2:#1f1b18;--paper:#f2ede3;--paper2:#e7e0d2;--red:#DB1D16;--red-d:#a3140f;
+  --txt:#2a2622;--txt-l:#e9e4da;--mute:#8d867c;
+  --disp:'Anton','Impact','Arial Narrow',sans-serif;
+  
+  --sans:'Noto Sans JP',system-ui,sans-serif;
+  --nav:84px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--txt-l);font-family:var(--sans);font-size:16px;line-height:1.9;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
+ul{list-style:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* 紙の粒子 */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:900;opacity:.09;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-<link rel="alternate" type="application/rss+xml" title="COMMUNIA｜人と組織の可能性をひらく人財育成プロジェクト &raquo; フィード" href="https://pcs.media-b.com/feed/" />
-<link rel="alternate" type="application/rss+xml" title="COMMUNIA｜人と組織の可能性をひらく人財育成プロジェクト &raquo; コメントフィード" href="https://pcs.media-b.com/comments/feed/" />
+/* ローディング（CSSのみで自動で消える） */
+.loader{position:fixed;inset:0;z-index:1000;background:var(--ink);display:grid;place-items:center;animation:ldOut .7s cubic-bezier(.7,0,.2,1) 1.3s forwards}
+.loader__in{display:flex;align-items:center;gap:18px}
+.loader__seal{width:64px;height:64px;background:var(--red);display:grid;place-items:center;color:#fff;font-family:var(--sans);font-weight:700;font-size:30px;animation:sealIn .5s ease-out .15s both}
+.loader__txt{letter-spacing:.35em;font-size:20px;color:var(--txt-l);animation:fadeIn .6s ease .4s both;font-family:var(--disp);font-weight:400}
+@keyframes ldOut{to{clip-path:inset(0 0 100% 0);visibility:hidden}}
+@keyframes sealIn{from{transform:scale(1.6) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 
+/* ナビ（PC：左の縦帯） */
+.side{position:fixed;left:0;top:0;bottom:0;width:var(--nav);z-index:500;background:var(--ink);border-right:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;padding:14px 0 18px}
+.side__logo{display:block;width:60px;height:60px;background:var(--paper);padding:4px}
+.side__logo img{width:100%;height:100%;object-fit:contain}
+.side__nav{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;margin:16px 0}
+.side__nav a{writing-mode:vertical-rl;text-decoration:none;font-size:12px;letter-spacing:.18em;color:var(--mute);transition:color .2s;padding:4px 0;font-weight:700}
+.side__nav a:hover,.side__nav a:focus-visible{color:#fff}
+.side__nav a.is-on{color:var(--red)}
+.side__cta{writing-mode:vertical-rl;background:var(--red);color:#fff;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.2em;padding:14px 10px}
+.side__mb{margin-top:12px;font-size:10px;color:var(--mute);text-decoration:none;text-align:center;line-height:1.4}
+.side__mb b{display:block;color:var(--red);font-size:13px;letter-spacing:.05em}
+.sp-bar,.sp-menu{display:none}
+main,footer{margin-left:var(--nav)}
+main{overflow-x:hidden;overflow-x:clip}
+.band-wrap{overflow:hidden;padding:30px 0;margin:-30px 0;position:relative;z-index:3}
 
-<style id="wp-img-auto-sizes-contain-inline-css">
-img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
-/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+/* 共通 */
+.wrap{width:min(1120px,100% - 80px);margin-inline:auto}
+.sec{position:relative;padding:150px 0 140px;overflow:hidden}
+.sec--paper{background:var(--paper);color:var(--txt)}
+.sec--ink{background:var(--ink)}
+.cut-top{clip-path:polygon(0 70px,100% 0,100% 100%,0 100%);margin-top:-70px;padding-top:200px}
+.cut-top-r{clip-path:polygon(0 0,100% 70px,100% 100%,0 100%);margin-top:-70px;padding-top:200px}
+.label{display:flex;align-items:center;gap:14px;letter-spacing:.3em;font-size:13px;color:var(--red);font-family:var(--disp);font-weight:400}
+.label::before{content:"";width:46px;height:3px;background:var(--red)}
+.num{position:absolute;top:70px;right:40px;font-size:clamp(120px,18vw,260px);line-height:1;color:transparent;-webkit-text-stroke:1px currentColor;opacity:.16;pointer-events:none;user-select:none;font-family:var(--disp);font-weight:400}
+.cut-top .num,.cut-top-r .num{top:120px}
+.h2{font-family:var(--sans);font-weight:900;font-size:clamp(32px,4.6vw,60px);line-height:1.35;margin:22px 0 0;letter-spacing:.04em}
+.h2 em{font-style:normal;color:var(--red)}
+.lead{font-size:17px;line-height:2.1;margin-top:28px}
+.lead + .lead{margin-top:18px}
+.sec--paper .lead{color:#3b3631}
+
+.h2,.vhead,.prob h3,.card h4,.first__h,.turn p,.hero__catch,.plan__head h3{word-break:auto-phrase}
+/* 筆の線 */
+.stroke{display:block;height:22px;background:linear-gradient(90deg,var(--red) 0 70%,rgba(219,29,22,.6) 85%,rgba(219,29,22,0));
+  -webkit-mask:repeating-linear-gradient(180deg,#000 0 3px,rgba(0,0,0,.55) 3px 4px,#000 4px 7px);mask:repeating-linear-gradient(180deg,#000 0 3px,rgba(0,0,0,.55) 3px 4px,#000 4px 7px);filter:url(#rough);transform-origin:left center}
+
+/* HERO（二人のトレーナーを斜めのパネルで大きく） */
+.hero{position:relative;height:100vh;height:100svh;min-height:660px;overflow:hidden;background:var(--ink)}
+.hero__ink{position:absolute;right:-8%;top:-10%;width:80%;height:120%;background:radial-gradient(closest-side,rgba(219,29,22,.65),rgba(219,29,22,.18) 60%,rgba(219,29,22,0));filter:url(#rough);opacity:.85}
+.hero__panels{position:absolute;top:0;bottom:0;right:0;width:68%}
+.hp{position:absolute;top:0;bottom:0;overflow:hidden;margin:0}
+.hp--a{left:0;width:55%;clip-path:polygon(30% 0,100% 0,70% 100%,0 100%)}
+.hp--b{right:0;width:58%;clip-path:polygon(30% 0,100% 0,100% 100%,0 100%);z-index:1}
+.hp img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.3) brightness(.95);transform:scale(1.15)}
+.hp--a img{object-position:58% 20%}
+.hp--b img{object-position:52% 18%}
+.hp::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,16,0) 40%,rgba(20,18,16,.95) 96%)}
+.hp--a::before{content:"";position:absolute;inset:0;background:var(--red);mix-blend-mode:multiply;opacity:.6;z-index:1}
+.hp figcaption{position:absolute;z-index:2;bottom:8%;writing-mode:vertical-rl;font-weight:900;font-size:13px;letter-spacing:.25em;color:#fff;background:var(--ink);padding:12px 6px}
+.hp--a figcaption{left:34%}
+.hp--b figcaption{right:7%;bottom:24%;background:var(--red)}
+.hero__slash{position:absolute;inset:0;background:var(--red);clip-path:polygon(56.4% 0,58% 0,41% 100%,39.4% 100%);z-index:2}
+.hero__copy{position:absolute;left:5vw;top:max(64px,8vh);writing-mode:vertical-rl;z-index:3;white-space:nowrap;margin:0}
+.hero__small{display:block;margin-left:.5em;font-weight:900;font-size:clamp(16px,1.6vw,22px);letter-spacing:.2em;color:#fff;padding-top:.3em}
+.hero__big{display:block;font-weight:900;font-size:clamp(84px,min(11vw,15vh),200px);line-height:.95;color:#fff;letter-spacing:-.02em}
+.hero__big .r{color:var(--red)}
+.hero__ch{display:inline-block}
+.hero__main{position:absolute;left:5vw;right:5vw;bottom:8vh;z-index:3}
+.hero__en{font-family:var(--disp);font-weight:400;font-size:clamp(64px,9.5vw,170px);letter-spacing:.01em;line-height:.85;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.5)}
+.hero__en span{color:var(--red)}
+.hero__stroke{width:min(420px,60%);margin:14px 0 18px}
+.hero__catch{font-weight:900;font-size:clamp(18px,2vw,26px);color:#fff;letter-spacing:.06em;line-height:1.6}
+.hero__sub{margin-top:8px;font-size:14px;color:var(--txt-l);max-width:30em;font-weight:500}
+.hero__scroll{position:absolute;right:24px;bottom:22px;z-index:3;font-family:var(--disp);font-size:13px;letter-spacing:.3em;color:#fff;display:flex;flex-direction:column;align-items:center;gap:6px}
+.hero__scroll::after{content:"";width:1px;height:46px;background:linear-gradient(#fff,transparent);animation:scr 1.8s ease-in-out infinite}
+@keyframes scr{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.js .hp{animation:panelIn 1.1s cubic-bezier(.7,0,.2,1) both}
+.js .hp--a{animation-delay:1.35s}.js .hp--b{animation-delay:1.15s}
+@keyframes panelIn{from{clip-path:polygon(30% 0,30% 0,0 100%,0 100%)}}
+.js .hp img{animation:heroZoom 6s cubic-bezier(.2,.6,.2,1) 1.2s forwards}
+@keyframes heroZoom{to{transform:scale(1)}}
+.js .hero__slash{transform:scaleY(0);transform-origin:top;animation:slashIn .6s cubic-bezier(.7,0,.2,1) 2s forwards}
+@keyframes slashIn{to{transform:none}}
+.js .hero__ch{opacity:0;transform:translateY(-.2em) scale(1.25);filter:blur(8px);animation:chIn .7s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes chIn{to{opacity:1;transform:none;filter:none}}
+.js .hero__small{opacity:0;animation:fadeIn .8s ease 1.6s forwards}
+.js .hero__stroke{transform:scaleX(0);animation:strokeIn 1s cubic-bezier(.7,0,.2,1) 2.4s forwards}
+@keyframes strokeIn{to{transform:scaleX(1)}}
+.js .hero__main>*:not(.hero__stroke){opacity:0;animation:upIn .9s ease 2.2s forwards}
+@keyframes upIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* 流れる文字の帯 */
+.band{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0;position:relative;z-index:3;transform:rotate(-2deg) scale(1.04);margin:-10px 0}
+.band__track{display:inline-flex;animation:mq 32s linear infinite}
+.band__track span{font-family:var(--sans);font-weight:900;font-size:clamp(26px,3.4vw,44px);padding:0 .9em;line-height:1.3}
+.band__track span::after{content:"／";margin-left:1.8em;opacity:.5}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ABOUT US */
+.aboutus .wrap{display:grid;grid-template-columns:auto 1fr;gap:70px;align-items:start}
+.vhead{writing-mode:vertical-rl;font-family:var(--sans);font-weight:900;font-size:clamp(40px,4.4vw,58px);line-height:1.5;letter-spacing:.08em;color:var(--ink);height:max-content}
+.vhead em{font-style:normal;color:var(--red)}
+.quote{font-weight:800;font-size:clamp(20px,2.2vw,28px);line-height:1.8;color:var(--ink);border-left:4px solid var(--red);padding-left:22px;margin-top:30px}
+.award{display:flex;gap:18px;align-items:center;margin-top:34px;background:var(--ink);color:var(--txt-l);padding:22px 26px;font-size:15px;line-height:1.8}
+.award__seal{flex:0 0 auto;width:64px;height:64px;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--sans);font-weight:700;font-size:15px;line-height:1.3;letter-spacing:.04em;text-align:center}
+
+/* ABOUT（3つの力） */
+.about__grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center;margin-top:10px}
+.about__img{position:relative}
+.about__img img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(.85) contrast(1.1)}
+.about__img::before{content:"";position:absolute;left:-18px;top:-18px;width:48%;height:58%;background:var(--red);z-index:-1;filter:url(#rough)}
+.about__img{z-index:0}
+.powers{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:90px;border-top:1px solid rgba(255,255,255,.15)}
+.power{padding:44px 30px 10px;border-right:1px solid rgba(255,255,255,.15);position:relative}
+.power:last-child{border-right:0}
+.power .power__k{font-family:var(--sans);font-weight:900;font-size:clamp(64px,7vw,104px);line-height:1;color:#fff}
+.power__k small{font-size:.38em;color:var(--red);margin-left:.1em}
+.power .power__t{font-weight:800;font-size:20px;margin-top:16px;color:#fff}
+.power p{font-size:14px;color:#bdb6aa;margin-top:8px;line-height:1.9}
+
+/* お悩み */
+.prob__list{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:64px}
+.prob{background:#fff;padding:40px 30px 36px;position:relative;box-shadow:0 30px 60px -40px rgba(0,0,0,.45)}
+.prob__n{position:absolute;top:-28px;left:24px;font-size:56px;line-height:1;color:var(--red);font-family:var(--disp);font-weight:400}
+.prob__ic{width:84px;height:84px;object-fit:contain;margin:0 0 14px auto;background:var(--red);border-radius:50%;padding:16px}
+.prob h3{font-weight:800;font-size:23px;line-height:1.5;color:var(--ink)}
+.prob p{font-size:15px;color:#4a443e;margin-top:12px;line-height:1.9}
+.prob__intro{font-size:17px;margin-top:22px;color:#3b3631}
+.turn{margin-top:90px;text-align:center}
+.turn__arrow{width:2px;height:70px;background:var(--red);margin:0 auto 20px}
+.turn p{font-family:var(--sans);font-weight:900;font-size:clamp(28px,3.6vw,46px);line-height:1.5;color:var(--ink)}
+.turn p em{font-style:normal;color:var(--red)}
+
+/* P.C.S. */
+.pcs__big{font-size:clamp(84px,15vw,220px);line-height:.9;letter-spacing:.02em;color:#fff;margin-top:30px;white-space:nowrap;font-family:var(--disp);font-weight:400}
+.pcs__big span{color:var(--red)}
+.pcs__en{letter-spacing:.24em;color:var(--mute);font-size:14px;margin-top:16px;font-family:var(--disp);font-weight:400}
+.pcs__grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:50px;align-items:start}
+.pcs__feat{display:grid;gap:14px}
+.feat{display:flex;gap:18px;align-items:center;background:var(--ink2);padding:18px 22px;border-left:3px solid var(--red)}
+.feat img{width:58px;height:58px;object-fit:contain;flex:0 0 auto;background:var(--red);padding:8px;border-radius:50%}
+.feat b{font-size:17px;line-height:1.6}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:80px;counter-reset:st}
+.step{position:relative;padding:36px 28px 32px;background:var(--paper);color:var(--txt);clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),calc(100% - 26px) 100%,0 100%)}
+.step::before{counter-increment:st;content:"STEP 0" counter(st);font-family:var(--disp);font-weight:400;font-size:13px;letter-spacing:.2em;color:var(--red)}
+.step h3{font-family:var(--sans);font-weight:900;font-size:34px;line-height:1.3;color:var(--ink);margin-top:8px}
+.step ul{margin-top:14px}
+.step li{padding-left:1.2em;position:relative;font-size:15px;line-height:2}
+.step li::before{content:"";position:absolute;left:0;top:.85em;width:.55em;height:2px;background:var(--red)}
+
+/* TRAINER */
+.trainer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.duo{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.duo__p{margin:0;overflow:hidden;position:relative;aspect-ratio:3/4.4}
+.duo__p img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2)}
+.duo__p--a{clip-path:polygon(0 0,100% 0,78% 100%,0 100%)}
+.duo__p--b{clip-path:polygon(22% 0,100% 0,100% 100%,0 100%);margin-left:-18%;margin-top:60px}
+.duo__p--b::after{content:"";position:absolute;inset:0;background:var(--red);mix-blend-mode:multiply;opacity:.55}
+.duo__tag{position:absolute;left:0;bottom:-18px;background:var(--red);color:#fff;font-weight:900;font-size:15px;letter-spacing:.1em;padding:10px 18px;z-index:2}
+.duo__en{position:absolute;right:-6px;top:-30px;font-family:var(--disp);font-size:clamp(56px,7vw,96px);line-height:1;color:var(--ink);z-index:2}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chips li{border:1px solid var(--ink);padding:6px 14px;font-size:14px;font-weight:700;color:var(--ink)}
+
+/* COURSE */
+.plans{margin-top:56px;display:grid;gap:90px}
+.plan__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:16px}
+.plan__head h3{font-family:var(--sans);font-weight:900;font-size:clamp(28px,3.2vw,40px);color:#fff;line-height:1.3}
+.plan__head h3 span{color:var(--red);font-family:var(--disp);font-weight:400;font-size:.5em;margin-right:.6em;letter-spacing:.15em;vertical-align:middle}
+.plan__head p{font-size:14px;color:#bdb6aa}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:30px}
+.card{background:var(--ink2);display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .35s}
+.card:hover{transform:translateY(-6px)}
+.card__img{position:relative;overflow:hidden;aspect-ratio:3/2}
+.card__img img{width:100%;height:100%;object-fit:cover;filter:grayscale(.8) brightness(.85);transition:filter .5s,transform .6s}
+.card:hover .card__img img{filter:none;transform:scale(1.05)}
+.card__body{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+.card h4{font-weight:800;font-size:20px;line-height:1.5;color:#fff;margin:0}
+.card__point{margin-top:12px;font-size:13px;line-height:1.8;background:rgba(219,29,22,.14);border-left:3px solid var(--red);padding:8px 12px;color:#f1d9d7}
+.card dl{margin-top:14px;font-size:14px;line-height:1.8;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.card dt{color:var(--red);font-weight:700;white-space:nowrap}
+.card dd{color:#ddd6ca}
+.card__btns{display:flex;gap:10px;margin-top:auto;padding-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;font-weight:700;font-size:14px;text-decoration:none;letter-spacing:.06em;transition:background .2s,color .2s;flex:1;text-align:center;line-height:1.4}
+.btn--line{border:1px solid rgba(255,255,255,.5);color:#fff}
+.btn--line:hover{background:#fff;color:var(--ink)}
+.btn--red{background:var(--red);color:#fff}
+.btn--red:hover{background:var(--red-d)}
+
+/* まずは */
+.first{position:relative;min-height:70vh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:120px 0}
+.first__bg{position:absolute;inset:-12% 0;background:url(img/band-1920.webp) center/cover;filter:grayscale(1) brightness(.35) contrast(1.2)}
+.first::after{content:"";position:absolute;inset:0;mix-blend-mode:multiply;background:linear-gradient(90deg,rgba(219,29,22,.75),rgba(219,29,22,.15) 60%,rgba(20,18,16,.3))}
+.first__in{position:relative;z-index:2}
+.first__s{letter-spacing:.2em;font-size:15px;font-family:var(--disp);font-weight:400}
+.first__h{font-family:var(--sans);font-weight:900;font-size:clamp(40px,6.4vw,90px);line-height:1.3;color:#fff;margin-top:12px}
+.first p.d{margin:20px auto 0;max-width:36em;font-size:16px}
+.first .btn{flex:none;margin-top:34px;min-height:58px;padding:0 40px;font-size:16px;background:#fff;color:var(--ink)}
+.first .btn:hover{background:var(--ink);color:#fff}
+
+/* CONTACT */
+.contact__box{margin-top:44px;background:#fff;padding:48px;text-align:center;border-top:6px solid var(--red)}
+.contact__box p{color:#3b3631}
+.contact__box .note{margin-top:14px;font-size:13px;color:#8a8278}
+.contact__fake{margin:26px auto 0;max-width:520px;display:grid;gap:10px;text-align:left}
+.contact__fake span{display:block;height:44px;border:1px solid #d9d2c5;background:#faf8f3}
+.contact__fake button{min-height:52px;border:0;background:#bdb6aa;color:#fff;font-weight:700;font-size:15px;cursor:not-allowed;font-family:inherit}
+
+/* FOOTER */
+footer{background:#0c0b0a;color:var(--mute);padding:60px 0 40px;font-size:13px}
+.ft{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+.ft__brand{display:flex;align-items:center;gap:16px}
+.ft__brand img{width:54px;height:54px;background:var(--paper);padding:4px}
+.ft__brand b{display:block;font-size:20px;letter-spacing:.2em;color:#fff;font-family:var(--disp);font-weight:400}
+.ft__mb{display:inline-flex;align-items:center;gap:12px;background:var(--paper);padding:12px 18px;text-decoration:none;color:var(--ink);font-weight:700}
+.ft__mb img{width:150px;height:auto}
+.ft__mb::after{content:"→";color:var(--red)}
+.ft__links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px}
+.ft__links a{text-decoration:none}
+.ft__links a:hover{color:#fff}
+.copy{margin-top:30px;font-size:12px}
+
+/* 追従ボタン */
+.float{position:fixed;right:22px;bottom:22px;z-index:600;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s}
+.float.is-show{opacity:1;transform:none;pointer-events:auto}
+.float a{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:15px}
+
+/* スクロール表示（墨が引くように現れる） */
+.js .rv{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .wipe{clip-path:inset(0 100% 0 0);transition:clip-path 1.2s cubic-bezier(.7,0,.2,1)}
+.js .wipe.in{clip-path:inset(0 0 0 0)}
+.js .stroke.rv{opacity:1;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
+.js .stroke.rv.in{transform:scaleX(1)}
+.d1{transition-delay:.12s!important}.d2{transition-delay:.24s!important}.d3{transition-delay:.36s!important}
+
+/* タブレット */
+@media (max-width:1100px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .aboutus .wrap{gap:44px}
+}
+/* スマホ */
+@media (max-width:860px){
+  :root{--nav:0px}
+  .side{display:none}
+  .sp-bar{display:flex;position:fixed;top:0;left:0;right:0;height:60px;z-index:500;align-items:center;justify-content:space-between;padding:0 12px 0 14px;background:rgba(20,18,16,.92);backdrop-filter:blur(6px)}
+  .sp-bar__logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .sp-bar__logo img{width:40px;height:40px;background:var(--paper);padding:3px}
+  .sp-bar__logo b{font-family:var(--disp);font-weight:400;letter-spacing:.2em;font-size:15px;color:#fff}
+  .sp-btn{width:48px;height:48px;border:0;background:var(--red);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;font-family:inherit;cursor:pointer}
+  .sp-menu{display:block;position:fixed;inset:0;z-index:490;background:var(--ink);padding:90px 28px 40px;overflow-y:auto;clip-path:circle(0 at calc(100% - 36px) 30px);transition:clip-path .6s cubic-bezier(.7,0,.2,1);visibility:hidden}
+  .sp-menu.open{clip-path:circle(150% at calc(100% - 36px) 30px);visibility:visible}
+  .sp-menu a{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.12);text-decoration:none;font-weight:800;font-size:20px;color:#fff}
+  .sp-menu a small{font-size:11px;letter-spacing:.2em;color:var(--red)}
+  .sp-menu .btn{margin-top:28px;border:0;font-size:16px;justify-content:center}
+  .wrap,.hero__main{width:calc(100% - 40px)}
+  .sec{padding:100px 0 96px}
+  .cut-top,.cut-top-r{padding-top:130px;margin-top:-40px}
+  .cut-top{clip-path:polygon(0 40px,100% 0,100% 100%,0 100%)}
+  .cut-top-r{clip-path:polygon(0 0,100% 40px,100% 100%,0 100%)}
+  .num{right:12px;top:40px;font-size:110px}
+  .cut-top .num,.cut-top-r .num{top:70px}
+  .lead{font-size:16px;line-height:2}
+  .hero{height:auto;min-height:100svh;display:flex;flex-direction:column;padding:60px 0 64px}
+  .hero__panels{position:relative;width:100%;height:56vh;min-height:360px;flex:0 0 auto}
+  .hp--a{width:56%}.hp--b{width:60%}
+  .hp figcaption{font-size:11px;bottom:30%}
+  .hero__ink{width:140%;right:-30%}
+  .hero__copy{position:relative;left:auto;top:auto;writing-mode:horizontal-tb;margin:-21vw 20px 0;white-space:normal}
+  .hero__small{margin:0 0 4px;font-size:14px;padding:0;letter-spacing:.1em}
+  .hero__small br{display:none}
+  .hero__big{font-size:25vw}
+  .hero__main{position:relative;left:auto;right:auto;bottom:auto;margin:14px auto 0}
+  .hero__en{font-size:19vw}
+  .hero__scroll{display:none}
+  .aboutus .wrap{grid-template-columns:1fr;gap:10px}
+  .vhead{writing-mode:horizontal-tb;font-size:clamp(28px,8vw,40px);line-height:1.45}
+  .about__grid,.pcs__grid,.trainer .wrap{grid-template-columns:1fr;gap:40px}
+  .about__img::before{left:-10px;top:-10px}
+  .powers{grid-template-columns:1fr;margin-top:60px}
+  .power{border-right:0;border-bottom:1px solid rgba(255,255,255,.15);padding:30px 4px}
+  .prob__list{grid-template-columns:1fr;gap:44px}
+  .steps{grid-template-columns:1fr;margin-top:56px}
+  .cards{grid-template-columns:1fr}
+  .plans{gap:64px}
+  .card__btns{flex-direction:column}
+  .contact__box{padding:30px 20px}
+  .award{flex-direction:column;align-items:flex-start;padding:20px}
+  footer{padding-bottom:100px}
+  .float{left:0;right:0;bottom:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(20,18,16,.94)}
+  .float a{width:100%;justify-content:center;box-shadow:none}
+  .band{transform:rotate(-2deg) scale(1.1)}
+}
+/* 動きを減らす設定 */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .loader{display:none}
+  .hp img{transform:none}
+  .js .rv,.js .wipe,.js .hero__ch,.js .hero__main>*,.js .stroke,.js .hero__small{opacity:1!important;transform:none!important;clip-path:none!important;filter:none}
+  .hp img{filter:grayscale(1) contrast(1.3) brightness(.95)}
+  .js .hero__slash{transform:none}
+  .stroke,.about__img::before{filter:url(#rough)}
+  .first__bg{transform:none!important}
+}
+.cta-strip{background:#DB1D16;color:#fff;padding:22px 20px;text-align:center}.cta-strip p{margin:0 0 12px;font-weight:700;font-size:16px;line-height:1.7}.cta-strip a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 32px;background:#fff;color:#141210;font-weight:700;font-size:15px;text-decoration:none;max-width:100%}.cta-strip a:hover{background:#141210;color:#fff}.cta-strip small{display:block;margin-top:8px;font-size:12px;opacity:.9}
+.contact__btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 40px;margin-top:24px;background:var(--red);color:#fff;font-weight:700;font-size:16px;text-decoration:none;max-width:100%}.contact__btn:hover{background:var(--red-d)}
+@media (max-width:860px){.cta-strip a{width:100%;padding:0 12px}.contact__btn{width:100%;padding:0 12px}}
 </style>
-<style id="wp-emoji-styles-inline-css">
-
-	img.wp-smiley, img.emoji {
-		display: inline !important;
-		border: none !important;
-		box-shadow: none !important;
-		height: 1em !important;
-		width: 1em !important;
-		margin: 0 0.07em !important;
-		vertical-align: -0.1em !important;
-		background: none !important;
-		padding: 0 !important;
-	}
-/*# sourceURL=wp-emoji-styles-inline-css */
-</style>
-<style id="wp-block-library-inline-css">
-:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
-
-/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
-</style>
-<style id="classic-theme-styles-inline-css">
-/*! This file is auto-generated */
-.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
-/*# sourceURL=/wp-includes/css/classic-themes.min.css */
-</style>
-
-<style id="global-styles-inline-css">
-:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
-/*# sourceURL=global-styles-inline-css */
-</style>
-
-<link rel='stylesheet' id='contact-form-7-css' href='assets/wp-content/plugins/contact-form-7/includes/css/styles.css' media='all' />
-<link rel='stylesheet' id='parent-style-css' href='assets/wp-content/themes/habakiri/style.css' media='all' />
-<link rel='stylesheet' id='child-style-css' href='assets/wp-content/themes/pcs/style.css' media='all' />
-<link rel='stylesheet' id='habakiri-assets-css' href='assets/wp-content/themes/habakiri/css/assets.min.css' media='all' />
-<link rel='stylesheet' id='habakiri-css' href='assets/wp-content/themes/habakiri/style.min.css' media='all' />
-<link rel='stylesheet' id='pcs-css' href='assets/wp-content/themes/pcs/style.css' media='all' />
-<script id="jquery-core-js" src="assets/wp-includes/js/jquery/jquery.min.js"></script>
-<script id="jquery-migrate-js" src="assets/wp-includes/js/jquery/jquery-migrate.min.js"></script>
-
-<meta name="generator" content="WordPress 7.1.3" />
-<link rel="canonical" href="https://pcs.media-b.com/" />
-<link rel='shortlink' href='index.html' />
-		<style>
-		/* Safari 6.1+ (10.0 is the latest version of Safari at this time) */
-		@media (max-width: 991px) and (min-color-index: 0) and (-webkit-min-device-pixel-ratio: 0) { @media () {
-			display: block !important;
-			.header__col {
-				width: 100%;
-			}
-		}}
-		</style>
-		<style>a{color:#337ab7}a:focus,a:active,a:hover{color:#23527c}.site-branding a{color:#000}.responsive-nav a{color:#000;font-size:12px}.responsive-nav a small{color:#777;font-size:10px}.responsive-nav a:hover small,.responsive-nav a:active small,.responsive-nav .current-menu-item small,.responsive-nav .current-menu-ancestor small,.responsive-nav .current-menu-parent small,.responsive-nav .current_page_item small,.responsive-nav .current_page_parent small{color:#777}.responsive-nav .menu>.menu-item>a,.header--transparency.header--fixed--is_scrolled .responsive-nav .menu>.menu-item>a{background-color:transparent;padding:23px 15px}.responsive-nav .menu>.menu-item>a:hover,.responsive-nav .menu>.menu-item>a:active,.responsive-nav .menu>.current-menu-item>a,.responsive-nav .menu>.current-menu-ancestor>a,.responsive-nav .menu>.current-menu-parent>a,.responsive-nav .menu>.current_page_item>a,.responsive-nav .menu>.current_page_parent>a,.header--transparency.header--fixed--is_scrolled .responsive-nav .menu>.menu-item>a:hover,.header--transparency.header--fixed--is_scrolled .responsive-nav .menu>.menu-item>a:active,.header--transparency.header--fixed--is_scrolled .responsive-nav .menu>.current-menu-item>a,.header--transparency.header--fixed--is_scrolled .responsive-nav .menu>.current-menu-ancestor>a,.header--transparency.header--fixed--is_scrolled .responsive-nav .menu>.current-menu-parent>a,.header--transparency.header--fixed--is_scrolled .responsive-nav .menu>.current_page_item>a,.header--transparency.header--fixed--is_scrolled .responsive-nav .menu>.current_page_parent>a{background-color:transparent;color:#337ab7}.responsive-nav .sub-menu a{background-color:#000;color:#777}.responsive-nav .sub-menu a:hover,.responsive-nav .sub-menu a:active,.responsive-nav .sub-menu .current-menu-item a,.responsive-nav .sub-menu .current-menu-ancestor a,.responsive-nav .sub-menu .current-menu-parent a,.responsive-nav .sub-menu .current_page_item a,.responsive-nav .sub-menu .current_page_parent a{background-color:#191919;color:#337ab7}.off-canvas-nav{font-size:12px}.responsive-nav,.header--transparency.header--fixed--is_scrolled .responsive-nav{background-color:transparent}#responsive-btn{background-color:transparent;border-color:#eee;color:#000}#responsive-btn:hover{background-color:#f5f5f5;border-color:#eee;color:#000}.habakiri-slider__transparent-layer{background-color:rgba( 0,0,0, 0.1 )}.page-header{background-color:#222;color:#fff}.pagination>li>a{color:#337ab7}.pagination>li>span{background-color:#337ab7;border-color:#337ab7}.pagination>li>a:focus,.pagination>li>a:hover,.pagination>li>span:focus,.pagination>li>span:hover{color:#23527c}.header{background-color:#fff}.header--transparency.header--fixed--is_scrolled{background-color:#fff !important}.footer{background-color:#111113}.footer-widget-area a{color:#777}.footer-widget-area,.footer-widget-area .widget_calendar #wp-calendar caption{color:#555}.footer-widget-area .widget_calendar #wp-calendar,.footer-widget-area .widget_calendar #wp-calendar *{border-color:#555}@media(min-width:992px){.responsive-nav{display:block}.off-canvas-nav,#responsive-btn{display:none !important}.header--2row{padding-bottom:0}.header--2row .header__col,.header--center .header__col{display:block}.header--2row .responsive-nav,.header--center .responsive-nav{margin-right:-1000px;margin-left:-1000px;padding-right:1000px;padding-left:1000px}.header--2row .site-branding,.header--center .site-branding{padding-bottom:0}.header--center .site-branding{text-align:center}}</style><link rel="icon" href="assets/wp-content/uploads/2025/08/cropped-Comunia-sitelogo-32x32.png" sizes="32x32" />
-<link rel="icon" href="assets/wp-content/uploads/2025/08/cropped-Comunia-sitelogo-192x192.png" sizes="192x192" />
-<link rel="apple-touch-icon" href="assets/wp-content/uploads/2025/08/cropped-Comunia-sitelogo-180x180.png" />
-<meta name="msapplication-TileImage" content="assets/wp-content/uploads/2025/08/cropped-Comunia-sitelogo-270x270.png" />
 </head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="rough" x="-5%" y="-30%" width="110%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".035 .09" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+</svg>
 
-<body class="home wp-singular page-template page-template-templates page-template-no-sidebar page-template-templatesno-sidebar-php page page-id-8 wp-theme-habakiri wp-child-theme-pcs">
-    <div id="container">
-        <header id="header" class="header header--default ">
-            <div class="container">
-        <div class="row header__content">
-          <div class="col-xs-10 col-md-4 header__col">
-            
-<div class="site-branding">
-	<h1 class="site-branding__heading">
-		<a href="index.html" rel="home"><img src="assets/wp-content/uploads/2025/08/Comunia.png" alt="COMMUNIA｜人と組織の可能性をひらく人財育成プロジェクト" class="site-branding__logo" /></a>	</h1>
-<!-- end .site-branding --></div>
-            <!-- end .header__col -->
-          </div>
-          <div class="col-xs-2 col-md-8 header__col global-nav-wrapper clearfix">
-            
-<nav class="global-nav js-responsive-nav nav--hide" role="navigation">
-	<div class="menu-menu-container"><ul id="menu-menu" class="menu"><li id="menu-item-100" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item current_page_item menu-item-home menu-item-100"><a href="#about-communia" aria-current="page">ABOUT US</a></li>
-<li id="menu-item-102" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item current_page_item menu-item-home menu-item-102"><a href="#about" aria-current="page">ABOUT</a></li>
-<li id="menu-item-101" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item current_page_item menu-item-home menu-item-101"><a href="#problem-section" aria-current="page">こんなお悩みありませんか？</a></li>
-<li id="menu-item-103" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item current_page_item menu-item-home menu-item-103"><a href="#trainer" aria-current="page">TRAINER</a></li>
-<li id="menu-item-104" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item current_page_item menu-item-home menu-item-104"><a href="#course" aria-current="page">COURSE</a></li>
-<li id="menu-item-105" class="menu-item menu-item-type-custom menu-item-object-custom current-menu-item current_page_item menu-item-home menu-item-105"><a href="#contact" aria-current="page">CONTACT</a></li>
-</ul></div><!-- end .global-nav --></nav>
-            <div id="responsive-btn"></div>
-            <!-- end .header__col -->
-          </div>
-          <!-- end .row -->
-        </div>
-        <!-- end .container -->
-      </div>
-            <!-- end #header -->
-    </header>
-    <div id="contents">
-      
-<div class="loading">
-  <img class="loading__logo" src="assets/wp-content/themes/pcs/images/communia_logo.png" alt="logo">
+<div class="loader" aria-hidden="true"><div class="loader__in"><span class="loader__seal">育</span><span class="loader__txt">COMMUNIA</span></div></div>
+
+<!-- PCナビ -->
+<aside class="side" aria-label="サイト内メニュー">
+  <a class="side__logo" href="index.html" aria-label="COMMUNIA トップ"><img src="assets/wp-content/themes/pcs/images/communia_logo.png" alt="COMMUNIA"></a>
+  <nav class="side__nav">
+    <a href="#about-communia">想い</a>
+    <a href="#about">COMMUNIAとは</a>
+    <a href="#problem-section">お悩み</a>
+    <a href="#pcs">P.C.S.研修</a>
+    <a href="#trainer">トレーナー</a>
+    <a href="#course">コース</a>
+  </nav>
+  <a class="side__cta" href="#contact">お申し込み</a>
+  <a class="side__mb" href="../../index.html"><b>MB</b>メディア<br>ブレイン</a>
+</aside>
+
+<!-- スマホナビ -->
+<div class="sp-bar">
+  <a class="sp-bar__logo" href="index.html"><img src="assets/wp-content/themes/pcs/images/communia_logo.png" alt=""><b>COMMUNIA</b></a>
+  <button class="sp-btn" type="button" aria-expanded="false" aria-controls="spmenu">MENU</button>
 </div>
+<nav class="sp-menu" id="spmenu" aria-label="サイト内メニュー">
+  <a href="#about-communia">想い<small>ABOUT US</small></a>
+  <a href="#about">COMMUNIAとは<small>ABOUT</small></a>
+  <a href="#problem-section">お悩み<small>PROBLEM</small></a>
+  <a href="#pcs">P.C.S.研修<small>SOLUTION</small></a>
+  <a href="#trainer">トレーナー<small>TRAINER</small></a>
+  <a href="#course">コース一覧<small>COURSE</small></a>
+  <a href="../../index.html">メディアブレイン<small>MEDIA BRAIN</small></a>
+  <a class="btn btn--red" href="#contact">研修のお申し込み・お問い合わせ</a>
+</nav>
 
-<main id="main">
-  <div class="top-hero">
-    <picture>
-      <source media="(min-width: 767px)" srcset="assets/wp-content/themes/pcs/images/communia_tophero1-pc-02.webp">
-      <img src="assets/wp-content/themes/pcs/images/communia_tophero1-sp-02.webp" alt="communia_tophero">
-    </picture>
+<main>
+<!-- HERO -->
+<section class="hero" aria-label="COMMUNIA">
+  <div class="hero__ink" aria-hidden="true"></div>
+  <div class="hero__panels">
+    <figure class="hp hp--a"><img src="img/trainer-a.webp" alt="研修で話すCOMMUNIAのトレーナー" width="650" height="1060" fetchpriority="high"><figcaption>P.C.S.認定トレーナー</figcaption></figure>
+    <figure class="hp hp--b"><img src="img/trainer-b.webp" alt="COMMUNIAのトレーナー" width="792" height="1193" fetchpriority="high"><figcaption>P.C.S.認定トレーナー</figcaption></figure>
+    <span class="hero__slash" aria-hidden="true"></span>
   </div>
-  <section class="about-communia" id="about-communia">
-    <div class="container">
-      <div class="title">
-        <h2 class="sec-title">ABOUT US</h2>
-        <h4 class="sec-subtitle">人を大切にする経営の実現へ。<br>しあわせの好循環を支える、人財育成の新たな光</h4>
-      </div>
-      <div class="about-communia-flex">
-        <p>「いい会社の創出は、いい人生の創出につながる」――。
-          この想いを原点に、私たちメディアブレインは、人を中心に据えた経営と対話を大切に歩んできました。そうした取り組みが評価され、山梨県で初めて『日本でいちばん大切にしたい会社大賞』審査員特別賞を受賞いたしました。<br>
-          ブランドビジョン「あなたとつくる、いまとミライ〜Living as nature〜」のもと、誰もが人生の主人公として"自分らしく"輝ける社会の実現を目指しています。
-          その理念をかたちにしたのが、人と組織の可能性をひらく人財育成プロジェクト「COMMUNIA（コミュニア）」です。<br>
-          しあわせの好循環を生み出す土壌は、職場の中にこそあります。私たちは、人を育てることを通じて、企業と地域の未来に貢献していきます。</p>
-      </div>
-  </section>
-  <section class="about-pcs" id="about">
-    <div class="container">
-      <div class="about-pcs-flex">
-        <div class="about-pcs-flex-left">
-          <h2 class="sec-title">ABOUT</h2>
-          <h4 class="sec-subtitle">人と人が、もっとつながるために。</h4>
-          <p>COMMUNIAでは、コミュニケーションの課題に悩む企業や組織のために、新人社員のビジネスマナーや若手社員の定着はもちろん、部下を持つ管理職の指導力向上や、営業成績に伸び悩む営業社員の成果アップまで、幅広い層の成長を支えます。<br>現場で本当に必要とされる「伝える力」「聴く力」「信頼を築く力」を磨くことで、人と人がより良くつながり、組織の力が高まります。<br>NPO法人日本コミュニケーションスキルアカデミーが開発したカリキュラムに基づき、誰もが学びやすく、成果につながる内容で構成されており、山梨を中心に、地域の企業・団体の人財育成を支えています。</p>
-        </div>
-        <div class="about-pcs-flex-right">
-          <img src="assets/wp-content/themes/pcs/images/communia_about.webp" alt="image" class="thumbnail">
-        </div>
-      </div>
+  <p class="hero__copy" aria-label="コミュニケーションは、センスではなく技術。">
+    <span class="hero__small" aria-hidden="true">コミュニケーションは、<br>センスではなく</span>
+    <span class="hero__big" aria-hidden="true"><span class="hero__ch" style="animation-delay:1.5s">技</span><span class="hero__ch r" style="animation-delay:1.72s">術</span><span class="hero__ch" style="animation-delay:1.94s">。</span></span>
+  </p>
+  <div class="hero__main">
+    <h1 class="hero__en">COMMUNIA<span>.</span></h1>
+    <span class="stroke hero__stroke" aria-hidden="true"></span>
+    <p class="hero__catch">人と組織の可能性をひらく<br>人財育成プロジェクト</p>
+    <p class="hero__sub">「伝える力」「聴く力」「信頼を築く力」を、<br>体系的に学んで現場で使える力へ。</p>
+  </div>
+  <span class="hero__scroll" aria-hidden="true">SCROLL</span>
+</section>
+
+<div class="band-wrap" aria-hidden="true"><div class="band"><div class="band__track">
+  <span>伝える力</span><span>聴く力</span><span>信頼を築く力</span><span>伝える力</span><span>聴く力</span><span>信頼を築く力</span>
+  <span>伝える力</span><span>聴く力</span><span>信頼を築く力</span><span>伝える力</span><span>聴く力</span><span>信頼を築く力</span>
+</div></div></div>
+
+<div class="cta-strip"><p>研修の内容・費用・進め方など、まずはお気軽にご相談ください。</p><a href="#contact">研修について相談する</a></div>
+
+<!-- ABOUT US -->
+<section class="sec sec--paper aboutus" id="about-communia">
+  <span class="num" aria-hidden="true">01</span>
+  <div class="wrap">
+    <h2 class="vhead rv">人を大切にする<br>経営の<em>実現</em>へ。</h2>
+    <div>
+      <p class="label rv">ABOUT US</p>
+      <p class="h2 rv d1" style="color:var(--ink);font-size:clamp(24px,2.8vw,36px)">しあわせの好循環を支える、<br>人財育成の新たな光</p>
+      <p class="quote rv d2">「いい会社の創出は、<br>いい人生の創出につながる」</p>
+      <p class="lead rv">この想いを原点に、私たちメディアブレインは、人を中心に据えた経営と対話を大切に歩んできました。</p>
+      <div class="award rv"><span class="award__seal">審査員<br>特別賞</span><span>こうした取り組みが評価され、山梨県で初めて『日本でいちばん大切にしたい会社大賞』審査員特別賞を受賞しました。</span></div>
+      <p class="lead rv">ブランドビジョン「あなたとつくる、いまとミライ〜Living as nature〜」のもと、誰もが人生の主人公として“自分らしく”輝ける社会の実現を目指しています。</p>
+      <p class="lead rv">その理念をかたちにしたのが、人と組織の可能性をひらく人財育成プロジェクト「COMMUNIA（コミュニア）」です。しあわせの好循環を生み出す土壌は、職場の中にこそあります。私たちは、人を育てることを通じて、企業と地域の未来に貢献していきます。</p>
     </div>
-  </section>
-  <section class="problem-section" id="problem-section">
-    <div class="container">
-      <div class="problem-title">
-        <h3>こんなお悩みはありませんか？</h3>
-        <span>今、多くの現場で「人が育たない」「人が足りない」課題が深刻化しています。</span>
-      </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec sec--ink cut-top" id="about">
+  <span class="num" aria-hidden="true">02</span>
+  <div class="wrap">
+    <div class="about__grid">
       <div>
-        <div class="problem">
-          <div class="problem__item">
-            <div class="problem__item-img">
-              <img src="assets/wp-content/themes/pcs/images/image02.png" alt="image">
-            </div>
-            <p class="text-top">新入社員の</p>
-            <p class="text-second">ビジネスマナー不足</p>
-            <div class="triangle"></div>
-            <p class="text-top">社会人としての基本動作から教え直すことに現場が疲弊していませんか？</p>
-          </div>
-          <div class="problem__item">
-            <div class="problem__item-img">
-              <img src="assets/wp-content/themes/pcs/images/image03.png" alt="image">
-            </div>
-            <p class="text-top">若年層の</p>
-            <p class="text-second">流出・高齢化が進行</p>
-            <div class="triangle"></div>
-            <p class="text-top">若手がなかなか定着せず、気づけば現場がベテラン頼みになっていませんか？</p>
-          </div>
-          <div class="problem__item">
-            <div class="problem__item-img">
-              <img src="assets/wp-content/themes/pcs/images/image04.png" alt="image">
-            </div>
-            <p class="text-top">即戦力となる</p>
-            <p class="text-second">人財の育成が急務</p>
-            <div class="triangle"></div>
-            <p class="text-top">「即戦力が欲しいけど、育てる時間も人も足りない」——そんな声が増えています。</p>
-          </div>
-        </div>
+        <p class="label rv">ABOUT</p>
+        <h2 class="h2 rv d1">人と人が、<br>もっと<em>つながる</em><br>ために。</h2>
+        <p class="lead rv">COMMUNIAでは、コミュニケーションの課題に悩む企業や組織のために、新入社員のビジネスマナーや若手社員の定着はもちろん、部下を持つ管理職の指導力向上や、営業成績に伸び悩む営業社員の成果アップまで、幅広い層の成長を支えます。</p>
+        <p class="lead rv">NPO法人日本コミュニケーションスキルアカデミーが開発したカリキュラムに基づき、誰もが学びやすく、成果につながる内容で構成。山梨を中心に、地域の企業・団体の人財育成を支えています。</p>
       </div>
-      <div class="triangle-wrapper">
-        <div class="container">
-          <div class="triangle">
-          </div>
-        </div>
+      <div class="about__img"><img class="wipe" src="img/about-1000.webp" alt="商談で握手を交わすビジネスパーソン" loading="lazy" width="1000" height="667"></div>
+    </div>
+    <div class="powers">
+      <div class="power rv"><p class="power__k">伝<small>える力</small></p><p class="power__t">伝える力</p><p>相手に届く言葉で、考えや想いを正しく伝える。</p></div>
+      <div class="power rv d1"><p class="power__k">聴<small>く力</small></p><p class="power__t">聴く力</p><p>相手の話に耳を傾け、立場や気持ちを受け止める。</p></div>
+      <div class="power rv d2"><p class="power__k">信<small>頼を築く力</small></p><p class="power__t">信頼を築く力</p><p>日々のやりとりを重ね、人と人の信頼関係をつくる。</p></div>
+    </div>
+    <p class="lead rv" style="margin-top:44px">現場で本当に必要とされるこの3つの力を磨くことで、人と人がより良くつながり、組織の力が高まります。</p>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="sec sec--paper cut-top-r" id="problem-section">
+  <span class="num" aria-hidden="true">03</span>
+  <div class="wrap">
+    <p class="label rv">PROBLEM</p>
+    <h2 class="h2 rv d1" style="color:var(--ink)">こんなお悩みは<br>ありませんか？</h2>
+    <p class="prob__intro rv">今、多くの現場で「人が育たない」「人が足りない」という課題が深刻になっています。</p>
+    <div class="prob__list">
+      <div class="prob rv"><span class="prob__n">01</span><img class="prob__ic" src="assets/wp-content/themes/pcs/images/image02.png" alt="" loading="lazy"><h3>新入社員の<br>ビジネスマナー不足</h3><p>社会人としての基本動作から教え直すことに、現場が疲れていませんか？</p></div>
+      <div class="prob rv d1"><span class="prob__n">02</span><img class="prob__ic" src="assets/wp-content/themes/pcs/images/image03.png" alt="" loading="lazy"><h3>若手の流出・<br>高齢化が進んでいる</h3><p>若手がなかなか定着せず、気づけば現場がベテラン頼みになっていませんか？</p></div>
+      <div class="prob rv d2"><span class="prob__n">03</span><img class="prob__ic" src="assets/wp-content/themes/pcs/images/image04.png" alt="" loading="lazy"><h3>即戦力となる<br>人財の育成が急務</h3><p>「即戦力が欲しいけど、育てる時間も人も足りない」——そんな声が増えています。</p></div>
+    </div>
+    <div class="turn rv"><div class="turn__arrow"></div><p>コミュニケーションは「センス」ではなく<br><em>「技術」</em>。体系的に学べば、身につけられます。</p></div>
+  </div>
+</section>
+
+<!-- P.C.S. -->
+<section class="sec sec--ink cut-top" id="pcs">
+  <span class="num" aria-hidden="true">04</span>
+  <div class="wrap">
+    <p class="label rv">SOLUTION</p>
+    <p class="pcs__big wipe">P<span>.</span>C<span>.</span>S<span>.</span></p>
+    <p class="pcs__en rv">PROFESSIONAL COMMUNICATION SKILLS</p>
+    <div class="pcs__grid">
+      <div>
+        <h2 class="h2 rv">解決策は、<br><em>P.C.S.</em>研修。</h2>
+        <p class="lead rv">NPO法人日本コミュニケーションスキルアカデミーが開発したP.C.S.（Professional Communication Skills）は、「コミュニケーションスキルは生まれつきのものではなく、体系的に学べる」という考え方にもとづくプログラムです。</p>
+        <p class="lead rv">どんな人でも、一定の水準までコミュニケーションスキルを高めることを目指します。</p>
       </div>
-      <div class="solution">
-        <div class="solution--title">
-          <h3>解決策：P.C.S.研修</h3>
-        </div>
-        <div class="solution--items">
-          <div class="solution--item">
-            <div class="solution--item-img">
-              <img src="assets/wp-content/themes/pcs/images/image05.png" alt="image">
-            </div>
-            <p>実績あるNPO法人日本コミュニケーションスキルアカデミーのカリキュラム</p>
-          </div>
-          <div class="solution--item">
-            <img src="assets/wp-content/themes/pcs/images/image06.png" alt="image">
-            <p>実践型・体験型でスキル定着を図る</p>
-          </div>
-        </div>
-        <div class="solution--menus">
-          <div class="solution--menu">
-            <img src="assets/wp-content/themes/pcs/images/image07.png" alt="image">
-            <p>実践トレーニング</p>
-            <span>
-              ロールプレイング<br>
-              フィードバック
-            </span>
-          </div>
-          <div class="solution--menu">
-            <img src="assets/wp-content/themes/pcs/images/image08.png" alt="image">
-            <p>グループワーク</p>
-            <span>
-              チームビルディング<br>
-              多様な視点の共有
-            </span>
-          </div>
-          <div class="solution--menu">
-            <img src="assets/wp-content/themes/pcs/images/image07.png" alt="image">
-            <p>フォローアップ</p>
-            <span>
-              カウンセリング訪問<br>
-              継続学習（資格取得）
-            </span>
-          </div>
-        </div>
+      <div class="pcs__feat">
+        <div class="feat rv"><img src="assets/wp-content/themes/pcs/images/image05.png" alt="" loading="lazy"><b>NPO法人日本コミュニケーションスキルアカデミーのカリキュラム</b></div>
+        <div class="feat rv d1"><img src="assets/wp-content/themes/pcs/images/image06.png" alt="" loading="lazy"><b>実践型・体験型で、スキルの定着を図る</b></div>
       </div>
     </div>
-  </section>
-
-  <section class="about-trainer" id="trainer">
-    <div class="container">
-      <div class="about-trainer-flex">
-        <div class="about-trainer-flex-left">
-          <h2 class="sec-title">TRAINER</h2>
-          <h4 class="sec-subtitle">現役のトップセールス、<br class="sp-none">認定トレーナーが指導</h4>
-          <p>COMMUNIAのトレーナーは、NPO法人日本コミュニケーションスキルアカデミーが認定した「P.C.S.認定トレーナー」であり、現場で活躍する現役のトップセールスパーソンでもあります。<br>実務で数多くの成果を上げてきた経験と、認定カリキュラムで培った理論的なスキルを融合し、受講者一人ひとりの課題に寄り添いながら、実践的で成果につながる指導を行います。<br>新入社員からベテラン社員まで、それぞれの成長に合わせたきめ細やかなサポートで、自信を持ち、成長し続けられる力を育みます。</p>
-        </div>
-        <div class="about-trainer-flex-right">
-          <img src="assets/wp-content/themes/pcs/images/communia_trainers.png" alt="image">
-        </div>
-      </div>
+    <div class="steps">
+      <div class="step rv"><h3>実践トレーニング</h3><ul><li>ロールプレイング</li><li>フィードバック</li></ul></div>
+      <div class="step rv d1"><h3>グループワーク</h3><ul><li>チームビルディング</li><li>多様な視点の共有</li></ul></div>
+      <div class="step rv d2"><h3>フォローアップ</h3><ul><li>カウンセリング訪問</li><li>継続学習（資格取得）</li></ul></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="course" id="course">
-    <div class="container">
-      <h2 class="sec-title">COURSE</h2>
-      <div class="btn-wrapper">
-        <button id="btn-seminar-one" class="btn btn-flat btn-active" onclick="showForm('seminar-one')"><span>【体験・導入向けプラン】</span></button>
-        <button id="btn-seminar-two" class="btn btn-flat" onclick="showForm('seminar-two')"><span>【本格・導入向けプラン】</span></button>
-        <button id="btn-seminar-three" class="btn btn-flat" onclick="showForm('seminar-three')"><span>【資格認定プラン】</span><br><span class="btn-second-text">※1日で資格取得可能な講座もあり</span></button>
-      </div>
-      <div id="seminar-one" class="seminar-box form-section active">
-        <div class="seminar-contents">
-          <div class="seminar-content">
-            <div>
-              <p class="course-content-right-title-man"><span><img src="assets/wp-content/themes/pcs/images/image11.png" alt=""></span>はじめてのP.C.S.</p>
-            </div>
-            <div>
-              <span class="course-content-right-title">費用</span>
-              <p>1名様あたり：5,000円 + 教材費 800円</p>
-            </div>
-            <div>
-              <span class="course-content-right-title">概要</span>
-              <p>P.C.S.を知りたい方向けのコミュニケーションスキルのレクチャー（60分）</p>
-            </div>
-            <div class="seminar-content-button">
-              <a class="detail-button" href="course-hajimete-pcs.html">研修詳細<span><img src="assets/wp-content/themes/pcs/images/detai_yellow.png"></span></a>
-              <a class="apply-button" href="#contact">応募フォームに進む<span><img src="assets/wp-content/themes/pcs/images/detai_red.png"></span></a>
-            </div>
-          </div>
-          <div class="seminar_image">
-            <img src="assets/wp-content/themes/pcs/images/plan1.jpg" alt="image">
-          </div>
-        </div>
-        <div class="seminar-contents">
-          <div class="seminar-content">
-            <div>
-              <p class="course-content-right-title-man"><span><img src="assets/wp-content/themes/pcs/images/image11.png" alt=""></span>ファーストロールプレワークショップ</p>
-            </div>
-            <div>
-              <span class="course-content-right-title">費用</span>
-              <p>1名様あたり：5,000円</p>
-            </div>
-            <div>
-              <span class="course-content-right-title">概要</span>
-              <p>ロールプレイングを中心としたコミュニケーションスキルのレクチャー（60分）</p>
-            </div>
-            <div class="seminar-content-button">
-              <a class="detail-button" href="course-first-roleplay.html">研修詳細<span><img src="assets/wp-content/themes/pcs/images/detai_yellow.png"></span></a>
-              <a class="apply-button" href="#contact">応募フォームに進む<span><img src="assets/wp-content/themes/pcs/images/detai_red.png"></span></a>
-            </div>
-          </div>
-          <div class="seminar_image">
-            <img src="assets/wp-content/themes/pcs/images/plan2.jpg" alt="image">
-          </div>
-        </div>
-        <div class="seminar-contents">
-          <div class="seminar-content">
-            <div>
-              <p class="course-content-right-title-man"><span><img src="assets/wp-content/themes/pcs/images/image11.png" alt=""></span>ヒューマンリレーションズワークショップ</p>
-            </div>
-            <div>
-              <span class="course-content-right-title">費用</span>
-              <p>1名様あたり：5,000円 + 教材費2,500円</p>
-            </div>
-            <div>
-              <span class="course-content-right-title">概要</span>
-              <p>相手の立場を見立て、プロファイル。マイルストーンを設定し確実なスキルを身につけるための手段をレクチャー（60分）</p>
-            </div>
-            <div class="seminar-content-button">
-              <a class="detail-button" href="course-human-relations.html">研修詳細<span><img src="assets/wp-content/themes/pcs/images/detai_yellow.png"></span></a>
-              <a class="apply-button" href="#contact">応募フォームに進む<span><img src="assets/wp-content/themes/pcs/images/detai_red.png"></span></a>
-            </div>
-          </div>
-          <div class="seminar_image">
-            <img src="assets/wp-content/themes/pcs/images/plan3.jpg" alt="image">
-          </div>
-        </div>
-      </div>
-      <div id="seminar-two" class="seminar-box form-section">
-        <div class="seminar-contents">
-          <div class="seminar-content">
-            <div>
-              <p class="course-content-right-title-man"><span><img src="assets/wp-content/themes/pcs/images/image11.png" alt=""></span>合同新入社員研修（複数社合同・交流型）</p>
-            </div>
-            <div>
-              <span class="course-content-right-title">費用</span>
-              <p>1名様あたり：50,000円（教材費込）</p>
-            </div>
-            <div>
-              <span class="course-content-right-title">定員</span>
-              <p>12名</p>
-            </div>
-            <div>
-              <span class="course-content-right-title">内容</span>
-              <p>2日間（1日5時間 計10時間）のビジネスマナー・コミュニケーション研修</p>
-            </div>
-            <div>
-              <span class="course-content-right-title">特典</span>
-              <p>トレーナーによる所見 + 1か月後のカウンセリング訪問（30分）</p>
-            </div>
-            <div class="seminar-content-button">
-              <a class="detail-button" href="course-new-employee-joint.html">研修詳細<span><img src="assets/wp-content/themes/pcs/images/detai_yellow.png"></span></a>
-              <a class="apply-button" href="#contact">応募フォームに進む<span><img src="assets/wp-content/themes/pcs/images/detai_red.png"></span></a>
-            </div>
-          </div>
-          <div class="seminar_image">
-            <img src="assets/wp-content/themes/pcs/images/plan8.webp" alt="image">
-          </div>
-        </div>
-        <div class="seminar-contents">
-          <div class="seminar-content">
-            <div>
-              <p class="course-content-right-title-man"><span><img src="assets/wp-content/themes/pcs/images/image11.png" alt=""></span>企業別新入社員研修（自社専用・個別型）</p>
-            </div>
-            <div>
-              <span class="course-content-right-title">費用</span>
-              <p>300,000円～※応相談</p>
-            </div>
-            <div>
-              <span class="course-content-right-title">定員</span>
-              <p>※応相談</p>
-            </div>
-            <div>
-              <span class="course-content-right-title">内容</span>
-              <p>2日間（1日5時間 計10時間）のビジネスマナー・コミュニケーション研修</p>
-            </div>
-            <div>
-              <span class="course-content-right-title">特典</span>
-              <p>トレーナーによる所見 + 1か月後のカウンセリング訪問（30分）</p>
-            </div>
-            <div class="seminar-content-button">
-              <a class="detail-button" href="course-new-employee-company.html">研修詳細<span><img src="assets/wp-content/themes/pcs/images/detai_yellow.png"></span></a>
-              <a class="apply-button" href="#contact">応募フォームに進む<span><img src="assets/wp-content/themes/pcs/images/detai_red.png"></span></a>
-            </div>
-          </div>
-          <div class="seminar_image">
-            <img src="assets/wp-content/themes/pcs/images/plan4.jpg" alt="image">
-          </div>
-        </div>
-        <div class="seminar-contents">
-          <div class="seminar-content">
-            <div>
-              <p class="course-content-right-title-man"><span><img src="assets/wp-content/themes/pcs/images/image11.png" alt=""></span>1DAY研修</p>
-            </div>
-            <div>
-              <span class="course-content-right-title">費用</span>
-              <p>150,000円～※応相談2時間以上5時間まで</p>
-            </div>
-            <div>
-              <span class="course-content-right-title">定員</span>
-              <p>10名</p>
-            </div>
-            <div>
-              <span class="course-content-right-title">内容</span>
-              <p>60分（初回のみ）の実践的なコミュニケーションスキル向上研修</p>
-            </div>
-            <div class="seminar-content-button">
-              <a class="detail-button" href="course-1day.html">研修詳細<span><img src="assets/wp-content/themes/pcs/images/detai_yellow.png"></span></a>
-              <a class="apply-button" href="#contact">応募フォームに進む<span><img src="assets/wp-content/themes/pcs/images/detai_red.png"></span></a>
-            </div>
-          </div>
-          <div class="seminar_image">
-            <img src="assets/wp-content/themes/pcs/images/plan6.jpg" alt="image">
-          </div>
-        </div>
-      </div>
-      <div id="seminar-three" class="seminar-box form-section">
-        <div class="seminar-contents">
-          <div class="seminar-content">
-            <div>
-              <p class="course-content-right-title-man"><span><img src="assets/wp-content/themes/pcs/images/image11.png" alt=""></span>P.C.S.アドバイザー資格取得講座</p>
-            </div>
-            <div>
-              <span class="course-content-right-title">POINT</span>
-              <p>履歴書にも書ける資格が1日で取得可能です！<br>
-                ※1年毎に更新に条件あり</p>
-            </div>
-            <div>
-              <span class="course-content-right-title">費用</span>
-              <p>1名様あたり：28,000円（教材費込）</p>
-            </div>
-            <div>
-              <span class="course-content-right-title">定員</span>
-              <p>12名</p>
-            </div>
-            <div>
-              <span class="course-content-right-title">内容</span>
-              <p>5時間のアドバイザートレーニング</p>
-            </div>
-            <div class="seminar-content-button">
-              <a class="detail-button" href="course-advisor.html">研修詳細<span><img src="assets/wp-content/themes/pcs/images/detai_yellow.png"></span></a>
-              <a class="apply-button" href="#contact">応募フォームに進む<span><img src="assets/wp-content/themes/pcs/images/detai_red.png"></span></a>
-            </div>
-          </div>
-          <div class="seminar_image">
-            <img src="assets/wp-content/themes/pcs/images/plan5.jpg" alt="image">
-          </div>
-        </div>
-        <div class="seminar-contents">
-          <div class="seminar-content">
-            <div>
-              <p class="course-content-right-title-man"><span><img src="assets/wp-content/themes/pcs/images/image11.png" alt=""></span>P.C.S.認定資格取得講座</p>
-            </div>
-            <div>
-              <span class="course-content-right-title">POINT</span>
-              <p>全カリキュラム修了後、資格認定リプロマが発行されます。<br>※1年更新の必要があります。初年度更新費10,000円</p>
-            </div>
-            <div>
-              <span class="course-content-right-title">費用</span>
-              <p>280,000円</p>
-            </div>
-            <div>
-              <span class="course-content-right-title">内容</span>
-              <p>1名あたり60分 × 13回のマンツーマントレーニング</p>
-            </div>
-            <div>
-              <span class="course-content-right-title">特典</span>
-              <p>全カリキュラム修了後に資格認定リプロマを発行します。</p>
-            </div>
-            <div class="seminar-content-button">
-              <a class="detail-button" href="course-certified.html">研修詳細<span><img src="assets/wp-content/themes/pcs/images/detai_yellow.png"></span></a>
-              <a class="apply-button" href="#contact">応募フォームに進む<span><img src="assets/wp-content/themes/pcs/images/detai_red.png"></span></a>
-            </div>
-          </div>
-          <div class="seminar_image">
-            <img src="assets/wp-content/themes/pcs/images/plan7.jpg" alt="image">
-          </div>
-        </div>
-      </div>
+<!-- TRAINER -->
+<section class="sec sec--paper cut-top-r trainer" id="trainer">
+  <span class="num" aria-hidden="true">05</span>
+  <div class="wrap">
+    <div class="duo"><figure class="duo__p duo__p--a"><img class="wipe" src="img/trainer-a-face.webp" alt="COMMUNIAのトレーナー" loading="lazy" width="420" height="520"></figure><figure class="duo__p duo__p--b"><img class="wipe" src="img/trainer-b-face.webp" alt="COMMUNIAのトレーナー" loading="lazy" width="470" height="560"></figure><span class="duo__en" aria-hidden="true">TRAINERS</span><span class="duo__tag">P.C.S.認定トレーナー</span></div>
+    <div>
+      <p class="label rv">TRAINER</p>
+      <h2 class="h2 rv d1" style="color:var(--ink);font-size:clamp(28px,3.6vw,48px)">現役のトップセールス、<br><em>認定トレーナー</em>が指導。</h2>
+      <p class="lead rv">COMMUNIAのトレーナーは、NPO法人日本コミュニケーションスキルアカデミーが認定した「P.C.S.認定トレーナー」であり、現場で活躍する現役のトップセールスパーソンでもあります。</p>
+      <p class="lead rv">実務で積み重ねてきた経験と、認定カリキュラムで培った理論的なスキルを組み合わせ、受講者一人ひとりの課題に寄り添いながら、実践的で成果につながる指導を行います。</p>
+      <p class="lead rv">新入社員からベテラン社員まで、それぞれの成長に合わせたきめ細やかなサポートで、自信を持って成長し続けられる力を育みます。</p>
+      <ul class="chips rv"><li>P.C.S.認定トレーナー</li><li>現役のトップセールス</li><li>理論と実践の両方</li></ul>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="contact">
-    <div class="container">
-      <h2 class="sec-title">CONTACT</h2>
-      <div class="content">
-        <div class="contact-info">
-          <p class="contact-info-text">COMMUNIAトレーニングについて<br>お申込み・お問い合わせはフォームに入力してください</p>
-        </div>
+<!-- COURSE -->
+<section class="sec sec--ink cut-top" id="course">
+  <span class="num" aria-hidden="true">06</span>
+  <div class="wrap">
+    <p class="label rv">COURSE</p>
+    <h2 class="h2 rv d1">目的に合わせて選べる、<br><em>3つ</em>のプラン。</h2>
+    <p class="lead rv">はじめての方向けの60分のレクチャーから、新入社員研修、1DAY研修、P.C.S.の資格取得講座までご用意しています。</p>
+    <p class="lead rv">どの研修が合うか迷う場合は、目的や人数をお知らせください。ご相談いただけます。<a href="#contact" style="color:#fff;font-weight:700">相談してみる</a></p>
+    <div class="plans">
 
-        <div class="contact-form">
-          <!-- Benchmark Email フォーム -->
-          <div class="copy-form-placeholder" style="padding:24px;border:1px solid #ccc;background:#fafafa;text-align:center;color:#555;">（本番ではここに Benchmark Email の申込フォームが埋め込み表示されます）</div><p class="copy-notice" style="margin:12px 0;padding:10px 14px;border:2px dashed #c00;background:#fff4f4;color:#c00;font-weight:bold;font-size:14px;text-align:center;">確認用コピーのため送信できません</p>
+      <div class="plan">
+        <div class="plan__head rv"><h3><span>PLAN 01</span>体験・導入向けプラン</h3><p>まずはP.C.S.を知りたい方に</p></div>
+        <div class="cards">
+          <article class="card rv">
+            <div class="card__img"><img src="img/plan1.webp" alt="はじめてのP.C.S.の研修イメージ" loading="lazy" width="1000" height="667"></div>
+            <div class="card__body"><h4>はじめてのP.C.S.</h4>
+              <dl><dt>費用</dt><dd>1名様あたり 5,000円 + 教材費 800円</dd><dt>概要</dt><dd>P.C.S.を知りたい方向けのコミュニケーションスキルのレクチャー（60分）</dd></dl>
+              <div class="card__btns"><a class="btn btn--line" href="course-hajimete-pcs.html">研修詳細</a><a class="btn btn--red" href="#contact">申し込む</a></div></div>
+          </article>
+          <article class="card rv d1">
+            <div class="card__img"><img src="img/plan2.webp" alt="ファーストロールプレワークショップの研修イメージ" loading="lazy" width="1000" height="666"></div>
+            <div class="card__body"><h4>ファーストロールプレワークショップ</h4>
+              <dl><dt>費用</dt><dd>1名様あたり 5,000円</dd><dt>概要</dt><dd>ロールプレイングを中心としたコミュニケーションスキルのレクチャー（60分）</dd></dl>
+              <div class="card__btns"><a class="btn btn--line" href="course-first-roleplay.html">研修詳細</a><a class="btn btn--red" href="#contact">申し込む</a></div></div>
+          </article>
+          <article class="card rv d2">
+            <div class="card__img"><img src="img/plan3.webp" alt="ヒューマンリレーションズワークショップの研修イメージ" loading="lazy" width="1000" height="667"></div>
+            <div class="card__body"><h4>ヒューマンリレーションズワークショップ</h4>
+              <dl><dt>費用</dt><dd>1名様あたり 5,000円 + 教材費 2,500円</dd><dt>概要</dt><dd>相手の立場を見立て、プロファイル。マイルストーンを設定し確実なスキルを身につけるための手段をレクチャー（60分）</dd></dl>
+              <div class="card__btns"><a class="btn btn--line" href="course-human-relations.html">研修詳細</a><a class="btn btn--red" href="#contact">申し込む</a></div></div>
+          </article>
         </div>
       </div>
+
+      <div class="plan">
+        <div class="plan__head rv"><h3><span>PLAN 02</span>本格・導入向けプラン</h3><p>新入社員研修や社内研修として</p></div>
+        <div class="cards">
+          <article class="card rv">
+            <div class="card__img"><img src="img/plan8.webp" alt="合同新入社員研修の研修イメージ" loading="lazy" width="1000" height="667"></div>
+            <div class="card__body"><h4>合同新入社員研修<br>（複数社合同・交流型）</h4>
+              <dl><dt>費用</dt><dd>1名様あたり 50,000円（教材費込）</dd><dt>定員</dt><dd>12名</dd><dt>内容</dt><dd>2日間（1日5時間 計10時間）のビジネスマナー・コミュニケーション研修</dd><dt>特典</dt><dd>トレーナーによる所見 + 1か月後のカウンセリング訪問（30分）</dd></dl>
+              <div class="card__btns"><a class="btn btn--line" href="course-new-employee-joint.html">研修詳細</a><a class="btn btn--red" href="#contact">申し込む</a></div></div>
+          </article>
+          <article class="card rv d1">
+            <div class="card__img"><img src="img/plan4.webp" alt="企業別新入社員研修の研修イメージ" loading="lazy" width="1000" height="670"></div>
+            <div class="card__body"><h4>企業別新入社員研修<br>（自社専用・個別型）</h4>
+              <dl><dt>費用</dt><dd>300,000円～ ※応相談</dd><dt>定員</dt><dd>※応相談</dd><dt>内容</dt><dd>2日間（1日5時間 計10時間）のビジネスマナー・コミュニケーション研修</dd><dt>特典</dt><dd>トレーナーによる所見 + 1か月後のカウンセリング訪問（30分）</dd></dl>
+              <div class="card__btns"><a class="btn btn--line" href="course-new-employee-company.html">研修詳細</a><a class="btn btn--red" href="#contact">申し込む</a></div></div>
+          </article>
+          <article class="card rv d2">
+            <div class="card__img"><img src="img/plan6.webp" alt="1DAY研修の研修イメージ" loading="lazy" width="1000" height="563"></div>
+            <div class="card__body"><h4>1DAY研修</h4>
+              <dl><dt>費用</dt><dd>150,000円～ ※応相談（2時間以上5時間まで）</dd><dt>定員</dt><dd>10名</dd><dt>内容</dt><dd>60分（初回のみ）の実践的なコミュニケーションスキル向上研修</dd></dl>
+              <div class="card__btns"><a class="btn btn--line" href="course-1day.html">研修詳細</a><a class="btn btn--red" href="#contact">申し込む</a></div></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="plan">
+        <div class="plan__head rv"><h3><span>PLAN 03</span>資格認定プラン</h3><p>※1日で資格取得が可能な講座もあります</p></div>
+        <div class="cards">
+          <article class="card rv">
+            <div class="card__img"><img src="img/plan5.webp" alt="P.C.S.アドバイザー資格取得講座の研修イメージ" loading="lazy" width="1000" height="667"></div>
+            <div class="card__body"><h4>P.C.S.アドバイザー資格取得講座</h4>
+              <p class="card__point">POINT：履歴書にも書ける資格が1日で取得できます。※1年ごとの更新に条件があります</p>
+              <dl><dt>費用</dt><dd>1名様あたり 28,000円（教材費込）</dd><dt>定員</dt><dd>12名</dd><dt>内容</dt><dd>5時間のアドバイザートレーニング</dd></dl>
+              <div class="card__btns"><a class="btn btn--line" href="course-advisor.html">研修詳細</a><a class="btn btn--red" href="#contact">申し込む</a></div></div>
+          </article>
+          <article class="card rv d1">
+            <div class="card__img"><img src="img/plan7.webp" alt="P.C.S.認定資格取得講座の研修イメージ" loading="lazy" width="1000" height="663"></div>
+            <div class="card__body"><h4>P.C.S.認定資格取得講座</h4>
+              <p class="card__point">POINT：全カリキュラム修了後、資格認定リプロマが発行されます。※1年ごとの更新が必要です（初年度更新費 10,000円）</p>
+              <dl><dt>費用</dt><dd>280,000円</dd><dt>内容</dt><dd>1名あたり60分 × 13回のマンツーマントレーニング</dd><dt>特典</dt><dd>全カリキュラム修了後に資格認定リプロマを発行します。</dd></dl>
+              <div class="card__btns"><a class="btn btn--line" href="course-certified.html">研修詳細</a><a class="btn btn--red" href="#contact">申し込む</a></div></div>
+          </article>
+        </div>
+      </div>
+
     </div>
-  </section>
+  </div>
+</section>
+
+<!-- まずは -->
+<section class="first" aria-label="はじめての方へ">
+  <div class="first__bg" aria-hidden="true"></div>
+  <div class="first__in wrap">
+    <p class="first__s rv">FIRST STEP</p>
+    <p class="first__h rv d1">まずは、<br>「はじめてのP.C.S.」から。</p>
+    <p class="d rv">60分のレクチャーで、P.C.S.の効果を体感してください。本格的な研修をお考えの方には、1DAY研修、新入社員研修、P.C.S.資格取得講座までご用意しています。</p>
+    <a class="btn rv" href="course-hajimete-pcs.html">「はじめてのP.C.S.」を見る</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec sec--paper" id="contact">
+  <span class="num" aria-hidden="true">07</span>
+  <div class="wrap">
+    <p class="label rv">CONTACT</p>
+    <h2 class="h2 rv d1" style="color:var(--ink)">研修のお申し込み・<br>お問い合わせ</h2>
+    <div class="contact__box rv">
+      <p>COMMUNIAのトレーニングについて、お申し込み・お問い合わせはフォームに入力してください。</p>
+      <!-- 2026-11-05 黒田さん指示: COMMUNIA から直接問い合わせを受ける（form.php）。以前は Benchmark Email の埋め込み予定だった -->
+<style>
+.sf{display:grid;gap:14px;max-width:640px;margin:24px auto 0;text-align:left}
+.sf label{display:grid;gap:6px;font-size:14px;font-weight:700}
+.sf label small{font-weight:700;font-size:11px;color:#fff;background:#DB1D16;padding:1px 6px;margin-left:6px;border-radius:2px}
+.sf label small.opt{background:#8b8b94}
+.sf input:not([type=checkbox]),.sf select,.sf textarea{width:100%;box-sizing:border-box;font:inherit;font-weight:500;padding:12px 14px;border:1px solid #c9c6bf;border-radius:4px;background:#fff;color:#111}
+.sf textarea{min-height:120px}
+.sf .sf-agree{display:flex;align-items:flex-start;gap:8px;font-weight:500;font-size:13px}
+.sf button{justify-self:center;font:inherit;font-weight:900;font-size:16px;padding:16px 48px;border:0;border-radius:999px;background:#DB1D16;color:#fff;cursor:pointer}
+.sf button:disabled{opacity:.6}
+</style>
+<form class="sf" action="form.php" method="post" data-site-form="pcs" id="pcs-form">
+<label>お申し込み・お問い合わせの種類<small>必須</small><select name="kind" required><option value="">選択してください</option><option>研修のお申し込み</option><option>研修についてのお問い合わせ</option><option>資料がほしい</option><option>その他</option></select></label>
+<label>ご希望の研修<small>必須</small><select name="course" required><option value="">選択してください</option><option>1DAY研修</option><option>はじめてのP.C.S.</option><option>ファーストロールプレワークショップ</option><option>ヒューマンリレーションズワークショップ</option><option>企業別新入社員研修（自社専用・個別型）</option><option>合同新入社員研修（複数社合同・交流型）</option><option>P.C.S.アドバイザー資格取得講座</option><option>P.C.S.認定資格取得講座</option><option>まだ決めていない・相談したい</option></select></label>
+<label>会社名・団体名<small>必須</small><input type="text" name="company" required autocomplete="organization"></label>
+<label>お名前<small>必須</small><input type="text" name="name" required autocomplete="name"></label>
+<label>メールアドレス<small>必須</small><input type="email" name="email" required autocomplete="email"></label>
+<label>電話番号<small class="opt">任意</small><input type="tel" name="tel" autocomplete="tel"></label>
+<label>参加予定の人数<small class="opt">任意</small><input type="text" name="people" placeholder="例：5名"></label>
+<label>ご質問・ご要望<small class="opt">任意</small><textarea name="message"></textarea></label>
+<label class="sf-agree"><input type="checkbox" name="agree" value="同意する"><span><a href="../../privacy.html" target="_blank" rel="noopener">個人情報の取り扱い</a>に同意する</span></label>
+<button type="submit">送信する</button>
+</form>
+    </div>
+  </div>
+</section>
 </main>
 
-<script src="https://code.jquery.com/jquery-3.3.1.js"></script>
-<script>
-  var image = document.getElementsByClassName("thumbnail");
-  new simpleParallax(image);
-</script>
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div class="ft__brand"><img src="assets/wp-content/themes/pcs/images/communia_logo.png" alt=""><div><b>COMMUNIA</b>人と組織の可能性をひらく人財育成プロジェクト</div></div>
+      <a class="ft__mb" href="../../index.html"><img src="../../assets/logo.png" alt="メディアブレイン" width="320" height="55"></a>
+    </div>
+    <nav class="ft__links" aria-label="フッターメニュー">
+      <a href="#about-communia">想い</a><a href="#about">COMMUNIAとは</a><a href="#problem-section">お悩み</a><a href="#pcs">P.C.S.研修</a><a href="#trainer">トレーナー</a><a href="#course">コース</a><a href="#contact">お申し込み・お問い合わせ</a>
+    </nav>
+<nav class="ft__links" aria-label="メディアブレインのページ" data-mb-link><a href="../../solutions.html">課題から探す</a><a href="../../products.html">取り扱い商品・サービス</a><a href="../../service.html">メディアブレインのサービス一覧</a></nav>
+    <p class="copy">©2025 COMMUNIA MediaBrain. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="float"><a href="#contact">研修のお申し込み・お問い合わせ</a></div>
 
 <script>
-  function showForm(type) {
-    const seminarForms = [
-      document.getElementById('seminar-one'),
-      document.getElementById('seminar-two'),
-      document.getElementById('seminar-three'),
-    ];
-    const seminarButtons = [
-      document.getElementById('btn-seminar-one'),
-      document.getElementById('btn-seminar-two'),
-      document.getElementById('btn-seminar-three'),
-    ];
-
-    seminarForms.forEach(form => form.classList.remove('active'));
-    seminarButtons.forEach(btn => btn.classList.remove('btn-active'));
-
-    const formMap = {
-      'seminar-one': 0,
-      'seminar-two': 1,
-      'seminar-three': 2
-    };
-    const index = formMap[type];
-    seminarForms[index].classList.add('active');
-    seminarButtons[index].classList.add('btn-active');
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // スクロールで表示
+  var els = document.querySelectorAll('.rv,.wipe');
+  if (reduce || !('IntersectionObserver' in window)) { els.forEach(function(e){e.classList.add('in')}); }
+  else {
+    var io = new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -10% 0px'});
+    els.forEach(function(e){io.observe(e)});
   }
+  // スマホメニュー
+  var btn = document.querySelector('.sp-btn'), menu = document.getElementById('spmenu');
+  function close(){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.textContent='MENU';}
+  btn.addEventListener('click',function(){var o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.textContent=o?'CLOSE':'MENU';});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close)});
+  // 追従ボタン・ナビの現在地
+  var fl = document.querySelector('.float'), contact = document.getElementById('contact'), near = false;
+  var links = document.querySelectorAll('.side__nav a');
+  var secs = Array.prototype.map.call(links,function(a){return document.querySelector(a.getAttribute('href'))});
+  function upd(){
+    var y = window.scrollY || 0;
+    fl.classList.toggle('is-show', y > 600 && !near);
+    var cur = -1; secs.forEach(function(s,i){ if (s && s.getBoundingClientRect().top < window.innerHeight*.4) cur = i; });
+    links.forEach(function(a,i){a.classList.toggle('is-on', i===cur)});
+  }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(e){near=e[0].isIntersecting;upd();}).observe(contact);
+  window.addEventListener('scroll',upd,{passive:true}); upd();
+  // 背景のゆるいパララックス
+  var bg = document.querySelector('.first__bg');
+  if (!reduce && bg) window.addEventListener('scroll',function(){var r=bg.parentNode.getBoundingClientRect();bg.style.transform='translateY('+(r.top*-.08)+'px)';},{passive:true});
+})();
 </script>
-
-</div>
-
-</section>
-<footer id="footer" class="footer">
-		<section class="copylight">
-        <p>©2025 COMMUNIA MediaBrain. All rights reserved.</p>
-    </section>
-	</footer>
-
-    
-    		<script>
-		jQuery( function( $ ) {
-			$( '.js-responsive-nav' ).responsive_nav( {
-				direction: 'right'
-			} );
-		} );
-		</script>
-		<script id="wp-hooks-js" src="assets/wp-includes/js/dist/hooks.min.js"></script>
-<script id="wp-i18n-js" src="assets/wp-includes/js/dist/i18n.min.js"></script>
-<script id="wp-i18n-js-after">
-wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
-//# sourceURL=wp-i18n-js-after
-</script>
-
-<script id="contact-form-7-js-translations">
-( function( domain, translations ) {
-	var localeData = translations.locale_data[ domain ] || translations.locale_data.messages;
-	localeData[""].domain = domain;
-	wp.i18n.setLocaleData( localeData, domain );
-} )( "contact-form-7", {"translation-revision-date":"2026-10-06 03:34:05+0000","generator":"GlotPress\/4.1.0","domain":"messages","locale_data":{"messages":{"":{"domain":"messages","plural-forms":"nplurals=1; plural=0;","lang":"ja_JP"},"This contact form is placed in the wrong place.":["\u3053\u306e\u30b3\u30f3\u30bf\u30af\u30c8\u30d5\u30a9\u30fc\u30e0\u306f\u9593\u9055\u3063\u305f\u4f4d\u7f6e\u306b\u7f6e\u304b\u308c\u3066\u3044\u307e\u3059\u3002"],"Error:":["\u30a8\u30e9\u30fc:"]}},"comment":{"reference":"includes\/js\/index.js"}} );
-//# sourceURL=contact-form-7-js-translations
-</script>
-
-
-<script id="habakiri-js" src="assets/wp-content/themes/habakiri/js/app.min.js"></script>
-
-<div class="pb-float" aria-label="お申込み・お問い合わせ">
-  <a class="pb-main" href="#contact">研修のお申込み・お問い合わせ</a>
-</div>
-<style>
-
-.pb-float{position:fixed;right:20px;bottom:20px;z-index:10000;display:flex;gap:8px;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s;font-family:'Noto Sans JP',sans-serif}
-.pb-float.is-show{opacity:1;transform:none;pointer-events:auto}
-.pb-float a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px;line-height:1.3;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.18)}
-.pb-float .pb-main{background:#ff3131;color:#fff}
-.pb-float .pb-tel{background:#fff;color:#ff3131;border:2px solid #ff3131}
-.pb-float a:hover,.pb-float a:focus-visible{filter:brightness(1.08);text-decoration:none}
-@media (max-width:768px){
- .pb-float{left:0;right:0;bottom:0;gap:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);box-shadow:0 -2px 12px rgba(0,0,0,.12)}
- .pb-float a{flex:1;min-height:48px;padding:0 10px;font-size:14px;box-shadow:none;border-radius:8px}
- .pb-float .pb-tel{flex:0 0 34%;margin-left:8px}
- body{padding-bottom:72px}
-}
-#contact{scroll-margin-top:90px}
-/* 研修詳細ページ作成に伴い、テーマで非表示の「研修詳細」ボタンを表示 */
-.seminar-content-button{flex-wrap:wrap}
-.seminar-content-button .detail-button{display:flex!important}
-@media (max-width:600px){.seminar-content-button .detail-button,.seminar-content-button .apply-button{width:100%!important;max-width:320px}}
-</style>
-<script>(function(){var b=document.querySelector('.pb-float');if(!b)return;var t=document.querySelector('#contact');var nearForm=false;function u(){var y=window.scrollY||0;b.classList.toggle('is-show',y>480&&!nearForm);}if(t&&'IntersectionObserver'in window){new IntersectionObserver(function(e){nearForm=e[0].isIntersecting;u();},{rootMargin:'0px 0px -20% 0px'}).observe(t);}window.addEventListener('scroll',u,{passive:true});u();})();</script>
+<script src="../../assets/site-form.js" defer></script>
 </body>
-
 </html>

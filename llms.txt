@@ -7,8 +7,8 @@
 - お問い合わせ: https://www.media-b.com/contact.html
 
 ## 事業
-- ビジネスパートナー（OA機器卸売）: 全国の販売店向け。物流センターは山梨県南アルプス市。
-- エリアマーケティング（OA機器・IT直販）: 法人のお客様向けの直販。
+- ビジネスパートナー（オフィス機器・サプライ卸売）: 全国の販売店様向け。オフィス機器・消耗品に加え、メディアブレインのサービスを販売店様に展開。物流センターは山梨県南アルプス市。
+- オフィスコンサルティング（法人直販）: 法人のお客様のオフィスを丸ごと支える直販。
 - デジタルソリューション（ICT）: ビジネスフォン、パソコン、セキュリティ、ホームページ制作など。
 - 飲食事業部: キッチンカーの出店など。
 
@@ -25,7 +25,7 @@
 - [トップ](https://www.media-b.com/)
 - [ENTREPRENEURSHIP 1000](https://www.media-b.com/e1000.html): 1000社1000人のアントレプレナーを目指す取り組み
 - [ビジョン（経営理念・心得・ブランドビジョン）](https://www.media-b.com/vision.html)
-- [事業案内](https://www.media-b.com/business.html): [OA機器卸売（ビジネスパートナー）](https://www.media-b.com/business-bp.html) / [OA機器・IT直販（エリアマーケティング）](https://www.media-b.com/business-am.html) / [ICTソリューション（デジタルソリューション）](https://www.media-b.com/business-it.html) / [飲食事業部](https://www.media-b.com/business-food.html)
+- [事業案内](https://www.media-b.com/business.html): [オフィス機器・サプライ卸売（ビジネスパートナー）](https://www.media-b.com/business-bp.html) / [オフィスコンサルティング（法人直販）](https://www.media-b.com/business-am.html) / [ICTソリューション（デジタルソリューション）](https://www.media-b.com/business-it.html) / [飲食事業部](https://www.media-b.com/business-food.html)
 - [サービス](https://www.media-b.com/service.html)
 - [導入実績](https://www.media-b.com/works.html)
 - [採用情報](https://www.media-b.com/recruit.html) / [採用サイト（募集職種・エントリーフォーム）](https://mb-recruit.com/)
@@ -35,3 +35,89 @@
 - [ブログ](https://www.media-b.com/blog.html): ホームページ運用・ITツール・パソコンの困りごとなどの情報
 - [ご販売店様へ（お取引のご案内）](https://www.media-b.com/partner.html)
 - [お問い合わせ](https://www.media-b.com/contact.html)
+
+## 課題から探す（自動生成）
+- [サービス（課題・商品・業種から探す）](https://www.media-b.com/service.html) / [かんたんセルフチェック](https://www.media-b.com/selfcheck.html)
+- 売上・営業・集客: [ホームページから問い合わせが来ない](https://www.media-b.com/solutions/no-inquiry.html) / [営業が育たず、売上が伸び悩んでいる](https://www.media-b.com/solutions/sales-team.html) / [飲食店の集客・リピーターを増やしたい](https://www.media-b.com/solutions/restaurant.html) / [新規開拓のアポが取れない](https://www.media-b.com/solutions/new-clients.html) / [レジ・会計に時間がかかり、売上の集計も手間](https://www.media-b.com/solutions/store-checkout.html) / [問い合わせ対応の取りこぼしを減らしたい](https://www.media-b.com/solutions/inquiry-miss.html) / [SNS・口コミへの対応が追いつかない](https://www.media-b.com/solutions/sns-review.html) / [展示会・イベントで集めた名刺が成果につながらない](https://www.media-b.com/solutions/event-lead.html) / [来店客・来場者の動きが分からない](https://www.media-b.com/solutions/visitor-analysis.html)
+- 人材・採用・育成: [採用に苦戦している・人が定着しない](https://www.media-b.com/solutions/hiring.html) / [新人・若手が育たない](https://www.media-b.com/solutions/training.html) / [従業員の健康を、会社として守りたい](https://www.media-b.com/solutions/health-care.html) / [評価制度や面談が形だけになっている](https://www.media-b.com/solutions/evaluation.html) / [社員が辞める理由が分からない](https://www.media-b.com/solutions/turnover.html) / [管理職が育たず、現場任せになっている](https://www.media-b.com/solutions/manager-growth.html)
+- 組織・マネジメント: [経営を立て直したい・組織に活気がない](https://www.media-b.com/solutions/management.html) / [経営理念が社員に浸透しない](https://www.media-b.com/solutions/inner-branding.html) / [社内の情報共有がうまくいかない](https://www.media-b.com/solutions/info-share.html) / [事業承継・後継者の育成が進まない](https://www.media-b.com/solutions/succession.html) / [会議以外の社内コミュニケーションが足りない](https://www.media-b.com/solutions/internal-comm.html)
+- コスト削減: [印刷・コピーのコストが読めない](https://www.media-b.com/solutions/paper-cost.html) / [電気代がかさむ](https://www.media-b.com/solutions/energy-cost.html) / [電話・通信の契約と費用を見直したい](https://www.media-b.com/solutions/phone-cost.html) / [脱炭素・省エネへの取り組みを求められている](https://www.media-b.com/solutions/decarbon.html)
+- DX・業務効率化: [機器が止まると仕事が止まる](https://www.media-b.com/solutions/downtime.html) / [会議が長く、資料ばかり増える](https://www.media-b.com/solutions/meeting.html) / [紙と手作業の事務が多い](https://www.media-b.com/solutions/paperwork.html) / [拠点間・外出先とのやりとりがスムーズでない](https://www.media-b.com/solutions/remote-work.html) / [製造・物流の現場の手間を減らしたい](https://www.media-b.com/solutions/factory.html) / [在庫管理・棚卸に時間がかかる](https://www.media-b.com/solutions/inventory.html) / [Excel管理が属人化している](https://www.media-b.com/solutions/excel-person.html) / [学校・教室のICT環境を整えたい](https://www.media-b.com/solutions/school-ict.html) / [建設現場の情報共有・写真管理が大変](https://www.media-b.com/solutions/construction-share.html) / [工場の設備点検の記録が紙で、属人的](https://www.media-b.com/solutions/equipment-check.html) / [倉庫のピッキング・在庫のミスが減らない](https://www.media-b.com/solutions/picking-error.html) / [店舗の人手不足を、省人化で補いたい](https://www.media-b.com/solutions/store-staff.html) / [介護記録の手間が大きく、残業につながる](https://www.media-b.com/solutions/care-record.html) / [学校の連絡・配布物の手間を減らしたい](https://www.media-b.com/solutions/school-notice.html) / [社用車・移動の管理が人頼り](https://www.media-b.com/solutions/vehicle-manage.html) / [会議の資料印刷・配布・議事録の手間](https://www.media-b.com/solutions/paperless-meeting.html) / [書類が探せない・保管場所が足りない](https://www.media-b.com/solutions/document-find.html)
+- 情報セキュリティ・安全管理: [サイバー攻撃・情報漏えいが心配](https://www.media-b.com/solutions/cyber-security.html) / [社用スマホの管理が行き届かない](https://www.media-b.com/solutions/mobile-manage.html) / [防犯・夜間や離れた場所の様子が心配](https://www.media-b.com/solutions/surveillance.html) / [アルコールチェックの記録と管理が負担](https://www.media-b.com/solutions/alcohol-check.html) / [災害時・緊急時の備えが決まっていない](https://www.media-b.com/solutions/bcp.html) / [データのバックアップが取れているか不安](https://www.media-b.com/solutions/backup.html)
+- 働く環境・オフィス: [移転・増床・レイアウト変更を控えている](https://www.media-b.com/solutions/office-move.html) / [人が集まる場所の空気が気になる](https://www.media-b.com/solutions/air-quality.html) / [夏の暑さ・熱中症が心配](https://www.media-b.com/solutions/heat-stroke.html) / [女性がもっと働きやすい職場にしたい](https://www.media-b.com/solutions/women-workplace.html) / [介護・医療施設の見守りと衛生を整えたい](https://www.media-b.com/solutions/care-watch.html) / [飲食店の厨房の負担を軽くしたい](https://www.media-b.com/solutions/kitchen-load.html) / [医療・介護の呼び出しや連絡が行き違う](https://www.media-b.com/solutions/care-call.html)
+- 顧客対応・ブランディング: [店頭・受付で、伝えたいことが伝わらない](https://www.media-b.com/solutions/storefront.html) / [窓口・電話対応で従業員が疲弊している](https://www.media-b.com/solutions/customer-harassment.html) / [会社の魅力・強みが外に伝わらない](https://www.media-b.com/solutions/brand-message.html) / [窓口・店頭の待ち時間や混雑が気になる](https://www.media-b.com/solutions/waiting-line.html) / [自治体・公共窓口の案内が分かりにくい](https://www.media-b.com/solutions/public-guide.html) / [来客・受付の対応に人が取られる](https://www.media-b.com/solutions/reception.html)
+- AI活用: [生成AIを試したが、社内に広がらない](https://www.media-b.com/solutions/ai-spread.html) / [AIを使いたいが、情報漏えいが心配](https://www.media-b.com/solutions/ai-security.html) / [社内の「あの資料どこ？」が多い](https://www.media-b.com/solutions/ai-knowledge-find.html) / [問い合わせへの返信に時間がかかる](https://www.media-b.com/solutions/ai-reply.html) / [議事録や日報を書く時間が長い](https://www.media-b.com/solutions/ai-minutes.html) / [電話の取り次ぎで、仕事が中断される](https://www.media-b.com/solutions/ai-phone-interrupt.html) / [写真での確認作業に時間がかかる](https://www.media-b.com/solutions/ai-photo-check.html) / [データはあるのに、活かせていない](https://www.media-b.com/solutions/ai-data-use.html)
+
+## AIアプリ開発（自動生成）
+- [AIアプリ開発](https://www.media-b.com/ai-dev.html): 生成AI・業務支援AIの導入と開発
+- [AIサービス早見表](https://www.media-b.com/ai-dev/map.html) / [AI活用のよくあるご質問](https://www.media-b.com/ai-dev/faq.html) / [AI用語集](https://www.media-b.com/ai-dev/glossary.html)
+- [社内ナレッジAI](https://www.media-b.com/ai-dev/knowledge.html): 「あの資料どこ？」を、なくす。
+- [問い合わせ対応AI](https://www.media-b.com/ai-dev/chat.html): 一次回答はAIに、判断は人に。
+- [文書づくり・要約](https://www.media-b.com/ai-dev/document.html): 書く時間を、考える時間に。
+- [営業支援AI](https://www.media-b.com/ai-dev/sales.html): 営業の行動を、AIで支える。
+- [業務アプリ × AI](https://www.media-b.com/ai-dev/app.html): 紙とExcelの業務を、アプリに。
+- [帳票・データの読み取り](https://www.media-b.com/ai-dev/reading.html): 紙の入力を、減らす。
+- [自社専用のAIアプリ](https://www.media-b.com/ai-dev/custom.html): 合うものがないなら、一緒につくる。
+- [AI活用のルールと研修](https://www.media-b.com/ai-dev/literacy.html): 安心して使える、土台づくり。
+- [音声AI（会議・電話の文字起こしと要約）](https://www.media-b.com/ai-dev/voice.html): 話した内容を、すぐ使える文章に。
+- [電話応対AI](https://www.media-b.com/ai-dev/phone.html): 出られない電話を、取りこぼさない。
+- [画像認識AI](https://www.media-b.com/ai-dev/vision.html): 目で見る確認を、AIが手伝う。
+- [データ分析・需要予測AI](https://www.media-b.com/ai-dev/forecast.html): 勘と経験に、データの裏づけを。
+- [業務自動化（RPA×AI）](https://www.media-b.com/ai-dev/rpa.html): 繰り返しの作業は、ロボットとAIに。
+- [マーケティングAI](https://www.media-b.com/ai-dev/marketing.html): 発信のたたき台を、すばやく。
+- [採用支援AI](https://www.media-b.com/ai-dev/hiring.html): 採用の手間を減らし、人が向き合う時間を増やす。
+- [翻訳・多言語対応AI](https://www.media-b.com/ai-dev/translate.html): 言葉の壁を、やさしく越える。
+- [研修・教育コンテンツAI](https://www.media-b.com/ai-dev/training-ai.html): マニュアルを、使える研修に。
+- [AIカメラ・サイネージ連携](https://www.media-b.com/ai-dev/signage-ai.html): 人の流れを知り、伝え方を変える。
+- [経理・請求書処理AI](https://www.media-b.com/ai-dev/accounting.html): 入力の手間を減らし、確認に時間を使う。
+- [見積・提案書づくりAI](https://www.media-b.com/ai-dev/quote.html): 提案のたたき台を、すばやく。
+- [顧客データ活用AI](https://www.media-b.com/ai-dev/crm.html): 記録を、次の一手に変える。
+- [現場の安全管理AI（危険予知・ヒヤリハットの整理）](https://www.media-b.com/ai-dev/safety.html): 現場の気づきを、次の安全につなげる。
+- [AIエージェント（複数の手順をまたぐ業務の補助）](https://www.media-b.com/ai-dev/agent.html): 手順の多い業務を、確認しながら任せる。
+- [社内ITヘルプデスクAI（パソコン・複合機・ネットワーク）](https://www.media-b.com/ai-dev/helpdesk.html): 「これ、どうすれば？」にまず答える。
+- [シフト作成AI（勤務表のたたき台づくり）](https://www.media-b.com/ai-dev/shift.html): シフトの組み合わせ探しを、任せる。
+- [口コミ・アンケート分析AI（お客様の声を整理）](https://www.media-b.com/ai-dev/survey.html): 集まった声を、次の一手に。
+- [電力・空調の見える化AI（節電の打ち手を考える補助）](https://www.media-b.com/ai-dev/energy-ai.html): 電気の使い方を、見えるところから。
+- [在庫・発注の補助AI](https://www.media-b.com/ai-dev/inventory.html): 発注の迷いに、目安を添える。
+- [書類チェックの補助AI](https://www.media-b.com/ai-dev/contract.html): 確認作業の見落としを、減らす。
+- [経営ダッシュボード×AI](https://www.media-b.com/ai-dev/dashboard.html): 数字の変化に、気づける画面を。
+- [介護・福祉向けAIパッケージ](https://www.media-b.com/ai-dev/pkg-care.html): 記録の時間を、ご利用者と向き合う時間に。
+- [建設・不動産向けAIパッケージ](https://www.media-b.com/ai-dev/pkg-build.html): 現場の記録を、事務所で迷わない形に。
+- [小売・飲食向けAIパッケージ](https://www.media-b.com/ai-dev/pkg-retail.html): 店の仕事を、少しずつ手放せる形に。
+- [宿泊・観光向けAIパッケージ](https://www.media-b.com/ai-dev/pkg-tourism.html): おもてなしの時間を、案内の手間から取り戻す。
+- [学校・教育向けAIパッケージ](https://www.media-b.com/ai-dev/pkg-school.html): 子どもと向き合う時間のために、文書の手間を軽く。
+- [製造・物流向けAIパッケージ](https://www.media-b.com/ai-dev/pkg-maker.html): 現場の確認と記録を、続けやすい形に。
+- [一般オフィス向けAIパッケージ](https://www.media-b.com/ai-dev/pkg-office.html): 「あの資料どこ？」を、社内で探しやすく。
+- [自治体・公共向けAIパッケージ](https://www.media-b.com/ai-dev/pkg-public.html): 住民への案内を、わかりやすく、公平に。
+- [農業・食品向けAIパッケージ](https://www.media-b.com/ai-dev/pkg-agri.html): 育てる時間を守りながら、伝える・届ける手間を軽く。
+- [商談ロールプレイAI](https://www.media-b.com/ai-dev/roleplay.html): 商談の練習相手を、いつでも。
+- [メール返信AI](https://www.media-b.com/ai-dev/email.html): メールの返信を、早く、ていねいに。
+- [新人オンボーディングAI](https://www.media-b.com/ai-dev/onboarding.html): 入社直後の「聞きにくい」を、なくす。
+
+## 業種から探す（自動生成）
+- [一般オフィス](https://www.media-b.com/industry/office.html): 毎日使うオフィス環境を、ひとつの窓口で
+- [建設・不動産](https://www.media-b.com/industry/build.html): 現場と事務所を、無理なくつなぐ
+- [製造・物流](https://www.media-b.com/industry/maker.html): 現場のムダを見つけて、減らしていく
+- [小売・飲食](https://www.media-b.com/industry/retail.html): お店の「もっと伝わる」を増やす
+- [医療・介護・福祉](https://www.media-b.com/industry/care.html): 現場の手間を減らし、人に向き合う時間を
+- [学校・教育](https://www.media-b.com/industry/edu.html): 学びの場を、使いやすく整える
+- [自治体・公共](https://www.media-b.com/industry/public.html): 窓口も庁内も、わかりやすく安心に
+- [宿泊・観光](https://www.media-b.com/industry/tourism.html): お客様を迎える現場を、無理なく支える
+- [農業・食品](https://www.media-b.com/industry/agri.html): 育てる、つくる、届ける仕事を、一緒に整える
+
+## 取り扱い商品・サービス（自動生成）
+- [印刷・複合機・OA機器](https://www.media-b.com/products.html#pc-print): 複合機・プリンター・スキャナーから、消耗品・修理・レンタルまで
+- [パソコン・電話・通信](https://www.media-b.com/products.html#pc-ict): パソコン、ビジネスフォン、法人向けスマートフォンまで
+- [パソコン周辺機器・ネットワーク](https://www.media-b.com/products.html#pc-device): パソコン・モニター・Web会議の機器から、Wi-Fi・サーバー・初期設定まで
+- [事務機器・オフィス用品](https://www.media-b.com/products.html#pc-supply): シュレッダー、ラベルプリンター、タイムレコーダーから、用紙・消耗品まで
+- [セキュリティ・安全管理](https://www.media-b.com/products.html#pc-security): サイバー攻撃への備えから、防犯カメラ、アルコールチェックまで
+- [AI活用・AIアプリ開発](https://www.media-b.com/products.html#pc-ai): 社内ナレッジ、問い合わせ・電話応対、文書・音声、営業・採用、画像認識・需要予測、RPA×AIまで
+- [会議・オフィスDX](https://www.media-b.com/products.html#pc-meeting): 電子黒板、Web会議、議事録づくり、業務アプリ、AIまで
+- [ディスプレイ・サイネージ](https://www.media-b.com/products.html#pc-display): 店頭・受付・施設で、伝えたいことを映す
+- [店舗・流通](https://www.media-b.com/products.html#pc-store): レジ・POSから、呼び出し、厨房、駐車場まで
+- [製造・物流の現場](https://www.media-b.com/products.html#pc-factory): 生産管理、設備点検、搬送・ピッキングの自動化まで
+- [空気・空調・オフィス環境](https://www.media-b.com/products.html#pc-env): オフィスのレイアウト・家具から、空気清浄機、空調管理まで
+- [働く人の健康・ヘルスケア](https://www.media-b.com/products.html#pc-health): 暑さ対策や健康管理、女性が働きやすい職場づくりに
+- [エネルギー・節電](https://www.media-b.com/products.html#pc-energy): 空調の節電、太陽光発電、LED照明まで
+- [Web・集客・ブランディング](https://www.media-b.com/products.html#pc-web): ホームページ、ブランディング、社内報まで
+- [営業・人材育成・組織づくり](https://www.media-b.com/products.html#pc-people): 営業の仕組み、人財育成、理念浸透、カスハラ対策まで

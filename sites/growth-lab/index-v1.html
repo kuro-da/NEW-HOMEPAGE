@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Growth Lab｜山梨のお店を、デジタルで育てる｜メディアブレイン</title>
+<meta name="description" content="山梨のお店のデジタル支援「Growth Lab」。飲食・美容・小売・車の整備・治療院・教室など、店舗ビジネスのGoogleマップ(MEO)対策、LINE公式アカウント・デジタルスタンプカード、SNS・ショート動画の発信を支援します。メディアブレインは自社でもカフェ「marimo café &amp; dining」などの飲食店を運営しています。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Growth Lab｜山梨のお店を、デジタルで育てる">
+<meta property="og:description" content="山梨のお店のGoogleマップ(MEO)対策、LINE公式アカウント、SNS発信を支援します。メディアブレインは自社でも飲食店を運営しています。">
+<meta property="og:image" content="../../assets/business/food-marimo-1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/wp-content/uploads/2021/04/cropped-favicon-1-32x32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/wp-content/uploads/2021/04/cropped-favicon-1-180x180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --paper:#efefea;--paper2:#e6e6df;--line:rgba(17,17,17,.09);--ink:#111;--sub:#555;
+  --g:#07964a;--g-deep:#05612f;--g-pale:#d8efe0;--red:#DB1D16;--white:#fff;
+  --en:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --ja:'Noto Sans JP','Hiragino Sans',sans-serif;
+  --pad:clamp(16px,4vw,56px);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--ja);color:var(--ink);background:var(--paper);line-height:1.8;font-size:16px;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.grid-bg{background-color:var(--paper);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.en{font-family:var(--en);letter-spacing:-.02em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- header ---------- */
+.hd{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--pad);transition:background .3s,box-shadow .3s}
+.hd.is-solid{background:rgba(239,239,234,.92);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
+.hd-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.hd-logo b{font-family:var(--en);font-weight:900;font-size:22px;letter-spacing:-.04em;line-height:1}
+.hd-logo span{display:inline-block;background:var(--red);color:#fff;font:800 10px/1 var(--en);letter-spacing:.06em;padding:5px 6px}
+.hd-nav{display:flex;gap:22px;font:700 13px/1 var(--en);letter-spacing:.04em}
+.hd-nav a{text-decoration:none;position:relative}
+.hd-nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:2px;background:var(--g);transition:right .3s}
+.hd-nav a:hover::after{right:0}
+.hd-cta{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:10px 18px;border-radius:999px;white-space:nowrap}
+.hd-cta:hover{background:var(--g)}
+@media (max-width:900px){.hd-nav{display:none}}
+@media (max-width:420px){.hd-cta{padding:9px 14px;font-size:12px}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;padding:96px var(--pad) 0;display:flex;flex-direction:column;overflow:hidden}
+.hero-in{position:relative;flex:1;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:24px;max-width:1320px;margin:0 auto;width:100%;padding-bottom:40px}
+.hero-title{position:relative;z-index:3;font-family:var(--en);font-weight:900;color:var(--g);font-size:clamp(70px,13vw,210px);line-height:.82;letter-spacing:-.055em;pointer-events:none;white-space:nowrap}
+.hero-title .row{display:block;overflow:hidden;padding:.02em 0 .04em}
+.hero-title .ch{display:inline-block;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero-title .row:nth-child(2){padding-left:.9em}
+@keyframes up{to{transform:none}}
+.hero-photo{position:absolute;z-index:2;left:26%;top:50%;width:min(32vw,430px);aspect-ratio:1/1.08;transform:translate(-10%,-46%)}
+.hero-photo .blob{position:absolute;inset:6% -8% -6% 10%;background:var(--ink);border-radius:58% 42% 47% 53%/45% 52% 48% 55%;animation:morph 14s ease-in-out infinite}
+.hero-photo .pic{position:absolute;inset:0;border-radius:44% 56% 52% 48%/56% 44% 56% 44%;overflow:hidden;animation:morph 12s ease-in-out infinite reverse}
+.hero-photo .pic img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+@keyframes morph{50%{border-radius:42% 58% 60% 40%/52% 40% 60% 48%}}
+.hero-copy{position:relative;z-index:4;max-width:420px;justify-self:end;animation:fade 1s .7s both}
+@keyframes fade{from{opacity:0;transform:translateY(24px)}}
+.hero-copy .kicker{display:inline-flex;align-items:center;gap:8px;font:800 12px/1 var(--en);letter-spacing:.12em;margin-bottom:18px}
+.hero-copy .kicker i{width:8px;height:8px;border-radius:50%;background:var(--red)}
+.hero-copy h1{font-size:clamp(24px,2.6vw,36px);font-weight:900;line-height:1.45;letter-spacing:.02em;margin-bottom:16px}
+.hero-copy p{font-size:15px;color:#333;margin-bottom:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--g);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:15px 28px;border-radius:999px;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--g-deep)}
+.btn .arr{display:inline-block;transition:transform .2s}
+.btn:hover .arr{transform:translateX(4px)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.vert{position:absolute;left:calc(var(--pad) - 6px);bottom:96px;z-index:4;writing-mode:vertical-rl;transform:rotate(180deg);font:800 12px/1 var(--en);letter-spacing:.2em}
+.ring{position:absolute;right:var(--pad);bottom:88px;z-index:4;width:112px;height:112px;text-decoration:none}
+.ring svg.txt{width:100%;height:100%;animation:spin 16s linear infinite}
+.ring .arw{position:absolute;inset:0;margin:auto;width:44px;height:44px;border-radius:50%;background:var(--g);display:grid;place-items:center;color:#fff;font-size:20px;font-weight:700}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pin{position:absolute;z-index:3;width:42px;height:70px;animation:bob 3.6s ease-in-out infinite}
+.pin::before{content:"";position:absolute;left:50%;top:0;width:42px;height:42px;margin-left:-21px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ff8a80 0 12%,#f2453d 32%,var(--red) 58%,#8f0f0b 100%);box-shadow:0 6px 10px rgba(0,0,0,.18)}
+.pin::after{content:"";position:absolute;left:50%;top:38px;width:4px;height:32px;margin-left:-2px;border-radius:2px;background:linear-gradient(90deg,#9a9a9a,#e6e6e6,#8a8a8a)}
+@keyframes bob{50%{translate:0 -10px}}
+.hero .pin.p1{left:55%;top:16%}
+.hero .pin.p2{left:8%;top:62%;transform:scale(.7);animation-delay:-1.4s}
+
+/* marquee */
+.mq{position:relative;z-index:5;background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;border-top:2px solid var(--ink)}
+.mq-track{display:inline-flex;animation:mq 38s linear infinite;padding:14px 0}
+.mq-track span{font:800 15px/1 var(--en);letter-spacing:.06em;padding:0 22px;display:inline-flex;align-items:center;gap:22px}
+.mq-track span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--g)}
+.mq-track span.r::after{background:var(--red)}
+.mq.light{background:var(--g);color:#fff}
+.mq.light .mq-track span::after{background:#fff}
+.mq.rev .mq-track{animation-direction:reverse}
+@keyframes mq{to{transform:translateX(-50%)}}
+.dither{height:18px;background-image:radial-gradient(var(--ink) 38%,transparent 40%),radial-gradient(var(--ink) 38%,transparent 40%);background-size:6px 6px;background-position:0 0,3px 3px;opacity:.85}
+
+@media (max-width:900px){
+  .hero{padding-top:84px}
+  .hero-in{grid-template-columns:1fr;align-content:start;gap:0;padding-bottom:150px}
+  .hero-title{font-size:clamp(64px,21vw,170px)}
+  .hero-title .row:nth-child(2){padding-left:.5em}
+  .hero-photo{position:relative;left:auto;top:auto;transform:none;width:min(62vw,300px);margin:-34px 0 0 auto}
+  .hero-copy{justify-self:start;margin-top:24px}
+  .vert{display:none}
+  .ring{width:92px;height:92px;bottom:70px}
+  .hero .pin.p1{left:12%;right:auto;top:330px}
+  .hero .pin.p2{display:none}
+}
+
+/* ---------- section common ---------- */
+.sec{position:relative;padding:clamp(80px,11vw,160px) 0}
+.sec-head{display:grid;grid-template-columns:auto 1fr;gap:12px 28px;align-items:end;margin-bottom:clamp(40px,6vw,72px)}
+.sec-no{font:900 clamp(15px,1.4vw,18px)/1 var(--en);letter-spacing:.08em;display:flex;align-items:center;gap:10px;grid-column:1/-1}
+.sec-no::before{content:"";width:34px;height:2px;background:currentColor}
+.sec-en{font:900 clamp(56px,11vw,168px)/.82 var(--en);letter-spacing:-.055em;color:var(--g)}
+.sec-ja{font-size:clamp(20px,2.4vw,30px);font-weight:900;line-height:1.5;padding-bottom:.6em}
+.lead{font-size:clamp(15px,1.3vw,17px);max-width:720px;color:#333}
+@media (max-width:700px){.sec-head{grid-template-columns:1fr}.sec-ja{padding-bottom:0}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.is-in{opacity:1;transform:none}
+.wipe{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1)}
+.wipe.is-in{clip-path:inset(0 0 0 0)}
+
+/* ---------- issues ---------- */
+.issues{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.issue{position:relative;background:#fff;border:2px solid var(--ink);padding:28px 24px 26px;min-height:200px;transition:transform .25s,box-shadow .25s}
+.issue:hover{transform:translate(-4px,-4px) rotate(0deg)!important;box-shadow:8px 8px 0 var(--ink)}
+.issue .n{font:900 44px/1 var(--en);letter-spacing:-.04em;color:var(--g);display:block;margin-bottom:14px}
+.issue p{font-weight:700;font-size:17px;line-height:1.65}
+.issue small{display:block;margin-top:10px;font-size:13px;color:var(--sub);font-weight:400;line-height:1.7}
+.issue:nth-child(odd){transform:rotate(-.6deg)}
+.issue:nth-child(even){transform:rotate(.7deg)}
+.issue.rv{opacity:0}
+.issue.rv.is-in{opacity:1}
+.why{margin-top:56px;display:grid;grid-template-columns:auto 1fr;gap:24px 40px;align-items:center;background:var(--ink);color:#fff;padding:clamp(28px,4vw,48px)}
+.why b{font:900 clamp(28px,3.4vw,44px)/1 var(--en);letter-spacing:-.04em;color:var(--g-pale)}
+.why p{font-size:clamp(15px,1.4vw,18px);line-height:1.9}
+.why p strong{color:#fff;background:linear-gradient(transparent 62%,var(--g) 62%)}
+@media (max-width:900px){.issues{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.issues{grid-template-columns:1fr}.issue{min-height:0}.why{grid-template-columns:1fr}}
+
+/* ---------- services ---------- */
+.svc{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,90px);align-items:center;padding:clamp(48px,7vw,96px) 0;border-top:2px solid var(--ink)}
+.svc:nth-of-type(even) .svc-visual{order:2}
+.svc-visual{position:relative;display:grid;place-items:center;min-height:460px}
+.svc-visual .bg-no{position:absolute;inset:0;display:grid;place-items:center;font:900 clamp(180px,26vw,360px)/1 var(--en);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px rgba(17,17,17,.14);user-select:none}
+.svc-tag{display:inline-flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.svc-tag span{font:800 12px/1 var(--en);letter-spacing:.08em;border:2px solid var(--ink);padding:6px 10px;background:#fff}
+.svc h3{font-size:clamp(22px,2.6vw,32px);font-weight:900;line-height:1.45;margin-bottom:14px}
+.svc h3 em{font-style:normal;color:var(--g)}
+.svc .desc{color:#333;margin-bottom:22px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.stat{background:#fff;border:2px solid var(--ink);padding:18px 18px 16px}
+.stat .num{font:900 clamp(34px,4vw,50px)/1 var(--en);letter-spacing:-.04em;color:var(--g);margin-bottom:10px}
+.stat .lab{font-size:13px;line-height:1.7}
+.stat .lab .note{display:block;color:var(--sub);font-size:12px;margin-top:4px}
+.future{background:var(--g-pale);border-left:6px solid var(--g);padding:20px 22px}
+.future h4{font:800 13px/1 var(--en);letter-spacing:.1em;margin-bottom:12px}
+.future h4 span{font-family:var(--ja);font-size:14px;letter-spacing:.02em;margin-left:8px}
+.future li{list-style:none;position:relative;padding-left:22px;font-size:14.5px;line-height:1.75;margin-bottom:6px}
+.future li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:10px;border-radius:50%;background:var(--g)}
+@media (max-width:900px){.svc{grid-template-columns:1fr}.svc:nth-of-type(even) .svc-visual{order:0}.svc-visual{min-height:400px}}
+@media (max-width:420px){.stats{grid-template-columns:1fr}}
+
+/* phone mockups */
+.phone{position:relative;z-index:2;width:250px;height:470px;border-radius:38px;background:var(--ink);padding:12px;box-shadow:18px 18px 0 rgba(7,150,74,.25);transform:rotate(-4deg)}
+.svc:nth-of-type(even) .phone{transform:rotate(4deg)}
+.screen{position:relative;width:100%;height:100%;border-radius:28px;overflow:hidden;background:#fff}
+.screen .bar{height:26px;display:flex;justify-content:center;align-items:center}
+.screen .bar i{width:70px;height:16px;border-radius:10px;background:var(--ink)}
+.map{position:absolute;inset:26px 0 0;background-color:#e9f1e5;background-image:linear-gradient(rgba(0,0,0,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.06) 1px,transparent 1px);background-size:26px 26px}
+.map .road{position:absolute;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.map .r1{left:-10%;right:-10%;top:38%;height:14px;transform:rotate(-14deg)}
+.map .r2{top:-10%;bottom:-10%;left:58%;width:12px;transform:rotate(8deg)}
+.map .pin{left:50%;top:22%;margin-left:-21px;transform:scale(.8)}
+.place{position:absolute;left:12px;right:12px;bottom:12px;background:#fff;border-radius:16px;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.place .ph{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:10px}
+.place .ph img{aspect-ratio:1;object-fit:cover;border-radius:6px;width:100%}
+.place b{display:block;font-size:13px;line-height:1.3}
+.place .ln{height:7px;border-radius:4px;background:#e4e4e0;margin-top:7px}
+.place .ln.s{width:60%}
+.place .chip{display:inline-block;margin-top:9px;font-size:10px;font-weight:700;color:var(--g-deep);background:var(--g-pale);padding:3px 8px;border-radius:999px}
+.card-scr{position:absolute;inset:26px 0 0;background:#f4f8f2;padding:16px 14px}
+.member{background:var(--g);color:#fff;border-radius:16px;padding:14px;margin-bottom:14px}
+.member small{font:800 10px/1 var(--en);letter-spacing:.1em;opacity:.85}
+.member b{display:block;font-size:15px;margin-top:6px}
+.member .qr{margin-top:10px;width:58px;height:58px;background:#fff;padding:5px;border-radius:6px;background-image:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px),repeating-linear-gradient(0deg,#fff 0 3px,transparent 3px 6px);background-clip:content-box}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;background:#fff;border-radius:14px;padding:12px}
+.stamps i{aspect-ratio:1;border-radius:50%;border:2px dashed #cfd8cb}
+.stamps i.on{border:0;background:radial-gradient(circle at 35% 30%,#fff6 0 12%,transparent 13%),var(--red);transform:scale(0);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.is-in .stamps i.on{transform:scale(1)}
+.is-in .stamps i.on:nth-child(2){transition-delay:.15s}.is-in .stamps i.on:nth-child(3){transition-delay:.3s}.is-in .stamps i.on:nth-child(4){transition-delay:.45s}
+.msg{margin-top:12px;background:#fff;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:11.5px;line-height:1.6;box-shadow:0 2px 0 rgba(0,0,0,.05)}
+.msg .ln{height:7px;border-radius:4px;background:#e4e4e0;margin-top:6px}
+.reel{position:absolute;inset:0}
+.reel img{width:100%;height:100%;object-fit:cover}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.6))}
+.reel .play{position:absolute;z-index:2;left:50%;top:44%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center}
+.reel .play::before{content:"";margin-left:5px;border-left:18px solid var(--ink);border-top:11px solid transparent;border-bottom:11px solid transparent}
+.reel .cap{position:absolute;z-index:2;left:14px;right:56px;bottom:22px;color:#fff;font-size:12px;font-weight:700;line-height:1.5}
+.reel .cap .ln{height:6px;border-radius:3px;background:rgba(255,255,255,.6);margin-top:6px;width:80%}
+.reel .side{position:absolute;z-index:2;right:12px;bottom:26px;display:grid;gap:14px}
+.reel .side i{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.85)}
+.reel .prog{position:absolute;z-index:2;left:12px;right:12px;bottom:10px;height:3px;background:rgba(255,255,255,.35);border-radius:2px;overflow:hidden}
+.reel .prog::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:prog 6s linear infinite}
+@keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* ---------- genre ---------- */
+.gn-ui{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);align-items:start}
+.gn-list{display:flex;flex-direction:column;border-top:2px solid var(--ink);position:sticky;top:84px}
+.gn-tab{appearance:none;background:none;border:0;border-bottom:2px solid var(--ink);color:inherit;font:inherit;text-align:left;cursor:pointer;display:grid;grid-template-columns:30px 1fr;align-items:baseline;gap:2px 10px;padding:14px 6px;transition:background .2s,padding .25s,color .2s}
+.gn-tab .no{font:800 12px/1 var(--en);color:var(--sub)}
+.gn-tab b{font:900 clamp(22px,2.4vw,32px)/1.05 var(--en);letter-spacing:-.04em}
+.gn-tab small{grid-column:2;font-size:13px;font-weight:700;color:var(--sub)}
+.gn-tab:hover b{color:var(--g)}
+.gn-tab[aria-selected=true]{background:var(--ink);color:#fff;padding-left:16px}
+.gn-tab[aria-selected=true] b{color:var(--g-pale)}
+.gn-tab[aria-selected=true] .no,.gn-tab[aria-selected=true] small{color:#ccc}
+.gn-panel{background:#fff;border:2px solid var(--ink);scroll-margin-top:90px}
+.gn-panel + .gn-panel{margin-top:24px}
+.js-gn .gn-panel + .gn-panel{margin-top:0}
+.js-gn .gn-panel.is-on{animation:gnIn .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes gnIn{from{opacity:0;transform:translateY(18px)}}
+.gp-ph{position:relative;aspect-ratio:21/9;overflow:hidden;border-bottom:2px solid var(--ink);margin:0}
+.gp-ph img{width:100%;height:100%;object-fit:cover}
+.gp-ph figcaption{position:absolute;left:0;bottom:0;background:var(--ink);color:#fff;font:900 clamp(22px,3vw,40px)/1 var(--en);letter-spacing:-.04em;padding:12px 16px 10px}
+.gp-body{padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:1fr 1.25fr;gap:22px 32px}
+.gp-body h3{grid-column:1/-1;font-size:clamp(20px,2.2vw,28px);font-weight:900;line-height:1.4}
+.gp-body h4{font:800 12px/1 var(--en);letter-spacing:.1em;margin-bottom:12px;color:var(--g-deep)}
+.gp-body h4 span{font-family:var(--ja);font-size:13px;letter-spacing:.02em;margin-left:6px;color:var(--ink)}
+.gp-pain li{list-style:none;position:relative;padding:0 0 10px 20px;font-size:14.5px;line-height:1.7;font-weight:700}
+.gp-pain li::before{content:"";position:absolute;left:0;top:.75em;width:10px;height:2px;background:var(--red)}
+.gp-sup li{list-style:none;border-top:1px solid #ddd;padding:9px 0;font-size:14px;line-height:1.65}
+.gp-sup li:last-child{border-bottom:1px solid #ddd}
+.gp-sup b{display:block;font-size:14.5px}
+.gp-sup span{color:#444}
+.gp-links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gp-links a.sm{font-size:13px;font-weight:700;text-decoration:none;border:2px solid var(--ink);padding:7px 12px;background:#fff}
+.gp-links a.sm:hover{background:var(--ink);color:#fff}
+.gp-links .btn{margin-left:auto;padding:12px 22px;font-size:14px}
+.gn-note{margin-top:18px;font-size:13px;color:var(--sub)}
+@media (max-width:900px){
+  .gn-ui{grid-template-columns:1fr}
+  .gn-list{position:static;flex-direction:row;flex-wrap:wrap;gap:8px;border-top:0}
+  .gn-tab{display:block;border:2px solid var(--ink);padding:9px 12px;background:#fff}
+  .gn-tab .no{display:none}
+  .gn-tab b{font-size:15px}
+  .gn-tab small{display:block;font-size:11px;margin-top:3px}
+  .gn-tab[aria-selected=true]{padding-left:12px}
+  .gp-body{grid-template-columns:1fr}
+  .gp-links .btn{margin-left:0;width:100%}
+}
+.more{margin-top:clamp(40px,6vw,72px);border-top:2px solid var(--ink);padding-top:clamp(32px,5vw,56px)}
+.more-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;font-size:clamp(18px,2vw,24px);font-weight:900;line-height:1.5;margin-bottom:22px}
+.more-h .en{font:900 clamp(34px,4.4vw,60px)/1 var(--en);color:var(--g)}
+.more-g{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.more-g a{display:block;background:#fff;border:2px solid var(--ink);padding:18px 18px 16px;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.more-g a:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--g)}
+.more-g small{display:block;font:800 11px/1 var(--en);letter-spacing:.1em;color:var(--sub);margin-bottom:8px}
+.more-g b{display:block;font-size:16px;line-height:1.45;margin-bottom:6px}
+.more-g span{display:block;font-size:13px;color:#444;line-height:1.7}
+@media (max-width:900px){.more-g{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.more-g{grid-template-columns:1fr}}
+
+/* ---------- marimo ---------- */
+.mrm{background:var(--ink);color:#fff;overflow-x:clip}
+.mrm .sec-en{color:#fff}
+.mrm .sec-en em{font-style:normal;color:var(--g)}
+.mrm .lead{color:#ddd}
+.mrm-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:center;margin-bottom:clamp(56px,8vw,110px)}
+.mrm-intro .ph{position:relative}
+.mrm-intro .ph img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.mrm-intro .ph .logo{position:absolute;right:-14px;bottom:-22px;width:120px;height:120px;border-radius:50%;background:#fff;display:grid;place-items:center;padding:18px;animation:spin 30s linear infinite}
+.mrm-intro .facts{margin-top:22px;display:grid;gap:0;border-top:1px solid #333}
+.mrm-intro .facts div{display:grid;grid-template-columns:7em 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #333;font-size:14px}
+.mrm-intro .facts dt{font-weight:700;color:var(--g-pale)}
+.mrm-intro .links{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+.mrm-intro .links a{font-size:13px;font-weight:700;text-decoration:none;border:1.5px solid #fff;border-radius:999px;padding:9px 16px}
+.mrm-intro .links a:hover{background:#fff;color:var(--ink)}
+@media (max-width:900px){.mrm-intro{grid-template-columns:1fr}.mrm-intro .ph .logo{width:92px;height:92px;right:8px;padding:14px}}
+
+/* snap horizontal */
+.snap{position:relative}
+.snap-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px;width:100%}
+.snap-head b{font:900 clamp(30px,4vw,54px)/1 var(--en);letter-spacing:-.04em}
+.snap-head span{font-size:13px;color:#aaa}
+.snap-pin{height:auto}
+.snap-sticky{position:relative}
+.snap{--edge:var(--pad)}
+.snap-track{position:relative;display:flex;gap:22px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:var(--edge);padding:0 0 18px var(--edge);scrollbar-width:thin;scrollbar-color:var(--g) #222}
+.snap-track::after{content:"";flex:0 0 var(--edge);margin-left:-22px}
+.snap-card{flex:0 0 min(78vw,380px);scroll-snap-align:start;color:#fff;margin:0}
+.snap-card .im{position:relative;overflow:hidden;aspect-ratio:4/5;background:#222}
+.snap-card .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.snap-card:hover .im img{transform:scale(1.05)}
+.snap-card .lb{position:absolute;left:10px;top:10px;font:800 11px/1 var(--en);letter-spacing:.1em;background:#fff;color:var(--ink);padding:6px 8px;display:flex;align-items:center;gap:6px}
+.snap-card .lb::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+.snap-card p{margin-top:12px;font-size:14px;line-height:1.75;color:#e8e8e8}
+@media (min-width:901px){
+  .js-hs .snap-pin{height:var(--hs-h,300vh)}
+  .js-hs .snap-sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow-x:clip}
+  .js-hs .snap-track{overflow:visible;scroll-snap-type:none;will-change:transform;padding-bottom:0}
+  .js-hs .snap-track::after{display:none}
+  .js-hs .snap-card{flex-basis:calc(min(58vh,520px) * .8)}
+  .js-hs .snap-card .im{aspect-ratio:auto;height:min(58vh,520px)}
+  .js-hs .snap-head{margin-top:40px}
+}
+
+.tries{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid #333;margin-top:clamp(56px,8vw,100px)}
+.try{padding:28px 22px;border-right:1px solid #333;position:relative}
+.try:last-child{border-right:0}
+.try .k{font:900 13px/1 var(--en);letter-spacing:.1em;color:var(--g);display:block;margin-bottom:14px}
+.try h4{font-size:17px;font-weight:900;line-height:1.5;margin-bottom:10px}
+.try p{font-size:13.5px;color:#cfcfcf;line-height:1.8}
+.try a{color:#fff}
+.mrm-msg{margin-top:clamp(48px,7vw,90px);text-align:center;font-size:clamp(22px,3.2vw,40px);font-weight:900;line-height:1.55}
+.mrm-msg em{font-style:normal;background:linear-gradient(transparent 60%,var(--g) 60%)}
+@media (max-width:900px){.tries{grid-template-columns:1fr 1fr}.try:nth-child(2){border-right:0}.try:nth-child(-n+2){border-bottom:1px solid #333}}
+@media (max-width:560px){.tries{grid-template-columns:1fr}.try{border-right:0;border-bottom:1px solid #333}.try:last-child{border-bottom:0}}
+
+/* food map */
+.fmap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.fm{position:relative;background:#fff;border:2px solid var(--ink);padding:56px 18px 18px;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.fm:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--g)}
+.fm .pin{left:14px;top:-18px;transform:scale(.62);transform-origin:top left;animation:none}
+.fm small{display:block;font:800 11px/1 var(--en);letter-spacing:.1em;color:var(--sub);margin-bottom:8px}
+.fm b{display:block;font-size:16px;line-height:1.45;margin-bottom:6px}
+.fm span{font-size:13px;color:#444;line-height:1.7;display:block}
+@media (max-width:900px){.fmap{grid-template-columns:1fr 1fr}}
+@media (max-width:500px){.fmap{grid-template-columns:1fr}}
+
+/* ---------- flow ---------- */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:st}
+.step{position:relative;padding:30px 24px 28px;border:2px solid var(--ink);margin-right:-2px;background:#fff}
+.step:last-child{margin-right:0;background:var(--g);color:#fff;border-color:var(--g)}
+.step .no{font:900 64px/1 var(--en);letter-spacing:-.05em;color:var(--g);margin-bottom:14px}
+.step:last-child .no{color:#fff}
+.step h4{font-size:18px;font-weight:900;line-height:1.5;margin-bottom:8px}
+.step p{font-size:14px;line-height:1.8}
+.step:not(:last-child)::after{content:"";position:absolute;right:-15px;top:50%;z-index:2;width:28px;height:28px;margin-top:-14px;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
+.flow-note{margin-top:26px;font-size:15px}
+@media (max-width:900px){.flow{grid-template-columns:1fr}.step{margin:0 0 -2px}.step:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-15px;margin:0 0 0 -14px;transform:rotate(90deg)}}
+
+/* ---------- local ---------- */
+.local{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.local .big{font:900 clamp(44px,7vw,104px)/.9 var(--en);letter-spacing:-.05em}
+.local .big em{font-style:normal;color:var(--g)}
+.local h3{font-size:clamp(22px,2.6vw,32px);font-weight:900;line-height:1.5;margin:18px 0}
+.local p{margin-bottom:14px;color:#333}
+.award{display:flex;gap:14px;align-items:center;background:#fff;border:2px solid var(--ink);padding:16px 18px;margin-top:18px;font-weight:700;font-size:14px;line-height:1.6}
+.award i{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:900 12px/1 var(--en);font-style:normal}
+.local .ph{position:relative}
+.local .ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border:2px solid var(--ink)}
+.local .ph .tag{position:absolute;left:-10px;bottom:20px;background:var(--ink);color:#fff;font:800 12px/1 var(--en);letter-spacing:.1em;padding:10px 12px}
+@media (max-width:900px){.local{grid-template-columns:1fr}}
+
+/* ---------- contact ---------- */
+.ct{background:var(--g);color:#fff}
+.ct .sec-en{color:#fff}
+.ct .sec-no{color:#fff}
+.ct-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.ct-side h3{font-size:clamp(22px,2.6vw,32px);font-weight:900;line-height:1.5;margin-bottom:16px}
+.ct-side p{margin-bottom:16px}
+.hero-tel{display:inline-block;margin:14px 0 0 18px;font-weight:700;font-size:15px;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.midcta{padding:40px var(--pad);background:var(--g-pale)}
+.midcta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px}
+.midcta p{margin:0;font-weight:700;flex:1 1 320px}
+.mc-links{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:600px){.hero-tel{margin-left:0;display:block}.mc-links,.mc-links .btn{width:100%}}
+.ct-tel{display:inline-block;margin-top:6px;background:#fff;color:var(--ink);padding:18px 22px;text-decoration:none}
+.ct-tel small{display:block;font-size:12px;font-weight:700}
+.ct-tel b{font:900 clamp(28px,3.4vw,40px)/1.1 var(--en);letter-spacing:-.01em}
+.ct-tel span{display:block;font-size:12px;color:var(--sub);margin-top:4px}
+.form{background:#fff;color:var(--ink);padding:clamp(22px,3.5vw,40px);border:2px solid var(--ink);box-shadow:12px 12px 0 var(--ink)}
+.f-row{margin-bottom:20px}
+.f-lab{display:block;font-weight:700;font-size:14px;margin-bottom:8px}
+.f-lab .req,.f-lab .opt,.f-lab .sub{font-size:11px;font-weight:700;padding:2px 7px;margin-left:6px;vertical-align:1px}
+.f-lab .req{background:var(--red);color:#fff}
+.f-lab .opt{background:#e4e4e0}
+.f-lab .sub{color:var(--sub);padding-left:0}
+.form input[type=text],.form input[type=email],.form input[type=tel],.form textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:2px solid #cfcfc8;background:#fafaf7;border-radius:0}
+.form input:focus,.form textarea:focus{outline:none;border-color:var(--g);background:#fff}
+.chk{display:flex;flex-wrap:wrap;gap:8px}
+.chk label{display:inline-flex;align-items:center;gap:8px;border:2px solid #cfcfc8;padding:8px 12px;font-size:14px;cursor:pointer;background:#fafaf7}
+.chk label:has(input:checked){border-color:var(--g);background:var(--g-pale)}
+.chk input{accent-color:var(--g);width:16px;height:16px}
+.f-ok{display:flex;justify-content:center;align-items:center;gap:8px;margin:26px 0 18px;font-size:14px;font-weight:700}
+.f-send{text-align:center}
+.f-send .btn{width:100%;max-width:360px;background:var(--ink)}
+.f-send .btn:hover{background:var(--g-deep)}
+.f-note{font-size:12.5px;color:var(--sub);margin-top:12px;text-align:center}
+.copy-notice{margin-top:8px;font-size:13px;font-weight:700;color:#a32d2d;text-align:center}
+.copy-alert{margin-top:18px;padding:14px 18px;background:#fff0f0;border:1.5px solid #e24b4a;color:#a32d2d;font-size:14px;text-align:center}
+@media (max-width:900px){.ct-grid{grid-template-columns:1fr}.form{box-shadow:8px 8px 0 var(--ink)}}
+
+/* ---------- footer ---------- */
+.solu{padding:48px 0;border-top:2px solid var(--ink)}
+.solu b{display:block;font-size:15px;margin-bottom:14px}
+.solu .ls{display:flex;flex-wrap:wrap;gap:10px}
+.solu .ls a{font-size:14px;font-weight:700;text-decoration:none;background:#fff;border:2px solid var(--ink);padding:9px 14px}
+.solu .ls a:hover{background:var(--ink);color:#fff}
+.ft{background:var(--ink);color:#fff;padding:56px 0 40px}
+.ft-big{font:900 clamp(40px,11.5vw,168px)/1 var(--en);letter-spacing:-.05em;color:var(--g);margin-bottom:28px;white-space:nowrap;padding-bottom:.04em}
+.ft-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;font-size:13px}
+.ft-row a{text-decoration:none}
+.ft-row .mb{display:inline-flex;align-items:center;gap:12px;background:#fff;padding:10px 14px}
+.ft-row .mb img{height:22px;width:auto}
+.ft-row .mb span{color:var(--ink);font-size:12px;font-weight:700}
+.ft-row small{color:#aaa}
+
+/* floating CTA */
+.pb-float{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;gap:8px;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}
+.pb-float.is-show{opacity:1;transform:none;pointer-events:auto}
+.pb-float a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.pb-float .pb-main{background:var(--g);color:#fff}
+.pb-float .pb-tel{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+@media (max-width:768px){
+  .pb-float{left:0;right:0;bottom:0;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);box-shadow:0 -2px 12px rgba(0,0,0,.12)}
+  .pb-float a{flex:1;padding:0 10px;font-size:14px;box-shadow:none;border-radius:8px}
+  .pb-float .pb-tel{flex:0 0 34%}
+  body{padding-bottom:72px}
+}
+#contact{scroll-margin-top:60px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero-title .ch{transform:none}
+  .rv,.issue.rv{opacity:1;transform:none}
+  .issue:nth-child(n){transform:none}
+  .wipe{clip-path:none}
+  .stamps i.on{transform:none}
+  .mq-track{flex-wrap:wrap;white-space:normal}
+}
+</style>
+</head>
+<body>
+
+<header class="hd" id="hd">
+  <a class="hd-logo" href="#top" aria-label="Growth Lab ページの先頭へ"><b>GROWTH LAB</b><span>by MB</span></a>
+  <nav class="hd-nav" aria-label="ページ内">
+    <a href="#issues">ISSUES</a><a href="#genre">GENRE</a><a href="#service">SERVICE</a><a href="#marimo">MARIMO</a><a href="#flow">FLOW</a><a href="#local">YAMANASHI</a>
+  </nav>
+  <a class="hd-cta" href="#contact">無料相談 <span aria-hidden="true">→</span></a>
+</header>
+
+<main id="top">
+<!-- ===== HERO ===== -->
+<section class="hero grid-bg" aria-labelledby="hero-h">
+  <div class="hero-in">
+    <p class="hero-title" aria-hidden="true"><span class="row" data-split>GROWTH</span><span class="row" data-split>LAB.</span></p>
+    <div class="hero-photo" id="heroPhoto">
+      <div class="blob"></div>
+      <div class="pic"><img src="../../assets/business/food-marimo-1.jpg" alt="marimo café &amp; dining の料理" width="1600" height="1201" fetchpriority="high"></div>
+    </div>
+    <div class="hero-copy">
+      <span class="kicker"><i></i>YAMANASHI × LOCAL SHOP × DIGITAL</span>
+      <h1 id="hero-h">山梨のお店を、<br>デジタルで育てる。</h1>
+      <p>見つけてもらう。また来てもらう。お店の魅力を届け続ける。<br>飲食、美容、小売、車の整備、治療院、教室。自社でも飲食店を営むメディアブレインが、山梨のお店づくりを一緒に進めます。</p>
+      <a class="btn" href="#contact">無料相談を申し込む <span class="arr" aria-hidden="true">→</span></a>
+      <a class="hero-tel" href="tel:0552682960">お電話でも　055-268-2960</a>
+    </div>
+  </div>
+  <span class="pin p1" aria-hidden="true"></span><span class="pin p2" aria-hidden="true"></span>
+  <span class="vert" aria-hidden="true">MEDIA BRAIN — YAMANASHI, JAPAN</span>
+  <a class="ring" href="#issues" aria-label="下へスクロール">
+    <svg class="txt" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text font-family="Inter Tight,Arial" font-weight="800" font-size="11.5" letter-spacing="3.2"><textPath href="#circ">SCROLL ● GROWTH LAB ● SCROLL ● GROWTH LAB ●</textPath></text></svg>
+    <span class="arw" aria-hidden="true">↓</span>
+  </a>
+</section>
+<div class="mq" aria-hidden="true"><div class="mq-track">
+  <span>GOOGLE MAP</span><span class="r">LINE</span><span>STAMP CARD</span><span class="r">INSTAGRAM</span><span>TIKTOK</span><span class="r">SHORT VIDEO</span><span>CAFÉ</span><span class="r">SALON</span><span>SHOP</span><span class="r">GARAGE</span><span>CLINIC</span><span class="r">SCHOOL</span><span>山梨のお店を、デジタルで育てる</span>
+  <span>GOOGLE MAP</span><span class="r">LINE</span><span>STAMP CARD</span><span class="r">INSTAGRAM</span><span>TIKTOK</span><span class="r">SHORT VIDEO</span><span>CAFÉ</span><span class="r">SALON</span><span>SHOP</span><span class="r">GARAGE</span><span>CLINIC</span><span class="r">SCHOOL</span><span>山梨のお店を、デジタルで育てる</span>
+</div></div>
+
+<!-- ===== ISSUES ===== -->
+<section class="sec grid-bg" id="issues" aria-labelledby="issues-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">01 — こんなお悩みはありませんか</span>
+      <span class="sec-en rv" aria-hidden="true">ISSUES</span>
+      <h2 class="sec-ja rv" id="issues-h">現場の声、<br>ちゃんと聞いています。</h2>
+    </div>
+    <div class="issues">
+      <div class="issue rv"><span class="n">01</span><p>接客や施術、日々の作業に追われて、SNSの発信まで手が回らない</p><small>始めたSNSも、忙しさに押されて止まってしまった。</small></div>
+      <div class="issue rv"><span class="n">02</span><p>Googleマップ（MEO）の対策をしたいが、何から始めればいいか分からない</p><small>検索して出てくる営業時間が前のまま、写真も数枚だけ。</small></div>
+      <div class="issue rv"><span class="n">03</span><p>スタンプカードの管理が煩雑で、常連客のリピートにつながっていない</p><small>一度来てくれたお客様に、次のきっかけを届けられていない。</small></div>
+      <div class="issue rv"><span class="n">04</span><p>お店の良さが、来店する前に伝わっていない</p><small>来てくれた人は喜んでくれる。でも、知ってもらえない。</small></div>
+      <div class="issue rv"><span class="n">05</span><p>若い世代の視点を取り入れて、お店をもっとアップデートしたい</p><small>今の言葉で、今のお客様に届く発信をしたい。</small></div>
+      <div class="issue rv"><span class="n">06</span><p>紙やアナログの管理が多く、何から変えればいいか分からない</p><small>どこから手をつけるかを、一緒に決めるところから始めます。</small></div>
+    </div>
+    <div class="why rv">
+      <b class="en">WHY?</b>
+      <p>お店を選ぶとき、多くの人はスマホで調べます。ネット上の情報とリピートの仕組みが整っていないと、お店の良さが伝わりません。<br><strong>「Growth Lab」は、そのお悩みをデジタルの力で解決します。</strong></p>
+    </div>
+  </div>
+</section>
+
+<div class="mq light rev" aria-hidden="true"><div class="mq-track">
+  <span>FIND</span><span>VISIT</span><span>RETURN</span><span>SHARE</span><span>見つけてもらう</span><span>また来てもらう</span><span>魅力を届け続ける</span>
+  <span>FIND</span><span>VISIT</span><span>RETURN</span><span>SHARE</span><span>見つけてもらう</span><span>また来てもらう</span><span>魅力を届け続ける</span>
+</div></div>
+
+<!-- ===== GENRE ===== -->
+<section class="sec grid-bg" id="genre" aria-labelledby="genre-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">02 — 業種から探す</span>
+      <span class="sec-en rv" aria-hidden="true">GENRE</span>
+      <h2 class="sec-ja rv" id="genre-h">業種に合わせて、<br>打ち手を選びます。</h2>
+    </div>
+    <div class="gn-ui" id="gnUi">
+      <div class="gn-list" role="tablist" aria-label="業種">
+        <button class="gn-tab" type="button" role="tab" id="gt-food" aria-controls="food" aria-selected="true"><span class="no">01</span><b>FOOD &amp; CAFÉ</b><small>飲食・カフェ</small></button>
+        <button class="gn-tab" type="button" role="tab" id="gt-beauty" aria-controls="beauty" aria-selected="false"><span class="no">02</span><b>BEAUTY &amp; SALON</b><small>美容・サロン</small></button>
+        <button class="gn-tab" type="button" role="tab" id="gt-retail" aria-controls="retail" aria-selected="false"><span class="no">03</span><b>RETAIL &amp; SHOP</b><small>小売・物販</small></button>
+        <button class="gn-tab" type="button" role="tab" id="gt-car" aria-controls="car" aria-selected="false"><span class="no">04</span><b>CAR &amp; GARAGE</b><small>車の販売・整備</small></button>
+        <button class="gn-tab" type="button" role="tab" id="gt-care" aria-controls="care" aria-selected="false"><span class="no">05</span><b>CLINIC &amp; CARE</b><small>治療院・医療・介護</small></button>
+        <button class="gn-tab" type="button" role="tab" id="gt-school" aria-controls="school" aria-selected="false"><span class="no">06</span><b>SCHOOL &amp; STUDIO</b><small>教室・スクール・スポーツ施設</small></button>
+      </div>
+      <div class="gn-panels">
+      <article class="gn-panel" role="tabpanel" id="food" aria-labelledby="gt-food">
+        <figure class="gp-ph"><img src="../../assets/business/food-marimo-3-1200.jpg" alt="サラダのワンプレート（marimo café &amp; dining）" loading="lazy"><figcaption>FOOD &amp; CAFÉ</figcaption></figure>
+        <div class="gp-body">
+          <h3>飲食・カフェ</h3>
+          <div><h4>ISSUES<span>よくあるお悩み</span></h4><ul class="gp-pain"><li>検索して出てくる営業時間やメニューが、前のまま</li><li>始めたSNSが、忙しさに押されて止まっている</li><li>一度来たお客様が、なかなか戻ってこない</li></ul></div>
+          <div><h4>SUPPORT<span>使える支援</span></h4><ul class="gp-sup"><li><b>Googleマップ（MEO）</b><span>営業時間・写真・口コミへの返信を整えます</span></li><li><b>LINE公式アカウント・デジタルスタンプカード</b><span>また来たくなるきっかけをつくります</span></li><li><b>SNS・ショート動画</b><span>料理やお店の雰囲気を、写真と動画で届けます</span></li><li><b>デジタルサイネージ</b><span>店頭で、おすすめや季節のメニューを映像で伝えます</span></li></ul></div>
+          <div class="gp-links"><a class="sm" href="#marimo">自社の飲食店での実践を見る</a><a class="sm" href="../../solutions/restaurant.html">飲食店の集客・リピーター</a><a class="btn" href="#contact" data-genre="food">この業種で相談する <span class="arr" aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
+      <article class="gn-panel" role="tabpanel" id="beauty" aria-labelledby="gt-beauty">
+        <figure class="gp-ph"><img src="../../assets/stock/g-beauty.jpg" alt="髪をカットする美容師の手元" loading="lazy"><figcaption>BEAUTY &amp; SALON</figcaption></figure>
+        <div class="gp-body">
+          <h3>美容・サロン</h3>
+          <div><h4>ISSUES<span>よくあるお悩み</span></h4><ul class="gp-pain"><li>初めての方に、お店の雰囲気や仕上がりが伝わっていない</li><li>次の来店につながるきっかけを、届けられていない</li><li>検索したときに出てくる写真や情報が少ない</li></ul></div>
+          <div><h4>SUPPORT<span>使える支援</span></h4><ul class="gp-sup"><li><b>Googleマップ（MEO）</b><span>写真の更新や口コミへの返信で、初めての方が選びやすくします</span></li><li><b>LINE公式アカウント</b><span>次の来店のきっかけを、お客様に直接届けます</span></li><li><b>SNS・ショート動画</b><span>仕上がりや店内の様子を発信します</span></li><li><b>法人向け空気清浄機</b><span>お客様が過ごす店内の空気に。広さに合う機種を選びます</span></li></ul></div>
+          <div class="gp-links"><a class="sm" href="../../solutions/air-quality.html">人が集まる場所の空気</a><a class="btn" href="#contact" data-genre="beauty">この業種で相談する <span class="arr" aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
+      <article class="gn-panel" role="tabpanel" id="retail" aria-labelledby="gt-retail">
+        <figure class="gp-ph"><img src="../../assets/stock/g-retail.jpg" alt="商品が並ぶ店内" loading="lazy"><figcaption>RETAIL &amp; SHOP</figcaption></figure>
+        <div class="gp-body">
+          <h3>小売・物販</h3>
+          <div><h4>ISSUES<span>よくあるお悩み</span></h4><ul class="gp-pain"><li>新商品やキャンペーンの案内が、店頭で目に入っていない</li><li>営業時間や取り扱い商品が、ネットで正しく出てこない</li><li>店頭以外で、商品を買ってもらう手段がない</li><li>電気代が年々重くなっている</li></ul></div>
+          <div><h4>SUPPORT<span>使える支援</span></h4><ul class="gp-sup"><li><b>デジタルサイネージ</b><span>店頭で、新商品やキャンペーンを映像で伝えます</span></li><li><b>Googleマップ（MEO）</b><span>営業時間や商品の写真を整えます</span></li><li><b>LINE公式アカウント</b><span>常連のお客様に、新商品やセールのお知らせを届けます</span></li><li><b>ホームページ・ネットショップ</b><span>ネットでも商品を見て、買ってもらえる仕組みをつくります</span></li><li><b>節電「アイグリーズ」</b><span>空調を止めずに、電気の使い方のピークを抑えます</span></li></ul></div>
+          <div class="gp-links"><a class="sm" href="../../solutions/storefront.html">店頭で伝わらない</a><a class="sm" href="../../solutions/energy-cost.html">電気代がかさむ</a><a class="sm" href="../concierge/index.html">MBコンシェル（ネットショップ）</a><a class="btn" href="#contact" data-genre="retail">この業種で相談する <span class="arr" aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
+      <article class="gn-panel" role="tabpanel" id="car" aria-labelledby="gt-car">
+        <figure class="gp-ph"><img src="../../assets/stock/g-car.jpg" alt="整備工場の工具と部品の棚" loading="lazy"><figcaption>CAR &amp; GARAGE</figcaption></figure>
+        <div class="gp-body">
+          <h3>車の販売・整備</h3>
+          <div><h4>ISSUES<span>よくあるお悩み</span></h4><ul class="gp-pain"><li>点検や車検を待つ時間に、何も伝えられていない</li><li>ホームページが古く、スマホで見にくい</li><li>次の点検やキャンペーンのお知らせを、届けにくい</li></ul></div>
+          <div><h4>SUPPORT<span>使える支援</span></h4><ul class="gp-sup"><li><b>デジタルサイネージ</b><span>待合で、キャンペーンやサービスの案内を映像で伝えます</span></li><li><b>ホームページ</b><span>問い合わせにつながるホームページをつくります</span></li><li><b>LINE公式アカウント</b><span>点検やキャンペーンのお知らせを届けます</span></li><li><b>Googleマップ（MEO）</b><span>お店の情報と写真を整えます</span></li></ul></div>
+          <div class="gp-links"><a class="sm" href="../../works/fortis.html">支援事例：FORTIS 様（ホームページ）</a><a class="sm" href="../../works/tsukada.html">支援事例：のりもの工房 ツカダ 様</a><a class="sm" href="../../solutions/storefront.html">店頭・受付で伝わらない</a><a class="btn" href="#contact" data-genre="car">この業種で相談する <span class="arr" aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
+      <article class="gn-panel" role="tabpanel" id="care" aria-labelledby="gt-care">
+        <figure class="gp-ph"><img src="../../assets/stock/g-care.jpg" alt="肩まわりの施術の様子" loading="lazy"><figcaption>CLINIC &amp; CARE</figcaption></figure>
+        <div class="gp-body">
+          <h3>治療院・医療・介護</h3>
+          <div><h4>ISSUES<span>よくあるお悩み</span></h4><ul class="gp-pain"><li>初めての方に、施術や院内の様子が伝わっていない</li><li>待合室の空気が気になる</li><li>窓口や電話の対応が、スタッフの負担になっている</li></ul></div>
+          <div><h4>SUPPORT<span>使える支援</span></h4><ul class="gp-sup"><li><b>ホームページ・チラシ</b><span>院内の様子や想いを伝え、知ってもらうきっかけをつくります</span></li><li><b>看板・デジタルサイネージ</b><span>待合で、お知らせを映像で伝えます</span></li><li><b>法人向け空気清浄機</b><span>待合室や施術スペースの空気に</span></li><li><b>カスハラ対策</b><span>対応方針・対応フロー・記録の仕組みを整えます</span></li></ul></div>
+          <div class="gp-links"><a class="sm" href="../../works/yamamoto.html">支援事例：やまもと整骨院 様</a><a class="sm" href="../../works/rehabilidou.html">支援事例：デイサービス リハビリ道 様</a><a class="sm" href="../../works/iris-ryuo.html">支援事例：アイリス調剤薬局 竜王店 様</a><a class="sm" href="../../solutions/customer-harassment.html">窓口・電話対応の負担</a><a class="btn" href="#contact" data-genre="care">この業種で相談する <span class="arr" aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
+      <article class="gn-panel" role="tabpanel" id="school" aria-labelledby="gt-school">
+        <figure class="gp-ph"><img src="../../assets/stock/g-school.jpg" alt="机と椅子が並ぶ明るい教室" loading="lazy"><figcaption>SCHOOL &amp; STUDIO</figcaption></figure>
+        <div class="gp-body">
+          <h3>教室・スクール・スポーツ施設</h3>
+          <div><h4>ISSUES<span>よくあるお悩み</span></h4><ul class="gp-pain"><li>体験や入会の問い合わせが、なかなか増えない</li><li>教室や施設の雰囲気が、来る前に伝わっていない</li><li>人が集まる部屋の空気が気になる</li></ul></div>
+          <div><h4>SUPPORT<span>使える支援</span></h4><ul class="gp-sup"><li><b>ホームページ</b><span>体験・入会の問い合わせにつながる導線をつくります</span></li><li><b>SNS・ショート動画</b><span>レッスンや施設の様子を発信します</span></li><li><b>Googleマップ（MEO）</b><span>場所や写真、口コミへの返信を整えます</span></li><li><b>法人向け空気清浄機</b><span>教室や待合の広さに合う機種を選びます</span></li></ul></div>
+          <div class="gp-links"><a class="sm" href="../../works/medicos.html">支援事例：メディコス 様（スポーツ施設）</a><a class="sm" href="../../solutions/no-inquiry.html">ホームページから問い合わせが来ない</a><a class="sm" href="../../solutions/air-quality.html">人が集まる場所の空気</a><a class="btn" href="#contact" data-genre="school">この業種で相談する <span class="arr" aria-hidden="true">→</span></a></div>
+        </div>
+      </article>
+      </div>
+    </div>
+    <p class="gn-note">ここにない業種でも、店舗のお悩みならご相談ください。</p>
+  </div>
+</section>
+
+<!-- ===== SERVICE ===== -->
+<section class="sec grid-bg" id="service" aria-labelledby="service-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">03 — 支援内容</span>
+      <span class="sec-en rv" aria-hidden="true">SERVICE</span>
+      <h2 class="sec-ja rv" id="service-h">見つけてもらう、<br>また来てもらう、<br>伝え続ける。</h2>
+    </div>
+
+    <article class="svc">
+      <div class="svc-visual rv">
+        <span class="bg-no" aria-hidden="true">01</span>
+        <div class="phone" aria-hidden="true"><div class="screen"><div class="bar"><i></i></div>
+          <div class="map"><span class="road r1"></span><span class="road r2"></span><span class="pin"></span>
+            <div class="place"><div class="ph"><img src="../../assets/news/2026-03-marimo-cafe-dining-1-1200.jpg" alt="" loading="lazy"><img src="../../assets/business/food-marimo-3-1200.jpg" alt="" loading="lazy"><img src="../../assets/news/2026-03-marimo-cafe-dining-3-1200.jpg" alt="" loading="lazy"></div><b>お店の名前</b><div class="ln"></div><div class="ln s"></div><span class="chip">営業時間・写真・口コミへの返信</span></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="svc-body rv">
+        <div class="svc-tag"><span>01</span><span>GOOGLE MAP / MEO</span></div>
+        <h3>Googleマップ（MEO）<br><em>最適化支援</em></h3>
+        <p class="desc">最新の評価基準に基づき、写真の更新や口コミへの丁寧な返信を代行します。AI検索（LLM）時代にも対応した、「選ばれる店舗」へのランクアップを支援します。</p>
+        <div class="stats">
+          <div class="stat"><div class="num">76%</div><div class="lab">「近くの飲食店」を検索した後、<strong>24時間以内に来店する</strong>ユーザーの割合<span class="note">※自社データ</span></div></div>
+          <div class="stat"><div class="num">#1</div><div class="lab">SNS以外の集客ツールとして<strong>「Googleビジネスプロフィール」が第1位</strong><span class="note">※自社データ</span></div></div>
+        </div>
+        <div class="future"><h4>FUTURE<span>このサービスで見込める未来</span></h4><ul>
+          <li>Googleマップで上位表示され、「近くでランチ」「近くの居酒屋」検索から新規客が継続的に来店する</li>
+          <li>口コミへの丁寧な返信が積み重なり、信頼感のある店舗ブランドが育つ</li>
+          <li>広告費をかけずに自然集客が続く「資産型の集客基盤」が完成する</li>
+        </ul></div>
+      </div>
+    </article>
+
+    <article class="svc">
+      <div class="svc-visual rv">
+        <span class="bg-no" aria-hidden="true">02</span>
+        <div class="phone" aria-hidden="true"><div class="screen"><div class="bar"><i></i></div>
+          <div class="card-scr">
+            <div class="member"><small>MEMBER'S CARD</small><b>お店のデジタル会員証</b><div class="qr"></div></div>
+            <div class="stamps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="msg">次回のご来店をお待ちしています。<div class="ln"></div><div class="ln" style="width:70%"></div></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="svc-body rv">
+        <div class="svc-tag"><span>02</span><span>LINE / STAMP CARD</span></div>
+        <h3>LINE公式アカウント・<br><em>デジタルスタンプカード</em>導入</h3>
+        <p class="desc">再来店率を可視化し、リピート動線を構築します。紙のカード不要で、お客様にも店舗にも負担の少ないデジタル会員証を導入します。</p>
+        <div class="stats">
+          <div class="stat"><div class="num">+20%</div><div class="lab">LINE公式アカウント導入飲食店での<strong>リピート率向上</strong>の平均値<span class="note">（業界調査より）</span></div></div>
+          <div class="stat"><div class="num">78%</div><div class="lab">「お得なクーポンがあれば<strong>再来店したい</strong>」と答えた顧客の割合<span class="note">（アンケート調査）</span></div></div>
+        </div>
+        <div class="future"><h4>FUTURE<span>このサービスで見込める未来</span></h4><ul>
+          <li>一度来てくれたお客様が「また行こう」と戻ってくるリピート動線が自動で回り始める</li>
+          <li>来店データの蓄積により、どの曜日・時間帯に誰が来るかが「見える化」される</li>
+          <li>紙カードの印刷・管理コストがゼロになり、スタッフの手間が大幅に削減される</li>
+        </ul></div>
+      </div>
+    </article>
+
+    <article class="svc">
+      <div class="svc-visual rv">
+        <span class="bg-no" aria-hidden="true">03</span>
+        <div class="phone" aria-hidden="true"><div class="screen">
+          <div class="reel"><img src="../../assets/news/2026-03-marimo-cafe-dining-3-1200.jpg" alt="" loading="lazy"><span class="play"></span><div class="cap">今日のおすすめ<div class="ln"></div></div><div class="side"><i></i><i></i><i></i></div><span class="prog"></span></div>
+        </div></div>
+      </div>
+      <div class="svc-body rv">
+        <div class="svc-tag"><span>03</span><span>INSTAGRAM / TIKTOK</span></div>
+        <h3>SNS・<em>ショート動画</em>による<br>情報発信</h3>
+        <p class="desc">InstagramやTikTokを活用し、鮮度の高い写真撮影・動画制作で店舗の魅力を発信します。今の言葉で、今のお客様に届くコンテンツをつくります。</p>
+        <div class="stats">
+          <div class="stat"><div class="num">80%+</div><div class="lab">SNSを<strong>集客に活用している</strong>と答えた飲食店の割合<span class="note">（飲食店リサーチ調べ）</span></div></div>
+          <div class="stat"><div class="num">45億回</div><div class="lab">TikTokの<strong>「#TikTokグルメ」</strong>関連動画の総再生数<span class="note">フォロワー0でも拡散される</span></div></div>
+        </div>
+        <div class="future"><h4>FUTURE<span>このサービスで見込める未来</span></h4><ul>
+          <li>「この動画見て来ました」という新規客が増え、まだ知られていない魅力が発掘される</li>
+          <li>若年層・ファミリー層など、これまでリーチできなかった客層への扉が開く</li>
+          <li>店舗の「ファン」が育ち、SNSを通じた口コミが自然に広がっていく</li>
+        </ul></div>
+      </div>
+    </article>
+    <div class="more">
+      <h3 class="more-h rv"><span class="en">MORE</span>お店づくりに使える、メディアブレインのほかの支援</h3>
+      <div class="more-g">
+        <a class="rv" href="../concierge/index.html"><small>WEB / EC</small><b>ホームページ・ネットショップ</b><span>MBコンシェルで、ホームページ制作・ネットショップ構築を</span></a>
+        <a class="rv" href="../../solutions/storefront.html"><small>SIGNAGE</small><b>デジタルサイネージ</b><span>店頭・受付・待合で、伝えたいことを映像で</span></a>
+        <a class="rv" href="../../solutions/air-quality.html"><small>CLEAN AIR</small><b>法人向け空気清浄機</b><span>店舗や待合室など、人が集まる場所の空気に</span></a>
+        <a class="rv" href="../../solutions/energy-cost.html"><small>ENERGY</small><b>節電「アイグリーズ」</b><span>空調を止めずに、電気代のピークを抑える</span></a>
+        <a class="rv" href="../../solutions/customer-harassment.html"><small>PEOPLE</small><b>カスハラ対策</b><span>窓口・電話対応の方針と手順、記録の仕組み</span></a>
+        <a class="rv" href="../../web.html"><small>HOMEPAGE</small><b>売れるHP</b><span>問い合わせ・予約が来るホームページ</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MID CTA ===== -->
+<section class="midcta" aria-label="ご相談の窓口"><div class="wrap">
+  <p>まずは話を聞かせてください。お店の状況に合わせて、どこから手をつけるかを一緒に考えます。</p>
+  <div class="mc-links"><a class="btn" href="#contact">相談フォームへ <span class="arr" aria-hidden="true">→</span></a><a class="btn ghost" href="tel:0552682960">電話 055-268-2960</a></div>
+</div></section>
+
+<!-- ===== MARIMO ===== -->
+<section class="sec mrm" id="marimo" aria-labelledby="marimo-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">04 — 自社の飲食店での実践</span>
+      <span class="sec-en rv" aria-hidden="true">OUR<br><em>CAFÉ.</em></span>
+      <h2 class="sec-ja rv" id="marimo-h">自分たちのお店で、<br>確かめています。</h2>
+    </div>
+    <div class="mrm-intro">
+      <div class="ph rv">
+        <img class="wipe" src="../../assets/business/food-marimo-1200.jpg" alt="marimo café &amp; dining の外観" width="1200" height="800" loading="lazy">
+        <span class="logo"><img src="../../assets/business/food-marimo-logo.webp" alt="marimo café &amp; dining" loading="lazy"></span>
+      </div>
+      <div class="rv">
+        <p class="lead">メディアブレインは、自社でも飲食店を運営しています。2026年3月、笛吹市石和町の「marimo café &amp; dining」がメディアブレイングループに加わりました。これまで培ってきたブランディングや情報発信の知見を活かしながら、お店の魅力を磨いています。</p>
+        <dl class="facts">
+          <div><dt>お店</dt><dd>瓦屋根が印象的な、ログハウス風の一軒家カフェ＆ダイニング</dd></div>
+          <div><dt>料理</dt><dd>和とイタリアンを掛け合わせた料理。山梨県産の食材を取り入れ、手づくりしています</dd></div>
+          <div><dt>marimo garden</dt><dd>お店の裏の畑で、低農薬の野菜や果物を育て、自家製のジャムやソースにも使っています</dd></div>
+          <div><dt>届け方</dt><dd>店内でのお食事のほか、テイクアウト・デリバリー・お弁当、ドレッシングの販売も</dd></div>
+        </dl>
+        <div class="links">
+          <a href="https://marimocafe.com/" target="_blank" rel="noopener">公式サイト ↗</a>
+          <a href="https://marimo-delivery.com/" target="_blank" rel="noopener">Web注文サイト ↗</a>
+          <a href="https://www.instagram.com/marimo.cafe.dining/" target="_blank" rel="noopener">Instagram ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="snap" id="snap">
+    <div class="snap-pin"><div class="snap-sticky">
+      <div class="wrap snap-head"><b class="en">SNAP — marimo</b><span>笛吹市石和町</span></div>
+      <div class="snap-track" id="snapTrack">
+        <figure class="snap-card"><div class="im"><span class="lb">ENTRANCE</span><img src="../../assets/news/2026-03-marimo-cafe-dining-1-1200.jpg" alt="緑に囲まれた marimo の入り口と看板" loading="lazy"></div><p>石和温泉エリアにほど近い場所で、長く地域に親しまれてきたお店です。</p></figure>
+        <figure class="snap-card"><div class="im"><span class="lb">LUNCH</span><img src="../../assets/business/food-marimo-1.jpg" alt="パスタとサラダのランチ" loading="lazy"></div><p>山梨県産の食材を取り入れて、ひとつひとつ手づくりしています。</p></figure>
+        <figure class="snap-card"><div class="im"><span class="lb">PLATE</span><img src="../../assets/business/food-marimo-3-1200.jpg" alt="彩りのよいサラダプレート" loading="lazy"></div><p>お店の裏の「marimo garden」で、低農薬の野菜や果物を育てています。</p></figure>
+        <figure class="snap-card"><div class="im"><span class="lb">INSIDE</span><img src="../../assets/business/food-marimo-2.jpg" alt="木のぬくもりのある店内の席" loading="lazy"></div><p>おひとりでも、ご家族やご友人とでも、ゆったり過ごせる店内です。</p></figure>
+        <figure class="snap-card"><div class="im"><span class="lb">SWEETS</span><img src="../../assets/news/2026-03-marimo-cafe-dining-3-1200.jpg" alt="ワッフルとドリンク" loading="lazy"></div><p>四季折々の野菜や果物を使ったメニューを用意しています。</p></figure>
+        <figure class="snap-card"><div class="im"><span class="lb">DINING</span><img src="../../assets/news/2026-03-marimo-cafe-dining-4-1200.jpg" alt="パスタの皿を運ぶ様子" loading="lazy"></div><p>和とイタリアンを掛け合わせた、このお店ならではの料理です。</p></figure>
+        <figure class="snap-card"><div class="im"><span class="lb">BENTO</span><img src="../../assets/news/2026-04-marimo-yamanashi-eiwa-2.jpg" alt="提供しているお弁当" loading="lazy"></div><p>2026年4月から、山梨英和大学様の学内で事前予約制のお弁当販売を始めました。</p></figure>
+        <figure class="snap-card"><div class="im"><span class="lb">TERRACE</span><img src="../../assets/news/2026-03-marimo-cafe-dining-2-1200.jpg" alt="緑に囲まれたテラスと入り口" loading="lazy"></div><p>日常から少し離れて、食事や会話を楽しめる場所を大切にしています。</p></figure>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="wrap">
+    <div class="tries">
+      <div class="try rv"><span class="k">WEB ORDER</span><h4>Webで注文を受ける</h4><p>テイクアウトやデリバリーの注文を、<a href="https://marimo-delivery.com/" target="_blank" rel="noopener">Web注文サイト</a>で受け付けています。</p></div>
+      <div class="try rv"><span class="k">INSTAGRAM</span><h4>お店の今を発信する</h4><p>料理やお店の様子を、<a href="https://www.instagram.com/marimo.cafe.dining/" target="_blank" rel="noopener">Instagram</a>で発信しています。</p></div>
+      <div class="try rv"><span class="k">MEDIA</span><h4>テレビで紹介される</h4><p>2026年2月、UTYテレビ山梨「スゴろく」で、和とイタリアンを掛け合わせた料理が紹介されました。</p></div>
+      <div class="try rv"><span class="k">NEW PLACE</span><h4>お店の外で届ける</h4><p>2026年4月から、山梨英和大学様で事前予約制のお弁当販売を始めました。</p></div>
+    </div>
+    <p class="mrm-msg rv">お店を営む側の目線で、<br><em>一緒に考えます。</em></p>
+
+    <div class="fmap">
+      <a class="fm rv" href="../../business-food.html"><span class="pin" aria-hidden="true"></span><small>CAFÉ &amp; DINING</small><b>marimo café &amp; dining</b><span>笛吹市石和町のカフェ＆ダイニング</span></a>
+      <a class="fm rv" href="../senyo/index.html"><span class="pin" aria-hidden="true"></span><small>YAKINIKU</small><b>肉処 千与</b><span>昭和町の焼肉店</span></a>
+      <a class="fm rv" href="../../business-food.html"><span class="pin" aria-hidden="true"></span><small>KITCHEN CAR</small><b>キッチンカー 肉処 千代</b><span>県内のイベントに出店。社員がパラレルワークで運営しています</span></a>
+      <a class="fm rv" href="../../business-food.html"><span class="pin" aria-hidden="true"></span><small>FOOD SERVICE</small><b>メディアブレインの飲食事業部</b><span>食を通じて、人と人、人と地域をつなぎます</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="mq-track">
+  <span>marimo café &amp; dining</span><span class="r">肉処 千与</span><span>キッチンカー 肉処 千代</span><span class="r">FUEFUKI</span><span>SHOWA</span><span class="r">YAMANASHI</span>
+  <span>marimo café &amp; dining</span><span class="r">肉処 千与</span><span>キッチンカー 肉処 千代</span><span class="r">FUEFUKI</span><span>SHOWA</span><span class="r">YAMANASHI</span>
+</div></div>
+
+<!-- ===== FLOW ===== -->
+<section class="sec grid-bg" id="flow" aria-labelledby="flow-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">05 — 進め方</span>
+      <span class="sec-en rv" aria-hidden="true">FLOW</span>
+      <h2 class="sec-ja rv" id="flow-h">どこから手をつけるかを、<br>一緒に決めます。</h2>
+    </div>
+    <div class="flow">
+      <div class="step rv"><div class="no">01</div><h4>お店の状況をお聞かせください</h4><p>お店の場所や客層、今やっている発信をお聞きします。</p></div>
+      <div class="step rv"><div class="no">02</div><h4>ネット上の情報を整える</h4><p>Googleビジネスプロフィールなど、お店の情報を整えます。</p></div>
+      <div class="step rv"><div class="no">03</div><h4>また来たくなる仕組みをつくる</h4><p>LINE公式アカウントやデジタル会員証で、リピートの動線をつくります。</p></div>
+      <div class="step rv"><div class="no">04</div><h4>発信を続ける</h4><p>写真・ショート動画で、お店の魅力を発信します。</p></div>
+    </div>
+    <p class="flow-note rv">「単発で・動画だけ」といったご要望にも、柔軟なプランをご提案します。</p>
+  </div>
+</section>
+
+<!-- ===== LOCAL ===== -->
+<section class="sec grid-bg" id="local" aria-labelledby="local-h" style="padding-top:0">
+  <div class="wrap local">
+    <div class="rv">
+      <p class="big" aria-hidden="true">FOR<br><em>YAMANASHI.</em></p>
+      <h3 id="local-h">地元の未来を、デジタルで守る。</h3>
+      <p>山梨県では若者の県外流出が大きな課題となっています。「Growth Lab」は、地元のお店をデジタル技術で支援し、目に見える成果（売上・集客の向上）を出すことで、地域経済のサステナビリティを追求するプロジェクトです。</p>
+      <p>このプロジェクトは、「日本でいちばん大切にしたい会社」大賞 審査員特別賞（2025年3月）を受賞したメディアブレインの経営理念に基づき、10年後もその先も愛され続けるお店づくりを支えます。</p>
+      <div class="award"><i>MB</i><span>「日本でいちばん大切にしたい会社」大賞 審査員特別賞 受賞企業 ― メディアブレイン</span></div>
+    </div>
+    <div class="ph rv">
+      <img class="wipe" src="../../assets/news/2026-03-marimo-cafe-dining-6-1200.jpg" alt="ワンプレートのランチ" loading="lazy">
+      <span class="tag">MADE IN YAMANASHI</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="sec ct" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">06 — まずはご相談ください</span>
+      <span class="sec-en rv" aria-hidden="true">LET'S TALK.</span>
+    </div>
+    <div class="ct-grid">
+      <div class="ct-side rv">
+        <h3 id="contact-h">「話だけでも聞いてみたい」<br>そんな方、大歓迎です。</h3>
+        <p>無料相談を随時受け付けています。検索での見え方、SNS、リピートの仕組み。どこから手をつけるかを、お店の状況をお聞きしたうえで一緒に考えます。</p>
+        <a class="ct-tel" href="tel:0552682960"><small>お電話でのご相談</small><b>055-268-2960</b><span>株式会社メディアブレイン（代表）</span></a>
+        <p style="margin-top:14px"><a class="gp-sm" href="#contact" style="font-weight:700;color:inherit">メディアブレインの相談ページから問い合わせる →</a></p>
+      </div>
+      <form class="form rv" id="growlabo-form" action="form.php" method="post" data-site-form="growth-lab">
+        <div class="f-row"><label class="f-lab" for="f-company">会社名 / 店舗名<span class="req">必須</span></label><input id="f-company" type="text" name="company" placeholder="例：山梨食堂" required></div>
+        <div class="f-row"><label class="f-lab" for="f-name">お名前<span class="req">必須</span></label><input id="f-name" type="text" name="name" placeholder="例：山田 太郎" required></div>
+        <div class="f-row"><label class="f-lab" for="f-email">メールアドレス<span class="req">必須</span></label><input id="f-email" type="email" name="email" placeholder="例：info@example.com" required></div>
+        <div class="f-row"><label class="f-lab" for="f-tel">電話番号<span class="opt">任意</span></label><input id="f-tel" type="tel" name="tel" placeholder="例：055-268-2960"></div>
+        <fieldset class="f-row" style="border:0"><legend class="f-lab">業種<span class="opt">任意</span></legend>
+          <div class="chk">
+            <label><input type="radio" name="genre" value="food">飲食・カフェ</label>
+            <label><input type="radio" name="genre" value="beauty">美容・サロン</label>
+            <label><input type="radio" name="genre" value="retail">小売・物販</label>
+            <label><input type="radio" name="genre" value="car">車の販売・整備</label>
+            <label><input type="radio" name="genre" value="care">治療院・医療・介護</label>
+            <label><input type="radio" name="genre" value="school">教室・スクール・スポーツ施設</label>
+            <label><input type="radio" name="genre" value="other">その他</label>
+          </div></fieldset>
+        <fieldset class="f-row" style="border:0"><legend class="f-lab">どのようなご相談ですか？<span class="sub">複数選択可</span></legend>
+          <div class="chk">
+            <label><input type="checkbox" name="type[]" value="meo">Googleマップ（MEO）対策</label>
+            <label><input type="checkbox" name="type[]" value="line">LINE公式アカウント / スタンプカード</label>
+            <label><input type="checkbox" name="type[]" value="sns">SNS運用（Instagram・TikTok）</label>
+            <label><input type="checkbox" name="type[]" value="dx">デジタル化・業務効率化</label>
+            <label><input type="checkbox" name="type[]" value="consult">まずは相談したい</label>
+          </div></fieldset>
+        <fieldset class="f-row" style="border:0"><legend class="f-lab">今、どんなことでお困りですか？<span class="sub">複数選択可</span></legend>
+          <div class="chk">
+            <label><input type="checkbox" name="problem[]" value="attract">集客が安定しない</label>
+            <label><input type="checkbox" name="problem[]" value="repeat">リピーターが増えない</label>
+            <label><input type="checkbox" name="problem[]" value="sns">SNSまで手が回らない</label>
+            <label><input type="checkbox" name="problem[]" value="analog">紙やアナログ管理が多い</label>
+            <label><input type="checkbox" name="problem[]" value="unsure">何から始めればいいか分からない</label>
+          </div></fieldset>
+        <div class="f-row"><label class="f-lab" for="f-ideal">どんな状態になったら理想ですか？<span class="opt">任意</span></label><textarea id="f-ideal" name="ideal" rows="4" placeholder="例：新規のお客様が安定して来るようにしたい など"></textarea></div>
+        <label class="f-ok"><input type="checkbox" required> 入力内容に問題がないことを確認しました</label>
+        <div class="f-send">
+          <button type="submit" class="btn">この内容で送信する <span class="arr" aria-hidden="true">→</span></button>
+          <p class="f-note">無料相談は随時受け付け中。お気軽にどうぞ。</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="solu grid-bg" aria-label="お店の課題から探す">
+  <div class="wrap">
+    <b>お店の課題から探す</b>
+    <div class="ls">
+      <a href="../../solutions/restaurant.html">飲食店の集客・リピーター</a>
+      <a href="../../solutions/storefront.html">店頭で伝わらない</a>
+      <a href="../../solutions/air-quality.html">店内の空気</a>
+      <a href="../../solutions/no-inquiry.html">ホームページから問い合わせが来ない</a>
+      <a href="../../solutions/customer-harassment.html">窓口・電話対応の負担</a>
+      <a href="../../business-food.html">メディアブレインの飲食事業部</a>
+      <a href="../../solutions.html">すべての課題を見る</a>
+    </div>
+  </div>
+</section>
+<footer class="ft">
+  <div class="wrap">
+    <p class="ft-big" aria-hidden="true">GROWTH LAB.</p>
+    <div class="ft-row">
+      <a class="mb" href="../../index.html"><img src="../../assets/logo.png" alt="メディアブレイン" width="320" height="40"><span>トップページへ</span></a>
+<nav data-mb-link aria-label="メディアブレインのページ" style="display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px"><a href="../../solutions.html">課題から探す</a><a href="../../products.html">取り扱い商品・サービス</a><a href="../../business-food.html">飲食事業部</a></nav>
+      <small>© 2025 Growth Lab ／ メディアブレイン — 山梨県</small>
+    </div>
+  </div>
+</footer>
+
+<div class="pb-float" aria-label="お問い合わせ">
+  <a class="pb-main" href="#contact">無料相談を申し込む</a>
+  <a class="pb-tel" href="tel:0552682960">電話する</a>
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* hero letters */
+  document.querySelectorAll('[data-split]').forEach(function(row, r){
+    var t = row.textContent; row.textContent = '';
+    t.split('').forEach(function(c, i){
+      var s = document.createElement('span'); s.className = 'ch'; s.textContent = c;
+      s.style.animationDelay = (0.15 + r * 0.25 + i * 0.05) + 's'; row.appendChild(s);
+    });
+  });
+
+  /* reveal */
+  var items = document.querySelectorAll('.rv,.wipe');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function(e){ e.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    items.forEach(function(e){ io.observe(e); });
+  }
+
+  /* header + float CTA */
+  var hd = document.getElementById('hd'), fl = document.querySelector('.pb-float'), ct = document.getElementById('contact'), near = false;
+  function onScroll(){
+    var y = window.scrollY || 0;
+    hd.classList.toggle('is-solid', y > 40);
+    fl.classList.toggle('is-show', y > 480 && !near);
+  }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(e){ near = e[0].isIntersecting; onScroll(); }, { rootMargin: '0px 0px -20% 0px' }).observe(ct);
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* genre tabs */
+  var gn = document.getElementById('gnUi'), gTabs = [].slice.call(gn.querySelectorAll('.gn-tab'));
+  gn.classList.add('js-gn');
+  function pick(id, focus){
+    gTabs.forEach(function(t){
+      var on = t.getAttribute('aria-controls') === id, p = document.getElementById(t.getAttribute('aria-controls'));
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; p.hidden = !on; p.classList.toggle('is-on', on);
+      if (on && focus) t.focus();
+    });
+  }
+  gTabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ pick(t.getAttribute('aria-controls')); });
+    t.addEventListener('keydown', function(e){
+      var d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return; e.preventDefault(); pick(gTabs[(i + d + gTabs.length) % gTabs.length].getAttribute('aria-controls'), true);
+    });
+  });
+  var h0 = location.hash.slice(1);
+  pick(gTabs.some(function(t){ return t.getAttribute('aria-controls') === h0; }) ? h0 : gTabs[0].getAttribute('aria-controls'));
+  document.querySelectorAll('[data-genre]').forEach(function(a){
+    a.addEventListener('click', function(){
+      var r = document.querySelector('input[name="genre"][value="' + a.getAttribute('data-genre') + '"]'); if (r) r.checked = true;
+    });
+  });
+
+  /* snap: align the first and last photo with the page column */
+  var snap = document.getElementById('snap'), track = document.getElementById('snapTrack'), head = snap.querySelector('.snap-head');
+  function edge(){
+    var cs = getComputedStyle(head);
+    var e = head.getBoundingClientRect().left + parseFloat(cs.paddingLeft);
+    snap.style.setProperty('--edge', Math.round(e) + 'px');
+  }
+  edge();
+  window.addEventListener('resize', edge);
+
+  if (reduce) return;
+
+  /* hero parallax */
+  var hp = document.getElementById('heroPhoto');
+  window.addEventListener('scroll', function(){
+    var y = window.scrollY || 0; if (y > window.innerHeight) return;
+    hp.style.translate = '0 ' + (y * -0.12) + 'px';
+  }, { passive: true });
+
+  /* horizontal snap gallery (desktop): 1px of vertical scroll = 1px of horizontal move */
+  var mq = window.matchMedia('(min-width: 901px)'), dist = 0, ticking = false;
+  function setup(){
+    edge();
+    if (!mq.matches) { snap.classList.remove('js-hs'); snap.style.removeProperty('--hs-h'); track.style.transform = ''; return; }
+    snap.classList.add('js-hs');
+    track.style.transform = '';
+    var last = track.lastElementChild, e = parseFloat(getComputedStyle(snap).getPropertyValue('--edge')) || 0;
+    /* last card's right edge should stop at the page column's right edge */
+    dist = Math.max(0, last.offsetLeft + last.offsetWidth - (track.clientWidth - e));
+    snap.style.setProperty('--hs-h', (snap.querySelector('.snap-sticky').offsetHeight + dist) + 'px');
+    move();
+  }
+  function move(){
+    ticking = false;
+    if (!snap.classList.contains('js-hs')) return;
+    var pin = snap.querySelector('.snap-pin'), r = pin.getBoundingClientRect(), range = pin.offsetHeight - snap.querySelector('.snap-sticky').offsetHeight;
+    var p = range > 0 ? Math.min(Math.max(-r.top / range, 0), 1) : 0;
+    track.style.transform = 'translate3d(' + (-dist * p).toFixed(1) + 'px,0,0)';
+  }
+  window.addEventListener('scroll', function(){ if (!ticking) { ticking = true; requestAnimationFrame(move); } }, { passive: true });
+  window.addEventListener('resize', setup);
+  if (mq.addEventListener) mq.addEventListener('change', setup);
+  window.addEventListener('load', setup); setup();
+})();
+
+/* 送信は assets/site-form.js（form.php へ） */
+</script>
+<script src="../../assets/site-form.js" defer></script>
+</body>
+</html>
