@@ -264,7 +264,10 @@ const newsList = newsPosts.filter((p) => !p.draft).sort((a, b) => b.date.localeC
 const NA = (f) => { if (/^(https?:|\/)/.test(f) || f.includes('/')) return f; const r = f.replace(/\.[a-z0-9]+$/i, '-1200.jpg'); return `assets/news/${existsSync(join(OUT, 'assets/news', r)) ? r : f}`; };
 // 社内報へのリンクは、プレビューでは PC 内のコピー（NEWSLETTER）へ向ける
 const nbody = (p) => (NEWSLETTER.startsWith('http') ? p.body : p.body.split('https://mb-recruit.com/newsletter/').join(NEWSLETTER));
-const ncard = (p) => `<a href="news/${p.slug}.html" class="ncard nw rv" data-c="${esc(p.cat)}"><div class="im">${p.thumb ? `<img src="${NA(p.thumb)}" alt="" loading="lazy">` : `<img class="logo-ph" src="${A('logo.png')}" alt="" loading="lazy">`}</div><div class="meta"><time datetime="${p.date}">${p.date.replace(/-/g, '.').slice(2)}</time><span class="ct">${esc(p.cat)}</span></div><h3>${esc(p.title)}</h3>${p.tags ? `<div class="tg">${p.tags.map((x) => '#' + x).join(' ')}</div>` : ''}</a>`;
+// 文字パネル（2026-12-03 黒田さん指示: 代表の顔ばかり並ばないように。tile のある記事は一覧で写真の代わりに媒体名・イベント名を見せる）
+const tileKind = (cat, title = '') => /受賞/.test(cat) ? 'award' : /講演|登壇/.test(cat + title) ? 'talk' : /メディア/.test(cat) ? 'media' : 'news';
+const ntile = (kind, big) => `<span class="ntile t-${kind}"><small>${{ award: 'AWARD', talk: 'TALK', media: 'MEDIA', news: 'NEWS' }[kind]}</small><b>${big.split('/').map(esc).join('<br>')}</b></span>`;
+const ncard = (p) => `<a href="news/${p.slug}.html" class="ncard nw rv" data-c="${esc(p.cat)}"><div class="im">${p.tile ? ntile(tileKind(p.cat, p.title), p.tile) : p.thumb ? `<img src="${NA(p.thumb)}" alt="" loading="lazy">` : `<img class="logo-ph" src="${A('logo.png')}" alt="" loading="lazy">`}</div><div class="meta"><time datetime="${p.date}">${p.date.replace(/-/g, '.').slice(2)}</time><span class="ct">${esc(p.cat)}</span></div><h3>${esc(p.title)}</h3>${p.tags ? `<div class="tg">${p.tags.map((x) => '#' + x).join(' ')}</div>` : ''}</a>`;
 // 記事下の導線: 内容に合わせた関連ページ（最大3つ）＋お問い合わせ
 const nrel = (p) => {
   const t = p.title + p.body; const r = [];
@@ -1768,18 +1771,18 @@ ${e2ln('一人の挑戦が、誰かを支え、その支えが、また次の挑
 
 
 const homeHighlights = [
-  ['受賞', '2025-03', '「日本でいちばん大切にしたい会社」大賞 審査員特別賞', 'book.html', 'ceo-cut-a.webp'],
+  ['受賞', '2025-03', '「日本でいちばん大切にしたい会社」大賞 審査員特別賞', 'book.html', 'ceo-cut-a.webp', '日本でいちばん/大切にしたい会社'],
   // 2026-12-03 Instagram の新着6件
-  ['講演', '2026-11', '山梨採用サミット2026に登壇', 'news/2026-11-yamanashi-saiyo-summit.html', 'news/2026-11-yamanashi-saiyo-summit-1.webp'],
-  ['メディア掲載', '2026-11', 'WEBメディア「coki（公器）」にインタビュー掲載', 'news/2026-11-coki.html', 'news/2026-11-coki-1.webp'],
-  ['講演', '2026-11', '静岡県中小企業革新フォーラム21で講演', 'news/2026-11-shizuoka-forum21.html', 'news/2026-11-shizuoka-forum21-1.webp'],
-  ['メディア掲載', '2026-11', '月刊誌『PHP』「私の信条」に掲載', 'news/2026-11-php-shinjo.html', 'news/2026-11-php-shinjo-1.webp'],
-  ['メディア掲載', '2026-11', '経営者インタビューメディア「社長名鑑」に掲載', 'news/2026-11-shacho-meikan.html', 'news/2026-11-shacho-meikan-1.webp'],
-  ['講演', '2026-11', '関東財務局「事業者支援スキルアップゼミ」に登壇', 'news/2026-11-kanto-zaimu-seminar.html', 'news/2026-11-kanto-zaimu-seminar-1.webp'],
-  ['講演', '2026-10', '甲斐市立敷島中学校で「山梨で起業しよう！」', 'news/2026-10-shikishima-jhs-lecture.html', 'news/2026-10-shikishima-jhs-lecture-2.jpg'],
-  ['メディア掲載', '2026-09', 'BizHintに代表・黒田啓彰のインタビュー掲載', 'news/2026-09-bizhint.html', 'news/2026-09-bizhint-1-thumb.jpg'],
-  ['講演', '2026-08', 'やまなし若者サポートステーションで職業人講話', 'news/2026-08-saposute-lecture.html', 'news/2026-08-saposute-lecture-2.jpg'],
-  ['メディア掲載', '2026-08', '『日経トップリーダー』で代表の著書を紹介', 'news/2026-08-nikkei-top-leader.html', 'news/2026-08-nikkei-top-leader-1-thumb.jpg'],
+  ['講演', '2026-11', '山梨採用サミット2026に登壇', 'news/2026-11-yamanashi-saiyo-summit.html', 'news/2026-11-yamanashi-saiyo-summit-1.webp', '山梨採用/サミット2026'],
+  ['メディア掲載', '2026-11', 'WEBメディア「coki（公器）」にインタビュー掲載', 'news/2026-11-coki.html', 'news/2026-11-coki-1.webp', 'coki'],
+  ['講演', '2026-11', '静岡県中小企業革新フォーラム21で講演', 'news/2026-11-shizuoka-forum21.html', 'news/2026-11-shizuoka-forum21-1.webp', '中小企業/革新フォーラム21'],
+  ['メディア掲載', '2026-11', '月刊誌『PHP』「私の信条」に掲載', 'news/2026-11-php-shinjo.html', 'news/2026-11-php-shinjo-1.webp', 'PHP'],
+  ['メディア掲載', '2026-11', '経営者インタビューメディア「社長名鑑」に掲載', 'news/2026-11-shacho-meikan.html', 'news/2026-11-shacho-meikan-1.webp', '社長名鑑'],
+  ['講演', '2026-11', '関東財務局「事業者支援スキルアップゼミ」に登壇', 'news/2026-11-kanto-zaimu-seminar.html', 'news/2026-11-kanto-zaimu-seminar-1.webp', '関東財務局'],
+  ['講演', '2026-10', '甲斐市立敷島中学校で「山梨で起業しよう！」', 'news/2026-10-shikishima-jhs-lecture.html', 'news/2026-10-shikishima-jhs-lecture-2.jpg', '敷島中学校'],
+  ['メディア掲載', '2026-09', 'BizHintに代表・黒田啓彰のインタビュー掲載', 'news/2026-09-bizhint.html', 'news/2026-09-bizhint-1-thumb.jpg', 'BizHint'],
+  ['講演', '2026-08', 'やまなし若者サポートステーションで職業人講話', 'news/2026-08-saposute-lecture.html', 'news/2026-08-saposute-lecture-2.jpg', '若者/サポステ'],
+  ['メディア掲載', '2026-08', '『日経トップリーダー』で代表の著書を紹介', 'news/2026-08-nikkei-top-leader.html', 'news/2026-08-nikkei-top-leader-1-thumb.jpg', '日経/トップリーダー'],
 ];
 page('index.html', '山梨・甲府のOA・ICT、AI・DX支援', '山梨県甲府市の株式会社メディアブレイン。複合機・ICTからAI・DX、営業支援、ホームページ制作、人財育成まで、中小企業の経営と働く人を支えます。', `
 <dialog class="mb-opening" id="mb-opening" aria-label="メディアブレインのオープニング">
@@ -1815,7 +1818,7 @@ page('index.html', '山梨・甲府のOA・ICT、AI・DX支援', '山梨県甲�
 <section class="home-proof proof-photo" aria-labelledby="home-proof-title"><div class="wrap">
 <div class="home-proof-head"><h2 id="home-proof-title">受賞・登壇・メディア掲載</h2><div class="home-proof-nav"><a href="news.html">お知らせ一覧 →</a><button type="button" id="proof-pause" aria-controls="home-proof-track" hidden>一時停止</button></div></div>
 <div class="proof-window" id="home-proof-track" tabindex="0" aria-label="受賞・登壇・メディア掲載。横にスクロールできます"><div class="proof-belt">
-${[false,true].map(copy => `<ul class="proof-group"${copy ? ' aria-hidden="true"' : ''}>${homeHighlights.map(([category,date,title,href,image]) => `<li><a href="${href}"${copy ? ' tabindex="-1"' : ''}><img src="${A(image)}" alt="" loading="lazy" decoding="async"><span><small>${category} ／ <time datetime="${date}">${date.replace('-', '年')}月</time></small><strong>${esc(title)}</strong></span></a></li>`).join('')}</ul>`).join('')}
+${[false,true].map(copy => `<ul class="proof-group"${copy ? ' aria-hidden="true"' : ''}>${homeHighlights.map(([category,date,title,href,image,big]) => `<li><a href="${href}"${copy ? ' tabindex="-1"' : ''}>${ntile(tileKind(category), big)}<span><small>${category} ／ <time datetime="${date}">${date.replace('-', '年')}月</time></small><strong>${esc(title)}</strong></span></a></li>`).join('')}</ul>`).join('')}
 </div></div></div></section>
 <script>
 (() => {
@@ -1831,7 +1834,10 @@ ${[false,true].map(copy => `<ul class="proof-group"${copy ? ' aria-hidden="true"
 </script>
 <section class="home-growth" aria-labelledby="home-growth-title"><div class="wrap home-growth-grid">
 <div><img class="home-growth-logo" src="assets/gp-logo-horizontal.png" alt="GROWTH PLUS+" loading="lazy">
-<h2 id="home-growth-title">営業の365日。</h2><p>成果が出るまでの迷いも、次の一歩も。営業パーソンの一年を通して、AIが日々の営業活動をどう支えるかをご覧ください。</p>
+<!-- 2026-12-03 黒田さん指示: 「営業の365日。」はサブタイトルに。アプリの効果を前に出す（効果は sites/growth の記載から） -->
+<h2 id="home-growth-title">営業が育ち、<br><em>売上が伸びる</em>会社へ。</h2>
+<ul class="home-growth-fx"><li><b>管理は半自動化</b><span>進捗確認や1on1の準備はAIが下書き。空いた時間で、マネージャーは人を育てる。</span></li><li><b>勝ちパターンが見える</b><span>毎日の行動と成果のつながりをAIが分析。トップ営業のやり方が、組織の資産に。</span></li><li><b>商談数も、受注率も</b><span>AIテレアポが一次架電を24時間代行。朝・昼・夜の習慣で、受注率を上げていく。</span></li></ul>
+<p class="home-growth-sub"><small>MOVIE</small>営業の365日。<span>営業パーソンの一年を通して、AIが日々の営業をどう支えるかをご覧ください。</span></p>
 <div class="home-growth-links"><a class="btn" href="sites/growth-pd/index.html">動画を見る →</a><a href="sites/growth/index.html">GROWTH PLUS+ の詳細</a></div></div>
 <a class="home-growth-preview" href="sites/growth-pd/index.html" aria-label="営業の365日の動画を見る"><img src="assets/growth-365-preview.jpg" alt="営業の365日のプレビュー" width="1280" height="529" loading="lazy" decoding="async"></a>
 </div></section>
