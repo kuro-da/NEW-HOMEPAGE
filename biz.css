@@ -145,3 +145,10 @@
 .bd-cta .btn:not(.line-w){background:#fff;color:var(--red);border-color:#fff}
 .bd-cta .bd-tel{font-family:var(--jp);font-size:14px;margin:24px 0 0}
 .bd-cta .bd-tel a{font-family:var(--en);font-weight:700;font-size:18px;color:#fff}
+
+/* トップ写真の入れ替え（2026-12-03）: BP は3枚組を全面に、OC は1枚を右側に */
+.bd-bp-hero .bd-ph-full{inset:0}
+.bd-bp-hero .bd-ph-full img{filter:grayscale(.35) contrast(1.05)}
+.bd-ph-one{grid-template-columns:1fr;grid-template-rows:1fr}
+.bd-ph-one img{object-position:60% 40%}
+@media (max-width:900px){.bd-bp-hero .bd-ph-full{position:absolute;inset:0;height:auto}}
