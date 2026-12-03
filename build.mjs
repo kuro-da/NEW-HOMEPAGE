@@ -573,6 +573,20 @@ ${[
 ];
 
 // 事業案内の追加セクション（data/bizplus.mjs）。販売店様に展開いただけるサービスは BP と partner で共用
+// BP の図（2026-12-03）: 仕入れ → メディアブレインの4つの力 → 全国の販売店様
+const BPFIG = `<div class="bpf rv"><div class="bpf-end"><small>SUPPLY</small><b>メーカー・サプライヤー</b><span>約150社</span></div><div class="bpf-arw" aria-hidden="true"></div>
+<div class="bpf-core"><p class="bpf-mb"><img src="assets/mb-mark-w.png" alt="" width="40" height="40">メディアブレイン ビジネスパートナー事業</p><div class="bpf-g">${[
+  ['01', 'DEALERS SITE', 'ディーラーズサイト', '販売店様専用のWeb発注サイト。在庫と価格を確かめながら、消耗品をいつでもご注文いただけます。', '準備中'],
+  ['02', 'LOGISTICS', '物流', '南アルプス市の自社物流センターから、毎日200〜300社・1,000アイテム以上を全国へ発送。'],
+  ['03', 'BUSINESS PARTNER', 'BP（営業）', 'お客様ごとの専属チームが、提案型の法人営業。見積から納品まで伴走します。'],
+  ['04', 'INFORMATION', '情報提供', '新商品やメーカーの情報など、販売店様のご提案に役立つ情報をお届けします。'],
+].map(([n, en, ja, p, tag]) => `<div class="bpf-c"><i>${n}</i><small>${en}</small><b>${ja}${tag ? `<em>${tag}</em>` : ''}</b><span>${p}</span></div>`).join('')}</div></div>
+<div class="bpf-arw" aria-hidden="true"></div><div class="bpf-end bpf-out"><small>MARKET</small><b>全国の販売店様</b><span>OAディーラー様・商社様・量販店様・官公庁など 約3,000社</span></div></div>`;
+// BP の Lineup（2026-12-03）: 商品（卸売）とサービス（販売店様が展開）を1つに。大分類 → 分類 → 品目
+const bpLineup = (offers) => `<div class="lu">${[
+  ['01', 'PRODUCTS', '卸売でお届けする商品', 'メーカー・サプライヤー約150社の商品を、自社物流センターから全国へ。', offers.map(([h, p]) => [h, p.replace(/\s*等$/, '').split('／').map((x) => [x.trim()])])],
+  ['02', 'SERVICES', '販売店様が展開できるサービス', 'お客様へのご提案の幅を広げる、選りすぐりのサービス。', dealerLineup.map((g) => [g.g, g.items.map(([n, d, h]) => [n, d, h])])],
+].map(([no, en, ja, lead, groups]) => `<div class="lu-l1 rv"><div class="lu-h"><i>${no}</i><div><small>${en}</small><h3>${ja}</h3><p>${lead}</p></div></div><div class="lu-rows">${groups.map(([g, items]) => `<div class="lu-row"><p class="lu-g">${esc(g)}<i>${items.length}</i></p><ul>${items.map(([n, d, h]) => `<li>${h ? `<a href="${h}" title="${esc(d || '')}">${esc(n)}<span>→</span></a>` : `<span class="lu-t">${esc(n)}</span>`}</li>`).join('')}</ul></div>`).join('')}</div></div>`).join('')}</div>`;
 const dealerSec = (title = '販売店様に展開いただける、選りすぐりのサービス') => `<section id="lineup"><div class="wrap">${sh('Lineup', title, 'service.html')}${dealerLineup.map((g) => `<div class="dl-g rv"><p class="svf-sg">${esc(g.g)}<i>${g.items.length}</i></p><div class="dl-items">${g.items.map(([n, d, h]) => `<a href="${h}"><b>${esc(n)}</b><span>${esc(d)}</span></a>`).join('')}</div></div>`).join('')}</div></section>`;
 const bizPlusSec = (id) => { const x = bizPlus[id]; if (!x) return ''; return `<section class="bzp-msg"><div class="wrap rv">${x.msg.map((p, i) => i ? `<p>${esc(p)}</p>` : `<p class="bzp-lead">${esc(p)}</p>`).join('')}</div></section>
 <section class="soft"><div class="wrap">${sh('Value', id === 'bp' ? '販売店様にとってのメリット' : '私たちの仕事の進め方')}<div class="ind-sc">${x.merits.map(([h, p], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div></div></section>
@@ -700,12 +714,13 @@ ${todoBox(s.todo)}
     page(b.file, 'ビジネスパートナー事業（BP）｜OA機器・サプライ品の卸売', b.desc, `<section class="bd-hero bd-bp-hero"><div class="bd-oc-ph bd-ph-full">${[[4, '笑顔で話す社員'], [10, '打合せで話す社員'], [8, '笑顔の社員']].map(([n, a]) => `<span><img src="${OFW(n)}" alt="${a}"${n === 4 ? ' fetchpriority="high"' : ' loading="lazy"'}></span>`).join('')}</div><div class="wrap">${crumb('ビジネスパートナー事業（BP）')}<p class="bd-en">${MBM('mbm-i')}BUSINESS PARTNER</p><h1>全国の販売店様の<br><em>「成長」</em>を、<br>支える。</h1><p class="bd-lead">ビジネスパートナー事業（BP）｜OA機器・オフィスサプライ品の卸売</p></div><a class="bd-scroll" href="#bp-story">SCROLL</a></section>
 <section class="bd-state bd-dark" id="bp-story"><div class="wrap"><p class="bd-lab rv">OUR ROLE</p><h2 class="rv">安定したOAマーケットを、<br>「市場」「供給」「物流」から。</h2><div class="bd-2c">${b.lead.map((t) => `<p class="rv">${t}</p>`).join('')}</div></div></section>
 <section class="bd-pil bd-dark"><div class="wrap"><div class="bd-pil-g">${pillars.map(([en, ja, team, p, img], i) => `<article class="rv"><div class="im"><img src="${img}" alt="${team}" loading="lazy"><b>${String(i + 1).padStart(2, '0')}</b></div><small>${en}</small><h3>${ja}<span>${team}</span></h3><p>${p}</p></article>`).join('')}</div>
-<figure class="bd-model rv"><img src="${BZ('bp-model.png')}" alt="ビジネスパートナーグループの体制図（供給・物流・OA市場）" loading="lazy"><figcaption>ビジネスパートナーグループの体制</figcaption></figure></div></section>
+</div></section>
+<!-- 2026-12-03 黒田さん指示: 体制図が分かりにくく黒背景も見栄えが悪いので、白地で「ディーラーズサイト・物流・BP・情報提供」の図に -->
+<section class="bd-fig"><div class="wrap"><p class="bd-lab rv">HOW WE SUPPORT</p><h2 class="rv">販売店様の成長を、<br><em>4つの力</em>で支えます。</h2>${BPFIG}</div></section>
 <section class="bd-flow"><div class="wrap"><p class="bd-lab rv">ONE ORDER, ONE TEAM</p><h2 class="rv">ご依頼から納品まで、<br>専属のスタッフが伴走します。</h2><ol>${flow.map(([h, p], i) => `<li class="rv" style="--d:${i * 0.12}s"><i>${i + 1}</i><b>${h}</b><span>${p}</span></li>`).join('')}</ol><p class="bd-note rv">見積依頼から在庫確認、商品の確保、発送日確定、納品日のご連絡まで、ご依頼ごとに専属のスタッフが営業と連携し、納品完了までサポートします。</p></div></section>
 <section class="bd-photo"><img src="${OFW(11)}" alt="メディアブレインの社員" loading="lazy"><div class="wrap"><p class="rv">${x.msg[0]}</p><p class="rv">${x.msg[1]}</p></div></section>
 <section class="soft"><div class="wrap">${sh('Value', '販売店様にとってのメリット')}<div class="bd-merit">${x.merits.map(([h, p], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></div></section>
-<section><div class="wrap">${sh('Lineup', '取り扱い商品')}<div class="bd-line">${b.offers.map(([h, p]) => `<div class="rv"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></div></section>
-${dealerSec()}
+<section id="lineup"><div class="wrap">${sh('Lineup', '取り扱い商品・サービス', 'service.html')}${bpLineup(b.offers)}</div></section>
 <section class="bd-net bd-dark"><div class="wrap"><p class="bd-lab rv">NETWORK</p><h2 class="rv">取引先・納品先</h2><div class="bd-net-g"><div class="rv"><h3>主要取引先（敬称略）</h3><p>シャープビジネスソリューション株式会社／キヤノンマーケティングジャパン株式会社／株式会社大塚商会／ダイワボウ情報システム株式会社／カメイ株式会社　他</p></div><div class="rv"><h3>主要納品先（敬称略）</h3><p>防衛省／農林水産省／内閣府／衆議院／特許庁／甲州市／韮崎市／北杜市／中央市／甲斐市／南アルプス市／笛吹市／甲府市／全日本不動産協会／やまなし産業支援機構　他</p></div><div class="rv"><h3>法人営業窓口</h3><p>山梨本社　〒400-0046 山梨県甲府市下石田2-14-8<br>TEL ${TEL}／FAX 055-268-2961<br>物流センター　山梨県南アルプス市</p></div></div></div></section>
 ${x.flow ? `<section class="soft"><div class="wrap">${sh('Flow', 'サービスのお取り扱いの流れ')}<ol class="aif">${x.flow.map(([h, p], i) => `<li class="rv"><b>STEP ${i + 1}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol></div></section>` : ''}
 ${faqSec(x.faq)}
