@@ -3214,3 +3214,27 @@ section.bz-row h2{font-size:clamp(20px,2.2vw,28px)!important}
 .sub a .sub-note{display:block;font-size:11px;font-weight:400;opacity:.7;margin-top:2px;letter-spacing:0}
 .sub a .sub-child{display:block;padding-left:14px;position:relative;font-size:.92em}
 .sub a .sub-child::before{content:"└";position:absolute;left:0;opacity:.5}
+/* ヒカリ: MB のロゴを使った見た目と、番号つきの選択肢（2026-12-03 黒田さん指示「ロゴを使ってMB感を出して・質問も1〜作って整理して」） */
+.hk-pop-h{position:relative;gap:10px;padding:12px 10px 12px 14px;background:linear-gradient(120deg,#DB1D16 0%,#b5130e 100%);overflow:hidden}
+.hk-pop-h::after{content:"MB";position:absolute;right:54px;bottom:-22px;font-family:var(--en);font-weight:900;font-size:76px;letter-spacing:-.04em;color:rgba(255,255,255,.09);pointer-events:none}
+.hk-pop-h .hk-mk{width:38px;height:38px;border:0;border-radius:0;object-fit:contain;flex:none}
+.hk-pop-h .hk-fc{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #fff;flex:none;position:relative;z-index:1}
+.hk-pop-h b{line-height:1.35}
+.hk-en{display:block;font-family:var(--en);font-size:10px;font-weight:700;letter-spacing:.22em;opacity:.85}
+.hk-pop-x{position:relative;z-index:1}
+.hk-ch{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.hk-ch li{margin:0}
+.hk-ch button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border-radius:10px;padding:9px 12px}
+.hk-ch button i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-family:var(--en);font-size:12px;font-weight:700}
+.hk-ch button:hover i,.hk-ch button:focus-visible i{background:#fff;color:var(--red)}
+.hk-back{margin-top:8px;background:none;border:0;color:var(--mute);font-size:13px;cursor:pointer;padding:4px 2px;text-decoration:underline}
+.hk-q{display:block;font-family:var(--en);color:var(--red);font-weight:800;letter-spacing:.06em}
+.hk-pop-f{display:flex;align-items:center;gap:8px;margin:0;padding:7px 14px;background:#241b19;color:#fff;font-family:var(--en);font-size:11px;letter-spacing:.08em}
+.hk-pop-f img{width:18px;height:18px;object-fit:contain}
+.hk-pop-f a{color:#fff;margin-left:auto;font-weight:700}
+.hk-fab{border-color:var(--red)}
+.hk-fab::before{content:"";position:absolute;left:-6px;top:-6px;width:20px;height:20px;border-radius:50%;background:var(--red) url("assets/mb-mark-w.png") center/14px no-repeat;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.hk-fab{position:fixed}
+.hk-ch.two{grid-template-columns:1fr 1fr}
+.hk-ch.two button{font-size:13px;padding:8px 9px;gap:7px;height:100%}
+.hk-ch.two button i{width:22px;height:22px;font-size:11px}
