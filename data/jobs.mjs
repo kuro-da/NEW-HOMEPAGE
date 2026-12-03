@@ -10,11 +10,11 @@ const COMMON = {
 };
 const row = (j) => [
   ['募集職種', j.title],
-  ['雇用形態', '正社員（フルタイム）'],
+  ['雇用形態', j.emp || '正社員（フルタイム）'],
   ['募集人数', '若干名'],
   ['仕事内容', j.work],
   ['就業場所', '山梨県甲府市下石田2-14-8<small>転勤・出向はありません。</small>'],
-  ['就業時間', COMMON.time],
+  ['就業時間', j.time || COMMON.time],
   ['給与', `<b>${j.salary}</b>${j.salNote ? `<small>${j.salNote}</small>` : ''}`],
   ['賞与', COMMON.bonus],
   ['諸手当', COMMON.allow],
@@ -47,6 +47,13 @@ export const NEW_JOBS = [
     title: '総合職', salary: '年俸制（月額 250,000〜400,000円）',
     work: `営業・企画・Web／IT・AI活用など、会社の幅広い仕事を経験しながら、自分の強みを見つけていく職種です。<br>配属は、入社後の研修とご本人の適性・希望をふまえて決めます。将来は管理職や事業の責任者として、会社を担う人材を目指していただきます。教育体制も整っているため、未経験でも安心して働けます。`,
     qual: '不問', exp: '不問' },
+  // 2026-12-03 黒田さん指示: SS（サポートスタッフ）を新卒・中途の両方に追加。正社員／時短社員、年俸制 月額200,000〜300,000円（時短社員は応相談）
+  { k: 'ss', en: 'Support Staff', name: 'サポートスタッフ（SS）', sub: '正社員／時短社員', tag: '未経験OK',
+    lead: '各部門の業務を、バックアップ・サポートする仕事です。時短社員での勤務も相談できます。未経験OKです。',
+    title: 'サポートスタッフ（SS）', emp: '正社員／時短社員', time: COMMON.time + '<small>時短社員の就業時間は応相談</small>',
+    salary: '年俸制（月額 200,000〜300,000円）', salNote: '時短社員は応相談',
+    work: '他部門のバックアップ・サポートなど、各部門の業務を支える仕事です。',
+    qual: '運転免許（無くても可）', exp: '不問（未経験OK）' },
 ].map((j) => ({ ...j, rows: row(j) }));
 export const JOB_NOTES = [
   ['試用期間', '6か月'],
@@ -62,13 +69,13 @@ export const JOB_NOTES = [
 const MID_PLACE = '山梨県甲府市下石田2-14-8（一部テレワーク）<small>転勤・出向はありません。</small>';
 const midRows = (j) => [
   ['募集職種', j.title],
-  ['雇用形態', '正社員（フルタイム）'],
+  ['雇用形態', j.emp || '正社員（フルタイム）'],
   ['募集人数', j.num || '若干名'],
   ['仕事内容', j.work],
   ['就業場所', j.place || MID_PLACE],
   ...(j.age ? [['応募資格', j.age]] : []),
-  ['就業時間', COMMON.time],
-  ['給与', `<b>${j.salary}</b><small>※能力に応じて決定</small>`],
+  ['就業時間', j.time || COMMON.time],
+  ['給与', `<b>${j.salary}</b><small>${j.salNote || '※能力に応じて決定'}</small>`],
   ['賞与', '年2回（7月・12月）※業績連動'],
   ['諸手当', COMMON.allow],
   ['休日・休暇', COMMON.holiday],
@@ -98,6 +105,13 @@ export const MID_JOBS = [
     work: '企業向けのAIを活用したシステム・サービスの開発をお任せします。<br>・AI／生成AIを活用した業務システム・ツールの設計、開発<br>・社内外の課題ヒアリングと、AI活用の提案<br>・既存サービス（Web制作・OA／IT商材等）へのAI機能の組み込み',
     qual: '不問（未経験可）<small>なぜ未経験者大歓迎なのか → <a href="recruit-ai-story.html" target="_blank" rel="noopener">ストーリーを読む ↗</a></small>',
     exp: '不問<small>あれば歓迎：Web系の開発経験（Python、JavaScript／TypeScriptなど）、API連携の経験</small>' },
+  // 2026-12-03 黒田さん指示: SS（サポートスタッフ）を新卒・中途の両方に追加。正社員／時短社員、年俸制 月額200,000〜300,000円（時短社員は応相談）
+  { k: 'ss', en: 'Support Staff', name: 'サポートスタッフ（SS）', sub: '正社員／時短社員', tag: 'キャリア採用',
+    lead: '各部門の業務を、バックアップ・サポートする仕事です。時短社員での勤務も相談できます。未経験OKです。',
+    title: 'サポートスタッフ（SS）', emp: '正社員／時短社員', time: COMMON.time + '<small>時短社員の就業時間は応相談</small>',
+    salary: '年俸制（月額 200,000〜300,000円）', salNote: '時短社員は応相談',
+    work: '他部門のバックアップ・サポートなど、各部門の業務を支える仕事です。',
+    qual: '運転免許（無くても可）', exp: '不問（未経験OK）' },
 ].map((j) => ({ ...j, rows: midRows(j) }));
 
 // ---------- 共有（build.mjs・sites/recruit/_tools/gen-recruit.mjs・試作サイトで使う。2026-11-29） ----------
@@ -117,7 +131,7 @@ export const jobPosting = (j, { site = 'https://www.media-b.com/', url = '' } = 
   const tx = (h) => String(h).replace(/<br>/g, ' ').replace(/<small>[\s\S]*?<\/small>/g, '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
   const n = (v) => +v.replace(/,/g, '');
   const m = String(j.salary).match(/([\d,]+)円?(?:〜([\d,]+))?円/);
-  return { '@context': 'https://schema.org', '@type': 'JobPosting', title: j.title, description: [j.lead, j.work].filter(Boolean).map((x) => '<p>' + tx(x) + '</p>').join(''), datePosted: JOB_DATE, employmentType: 'FULL_TIME', directApply: true,
+  return { '@context': 'https://schema.org', '@type': 'JobPosting', title: j.title, description: [j.lead, j.work].filter(Boolean).map((x) => '<p>' + tx(x) + '</p>').join(''), datePosted: JOB_DATE, employmentType: /時短/.test(j.emp || '') ? ['FULL_TIME', 'PART_TIME'] : 'FULL_TIME', directApply: true,
     ...(url ? { url } : {}),
     hiringOrganization: { '@type': 'Organization', name: '株式会社メディアブレイン', sameAs: site, logo: site + 'assets/logo.png' },
     jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', streetAddress: '下石田2-14-8', addressLocality: '甲府市', addressRegion: '山梨県', postalCode: '400-0046', addressCountry: 'JP' } },
