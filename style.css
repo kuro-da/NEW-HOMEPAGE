@@ -3163,3 +3163,17 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
 .hk-er{color:#b3140f;font-size:13px;margin:0}
 .hk-hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
 @media (max-width:760px){.hk-pop{border-radius:0;height:100dvh}.hk-fab img{width:34px;height:34px}}
+
+/* vision.html 心得のあとの「ビジョンが形になったストーリー」入口（本体は vstory.css） */
+.vs-entry{padding:clamp(56px,7vw,96px) 0;background:var(--soft)}
+.vs-entry-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:#fff;border-top:3px solid var(--red);transition:.3s}
+.vs-entry-in:hover{box-shadow:0 24px 48px rgba(0,0,0,.08)}
+.vs-entry-im{display:block;overflow:hidden;min-height:260px}
+.vs-entry-im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.vs-entry-in:hover .vs-entry-im img{transform:scale(1.05)}
+.vs-entry-tx{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:clamp(24px,4vw,56px)}
+.vs-entry-tx small{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--red)}
+.vs-entry-tx b{font-family:"Shippori Mincho B1",serif;font-size:clamp(24px,2.8vw,36px);line-height:1.5}
+.vs-entry-tx span{font-size:14px;color:var(--mute)}
+.vs-entry-tx i{font-style:normal;font-family:var(--en);font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--red)}
+@media (max-width:760px){.vs-entry-in{grid-template-columns:1fr}.vs-entry-im{min-height:0;aspect-ratio:16/9}}
