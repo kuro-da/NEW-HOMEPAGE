@@ -50,8 +50,8 @@ const SITE = 'https://www.media-b.com/';
 const RECRUIT_BASE = 'sites/recruit/';
 const RECRUIT_PAGES = { list: 'job_offer.html', entry: 'job_offer.html#entry', dealer: 'job-dealer-sales.html', consulting: 'job-office-consulting.html', ai: 'job-ai.html', support: 'job-sales-support.html' };
 const RU = (k) => RECRUIT_BASE + RECRUIT_PAGES[k];
-// 社内報（mb-recruit.com/newsletter/）。プレビューでは sites/newsletter/、本番では RECRUIT_BASE + 'newsletter/'。
-const NEWSLETTER = RECRUIT_BASE.startsWith('http') ? RECRUIT_BASE + 'newsletter/' : 'sites/newsletter/';
+// 社内報のデジタルブック。2026-12-03 黒田さん指示「MBストーリーに作ってあるからMBストーリーを載せましょう」: 旧 sites/newsletter/ ではなく MB STORY（mbstory/）のデジタルブックへ
+const NEWSLETTER = 'mbstory/index.html#digitalbook';
 const SNS = {
   Facebook: 'https://www.facebook.com/profile.php?id=100063789033779',
   X: 'https://twitter.com/mb_RENECS',
@@ -263,7 +263,7 @@ const plain = (p) => (p.desc || (p.body.split('\n').find((l) => l.trim() && !/^(
 const newsList = newsPosts.filter((p) => !p.draft).sort((a, b) => b.date.localeCompare(a.date));
 const NA = (f) => { if (/^(https?:|\/)/.test(f) || f.includes('/')) return f; const r = f.replace(/\.[a-z0-9]+$/i, '-1200.jpg'); return `assets/news/${existsSync(join(OUT, 'assets/news', r)) ? r : f}`; };
 // 社内報へのリンクは、プレビューでは PC 内のコピー（NEWSLETTER）へ向ける
-const nbody = (p) => (NEWSLETTER.startsWith('http') ? p.body : p.body.split('https://mb-recruit.com/newsletter/').join(NEWSLETTER));
+const nbody = (p) => p.body.split('https://mb-recruit.com/newsletter/').join(NEWSLETTER);
 // 文字パネル（2026-12-03 黒田さん指示: 代表の顔ばかり並ばないように。tile のある記事は一覧で写真の代わりに媒体名・イベント名を見せる）
 const tileKind = (cat, title = '') => /受賞/.test(cat) ? 'award' : /講演|登壇/.test(cat + title) ? 'talk' : /メディア/.test(cat) ? 'media' : 'news';
 const ntile = (kind, big) => `<span class="ntile t-${kind}"><small>${{ award: 'AWARD', talk: 'TALK', media: 'MEDIA', news: 'NEWS' }[kind]}</small><b>${big.split('/').map(esc).join('<br>')}</b></span>`;
@@ -1276,8 +1276,8 @@ const crReqTbl = (job) => `<dl class="cr-tbl rv">${[
 ].map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>
 <p class="note rv" style="margin-top:14px;font-size:12.5px;color:var(--mute)">出典：採用サイトの各職種の募集要項。</p>`;
 const crFlowSec = `<section><div class="wrap">${sh('Selection Flow', '選考の流れ')}
-<p class="lead rv" style="margin:-12px 0 28px">まずは、カジュアルにお話ししましょう。</p>
-<ol class="cr-flow">${[['エントリー', '応募フォームに必要事項を入力して送信してください。職種が決まっていない方は「まずは話を聞いてみたい」を選べます。'], ['カジュアル面談', '選考の前に、仕事内容や職場の様子をお話しします。'], ['面接', ''], ['内定', '']].map(([b, p], i) => `<li class="rv"><small>STEP ${String(i + 1).padStart(2, '0')}</small><b>${b}</b>${p ? `<span>${p}</span>` : ''}</li>`).join('')}</ol></div></section>`;
+<p class="lead rv" style="margin:-12px 0 28px">選考の前に、カジュアル面談（話を聞くだけ）もできます。エントリーフォームの種別で「カジュアル面談（話を聞くだけ）」を選んでください。</p>
+<ol class="cr-flow">${[['エントリー', '応募フォームに必要事項を入力して送信してください。職種が決まっていない方は「まずは話を聞いてみたい」を選べます。'], ['書類選考', ''], ['1次面接', '筆記試験があります。'], ['最終面接', ''], ['内定', '']].map(([b, p], i) => `<li class="rv"><small>STEP ${String(i + 1).padStart(2, '0')}</small><b>${b}</b>${p ? `<span>${p}</span>` : ''}</li>`).join('')}</ol></div></section>`;
 const crCta = (n, alt, pos, h, job = '') => `<section class="cr-cta"><div class="cr-bg">${ofi(n, alt, pos, '100vw')}</div><div class="wrap cr-hc">
 <p class="cr-en rv">JOIN US</p>
 <h2 class="cr-h rv">${h}</h2>

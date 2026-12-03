@@ -280,7 +280,7 @@ em{font-style:normal;color:var(--red)}
 @media (max-width:620px){.rs-tbl th{white-space:normal;width:6.5em}.rs-notes{grid-template-columns:minmax(0,1fr)}.rs-notes dd{margin-bottom:6px}}
 
 /* 選考の流れ・FAQ */
-.rs-flow{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:f}
+.rs-flow{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;counter-reset:f}
 .rs-flow li{background:#fff;border-radius:18px;padding:22px;position:relative}
 .rs-flow li:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;width:10px;height:10px;border-top:2px solid var(--red);border-right:2px solid var(--red);transform:translateY(-50%) rotate(45deg)}
 .rs-flow small{font-family:var(--en);font-weight:800;color:var(--red);letter-spacing:.14em}

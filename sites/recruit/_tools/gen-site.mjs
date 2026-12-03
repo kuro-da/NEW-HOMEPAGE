@@ -4,7 +4,7 @@
 // - コーポレートサイトへのリンクは CORP（絶対URL）だけ。
 // - 募集要項の値は data/jobs.mjs、社内報の記事は data/newsletter.mjs（HP と同じデータ）。幹部座談会は _tools/board.json（旧ページから抜き出した会話）。
 // - フォームは form.php（このサイト直下に置く。HP の form.php と同じもの）へ assets/site-form.js で送る。項目名は旧サイトのフォームのまま。
-import { readFileSync, writeFileSync, copyFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, copyFileSync, mkdirSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { NEW_JOBS, MID_JOBS, SUPPORT_JOB, JOB_NOTES, CAREER_POS, jobKey, jobSummary } from '../../../data/jobs.mjs';
@@ -40,7 +40,7 @@ const NAV = [
   ['会社を知る', 'ABOUT', [['company.html', 'メディアブレインについて'], ['company.html#mission', '理念・ミッションステイトメント'], ['mediabrain-data.html', '数字で見るメディアブレイン']]],
   ['仕事を知る', 'WORK', [['works.html', 'チームと仕事'], ['job_offer.html#jobs', '募集中の職種'], ['ai-story.html', 'AI開発エンジニアのストーリー']]],
   ['人を知る', 'PEOPLE', [['people.html', '社員インタビュー'], ['board-discussion.html', '幹部座談会']]],
-  ['社内報', 'MB STORY', [['story.html', '社内報「MB STORY」'], ['story.html#culture', '制度・取り組み'], ['../newsletter/', 'デジタルブックで読む']]],
+  ['社内報', 'MB STORY', [['mbstory/index.html', '社内報「MB STORY」'], ['mbstory/category-people.html', '社員紹介'], ['mbstory/category-project.html', '取り組み紹介'], ['mbstory/category-welfare.html', '福利厚生'], ['mbstory/index.html#digitalbook', 'デジタルブックで読む']]],
   ['採用情報', 'RECRUIT', [['shinsotsu.html', '新卒採用'], ['career.html', 'キャリア採用'], ['job_offer.html', '募集要項'], ['job_offer.html#faq', 'よくある質問']]],
 ];
 
@@ -51,7 +51,7 @@ const crops = (id, p) => CROP.filter((f) => f.startsWith(`${id}-p${p}-`)).map((f
 const PICK = new Set(['202610-aisatsu-undou', '202606-makikomare-tatsujin', '202604-lunch-allstar', '202605-19ki-kickoff', '202604-mb-story-media', '202605-book-zubanuke', '202509-internship', '202509-nenji-hyoushoushiki', '202610-community-project']);
 const GROUP = (a) => (a.cat === '社員紹介' ? 'people' : ['代表メッセージ', 'お知らせ', 'イベント', '特集'].includes(a.cat) ? 'company' : 'culture');
 const ARTS = nlIssues.flatMap((is) => is.articles.map((a) => ({ ...a, issue: is.id, issueLabel: is.label }))).filter((a) => ['社員紹介', '取り組み紹介', '福利厚生', '代表メッセージ'].includes(a.cat) || PICK.has(a.slug))
-  .map((a) => { const ph = crops(a.issue, a.page || 1); return { ...a, group: GROUP(a), photos: ph, eye: ph[0] ? hp(ph[0]) : OF(10, 800), href: `story/${a.slug}.html` }; });
+  .map((a) => { const ph = crops(a.issue, a.page || 1); return { ...a, group: GROUP(a), photos: ph, eye: ph[0] ? hp(ph[0]) : OF(10, 800), href: `mbstory/${a.slug}.html` }; });
 const ART_GROUPS = [['people', '社員紹介', 'PEOPLE', '社員一人ひとりの仕事と思いを、社内報のインタビューから。'], ['culture', '制度・取り組み', 'CULTURE', 'パラレルワーク、心得トレーナー、福利厚生など。働く環境づくりの取り組み。'], ['company', '会社のこと', 'COMPANY', '代表メッセージ、キックオフ、表彰式など、会社の歩み。']];
 // 社員紹介のうち、トップ・人を知るで先に見せる記事
 const FEATURE_PEOPLE = ['202608-pickup-amamiya', '202610-pickup-kwon', '202603-shinnyu-interview', '202512-pickup-nigu', '202604-pickup-iizuka', '202605-shinnyu-suzuki'];
@@ -154,8 +154,9 @@ const tbl = (rows) => `<table class="rs-tbl">${rows.map(([t, d]) => `<tr><th>${t
 const notes = `<dl class="rs-notes">${JOB_NOTES.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>`;
 const jobAcc = (j, mid, open = false) => `<details class="rs-acc" id="${mid ? 'cj' : 'job'}-${j.k}"${open ? ' open' : ''}><summary><small>${j.en}</small><b>${j.title}</b><span class="tg">${j.tag}</span><span class="sal">${j.salary}</span></summary><div class="rs-acc-b">${tbl(j.rows)}<p class="rs-btns"><a class="rs-btn" href="job_offer.html?job=${jobKey(j, mid)}#entry">この職種にエントリー →</a></p></div></details>`;
 
-const FLOW = [['エントリー', '応募フォームに必要事項を入力して送信してください。職種が決まっていない方は「まずは話を聞いてみたい」を選べます。'], ['カジュアル面談', '選考の前に、仕事内容や職場の様子をお話しします。'], ['面接', ''], ['内定', '']];
-const flowSec = `<section class="rs-sec soft" id="flow"><div class="rs-in">${sh('SELECTION FLOW', '選考の流れ', 'まずは、カジュアルにお話ししましょう。')}<ol class="rs-flow">${FLOW.map(([t, d], i) => `<li><small>STEP ${String(i + 1).padStart(2, '0')}</small><b>${t}</b>${d ? `<p>${d}</p>` : ''}</li>`).join('')}</ol></div></section>`;
+// 選考の流れ（2026-12-03 黒田さん指示: 書類選考→1次面接（筆記試験あり）→最終面接）
+const FLOW = [['エントリー', '応募フォームに必要事項を入力して送信してください。'], ['書類選考', ''], ['1次面接', '筆記試験があります。'], ['最終面接', ''], ['内定', '']];
+const flowSec = `<section class="rs-sec soft" id="flow"><div class="rs-in">${sh('SELECTION FLOW', '選考の流れ', '選考の前に、カジュアル面談（話を聞くだけ）もできます。エントリーフォームの種別で「カジュアル面談（話を聞くだけ）」を選んでください。')}<ol class="rs-flow">${FLOW.map(([t, d], i) => `<li><small>STEP ${String(i + 1).padStart(2, '0')}</small><b>${t}</b>${d ? `<p>${d}</p>` : ''}</li>`).join('')}</ol></div></section>`;
 
 // ---------- エントリーフォーム（項目名は旧サイトのまま。form.php の recruit） ----------
 const TALK = 'まずは話を聞いてみたい';
@@ -251,7 +252,7 @@ const form = `<section class="rs-sec" id="entry"><div class="rs-in rs-narrow">${
 
 <section class="rs-sec soft" id="story"><div class="rs-in">${sh('MB STORY', '社内報', '毎月発行している社内報「MB STORY」。社内の取り組みや制度、イベントの様子をお届けしています。')}
 <div class="rs-arts">${ARTS.filter((a) => a.group !== 'people').slice(0, 3).map(artCard).join('')}</div>
-<p class="rs-btns center"><a class="rs-btn line" href="story.html">社内報の記事を見る →</a><a class="rs-btn line" href="../newsletter/">デジタルブックで読む →</a></p></div></section>`;
+<p class="rs-btns center"><a class="rs-btn line" href="mbstory/index.html">社内報「MB STORY」を読む →</a><a class="rs-btn line" href="mbstory/index.html#digitalbook">デジタルブックで読む →</a></p></div></section>`;
   page('index.html', '100年後も続く、だれもが共に輝く地域を共に創りませんか', 'メディアブレイン（山梨県甲府市）の採用サイト。募集中の職種、仕事内容、社員インタビュー、社内報、数字で見るメディアブレイン。新卒・キャリア採用のエントリーはこちら。', body, { cur: '' });
 }
 
@@ -349,29 +350,31 @@ ${BOARD.map((s) => `<h2 class="rs-bd-h" id="t${s.no}"><small>THEME ${s.no}</smal
   page('board-discussion.html', '幹部座談会', 'メディアブレインの幹部座談会。求めている人材、幹部から見た魅力、今後の展望を、代表・黒田と幹部が語りました。', body, { cur: 'people.html' });
 }
 
-// ---------- 社内報（記事一覧と記事ページ） ----------
+// ---------- 社内報: HP の MB STORY（mbstory/）をそのまま載せる ----------
+// 2026-12-03 黒田さん指示「MBストーリーに作ってあるからMBストーリーを載せましょう」。HP の node build.mjs で作った mbstory/*.html をコピーし、
+// HP の画像・CSS は hp/ にコピー、HP のページへのリンクは採用サイトのページか CORP（絶対URL）に付け替える。
 {
-  const body = `${pageHero('MB STORY', '社内報「MB STORY」', '毎月発行している社内報から、社員の紹介や、制度・取り組み、会社の歩みを紹介します。', OF(5))}
-<section class="rs-sec"><div class="rs-in"><nav class="rs-jump">${ART_GROUPS.map(([k, t]) => `<a href="#${k}">${t}</a>`).join('')}<a href="../newsletter/">デジタルブックで読む</a></nav></div></section>
-${ART_GROUPS.map(([k, t, en, lead], i) => `<section class="rs-sec${i % 2 ? '' : ' soft'}" id="${k}"><div class="rs-in">${sh(en, t, lead)}<div class="rs-arts">${ARTS.filter((a) => a.group === k).map(artCard).join('')}</div></div></section>`).join('')}
-<section class="rs-sec"><div class="rs-in"><a class="rs-wide" href="../newsletter/"><img src="${OF(4)}" alt="" loading="lazy"><span><small>DIGITAL BOOK</small><b>紙面をめくって読む</b>毎月の社内報を、紙面のままご覧いただけます。</span></a></div></section>`;
-  page('story.html', '社内報「MB STORY」', 'メディアブレインの社内報「MB STORY」。社員インタビュー、パラレルワーク、福利厚生、心得トレーナーなどの取り組み、会社の歩み。', body);
-
-  const md = (b) => b.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => (l.startsWith('## ') ? `<h2>${esc(l.slice(3))}</h2>` : l.startsWith('- ') ? `<li>${esc(l.slice(2))}</li>` : `<p>${esc(l).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</p>`)).join('\n').replace(/(<li>[\s\S]*?<\/li>)(?!\s*<li>)/g, '$1</ul>').replace(/(?<!<\/li>\s*)<li>/g, '<ul><li>');
-  for (const a of ARTS) {
-    const same = ARTS.filter((x) => x.group === a.group && x.slug !== a.slug).slice(0, 3);
-    const gr = ART_GROUPS.find(([k]) => k === a.group);
-    const photos = a.photos.slice(1).map((p) => hp(p));
-    const body = `<article class="rs-post"><div class="rs-in rs-narrow"><p class="rs-crumb"><a href="index.html">TOP</a> / <a href="story.html">社内報</a> / <a href="story.html#${a.group}">${gr[1]}</a></p>
-<p class="rs-post-meta"><span>${a.cat}</span>MB STORY ${a.issueLabel}</p><h1>${esc(a.title)}</h1>${a.lead ? `<p class="rs-post-lead">${esc(a.lead)}</p>` : ''}
-<figure class="rs-post-eye"><img src="${a.eye}" alt="" fetchpriority="high"></figure>
-<div class="rs-post-body">${md(a.body || '')}</div>
-${photos.length ? `<div class="rs-post-ph">${photos.map((p) => `<img src="${p}" alt="" loading="lazy">`).join('')}</div>` : ''}
-<p class="rs-fn">※社内報「MB STORY」${a.issueLabel}の記事です。肩書・内容は掲載時のものです。</p>
-</div></article>
-${same.length ? `<section class="rs-sec soft"><div class="rs-in">${sh('NEXT', `${gr[1]}のほかの記事`)}<div class="rs-arts">${same.map(artCard).join('')}</div><p class="rs-btns center"><a class="rs-btn line" href="story.html#${a.group}">記事の一覧へ →</a></p></div></section>` : ''}`;
-    page(a.href, strip(a.title), a.lead || strip(a.title), body, { cur: a.group === 'people' ? 'people.html' : 'story.html' });
+  const MS = join(ROOT, 'mbstory');
+  const OUTMS = join(DIR, 'mbstory');
+  mkdirSync(OUTMS, { recursive: true });
+  const cp = (rel) => { const to = join(DIR, 'hp', rel); if (!existsSync(to) || statSync(to).size !== statSync(join(ROOT, rel)).size) { mkdirSync(dirname(to), { recursive: true }); copyFileSync(join(ROOT, rel), to); } };
+  // style.css（MB STORY の ms- の見た目）と、その中の url() の画像
+  const css = readFileSync(join(ROOT, 'style.css'), 'utf8');
+  for (const [, u] of css.matchAll(/url\((?!['"]?(?:[a-z]+:|\/|#))['"]?([^'")]+)['"]?\)/g)) cp(u.split(/[?#]/)[0]);
+  cp('style.css');
+  const LINK = { 'recruit.html': '../job_offer.html', 'privacy.html': '../privacy.html' };
+  let n = 0;
+  for (const f of readdirSync(MS).filter((x) => x.endsWith('.html'))) {
+    let h = readFileSync(join(MS, f), 'utf8');
+    for (const [, rel] of h.matchAll(/\.\.\/(assets\/[^"'\s)]+)/g)) cp(rel);
+    h = h.replace(/\.\.\/(assets\/|style\.css)/g, '../hp/$1')
+      .replace('<a class="ms-corp" href="../index.html">メディアブレイン ↗</a>', '<a class="ms-corp" href="../index.html">採用サイト TOP</a>')
+      .replace(/href="\.\.\/index\.html">メディアブレイン公式サイト/g, `href="${CORP}">メディアブレイン公式サイト ↗`)
+      .replace(/href="\.\.\/(?!mbstory\/|hp\/|index\.html)([^"]+\.html)([^"]*)"/g, (m, p, rest) => `href="${LINK[p] || CORP + p + rest}"`);
+    writeFileSync(join(OUTMS, f), h);
+    n++;
   }
+  console.log('mbstory', n);
 }
 
 // ---------- 新卒採用（HP の recruit-shinsotsu.html から） ----------
