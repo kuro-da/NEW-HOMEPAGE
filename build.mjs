@@ -1818,7 +1818,7 @@ page('index.html', '山梨・甲府のOA・ICT、AI・DX支援', '山梨県甲�
 <section class="home-proof proof-photo" aria-labelledby="home-proof-title"><div class="wrap">
 <div class="home-proof-head"><h2 id="home-proof-title">受賞・登壇・メディア掲載</h2><div class="home-proof-nav"><a href="news.html">お知らせ一覧 →</a><button type="button" id="proof-pause" aria-controls="home-proof-track" hidden>一時停止</button></div></div>
 <div class="proof-window" id="home-proof-track" tabindex="0" aria-label="受賞・登壇・メディア掲載。横にスクロールできます"><div class="proof-belt">
-${[false,true].map(copy => `<ul class="proof-group"${copy ? ' aria-hidden="true"' : ''}>${homeHighlights.map(([category,date,title,href,image,big]) => `<li><a href="${href}"${copy ? ' tabindex="-1"' : ''}>${ntile(tileKind(category), big)}<span><small>${category} ／ <time datetime="${date}">${date.replace('-', '年')}月</time></small><strong>${esc(title)}</strong></span></a></li>`).join('')}</ul>`).join('')}
+${[false,true].map(copy => `<ul class="proof-group"${copy ? ' aria-hidden="true"' : ''}>${homeHighlights.map(([category,date,title,href,image,big]) => `<li><a href="${href}"${copy ? ' tabindex="-1"' : ''}><img src="${A(image)}" alt="" loading="lazy" decoding="async"><span><small>${category} ／ <time datetime="${date}">${date.replace('-', '年')}月</time></small><strong>${esc(title)}</strong></span></a></li>`).join('')}</ul>`).join('')}
 </div></div></div></section>
 <script>
 (() => {
