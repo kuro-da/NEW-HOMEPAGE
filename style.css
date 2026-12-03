@@ -3177,3 +3177,16 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
 .vs-entry-tx span{font-size:14px;color:var(--mute)}
 .vs-entry-tx i{font-style:normal;font-family:var(--en);font-weight:700;font-size:13px;letter-spacing:.12em;color:var(--red)}
 @media (max-width:760px){.vs-entry-in{grid-template-columns:1fr}.vs-entry-im{min-height:0;aspect-ratio:16/9}}
+
+/* 白の四角ロゴ（MB四角ロゴ_白）。赤・黒・写真の上で使う（2026-12-03） */
+.mbm{display:block;width:48px;height:48px;object-fit:contain}
+.mbm-s{width:52px;height:52px;margin:0 auto 18px}
+.mbm.mbm-i{display:inline-block;width:22px;height:22px;vertical-align:-5px;margin-right:12px}
+.mbm-wm{position:absolute;right:-60px;bottom:-80px;width:clamp(260px,32vw,460px);height:auto;opacity:.08;transform:rotate(-12deg);pointer-events:none}
+.mbm-host{position:relative;overflow:hidden}
+.mbm-host>.wrap{position:relative;z-index:1}
+.cta-band>.wrap{position:relative;z-index:1}
+.ft-brand{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.ft-brand .logo img{margin-bottom:0}
+.mbm-f{width:52px;height:52px;flex:none}
+@media (prefers-reduced-motion:no-preference){.cta-band .mbm-wm{transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}.cta-band:hover .mbm-wm{transform:rotate(-6deg) scale(1.03)}}
