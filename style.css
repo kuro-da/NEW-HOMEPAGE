@@ -3190,3 +3190,7 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
 .ft-brand .logo img{margin-bottom:0}
 .mbm-f{width:52px;height:52px;flex:none}
 @media (prefers-reduced-motion:no-preference){.cta-band .mbm-wm{transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}.cta-band:hover .mbm-wm{transform:rotate(-6deg) scale(1.03)}}
+
+/* 事業案内一覧の4事業の段（2026-12-03 黒田さん指示: 余白を詰める） */
+section.bz-row{padding:clamp(40px,5vw,72px) 0}
+section.bz-row h2{font-size:clamp(20px,2.2vw,28px)!important}

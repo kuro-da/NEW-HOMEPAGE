@@ -317,7 +317,7 @@ const biz = [
   ['DIGITAL SOLUTION', 'ICTソリューション・ベンダー事業', 'ITをフル活用し、「実行支援」「現場関与」の高い施策でお客様の問題解決を支援します。', 'business-it.html', 'biz-it-1200.jpg', 'お客様の課題を、実行まで伴走する。'],
   ['FOOD SERVICE', '飲食事業部', 'キッチンカー、焼肉店、カフェ＆ダイニング。食を通じて、人と地域をつなぎます。', 'business-food.html', 'biz-food-1200.jpg', '人が集まり、地域がつながる場をつくる。'],
 ];
-const tiles = `<div class="tiles">${biz.map(([en, ja, p, h, img, koto]) => `<a href="${h}" class="tile rv"><div class="im"><img src="${A(img)}" alt="${ja}" loading="lazy"></div><small>${en} ／ ${ja}</small><h3>${koto}</h3><p>${p}</p><span class="more">MORE</span></a>`).join('')}</div>`;
+const tiles = `<div class="tiles">${biz.map(([en, ja, p, h, img, koto]) => `<a href="${h}" class="tile rv"><div class="im"><img src="${A(img)}" alt="${ja}" loading="lazy"></div><small>${en}${/飲食/.test(ja) ? ' ／ ' : '<br>'}${ja}</small><h3>${koto}</h3><p>${p}</p><span class="more">MORE</span></a>`).join('')}</div>`;
 
 const quad = `<div class="quad">
 <div class="rv"><b>01</b><h4>社員とその家族の<br>しあわせの追求</h4></div>
@@ -502,7 +502,7 @@ page('business.html', '事業案内｜OA機器卸・ICT・飲食', 'グループ
 <section><div class="wrap">${tiles}</div></section>
 <section class="soft" id="group"><div class="wrap">${sh('12 Businesses', 'グループ会社とメディアブレインの12事業')}
 <div class="grid4">${GROUP_BIZ.map(bizLink).join('')}</div></div></section>
-${biz.map(([en, ja, p, h, img], i) => `<section${i % 2 ? '' : ' class="soft"'} id="${['bp', 'am', 'it', 'food'][i]}"><div class="wrap split"><div class="im rv"><img src="${A(img)}" alt="${ja}" loading="lazy" style="aspect-ratio:1;max-height:520px"></div><div class="rv"><div class="en-l" style="font-family:var(--en);color:var(--red);font-weight:700;letter-spacing:.24em;font-size:12px">${en}</div><h2 style="font-size:clamp(24px,3vw,38px);font-weight:900;margin:8px 0 16px">${ja}</h2><p class="lead">${p}</p><a class="btn" style="margin-top:28px" href="${h}">${ja}を詳しく見る →</a></div></div></section>`).join('')}
+${biz.map(([en, ja, p, h, img], i) => `<section class="bz-row${i % 2 ? '' : ' soft'}" id="${['bp', 'am', 'it', 'food'][i]}"><div class="wrap split"><div class="im rv"><img src="${A(img)}" alt="${ja}" loading="lazy" style="aspect-ratio:4/3;max-height:340px;width:100%;object-fit:cover"></div><div class="rv"><div class="en-l" style="font-family:var(--en);color:var(--red);font-weight:700;letter-spacing:.24em;font-size:12px">${en}</div><h2 style="font-size:clamp(24px,3vw,38px);font-weight:900;margin:8px 0 16px">${ja}</h2><p class="lead">${p}</p><a class="btn" style="margin-top:28px" href="${h}">${ja}を詳しく見る →</a></div></div></section>`).join('')}
 <section><div class="wrap">${sh('Find', 'お困りごとから、サービスを探す', 'service.html')}<div class="ix3 rv"><a href="service.html#find-issue"><small>BY ISSUE</small><b>課題から探す</b><span>${SCATS.length}分野・${solutions.length}のお困りごとから</span><i>${solutions.length}</i></a><a href="service.html#find-product"><small>BY PRODUCT</small><b>商品・サービスから探す</b><span>${PCATS.length}カテゴリの商品・サービスから</span><i>${new Set(PCATS.flatMap((c) => c.items)).size}</i></a><a href="solutions.html#industry"><small>BY INDUSTRY</small><b>業種から探す</b><span>オフィス・建設・製造・店舗・介護・学校・自治体・観光・農業</span><i>${INDS.length}</i></a></div></div></section>`);
 
 // ---------- 事業の詳細ページ（business-*.html） ----------
