@@ -3165,13 +3165,13 @@ li:hover>.sub.mega{transform:translate(-50%,0)}
 @media (max-width:760px){.hk-pop{border-radius:0;height:100dvh}.hk-fab img{width:34px;height:34px}}
 
 /* vision.html 心得のあとの「ビジョンが形になったストーリー」入口（本体は vstory.css） */
-.vs-entry{padding:clamp(56px,7vw,96px) 0;background:var(--soft)}
-.vs-entry-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:#fff;border-top:3px solid var(--red);transition:.3s}
+.vs-entry{padding:clamp(32px,4vw,56px) 0;background:var(--soft)}
+.vs-entry-in{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);background:#fff;border-top:3px solid var(--red);transition:.3s}
 .vs-entry-in:hover{box-shadow:0 24px 48px rgba(0,0,0,.08)}
-.vs-entry-im{display:block;overflow:hidden;min-height:260px}
+.vs-entry-im{display:block;overflow:hidden;min-height:200px;max-height:280px}
 .vs-entry-im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
 .vs-entry-in:hover .vs-entry-im img{transform:scale(1.05)}
-.vs-entry-tx{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:clamp(24px,4vw,56px)}
+.vs-entry-tx{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:clamp(20px,3vw,40px)}
 .vs-entry-tx small{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--red)}
 .vs-entry-tx b{font-family:"Shippori Mincho B1",serif;font-size:clamp(24px,2.8vw,36px);line-height:1.5}
 .vs-entry-tx span{font-size:14px;color:var(--mute)}
@@ -3209,3 +3209,8 @@ section.bz-row h2{font-size:clamp(20px,2.2vw,28px)!important}
 .proof-group .ntile { aspect-ratio: 2.2; height: auto; padding: 6% 9%; gap: 2px; }
 .proof-group .ntile b { font-size: clamp(14px, 1.25vw, 18px); }
 .proof-group .ntile small { font-size: 9px; }
+
+/* ナビ: 会社情報のサブメニュー（2026-12-03） ビジョンの補足は改行、ストーリーはビジョンの下に字下げ */
+.sub a .sub-note{display:block;font-size:11px;font-weight:400;opacity:.7;margin-top:2px;letter-spacing:0}
+.sub a .sub-child{display:block;padding-left:14px;position:relative;font-size:.92em}
+.sub a .sub-child::before{content:"└";position:absolute;left:0;opacity:.5}

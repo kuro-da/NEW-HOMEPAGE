@@ -38,7 +38,7 @@ const NAV = [
   ['service.html', 'サービス', [['#h', '探す'], ['service.html', 'サービス一覧'], ['solutions.html', '課題から探す'], ['products.html', '商品・サービスから探す'], ['solutions.html#industry', '業種から探す'], ['selfcheck.html', 'かんたんセルフチェック'], ['#h', 'GROWTH 360'], ['growth360.html', 'GROWTH 360 シリーズ'], ['sites/growth/index.html', 'GROWTH PLUS+'], ['sites/growth-lab/index.html', 'GROWTH LAB'], ['products/gift-printer.html', 'GROWTH PRINTER（Gプリ）'], ['growth-cyber-protect.html', 'GROWTH CYBER PROTECT'], ['newsletter-service.html', 'GROWTH MEDIA（社内報）'], ['#h', 'AI・DX'], ['ai-dev.html', 'AIアプリ開発'], ['ai-teleapo.html', 'AIテレアポ'], ['sites/kintone/index.html', 'kintone 導入支援'], ['service.html#k-ict', 'ICT・セキュリティ'], ['#h', 'Web・ブランディング'], ['web.html', '売れるHP'], ['sites/concierge/index.html', 'MBコンシェル（HP・Web制作）'], ['branding.html', 'ブランディング'], ['#h', '人と組織'], ['sites/pcs/index.html', 'COMMUNIA（人財育成）'], ['consulting.html', '代表によるコンサルティング'], ['women.html', '特集：女性が活躍する職場'], ['service.html#k-people', 'カスハラ対策'], ['#h', 'オフィス・環境'], ['service.html#k-office', 'OA・複合機'], ['office-design.html', 'オフィスづくり（レイアウト・家具）'], ['products.html#pc-device', 'パソコン周辺機器'], ['products/network.html', 'ネットワーク・Wi-Fi'], ['products.html#pc-supply', '事務機器・オフィス用品'], ['service.html#k-energy', '節電・アイグリーズ'], ['service.html#k-place', '場づくり']]],
   ['business.html', '事業案内', [['business.html', '事業案内（一覧）'], ['business-bp.html', 'ビジネスパートナー事業（BP）'], ['business-am.html', 'オフィスコンサルティング事業（OC）'], ['business-food.html', '飲食事業']]],
   ['works.html', '導入実績', []],
-  ['company.html', '会社情報', [['company.html', '会社概要'], ['vision.html', 'ビジョン（経営理念・心得・ブランドビジョン）'], ['vision-story.html', 'ビジョンが形になったストーリー'], ['group.html', 'MBグループ'], ['e1000.html', 'ENTRE 1000'], ['jindo.html', '人道（代表のブログ）'], ['partner.html', 'ご販売店様へ']]],
+  ['company.html', '会社情報', [['company.html', '会社概要'], ['vision.html', 'ビジョン<small class="sub-note">経営理念・心得・ブランドビジョン</small>'], ['vision-story.html', '<span class="sub-child">ビジョンが、かたちになったストーリー</span>'], ['group.html', 'MBグループ'], ['e1000.html', 'ENTRE 1000'], ['jindo.html', '人道（代表のブログ）'], ['partner.html', 'ご販売店様へ']]],
   ['recruit.html', '採用情報', []],
   ['news.html', 'お知らせ', [['news.html', 'お知らせ'], ['story/index.html', 'MB STORY（社内報）'], ['blog.html', 'ブログ']]],
 ];
@@ -422,8 +422,6 @@ ${[['01', '社員と<br>その家族', 'n'], ['02', 'お客様', 'e'], ['03', '�
 <section class="kx-end"><img class="kx-bg" src="${A('stock/svc-people.jpg')}" alt="" loading="lazy"><div class="wrap"><p class="kx-end-s rv">TO THE SAME DIRECTION.</p><p class="kx-end-b rv">「自分でもできそう」と思える、<br>身近な行動から。</p><p class="kx-end-p rv">${KK_INTRO[1]}</p></div></section>
 
 <!-- ビジョンが形になったストーリーへの入口（2026-12-03 黒田さん指示: 心得のところに） -->
-<section class="vs-entry"><div class="wrap"><a class="vs-entry-in rv" href="vision-story.html"><span class="vs-entry-im"><img src="${A('business/food/kc-fireworks.webp')}" alt="" loading="lazy"></span><span class="vs-entry-tx"><small>MB STORY ― ビジョンが形になったストーリー</small><b>心得は、ご縁になり、<br>地域の笑顔になった。</b><span>${VSTORIES[0].short}</span><i>ストーリーを読む →</i></span></a></div></section>
-
 <section class="ob-hero" id="brand"><div class="wrap">
 <div class="obh-h rv"><small>ブランドビジョン</small><b>BRAND VISION</b></div>
 <h2 class="obh-t rv">あなたとつくる、いまとミライ</h2>
@@ -464,7 +462,9 @@ ${[['01', '社員と<br>その家族', 'n'], ['02', 'お客様', 'e'], ['03', '�
 <h3 class="ob-m rv" style="font-size:clamp(18px,2.6vw,32px)">仲間と共に実現したい地域づくりと明るい未来へ</h3>
 <div class="ob-mg"><ul class="sp-l">${spirit.map((t) => `<li class="rv">${t}</li>`).join('')}</ul><img class="rv" src="${A('bv-illustrat_spirit.webp')}" alt="" loading="lazy"></div>
 <p class="sp-f rv">わたしたちの本気で感動を創り出し 幸せが、また次の幸せへ<br><b>それが MB Spirit！！！</b></p>
-</div></div></section>`);
+</div></div></section>
+<!-- 2026-12-03 黒田さん指示: ストーリーはブランドビジョンの中へ -->
+<section class="vs-entry"><div class="wrap"><a class="vs-entry-in rv" href="vision-story.html"><span class="vs-entry-im"><img src="${A('business/food/kc-fireworks.webp')}" alt="" loading="lazy"></span><span class="vs-entry-tx"><small>BRAND VISION ― ビジョンが、かたちになったストーリー</small><b>心得は、ご縁になり、<br>地域の笑顔になった。</b><span>${VSTORIES[0].short}</span><i>ストーリーを読む →</i></span></a></div></section>`);
 
 // ---------- MBグループのデータ（business.html・group.html・partner.html・company.html・NAV で共用） ----------
 // 法人9社。more は各社の公開サイトの事業内容を短くまとめたもの（出典: sanshido.net / mb-medicos.com / taskraiz.net / tokoton871.jp / erfolg-yamanashi.com、2026-10-14 閲覧）。数字・所在地・設立年は書かない
@@ -670,7 +670,7 @@ ${todoBox(F.todo)}
 // ---------- ビジョンが形になったストーリー（vision-story.html・vision-story/<slug>.html。中身は data/vstories.mjs、見た目は vstory.css。2026-12-03 黒田さん指示: 導入事例ではなく、心得の並びのメニューに） ----------
 {
   const VS_CSS = { css: '<link rel="stylesheet" href="vstory.css">', cls: ' class="vs"' };
-  const vimg = (ph, cls = '') => `<figure class="vs-ph${cls}">${ph.tmp ? '<span class="vs-tmp">仮の写真</span>' : ''}<img src="${ph.src}" alt="${ph.alt}" loading="lazy"></figure>`;
+  const vimg = (ph, cls = '') => `<figure class="vs-ph${cls}"><img src="${ph.src}" alt="${ph.alt}" loading="lazy"></figure>`;
   const vcard = (s) => `<a class="vs-card rv" href="vision-story/${s.slug}.html">${vimg(s.cover)}<div><p class="vs-no">MB STORY ${s.no}<span>${s.series}</span></p><h3>${s.title}</h3><p class="vs-cl">${s.client.name}</p><span class="vs-go">READ STORY →</span></div></a>`;
   page('vision-story.html', 'ビジョンが形になったストーリー', 'メディアブレインの理念「しあわせの好循環スパイラル」や心得が、お客様とのご縁の中で形になったストーリーをご紹介します。', `<section class="vs-hero"><div class="wrap">
 <div class="crumb"><a href="index.html">HOME</a> / <a href="vision.html">ビジョン</a> / ビジョンが形になったストーリー</div>
