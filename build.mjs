@@ -35,8 +35,9 @@ const ofStrip = (list, cls = '') => `<div class="ofs rv${cls ? ' ' + cls : ''}">
 
 const NAV = [
   ['service.html', 'サービス', [['#h', '探す'], ['service.html', 'サービス一覧'], ['solutions.html', '課題から探す'], ['products.html', '商品・サービスから探す'], ['solutions.html#industry', '業種から探す'], ['selfcheck.html', 'かんたんセルフチェック'], ['#h', 'GROWTH 360'], ['growth360.html', 'GROWTH 360 シリーズ'], ['sites/growth/index.html', 'GROWTH PLUS+'], ['sites/growth-lab/index.html', 'GROWTH LAB'], ['products/gift-printer.html', 'GROWTH PRINTER（Gプリ）'], ['growth-cyber-protect.html', 'GROWTH CYBER PROTECT'], ['newsletter-service.html', 'GROWTH MEDIA（社内報）'], ['#h', 'AI・DX'], ['ai-dev.html', 'AIアプリ開発'], ['ai-teleapo.html', 'AIテレアポ'], ['sites/kintone/index.html', 'kintone 導入支援'], ['service.html#k-ict', 'ICT・セキュリティ'], ['#h', 'Web・ブランディング'], ['web.html', '売れるHP'], ['sites/concierge/index.html', 'MBコンシェル（HP・Web制作）'], ['branding.html', 'ブランディング'], ['#h', '人と組織'], ['sites/pcs/index.html', 'COMMUNIA（人財育成）'], ['consulting.html', '代表によるコンサルティング'], ['women.html', '特集：女性が活躍する職場'], ['service.html#k-people', 'カスハラ対策'], ['#h', 'オフィス・環境'], ['service.html#k-office', 'OA・複合機'], ['office-design.html', 'オフィスづくり（レイアウト・家具）'], ['products.html#pc-device', 'パソコン周辺機器'], ['products/network.html', 'ネットワーク・Wi-Fi'], ['products.html#pc-supply', '事務機器・オフィス用品'], ['service.html#k-energy', '節電・アイグリーズ'], ['service.html#k-place', '場づくり']]],
+  ['business.html', '事業案内', [['business.html', '事業案内（一覧）'], ['business-bp.html', '代理店販売（BP事業）'], ['business-am.html', 'オフィスコンサルティング事業（OC）'], ['business-food.html', '飲食事業（千与・marimo・キッチンカー）']]],
   ['works.html', '導入実績', []],
-  ['company.html', '会社情報', [['company.html', '会社概要'], ['vision.html', 'ビジョン（経営理念・心得・ブランドビジョン）'], ['vision-story.html', 'ビジョンが形になったストーリー'], ['group.html', 'MBグループ'], ['business.html', '事業案内'], ['business-food.html', '飲食事業部（千与・marimo・キッチンカー）'], ['e1000.html', 'ENTRE 1000'], ['jindo.html', '人道（代表のブログ）'], ['partner.html', 'ご販売店様へ']]],
+  ['company.html', '会社情報', [['company.html', '会社概要'], ['vision.html', 'ビジョン（経営理念・心得・ブランドビジョン）'], ['vision-story.html', 'ビジョンが形になったストーリー'], ['group.html', 'MBグループ'], ['e1000.html', 'ENTRE 1000'], ['jindo.html', '人道（代表のブログ）'], ['partner.html', 'ご販売店様へ']]],
   ['recruit.html', '採用情報', []],
   ['news.html', 'お知らせ', [['news.html', 'お知らせ'], ['story/index.html', 'MB STORY（社内報）'], ['blog.html', 'ブログ']]],
 ];
@@ -126,7 +127,7 @@ const HS = `<form class="hs" role="search" action="search.html" method="get" aut
 const subHtml = (sub) => { if (!sub.some(([h]) => h === '#h')) return `<div class="sub">${sub.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>`; const cols = []; sub.forEach(([sh, st]) => { if (sh === '#h') cols.push([st, []]); else cols[cols.length - 1][1].push([sh, st]); }); return `<div class="sub mega">${cols.map(([h, xs]) => `<div class="sub-col"><b class="sub-h">${h}</b>${xs.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>`).join('')}</div>`; };
 const header = (cur) => `<header><div class="wrap bar">
 <a href="index.html" class="logo" aria-label="株式会社メディアブレイン"><img src="${A('logo.png')}" alt=""></a>
-<nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'works.html' && cur.startsWith('works/')) || (h === 'service.html' && /^(office-design|products[\/.]|solutions|inner-branding|branding|consulting|ai-dev|ai-teleapo|industry|selfcheck)/.test(cur)) || (h === 'company.html' && /^(vision|group|jindo|e1000|partner|business)/.test(cur)) || (h === 'recruit.html' && cur.startsWith('recruit-')) ? ' class="on"' : ''}>${t}</a>${sub.length ? subHtml(sub) : ''}</li>`).join('')}</ul>${HS}</nav>
+<nav id="nav"><ul>${NAV.map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'works.html' && cur.startsWith('works/')) || (h === 'service.html' && /^(office-design|products[\/.]|solutions|inner-branding|branding|consulting|ai-dev|ai-teleapo|industry|selfcheck)/.test(cur)) || (h === 'company.html' && /^(vision|group|jindo|e1000)/.test(cur)) || (h === 'recruit.html' && cur.startsWith('recruit-')) ? ' class="on"' : ''}>${t}</a>${sub.length ? subHtml(sub) : ''}</li>`).join('')}</ul>${HS}</nav>
 <div class="hr"><a class="tel h" href="tel:${TEL}">${TEL}</a><a class="btn s" href="contact.html">お問い合わせ</a><button class="menu" id="menu" aria-label="メニュー" aria-controls="nav" aria-expanded="false">MENU</button></div></div></header><main>`;
 
 // 申込ボタンのそばの一言（フォームの実際の動きだけで書く。所要時間・料金は書かない。2026-11-29）
@@ -573,7 +574,7 @@ const bizPlusSec = (id) => { const x = bizPlus[id]; if (!x) return ''; return `<
 <section class="soft"><div class="wrap">${sh('Value', id === 'bp' ? '販売店様にとってのメリット' : '私たちの仕事の進め方')}<div class="ind-sc">${x.merits.map(([h, p], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div></div></section>
 ${id === 'bp' ? dealerSec() : ''}${x.menu ? `<section><div class="wrap">${sh('Menu', 'ご相談いただけること', 'service.html')}<div class="cat-sol rv" style="margin-top:0">${x.menu.map(([n, h]) => `<a href="${h}">${esc(n)}</a>`).join('')}</div></div></section>` : ''}${x.flow ? `<section class="soft"><div class="wrap">${sh('Flow', x.flowTitle || 'サービスのお取り扱いの流れ')}<ol class="aif">${x.flow.map(([h, p], i) => `<li class="rv"><b>STEP ${i + 1}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol></div></section>` : ''}${faqSec(x.faq)}`; };
 bizPages.forEach((b) => {
-  if (b.id === 'food') return; // 飲食事業部は専用のつくり（下の 飲食事業部 ブロック）
+  if (['food', 'bp', 'am'].includes(b.id)) return; // 飲食・BP・OC は専用のつくり（下のブロック）
   const rel = cases.filter((c) => c.biz.includes(b.id));
   const nw = newsList.filter(b.news).slice(0, 4);
   const offer = ([h, p, img, href, list]) => `<${href ? `a href="${href}"` : 'div'} class="bz-of rv">${img ? `<div class="im"><img src="${BZ(img)}" alt="${h}" loading="lazy"></div>` : ''}<h3>${h}</h3>${p ? `<p>${p}</p>` : ''}${list ? `<ul>${list.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}${href ? '<span class="more">MORE</span>' : ''}</${href ? 'a' : 'div'}>`;
@@ -677,6 +678,57 @@ ${s.chapters.map((c, i) => `<div class="vs-ch rv"><p class="vs-cn">${String(i + 
 ${todoBox(s.todo)}
 <section><div class="wrap"><div class="post-cta" style="max-width:none"><p>取材・協業のご相談は、お問い合わせフォームまたはお電話（${TEL}）でどうぞ。</p><a class="btn" href="contact.html">お問い合わせ →</a>${nx ? `<a class="btn line" href="vision-story/${nx.slug}.html">次のストーリー →</a>` : ''}<a class="btn line" href="vision-story.html">ストーリーの一覧へ</a></div></div></section>`, VS_CSS);
   });
+}
+
+// ---------- 代理店販売（BP）・オフィスコンサルティング（OC）の専用ページ（2026-12-03 黒田さん指示: 飲食と同じくドラマチックに。文言は既存の bizPages・bizPlus の範囲だけ。見た目は biz.css） ----------
+{
+  const BC = { css: '<link rel="stylesheet" href="biz.css">', cls: ' class="bd"' };
+  const OFW = (n) => OF(n); // 1600px
+  const crumb = (t) => `<div class="crumb"><a href="index.html">HOME</a> / <a href="business.html">事業案内</a> / ${t}</div>`;
+  const ctaBand = (txt, btns) => `<section class="bd-cta"><div class="wrap rv"><p>${txt}</p><div class="bd-cta-b">${btns.map(([h, t], i) => `<a class="btn${i ? ' line-w' : ''}" href="${h}">${t} →</a>`).join('')}</div><p class="bd-tel">お電話でのご相談　<a href="tel:${TEL}">${TEL}</a>（受付時間 月〜金 9:30〜18:00）</p></div></section>`;
+  const svcGrid = (b) => `<section class="soft"><div class="wrap">${sh('Service', '関連サービス', 'service.html')}<div class="grid4">${b.services.map(([h, t, p]) => `<a href="${h}" class="bz-link rv"><b>${t}</b><span>${p}</span><i>VIEW</i></a>`).join('')}</div></div></section>`;
+
+  // ===== BP: 代理店販売 =====
+  {
+    const b = bizPages.find((x) => x.id === 'bp'); const x = bizPlus.bp;
+    const flow = [['見積依頼', 'ご依頼ごとに専属スタッフが担当'], ['在庫確認', '独自の受発注・販売管理システムで'], ['商品の確保', '幅広い取り扱いの中から'], ['発送日の確定', '納期対応まで一貫して'], ['納品のご連絡', '納品完了までサポート']];
+    const pillars = [['MARKET', '市場', 'BPチーム', '全国のOAディーラー様へ、提案型の法人営業。プリンター消耗品や SHARP 製品など、さまざまな商品・サービスをご提案します。', OFW(2)], ['SUPPLY', '供給', 'CSチーム', '受発注・配送管理センター。独自の受発注・販売管理システムで、受注・発注から納期対応、発送手配まで一貫して行います。', OFW(9)], ['LOGISTICS', '物流', '自社物流センター', '山梨県南アルプス市の自社物流センターから、ご注文に対してスピーディで確実なお届けを。', A('stock/jp-warehouse.jpg')]];
+    page(b.file, '代理店販売（BP事業）｜OA機器・サプライ品の卸売', b.desc, `<section class="bd-hero bd-bp-hero"><img src="${OFW(9)}" alt="電話とパソコンで販売店様に対応する社員" fetchpriority="high"><div class="wrap">${crumb('代理店販売（BP事業）')}<p class="bd-en">BUSINESS PARTNER</p><h1>全国の販売店様の<br><em>「売れる」</em>を、<br>支える。</h1><p class="bd-lead">代理店販売（BP事業）｜OA機器・オフィスサプライ品の卸売</p></div><a class="bd-scroll" href="#bp-story">SCROLL</a></section>
+<section class="bd-state bd-dark" id="bp-story"><div class="wrap"><p class="bd-lab rv">OUR ROLE</p><h2 class="rv">安定したOAマーケットを、<br>「市場」「供給」「物流」から。</h2><div class="bd-2c">${b.lead.map((t) => `<p class="rv">${t}</p>`).join('')}</div></div></section>
+<section class="bd-pil bd-dark"><div class="wrap"><div class="bd-pil-g">${pillars.map(([en, ja, team, p, img], i) => `<article class="rv"><div class="im"><img src="${img}" alt="${team}" loading="lazy"><b>${String(i + 1).padStart(2, '0')}</b></div><small>${en}</small><h3>${ja}<span>${team}</span></h3><p>${p}</p></article>`).join('')}</div>
+<figure class="bd-model rv"><img src="${BZ('bp-model.png')}" alt="ビジネスパートナーグループの体制図（供給・物流・OA市場）" loading="lazy"><figcaption>ビジネスパートナーグループの体制</figcaption></figure></div></section>
+<section class="bd-flow"><div class="wrap"><p class="bd-lab rv">ONE ORDER, ONE TEAM</p><h2 class="rv">ご依頼から納品まで、<br>専属のスタッフが伴走します。</h2><ol>${flow.map(([h, p], i) => `<li class="rv" style="--d:${i * 0.12}s"><i>${i + 1}</i><b>${h}</b><span>${p}</span></li>`).join('')}</ol><p class="bd-note rv">見積依頼から在庫確認、商品の確保、発送日確定、納品日のご連絡まで、ご依頼ごとに専属のスタッフが営業と連携し、納品完了までサポートします。</p></div></section>
+<section class="bd-photo"><img src="${OFW(11)}" alt="メディアブレインの社員" loading="lazy"><div class="wrap"><p class="rv">${x.msg[0]}</p><p class="rv">${x.msg[1]}</p></div></section>
+<section class="soft"><div class="wrap">${sh('Value', '販売店様にとってのメリット')}<div class="bd-merit">${x.merits.map(([h, p], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></div></section>
+<section><div class="wrap">${sh('Lineup', '取り扱い商品')}<div class="bd-line">${b.offers.map(([h, p]) => `<div class="rv"><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></div></section>
+${dealerSec()}
+<section class="bd-net bd-dark"><div class="wrap"><p class="bd-lab rv">NETWORK</p><h2 class="rv">取引先・納品先</h2><div class="bd-net-g"><div class="rv"><h3>主要取引先（敬称略）</h3><p>シャープビジネスソリューション株式会社／キヤノンマーケティングジャパン株式会社／株式会社大塚商会／ダイワボウ情報システム株式会社／カメイ株式会社　他</p></div><div class="rv"><h3>主要納品先（敬称略）</h3><p>防衛省／農林水産省／内閣府／衆議院／特許庁／甲州市／韮崎市／北杜市／中央市／甲斐市／南アルプス市／笛吹市／甲府市／全日本不動産協会／やまなし産業支援機構　他</p></div><div class="rv"><h3>法人営業窓口</h3><p>山梨本社　〒400-0046 山梨県甲府市下石田2-14-8<br>TEL ${TEL}／FAX 055-268-2961<br>物流センター　山梨県南アルプス市</p></div></div></div></section>
+${x.flow ? `<section class="soft"><div class="wrap">${sh('Flow', 'サービスのお取り扱いの流れ')}<ol class="aif">${x.flow.map(([h, p], i) => `<li class="rv"><b>STEP ${i + 1}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol></div></section>` : ''}
+${faqSec(x.faq)}
+${svcGrid(b)}
+${todoBox([...b.todo, '物流センターの写真はフリー素材（仮）です。自社の物流センターの写真があれば差し替えます。'])}
+${ctaBand('お取引・お見積りのご相談は、法人営業窓口へ。', [[`contact.html?kind=${b.cta[1]}&amp;topic=${b.cta[2]}`, b.cta[0]], ['partner.html', 'ご販売店様へ（お取引のご案内）']])}`, BC);
+  }
+
+  // ===== OC: オフィスコンサルティング =====
+  {
+    const b = bizPages.find((x) => x.id === 'am'); const x = bizPlus.am;
+    const rel = cases.filter((c) => c.biz.includes('am')).slice(0, 3);
+    const nw = newsList.filter(b.news).slice(0, 4);
+    page(b.file, 'オフィスコンサルティング事業（OC）｜山梨の法人向けオフィス・ICT・AIのご提案', b.desc, `<section class="bd-hero bd-oc-hero"><div class="bd-oc-ph">${[[4, '笑顔で話す社員'], [10, '打合せで話す社員'], [8, '笑顔の社員']].map(([n, a]) => `<span><img src="${OFW(n)}" alt="${a}"${n === 4 ? ' fetchpriority="high"' : ' loading="lazy"'}></span>`).join('')}</div><div class="wrap">${crumb('オフィスコンサルティング事業（OC）')}<p class="bd-en">OFFICE CONSULTING</p><h1>お客様の<br><em>「役に立つ」</em>を、<br>形にする。</h1><p class="bd-lead">オフィスコンサルティング事業（OC）｜山梨の法人のお客様への直販</p></div></section>
+<section class="bd-state" id="oc-story"><div class="wrap"><p class="bd-lab rv">OUR PROMISE</p><h2 class="rv bd-big">「売る」のではなく、<br><em>「役に立つ」</em>を一番に。</h2><div class="bd-2c">${b.lead.map((t) => `<p class="rv">${t}</p>`).join('')}</div></div></section>
+<section class="bd-ap"><div class="wrap"><p class="bd-lab rv">APPROACH</p><h2 class="rv">${x.msg[1]}</h2><ol>${x.merits.map(([h, p], i) => `<li class="rv"><span class="im"><img src="${OFW([3, 1, 5, 7][i])}" alt="" loading="lazy"></span><b>${String(i + 1).padStart(2, '0')}</b><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol></div></section>
+<section class="bd-what soft"><div class="wrap">${sh('What we do', '提供内容')}<div class="bd-what-g">${b.offers.map(([h, p, img, href]) => `<a class="rv" href="${href}"><span class="im"><img src="${BZ(img)}" alt="${h}" loading="lazy"></span><h3>${h}</h3><p>${p}</p><i>MORE →</i></a>`).join('')}</div>
+<div class="cat-sol rv" style="margin-top:36px">${x.menu.map(([n, h]) => `<a href="${h}">${esc(n)}</a>`).join('')}</div></div></section>
+<section class="bd-str"><div class="wrap"><p class="bd-lab rv">STRENGTH</p><h2 class="rv">チーム全員で、<br>問題解決まで。</h2><div class="bd-str-g">${b.strengths.map(([h, p, img], i) => `<div class="rv"><img src="${BZ(img)}" alt="" loading="lazy"><b>${String(i + 1).padStart(2, '0')}</b><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></div></section>
+<section class="bd-photo bd-photo-r"><img src="${OFW(10)}" alt="打合せで笑顔を見せる社員" loading="lazy"><div class="wrap"><p class="rv">${x.msg[0]}</p><p class="rv">地域の会社として、導入後もおつきあいを続けます。</p></div></section>
+${rel.length ? `<section><div class="wrap">${sh('Case Study', '導入実績', 'works.html')}<div class="grid3">${rel.map(wcard).join('')}</div></div></section>` : ''}
+${nw.length ? `<section class="soft"><div class="wrap">${sh('News', '関連するお知らせ', 'news.html')}<div class="ncards">${nw.map(ncard).join('')}</div></div></section>` : ''}
+${faqSec(x.faq)}
+${svcGrid(b)}
+${todoBox(b.todo)}
+${ctaBand('まずは、今の困りごとをお聞かせください。', [[`contact.html?kind=${b.cta[1]}&amp;topic=${b.cta[2]}`, b.cta[0]], ['selfcheck.html', 'かんたんセルフチェック']])}`, BC);
+  }
 }
 
 // ---------- Service: sell the "koto" (outcome), products are the means ----------
