@@ -1,0 +1,68 @@
+/* ビジョンが形になったストーリー（vision-story.html・vision-story/*.html）。ブランドの赤＋明朝で、事例集ではなく「物語」として読ませる */
+.vs{--min:"Shippori Mincho B1",serif;--paper:#faf7f2}
+.vs figure{margin:0}
+.vs-ph{position:relative;overflow:hidden;background:#eee}
+.vs-ph img{display:block;width:100%;height:100%;object-fit:cover}
+.vs-tmp{position:absolute;z-index:2;top:12px;left:12px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;font-weight:700;letter-spacing:.1em;padding:4px 10px}
+.vs-no{font-family:var(--en);font-weight:700;font-size:12px;letter-spacing:.24em;color:var(--red);margin:0 0 14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.vs-no span{font-family:var(--jp);letter-spacing:.06em;color:var(--mute);font-weight:500}
+.vs-lab{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--red);margin:0 0 12px}
+
+/* 一覧 */
+.vs-hero{background:var(--paper);padding:clamp(56px,8vw,120px) 0 clamp(48px,6vw,88px);position:relative;overflow:hidden}
+.vs-en{font-family:var(--en);font-size:13px;font-weight:700;letter-spacing:.34em;color:var(--red);margin:0 0 16px}
+.vs-hero h1{font-family:var(--min);font-weight:800;font-size:clamp(38px,6vw,84px);line-height:1.25;margin:0}
+.vs-hero .lead{max-width:40em;margin-top:24px}
+.vs-spiral{display:flex;flex-wrap:wrap;gap:0;margin-top:clamp(32px,4vw,56px)}
+.vs-spiral span{font-family:var(--min);font-size:clamp(16px,1.6vw,20px);font-weight:700;padding:10px 22px;border:1px solid var(--red);color:var(--red);border-radius:999px;position:relative;margin-right:34px;background:#fff}
+.vs-spiral span:not(:last-child)::after{content:"→";position:absolute;right:-26px;top:50%;transform:translateY(-50%);color:var(--red)}
+.vs-spiral span:last-child{background:var(--red);color:#fff}
+.vs-list{display:grid;gap:clamp(24px,3vw,40px)}
+.vs-card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-bottom:clamp(24px,3vw,40px);border-bottom:1px solid var(--line)}
+.vs-card .vs-ph{aspect-ratio:3/2}
+.vs-card .vs-ph img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.vs-card:hover .vs-ph img{transform:scale(1.05)}
+.vs-card h3{font-family:var(--min);font-size:clamp(20px,2.2vw,30px);line-height:1.6;margin:0 0 14px}
+.vs-cl{font-size:14px;color:var(--mute);margin:0 0 20px}
+.vs-go{font-family:var(--en);font-weight:700;font-size:13px;letter-spacing:.14em;color:var(--red)}
+.vs-more{color:var(--mute);font-size:14px;margin-top:32px}
+.vs-back{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.vs-back p{flex-basis:100%;margin:0 0 8px}
+@media (max-width:760px){.vs-card{grid-template-columns:1fr}}
+
+/* 記事 */
+.vs-ah{background:var(--paper);padding-top:clamp(48px,7vw,96px)}
+.vs-ah h1{font-family:var(--min);font-weight:800;font-size:clamp(26px,3.6vw,48px);line-height:1.55;margin:0 0 clamp(36px,5vw,64px);max-width:24em}
+.vs-cover{aspect-ratio:21/9;max-height:620px;width:min(1440px,100%);margin:0 auto}
+.vs-body{display:grid;grid-template-columns:clamp(220px,24vw,300px) minmax(0,1fr);gap:clamp(32px,6vw,96px);padding:clamp(56px,7vw,100px) 0}
+.vs-client{position:sticky;top:calc(var(--hd) + 24px);align-self:start;padding:24px;border-top:3px solid var(--red);background:var(--paper)}
+.vs-client dl{display:grid;grid-template-columns:4em 1fr;gap:6px 10px;margin:0 0 16px;font-size:14px}
+.vs-client dt{color:var(--mute)}
+.vs-client dd{margin:0;font-weight:700}
+.vs-client ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.vs-client li{font-size:12px;padding:3px 10px;border:1px solid var(--line);background:#fff}
+.vs-kk li{border-color:var(--red)!important;color:var(--red);font-weight:700}
+.vs-main{max-width:760px}
+.vs-flow{list-style:none;margin:0 0 clamp(48px,6vw,80px);padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.vs-flow li{position:relative;padding:20px 18px;background:var(--paper)}
+.vs-flow li:last-child{background:var(--red);color:#fff}
+.vs-flow small{font-family:var(--en);font-size:10px;letter-spacing:.2em;opacity:.7}
+.vs-flow b{display:block;font-family:var(--min);font-size:26px;line-height:1.3;margin:4px 0 6px}
+.vs-flow h4{font-size:14px;margin:0 0 6px}
+.vs-flow p{font-size:12px;line-height:1.8;margin:0;opacity:.85}
+.vs-ch{margin-bottom:clamp(48px,6vw,80px)}
+.vs-cn{font-family:var(--en);font-size:40px;color:var(--red);line-height:1;margin:0 0 8px}
+.vs-ch h2{font-family:var(--min);font-size:clamp(22px,2.4vw,30px);line-height:1.55;margin:0 0 20px}
+.vs-ch p{font-size:16px;line-height:2.1;margin:0 0 1.1em}
+.vs-ch .vs-ph{aspect-ratio:3/2;margin-top:28px}
+.vs-q{margin:8px 0 28px;padding:28px 0;border-block:1px solid var(--red);font-family:var(--min);font-size:clamp(22px,2.6vw,34px);line-height:1.6;color:var(--red);text-align:center}
+.vs-voices{list-style:none;margin:8px 0 24px;padding:0;display:grid;gap:10px}
+.vs-voices li{font-family:var(--min);font-size:18px;padding:14px 20px;background:var(--paper);border-left:3px solid var(--red)}
+.vs-end{text-align:center;padding:clamp(40px,5vw,64px) 24px;background:var(--red);color:#fff}
+.vs-end p{font-family:var(--en);font-size:12px;letter-spacing:.2em;margin:0 0 12px;opacity:.85}
+.vs-end b{font-family:var(--min);font-size:clamp(20px,2.4vw,28px);line-height:1.7}
+.vs-rel{margin-top:40px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+.vs-rel .vs-lab{flex-basis:100%;margin:0}
+.vs-rel a{font-weight:700;border-bottom:1px solid currentColor}
+.vs-rel a:hover{color:var(--red)}
+@media (max-width:900px){.vs-body{grid-template-columns:1fr}.vs-client{position:static}.vs-flow{grid-template-columns:1fr}.vs-cover{aspect-ratio:16/9}}

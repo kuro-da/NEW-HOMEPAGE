@@ -23,6 +23,8 @@ import { nlIssues } from './data/newsletter.mjs';
 import { slPosts } from './data/starlight.mjs';
 import { KK_INTRO, KK_WORDS, KK_THANKS, KK_VOICES } from './data/kokoroe.mjs';
 import { NEW_JOBS, JOB_NOTES, MID_JOBS } from './data/jobs.mjs';
+import { FOOD } from './data/food.mjs';
+import { VSTORY_INTRO, VSTORIES } from './data/vstories.mjs';
 const OUT = dirname(fileURLToPath(import.meta.url));
 const TEL = '055-268-2960';
 const A = (f) => `assets/${f}`;
@@ -33,8 +35,8 @@ const ofStrip = (list, cls = '') => `<div class="ofs rv${cls ? ' ' + cls : ''}">
 
 const NAV = [
   ['e1000.html', 'ENTRE 1000', []],
-  ['vision.html', 'ビジョン', [['vision.html#philosophy', '経営理念'], ['vision.html#kokoroe', 'メディアブレインの心得'], ['vision.html#brand', 'ブランドビジョン'], ['company.html', '会社概要'], ['jindo.html', '人道（代表のブログ）'], ['partner.html', 'ご販売店様へ']]],
-  ['group.html', 'MBグループ', [['group.html#mediabrain', 'メディアブレイン'], ['group.html#sanshido', '山紫堂'], ['group.html#medicos', 'メディコス'], ['group.html#okuda', '奥田商会'], ['group.html#oakfield', 'オークフィールド'], ['group.html#taskraiz', 'タスクライズ'], ['group.html#agriyell', 'メディアブレインアグリエール'], ['group.html#senyo', 'センヨフーズ'], ['group.html#academy', 'メディアブレインユナイテッドアカデミー']]],
+  ['vision.html', 'ビジョン', [['vision.html#philosophy', '経営理念'], ['vision.html#kokoroe', 'メディアブレインの心得'], ['vision-story.html', 'ビジョンが形になったストーリー'], ['vision.html#brand', 'ブランドビジョン'], ['company.html', '会社概要'], ['jindo.html', '人道（代表のブログ）'], ['partner.html', 'ご販売店様へ']]],
+  ['group.html', 'MBグループ', [['group.html#mediabrain', 'メディアブレイン'], ['business-food.html', '飲食事業部（千与・marimo・キッチンカー）'], ['group.html#sanshido', '山紫堂'], ['group.html#medicos', 'メディコス'], ['group.html#okuda', '奥田商会'], ['group.html#oakfield', 'オークフィールド'], ['group.html#taskraiz', 'タスクライズ'], ['group.html#agriyell', 'メディアブレインアグリエール'], ['group.html#senyo', 'センヨフーズ'], ['group.html#academy', 'メディアブレインユナイテッドアカデミー']]],
   ['service.html', 'サービス', [['#h', '探す'], ['service.html', 'サービス一覧'], ['solutions.html', '課題から探す'], ['products.html', '商品・サービスから探す'], ['solutions.html#industry', '業種から探す'], ['selfcheck.html', 'かんたんセルフチェック'], ['#h', 'GROWTH 360'], ['growth360.html', 'GROWTH 360 シリーズ'], ['sites/growth/index.html', 'GROWTH PLUS+'], ['sites/growth-lab/index.html', 'GROWTH LAB'], ['products/gift-printer.html', 'GROWTH PRINTER（Gプリ）'], ['growth-cyber-protect.html', 'GROWTH CYBER PROTECT'], ['newsletter-service.html', 'GROWTH MEDIA（社内報）'], ['#h', 'AI・DX'], ['ai-dev.html', 'AIアプリ開発'], ['ai-teleapo.html', 'AIテレアポ'], ['sites/kintone/index.html', 'kintone 導入支援'], ['service.html#k-ict', 'ICT・セキュリティ'], ['#h', 'Web・ブランディング'], ['web.html', '売れるHP'], ['sites/concierge/index.html', 'MBコンシェル（HP・Web制作）'], ['branding.html', 'ブランディング'], ['#h', '人と組織'], ['sites/pcs/index.html', 'COMMUNIA（人財育成）'], ['consulting.html', '代表によるコンサルティング'], ['women.html', '特集：女性が活躍する職場'], ['service.html#k-people', 'カスハラ対策'], ['#h', 'オフィス・環境'], ['service.html#k-office', 'OA・複合機'], ['office-design.html', 'オフィスづくり（レイアウト・家具）'], ['products.html#pc-device', 'パソコン周辺機器'], ['products/network.html', 'ネットワーク・Wi-Fi'], ['products.html#pc-supply', '事務機器・オフィス用品'], ['service.html#k-energy', '節電・アイグリーズ'], ['service.html#k-place', '場づくり']]],
   ['works.html', '導入実績', []],
   ['news.html', 'お知らせ', [['news.html', 'お知らせ'], ['story/index.html', 'MB STORY（社内報）'], ['blog.html', 'ブログ']]],
@@ -122,7 +124,7 @@ const footer = `</main><footer><div class="wrap">
 <div class="cols"><div><a href="index.html" class="logo"><img src="${A('logo.png')}" alt="mediaBRAIN"></a>
 <p>株式会社メディアブレイン<br>〒400-0046 山梨県甲府市下石田2-14-8<br>TEL ${TEL}</p>
 <div class="sns">${[['Facebook', 'f'], ['X', 'X'], ['Instagram', 'ig'], ['YouTube', 'yt']].map(([n, s]) => `<a href="${SNS[n]}" target="_blank" rel="noopener" aria-label="${n}">${s}</a>`).join('')}</div></div>
-<div><h4>ABOUT</h4><ul><li><a href="e1000.html">アントレプレナーシップ1000</a></li><li><a href="vision.html">ビジョン</a></li><li><a href="jindo.html">人道（代表のブログ）</a></li><li><a href="company.html">会社概要</a></li><li><a href="group.html">MBグループ</a></li><li><a href="recruit.html">採用情報</a></li><li><a href="partner.html">ご販売店様へ（お取引のご案内）</a></li></ul></div>
+<div><h4>ABOUT</h4><ul><li><a href="e1000.html">アントレプレナーシップ1000</a></li><li><a href="vision.html">ビジョン</a></li><li><a href="jindo.html">人道（代表のブログ）</a></li><li><a href="company.html">会社概要</a></li><li><a href="group.html">MBグループ</a></li><li><a href="business.html">事業案内</a></li><li><a href="business-food.html">飲食事業部</a></li><li><a href="recruit.html">採用情報</a></li><li><a href="partner.html">ご販売店様へ（お取引のご案内）</a></li></ul></div>
 <div><h4>SERVICE</h4><ul><li><a href="service.html">サービス一覧</a></li><li><a href="solutions.html">課題から探す</a></li><li><a href="products.html">取り扱い商品・サービス</a></li><li><a href="branding.html">ブランディング（インナー・アウター）</a></li><li><a href="newsletter-service.html">社内報制作</a></li><li><a href="inner-branding.html">インナーブランディング</a></li><li><a href="consulting.html">代表によるコンサルティング</a></li><li><a href="web.html">売れるHP（ホームページ制作）</a></li><li><a href="works.html">導入実績</a></li></ul></div>
 <div><h4>INFORMATION</h4><ul><li><a href="news.html">お知らせ</a></li><li><a href="story/index.html">MB STORY（社内報）</a></li><li><a href="starlight/index.html">MB STARLIGHT（読みもの）</a></li><li><a href="blog.html">ブログ</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="${PRIVACY}">個人情報の取扱いについて</a></li></ul></div></div>
 <div class="copy"><span>© Media Brain Inc. All rights reserved.</span><span>幸福の好循環スパイラル</span></div></div></footer>
@@ -365,6 +367,9 @@ ${[['01', '社員と<br>その家族', 'n'], ['02', 'お客様', 'e'], ['03', '�
 
 <section class="kx-end"><img class="kx-bg" src="${A('stock/svc-people.jpg')}" alt="" loading="lazy"><div class="wrap"><p class="kx-end-s rv">TO THE SAME DIRECTION.</p><p class="kx-end-b rv">「自分でもできそう」と思える、<br>身近な行動から。</p><p class="kx-end-p rv">${KK_INTRO[1]}</p></div></section>
 
+<!-- ビジョンが形になったストーリーへの入口（2026-12-03 黒田さん指示: 心得のところに） -->
+<section class="vs-entry"><div class="wrap"><a class="vs-entry-in rv" href="vision-story.html"><span class="vs-entry-im"><img src="${A('business/food/kc-fireworks.webp')}" alt="" loading="lazy"></span><span class="vs-entry-tx"><small>MB STORY ― ビジョンが形になったストーリー</small><b>心得は、ご縁になり、<br>地域の笑顔になった。</b><span>${VSTORIES[0].short}</span><i>ストーリーを読む →</i></span></a></div></section>
+
 <section class="ob-hero" id="brand"><div class="wrap">
 <div class="obh-h rv"><small>ブランドビジョン</small><b>BRAND VISION</b></div>
 <h2 class="obh-t rv">あなたとつくる、いまとミライ</h2>
@@ -519,6 +524,7 @@ const bizPlusSec = (id) => { const x = bizPlus[id]; if (!x) return ''; return `<
 <section class="soft"><div class="wrap">${sh('Value', id === 'bp' ? '販売店様にとってのメリット' : '私たちの仕事の進め方')}<div class="ind-sc">${x.merits.map(([h, p], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('')}</div></div></section>
 ${id === 'bp' ? dealerSec() : ''}${x.menu ? `<section><div class="wrap">${sh('Menu', 'ご相談いただけること', 'service.html')}<div class="cat-sol rv" style="margin-top:0">${x.menu.map(([n, h]) => `<a href="${h}">${esc(n)}</a>`).join('')}</div></div></section>` : ''}${x.flow ? `<section class="soft"><div class="wrap">${sh('Flow', x.flowTitle || 'サービスのお取り扱いの流れ')}<ol class="aif">${x.flow.map(([h, p], i) => `<li class="rv"><b>STEP ${i + 1}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol></div></section>` : ''}${faqSec(x.faq)}`; };
 bizPages.forEach((b) => {
+  if (b.id === 'food') return; // 飲食事業部は専用のつくり（下の 飲食事業部 ブロック）
   const rel = cases.filter((c) => c.biz.includes(b.id));
   const nw = newsList.filter(b.news).slice(0, 4);
   const offer = ([h, p, img, href, list]) => `<${href ? `a href="${href}"` : 'div'} class="bz-of rv">${img ? `<div class="im"><img src="${BZ(img)}" alt="${h}" loading="lazy"></div>` : ''}<h3>${h}</h3>${p ? `<p>${p}</p>` : ''}${list ? `<ul>${list.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}${href ? '<span class="more">MORE</span>' : ''}</${href ? 'a' : 'div'}>`;
@@ -543,6 +549,86 @@ ${nw.length ? `<section class="soft"><div class="wrap">${sh('News', '関連す�
 ${todoBox(b.todo)}
 <section><div class="wrap"><div class="post-cta" style="max-width:none"><p>${b.short}へのご相談は、お問い合わせフォームまたはお電話（${TEL}）でどうぞ。</p><a class="btn" href="contact.html?kind=${b.cta[1]}&amp;topic=${b.cta[2]}">${b.cta[0]} →</a>${b.cta2 ? `<a class="btn line" href="contact.html?kind=${b.cta2[1]}&amp;topic=${b.cta2[2]}">${b.cta2[0]} →</a>` : ''}<a class="btn line" href="business.html">事業案内の一覧へ</a></div></div></section>`);
 });
+
+// ---------- 飲食事業部（店ごとに世界観を変える専用ページ。中身は data/food.mjs、見た目は food.css） ----------
+{
+  const F = FOOD; const FA = (f) => `assets/business/food/${f}`;
+  const fb = bizPages.find((b) => b.id === 'food');
+  const ext = (u) => (/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : '');
+  const lk = (links) => `<div class="fd-lk">${links.map(([u, t], i) => `<a class="${i ? 'a2' : 'main'}" href="${u}"${ext(u)}>${t}${/^https?:/.test(u) ? ' ↗' : ' →'}</a>`).join('')}</div>`;
+  const facts = (d) => `<dl class="fd-facts">${d.map(([t, v]) => `<dt>${t}</dt><dd>${v}</dd>`).join('')}</dl>`;
+  const igBox = (s) => `<a class="fd-ig rv" href="https://www.instagram.com/${s.ig}/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"></span><span><small>INSTAGRAM</small>@${s.ig}</span><i>最新の様子はこちら ↗</i></a>`;
+  const cover = (s) => `<div class="fd-cover"><img src="${FA(s.cover)}" alt="${s.coverAlt}" loading="lazy"><div class="fd-cover-tx wrap"><p class="fd-kind"><b>${s.no}</b>${s.kind}<span>${s.kindJa}</span></p><h2 class="fd-copy rv">${s.copy}</h2><p class="fd-sub rv">${s.sub}</p></div></div>`;
+  const intro = (s) => `<div class="fd-intro wrap"><div class="fd-name rv"><img class="lg" src="assets/business/${s.logo}" alt="" loading="lazy"><p class="kana">${s.kana}</p><h3>${s.name}</h3></div><div class="rv">${s.news ? `<p class="fd-news"><b>NEWS</b>${s.news}</p>` : ''}${s.body.map((t) => `<p>${t}</p>`).join('')}</div></div>`;
+  const foot = (s) => `<div class="fd-foot rv">${facts(s.facts)}<div>${lk(s.links)}${igBox(s)}</div></div>`;
+  const [kc, sy, mr] = F.stores;
+  const kcSec = `<section class="fd-st fd-kc" id="${kc.id}">${cover(kc)}${intro(kc)}
+<div class="kc-sig"><img src="${FA(kc.sig.img)}" alt="バットに並ぶ揚げたてのメンチカツ" loading="lazy"><div class="wrap"><h3 class="rv">${kc.sig.h}</h3><ol>${kc.sig.pts.map(([n, h, p]) => `<li class="rv"><b>${n}</b><h4>${h}</h4><p>${p}</p></li>`).join('')}</ol></div></div>
+<div class="wrap"><p class="fd-lab rv">LINE UP</p><div class="kc-menu">${kc.menu.map(([f, n, y, c]) => `<figure class="rv"><div class="im"><img src="${FA(f)}" alt="${n}" loading="lazy"><i>${c}</i></div><figcaption><b>${n}</b><span>¥${y}</span></figcaption></figure>`).join('')}</div><p class="kc-note rv">${kc.menuNote}</p>
+<blockquote class="kc-q rv">${kc.quote.map((q) => `<span>${q}</span>`).join('')}<p>${kc.quoteNote}</p></blockquote>
+<div class="kc-gal">${kc.gallery.map(([f, a]) => `<figure class="rv"><img src="${FA(f)}" alt="${a}" loading="lazy"></figure>`).join('')}</div>
+${foot(kc)}</div></section>`;
+  const sySec = `<section class="fd-st fd-sy" id="${sy.id}">${cover(sy)}${intro(sy)}
+<div class="wrap"><p class="fd-lab rv">THE MEAT</p><div class="sy-meat">${sy.meats.map(([f, n, en, d]) => `<figure class="rv"><div class="im"><img src="${FA(f)}" alt="${n}" loading="lazy"></div><figcaption><small>${en}</small><b>${n}</b><span>${d}</span></figcaption></figure>`).join('')}</div>
+<p class="fd-lab rv">COURSE</p><div class="sy-course">${sy.courses.map(([f, n, y, d]) => `<div class="rv"><div class="im"><img src="${FA(f)}" alt="${n}コース" loading="lazy"></div><h4>${n}<small>コース</small></h4><p class="yen">¥${y}<small>（税込）</small></p><p>${d}</p></div>`).join('')}</div><p class="sy-note rv">${sy.courseNote}</p>
+<p class="fd-lab rv">SCENE</p><div class="sy-scene">${sy.scenes.map(([f, n]) => `<figure class="rv"><img src="${FA(f)}" alt="${n}のシーン" loading="lazy"><figcaption>${n}</figcaption></figure>`).join('')}</div>
+<div class="sy-gal">${sy.gallery.map(([f, a]) => `<figure class="rv"><img src="${FA(f)}" alt="${a}" loading="lazy"></figure>`).join('')}</div>
+${foot(sy)}</div></section>`;
+  const mrSec = `<section class="fd-st fd-mr" id="${mr.id}">${cover(mr)}${intro(mr)}
+<div class="wrap"><div class="mr-pts">${mr.points.map(([h, p], i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h4>${h}</h4><p>${p}</p></div>`).join('')}</div>
+<div class="mr-gal">${mr.gallery.map(([f, a], i) => `<figure class="rv g${i}"><img src="${FA(f)}" alt="${a}" loading="lazy"></figure>`).join('')}</div>
+<div class="mr-deli rv"><img src="${FA(mr.deli[0])}" alt="marimo のお弁当・デリバリー" loading="lazy"><div><p class="fd-lab">DELIVERY &amp; BENTO</p><h4>${mr.deli[1]}</h4><p>${mr.deli[2]}</p></div></div>
+${foot(mr)}</div></section>`;
+  const nw = newsList.filter(fb.news).slice(0, 4);
+  const heroImg = { kitchencar: 'kc-menchikatsu-sizzle.webp', yakiniku: 'sy-hero.webp', marimo: 'mr-plate.webp' };
+  page(fb.file, fb.title, fb.desc, `<section class="fd-hero">
+<div class="fd-hero-p">${F.stores.map((s, i) => `<a href="#${s.id}" class="p-${s.tone}"><img src="${FA(heroImg[s.id])}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}><span><small>${s.no} ${s.kind}</small>${s.name}</span></a>`).join('')}</div>
+<div class="fd-hero-tx"><div class="wrap"><div class="crumb"><a href="index.html">HOME</a> / <a href="business.html">事業案内</a> / ${fb.short}</div><p class="en">${F.hero.en}</p><h1>${F.hero.h}</h1><p class="lead">${F.hero.lead}</p></div></div></section>
+<section class="fd-why"><div class="wrap fd-why-in"><div class="rv"><p class="fd-lab">WHY FOOD</p><h2>${F.why.h}</h2>${F.why.p.map((t) => `<p>${t}</p>`).join('')}</div>
+<ol class="fd-pil">${F.why.pillars.map(([n, h, p]) => `<li class="rv"><b>${n}</b><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol></div>
+<nav class="fd-jump wrap rv" id="stores" aria-label="店舗">${F.stores.map((s) => `<a href="#${s.id}" class="j-${s.tone}"><img src="${FA(s.id === 'kitchencar' ? 'kc-menchi-burger.webp' : s.gallery[1][0])}" alt="" loading="lazy"><span><small>${s.no} ${s.kindJa}</small><b>${s.name}</b></span></a>`).join('')}</nav></section>
+${kcSec}
+${sySec}
+${mrSec}
+<section class="fd-chain"><div class="wrap"><p class="fd-lab rv">FROM FARM TO TABLE</p><h2 class="rv">畑から、食卓まで。グループで。</h2>
+<ol>${F.chain.map(([en, v, n, p, h]) => `<li class="rv"><a href="${h}"><small>${en}</small><b>${v}</b><h3>${n}</h3><p>${p}</p></a></li>`).join('')}</ol></div></section>
+<section class="soft"><div class="wrap">${sh('Service', '飲食店の集客も、ご相談ください', 'service.html')}
+<div class="grid4">${fb.services.map(([h, t, p]) => `<a href="${h}" class="bz-link rv"><b>${t}</b><span>${p}</span><i>VIEW</i></a>`).join('')}<a href="starlight/food.html" class="bz-link rv"><b>MB STARLIGHT</b><span>読みもの：食と店づくり</span><i>VIEW</i></a></div></div></section>
+${nw.length ? `<section><div class="wrap">${sh('News', '関連するお知らせ', 'news.html')}<div class="ncards">${nw.map(ncard).join('')}</div></div></section>` : ''}
+${todoBox(F.todo)}
+<section><div class="wrap"><div class="post-cta" style="max-width:none"><p>出店のご依頼（イベント・企業）や、飲食事業部へのご相談は、お問い合わせフォームまたはお電話（${TEL}）でどうぞ。各店のご予約は、それぞれの店舗へお願いします。</p><a class="btn" href="contact.html?kind=${fb.cta[1]}&amp;topic=${fb.cta[2]}">${fb.cta[0]} →</a><a class="btn line" href="business.html">事業案内の一覧へ</a></div></div></section>`, { css: '<link rel="stylesheet" href="food.css">', cls: ' class="fd"' });
+}
+
+// ---------- ビジョンが形になったストーリー（vision-story.html・vision-story/<slug>.html。中身は data/vstories.mjs、見た目は vstory.css。2026-12-03 黒田さん指示: 導入事例ではなく、心得の並びのメニューに） ----------
+{
+  const VS_CSS = { css: '<link rel="stylesheet" href="vstory.css">', cls: ' class="vs"' };
+  const vimg = (ph, cls = '') => `<figure class="vs-ph${cls}">${ph.tmp ? '<span class="vs-tmp">仮の写真</span>' : ''}<img src="${ph.src}" alt="${ph.alt}" loading="lazy"></figure>`;
+  const vcard = (s) => `<a class="vs-card rv" href="vision-story/${s.slug}.html">${vimg(s.cover)}<div><p class="vs-no">MB STORY ${s.no}<span>${s.series}</span></p><h3>${s.title}</h3><p class="vs-cl">${s.client.name}</p><span class="vs-go">READ STORY →</span></div></a>`;
+  page('vision-story.html', 'ビジョンが形になったストーリー', 'メディアブレインの理念「しあわせの好循環スパイラル」や心得が、お客様とのご縁の中で形になったストーリーをご紹介します。', `<section class="vs-hero"><div class="wrap">
+<div class="crumb"><a href="index.html">HOME</a> / <a href="vision.html">ビジョン</a> / ビジョンが形になったストーリー</div>
+<p class="vs-en">${VSTORY_INTRO.en}</p><h1>${VSTORY_INTRO.h}</h1><p class="lead">${VSTORY_INTRO.lead}</p>
+<div class="vs-spiral" aria-hidden="true"><span>出会い</span><span>ご縁</span><span>かたち</span><span>感謝</span></div></div></section>
+<section><div class="wrap"><div class="vs-list">${VSTORIES.map(vcard).join('')}</div>
+<p class="vs-more rv">ストーリーは、これから順に追加していきます。</p></div></section>
+<section class="soft"><div class="wrap vs-back rv"><p>ストーリーの根っこにあるのは、毎日の行動指針「メディアブレインの心得」です。</p><a class="btn line" href="vision.html#kokoroe">メディアブレインの心得を見る →</a><a class="btn line" href="vision.html#philosophy">経営理念を見る →</a></div></section>`, VS_CSS);
+  VSTORIES.forEach((s, si) => {
+    const nx = VSTORIES[si + 1];
+    page(`vision-story/${s.slug}.html`, `${s.short}｜ビジョンが形になったストーリー`, `MB STORY ${s.no}｜${s.series}。${s.short}`, `<article class="vs-art">
+<div class="vs-ah"><div class="wrap"><div class="crumb"><a href="index.html">HOME</a> / <a href="vision.html">ビジョン</a> / <a href="vision-story.html">ビジョンが形になったストーリー</a> / ${s.no}</div>
+<p class="vs-no">MB STORY ${s.no}<span>${s.series}</span></p><h1>${s.title}</h1></div>${vimg(s.cover, ' vs-cover')}</div>
+<div class="wrap vs-body">
+<aside class="vs-client rv"><p class="vs-lab">お客様のご紹介</p><dl><dt>企業名</dt><dd>${s.client.name}</dd><dt>所在地</dt><dd>${s.client.place}</dd></dl><ul>${s.client.tags.map((t) => `<li>${t}</li>`).join('')}</ul>
+<p class="vs-lab" style="margin-top:28px">このストーリーにある心得</p><ul class="vs-kk">${s.kokoroe.map((k) => `<li>${k}</li>`).join('')}</ul></aside>
+<div class="vs-main">
+<ol class="vs-flow rv">${s.flow.map(([a, b, c], i) => `<li><small>STEP ${i + 1}</small><b>${a}</b><h4>${b}</h4><p>${c}</p></li>`).join('')}</ol>
+${s.chapters.map((c, i) => `<div class="vs-ch rv"><p class="vs-cn">${String(i + 1).padStart(2, '0')}</p><h2>${c.h}</h2>${c.quote ? `<blockquote class="vs-q">「${c.quote}」</blockquote>` : ''}${c.p.map((t) => `<p>${t}</p>`).join('')}${c.voices ? `<ul class="vs-voices">${c.voices.map((v) => `<li>「${v}」</li>`).join('')}</ul>` : ''}${(c.after || []).map((t) => `<p>${t}</p>`).join('')}${c.photo ? vimg(c.photo) : ''}</div>`).join('')}
+<div class="vs-end rv"><p>しあわせの好循環スパイラル</p><b>一つの出会いが、次のご縁へ。<br>感謝の輪は、こうして広がっていきます。</b></div>
+<div class="vs-rel rv"><p class="vs-lab">このストーリーに関わる事業・サービス</p>${s.links.map(([h, t]) => `<a href="${h}">${t} →</a>`).join('')}</div>
+</div></div></article>
+${todoBox(s.todo)}
+<section><div class="wrap"><div class="post-cta" style="max-width:none"><p>取材・協業のご相談は、お問い合わせフォームまたはお電話（${TEL}）でどうぞ。</p><a class="btn" href="contact.html">お問い合わせ →</a>${nx ? `<a class="btn line" href="vision-story/${nx.slug}.html">次のストーリー →</a>` : ''}<a class="btn line" href="vision-story.html">ストーリーの一覧へ</a></div></div></section>`, VS_CSS);
+  });
+}
 
 // ---------- Service: sell the "koto" (outcome), products are the means ----------
 // Source of the hook products: internal talk books (GROWTH PLUS+ / AIテレアポ / アイグリーズ / 売れるHP / カスハラ対策).
