@@ -84,3 +84,6 @@
 .vs-q{padding:18px 0;margin:4px 0 20px}
 .vs-end{padding:clamp(28px,3.5vw,44px) 24px}
 .vs .vs-cover,figure.vs-cover{margin-inline:auto}
+/* 引用は1行で（2026-12-03 黒田さん指示） */
+.vs-q{font-size:clamp(15px,1.75vw,24px);letter-spacing:0}
+@media (min-width:901px){.vs-q{white-space:nowrap}}
