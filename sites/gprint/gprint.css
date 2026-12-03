@@ -195,6 +195,7 @@ a{color:inherit}
 
 
 
+
 /* 下層ページ（2026-12-03 階層つきのサイトに） */
 .hd nav a[aria-current=page]{color:var(--red)}
 .mnav{display:none}
