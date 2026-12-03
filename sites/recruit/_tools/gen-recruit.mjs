@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 // 募集要項の正は data/jobs.mjs（給与・datePosted・職種一覧。2026-11-29）
-import { NEW_JOBS, MID_JOBS, JOB_PAGE, CAREER_POS, jobKey, jobSummary, jobPosting } from '../../../data/jobs.mjs';
+import { NEW_JOBS, MID_JOBS, SUPPORT_JOB, JOB_PAGE, CAREER_POS, jobKey, jobSummary, jobPosting } from '../../../data/jobs.mjs';
 const DIR = fileURLToPath(new URL('../', import.meta.url));
 const src = readFileSync(join(DIR, '_original/job_offer.html'), 'utf8');
 
@@ -114,26 +114,9 @@ const JOBS = [
     slug: 'sales-support', file: 'job-sales-support.html', name: 'セールスサポート', short: 'セールスサポート', sub: '受注発注・見積作成・営業アシスタント',
     img: 'img--bp_member-04-02.webp', chips: ['正社員／時短社員', '新卒・中途', '未経験OK'],
     card: '受注・発注の処理、見積書の作成、営業担当のアシスタントを担当し、営業チームを支える仕事です。',
-    lead: `受注・発注の処理、見積書の作成、営業担当のアシスタントを担当し、営業チームを支える仕事です。総務や、グループ会社・新規事業などの業務（パラレルワーク）など、他部門のバックアップ・サポートもお任せします（パラレルワークは強制ではありません）。時短社員での勤務も相談でき、未経験OKです。`,
+    lead: SUPPORT_JOB.lead,
     desc: '株式会社メディアブレイン（山梨県甲府市）のセールスサポート職の募集です。受注・発注の処理、見積書の作成、営業担当のアシスタントを担当します。',
-    rows: [
-      ['募集職種', 'セールスサポート（受注発注・見積作成・営業アシスタント）'],
-      ['採用区分', '新卒／中途'],
-      ['雇用形態', '正社員／時短社員'],
-      ['募集人数', '若干名'],
-      ['仕事内容', `・受注・発注の処理<br>・見積書の作成<br>・営業担当のアシスタント<br>・その他、他部門のバックアップ・サポート等<br>（例：総務や、パラレルワーク〈グループ会社や新規事業などの業務〉）<br>※パラレルワークは強制ではありません`],
-      ['就業場所', `山梨県甲府市下石田2-14-8（本社）`],
-      ['応募資格', '65歳未満（定年が65歳のため）'],
-      ['就業時間', '9時〜18時（時短社員は応相談）'],
-      ['給与', '<b>年俸制（月額 200,000〜300,000円）</b><br>時短社員は応相談'],
-      ['賞与', '年2回（7月・12月）※業績連動'],
-      ['諸手当', '通勤手当・役職手当・業務手当・家族手当・報奨手当・資格手当'],
-      ['休日・休暇', '完全週休2日制（土・日）、祝日、夏季休暇、年末年始休暇、<br>年次有給休暇（時間有給制度あり）、バースデー休暇、5連休制度、週休3日制（試験導入）'],
-      ['資格', '運転免許（無くても可）'],
-      ['経験', '不問（未経験OK）'],
-      ['加入保険等', '労災保険・雇用保険・厚生年金・健康保険'],
-      ['その他福利厚生', '退職金制度・各種研修・資格取得補助・週休3日制・5連休制度・バースデー休暇・Family制度'],
-    ],
+    rows: SUPPORT_JOB.rows,
   },
 ];
 const TALK = 'まずは話を聞いてみたい';

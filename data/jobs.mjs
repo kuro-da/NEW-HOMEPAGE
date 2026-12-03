@@ -100,13 +100,41 @@ export const MID_JOBS = [
     exp: '不問<small>あれば歓迎：Web系の開発経験（Python、JavaScript／TypeScriptなど）、API連携の経験</small>' },
 ].map((j) => ({ ...j, rows: midRows(j) }));
 
+// セールスサポート（新卒・中途の両方。正社員／時短社員）。2026-12-03 黒田さん指示の条件。HP の recruit.html と採用サイトの job-sales-support.html で同じ値を使う
+// 応募フォームのキーは以前からの 'sales-support'（key）
+const SUP_WORK = '・受注・発注の処理<br>・見積書の作成<br>・営業担当のアシスタント<br>・その他、他部門のバックアップ・サポート等<br>（例：総務や、パラレルワーク〈グループ会社や新規事業などの業務〉）<br>※パラレルワークは強制ではありません';
+export const SUPPORT_JOB = {
+  k: 'support', key: 'sales-support', en: 'Sales Support', name: 'セールスサポート', sub: '受注発注・見積作成・営業アシスタント', tag: '新卒・中途／時短社員も可',
+  lead: '受注・発注の処理、見積書の作成、営業担当のアシスタントを担当し、営業チームを支える仕事です。総務や、グループ会社・新規事業などの業務（パラレルワーク）など、他部門のバックアップ・サポートもお任せします（パラレルワークは強制ではありません）。時短社員での勤務も相談でき、未経験OKです。',
+  title: 'セールスサポート（受注発注・見積作成・営業アシスタント）', salary: '年俸制（月額 200,000〜300,000円）', salNote: '時短社員は応相談',
+  work: SUP_WORK, qual: '運転免許（無くても可）', exp: '不問（未経験OK）',
+  rows: [
+    ['募集職種', 'セールスサポート（受注発注・見積作成・営業アシスタント）'],
+    ['採用区分', '新卒／中途'],
+    ['雇用形態', '正社員／時短社員'],
+    ['募集人数', '若干名'],
+    ['仕事内容', SUP_WORK],
+    ['就業場所', '山梨県甲府市下石田2-14-8（本社）<small>転勤・出向はありません。</small>'],
+    ['応募資格', '65歳未満（定年が65歳のため）'],
+    ['就業時間', COMMON.time + '<small>時短社員は応相談</small>'],
+    ['給与', '<b>年俸制（月額 200,000〜300,000円）</b><small>時短社員は応相談</small>'],
+    ['賞与', '年2回（7月・12月）※業績連動'],
+    ['諸手当', COMMON.allow],
+    ['休日・休暇', COMMON.holiday],
+    ['資格', '運転免許（無くても可）'],
+    ['経験', '不問（未経験OK）'],
+    ['加入保険等', COMMON.ins],
+    ['その他福利厚生', COMMON.welfare],
+  ],
+};
+
 // ---------- 共有（build.mjs・sites/recruit/_tools/gen-recruit.mjs・試作サイトで使う。2026-11-29） ----------
 // 募集要項の最終更新日（JobPosting の datePosted。recruit.html と採用サイトの職種ページで同じ値を使う）
 export const JOB_DATE = '2026-11-27';
 // 採用サイト（sites/recruit）に職種ページがある新卒職種
-export const JOB_PAGE = { consulting: 'job-office-consulting.html', dealer: 'job-dealer-sales.html', ai: 'job-ai.html' };
+export const JOB_PAGE = { consulting: 'job-office-consulting.html', dealer: 'job-dealer-sales.html', ai: 'job-ai.html', support: 'job-sales-support.html' };
 // 応募フォーム（採用サイトの entry）の職種キー。?job=<キー> で選択済みになる
-export const jobKey = (j, mid = false) => `${mid ? 'mid' : 'new'}-${j.k}`;
+export const jobKey = (j, mid = false) => j.key || `${mid ? 'mid' : 'new'}-${j.k}`;
 // 職種カードの1行まとめ（仕事内容・給与・休み。値は上の募集要項のまま）
 export const JOB_HOLIDAY_SHORT = COMMON.holiday.split('、').slice(0, 2).join('・');
 export const jobSummary = (j) => [['仕事', j.name + (j.sub ? `（${j.sub}）` : '')], ['給与', j.salary], ['休み', JOB_HOLIDAY_SHORT]];
