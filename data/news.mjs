@@ -18,7 +18,7 @@ export const newsPosts = [
 TEL 055-268-2960 ／ FAX 055-268-2961
 ` },
   // 2026-12-03 追加: 公式 Instagram（@mediabrain_）の投稿6件から。写真は各投稿の画像
-  { slug: "2026-11-yamanashi-saiyo-summit", tile: "山梨採用/サミット2026", tags: ["講演","インナーブランディング","採用"], date: "2026-11-30", cat: "お知らせ", title: "【登壇】「山梨採用サミット2026」に弊社代表・黒田が登壇しました。", thumb: "2026-11-yamanashi-saiyo-summit-1.webp", src: "https://www.instagram.com/p/DgZZZFvE3Vq/", body: `
+  { slug: "2026-11-yamanashi-saiyo-summit", tags: ["講演","インナーブランディング","採用"], date: "2026-11-30", cat: "お知らせ", title: "【登壇】「山梨採用サミット2026」に弊社代表・黒田が登壇しました。", thumb: "2026-11-yamanashi-saiyo-summit-1.webp", src: "https://www.instagram.com/p/DgZZZFvE3Vq/", body: `
 「山梨採用サミット2026」に、弊社代表・黒田が登壇しました。
 「離職を恐れないインナーブランディングの重要性」をテーマに、メディアブレインが取り組んできた、人を大切にする組織づくりについてお話ししました。
 ご参加いただいた皆様、関係者の皆様に心より感謝申し上げます。
@@ -28,7 +28,7 @@ TEL 055-268-2960 ／ FAX 055-268-2961
 ▼公式 Instagram の投稿はこちら
 [https://www.instagram.com/p/DgZZZFvE3Vq/](https://www.instagram.com/p/DgZZZFvE3Vq/)
 ` },
-  { slug: "2026-11-coki", tile: "coki", tags: ["経営","インナーブランディング"], date: "2026-11-29", cat: "メディア掲載", title: "【メディア掲載】WEBメディア「coki（公器）」に代表・黒田のインタビューが掲載されました。", thumb: "2026-11-coki-1.webp", src: "https://www.instagram.com/p/DgW4nFkEyOQ/", body: `
+  { slug: "2026-11-coki", tags: ["経営","インナーブランディング"], date: "2026-11-29", cat: "メディア掲載", title: "【メディア掲載】WEBメディア「coki（公器）」に代表・黒田のインタビューが掲載されました。", thumb: "2026-11-coki-1.webp", src: "https://www.instagram.com/p/DgW4nFkEyOQ/", body: `
 WEBメディア「coki（公器）」に、弊社代表・黒田へのインタビュー記事が掲載されました。
 **「与える経営」が、会社を変えた。メディアブレインに学ぶ、人が辞めない組織づくり**
 記事では、社員を信じて任せる経営への転換や、メディアブレインが大切にしている「しあわせの好循環スパイラル」という考え方について紹介していただいています。ぜひご覧ください。
@@ -58,7 +58,7 @@ WEBメディア「coki（公器）」に、弊社代表・黒田へのインタ�
 ▼公式 Instagram の投稿はこちら
 [https://www.instagram.com/p/DgWzJHyE-NO/](https://www.instagram.com/p/DgWzJHyE-NO/)
 ` },
-  { slug: "2026-11-shacho-meikan", tile: "社長名鑑", tags: ["経営","起業"], date: "2026-11-05", cat: "メディア掲載", title: "【メディア掲載】経営者インタビューメディア「社長名鑑」に代表・黒田が掲載されました。", thumb: "2026-11-shacho-meikan-1.webp", src: "https://www.instagram.com/p/DfZBjS6k8Yi/", body: `
+  { slug: "2026-11-shacho-meikan", tags: ["経営","起業"], date: "2026-11-05", cat: "メディア掲載", title: "【メディア掲載】経営者インタビューメディア「社長名鑑」に代表・黒田が掲載されました。", thumb: "2026-11-shacho-meikan-1.webp", src: "https://www.instagram.com/p/DfZBjS6k8Yi/", body: `
 経営者インタビューメディア「社長名鑑」に、弊社代表・黒田啓彰のインタビューが掲載されました。
 2008年の創業から、経営危機を乗り越えた経験、そして「与える喜び」について語っています。
 メディアブレインが目指すのは、「1,000のアントレプレナーシップを醸成するインフラになること」。その想いもお伝えしています。ぜひご覧ください。
@@ -68,7 +68,7 @@ WEBメディア「coki（公器）」に、弊社代表・黒田へのインタ�
 ▼公式 Instagram の投稿はこちら
 [https://www.instagram.com/p/DfZBjS6k8Yi/](https://www.instagram.com/p/DfZBjS6k8Yi/)
 ` },
-  { slug: "2026-11-kanto-zaimu-seminar", tile: "関東財務局", tags: ["講演","事業承継"], date: "2026-11-05", cat: "お知らせ", title: "【登壇】関東財務局主催「事業者支援スキルアップゼミ」に弊社代表・黒田が登壇しました。", thumb: "2026-11-kanto-zaimu-seminar-1.webp", src: "https://www.instagram.com/p/DfYw3nHE-AS/", body: `
+  { slug: "2026-11-kanto-zaimu-seminar", tags: ["講演","事業承継"], date: "2026-11-05", cat: "お知らせ", title: "【登壇】関東財務局主催「事業者支援スキルアップゼミ」に弊社代表・黒田が登壇しました。", thumb: "2026-11-kanto-zaimu-seminar-1.webp", src: "https://www.instagram.com/p/DfYw3nHE-AS/", body: `
 関東財務局主催の「事業者支援スキルアップゼミ」に、弊社代表・黒田が登壇しました。
 M&AにおけるPMI（経営統合のプロセス）や、事業承継後の組織運営などについてお話ししたほか、金融機関の管理職の皆様とのパネルディスカッションやグループワークも行いました。
 このような機会をいただきました関東財務局の皆様、ご参加の皆様に心より感謝申し上げます。
@@ -78,7 +78,7 @@ M&AにおけるPMI（経営統合のプロセス）や、事業承継後の組�
 ▼公式 Instagram の投稿はこちら
 [https://www.instagram.com/p/DfYw3nHE-AS/](https://www.instagram.com/p/DfYw3nHE-AS/)
 ` },
-  { slug: "2026-10-shikishima-jhs-lecture", tile: "甲斐市立/敷島中学校", tags: ["起業","講演"], date: "2026-10-06", cat: "メディア掲載", title: "【メディア掲載】山梨県甲斐市立敷島中学校3年生の皆さんを対象に、弊社代表・黒田が講演しました。", thumb: "2026-10-shikishima-jhs-lecture-3.jpg", src: "https://www.media-b.com/uncategorized/甲斐市立敷島中学校3年生の皆さんを黒田が講演/", body: `
+  { slug: "2026-10-shikishima-jhs-lecture", tags: ["起業","講演"], date: "2026-10-06", cat: "メディア掲載", title: "【メディア掲載】山梨県甲斐市立敷島中学校3年生の皆さんを対象に、弊社代表・黒田が講演しました。", thumb: "2026-10-shikishima-jhs-lecture-3.jpg", src: "https://www.media-b.com/uncategorized/甲斐市立敷島中学校3年生の皆さんを黒田が講演/", body: `
 今回の講演では、「山梨で起業しよう！」を大きなテーマに仕事とは何か、働くことの意味、そして会社を経営するうえで大切にしていることについてお話ししました。
 「起業」という言葉だけを聞くと、少し遠い世界のように感じるかもしれません。
 そこで、実際の仕事やこれまでの経験を交えながら、自分の「好き」や「やってみたい」という気持ちを大切にすること。失敗を恐れず一歩踏み出すことの大切さをお伝えしました。
@@ -95,7 +95,7 @@ M&AにおけるPMI（経営統合のプロセス）や、事業承継後の組�
 ![](2026-10-shikishima-jhs-lecture-1.jpg)
 ![](2026-10-shikishima-jhs-lecture-2.jpg)
 ` },
-  { slug: "2026-09-bizhint", tile: "BizHint", tags: ["経営","DX"], date: "2026-09-17", cat: "メディア掲載", title: "【メディア掲載】「Biz Hint」に代表 黒田が掲載されました。", thumb: "2026-09-bizhint-1.png", src: "https://www.media-b.com/uncategorized/【メディア掲載】bizhintに代表黒田が掲載されました/", body: `
+  { slug: "2026-09-bizhint", tags: ["経営","DX"], date: "2026-09-17", cat: "メディア掲載", title: "【メディア掲載】「Biz Hint」に代表 黒田が掲載されました。", thumb: "2026-09-bizhint-1.png", src: "https://www.media-b.com/uncategorized/【メディア掲載】bizhintに代表黒田が掲載されました/", body: `
 企業経営者・経営幹部・人事担当者などに向けて、経営・組織づくり・人材・DX・生産性向上など企業が抱える課題の解決に役立つ情報を発信するビジネスメディア
 「Biz Hint」に代表 黒田の記事が掲載されました。
 記事では、インタビューを通じて組織が変わる唯一の順番や「社員のために働く」を形にした在り方の変化、社内の環境整備について目指していく未来と共にご紹介いただいています。
@@ -121,7 +121,7 @@ M&AにおけるPMI（経営統合のプロセス）や、事業承継後の組�
 中身を詳しく知りたい方は下のバナーをクリックしてください！ 以前発行された社内報も見えます！
 [![](2026-09-mb-story-1.png)](https://mb-recruit.com/newsletter/)
 ` },
-  { slug: "2026-09-diamond-keieisha-club", tile: "ダイヤモンド/経営者倶楽部", tags: ["書籍","経営"], date: "2026-09-02", cat: "メディア掲載", title: "出版社ダイヤモンド社が運営する経営者ネットワーク 「ダイヤモンド経営者倶楽部」 にて 代表・黒田がダイヤモンド社から発刊した著書と共に紹介されました！", thumb: "2026-09-diamond-keieisha-club-1.png", src: "https://www.media-b.com/uncategorized/ダイヤモンド経営者倶楽部/", body: `
+  { slug: "2026-09-diamond-keieisha-club", tags: ["書籍","経営"], date: "2026-09-02", cat: "メディア掲載", title: "出版社ダイヤモンド社が運営する経営者ネットワーク 「ダイヤモンド経営者倶楽部」 にて 代表・黒田がダイヤモンド社から発刊した著書と共に紹介されました！", thumb: "2026-09-diamond-keieisha-club-1.png", src: "https://www.media-b.com/uncategorized/ダイヤモンド経営者倶楽部/", body: `
 [ダイヤモンド経営者倶楽部様：ホームページ](https://www.dfc.ne.jp/voice/media-b/)
 同倶楽部は、各業界を代表する経営者が参画し、
 企業経営・組織づくりに関する知見共有を目的とした場として広く知られています。
@@ -134,7 +134,7 @@ info@media-b.com
 件名に「取材依頼・問い合せ」とご記載ください
 ![](2026-09-diamond-keieisha-club-1.png)
 ` },
-  { slug: "2026-08-saposute-lecture", tile: "やまなし若者/サポステ", tags: ["講演"], date: "2026-08-28", cat: "お知らせ", title: "2026年8月吉日 やまなし若者サポートステーション様で弊社代表 黒田が講演会「職業人講話」にて登壇させていただきました！！", thumb: "2026-08-saposute-lecture-1.jpg", src: "https://www.media-b.com/uncategorized/やまなし若者サポートステーション/", body: `
+  { slug: "2026-08-saposute-lecture", tags: ["講演"], date: "2026-08-28", cat: "お知らせ", title: "2026年8月吉日 やまなし若者サポートステーション様で弊社代表 黒田が講演会「職業人講話」にて登壇させていただきました！！", thumb: "2026-08-saposute-lecture-1.jpg", src: "https://www.media-b.com/uncategorized/やまなし若者サポートステーション/", body: `
 [やまなし若者サポートステーション様：ホームページ](https://ycca.jp/yss/)
 弊社代表　黒田がやまなし若者サポートステーション様での講演会「職業人講話」にて出版した書籍の内容を基に、自身の生い立ちから
 ひとを大切にする経営をなぜ実践しているか？についてみなさんへお話させていただきました。
