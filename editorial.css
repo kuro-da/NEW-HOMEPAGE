@@ -95,12 +95,14 @@ main:has(> .proof-photo) .entre-banner .hn { font-size: clamp(105px, 12vw, 185px
 
 /* TOP GROWTH PLUS+: 効果を見出しに、「営業の365日。」はサブタイトル（2026-12-03） */
 .home-growth h2 em { font-style: normal; color: #d7261e; }
-.home-growth-fx { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; max-width: 36em; }
-.home-growth-fx li { display: grid; grid-template-columns: 11em 1fr; gap: 12px; align-items: baseline; padding: 10px 0; border-top: 1px solid rgba(0,0,0,.1); }
+.home-growth-fx { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 0; max-width: 36em; }
+.home-growth-fx li { display: grid; grid-template-columns: 11em 1fr; gap: 12px; align-items: baseline; padding: 7px 0; border-top: 1px solid rgba(0,0,0,.1); }
 .home-growth-fx b { font-size: 15px; color: #a4231b; }
 .home-growth-fx b::before { content: "✓"; margin-right: .4em; }
-.home-growth-fx span { font-size: 13.5px; line-height: 1.8; }
-.home-growth p.home-growth-sub { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid rgba(0,0,0,.1); font-weight: 700; font-size: 17px; }
+.home-growth-fx span { font-size: 13.5px; line-height: 1.65; }
+.home-growth p.home-growth-sub { margin: 8px 0 0; padding-top: 10px; border-top: 1px solid rgba(0,0,0,.1); font-weight: 700; font-size: 17px; }
 .home-growth-sub small { display: block; font-size: 11px; letter-spacing: .25em; color: #a4231b; }
-.home-growth-sub span { display: block; font-weight: 400; font-size: 13.5px; margin-top: 4px; }
+.home-growth-sub span { display: block; font-weight: 400; font-size: 13.5px; margin-top: 2px; }
 @media (max-width: 600px) { .home-growth-fx li { grid-template-columns: 1fr; gap: 2px; } }
+.home-growth h2 { margin: .2em 0 0; line-height: 1.12; }
+.home-growth .home-growth-links { margin-top: 14px; }
