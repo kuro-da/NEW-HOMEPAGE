@@ -17,8 +17,8 @@ export const newsPosts = [
 株式会社メディアブレイン
 TEL 055-268-2960 ／ FAX 055-268-2961
 ` },
-  // 2026-12-03 追加: 公式 Instagram（@mediabrain_）の投稿6件から。写真は仮（代表の写真）。Instagram の写真に差し替える場合は thumb と本文の画像を直す
-  { slug: "2026-11-yamanashi-saiyo-summit", tags: ["講演","インナーブランディング","採用"], date: "2026-11-30", cat: "お知らせ", title: "【登壇】「山梨採用サミット2026」に弊社代表・黒田が登壇しました。", thumb: "assets/ceo-office-1.jpg", src: "https://www.instagram.com/p/DgZZZFvE3Vq/", body: `
+  // 2026-12-03 追加: 公式 Instagram（@mediabrain_）の投稿6件から。写真は各投稿の画像
+  { slug: "2026-11-yamanashi-saiyo-summit", tags: ["講演","インナーブランディング","採用"], date: "2026-11-30", cat: "お知らせ", title: "【登壇】「山梨採用サミット2026」に弊社代表・黒田が登壇しました。", thumb: "2026-11-yamanashi-saiyo-summit-1.webp", src: "https://www.instagram.com/p/DgZZZFvE3Vq/", body: `
 「山梨採用サミット2026」に、弊社代表・黒田が登壇しました。
 「離職を恐れないインナーブランディングの重要性」をテーマに、メディアブレインが取り組んできた、人を大切にする組織づくりについてお話ししました。
 ご参加いただいた皆様、関係者の皆様に心より感謝申し上げます。
@@ -28,7 +28,7 @@ TEL 055-268-2960 ／ FAX 055-268-2961
 ▼公式 Instagram の投稿はこちら
 [https://www.instagram.com/p/DgZZZFvE3Vq/](https://www.instagram.com/p/DgZZZFvE3Vq/)
 ` },
-  { slug: "2026-11-coki", tags: ["経営","インナーブランディング"], date: "2026-11-29", cat: "メディア掲載", title: "【メディア掲載】WEBメディア「coki（公器）」に代表・黒田のインタビューが掲載されました。", thumb: "assets/ceo-green-1.jpg", src: "https://www.instagram.com/p/DgW4nFkEyOQ/", body: `
+  { slug: "2026-11-coki", tags: ["経営","インナーブランディング"], date: "2026-11-29", cat: "メディア掲載", title: "【メディア掲載】WEBメディア「coki（公器）」に代表・黒田のインタビューが掲載されました。", thumb: "2026-11-coki-1.webp", src: "https://www.instagram.com/p/DgW4nFkEyOQ/", body: `
 WEBメディア「coki（公器）」に、弊社代表・黒田へのインタビュー記事が掲載されました。
 **「与える経営」が、会社を変えた。メディアブレインに学ぶ、人が辞めない組織づくり**
 記事では、社員を信じて任せる経営への転換や、メディアブレインが大切にしている「しあわせの好循環スパイラル」という考え方について紹介していただいています。ぜひご覧ください。
@@ -38,7 +38,7 @@ WEBメディア「coki（公器）」に、弊社代表・黒田へのインタ�
 ▼公式 Instagram の投稿はこちら
 [https://www.instagram.com/p/DgW4nFkEyOQ/](https://www.instagram.com/p/DgW4nFkEyOQ/)
 ` },
-  { slug: "2026-11-shizuoka-forum21", tags: ["講演","経営"], date: "2026-11-29", cat: "お知らせ", title: "【登壇】静岡県中小企業革新フォーラム21で、弊社代表・黒田が講演しました。", thumb: "assets/ceo-client-1.jpg", src: "https://www.instagram.com/p/DgW2WSpEypD/", body: `
+  { slug: "2026-11-shizuoka-forum21", tags: ["講演","経営"], date: "2026-11-29", cat: "お知らせ", title: "【登壇】静岡県中小企業革新フォーラム21で、弊社代表・黒田が講演しました。", thumb: "2026-11-shizuoka-forum21-1.webp", src: "https://www.instagram.com/p/DgW2WSpEypD/", body: `
 静岡県中小企業革新フォーラム21にて、弊社代表・黒田が講演しました。
 講演タイトルは『Everything in it's right place』～すべては在るべきところへ～。
 「人を大切にする経営」と、社員一人ひとりの自己実現についてお話ししました。
@@ -49,7 +49,7 @@ WEBメディア「coki（公器）」に、弊社代表・黒田へのインタ�
 ▼公式 Instagram の投稿はこちら
 [https://www.instagram.com/p/DgW2WSpEypD/](https://www.instagram.com/p/DgW2WSpEypD/)
 ` },
-  { slug: "2026-11-php-shinjo", tags: ["経営"], date: "2026-11-29", cat: "メディア掲載", title: "【メディア掲載】月刊誌『PHP』の企画「私の信条」に代表・黒田が掲載されました。", thumb: "assets/book-author.webp", src: "https://www.instagram.com/p/DgWzJHyE-NO/", body: `
+  { slug: "2026-11-php-shinjo", tags: ["経営"], date: "2026-11-29", cat: "メディア掲載", title: "【メディア掲載】月刊誌『PHP』の企画「私の信条」に代表・黒田が掲載されました。", thumb: "2026-11-php-shinjo-1.webp", src: "https://www.instagram.com/p/DgWzJHyE-NO/", body: `
 月刊誌『PHP』の人気企画「私の信条」に、弊社代表・黒田が掲載されました。
 メディアブレインという会社の存在と、私たちが大切にしている価値観を、全国の読者の皆様にお伝えする機会となりました。ぜひご覧ください。
 本件に関する取材・お問い合わせは随時受け付けております。ご希望の際は、お気軽にご連絡ください。
@@ -58,7 +58,7 @@ WEBメディア「coki（公器）」に、弊社代表・黒田へのインタ�
 ▼公式 Instagram の投稿はこちら
 [https://www.instagram.com/p/DgWzJHyE-NO/](https://www.instagram.com/p/DgWzJHyE-NO/)
 ` },
-  { slug: "2026-11-shacho-meikan", tags: ["経営","起業"], date: "2026-11-05", cat: "メディア掲載", title: "【メディア掲載】経営者インタビューメディア「社長名鑑」に代表・黒田が掲載されました。", thumb: "assets/ceo-office-2.jpg", src: "https://www.instagram.com/p/DfZBjS6k8Yi/", body: `
+  { slug: "2026-11-shacho-meikan", tags: ["経営","起業"], date: "2026-11-05", cat: "メディア掲載", title: "【メディア掲載】経営者インタビューメディア「社長名鑑」に代表・黒田が掲載されました。", thumb: "2026-11-shacho-meikan-1.webp", src: "https://www.instagram.com/p/DfZBjS6k8Yi/", body: `
 経営者インタビューメディア「社長名鑑」に、弊社代表・黒田啓彰のインタビューが掲載されました。
 2008年の創業から、経営危機を乗り越えた経験、そして「与える喜び」について語っています。
 メディアブレインが目指すのは、「1,000のアントレプレナーシップを醸成するインフラになること」。その想いもお伝えしています。ぜひご覧ください。
@@ -68,7 +68,7 @@ WEBメディア「coki（公器）」に、弊社代表・黒田へのインタ�
 ▼公式 Instagram の投稿はこちら
 [https://www.instagram.com/p/DfZBjS6k8Yi/](https://www.instagram.com/p/DfZBjS6k8Yi/)
 ` },
-  { slug: "2026-11-kanto-zaimu-seminar", tags: ["講演","事業承継"], date: "2026-11-05", cat: "お知らせ", title: "【登壇】関東財務局主催「事業者支援スキルアップゼミ」に弊社代表・黒田が登壇しました。", thumb: "assets/ceo-team-1.jpg", src: "https://www.instagram.com/p/DfYw3nHE-AS/", body: `
+  { slug: "2026-11-kanto-zaimu-seminar", tags: ["講演","事業承継"], date: "2026-11-05", cat: "お知らせ", title: "【登壇】関東財務局主催「事業者支援スキルアップゼミ」に弊社代表・黒田が登壇しました。", thumb: "2026-11-kanto-zaimu-seminar-1.webp", src: "https://www.instagram.com/p/DfYw3nHE-AS/", body: `
 関東財務局主催の「事業者支援スキルアップゼミ」に、弊社代表・黒田が登壇しました。
 M&AにおけるPMI（経営統合のプロセス）や、事業承継後の組織運営などについてお話ししたほか、金融機関の管理職の皆様とのパネルディスカッションやグループワークも行いました。
 このような機会をいただきました関東財務局の皆様、ご参加の皆様に心より感謝申し上げます。

@@ -1769,13 +1769,13 @@ ${e2ln('一人の挑戦が、誰かを支え、その支えが、また次の挑
 
 const homeHighlights = [
   ['受賞', '2025-03', '「日本でいちばん大切にしたい会社」大賞 審査員特別賞', 'book.html', 'ceo-cut-a.webp'],
-  // 2026-12-03 Instagram の新着6件（写真は仮）
-  ['講演', '2026-11', '山梨採用サミット2026に登壇', 'news/2026-11-yamanashi-saiyo-summit.html', 'ceo-office-1.jpg'],
-  ['メディア掲載', '2026-11', 'WEBメディア「coki（公器）」にインタビュー掲載', 'news/2026-11-coki.html', 'ceo-green-1.jpg'],
-  ['講演', '2026-11', '静岡県中小企業革新フォーラム21で講演', 'news/2026-11-shizuoka-forum21.html', 'ceo-client-1.jpg'],
-  ['メディア掲載', '2026-11', '月刊誌『PHP』「私の信条」に掲載', 'news/2026-11-php-shinjo.html', 'book-author.webp'],
-  ['メディア掲載', '2026-11', '経営者インタビューメディア「社長名鑑」に掲載', 'news/2026-11-shacho-meikan.html', 'ceo-office-2.jpg'],
-  ['講演', '2026-11', '関東財務局「事業者支援スキルアップゼミ」に登壇', 'news/2026-11-kanto-zaimu-seminar.html', 'ceo-team-1.jpg'],
+  // 2026-12-03 Instagram の新着6件
+  ['講演', '2026-11', '山梨採用サミット2026に登壇', 'news/2026-11-yamanashi-saiyo-summit.html', 'news/2026-11-yamanashi-saiyo-summit-1.webp'],
+  ['メディア掲載', '2026-11', 'WEBメディア「coki（公器）」にインタビュー掲載', 'news/2026-11-coki.html', 'news/2026-11-coki-1.webp'],
+  ['講演', '2026-11', '静岡県中小企業革新フォーラム21で講演', 'news/2026-11-shizuoka-forum21.html', 'news/2026-11-shizuoka-forum21-1.webp'],
+  ['メディア掲載', '2026-11', '月刊誌『PHP』「私の信条」に掲載', 'news/2026-11-php-shinjo.html', 'news/2026-11-php-shinjo-1.webp'],
+  ['メディア掲載', '2026-11', '経営者インタビューメディア「社長名鑑」に掲載', 'news/2026-11-shacho-meikan.html', 'news/2026-11-shacho-meikan-1.webp'],
+  ['講演', '2026-11', '関東財務局「事業者支援スキルアップゼミ」に登壇', 'news/2026-11-kanto-zaimu-seminar.html', 'news/2026-11-kanto-zaimu-seminar-1.webp'],
   ['講演', '2026-10', '甲斐市立敷島中学校で「山梨で起業しよう！」', 'news/2026-10-shikishima-jhs-lecture.html', 'news/2026-10-shikishima-jhs-lecture-2.jpg'],
   ['メディア掲載', '2026-09', 'BizHintに代表・黒田啓彰のインタビュー掲載', 'news/2026-09-bizhint.html', 'news/2026-09-bizhint-1-thumb.jpg'],
   ['講演', '2026-08', 'やまなし若者サポートステーションで職業人講話', 'news/2026-08-saposute-lecture.html', 'news/2026-08-saposute-lecture-2.jpg'],
