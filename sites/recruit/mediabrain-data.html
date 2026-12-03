@@ -359,7 +359,7 @@ wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
             <div class="footer--sns">
                 <p>メディアブレイン関連コンテンツ</p>
                 <div>
-                    <a href="https://www.media-b.com/" class="btn--corporate">メディアブレインコーポレートサイト</a>
+                    <a href="../../index.html" class="btn--corporate">メディアブレインコーポレートサイト</a>
                     <span></span>
                     <a href="https://www.instagram.com/mb_saiyo?igsh=MWUwY2I2c2dhcHdjdQ%3D%3D&utm_source=qr" class="btn--instagram">メディアブレイン　新卒採用Instagram</a>
                 </div>
@@ -397,6 +397,39 @@ wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
  body{padding-bottom:72px}
 }</style>
 <script>(function(){var b=document.querySelector('.pb-float');if(!b)return;var t=null;var near=false;function u(){b.classList.toggle('is-show',(window.scrollY||0)>480&&!near);}if(t&&'IntersectionObserver'in window){new IntersectionObserver(function(e){near=e[0].isIntersecting;u();},{rootMargin:'0px 0px -20% 0px'}).observe(t);}window.addEventListener('scroll',u,{passive:true});u();})();</script>
+<!-- rb-countup: 2026-12-03 数字にカウントアップの動き（画面に入ったら0から数える） -->
+<style>.suji .rb-cu{font-variant-numeric:tabular-nums}</style>
+<script>
+(function(){
+  var els = [].slice.call(document.querySelectorAll('.suji'));
+  if (!els.length) return;
+  var nums = [];
+  els.forEach(function(el){
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), t, list = [];
+    while ((t = w.nextNode())) list.push(t);
+    list.forEach(function(t){
+      if (!/\d/.test(t.nodeValue)) return;
+      var frag = document.createDocumentFragment();
+      t.nodeValue.split(/([\d,]+(?:\.\d+)?)/).forEach(function(p, i){
+        if (i % 2) { var sp = document.createElement('span'); sp.className = 'rb-cu'; sp.textContent = p; sp.setAttribute('data-to', p); frag.appendChild(sp); nums.push(sp); }
+        else if (p) frag.appendChild(document.createTextNode(p));
+      });
+      t.parentNode.replaceChild(frag, t);
+    });
+  });
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var fmt = function(v, src){ var dec = (src.split('.')[1] || '').length, s = v.toFixed(dec); if (src.indexOf(',') >= 0) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ','); return s; };
+  var run = function(sp){
+    var src = sp.getAttribute('data-to'), to = parseFloat(src.replace(/,/g, '')), t0 = null, dur = 1400;
+    var step = function(ts){ if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - k, 3); sp.textContent = fmt(to * e, src); if (k < 1) requestAnimationFrame(step); else sp.textContent = src; };
+    requestAnimationFrame(step);
+  };
+  nums.forEach(function(sp){ sp.textContent = fmt(0, sp.getAttribute('data-to')); });
+  if (!('IntersectionObserver' in window)) { nums.forEach(run); return; }
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { io.unobserve(e.target); run(e.target); } }); }, { threshold: .4 });
+  nums.forEach(function(sp){ io.observe(sp); });
+})();
+</script>
 </body>
 
 </html>

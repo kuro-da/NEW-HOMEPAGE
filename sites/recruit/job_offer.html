@@ -295,9 +295,10 @@
   var typeOf = function(v){ return !v ? '' : v === "まずは話を聞いてみたい" ? "カジュアル面談（話を聞くだけ）" : v.indexOf('【新卒】') === 0 ? '新卒採用' : '中途採用'; };
   if (typ) typ.addEventListener('change', function(){ touched = true; });
   if (sel && typ) sel.addEventListener('change', function(){ if (!touched) typ.value = typeOf(sel.value); });
-  if (!m || !map[m[1]]) return;
-  if (sel) sel.value = map[m[1]];
-  if (typ && sel) typ.value = typeOf(sel.value);
+  var pick = function(k){ if (!sel || !map[k]) return; sel.value = map[k]; if (typ && !touched) typ.value = typeOf(sel.value); };
+  // 2026-12-03: 職種ページの「応募する」は別ページへ移らず、同じページのフォームへ（data-job で職種を選ぶ）
+  document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('a[data-job]'); if (a) pick(a.getAttribute('data-job')); });
+  if (m) pick(m[1]); else if (document.body.getAttribute('data-job')) pick(document.body.getAttribute('data-job'));
 })();
 </script>
 <footer id="footer" class="footer">
@@ -354,7 +355,7 @@ wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
             <div class="footer--sns">
                 <p>メディアブレイン関連コンテンツ</p>
                 <div>
-                    <a href="https://www.media-b.com/" class="btn--corporate">メディアブレインコーポレートサイト</a>
+                    <a href="../../index.html" class="btn--corporate">メディアブレインコーポレートサイト</a>
                     <span></span>
                     <a href="https://www.instagram.com/mb_saiyo?igsh=MWUwY2I2c2dhcHdjdQ%3D%3D&utm_source=qr" class="btn--instagram">メディアブレイン　新卒採用Instagram</a>
                 </div>

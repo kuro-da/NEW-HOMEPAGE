@@ -18,7 +18,7 @@ let headPart = src.slice(0, src.indexOf('</head>'));
 headPart = headPart.replace(', maximum-scale=1.0, user-scalable=0', '');
 const headerPart = src.slice(src.indexOf('</head>') + 7, src.indexOf('</header>') + 9)
   .replace(/<body class="[^"]*">/, '<body class="page rb-has-bar">');
-let footerPart = src.slice(src.indexOf('<footer id="footer"'));
+let footerPart = src.slice(src.indexOf('<footer id="footer"')).split('href="https://www.media-b.com/"').join('href="../../index.html"');
 let formPart = src.slice(src.indexOf('<div id="entry">'), src.indexOf('<script>', src.indexOf('<div id="entry">')));
 
 // 応募職種の選択肢（4職種＋まずは話を聞いてみたい）
@@ -216,9 +216,10 @@ const preselect = `<script>
   var typeOf = function(v){ return !v ? '' : v === ${JSON.stringify(TALK)} ? ${JSON.stringify(CASUAL)} : v.indexOf('【新卒】') === 0 ? '新卒採用' : '中途採用'; };
   if (typ) typ.addEventListener('change', function(){ touched = true; });
   if (sel && typ) sel.addEventListener('change', function(){ if (!touched) typ.value = typeOf(sel.value); });
-  if (!m || !map[m[1]]) return;
-  if (sel) sel.value = map[m[1]];
-  if (typ && sel) typ.value = typeOf(sel.value);
+  var pick = function(k){ if (!sel || !map[k]) return; sel.value = map[k]; if (typ && !touched) typ.value = typeOf(sel.value); };
+  // 2026-12-03: 職種ページの「応募する」は別ページへ移らず、同じページのフォームへ（data-job で職種を選ぶ）
+  document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('a[data-job]'); if (a) pick(a.getAttribute('data-job')); });
+  if (m) pick(m[1]); else if (document.body.getAttribute('data-job')) pick(document.body.getAttribute('data-job'));
 })();
 </script>`;
 
@@ -281,6 +282,7 @@ const head = (title, desc, extra = '') => headPart
   .replace(/<title>[\s\S]*?<\/title>/, `<title>${title} &#8211; メディアブレイン採用サイト</title>\n<meta name="description" content="${desc}">`)
   + `<link rel="stylesheet" href="assets/rb-recruit.css">\n${extra}\n</head>`;
 
+const inPage = (h) => h.split('href="job_offer.html#entry"').join('href="#entry"');
 const bar = (href, text) => `<div class="rb-apply-bar"><a href="${href}">${text}</a></div>`;
 const tail = (barHtml) => `${barHtml}\n${preselect}\n${footerPart}`;
 
@@ -328,7 +330,8 @@ writeFileSync(join(DIR, 'job_offer.html'),
 // --- 職種ページ ---
 for (const j of JOBS) {
   const others = JOBS.filter((o) => o !== j);
-  const applyHref = `job_offer.html?job=${NJ(j) ? jobKey(NJ(j)) : j.slug}#entry`;
+  const jk = NJ(j) ? jobKey(NJ(j)) : j.slug;
+  const applyHref = `#entry" data-job="${jk}`;
   const body = `<div class="job_recruit" id="job_offer">
 <div class="mv_box rb-mv-short" style="background-image:url(${OFC(j.slug)})"><h1><small>JOB DESCRIPTION</small>${j.short}${j.sub ? `<br><small style="letter-spacing:.05em;margin:.6em 0 0">${j.sub}</small>` : ''}</h1></div>
 <div class="rb-joblead"><p>${j.lead}</p></div>
@@ -336,17 +339,18 @@ for (const j of JOBS) {
 <h2 class="rb-h2">募集要項</h2>
 ${sumHtml(j)}${tableHtml(salRow(j))}
 ${j.rows.some((r) => r[1].includes('rb-tbc')) ? `<p class="rb-note">※就業時間・賞与・諸手当・休日・保険・福利厚生・特記事項は、既存の求人票（全職種共通）の内容です。【要確認】の項目は、確認が取れしだい掲載します。</p>` : ''}
-<div class="rb-apply"><span class="rb-btns"><a class="rb-btn" href="${applyHref}">この職種に応募する</a><a class="rb-btn line" href="job_offer.html?job=talk#entry">まずは話を聞いてみる（カジュアル面談）</a></span></div>
+<div class="rb-apply"><span class="rb-btns"><a class="rb-btn" href="${applyHref}">この職種に応募する</a><a class="rb-btn line" href="#entry" data-job="talk">まずは話を聞いてみる（カジュアル面談）</a></span></div>
 </div></section>
 ${photoBand}
 ${flow(true)}
 <section class="rb-sec">
 <h2 class="rb-title"><span class="jp">ほかの募集職種</span><span class="en">OTHER POSITIONS</span></h2>
 <div class="rb-others">${others.map((o) => `<a href="${o.file}">${o.short}${o.sub ? `（${o.sub}）` : ''} →</a>`).join('')}</div>
-<p class="rb-apply"><span class="rb-btns"><a class="rb-btn" href="${applyHref}">この職種に応募する</a><a class="rb-btn line" href="job_offer.html?job=talk#entry">まずは話を聞いてみる（カジュアル面談）</a><a class="rb-btn line" href="job_offer.html">職種一覧へ戻る</a></span></p>
+<p class="rb-apply"><span class="rb-btns"><a class="rb-btn" href="${applyHref}">この職種に応募する</a><a class="rb-btn line" href="#entry" data-job="talk">まずは話を聞いてみる（カジュアル面談）</a><a class="rb-btn line" href="job_offer.html">職種一覧へ戻る</a></span></p>
 </section>
+${formPart}
 </div>`;
   const desc = j.desc || strip(j.lead);
-  writeFileSync(join(DIR, j.file), head(`${j.name}の募集要項`, desc.replace(/"/g, ''), jsonLd(j)) + headerPart + body + tail(bar(applyHref, 'この職種に応募する')));
+  writeFileSync(join(DIR, j.file), head(`${j.name}の募集要項`, desc.replace(/"/g, ''), jsonLd(j)) + inPage(headerPart).replace('<body class="page rb-has-bar">', `<body class="page rb-has-bar" data-job="${jk}">`) + body + inPage(tail(bar(applyHref, 'この職種に応募する'))));
 }
 console.log('ok');
