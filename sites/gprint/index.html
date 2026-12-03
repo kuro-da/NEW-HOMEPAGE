@@ -3,224 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- GROWTH PRINTER（Gプリ）専門サイト。2026-12-03 黒田さん依頼。内容の根拠: Gプリ公式サイト https://g-pri.com/（トップ・サービスの特徴・コスト比較・製品情報・サポート、2026-12-03確認）。公式にない条件・数字は書かない -->
-<title>GROWTH PRINTER（Gプリ）｜本体費用0円・保守費用0円のプリンター｜メディアブレイン</title>
-<meta name="description" content="GROWTH PRINTER（Gプリ／ジープリ）は、プリンターの本体費用・保守費用を0円にしたサービスです。トナーなどの消耗品もOA総合商社ならではの価格で、毎月の出力コストを下げられます（導入には一部条件があります）。">
+<!-- GROWTH PRINTER（Gプリ）専門サイト。内容の根拠: Gプリ公式サイト https://g-pri.com/ と各メーカーの製品ページ（2026-12-03確認）。公式にない条件・数字は書かない。sites/gprint はスクリプトで書き出し（scratchpad の gp_build.py） -->
+<title>プリンターの本体代も、保守代も、0円｜GROWTH PRINTER（Gプリ）｜メディアブレイン</title>
+<meta name="description" content="GROWTH PRINTER（Gプリ／ジープリ）は、プリンターの本体費用・保守費用を0円にしたサービスです。契約期間は3年（以降継続可能）。SHARP・Canon・RICOHの3機種からお選びいただけます（導入には一部条件があります）。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="GROWTH PRINTER（Gプリ）｜本体費用0円・保守費用0円のプリンター">
-<meta property="og:description" content="プリンターの本体費用も、保守費用も、0円。山梨のOA総合商社メディアブレインのプリンターサービス。">
-<meta property="og:image" content="img/printer-a3color.webp">
+<meta property="og:title" content="プリンターの本体代も、保守代も、0円｜GROWTH PRINTER（Gプリ）">
+<meta property="og:description" content="GROWTH PRINTER（Gプリ／ジープリ）は、プリンターの本体費用・保守費用を0円にしたサービスです。契約期間は3年（以降継続可能）。SHARP・Canon・RICOHの3機種からお選びいただけます（導入には一部条件があります）。">
+<meta property="og:image" content="img/canon-lbp861c.webp">
 <link rel="icon" href="../../assets/favicon-mb.png">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--red:#d71618;--red-d:#a30f11;--pink:#fff1f0;--ink:#121214;--sub:#5b5b63;--line:#e6e3df;--paper:#f6f4f1;--dark:#0d0d10;
-  --en:'Inter Tight','Helvetica Neue',Arial,sans-serif;--ja:'Noto Sans JP','Hiragino Sans',sans-serif;--pad:clamp(16px,4vw,56px);--hd:64px}
-html{scroll-behavior:smooth;scroll-padding-top:var(--hd)}
-body{font-family:var(--ja);color:var(--ink);background:#fff;line-height:1.85;font-size:16px;overflow-x:clip;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.en{font-family:var(--en);font-weight:800;letter-spacing:.2em;font-size:12px;color:var(--red)}
-.sec{padding:clamp(48px,6vw,88px) 0}
-.sec h2{font-size:clamp(26px,3.4vw,42px);font-weight:900;line-height:1.35;margin:8px 0 14px;letter-spacing:.01em}
-.sec h2 em{font-style:normal;color:var(--red)}
-.sec .lead{color:var(--sub);max-width:44em}
-.note{font-size:12px;color:var(--sub);line-height:1.8}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 30px;border-radius:999px;font-weight:900;text-decoration:none;transition:.2s}
-.btn-r{background:var(--red);color:#fff;box-shadow:0 10px 24px rgba(215,22,24,.28)}
-.btn-r:hover{background:var(--red-d);transform:translateY(-2px)}
-.btn-w{background:#fff;color:var(--ink);border:2px solid currentColor}
-.btn-w:hover{color:var(--red)}
-
-/* header */
-.hd{position:sticky;top:0;z-index:50;height:var(--hd);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--pad);background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.hd-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
-.hd-logo img{height:26px;width:auto}
-.hd-logo b{font-family:var(--en);font-weight:900;font-size:15px;letter-spacing:.06em;padding-left:12px;border-left:1px solid var(--line)}
-.hd-logo b i{font-style:normal;color:var(--red)}
-.hd nav{display:flex;gap:22px;font-size:13.5px;font-weight:700}
-.hd nav a{text-decoration:none}.hd nav a:hover{color:var(--red)}
-.hd-cta{display:flex;align-items:center;gap:14px}
-.hd-tel{font-family:var(--en);font-weight:900;font-size:18px;color:var(--red);text-decoration:none;letter-spacing:.02em}
-.hd .btn{min-height:40px;padding:0 18px;font-size:13px;box-shadow:none}
-@media (max-width:1000px){.hd nav{display:none}}
-@media (max-width:600px){.hd-tel{display:none}.hd-logo img{height:20px}.hd-logo b{font-size:11px;padding-left:8px}.hd .btn{padding:0 12px;font-size:12px}.hd .btn .lg{display:none}.hero-act .btn{flex:1 1 100%}.hero-disc{max-width:300px}}
-
-/* hero */
-.hero{position:relative;overflow:hidden;background:var(--dark);color:#fff}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 78% 45%,rgba(215,22,24,.45),transparent 62%),radial-gradient(ellipse 40% 40% at 10% 100%,rgba(215,22,24,.25),transparent 70%)}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(48px,7vw,96px)}
-.hero-k{font-family:var(--en);font-weight:900;letter-spacing:.24em;font-size:13px;color:#ff6b5f}
-.hero h1{font-size:clamp(30px,4.2vw,58px);font-weight:900;line-height:1.2;margin:14px 0 18px;letter-spacing:-.01em}
-.hero h1 span{display:block}
-.hero h1 em{font-style:normal;font-family:var(--en);color:var(--red);font-size:1.5em;line-height:1;text-shadow:0 0 40px rgba(215,22,24,.5)}
-.hero p.sub{font-size:clamp(15px,1.4vw,18px);color:#d8d8de;max-width:32em}
-.zero{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 10px}
-.zero div{display:grid;place-items:center;align-content:center;width:118px;height:118px;border-radius:50%;background:#fff;color:var(--ink);text-align:center;line-height:1.2;box-shadow:0 12px 30px rgba(0,0,0,.35)}
-.zero small{font-size:12px;font-weight:900}
-.zero b{font-family:var(--en);font-weight:900;font-size:44px;color:var(--red);line-height:1}
-.zero b span{font-family:var(--ja);font-size:16px;margin-left:2px}
-.hero .note{color:#a9a9b2}
-.hero-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.hero-act .btn-w{background:transparent;color:#fff}
-.hero-act .btn-w:hover{color:#ff6b5f}
-.hero-im{position:relative}
-.hero-disc{aspect-ratio:1;max-width:460px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff 0,#f1efec 62%,#d9d5cf 100%);display:grid;place-items:center;box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 10px rgba(255,255,255,.06),0 0 0 22px rgba(215,22,24,.18)}
-.hero-disc{overflow:hidden}
-.hero-disc img{width:100%;height:100%;object-fit:cover;transform:scale(1.18)}
-.hero-im figcaption{position:absolute;left:0;bottom:8%;background:var(--red);color:#fff;font-weight:900;font-size:14px;padding:10px 18px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.3)}
-@media (max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.zero div{width:96px;height:96px}.zero b{font-size:34px}}
-
-/* problem */
-.pain{background:var(--paper)}
-.pain ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
-.pain li{background:#fff;border-radius:14px;padding:20px 20px 20px 52px;position:relative;font-weight:700;line-height:1.7}
-.pain li::before{content:"";position:absolute;left:18px;top:22px;width:22px;height:22px;border-radius:50%;background:var(--pink);box-shadow:inset 0 0 0 2px var(--red)}
-.pain li::after{content:"";position:absolute;left:25px;top:27px;width:8px;height:5px;border-left:2px solid var(--red);border-bottom:2px solid var(--red);transform:rotate(-45deg)}
-@media (max-width:860px){.pain ul{grid-template-columns:minmax(0,1fr)}}
-
-/* cost structure */
-.cs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(14px,2.4vw,32px);align-items:end;margin-top:32px}
-.cs-col h3{font-size:18px;font-weight:900;margin-bottom:10px;text-align:center}
-.cs-col h3 small{display:block;font-family:var(--en);font-size:11px;letter-spacing:.22em;color:var(--sub)}
-.cs-stack{display:grid;gap:4px;border-radius:14px;overflow:hidden}
-.cs-stack div{display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-weight:700;font-size:14px;color:#fff}
-.cs-stack .k{background:#9a9aa3}.cs-stack .h{background:#7a7a84}.cs-stack .m{background:#5c5c66}.cs-stack .p{background:#e0ddd8;color:var(--ink)}.cs-stack .t{background:var(--red)}
-.cs-stack .zero0{background:repeating-linear-gradient(135deg,#fff,#fff 8px,#fbe3e2 8px,#fbe3e2 16px);color:var(--red);border:2px dashed var(--red)}
-.cs-stack div span{font-family:var(--en);font-weight:900}
-.cs-arw{align-self:center;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;font-size:13px;text-align:center;line-height:1.2}
-@media (max-width:760px){.cs{grid-template-columns:minmax(0,1fr)}.cs-arw{justify-self:center;transform:rotate(90deg)}}
-
-/* features */
-.ft{background:var(--paper)}
-.ft-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
-.ft-c{position:relative;background:#fff;border-radius:18px;padding:26px 22px 24px;border-top:5px solid var(--red)}
-.ft-c i{position:absolute;right:16px;top:10px;font-style:normal;font-family:var(--en);font-weight:900;font-size:42px;color:#f4d6d4;line-height:1}
-.ft-c .big{display:block;font-size:13px;font-weight:900;color:var(--red);margin-bottom:6px}
-.ft-c .big b{font-family:var(--en);font-size:40px;line-height:1;margin-right:2px}
-.ft-c h3{font-size:18px;line-height:1.5;margin-bottom:8px}
-.ft-c p{font-size:14px;color:var(--sub);line-height:1.85}
-@media (max-width:1000px){.ft-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media (max-width:560px){.ft-g{grid-template-columns:minmax(0,1fr)}}
-
-/* cost cases */
-.case-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
-.case{border:2px solid var(--line);border-radius:20px;padding:24px;background:#fff}
-.case-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.case-h b{font-family:var(--en);font-weight:900;color:var(--red);letter-spacing:.1em}
-.case-h h3{font-size:19px}
-.case .cond{font-size:13px;color:var(--sub);margin:6px 0 16px}
-.bars{display:grid;gap:10px}
-.bar{display:grid;grid-template-columns:7.5em 1fr;gap:10px;align-items:center;font-size:13px;font-weight:700}
-.bar .tr{position:relative;height:34px;background:var(--paper);border-radius:8px;overflow:hidden}
-.bar .tr span{position:absolute;inset:0 auto 0 0;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;color:#fff;font-family:var(--en);font-weight:900;font-size:14px;border-radius:8px;background:#7a7a84}
-.bar.g .tr span{background:var(--red)}
-.save{margin-top:16px;padding:16px;border-radius:14px;background:var(--pink);text-align:center;font-weight:900;line-height:1.6}
-.save b{display:block;font-family:var(--en);font-size:clamp(30px,3.4vw,42px);color:var(--red);line-height:1.1}
-.save small{font-size:13px;color:var(--ink)}
-@media (max-width:860px){.case-g{grid-template-columns:minmax(0,1fr)}}
-
-/* why */
-.why{background:var(--dark);color:#fff}
-.why .lead{color:#c9c9d0}
-.why-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:28px;background:rgba(255,255,255,.12);border-radius:18px;overflow:hidden}
-.why-g div{background:var(--dark);padding:26px 22px}
-.why-g b{display:block;font-family:var(--en);font-size:clamp(28px,3vw,40px);font-weight:900;color:#ff6b5f;line-height:1.1}
-.why-g b small{font-family:var(--ja);font-size:15px;margin-left:2px}
-.why-g h3{font-size:16px;margin:8px 0 6px}
-.why-g p{font-size:13.5px;color:#b9b9c2;line-height:1.85}
-@media (max-width:900px){.why-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media (max-width:520px){.why-g{grid-template-columns:minmax(0,1fr)}}
-
-/* lineup */
-.lu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:24px}
-.lu-im{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.lu-im figure{background:var(--paper);border-radius:16px;padding:14px;text-align:center;font-size:12px;font-weight:700;color:var(--sub)}
-.lu-im img{mix-blend-mode:multiply;margin-bottom:6px}
-.lu-t{list-style:none;display:grid;gap:10px}
-.lu-t li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:14px 18px;border:1px solid var(--line);border-radius:14px}
-.lu-t li b{display:grid;place-items:center;min-width:72px;height:40px;border-radius:999px;background:var(--ink);color:#fff;font-family:var(--en);font-weight:900;font-size:14px;padding:0 10px}
-.lu-t li.c b{background:var(--red)}
-.lu-t li span{font-weight:700}
-.lu-t li small{display:block;font-weight:400;font-size:13px;color:var(--sub)}
-@media (max-width:860px){.lu{grid-template-columns:minmax(0,1fr)}}
-
-/* flow */
-.flow{background:var(--paper)}
-.flow ol{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px;counter-reset:f}
-.flow li{position:relative;background:#fff;border-radius:16px;padding:22px 16px 18px;counter-increment:f}
-.flow li::before{content:"STEP " counter(f);display:block;font-family:var(--en);font-weight:900;font-size:11px;letter-spacing:.2em;color:var(--red);margin-bottom:6px}
-.flow li:not(:last-child)::after{content:"";position:absolute;right:-10px;top:50%;width:8px;height:8px;border-top:2px solid var(--red);border-right:2px solid var(--red);transform:translateY(-50%) rotate(45deg);z-index:1}
-.flow h3{font-size:16px;margin-bottom:6px}
-.flow p{font-size:13px;color:var(--sub);line-height:1.8}
-@media (max-width:1000px){.flow ol{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.flow li::after{display:none}}
-@media (max-width:520px){.flow ol{grid-template-columns:minmax(0,1fr)}}
-
-/* support */
-.sp-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
-.sp-c{border-radius:18px;padding:26px;border:2px solid var(--line)}
-.sp-c h3{font-size:18px;margin-bottom:8px}
-.sp-c p{font-size:14px;color:var(--sub)}
-.sp-c .tel{display:block;margin-top:12px;font-family:var(--en);font-weight:900;font-size:26px;color:var(--red);text-decoration:none}
-.sp-c .tel small{font-family:var(--ja);font-size:13px;color:var(--sub);font-weight:500;margin-left:8px}
-@media (max-width:760px){.sp-g{grid-template-columns:minmax(0,1fr)}}
-
-/* faq */
-.faq details{border-bottom:1px solid var(--line);padding:16px 0}
-.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;gap:12px;align-items:flex-start}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::before{content:"Q";font-family:var(--en);font-weight:900;color:var(--red)}
-.faq details p{margin:10px 0 0 26px;font-size:14px;color:var(--sub)}
-
-/* form */
-.ap{background:var(--red);color:#fff}
-.ap .lead{color:#ffe1df}
-.ap-box{background:#fff;color:var(--ink);border-radius:22px;padding:clamp(22px,4vw,44px);margin-top:26px}
-.sf{display:grid;gap:16px;max-width:720px;margin:0 auto}
-.sf label,.sf fieldset{display:block;font-size:14px;font-weight:700;border:0}
-.sf label>input,.sf label>select,.sf label>textarea{margin-top:6px}
-.sf legend{font-size:14px;font-weight:700;margin-bottom:6px}
-.sf small.req,.sf small.opt{font-weight:700;font-size:11px;color:#fff;background:var(--red);padding:1px 6px;margin-left:6px;border-radius:2px}
-.sf small.opt{background:#8b8b94}
-.sf input:not([type=checkbox]):not([type=radio]),.sf select,.sf textarea{width:100%;font:inherit;font-weight:500;padding:12px 14px;border:1px solid #c9c6bf;border-radius:6px;background:#fff;color:var(--ink)}
-.sf textarea{min-height:120px}
-.sf .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.sf .chk{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:500}
-.sf .chk label{display:flex;flex-direction:row;align-items:center;gap:6px;font-weight:500}
-.sf .agree{display:flex;flex-direction:row;align-items:flex-start;gap:8px;font-weight:500;font-size:13px}
-.sf button{justify-self:center;font:inherit;font-weight:900;font-size:16px;padding:16px 56px;border:0;border-radius:999px;background:var(--red);color:#fff;cursor:pointer;box-shadow:0 10px 24px rgba(215,22,24,.28)}
-.sf button:disabled{opacity:.6}
-@media (max-width:600px){.sf .two{grid-template-columns:minmax(0,1fr)}}
-
-/* footer */
-.ft-end{background:var(--dark);color:#c9c9d0;padding:40px 0 calc(40px + env(safe-area-inset-bottom,0px));font-size:13px}
-.ft-end .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:flex-start}
-.ft-end b{color:#fff;font-size:15px}
-.ft-end a{color:#fff}
-.ft-end nav{display:flex;flex-wrap:wrap;gap:8px 20px}
-
-/* floating */
-.top{position:fixed;right:18px;bottom:18px;z-index:60;display:grid;place-items:center;align-content:center;width:54px;height:54px;border-radius:50%;background:#fff;color:var(--red);border:2px solid var(--red);text-decoration:none;font-weight:900;line-height:1;box-shadow:0 6px 18px rgba(0,0,0,.15);opacity:0;pointer-events:none;transform:translateY(10px);transition:.25s}
-.top small{font-family:var(--en);font-size:9px;letter-spacing:.12em;margin-top:2px}
-.top.is-show{opacity:1;pointer-events:auto;transform:none}
-.top:hover{background:var(--red);color:#fff}
-@media (max-width:600px){.hero-disc{max-width:280px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style>
+<link rel="stylesheet" href="gprint.css">
 </head>
 <body>
-
 <header class="hd">
-  <a class="hd-logo" href="#top" aria-label="GROWTH PRINTER トップ"><img src="../../assets/logo.png" alt="mediaBRAIN"><b>GROWTH <i>PRINTER</i></b></a>
-  <nav aria-label="ページ内"><a href="#cost">コスト比較</a><a href="#feature">4つの特長</a><a href="#lineup">機種</a><a href="#flow">導入の流れ</a><a href="#support">サポート・消耗品</a><a href="#faq">よくある質問</a></nav>
-  <div class="hd-cta"><a class="hd-tel" href="tel:0552682960">055-268-2960</a><a class="btn btn-r" href="#apply">お見積り<span class="lg">・お問い合わせ</span></a></div>
+  <a class="hd-logo" href="index.html" aria-label="GROWTH PRINTER トップ"><img src="../../assets/logo.png" alt="mediaBRAIN"><b>GROWTH <i>PRINTER</i></b></a>
+  <nav aria-label="サイト内"><a href="feature.html">サービスの特徴</a><a href="cost.html">コスト比較</a><a href="lineup.html">機種</a><a href="plan.html">ご契約・導入の流れ</a><a href="support.html">サポート・消耗品</a><a href="faq.html">よくある質問</a></nav>
+  <div class="hd-cta"><a class="hd-tel" href="tel:0552682960">055-268-2960</a><a class="btn btn-r" href="contact.html">お見積り<span class="lg">・お問い合わせ</span></a><details class="mnav"><summary>メニュー</summary><div><a href="index.html">トップ</a><a href="feature.html">サービスの特徴</a><a href="cost.html">コスト比較</a><a href="lineup.html">機種</a><a href="plan.html">ご契約・導入の流れ</a><a href="support.html">サポート・消耗品</a><a href="faq.html">よくある質問</a><a href="contact.html">お見積り・お問い合わせ</a></div></details></div>
 </header>
-
 <main id="top">
 <section class="hero">
   <div class="wrap">
@@ -234,13 +36,11 @@ a{color:inherit}
         <div><small>初期費用</small><b>0<span>円</span></b></div>
       </div>
       <p class="note">※導入には一部条件があります。詳しくはお問い合わせください。</p>
-      <div class="hero-act"><a class="btn btn-r" href="#apply">無料でお見積り →</a><a class="btn btn-w" href="#cost">どれだけ下がる？</a></div>
+      <div class="hero-act"><a class="btn btn-r" href="contact.html">無料でお見積り →</a><a class="btn btn-w" href="cost.html">どれだけ下がる？</a></div>
     </div>
     <figure class="hero-im"><div class="hero-disc"><img src="img/printer-a3color.webp" alt="GROWTH PRINTERで導入できるA3カラーレーザープリンター" width="800" height="800"></div><figcaption>A4〜A3、モノクロ〜カラーまで</figcaption></figure>
   </div>
-</section>
-
-<section class="sec pain">
+</section><section class="sec pain">
   <div class="wrap">
     <p class="en">PROBLEM</p>
     <h2>プリンターの費用、<br>こんなところに<em>かかっていませんか？</em></h2>
@@ -253,194 +53,24 @@ a{color:inherit}
       <li>部署ごとに合う機種が違って、選ぶのが大変</li>
     </ul>
   </div>
-</section>
-
-<section class="sec" id="cost">
-  <div class="wrap">
-    <p class="en">COST STRUCTURE</p>
-    <h2>かかるのは、<em>用紙とトナーだけ。</em></h2>
-    <p class="lead">プリンターのコストは、本体の費用、保守の料金、用紙やトナーなど、導入時と使い続けるための費用でできています。Gプリでは、本体代・設置費・保守代がかかりません。</p>
-    <div class="cs" aria-label="従来型とGプリのコスト構成の比較">
-      <div class="cs-col"><h3><small>CONVENTIONAL</small>従来型</h3>
-        <div class="cs-stack">
-          <div class="k" style="height:52px">本体代</div>
-          <div class="h" style="height:40px">搬入・設置費</div>
-          <div class="m" style="height:58px">保守代</div>
-          <div class="t" style="height:96px;background:#7a1012">トナー代（純正品）</div>
-          <div class="p" style="height:40px">用紙代</div>
-        </div></div>
-      <div class="cs-arw">大幅<br>カット</div>
-      <div class="cs-col"><h3><small>GROWTH PRINTER</small>Gプリ</h3>
-        <div class="cs-stack">
-          <div class="zero0" style="height:52px">本体代 <span>0円</span></div>
-          <div class="zero0" style="height:40px">搬入・設置費 <span>0円</span></div>
-          <div class="zero0" style="height:58px">保守代 <span>0円</span></div>
-          <div class="t" style="height:66px">トナー代（高品質のリサイクルトナー）</div>
-          <div class="p" style="height:40px">用紙代</div>
-        </div></div>
-    </div>
-    <p class="note" style="margin-top:12px">※図はコスト構成のイメージです。導入には一部条件があります。</p>
-
-    <h3 style="font-size:22px;margin:48px 0 4px">3年間使った場合の試算</h3>
-    <p class="note">Gプリ公式サイトに掲載している試算です。月にモノクロ3,000枚・カラー3,000枚を印刷し、3年間使用した場合（プリンター：キヤノン LBP841C）。</p>
-    <div class="case-g">
-      <div class="case">
-        <div class="case-h"><b>CASE 1</b><h3>従来型のプリンター と比べて</h3></div>
-        <p class="cond">本体を購入し、保守契約をして、純正トナーを使う場合と比べて</p>
-        <div class="bars">
-          <div class="bar"><span>従来型</span><div class="tr"><span style="width:100%">1,363,440円</span></div></div>
-          <div class="bar g"><span>Gプリ</span><div class="tr"><span style="width:66.5%">906,120円</span></div></div>
-        </div>
-        <p class="save"><small>3年間で</small><b>457,320円</b><small>のコストカット（3台導入なら 1,371,960円）</small></p>
-      </div>
-      <div class="case">
-        <div class="case-h"><b>CASE 2</b><h3>複合機（MFP）での印刷 と比べて</h3></div>
-        <p class="cond">リース料金とカウンター料金（パフォーマンスチャージ）がかかる複合機で印刷する場合と比べて</p>
-        <div class="bars">
-          <div class="bar"><span>複合機</span><div class="tr"><span style="width:100%">2,196,000円</span></div></div>
-          <div class="bar g"><span>Gプリ</span><div class="tr"><span style="width:41.3%">906,120円</span></div></div>
-        </div>
-        <p class="save"><small>3年間で</small><b>1,289,880円</b><small>のコストカット</small></p>
-      </div>
-    </div>
-    <p class="note" style="margin-top:12px">※CASE 1 の純正品は、ハイパフォーマンスの大容量トナーで試算しています。※Gプリのトナーは、不具合率を極限まで抑え、品質にこだわったカートリッジを採用しています。※ランニングコストは、マシンメーカーの基準値をもとに試算しています。※金額はすべて税抜です。実際の金額は、印刷枚数や機種によって変わります。</p>
-  </div>
-</section>
-
-<section class="sec ft" id="feature">
-  <div class="wrap">
-    <p class="en">4 FEATURES</p>
-    <h2>Gプリの<em>4つの特長</em></h2>
-    <div class="ft-g">
-      <article class="ft-c"><i>01</i><span class="big">本体費用<b>0</b>円</span><h3>複合機との併用で、さらにムダな経費をカット</h3><p>プリンター本体と導入の費用が無料なので、初期費用0円で導入できます。トナーなどの消耗品もOA総合商社ならではの価格で提供するので、毎月の出力コストも大幅に下げられます。</p></article>
-      <article class="ft-c"><i>02</i><span class="big">保守費用<b>0</b>円</span><h3>アフターケアも万全</h3><p>紙詰まりや印字不良など、導入後のトラブルにもすぐに対応します。メンテナンスは無料なので、出力量が多い会社様にも安心してお使いいただけます。</p></article>
-      <article class="ft-c"><i>03</i><span class="big">常に<b style="font-family:var(--ja);font-size:30px">最新</b></span><h3>業務の支障を、最小限に</h3><p>どんな機械にも寿命はあります。メンテナンスで解決できない場合や、プリンターが寿命を迎えたときは、新しい本体をすぐにお持ちします。</p></article>
-      <article class="ft-c"><i>04</i><span class="big">機種を<b style="font-family:var(--ja);font-size:30px">選べる</b></span><h3>ニーズに合わせた機種を</h3><p>国内一流メーカーのA4モノクロ機からA3カラー機、A4カラー複合機まで。業務の内容に合わせて、オフィスにぴったりの機種をご提案します。</p></article>
-    </div>
-  </div>
-</section>
-
-<section class="sec why">
-  <div class="wrap">
-    <p class="en" style="color:#ff6b5f">WHY ZERO</p>
-    <h2>「プリンティングのプロ」だから、<br><em style="color:#ff6b5f">0円</em>にできる。</h2>
-    <p class="lead">販売店様向けの卸売事業で得たスケールメリットと、メンテナンスの力。お客様への最適なご提案を追い続けて導き出した答えが、プリンターの本体・保守の費用を0円にした Gプリです。</p>
-    <div class="why-g">
-      <div><b>20万<small>本以上</small></b><h3>月間のカートリッジ出荷</h3><p>OA総合商社として、プリンター消耗品を全国へ。そのスケールメリットを価格に。</p></div>
-      <div><b>20<small>社以上</small></b><h3>から選んだリサイクルトナー</h3><p>純正品より低いコストで、高品質。厳選した素材とノウハウで選び抜いています。</p></div>
-      <div><b>認定<small>エンジニア</small></b><h3>複数メーカーの認定</h3><p>複数のマシンメーカーから認定を受けたエンジニアが在籍。安心のメンテナンス力です。</p></div>
-      <div><b>全国<small>ネットワーク</small></b><h3>エンジニアとの連携力</h3><p>全国にネットワークを持ち、多くのエンジニアとつながっています。</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="lineup">
-  <div class="wrap">
-    <p class="en">LINEUP</p>
-    <h2>用途に合わせて、<em>選べる機種。</em></h2>
-    <p class="lead">国内一流メーカーのA4モノクロ機からA3カラー機、そしてA4カラー複合機まで。お客様のニーズに合わせた機種をご用意しています。</p>
-    <div class="lu">
-      <div class="lu-im">
-        <figure><img src="img/printer-a3color.webp" alt="A3カラーレーザープリンター" width="800" height="800" loading="lazy">A3カラープリンター</figure>
-        <figure><img src="img/printer-a4color.webp" alt="A4カラーレーザープリンター" width="800" height="800" loading="lazy">A4カラープリンター</figure>
-      </div>
-      <ul class="lu-t">
-        <li><b>A4</b><span>モノクロプリンター<small>文書・帳票の印刷が中心のオフィスに</small></span></li>
-        <li><b>A3</b><span>モノクロプリンター<small>図面や大きな資料もモノクロで</small></span></li>
-        <li class="c"><b>A4</b><span>カラープリンター<small>カラーの資料・チラシを手軽に</small></span></li>
-        <li class="c"><b>A3</b><span>カラープリンター<small>A3のカラー資料・ポスターまで</small></span></li>
-        <li class="c"><b>A4 MFP</b><span>カラー複合機<small>コピー・スキャンも1台で</small></span></li>
-      </ul>
-    </div>
-    <p class="note" style="margin-top:14px">※ご用意している機種は時期によって変わります。最新の機種はお問い合わせください。</p>
-  </div>
-</section>
-
-<section class="sec flow" id="flow">
-  <div class="wrap">
-    <p class="en">FLOW</p>
-    <h2>導入までの<em>流れ</em></h2>
-    <ol>
-      <li><h3>お問い合わせ</h3><p>フォームかお電話で。ご希望の機種や台数が決まっていなくても大丈夫です。</p></li>
-      <li><h3>ヒアリング</h3><p>印刷の量、PCの接続台数、設置する場所などをお聞きします。</p></li>
-      <li><h3>ご提案・お見積り</h3><p>業務に合った機種と、毎月のコストの見込みをご提案します。</p></li>
-      <li><h3>設置</h3><p>プリンターをお届けし、設置します。本体と導入の費用はかかりません。</p></li>
-      <li><h3>保守・消耗品</h3><p>トラブルの対応やトナーのご注文は、メディアブレインがお受けします。</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="sec" id="support">
-  <div class="wrap">
-    <p class="en">SUPPORT</p>
-    <h2>サポート・<em>消耗品のご購入</em></h2>
-    <div class="sp-g">
-      <div class="sp-c"><h3>商品・サービスについてのお問い合わせ</h3><p>対象となるプリンターやサービスの内容、複合機との連携について、Webフォームまたはお電話で受け付けています。</p><a class="tel" href="tel:0552682960">055-268-2960<small>月〜金 9:30〜18:00</small></a></div>
-      <div class="sp-c"><h3>メンテナンス・消耗品のお申し込み</h3><p>アフターサービスのお問い合わせ・お申し込み、トナーなどの消耗品のご注文は、お電話・FAXで受け付けています。</p><a class="tel" href="tel:0552682960">055-268-2960<small>FAX 055-268-2961</small></a></div>
-    </div>
-    <p class="note" style="margin-top:12px">株式会社メディアブレイン（山梨県甲府市下石田2-14-8）</p>
-  </div>
-</section>
-
-<section class="sec faq" id="faq" style="background:var(--paper)">
-  <div class="wrap">
-    <p class="en">FAQ</p>
-    <h2>よくある<em>質問</em></h2>
-    <details><summary>本当に本体費用と保守費用がかからないのですか？</summary><p>はい。Gプリはプリンター本体と保守の費用を0円にしたサービスです。かかるのは、用紙とトナーなどの消耗品の費用です。導入には一部条件がありますので、詳しくはお問い合わせください。</p></details>
-    <details><summary>今使っている複合機と一緒に使えますか？</summary><p>はい。複合機と併用して、印刷の多い作業をGプリに分けることで、ムダな経費を抑えられます。複合機との連携についてもご相談ください。</p></details>
-    <details><summary>故障したときはどうなりますか？</summary><p>紙詰まりや印字不良などのトラブルにはすぐに対応します。メンテナンスで解決できない場合や寿命を迎えたときは、新しい本体をお持ちします。</p></details>
-    <details><summary>何台から導入できますか？どの地域で使えますか？</summary><p>台数や地域を含めた導入の条件は、お問い合わせのうえでご案内します。導入先の市区町村をフォームにご記入ください。</p></details>
-  </div>
-</section>
-
-<section class="sec ap" id="apply">
-  <div class="wrap">
-    <p class="en" style="color:#fff">CONTACT</p>
-    <h2>お見積り・お問い合わせ</h2>
-    <p class="lead">ご注文・お見積り、もう少し詳しく知りたい方はこちらから。担当者からご案内します。</p>
-    <div class="ap-box">
-      <form class="sf" action="../../form.php" method="post" data-site-form="gprint" id="gprint-form">
-        <label>お問い合わせの内容<small class="req">必須</small><select name="kind" required><option value="">選択してください</option><option>導入・お見積りについて</option><option>サービス全般について</option><option>複合機との併用について</option><option>保守・消耗品について（ご利用中の方）</option></select></label>
-        <div class="two">
-          <label>会社名<small class="req">必須</small><input type="text" name="company" required autocomplete="organization"></label>
-          <label>ご担当者名<small class="req">必須</small><input type="text" name="name" required autocomplete="name"></label>
-        </div>
-        <div class="two">
-          <label>メールアドレス<small class="req">必須</small><input type="email" name="email" required autocomplete="email"></label>
-          <label>お電話（日中ご連絡できる番号）<small class="req">必須</small><input type="tel" name="tel" required autocomplete="tel"></label>
-        </div>
-        <label>ご住所<small class="opt">任意</small><input type="text" name="address" autocomplete="street-address"></label>
-        <fieldset><legend>ご希望の機種<small class="opt">任意・複数可</small></legend><div class="chk">
-          <label><input type="checkbox" name="model[]" value="A4モノクロ">A4モノクロ</label>
-          <label><input type="checkbox" name="model[]" value="A3モノクロ">A3モノクロ</label>
-          <label><input type="checkbox" name="model[]" value="A4カラー">A4カラー</label>
-          <label><input type="checkbox" name="model[]" value="A3カラー">A3カラー</label>
-          <label><input type="checkbox" name="model[]" value="A4カラー複合機">A4カラー複合機</label>
-          <label><input type="checkbox" name="model[]" value="まだ決めていない">まだ決めていない</label>
-        </div></fieldset>
-        <div class="two">
-          <label>ご希望の台数<small class="opt">任意</small><select name="units"><option value="">選択してください</option><option>1台</option><option>2台</option><option>3台</option><option>4台以上</option></select></label>
-          <label>オフィスのPC接続台数<small class="opt">任意</small><input type="text" name="pcs" placeholder="例：10台"></label>
-        </div>
-        <label>導入先の市区町村<small class="opt">任意</small><input type="text" name="city" placeholder="例：山梨県甲府市"></label>
-        <label>お問い合わせの詳細<small class="req">必須</small><textarea name="message" required placeholder="例：今は複合機で印刷していて、カウンター料金を下げたい／月にカラーで何枚くらい印刷する など"></textarea></label>
-        <label class="agree"><input type="checkbox" name="agree" value="同意する"><span><a href="../../privacy.html" target="_blank" rel="noopener">個人情報の取り扱い</a>に同意する</span></label>
-        <button type="submit">送信する</button>
-      </form>
-    </div>
-  </div>
-</section>
+</section><section class="sec"><div class="wrap"><p class="en">MENU</p><h2>GROWTH PRINTER を<em>知る</em></h2><div class="menu-g">
+<a href="feature.html"><small>FEATURES</small><b>サービスの特徴</b><span>本体・保守0円、常に最新、選べる機種。0円にできる理由も。</span><em>見る →</em></a>
+<a href="cost.html"><small>COST</small><b>コスト比較</b><span>従来型・複合機と比べて、3年間でいくら下がるかの試算。</span><em>見る →</em></a>
+<a href="lineup.html"><small>LINEUP</small><b>ご提案機種</b><span>SHARP・Canon・RICOH の3機種。用途に合わせて選べます。</span><em>見る →</em></a>
+<a href="plan.html"><small>CONTRACT &amp; FLOW</small><b>ご契約・導入の流れ</b><span>契約期間は3年（以降も継続可能）。お問い合わせから設置まで。</span><em>見る →</em></a>
+<a href="support.html"><small>SUPPORT</small><b>サポート・消耗品</b><span>故障・トラブルの対応と、トナーなどのご注文。</span><em>見る →</em></a>
+<a href="faq.html"><small>FAQ</small><b>よくある質問</b><span>費用・契約・故障のときなど、よくいただく質問。</span><em>見る →</em></a>
+</div></div></section><section class="sec" style="background:var(--paper)"><div class="wrap"><p class="en">LINEUP</p><h2>ご提案する<em>3つの機種</em></h2><p class="lead">A4カラー複合機、A3カラープリンター、A4モノクロプリンター。お客様の業務に合わせてご提案します。</p><div class="mc-g"><a class="mc" href="model-bp-c131wd.html"><span class="im"><img src="img/sharp-bp-c131wd.webp" alt="SHARP BP-C131WD" width="764" height="800" loading="lazy"></span><span class="tx"><span class="tg c">A4 カラー複合機</span><small>SHARP</small><b>BP-C131WD</b><span class="c2">コピー・プリント・ファクス・スキャンを、1台で。</span><em>詳しく見る →</em></span></a><a class="mc" href="model-lbp861c.html"><span class="im"><img src="img/canon-lbp861c.webp" alt="Canon Satera LBP861C" width="720" height="450" loading="lazy"></span><span class="tx"><span class="tg c">A3 カラー</span><small>Canon</small><b>Satera LBP861C</b><span class="c2">A3カラーまで、速く、きれいに。</span><em>詳しく見る →</em></span></a><a class="mc" href="model-p500.html"><span class="im"><img src="img/ricoh-p500.webp" alt="RICOH P 500" width="480" height="420" loading="lazy"></span><span class="tx"><span class="tg ">A4 モノクロ</span><small>RICOH</small><b>P 500</b><span class="c2">速くて、コンパクト。毎日の文書を、どんどん。</span><em>詳しく見る →</em></span></a></div><p style="margin-top:20px"><a class="btn btn-w" href="lineup.html">機種を比べる →</a></p></div></section><section class="sec"><div class="wrap"><p class="en">CONTRACT</p><h2>契約期間は<em>3年</em>。<br>その後も、続けてお使いいただけます。</h2><p class="lead">本体・搬入設置・保守の費用は0円。お客様にご負担いただくのは、用紙とトナーなどの消耗品です。</p><p style="margin-top:20px"><a class="btn btn-w" href="plan.html">ご契約・導入の流れを見る →</a></p></div></section>
 </main>
-
+<section class="ctab"><div class="wrap"><p>プリンターのコスト、いくら下がるか試算します。<small>機種・台数が決まっていなくても大丈夫です。担当者からご案内します。</small></p><div class="acts"><a class="btn btn-r" href="contact.html">無料でお見積り →</a><a class="tel" href="tel:0552682960">055-268-2960</a></div></div></section>
 <footer class="ft-end">
   <div class="wrap">
     <div><b>GROWTH PRINTER（Gプリ）</b><br>運営：株式会社メディアブレイン<br>〒400-0046 山梨県甲府市下石田2-14-8<br>TEL 055-268-2960 ／ FAX 055-268-2961</div>
-    <nav aria-label="関連ページ"><a href="../../index.html">メディアブレイン トップ</a><a href="../../products/gift-printer.html">Gプリ（商品ページ）</a><a href="../../products/toner-ink.html">トナー・インク</a><a href="../../products/copy.html">複合機</a><a href="../../privacy.html">プライバシーポリシー</a></nav>
+    <nav aria-label="サイトマップ"><a href="index.html">トップ</a><a href="feature.html">サービスの特徴</a><a href="cost.html">コスト比較</a><a href="lineup.html">機種</a><a href="plan.html">ご契約・導入の流れ</a><a href="support.html">サポート・消耗品</a><a href="faq.html">よくある質問</a><a href="contact.html">お見積り・お問い合わせ</a><a href="../../index.html">メディアブレイン トップ</a><a href="../../privacy.html">プライバシーポリシー</a></nav>
   </div>
 </footer>
-
 <a class="top" href="#top" aria-label="ページの先頭へ戻る"><span aria-hidden="true">↑</span><small>TOP</small></a>
 <script>(function(){var t=document.querySelector('.top');function u(){t.classList.toggle('is-show',(window.scrollY||0)>500)}window.addEventListener('scroll',u,{passive:true});u();})();</script>
-<script src="../../assets/site-form.js" defer></script>
+
 </body>
 </html>
