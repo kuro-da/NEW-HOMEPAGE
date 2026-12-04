@@ -220,14 +220,14 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     const wall=document.getElementById('wall');if(!wall)return;
     // [file, background-size, background-position]  (crops of the same photos give many different "faces")
     const S=[
-      ['p-2325.jpg','cover','50% 22%'],['p-2378.jpg','cover','50% 20%'],['p-it1.jpg','cover','50% 25%'],['p-it2.jpg','cover','50% 22%'],['p-kuroda.jpg','cover','50% 25%'],
-      ['p-2316.jpg','cover','35% 40%'],['p-2323.jpg','cover','50% 40%'],['p-2367.jpg','cover','40% 35%'],['p-2368.jpg','cover','60% 35%'],
+      ['office-2026/office-5-800.webp','cover','55% 35%'],['office-2026/office-8-800.webp','cover','55% 35%'],['p-it1.jpg','cover','50% 25%'],['p-it2.jpg','cover','50% 22%'],['p-kuroda.jpg','cover','50% 25%'],
+      ['office-2026/office-9-800.webp','cover','40% 40%'],['p-2323.jpg','cover','50% 40%'],['p-2367.jpg','cover','40% 35%'],['p-2368.jpg','cover','60% 35%'],
       ['p-two.webp','cover','28% 40%'],['p-two.webp','cover','78% 40%'],['p-job.png','cover','50% 50%'],
       ['p-job.png','290%','8% 64%'],['p-job.png','290%','24% 64%'],['p-job.png','290%','40% 62%'],['p-job.png','290%','56% 60%'],['p-job.png','290%','72% 62%'],['p-job.png','290%','90% 64%'],
       ['p-job.png','290%','18% 40%'],['p-job.png','290%','50% 38%'],['p-job.png','290%','82% 40%'],
       ['p-6910.jpg','cover','50% 35%'],['p-6910.jpg','260%','50% 30%'],
-      ['p-2325.jpg','230%','50% 18%'],['p-2378.jpg','230%','50% 15%'],['p-it1.jpg','250%','50% 16%'],['p-it2.jpg','250%','50% 14%'],['p-kuroda.jpg','210%','50% 16%'],
-      ['p-2316.jpg','210%','30% 25%'],['p-2367.jpg','230%','35% 28%'],['p-2368.jpg','210%','65% 28%'],['p-two.webp','240%','20% 30%'],['p-two.webp','240%','82% 30%'],
+      ['office-2026/office-5-800.webp','200%','55% 25%'],['office-2026/office-8-800.webp','200%','60% 30%'],['p-it1.jpg','250%','50% 16%'],['p-it2.jpg','250%','50% 14%'],['p-kuroda.jpg','210%','50% 16%'],
+      ['office-2026/office-9-800.webp','200%','70% 30%'],['p-2367.jpg','230%','35% 28%'],['p-2368.jpg','210%','65% 28%'],['p-two.webp','240%','20% 30%'],['p-two.webp','240%','82% 30%'],
       ['n-1006.jpg','210%','22% 42%'],['n-0828.jpg','240%','50% 30%'],['p-job.png','290%','34% 40%'],['p-job.png','290%','66% 40%'],['p-job.png','290%','12% 40%']
     ];
     let seed=20260508;const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
