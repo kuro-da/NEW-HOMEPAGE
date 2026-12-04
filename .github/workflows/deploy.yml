@@ -7,7 +7,7 @@
 #
 # ■ 送り先とモード（下の env で切り替える）
 #   今はテスト環境（media-b/mb-test2/）に送る設定。先頭に / は付けない。
-#   本番に切り替えるときは DEPLOY_DIR を media-b/ に、DEPLOY_MODE を production にする。
+#   本番に切り替えるときは DEPLOY_DIR と server-dir を media-b/ に、DEPLOY_MODE を production にする。
 #   ※本番に切り替える前に、お問い合わせデータの保存先（inbox-lib.php / growth-leads.php）を決めること。
 #
 # ■ 手動で動かすとき：Actions タブ → 「HPをロリポップへアップロード」→ Run workflow
@@ -51,6 +51,17 @@ jobs:
           grep -q "\[__DIR__ . '/_inbox'\]" inbox-lib.php
           grep -q "_inbox/growth-leads-data" growth-leads.php
 
+      - name: サーバーのフォルダを確認（ログイン直後の場所と、送り先の中身）
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          echo "===== ログイン直後の場所にあるもの ====="
+          curl -sS --ssl-reqd --list-only --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/" | head -40 || true
+          echo "===== 送り先 $DEPLOY_DIR にあるもの（先頭20件） ====="
+          curl -sS --ssl-reqd --list-only --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/$DEPLOY_DIR" | head -20 || true
+
       - name: ロリポップへアップロード（変わったファイルだけ）
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -58,7 +69,7 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
-          server-dir: ${{ env.DEPLOY_DIR }}
+          server-dir: media-b/mb-test2/
           timeout: 120000
           log-level: verbose
           exclude: |
