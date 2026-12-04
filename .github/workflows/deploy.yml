@@ -41,11 +41,12 @@ jobs:
           # 検索エンジンに登録させない
           printf 'User-agent: *\nDisallow: /\n' > robots.txt
           printf '<IfModule mod_headers.c>\n  Header set X-Robots-Tag "noindex, nofollow"\n</IfModule>\n' > .htaccess
-          # お問い合わせデータは、テスト用フォルダ内のアクセス禁止フォルダ（_inbox）にだけ保存する
+          # お問い合わせデータ用の _inbox フォルダは、ブラウザから開けないようにする
+          # （フォルダ自体はフォームが送られたときに PHP が作る。FTP では作らない）
+          printf '\n# お問い合わせデータ（_inbox）は外から見せない\nRedirectMatch 403 (^|/)_inbox(/|$)\n' >> .htaccess
+          # お問い合わせデータは、テスト用フォルダ内の _inbox にだけ保存する
           sed -i "s#\[dirname(__DIR__) . '/mb-inbox', __DIR__ . '/_inbox'\]#[__DIR__ . '/_inbox']#" inbox-lib.php
           sed -i "s#dirname(__DIR__) . '/growth-leads-data'#__DIR__ . '/_inbox/growth-leads-data'#" growth-leads.php
-          mkdir -p _inbox
-          printf 'Require all denied\nDeny from all\n' > _inbox/.htaccess
           # 書き換えられたか確認（できていなければ止める）
           grep -q "\[__DIR__ . '/_inbox'\]" inbox-lib.php
           grep -q "_inbox/growth-leads-data" growth-leads.php
@@ -79,5 +80,6 @@ jobs:
             inbox.php
             growth-step.php
             growth-stop.php
+            _inbox/**
             **/.DS_Store
             **/Thumbs.db
