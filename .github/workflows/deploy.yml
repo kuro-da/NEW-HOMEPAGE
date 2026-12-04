@@ -6,8 +6,8 @@
 #   FTP_PASSWORD  … FTP パスワード
 #
 # ■ 送り先とモード（下の env で切り替える）
-#   今はテスト環境（/media-b/mb-test2/）に送る設定。
-#   本番に切り替えるときは DEPLOY_DIR を /media-b/ に、DEPLOY_MODE を production にする。
+#   今はテスト環境（media-b/mb-test2/）に送る設定。先頭に / は付けない。
+#   本番に切り替えるときは DEPLOY_DIR を media-b/ に、DEPLOY_MODE を production にする。
 #   ※本番に切り替える前に、お問い合わせデータの保存先（inbox-lib.php / growth-leads.php）を決めること。
 #
 # ■ 手動で動かすとき：Actions タブ → 「HPをロリポップへアップロード」→ Run workflow
@@ -24,7 +24,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  DEPLOY_DIR: /media-b/mb-test2/
+  DEPLOY_DIR: media-b/mb-test2/
   DEPLOY_MODE: test   # test または production
 
 jobs:
@@ -60,6 +60,7 @@ jobs:
           protocol: ftps
           server-dir: ${{ env.DEPLOY_DIR }}
           timeout: 120000
+          log-level: verbose
           exclude: |
             **/.git*
             **/.git*/**
