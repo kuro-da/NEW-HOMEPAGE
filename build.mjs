@@ -149,7 +149,7 @@ const footer = `</main><footer><div class="wrap">
 <div><h4>ABOUT</h4><ul><li><a href="e1000.html">アントレプレナーシップ1000</a></li><li><a href="vision.html">ビジョン</a></li><li><a href="jindo.html">人道（代表のブログ）</a></li><li><a href="company.html">会社概要</a></li><li><a href="group.html">MBグループ</a></li><li><a href="business.html">事業案内</a></li><li><a href="business-food.html">飲食事業部</a></li><li><a href="recruit.html">採用情報</a></li><li><a href="partner.html">ご販売店様へ（お取引のご案内）</a></li></ul></div>
 <div><h4>SERVICE</h4><ul><li><a href="service.html">サービス一覧</a></li><li><a href="solutions.html">課題から探す</a></li><li><a href="products.html">取り扱い商品・サービス</a></li><li><a href="branding.html">ブランディング（インナー・アウター）</a></li><li><a href="newsletter-service.html">社内報制作</a></li><li><a href="inner-branding.html">インナーブランディング</a></li><li><a href="consulting.html">代表によるコンサルティング</a></li><li><a href="web.html">売れるHP（ホームページ制作）</a></li><li><a href="works.html">導入実績</a></li></ul></div>
 <div><h4>INFORMATION</h4><ul><li><a href="news.html">お知らせ</a></li><li><a href="story/index.html">MB STORY（社内報）</a></li><li><a href="starlight/index.html">MB STARLIGHT（読みもの）</a></li><li><a href="blog.html">ブログ</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="${PRIVACY}">個人情報の取扱いについて</a></li></ul></div></div>
-<div class="copy"><span>© Media Brain Inc. All rights reserved.</span><span>幸福の好循環スパイラル</span></div></div></footer>
+<div class="copy"><span>© Media Brain Inc. All rights reserved.</span><span>しあわせの好循環スパイラル</span></div></div></footer>
 <nav class="dock" aria-label="お問い合わせ・採用"><a href="tel:${TEL}"><small>TEL</small>電話</a><a href="recruit.html"><small>RECRUIT</small>採用情報</a><a class="on" href="contact.html"><small>CONTACT</small>お問い合わせ</a></nav>
 <script src="app.js"></script><script src="assets/search.js" defer></script></body></html>`;
 
@@ -347,14 +347,14 @@ const spirit = ['わたしはあなたを応援する', 'どんな状況でも�
 const vtrioSec = `<section class="soft"><div class="wrap">
 ${sh('Philosophy', '経営理念・心得・ブランドビジョン', 'vision.html')}
 <div class="trio">
-<a href="vision.html#philosophy" class="rv"><small>PHILOSOPHY ／ 経営理念</small><h3>しあわせの好循環<br>スパイラルの構築</h3><p>社員一人一人が志をもち、その志事に情熱を燃やし、人生を輝かせること。そこから、お客様・地域・社会のしあわせへ。</p><span class="more">VIEW</span></a>
+<a href="vision.html#philosophy" class="rv"><small>PHILOSOPHY ／ 経営理念</small><h3>しあわせの好循環<br>スパイラル</h3><p>社員一人一人が志をもち、その志事に情熱を燃やし、人生を輝かせること。そこから、お客様・地域・社会のしあわせへ。</p><span class="more">VIEW</span></a>
 <a href="vision.html#kokoroe" class="rv red"><small>MB SPIRIT ／ メディアブレインの心得</small><ul>${kokoroe.map((k) => `<li>${k}</li>`).join('')}</ul><span class="more">VIEW</span></a>
 <a href="vision.html#brand" class="rv dark"><small>BRAND VISION</small><h3>あなたとつくる、<br>いまとミライ</h3><p>人と想いを輝く未来へ共に創造する挑戦者。<b>1000社1000人の志の創出</b>を。</p><span class="more">VIEW</span></a>
 </div></div></section>`;
 
 const badge = (en, ja, desc) => `<div class="bdg rv"><b>${en}</b><small>${ja}</small><hr><p>${desc}</p></div>`;
 
-page('vision.html', 'ビジョン｜経営理念・心得・ブランドビジョン', '経営理念「しあわせの好循環スパイラルの構築」、メディアブレインの心得、ブランドビジョン「あなたとつくる、いまとミライ」。', `
+page('vision.html', 'ビジョン｜経営理念・心得・ブランドビジョン', '経営理念「しあわせの好循環スパイラル」、メディアブレインの心得、ブランドビジョン「あなたとつくる、いまとミライ」。', `
 <section class="vision-opening" aria-labelledby="vision-title">
   ${ofi(11, '', '50% 48%', '100vw', false)}
   <div class="wrap vision-opening-copy"><p>メディアブレインの経営理念</p>
@@ -367,14 +367,14 @@ page('vision.html', 'ビジョン｜経営理念・心得・ブランドビジ�
 <section class="ob" id="philosophy"><div class="wrap ob-g">
 <div class="ob-l">${badge('PHILOSOPHY', '経営理念', '私たちが働く<br>「なぜ？」が凝縮されています')}</div>
 <div class="ob-r">
-<h2 class="ob-t rv">しあわせの好循環<br>スパイラルの構築</h2>
+<h2 class="ob-t rv">しあわせの好循環<br>スパイラル</h2>
 <div class="pv-g">
 <div class="pv-i rv"><img src="${A('p-riren-red-1200.jpg')}" alt="経営理念：しあわせの好循環スパイラル。01 社員とその家族のしあわせの追求、02 お客様のしあわせの追求、03 持続可能な地域社会の実現、04 事業の永続性と発展性" loading="lazy"></div>
 <div class="pv-p">
 <p class="phr rv">しあわせの好循環スパイラルとは、私たちが働く【なぜ？】が凝縮されています。私たちが定義する企業における社員のしあわせの土台は、<b>【社員一人一人が志をもち、その志事に情熱を燃やし、人生を輝かせること】</b>です。そのような企業を作っていく覚悟を持ち、そこから様々なしあわせが派生していくと考えております。</p>
 <p class="phr rv">しかしながら、私【個人】と、私たち【企業】がより良くなっていくためには、私たちを取り巻く方々・お客様・環境・地域など（ステークホルダー）も共に良くなっていくことが必要不可欠です。何故なら私たちはそれらステークホルダーと繋がり存在しているからです。時代の大転換期において、これから求められる企業の意義は、目に見えない多くの価値をリソースとして社会貢献・社会の課題を解決することにあると考えます。</p>
 <p class="phr rv">私たちメディアブレインを公器と捉え、地域の皆様、企業、団体、行政などと繋がり、コミュニティーの力で地域の持続可能を実現させていきます。それらの要素が、私たち企業の持続可能性にもつながり、より世の中から求められる企業へと成長していくと確信しております。そして<b>このスパイラルが螺旋的に進化し大きくなる</b>ことを目指していきます。</p></div></div>
-<p class="ob-q rv"><small>みなさまと一緒に歩む100年</small>私たちはこれからも「幸福の好循環スパイラルの構築」という使命の下、社員とその家族、お客様、地域の皆様、そして社会に貢献する企業であり続けます。</p>
+<p class="ob-q rv"><small>みなさまと一緒に歩む100年</small>私たちはこれからも「しあわせの好循環スパイラル」という使命の下、社員とその家族、お客様、地域の皆様、そして社会に貢献する企業であり続けます。</p>
 </div></div></section>
 
 <!-- 経営理念の「03 持続可能な地域社会の実現」をフィーチャー（2026-11-26 黒田さん指示）。取り組みはサイトに掲載済みの記事だけ -->
@@ -514,7 +514,7 @@ ${biz.map(([en, ja, p, h, img], i) => `<section class="bz-row${i % 2 ? '' : ' so
 const BZ = (f) => { if (f.startsWith('office-2026/')) return A(f); if (!f.includes('/') && !existsSync(join(OUT, 'assets/business', f))) return A(f); const r = f.replace(/\.[a-z0-9]+$/i, '-1200.jpg'); return `assets/business/${existsSync(join(OUT, 'assets/business', r)) ? r : f}`; };
 const todoBox = (items) => (items.length ? `<section class="soft"><div class="wrap"><div class="todo rv"><h3>【要確認】公開前に確認が必要な点</h3><ul>${items.map((t) => `<li>${t}</li>`).join('')}</ul><p>この枠は確認用です（公開前に外します）。</p></div></div></section>` : '');
 // 専門サイト（ICT系）。事業案内（ICT）とトップで共用
-const SPEC_IMG = {"sites/concierge/index.html":"sites/concierge/chara/12-800.webp","sites/kintone/index.html":"assets/office-2026/office-1-800.webp","sites/pcs/index.html":"sites/pcs/img/trainer-a.webp","sites/growth-lab/index.html":"assets/business/food-marimo-1200.jpg","sites/senyo/index.html":"assets/business/food-hero-1200.jpg","sites/marimo/index.html":"assets/business/food-marimo-3-1200.jpg","sites/book/index.html":"assets/book-cover.webp","sites/gprint/index.html":"sites/gprint/img/printer-a3color.webp"}; // トップの専門サイト欄の写真
+const SPEC_IMG = {"sites/concierge/index.html":"sites/concierge/chara/12-800.webp","sites/kintone/index.html":"sites/kintone/assets/wp-content/themes/habakiri-child/images/kintone-img/mv--01.webp","sites/pcs/index.html":"sites/pcs/img/band-1920.webp","sites/growth-lab/index.html":"assets/business/food-marimo-1200.jpg","sites/senyo/index.html":"assets/business/food-hero-1200.jpg","sites/marimo/index.html":"assets/business/food-marimo-3-1200.jpg","sites/book/index.html":"assets/book-cover.webp","sites/gprint/index.html":"sites/gprint/img/gift-thumb.webp"}; // トップの専門サイト欄の写真
 const SPEC_SITES = [['sites/concierge/index.html', 'MBコンシェル', 'ホームページ制作・ネットショップ構築・システム構築・Webマーケティングのご相談'], ['sites/kintone/index.html', 'kintone 導入支援', '専門家と一緒に進める「支援型導入」で、はじめてでも安心'], ['sites/pcs/index.html', 'COMMUNIA', '人と組織の可能性をひらく人財育成プロジェクト'], ['sites/growth-lab/index.html', 'Growth Lab', '山梨のお店のGoogleマップ（MEO）診断を申し込む'], ['sites/gprint/index.html', 'GROWTH PRINTER', '本体費用0円・保守費用0円のプリンター「Gプリ」']];
 const bizPages = [
   { id: 'bp', file: 'business-bp.html', en: 'Business Partner', short: 'ビジネスパートナー', ja: 'オフィス機器・サプライ卸売事業<br>（ビジネスパートナー）', title: 'ビジネスパートナー｜OA機器・サプライ品の卸売', desc: '全国のOAディーラー様・販売店様向けのOA機器・オフィスサプライ品の卸売。独自の受発注・販売管理システムと、山梨県南アルプス市の自社物流センターから全国へ発送します。',
@@ -1193,6 +1193,8 @@ page('company.html', '会社概要', '山梨県甲府市下石田に本社を置
 <dt>代表者</dt><dd>代表取締役　黒田 啓彰</dd>
 <dt>役員</dt><dd>取締役　黒田 幸夫<br>執行役員　深澤 のぞみ<br>執行役員　井出 雄也<br>執行役員　二宮 元気</dd>
 <dt>設立</dt><dd>2008年5月12日</dd>
+<dt>資本金</dt><dd>3,000万円（単体）</dd>
+<dt>社員数</dt><dd>45名（連結80名）</dd>
 <dt>事業内容</dt><dd>オフィスソリューション・オフィスコンサルティング・AI開発・ICTソリューション・デジタルサービス・飲食事業</dd>
 <dt>物流センター</dt><dd>山梨県南アルプス市桃園1717-1</dd>
 <dt>認定</dt><dd>2025 健康優良法人／パートナーシップ構築宣言／ユースエール認定</dd>
@@ -1305,7 +1307,7 @@ const careerSec = `<section class="cr-hero" id="career"><div class="cr-bg">${ofi
 <p class="cr-p rv">代表・黒田は著書『「人生」も「会社」も一度ぜんぶ失ったから ズバ抜けて働きがいのある職場を作ってみた』で、どん底からの再起と職場づくりを書いています。毎朝社員に送っている「気付き」は、ブログ「人道」で読めます。その言葉の中から、キャリア採用で出会いたい方へ届けたいものを選びました。</p>
 <p class="rv" style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px 24px;font-size:13.5px;font-weight:700"><a class="cr-ln" href="book.html">著書を見る →</a><a class="cr-ln" href="jindo.html">人道を読む →</a><a class="cr-ln" href="vision.html">経営理念・心得を見る →</a></p></div></div>
 <div class="cr-qs">
-${crQ('社員一人一人が志をもち、その志事に情熱を燃やし、人生を輝かせること', '経営理念「しあわせの好循環スパイラルの構築」', 'vision.html#philosophy')}
+${crQ('社員一人一人が志をもち、その志事に情熱を燃やし、人生を輝かせること', '経営理念「しあわせの好循環スパイラル」', 'vision.html#philosophy')}
 ${crQ('誰かに期待する前に、自分たちが、この街の当事者になる。', 'ENTREPRENEURSHIP 1000', 'e1000.html')}
 ${crQ('大きなことをなすには、自分がもっと高いところに到達し、実践しなければなりません。そして、その高みに多くの人を連れていきたい。', '人道「人のためにやるほうが、人は力を出せる」', 'jindo/hito-no-tame.html')}
 ${crQ('最大限の努力をして、あとは天命を待つ', '人道「我の力にあらず」', 'jindo/ware-no-chikara-ni-arazu.html')}
@@ -1814,14 +1816,15 @@ page('index.html', '山梨・甲府のOA・ICT、AI・DX支援', '山梨県甲�
 </div>
 </dialog>
 <script src="opening.js" defer></script>
-<div class="slider" data-manual>
+<div class="slider">
 <div class="slides">
 <div class="slide hero1 on" data-label="“こうなりたい”を、起こす会社。"><picture><source media="(max-width:760px)" srcset="${A('hero-sp-clean.webp')}"><img src="${A('hero1-clean.webp')}" alt="" fetchpriority="high"></picture>
 <div class="h1-in"><h1 class="h1-c">“こうなりたい”を、<br class="h1-br">起こす会社。</h1>
-<p class="h1-alt">オルタナティブカンパニー</p>
+<p class="h1-sub">～ あなたとつくる、いまとミライ ～</p><p class="h1-alt">オルタナティブカンパニー</p>
 <img class="h1-logo" src="${A('logo.png')}" alt="メディアブレイン" width="320" height="55">
 <div class="h1-b" data-pos="hero"><a class="btn white" href="contact.html">お問い合わせ</a><a class="btn line-w" href="${RU('entry')}">採用に応募</a></div></div>
-</div>
+<div class="h1-mid" aria-hidden="true"><b>オルタナティブカンパニー</b><img src="${A('logo.png')}" alt="" width="320" height="55"></div></div>
+<script>(()=>{const h=document.querySelector('.hero1');if(!h||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let p=0;try{p=sessionStorage.getItem('mb-splash')}catch(e){}const d=document.getElementById('splash')&&!p?2700:150;h.classList.add('pre');h.dataset.hold=d+11200;setTimeout(()=>h.classList.add('play'),d);addEventListener('pageshow',e=>{if(e.persisted){h.classList.remove('play');void h.offsetWidth;h.classList.add('play')}})})()</script>
 <a class="slide gp-s" href="service.html#k-sales" data-label="GROWTH PLUS+ ― 営業にAIを実装する仕組みで、企業の成長発展と社員のしあわせが両立する社会を実現する"><div class="wrap gp-in"><div class="gp-in-t"><img class="gl" src="${A('gp-logo-horizontal.png')}" loading="lazy" alt="GROWTH PLUS+ AI MANAGEMENT PARTNER"><span class="gp-pill">「日本でいちばん大切にしたい会社」大賞 審査員特別賞 受賞企業がつくった。</span><b class="t">営業にAIを実装する仕組みで<br>企業の成長発展と社員の<em>しあわせ</em>が<br>両立する社会を実現する</b><span class="en">GROW PEOPLE. GROW BUSINESS.</span><span class="go">サービスの詳細はこちら →</span></div><img class="ph" src="${A('gp-photo-hero.jpg')}" loading="lazy" alt=""></div></a>
 <a class="slide bk-s" href="book.html" data-label="『「人生」も「会社」も一度ぜんぶ失ったからズバ抜けて働きがいのある職場を作ってみた』絶賛発売中"><div class="bk-l"><small>ダイヤモンド社刊　著：黒田 啓彰（メディアブレイン代表）</small><b>「人生」も「会社」も<br>一度ぜんぶ失ったから<br><span>ズバ抜けて</span>働きがいのある<br>職場を作ってみた</b><p>信頼度マイナス200%からのリスタート。<br>どん底を経験したからこそ語れる、本物の職場改革。</p></div><div class="bk-r"><em>絶賛発売中！</em><img src="${A('book-cover.webp')}" loading="lazy" alt="書籍の表紙" width="640" height="925"><span class="go">詳細はこちら →</span></div></a>
 <a class="slide dark" href="company.html" data-label="仲間と共に、同じ方向へ。">${ofi(4, 'オフィスで笑顔で話す社員', '50% 40%', '100vw', false)}<div class="cap"><span>OUR TEAM</span><b>仲間と共に、同じ方向へ。</b></div></a>
@@ -1939,7 +1942,7 @@ ${sh('Case Study', 'コトの実績（導入実績）', 'works.html')}
 <div class="gate-r">${ofi(8, '', '12% 30%')}
 <div class="gate-in"><small class="rv">RECRUIT ／ 採用情報</small><h2 class="rv">ズバ抜けて働きがいのある職場で、<br>一緒に挑戦しませんか。</h2>
 <ul class="gate-l">${JOBS.map(([k, h]) => `<li class="rv"><a href="${RU(k)}">${h}<em aria-hidden="true">→</em></a></li>`).join('')}</ul>
-<div class="gate-b rv"><a class="btn white" href="${RU('entry')}">気軽にエントリー →</a><a class="btn line-w" href="recruit.html">採用情報を見る</a></div><div class="home-people-links"><a href="story/index.html">社員のストーリーを読む</a><a href="https://www.instagram.com/mb_saiyo/">採用Instagramを見る</a></div></div></div></section>`, { noCta: true, css: '<link rel="stylesheet" href="home.css">' });
+<div class="gate-b rv"><a class="btn white" href="${RU('entry')}">気軽にエントリー →</a><a class="btn line-w" href="recruit.html">採用情報を見る</a></div><div class="home-people-links"><a href="story/index.html">社員のストーリーを読む</a><a href="https://www.instagram.com/mb_saiyo/">採用Instagramを見る</a></div></div></div></section>`, { noCta: true, splashOn: true, css: '<link rel="stylesheet" href="home.css">' });
 
 // ---------- Blog (moved from mb-concierge.com; new posts will be written by AI and checked by a person) ----------
 // 記事の追加方法（AI・人 共通）: 下の blog 配列に1件足して `node build.mjs`。並び順は date の新しい順に自動でそろう。
