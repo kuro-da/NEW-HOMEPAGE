@@ -412,7 +412,7 @@ ${[['01', '社員と<br>その家族', 'n'], ['02', 'お客様', 'e'], ['03', '�
 <ol class="kx-wl">${KK_WORDS.map(([w, c, d], i) => `<li class="rv"><i aria-hidden="true">${String(i + 1).padStart(2, '0')}</i><div><b>${w}</b><span class="c">${c}</span><p>${d}</p></div></li>`).join('')}</ol></div></section>
 
 <section class="kx-thx"><div class="wrap kx-thx-g"><div class="kx-thx-l"><div class="kx-h rv"><small>FIVE KINDS OF THANKS</small><h3>感謝には、<br>5つのかたちがある。</h3><p>「ありがとう」は、人から与えられたことだけではありません。感謝は、波紋のように広がっていきます。</p></div>
-<div class="kx-rip rv" aria-hidden="true">${KK_THANKS.map(([t], i) => `<span style="--i:${i}"><b>${t.replace('への感謝', '').replace('の感謝', '')}</b></span>`).join('')}</div></div>
+<div class="kx-rip rv" aria-hidden="true">${KK_THANKS.map(([t], i) => `<span style="--i:${i}"><b>${t.replace('への感謝', '').replace('の感謝', '')}</b></span>`).join('')}</div><figure class="kx-mosaic rv"><img src="${A('thanks-mosaic.webp')}" alt="社員どうしの「ありがとう」の言葉を集めて mediaBRAIN の文字をかたちづくったモザイクアート。「伝え忘れている『ありがとう』はありませんか？」" loading="lazy" width="1200" height="1500"><figcaption>社員どうしの「ありがとう」の言葉でつくった、モザイクアート。</figcaption></figure></div>
 <ol class="kx-tl">${KK_THANKS.map(([t, sub, d, ex], i) => `<li class="rv"><div class="n"><i>${i + 1}</i></div><div><h4>${t}${sub ? `<small>${sub}</small>` : ''}</h4><p class="d">${d}</p>${ex ? `<blockquote>${ex}</blockquote>` : ''}</div></li>`).join('')}</ol>
 <figure class="kx-band rv"><img src="${A('stock/jp-farm.jpg')}" alt="実りの季節の田んぼ" loading="lazy"><figcaption>雨が降る事で、作物が育つ。穏やかな毎日を、周囲の人と過ごせる。</figcaption></figure><p class="kx-thx-end rv">こういった様々な感謝が存在することを、普段の生活の中で感じてみてください。</p></div></section>
 
@@ -543,7 +543,7 @@ const bizPages = [
     todo: ['チーム写真は2021年ごろの撮影です。差し替えの要否をご確認ください。'] },
 
   { id: 'it', file: 'business-it.html', en: 'Digital Solution', short: 'デジタルソリューション', ja: 'ICTソリューション・ベンダー事業<br>（デジタルソリューション）', title: 'デジタルソリューション｜IT・Web・DTP・ICTの伴走支援', desc: 'ITをフル活用し、お客様の問題解決を「実行支援」「現場関与」で伴走。ホームページ・EC制作、ITツール導入、SFA・CRM・MA、AI活用、デジタルサイネージ、印刷・デザインまで。',
-    img: 'biz-it-1200.jpg', office: [1, 'キーボードで入力する手元', '50% 55%'], team: 'it-team.jpg', catch: 'お客様の課題を、実行まで伴走する。',
+    img: 'biz-it-1200.jpg', office: [1, 'キーボードで入力する手元', '50% 55%'], team: 'it-ai.jpg', teamAlt: 'サーバーラックに並ぶネットワーク機器と配線', catch: 'お客様の課題を、実行まで伴走する。',
     lead: ['ITをフル活用し、お客様の「問題解決」や「顧客要求」を実現します。Web制作、DTP関連のデザイン・制作・印刷まで行っています。', 'IT専門家チームによる伴走型支援で、「経営効果」の高い、持続可能なプロジェクトを推進します。企業様の「課題解決」に必要な様々な実行プロセスを専門家がファシリテーションし、「実行支援」「現場関与」の高い施策をともに進めます。'],
     offers: [['IT活用・DX支援', '', '', '', ['Webマーケティング', 'ITコンサルティング', '各種ITツール導入支援', 'SFA（営業支援システム）、CRM（顧客関係管理）の構築', 'MA（マーケティングオートメーション）の構築', 'AIを活用した業務支援アプリケーションの導入・開発支援', '中小企業のDX推進支援']], ['ホームページ・インターネット', '', '', 'web.html', ['ホームページ制作及び保守', 'ECサイト制作', 'モバイルサイト制作', 'レンタルサーバー、ホスティングサービス', 'ネットワーク環境の構築']], ['デジタルサイネージ', '', '', 'service.html#k-place', ['デジタルサイネージの導入、運用及び保守', '映像コンテンツの開発、運用', 'デジタルサイネージによるコンサルティング']], ['印刷・デザイン', '', '', '', ['カタログ・パンフレット・リーフレット・ポスター・カードなど、各種印刷媒体のレイアウト・デザイン', 'イラスト、CIロゴ、マークの制作・加工', '各種印刷媒体の企画', '印刷各種']], ['運用・保守', '', '', 'service.html#k-ict', ['コンサルティング（経営、情報システム）、業務システムの運用と保守', '情報システムの運用と保守（システム運用、メンテナンス、監視サービス、ヘルプデスク）', 'プリントコストコンサルティングシステムの運用']], ['人材育成・組織づくり', '', '', 'sites/pcs/index.html', ['人材育成・組織づくりに関するコンサルティング', '各種セミナーの開催', 'ビジネスイベントの開催']]],
     strengths: [['専門家チームが伴走', '広告戦略・セールスプロモーションや、インナー・アウターブランディングなどの専門家が在籍。課題解決に必要な実行プロセスを、専門家がファシリテーションします。'], ['「実行支援」と「現場関与」', '計画づくりで終わらせず、現場に関わりながら、実行までお客様と一緒に進めます。'], ['ひとつの窓口で、まとめて', 'OA機器・ネットワークから、ホームページ・印刷物のデザインまで。分野をまたぐご相談も、まとめてお受けします。']],
@@ -606,7 +606,7 @@ ${b.offers ? `<section class="soft"><div class="wrap">${sh('What we do', '提供
 ${b.items ? `<div class="chips rv" style="margin-top:32px">${services.map((s) => `<a href="${s[4]}">${s[0]}</a>`).join('')}</div>` : ''}</div></section>` : ''}
 <section${b.offers ? '' : ' class="soft"'}><div class="wrap">${sh(...(b.strengthsTitle || ['Strength', '私たちの強み']))}
 <div class="bz-st">${b.strengths.map(([h, p, img], i) => `<div class="rv">${img ? `<img src="${BZ(img)}" alt="" loading="lazy">` : ''}<b>${String(i + 1).padStart(2, '0')}</b><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>
-${b.team ? `<div class="bz-team rv"><img src="${BZ(b.team)}" alt="${b.short}のメンバー" loading="lazy"></div>` : ''}</div></section>
+${b.team ? `<div class="bz-team rv"><img src="${BZ(b.team)}" alt="${b.teamAlt || b.short + 'のメンバー'}" loading="lazy"></div>` : ''}</div></section>
 ${b.extra || ''}
 ${bizPlusSec(b.id)}
 <section class="soft"><div class="wrap">${sh('Service', '関連サービス', 'service.html')}
