@@ -1,6 +1,7 @@
 // Static page generator: `node build.mjs` writes *.html next to this file.
 // Layout frame follows hakuhodo.co.jp (opening → hero slider → News cards → Pick up → Business tiles → sitemap footer);
 // brand, copy and photos come from the current media-b.com (saved under ./assets).
+import { STOCK_ALT, STOCK_DEDUP_PAGES } from './data/stock-alt.mjs';
 import { writeFileSync, mkdirSync, existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -198,6 +199,25 @@ const STORY_PENDING = [];
 const storyMark = (key, n, en, ja) => `<!--STORY:${key || ''}|${n}|${en}|${ja}-->`;
 // 課題解決ページの帯に出す STARLIGHT の連載（合うものだけ。ないページは帯なし）
 const SL_SOL = { 'cyber-security': 'ai-it', 'office-move': 'ai-it', 'no-inquiry': 'ai-it', meeting: 'ai-it', storefront: 'ai-it', 'paper-cost': 'toolbox', downtime: 'toolbox', 'energy-cost': 'toolbox', 'air-quality': 'toolbox' };
+// --- フリー素材の重複をなくす（2026-12-04）。ページを書き出した順に、先に使ったページが元の写真を持つ
+const STOCK_USED = new Set();
+const stockFile = (n) => ['.webp', '.jpg', '.png'].map((e) => n + e).find((f) => existsSync(join(OUT, 'assets/stock', f)));
+const dedupStock = (html) => {
+  const a = html.indexOf('<main'), b = html.indexOf('</main>');
+  if (a < 0 || b < 0) return html;
+  const main = html.slice(a, b).replace(/<[a-zA-Z][^>]*assets\/stock\/[^>]*>/g, (tag) => {
+    const bases = [...new Set([...tag.matchAll(/assets\/stock\/([a-z0-9-]+?)\.(?:jpg|webp|png)/g)].map((m) => m[1]))];
+    for (const base of bases) {
+      if (!STOCK_USED.has(base)) { STOCK_USED.add(base); continue; }
+      const alt = (STOCK_ALT[base] || []).find((x) => !STOCK_USED.has(x) && stockFile(x));
+      if (!alt) continue;
+      STOCK_USED.add(alt);
+      tag = tag.split(`assets/stock/${base}.`).map((x, i) => (i ? x.replace(/^(?:jpg|webp|png)/, '') : x)).join(`assets/stock/${stockFile(alt)}`);
+    }
+    return tag;
+  });
+  return html.slice(0, a) + main + html.slice(b);
+};
 const page = (file, title, desc, body, { noCta = false, splashOn = false, css = '', cls = '', noindex = false } = {}) => {
   if (!noindex) sitemap.push(file);
   if (body.includes('<!--STORY:')) STORY_PENDING.push(file);
@@ -217,6 +237,8 @@ const page = (file, title, desc, body, { noCta = false, splashOn = false, css = 
   }
   // AIコンシェルジュ ヒカリの浮きボタン（右下。課題ページの「この課題を相談する」ボタンがあるときは、その上に）
   if (HIKARI_URL && !['vision.html', 'contact.html', 'thanks.html'].includes(file)) html = html.replace('<nav class="dock"', hkLink(file, 'hk-fab' + (body.includes('class="fcta"') ? ' hk-up' : ''), '<small>AIに相談</small><b>ヒカリ</b>', 'AIコンシェルジュ ヒカリに相談する') + '<nav class="dock"');
+  // フリー素材は同じ写真を2回使わない（2026-12-04 黒田さん指示）。メニューから行くページの本文で、2回目以降に出てくる写真は data/stock-alt.mjs の同じテーマの別写真に差し替える
+  if (STOCK_DEDUP_PAGES.includes(file)) html = dedupStock(html);
   // pages in a subfolder (e.g. blog/<slug>.html): prefix relative links with ../
   const up = '../'.repeat(file.split('/').length - 1);
   if (up) {
@@ -497,7 +519,10 @@ const GROUP_BIZ = [
 // 分野: [id, 英字, 名前, 写真（任意）]
 const GROUP_FIELDS = [['oa', 'OA / ICT / Trading', 'OA・ICT・商社'], ['edu', 'Education', '教育'], ['sports', 'Sports &amp; Health', 'スポーツ・健康'], ['succession', 'Business Succession', '事業承継'], ['agri', 'Food &amp; Agriculture', '食・農'], ['food', 'Restaurants', '飲食', [['assets/business/food-kitchencar-1200.jpg', 'キッチンカー 肉処 千代'], ['assets/business/food-yakiniku-1200.jpg', '肉処 千与'], ['assets/business/food-marimo-1200.jpg', 'marimo cafe &amp; dining']]]];
 const extA = (h) => (/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : '');
-const bizLink = ([n, p, h]) => (h ? `<a href="${h}"${extA(h)} class="bz-link rv"><b>${n}</b><span>${p}</span><i>VIEW</i></a>` : `<div class="bz-link rv"><b>${n}</b>${p ? `<span>${p}</span>` : ''}</div>`);
+// グループ各社のイラスト（会社案内 4-5ページ「メディアブレイングループの目指す社会」から切り出し。2026-12-04）
+const GRP_ILL = (id) => `assets/group-ill/${id === 'academy' ? 'united' : id}.webp`;
+const bizIco = (f, co) => (f === 'food' ? '' : `<img class="bz-ico" src="${GRP_ILL(co)}" alt="" loading="lazy" width="600" height="600">`);
+const bizLink = ([n, p, h, f, co]) => (h ? `<a href="${h}"${extA(h)} class="bz-link rv">${bizIco(f, co)}<b>${n}</b><span>${p}</span><i>VIEW</i></a>` : `<div class="bz-link rv">${bizIco(f, co)}<b>${n}</b>${p ? `<span>${p}</span>` : ''}</div>`);
 // 文字だけのグループ会社カード（partner.html）
 const grpCard = (c, i) => { const tag = c.href ? 'a' : 'div'; return `<${tag} class="grp-c rv"${c.href ? ` href="${c.href}"${extA(c.href)}` : ''}><i>${String(i + 1).padStart(2, '0')}</i><h3>${c.name}</h3><p>${c.desc}</p>${c.href ? `<span>${/^https?:/.test(c.href) ? c.href.replace(/^https?:\/\//, '').replace(/\/$/, '') + ' ↗' : c.link || 'VIEW →'}</span>` : ''}</${tag}>`; };
 
@@ -1172,13 +1197,12 @@ ${bookNews.length ? `<section class="soft"><div class="wrap">${sh('News', '書�
 {
   const fieldOf = (id) => GROUP_FIELDS.find((f) => f[0] === GROUP_BIZ.find((z) => z[4] === id)[3]);
   const coCard = (c, i) => { const brands = GROUP_BIZ.filter((z) => z[4] === c.id && z[0] !== c.name); const ext = /^https?:/.test(c.href || '');
-    return `<article id="${c.id}" class="grp-k rv"><div class="grp-k-im">${c.img ? `<img src="${c.img[0]}" alt="${c.img[1]}" loading="lazy">` : `<span>${c.en}</span>`}</div><div class="grp-k-tx"><div class="grp-k-m"><i>${String(i + 1).padStart(2, '0')}</i><small>${fieldOf(c.id)[2]}</small></div><h3>${c.name}</h3><p class="grp-k-d">${c.desc}</p>${c.more ? `<p>${c.more}</p>` : ''}${brands.length ? `<ul class="grp-k-b">${brands.map(([n, , h]) => `<li>${h ? `<a href="${h}"${extA(h)}>${n}</a>` : n}</li>`).join('')}</ul>` : ''}${c.href ? `<a class="grp-k-l" href="${c.href}"${extA(c.href)}>${ext ? c.href.replace(/^https?:\/\//, '').replace(/\/$/, '') + ' ↗' : (c.link || 'VIEW') + ' →'}</a>` : ''}</div></article>`; };
+    return `<article id="${c.id}" class="grp-k rv">${c.img ? `<div class="grp-k-im"><img src="${c.img[0]}" alt="${c.img[1]}" loading="lazy"></div>` : `<div class="grp-k-im ill"><img src="${GRP_ILL(c.id)}" alt="" loading="lazy" width="600" height="600"><span>${c.en}</span></div>`}<div class="grp-k-tx"><div class="grp-k-m"><i>${String(i + 1).padStart(2, '0')}</i><small>${fieldOf(c.id)[2]}</small></div><h3>${c.name}</h3><p class="grp-k-d">${c.desc}</p>${c.more ? `<p>${c.more}</p>` : ''}${brands.length ? `<ul class="grp-k-b">${brands.map(([n, , h]) => `<li>${h ? `<a href="${h}"${extA(h)}>${n}</a>` : n}</li>`).join('')}</ul>` : ''}${c.href ? `<a class="grp-k-l" href="${c.href}"${extA(c.href)}>${ext ? c.href.replace(/^https?:\/\//, '').replace(/\/$/, '') + ' ↗' : (c.link || 'VIEW') + ' →'}</a>` : ''}</div></article>`; };
   page('group.html', 'MBグループ｜グループ会社9社と12事業', 'メディアブレインのグループ会社9社。メディアブレイン、山紫堂、メディコス、奥田商会、オークフィールド、タスクライズ、メディアブレインアグリエール、センヨフーズ、メディアブレインユナイテッドアカデミー。グループ会社とメディアブレインの事業をあわせて12事業です。', `
 <section class="grp-fv"><div class="grp-fv-im">${ofi(11, 'メディアブレインの社員', '50% 35%', '100vw', false)}</div><div class="wrap"><div class="grp-fv-tx"><div class="crumb"><a href="index.html">HOME</a> / MBグループ</div><div class="en-l">MB GROUP</div><h1>MBグループ</h1><p>モノを売る会社ではなく、お客様のコトを起こす会社として。グループ会社とメディアブレインの事業をあわせて12事業で、挑戦する人と地域を支えます。</p></div></div></section>
 <section><div class="wrap grp-cc"><div class="rv"><div class="en-l">Concept</div><h2>モノを売る会社から、<br><em>コトを起こす会社</em>へ。</h2></div><div class="rv"><p class="lead">メディアブレインは「しあわせの好循環スパイラル」を理念に掲げ、OA機器・ICTの総合商社として、お客様や地域とともに歩んできました。グループ会社とメディアブレインの事業をあわせて12事業で、挑戦する人と地域を支えます。</p>
 <dl class="grp-n"><div><dt>グループ会社</dt><dd>${GROUP_COS.length}<small>社</small></dd></div><div><dt>事業</dt><dd>${GROUP_BIZ.length}<small>事業</small></dd></div><div><dt>分野</dt><dd>${GROUP_FIELDS.length}<small>分野</small></dd></div></dl>
 <ul class="grp-tags">${GROUP_FIELDS.map(([id, , ja]) => `<li><a href="#f-${id}">${ja}</a></li>`).join('')}</ul></div></div></section>
-<section class="brc-sec"><div class="wrap"><figure class="brc rv"><a href="assets/brochure-group-2400.webp" target="_blank" rel="noopener"><img src="assets/brochure-group-1200.webp" srcset="assets/brochure-group-1200.webp 1200w, assets/brochure-group-2400.webp 2400w" sizes="(max-width:1200px) 100vw, 1200px" alt="メディアブレイングループの目指す社会。メディアブレイン、山紫堂、メディコス、タスクライズ、メディアブレインユナイテッドアカデミー、奥田商会、メディアブレインアグリエール、センヨフーズ、オークフィールドの9社を、ひとつの街のイラストで紹介した図" loading="lazy" width="2400" height="1707"></a><figcaption>メディアブレイングループの目指す社会。<small>（会社案内より・クリックで拡大）</small></figcaption></figure></div></section>
 <section class="soft" id="companies"><div class="wrap">${sh('Group Companies', 'グループ会社 9社')}
 <div class="grp-ks">${GROUP_COS.map(coCard).join('')}</div></div></section>
 <section id="fields"><div class="wrap">${sh('Fields', '分野ごとの事業（12事業）')}

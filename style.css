@@ -3241,3 +3241,9 @@ section.bz-row h2{font-size:clamp(20px,2.2vw,28px)!important}
 .kx-mosaic{margin:28px 0 0;max-width:360px}.kx-mosaic img{width:100%;height:auto;display:block;box-shadow:0 10px 30px rgba(0,0,0,.12)}.kx-mosaic figcaption{margin-top:10px;font-size:13px;color:#666}
 @media (max-width:900px){.kx-mosaic{margin:20px auto 0}}
 .brc-sec{padding-block:48px 0}.brc{margin:0}.brc a{display:block}.brc img{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 12px 36px rgba(0,0,0,.1)}.brc figcaption{margin-top:12px;font-weight:700;font-size:15px}.brc figcaption small{margin-left:.5em;font-weight:400;color:#888;font-size:12px}
+/* グループ各社のイラスト（会社案内から）。写真のない会社のカードと、分野ごとの事業 */
+.grp-k-im.ill{position:relative;background:#fff}
+.grp-k-im.ill img{width:auto;height:92%;object-fit:contain}
+.grp-k-im.ill span{position:absolute;left:12px;bottom:8px;padding:0;font-size:12px;letter-spacing:.14em}
+.bz-link .bz-ico{width:64px;height:64px;border-radius:50%;object-fit:cover;margin-bottom:10px}
+
