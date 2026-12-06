@@ -1935,7 +1935,7 @@ ${ofStrip([[2, '', '84% 40%'], [9, '', '62% 45%'], [6, '', '54% 40%'], [1, '', '
 <section class="soft"><div class="wrap">
 ${sh('Pick up', '注目のコンテンツ')}
 <div class="pick">
-<a class="pcard hotc entre-banner" href="e1000.html#entre-join"><div class="hn" aria-hidden="true">1000</div><div class="tx"><small>ENTREPRENEURSHIP 1000</small><b>「この街をこうしたい」<br>その想いから、始めよう。</b><span>挑戦に参加する →</span></div></a>
+<a class="pcard e1k entre-banner" href="e1000.html#entre-join">${ofi(11, '', 'center 30%')}<div class="e1k-top"><i></i>ENTRE 1000</div><div class="hn" aria-hidden="true"><em>1</em>000</div><div class="tx"><small>ENTREPRENEURSHIP 1000</small><b>「この街をこうしたい」<br>その想いから、始めよう。</b><span>挑戦に参加する →</span></div></a>
 <div class="pcol"><a class="pcard gpc rv" href="service.html#k-sales"><img class="gl" src="${A('gp-logo-horizontal.png')}" alt="GROWTH PLUS+"><div class="tx"><small>NEW SERVICE</small><b>営業にAIを実装する。<br><span>社員の幸せと営業成果を、両立させる。</span></b></div></a>
 <a class="pcard rv" href="book.html">${ofi(10, '', '60% 40%')}<div class="tx"><small>BOOK</small><b>「人生」も「会社」も一度ぜんぶ失ったからズバ抜けて働きがいのある職場を作ってみた</b></div></a></div>
 </div>

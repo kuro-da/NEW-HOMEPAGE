@@ -3259,3 +3259,17 @@ section.bz-row h2{font-size:clamp(20px,2.2vw,28px)!important}
 .grp-k-im.ill span{position:absolute;left:12px;bottom:8px;padding:0;font-size:12px;letter-spacing:.14em}
 .bz-link .bz-ico{width:64px;height:64px;border-radius:50%;object-fit:cover;margin-bottom:10px}
 
+
+/* トップ: ENTRE 1000 バナー（黒基調・社員写真・ENTREページの赤） */
+.pick .pcard.e1k{background:#0f0f11;border-bottom:2px solid #e14b38;isolation:isolate}
+.pick .pcard.e1k img{left:32%;width:68%;object-position:center 30%;opacity:.9;filter:grayscale(.3) contrast(1.05)}
+.pick .pcard.e1k::after{z-index:1;background:linear-gradient(90deg,#0f0f11 30%,rgba(15,15,17,.8) 52%,rgba(15,15,17,.15) 100%),linear-gradient(0deg,rgba(15,15,17,.75),transparent 45%)}
+.pick .pcard.e1k .e1k-top{position:absolute;left:28px;top:26px;z-index:2;display:flex;align-items:center;gap:12px;font-family:var(--en);font-weight:700;font-size:12px;letter-spacing:.3em}
+.pick .pcard.e1k .e1k-top i{width:32px;height:2px;background:#e14b38}
+.pick .pcard.e1k .hn{position:absolute;left:22px;right:auto;top:48px;z-index:2;display:block;font-family:var(--en);font-weight:700;font-style:normal;font-size:clamp(84px,8.6vw,138px);line-height:1;letter-spacing:-.06em;color:#fff;-webkit-text-stroke:0;transform:none;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.pick .pcard.e1k .hn em{font-style:normal;color:#e14b38}
+.pick .pcard.e1k:hover .hn{transform:translateX(6px)}
+.pick .pcard.e1k .tx small{color:#ffb8aa}
+.pick .pcard.e1k .tx > span{background:#e14b38;border-color:#e14b38;color:#fff;padding:10px 16px;transition:background .3s,color .3s}
+.pick .pcard.e1k:hover .tx > span{background:#fff;border-color:#fff;color:#0f0f11}
+@media (max-width:760px){.pick .pcard.e1k img{left:0;width:100%;opacity:.55}.pick .pcard.e1k::after{background:linear-gradient(0deg,#0f0f11 20%,rgba(15,15,17,.55) 70%,rgba(15,15,17,.35))}.pick .pcard.e1k .hn{font-size:min(24vw,110px)}}
