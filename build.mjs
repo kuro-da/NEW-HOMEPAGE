@@ -190,7 +190,7 @@ const faqSec = (faq, cls = '') => faq?.length ? `<section${cls}><div class="wrap
 const G360 = [
   { n: 'GROWTH PLUS+', en: 'SALES', h: '営業が育ち、売上が伸びる', p: '一人ひとりの成長を支える、営業の成長支援アプリケーション。AIが個性に合わせて声をかけ、朝・昼・夜の短いサイクルで行動を習慣に変えます。', href: 'sites/growth/index.html', img: 'stock/svc-sales2.webp' },
   { n: 'GROWTH LAB', en: 'SHOP', h: '山梨のお店を、デジタルで育てる', p: 'まずはGoogleマップ（MEO）診断で、ビジネスプロフィール・地図での表示・口コミを調べ、KGI・KPIまで入った現状レポートをお渡しします。お店の現場を知る私たちが、一緒に考えます。', href: 'sites/growth-lab/index.html', img: 'business/food-marimo-1200.jpg', imgAlt: 'marimo café & dining の店舗' },
-  { n: 'GROWTH PRINTER', en: 'PRINT', sub: 'Gプリ', h: '初期費用0円で、プリンターを', p: '本体費用と導入費用が無料で、初期費用0円で導入できるプリンターのサービス（導入には一部条件があります）。', href: 'products/gift-printer.html', img: 'stock/jp-accounting.webp' },
+  { n: 'GROWTH PRINTER', en: 'PRINT', sub: 'Gプリ', h: '初期費用0円で、プリンターを', p: '本体費用と導入費用が無料で、初期費用0円で導入できるプリンターのサービス（導入には一部条件があります）。', href: 'products/gift-printer.html', img: 'products/gprint-hero.jpg' },
   { n: 'GROWTH CYBER PROTECT', en: 'SECURITY', h: '会社の情報を、守り続ける', p: 'Acronis のセキュリティとバックアップを使い、ウイルス対策・パソコンの管理・データの復元を1つの画面で。1台・月額500円（税抜）から始められます。', href: 'growth-cyber-protect.html', img: 'stock/svc-security.webp' },
   { n: 'GROWTH MEDIA', en: 'MEDIA', sub: '社内報', h: '会社の想いを、伝わる形に', p: '紙の社内報、デジタルブック、Webまで。会社の考え方と社員の様子を伝える社内報を、企画から制作します。', href: 'newsletter-service.html', img: 'stock/jp-booklet.webp' },
 ];
