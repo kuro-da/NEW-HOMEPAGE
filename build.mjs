@@ -32,7 +32,7 @@ const A = (f) => `assets/${f}`;
 // TOPスライド: 業種ごとの「こうなりたい」→ 各業種ページへ [リンク, 写真, 位置, 英字, 業種, 一言, ボタン]
 const HERO_FIELDS = [
   ['industry/care.html', 'jp-care2', '50% 35%', 'MEDICAL &amp; CARE', '医療・介護の現場', '記録・連絡・人手不足。ケアに向き合う時間を、ITとAIで取り戻す。', '医療・介護の課題解決を見る'],
-  ['industry/retail.html', 'svc-retail', '62% 55%', 'FOOD &amp; RETAIL', '飲食店・お店', '予約・注文・集客・人手。お店の「もっと」を、仕組みで支える。', '飲食・小売の課題解決を見る'],
+  ['industry/retail.html', 'pk-shop-3', '50% 30%', 'FOOD &amp; RETAIL', '飲食店・お店', '予約・注文・集客・人手。お店の「もっと」を、仕組みで支える。', '飲食・小売の課題解決を見る'],
   ['industry/edu.html', 'pk-school-2', '50% 40%', 'SCHOOL &amp; EDUCATION', '学校・教育の現場', 'ICT環境から校務の効率化まで。先生が子どもと向き合える学校へ。', '学校・教育の課題解決を見る'],
   ['industry/public.html', 'pk-counter-1', '50% 35%', 'PUBLIC SECTOR', '自治体・公共機関', '窓口・書類・情報発信。住民サービスをDXで、もっとやさしく。', '自治体・公共の課題解決を見る'],
   ['industry/office.html', 'pk-teamtalk-1', '50% 35%', 'BUSINESS', '企業', '複合機からAI・営業支援・人財育成まで。経営と働く人を、まるごと支える。', '一般オフィスの課題解決を見る'],
