@@ -29,6 +29,14 @@ import { NEW_JOBS, JOB_NOTES, MID_JOBS, SUPPORT_JOB, JOB_DATE, JOB_PAGE, jobKey,
 const OUT = dirname(fileURLToPath(import.meta.url));
 const TEL = '055-268-2960';
 const A = (f) => `assets/${f}`;
+// TOPスライド: 業種ごとの「こうなりたい」→ 各業種ページへ [リンク, 写真, 位置, 英字, 業種, 一言, ボタン]
+const HERO_FIELDS = [
+  ['industry/care.html', 'jp-care2', '50% 35%', 'MEDICAL &amp; CARE', '医療・介護の現場', '記録・連絡・人手不足。ケアに向き合う時間を、ITとAIで取り戻す。', '医療・介護の課題解決を見る'],
+  ['industry/retail.html', 'svc-retail', '62% 55%', 'FOOD &amp; RETAIL', '飲食店・お店', '予約・注文・集客・人手。お店の「もっと」を、仕組みで支える。', '飲食・小売の課題解決を見る'],
+  ['industry/edu.html', 'pk-school-2', '50% 40%', 'SCHOOL &amp; EDUCATION', '学校・教育の現場', 'ICT環境から校務の効率化まで。先生が子どもと向き合える学校へ。', '学校・教育の課題解決を見る'],
+  ['industry/public.html', 'pk-counter-1', '50% 35%', 'PUBLIC SECTOR', '自治体・公共機関', '窓口・書類・情報発信。住民サービスをDXで、もっとやさしく。', '自治体・公共の課題解決を見る'],
+  ['industry/office.html', 'pk-teamtalk-1', '50% 35%', 'BUSINESS', '企業', '複合機からAI・営業支援・人財育成まで。経営と働く人を、まるごと支える。', '一般オフィスの課題解決を見る'],
+];
 const MBM = (cls = '') => `<img class="mbm${cls ? ' ' + cls : ''}" src="assets/mb-mark-w.png" alt="" aria-hidden="true" width="256" height="256">`; // 白の四角ロゴ（MB四角ロゴ_白）
 // 社内の写真（assets/office-2026/。2026-10-14 黒田さん提供・掲載許可済み）。office-<番号>-1600/800.webp。人物の名前・役職は書かない
 const OF = (n, w = 1600) => `assets/office-2026/office-${n}-${w}.webp`;
@@ -1845,20 +1853,22 @@ page('index.html', '山梨・甲府のOA・ICT、AI・DX支援', '山梨県甲�
 <div class="slider">
 <div class="slides">
 <div class="slide hero1 on" data-label="“こうなりたい”を、起こす会社。"><picture><source media="(max-width:760px)" srcset="${A('hero-sp-clean.webp')}"><img src="${A('hero1-clean.webp')}" alt="" fetchpriority="high"></picture>
-<div class="h1-in"><h1 class="h1-c">“こうなりたい”を、<br class="h1-br">起こす会社。</h1>
+<div class="h1-in"><h1 class="h1-c"><span class="h1-eb">OA・ICTとAIで、現場を変える伴走パートナー</span>“こうなりたい”を、<br class="h1-br">起こす会社。</h1>
 <p class="h1-sub">～ あなたとつくる、いまとミライ ～</p><p class="h1-alt">オルタナティブカンパニー</p>
 <img class="h1-logo" src="${A('logo.png')}" alt="メディアブレイン" width="320" height="55">
 <div class="h1-b" data-pos="hero"><a class="btn white" href="contact.html">お問い合わせ</a><a class="btn line-w" href="${RU('entry')}">採用に応募</a></div></div>
 <div class="h1-mid" aria-hidden="true"><b>オルタナティブカンパニー</b><img src="${A('logo.png')}" alt="" width="320" height="55"></div></div>
-<script>(()=>{const h=document.querySelector('.hero1');if(!h||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let p=0;try{p=sessionStorage.getItem('mb-splash')}catch(e){}const d=document.getElementById('splash')&&!p?2700:150;h.classList.add('pre');h.dataset.hold=d+11200;setTimeout(()=>h.classList.add('play'),d);addEventListener('pageshow',e=>{if(e.persisted){h.classList.remove('play');void h.offsetWidth;h.classList.add('play')}})})()</script>
+<script>(()=>{const h=document.querySelector('.hero1');if(!h||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let p=0;try{p=sessionStorage.getItem('mb-splash')}catch(e){}const d=document.getElementById('splash')&&!p?2700:150;h.classList.add('pre');h.dataset.hold=d+15500;setTimeout(()=>h.classList.add('play'),d);addEventListener('pageshow',e=>{if(e.persisted){h.classList.remove('play');void h.offsetWidth;h.classList.add('play')}})})()</script>
+${HERO_FIELDS.map(([href, img, pos, en, who, lead, go]) => `<a class="slide dark fld-s" href="${href}" data-label="${who}の“こうなりたい”を、起こす。"><img src="${A('stock/' + img + '.webp')}" alt="" loading="lazy" style="object-position:${pos}"><div class="cap"><span>${en}</span><b><em>${who}</em>の<br>“こうなりたい”を、起こす。</b><p>${lead}</p><i class="go">${go} →</i></div></a>`).join('\n')}
 <a class="slide gp-s" href="service.html#k-sales" data-label="GROWTH PLUS+ ― 営業にAIを実装する仕組みで、企業の成長発展と社員のしあわせが両立する社会を実現する"><div class="wrap gp-in"><div class="gp-in-t"><img class="gl" src="${A('gp-logo-horizontal.png')}" loading="lazy" alt="GROWTH PLUS+ AI MANAGEMENT PARTNER"><span class="gp-pill">「日本でいちばん大切にしたい会社」大賞 審査員特別賞 受賞企業がつくった。</span><b class="t">営業にAIを実装する仕組みで<br>企業の成長発展と社員の<em>しあわせ</em>が<br>両立する社会を実現する</b><span class="en">GROW PEOPLE. GROW BUSINESS.</span><span class="go">サービスの詳細はこちら →</span></div><img class="ph" src="${A('gp-photo-hero.jpg')}" loading="lazy" alt=""></div></a>
 <a class="slide bk-s" href="book.html" data-label="『「人生」も「会社」も一度ぜんぶ失ったからズバ抜けて働きがいのある職場を作ってみた』絶賛発売中"><div class="bk-l"><small>ダイヤモンド社刊　著：黒田 啓彰（メディアブレイン代表）</small><b>「人生」も「会社」も<br>一度ぜんぶ失ったから<br><span>ズバ抜けて</span>働きがいのある<br>職場を作ってみた</b><p>信頼度マイナス200%からのリスタート。<br>どん底を経験したからこそ語れる、本物の職場改革。</p></div><div class="bk-r"><em>絶賛発売中！</em><img src="${A('book-cover.webp')}" loading="lazy" alt="書籍の表紙" width="640" height="925"><span class="go">詳細はこちら →</span></div></a>
 <a class="slide dark" href="company.html" data-label="仲間と共に、同じ方向へ。">${ofi(4, 'オフィスで笑顔で話す社員', '50% 40%', '100vw', false)}<div class="cap"><span>OUR TEAM</span><b>仲間と共に、同じ方向へ。</b></div></a>
 </div></div>
-<div class="ctrl"><div class="wrap"><div class="dots"><button aria-label="1"><i></i></button><button aria-label="2"><i></i></button><button aria-label="3"><i></i></button><button aria-label="4"><i></i></button></div>
+<div class="ctrl"><div class="wrap"><div class="dots">${Array.from({ length: 4 + HERO_FIELDS.length }, (_, k) => `<button aria-label="${k + 1}"><i></i></button>`).join('')}</div>
 <div class="arrows"><button class="prev" aria-label="前へ">←</button><button class="next" aria-label="次へ">→</button></div>
 <div class="tx"><b>PICK UP</b><span id="cap"></span></div></div></div>
 
+<p class="home-lead"><span>複合機・オフィス機器から、AI・DX、営業支援、ホームページ制作、人財育成まで。</span><span>企業も、医療・介護も、自治体も、飲食店も。それぞれの現場で一緒に動きます。</span></p>
 <section class="home-proof proof-photo" aria-labelledby="home-proof-title"><div class="wrap">
 <div class="home-proof-head"><h2 id="home-proof-title">受賞・登壇・メディア掲載</h2><div class="home-proof-nav"><a href="news.html">お知らせ一覧 →</a><button type="button" id="proof-pause" aria-controls="home-proof-track" hidden>一時停止</button></div></div>
 <div class="proof-window" id="home-proof-track" tabindex="0" aria-label="受賞・登壇・メディア掲載。横にスクロールできます"><div class="proof-belt">

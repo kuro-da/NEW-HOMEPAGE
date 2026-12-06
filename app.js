@@ -33,9 +33,9 @@ nav?.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remov
       document.getElementById('cap').textContent=slides[i].dataset.label;
       return;
     }
-    dots.forEach((d,k)=>{d.classList.remove('on');void d.offsetWidth;d.classList.toggle('on',k===i);d.style.setProperty('--dur',(ms||6000)+'ms')});
+    dots.forEach((d,k)=>{d.classList.remove('on');void d.offsetWidth;d.classList.toggle('on',k===i);d.style.setProperty('--dur',(ms||8000)+'ms')});
     document.getElementById('cap').textContent=slides[i].dataset.label;
-    clearTimeout(t);t=setTimeout(()=>go(i+1),ms||6000)};
+    clearTimeout(t);t=setTimeout(()=>go(i+1),ms||8000)};
   dots.forEach((d,k)=>d.addEventListener('click',()=>go(k)));
   document.querySelector('.prev').onclick=()=>go(i-1);document.querySelector('.next').onclick=()=>go(i+1);
   go(0, !manual && slides[0].classList.contains('hero1') ? +(slides[0].dataset.hold||9000) : 0);
