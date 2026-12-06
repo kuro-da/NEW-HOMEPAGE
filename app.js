@@ -1,8 +1,6 @@
-// opening splash (once per session, skippable)
+// opening splash (once per session, skippable; 2回目以降は splash 直後のインラインで描画前に消す)
 (()=>{
   const s=document.getElementById('splash');if(!s)return;
-  let seen=false;try{seen=sessionStorage.getItem('mb-splash')}catch(e){}
-  if(seen){s.remove();return}
   document.body.style.overflow='hidden';
   const end=()=>{s.classList.add('out');document.body.style.overflow='';try{sessionStorage.setItem('mb-splash','1')}catch(e){}setTimeout(()=>s.remove(),1000)};
   setTimeout(end,4200);s.addEventListener('click',end);
