@@ -39,9 +39,9 @@ const WALL = [
 const INTRO = [OF(4), IM('business/food-marimo-1.jpg'), OF(2), IM('works/medicos-1-1200.jpg'), OF(7), IM('business/food-yakiniku-1200.jpg'), OF(3), IM('story/crop/202606-p2-1.jpg'), OF(8), IM('business/food-kitchencar-1200.jpg'), OF(6), OF(10)];
 const INTRO_OFFSETS = [[0, 0], [-7, -3], [7, 3], [-3, 7], [4, -6], [-9, 5], [9, -5], [-5, -8], [5, 8], [-11, -1], [11, 1], [0, 10]];
 const TICKER = `${NAME}　Work is art.　メディアブレインで、はたらく。　`;
-// ENTRE 1000 のマニフェスト（e1000.html の原文から抜粋。言葉は変えない。2026-12-04 原文の「利益は目的ではない。手段である。」が「利益の先にあるもの」に変わったので合わせた）
+// ENTRE 1000 のマニフェスト（e1000.html の原文から抜粋。原文が変わったら合わせる。2026-12-04 原文の「利益は目的ではない。手段である。」が「利益の先にあるもの」に変わったので合わせた）
 const E1000 = [
-  ['それは単なる数字ではない。', '“生き方の選択肢”を、この社会に取り戻すための挑戦だ。'],
+  ['それは単なる数字ではない。', '一人ひとりの“こうなりたい”を、自分の手で起こせる社会をつくる挑戦だ。'],
   ['誰かに期待する前に、自分たちが、', 'この街の当事者になる。'],
   ['利益の', '先にあるもの'],
   ['挑戦した人間の価値は、', '決して失われない。'],
@@ -136,7 +136,7 @@ const html = `<!doctype html>
 <section class="wg-e1000" id="e1000"><div class="zk-w">
 <p class="wg-e-k rv">ENTREPRENEURSHIP 1000</p>
 <h2 class="wg-e-h rv">1000社。<br>1000人のアントレプレナー。</h2>
-<p class="wg-e-lead rv">私たちが本気でやろうとしていることは、ただの事業拡大でも、成功者を増やすことでもない。</p>
+<p class="wg-e-lead rv">そのための、アントレプレナーシップの醸成。</p>
 <ol class="wg-e-list">${E1000.map(([a, b], i) => `<li class="rv"><i>${String(i + 1).padStart(2, '0')}</i><p>${a}<br><em>${b}</em></p></li>`).join('')}</ol>
 <p class="wg-e-q rv">その事業は、その挑戦は、<br><em>生きる力を回しているか。</em></p>
 <a class="zk-b rv" href="../../e1000.html" target="_blank" rel="noopener">マニフェスト全文を読む →</a></div></section>

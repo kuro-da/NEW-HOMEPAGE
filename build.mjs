@@ -1482,8 +1482,8 @@ ${ch(3, 'Discovery', '「これは、<br><span class="nw">誰にでもできる�
 
 <section class="ns-mani"><div class="wrap">
 <p class="ns-en rv">MANIFESTO</p>
-<p class="ns-big rv">誰かがつくったルールの中で、<br>誰かが決めた正解に従いながら、<br>文句を言い、諦め、流されていく<br><em>人生じゃなくていい。</em></p>
-<p class="ns-p rv">「この街をこうしたい」「こんな未来を残したい」そう思った人間が、自分の意思で立ち上がり、自分の手で現実を変えていく。メディアブレインが掲げる ENTREPRENEURSHIP 1000 は、“生き方の選択肢”を、この社会に取り戻すための挑戦です。</p>
+<p class="ns-big rv">自分の“こうなりたい”を、<br>自分の手で起こす。<br><em>そんな生き方を、選んでいい。</em></p>
+<p class="ns-p rv">「この街をこうしたい」「こんな未来を残したい」。その“こうなりたい”を胸に、自分の意思で一歩を踏み出し、自分の手で現実を変えていく。そのためのアントレプレナーシップを、一人ひとりの中に育てていく。メディアブレインが掲げる ENTREPRENEURSHIP 1000 は、一人ひとりの“こうなりたい”を、自分の手で起こせる社会をつくる挑戦です。</p>
 <p class="rv"><a class="ns-ln" href="e1000.html">ENTREPRENEURSHIP 1000 のマニフェストを読む →</a></p></div></section>
 
 <section class="soft"><div class="wrap">${sh('Why Here', 'なぜ、ここで目指すのか')}
@@ -1541,7 +1541,7 @@ const CR_PAGES = [
     title: 'キャリア採用｜起業家を目指す人へ', desc: 'メディアブレインのキャリア採用。「1000社1000人の志の創出」を掲げる会社で、事業をつくる経験を積みたい方へ。給与・待遇は応相談。',
     hero: [11, 'メディアブレインの社員', '50% 40%'], msgImg: [8, 'オフィスでの一コマ', '45% 35%'], cta: [6, '打合せで話す社員', '54% 40%'],
     h: '<span class="nw">1000人の</span><span class="nw">アントレプレナー。</span><br><span class="nw">その一人へ。</span>', lead: 'メディアブレインは「1000社1000人の志の創出」を掲げています。いつか自分の事業を起こしたい方、事業をつくる経験を積みたい方を歓迎します。給与・待遇は応相談です。',
-    big: ['“生き方の選択肢”を、この社会に取り戻すための挑戦だ。', 'ENTREPRENEURSHIP 1000', 'e1000.html'],
+    big: ['一人ひとりの“こうなりたい”を、自分の手で起こせる社会をつくる挑戦だ。', 'ENTREPRENEURSHIP 1000', 'e1000.html'],
     msg: '代表・黒田は、著書『「人生」も「会社」も一度ぜんぶ失ったから ズバ抜けて働きがいのある職場を作ってみた』で、どん底からの再起を書いています。山梨の次世代に向けて「山梨で起業しよう！」と講演活動も行っています。',
     quotes: [['挑戦した人間の価値は、決して失われない。', 'ENTREPRENEURSHIP 1000', 'e1000.html'], ['一つが終わってもいい。終わらせなければいい。', 'ENTREPRENEURSHIP 1000', 'e1000.html'], ['今やらなければ、いつやるのか。今やらなければ、一生やらない。', '人道「動いたからこそ、見える景色がある」', 'jindo/ugoita-kara-mieru.html'], ['最大限の努力をして、あとは天命を待つ', '人道「我の力にあらず」', 'jindo/ware-no-chikara-ni-arazu.html']],
     roles: [['この街の当事者として動く', '「誰かがやるだろう」ではなく、自分たちが、この街の当事者になる。担当する仕事を、自分の事業のつもりで動かします。'], ['事業の現場を知る', 'OA卸・直販・ICT・Web・飲食、そしてグループ会社。12の事業の現場から、事業がどう回っているかを学べます。'], ['挑戦を形にする', '一社の小さな一歩が、新たな事業、新たな雇用につながる。ENTREPRENEURSHIP 1000 が描く流れを、一緒に動かします。'], ['利益の使い道を考える', '利益は目的ではなく、手段。その利益をどこに、誰のために使うのかを考えられる人になります。']],
@@ -1670,13 +1670,13 @@ var wk=D.wk[tp]||[],w=sec.querySelector('[data-th=wk]');if(wk.length){w.href=wk[
 
 // ---------- ENTREPRENEURSHIP 1000（2026-10-29 黒田さん「前のほうがいい」で本番デザインに戻した。新デザイン案は e1000-v2.html） (manifesto; text from 「私たちが本気でやろうとしていることは」) ----------
 const ln = (...t) => t.map((x) => `<span class="rv">${x}</span>`).join('');
-page('e1000.html', 'ENTREPRENEURSHIP 1000', '1000社。1000人のアントレプレナー。私たちが本気でやろうとしていること。', `
+page('e1000.html', 'ENTREPRENEURSHIP 1000', '1000社。1000人のアントレプレナー。そのためのアントレプレナーシップの醸成。一人ひとりの“こうなりたい”を、事業として起こしていく挑戦です。', `
 
 <section class="entre-opening" aria-labelledby="entre-title">
   <picture><source media="(max-width:760px)" srcset="assets/office-2026/office-11-800.webp"><img src="assets/office-2026/office-11-1600.webp" alt="" fetchpriority="high"></picture>
   <div class="wrap entre-opening-copy"><p class="entre-name">ENTREPRENEURSHIP <strong>1000</strong></p>
   <h1 id="entre-title">この街の未来を、<br><em>自分の手でつくる。</em></h1>
-  <p>山梨から、1000社と1000人のアントレプレナーを。<br>「この街をこうしたい」という一人の意志から、すべては始まる。</p>
+  <p>1000社。1000人のアントレプレナー。<br>そのためのアントレプレナーシップを、山梨から。<br>「この街をこうしたい」という一人の“こうなりたい”から、すべては始まる。</p>
   <div class="entre-actions"><a class="btn" href="#entre-join">この挑戦に参加する →</a><a class="btn line-w" href="#entre-manifesto">マニフェストを読む ↓</a></div></div>
 </section>
 
@@ -1685,20 +1685,20 @@ page('e1000.html', 'ENTREPRENEURSHIP 1000', '1000社。1000人のアントレプ
 <section class="ch ph" id="entre-manifesto" style="--bg:url(assets/p-mind.jpg)"><div class="wrap">
 <div class="no rv">01 ／ MANIFESTO</div>
 <h2 class="rv">それは単なる数字ではない。</h2>
-<h2 class="rv hot-t">“生き方の選択肢”を、<br>この社会に取り戻すための挑戦だ。</h2>
-<div class="txt">${ln('誰かがつくったルールの中で、誰かが決めた正解に従いながら、文句を言い、諦め、流されていく人生じゃなくていい。')}
-${ln('「この街をこうしたい」「こんな未来を残したい」そう思った人間が、自分の意思で立ち上がり、自分の手で現実を変えていく。')}</div></div></section>
+<h2 class="rv hot-t">一人ひとりの“こうなりたい”を、<br>自分の手で起こせる社会をつくる挑戦だ。</h2>
+<div class="txt">${ln('誰かが決めた正解に、合わせるだけの人生じゃなくていい。自分の“こうなりたい”は、自分の手で起こせる。')}
+${ln('「この街をこうしたい」「こんな未来を残したい」。その“こうなりたい”を胸に、自分の意思で一歩を踏み出し、自分の手で現実を変えていく。そのためのアントレプレナーシップを、一人ひとりの中に育てていく。')}</div></div></section>
 
 <section class="ch ph grp" style="--bg:url(assets/office-2026/office-11-1600.webp);--bg-sp:url(assets/office-2026/office-11-800.webp)"><div class="wrap">
 <div class="no rv">02 ／ 当事者</div>
 <h2 class="rv">誰かに期待する前に、<br>自分たちが、<em>この街の当事者</em>になる。</h2>
-<p class="rv">それが、私たちの考えるまちづくりだ。私たちは、行政に不平不満を言う側には立たない。「誰かがやるだろう」ではなく、自分たちが、この街の当事者になる。</p></div></section>
+<p class="rv">それが、私たちの考えるまちづくりだ。「誰かがやるだろう」ではなく、自分たちから動く。この街の“こうなりたい”を、自分ごととして起こしていく。</p></div></section>
 
 <section class="ch ph" style="--bg:url(assets/c-medicos.jpg)"><div class="wrap">
 <div class="no rv">03 ／ PROFIT</div>
 <h2 class="rv xl">利益の<em>先</em>にあるもの</h2>
-<p class="rv">私たちは、事業を通じて利益を追うことを否定しない。むしろ、価値を生み出した結果として、利益を得ることは当然だ。しかし、私たちは知っている。その利益を、どこに使うのか。誰のために使うのか。そこに、企業の存在価値が問われる。</p>
-<p class="rv">私たちは、自らの意思で稼ぎ、自らの意思で、この街に投資する。</p></div></section>
+<p class="rv">私たちは、事業を通じて利益を生むことを大切にしている。利益は、価値を生み出した結果だ。そして本当に大切なのは、その利益を、どこに使うのか。誰のために使うのか。そこに、企業の存在価値がある。</p>
+<p class="rv">私たちは、自らの意思で稼ぎ、その利益を、この街の“こうなりたい”に投資する。</p></div></section>
 
 <section class="ch"><div class="wrap">
 <div class="no rv">04 ／ THE POWER OF 1000</div>
@@ -1721,12 +1721,12 @@ ${ln('「この街をこうしたい」「こんな未来を残したい」そ�
 
 <section class="ch ph" style="--bg:url(assets/p-intern.jpg)"><div class="wrap">
 <div class="no rv">06 ／ BREAK THE STRUCTURE</div>
-<h2 class="rv xl">「失敗したら終わり」という<br><em>構造を壊す。</em></h2>
+<h2 class="rv xl">「失敗したら終わり」から、<br><em>「何度でも起こせる」へ。</em></h2>
 <div class="pillars">
 <div class="rv"><b>01</b><h3>挑戦した人間が、<br>報われる社会。</h3></div>
 <div class="rv"><b>02</b><h3>倒れても、<br>また立ち上がれる環境。</h3></div>
 <div class="rv"><b>03</b><h3>人が、夢を<br>諦めなくていい仕組み。</h3></div></div>
-<p class="rv" style="margin-top:40px">そのために、<b style="color:#fff">1000の会社</b>を生み出す。これは理想論ではない。綺麗ごとでもない。私たちの出発点であり、どれだけ時代が変わっても変わることのない根拠である。</p></div></section>
+<p class="rv" style="margin-top:40px">そのために、<b style="color:#fff">1000の会社</b>を生み出し、そのためのアントレプレナーシップを醸成する。これは理想論ではない。私たちの出発点であり、どれだけ時代が変わっても変わることのない根拠である。</p></div></section>
 
 <section class="ch ph" style="--bg:url(assets/stock.jpg)"><div class="wrap cyc-w">
 <div><div class="no rv">07 ／ CIRCLE OF LIFE POWER</div>
@@ -1748,14 +1748,14 @@ ${ln('「この街をこうしたい」「こんな未来を残したい」そ�
 <div class="e2-side"><div class="e2-num" aria-hidden="true">${no}</div><div class="e2-en">${en}</div></div>
 <div class="e2-body">${body}</div>${img ? `<figure class="e2-fig rv"><img src="assets/${img[0]}" alt="" loading="lazy" style="object-position:${img[1] || '50% 50%'}"></figure>` : ''}</div></section>`;
   const e2ln = (...t) => t.map((x) => `<p class="e2-line rv">${x}</p>`).join('');
-  page('e1000-v2.html', 'ENTREPRENEURSHIP 1000（新デザイン案）', '1000社。1000人のアントレプレナー。私たちが本気でやろうとしていること。', `
+  page('e1000-v2.html', 'ENTREPRENEURSHIP 1000（新デザイン案）', '1000社。1000人のアントレプレナー。そのためのアントレプレナーシップの醸成。一人ひとりの“こうなりたい”を、事業として起こしていく挑戦です。', `
 <section class="e2-hero" id="e2-hero">
 <div class="e2-dots" id="e2-dots" aria-hidden="true"></div>
 <div class="e2-hc">
 <p class="e2-kicker"><span>アントレプレナーシップ</span>ENTREPRENEURSHIP</p>
 <div class="e2-1000" aria-label="1000"><span>1</span><span>0</span><span>0</span><span>0</span></div>
 <h1>1000社。<br class="sp">1000人のアントレプレナー。</h1>
-<p class="e2-lead">私たちが本気でやろうとしていることは、<br>ただの事業拡大でも、成功者を増やすことでもない。</p></div>
+<p class="e2-lead">そのための、<br>アントレプレナーシップの醸成。</p></div>
 <div class="e2-count" aria-hidden="true"><b id="e2-n">0000</b><span>/ 1000</span></div>
 <div class="e2-meta" aria-hidden="true"><span>Media Brain</span><span>Yamanashi, Japan</span><span>Since 2008</span></div>
 <div class="e2-scroll" aria-hidden="true">SCROLL</div></section>
@@ -1763,14 +1763,14 @@ ${ln('「この街をこうしたい」「こんな未来を残したい」そ�
 <div class="e2-marq" aria-hidden="true"><div>${'<span>ONE THOUSAND ENTREPRENEURS</span><i></i><span>1000 COMPANIES</span><i></i><span>1000 CHALLENGES</span><i></i><span>RUN THE CIRCLE OF LIFE POWER</span><i></i>'.repeat(2)}</div></div>
 
 ${E2_CH('01', 'Manifesto', `<h2 class="rv">それは単なる数字ではない。</h2>
-<h2 class="rv e2-red">“生き方の選択肢”を、<br>この社会に取り戻すための挑戦だ。</h2>
-${e2ln('誰かがつくったルールの中で、誰かが決めた正解に従いながら、文句を言い、諦め、流されていく人生じゃなくていい。', '「この街をこうしたい」「こんな未来を残したい」そう思った人間が、自分の意思で立ち上がり、自分の手で現実を変えていく。')}`, ['p-mind.jpg'])}
+<h2 class="rv e2-red">一人ひとりの“こうなりたい”を、<br>自分の手で起こせる社会をつくる挑戦だ。</h2>
+${e2ln('誰かが決めた正解に、合わせるだけの人生じゃなくていい。自分の“こうなりたい”は、自分の手で起こせる。', '「この街をこうしたい」「こんな未来を残したい」。その“こうなりたい”を胸に、自分の意思で一歩を踏み出し、自分の手で現実を変えていく。そのためのアントレプレナーシップを、一人ひとりの中に育てていく。')}`, ['p-mind.jpg'])}
 
 ${E2_CH('02', '当事者', `<h2 class="rv">誰かに期待する前に、<br>自分たちが、<em>この街の当事者</em>になる。</h2>
-${e2ln('それが、私たちの考えるまちづくりだ。私たちは、行政に不平不満を言う側には立たない。「誰かがやるだろう」ではなく、自分たちが、この街の当事者になる。')}`, ['office-2026/office-11-1600.webp', '50% 40%'])}
+${e2ln('それが、私たちの考えるまちづくりだ。「誰かがやるだろう」ではなく、自分たちから動く。この街の“こうなりたい”を、自分ごととして起こしていく。')}`, ['office-2026/office-11-1600.webp', '50% 40%'])}
 
 ${E2_CH('03', 'Profit', `<h2 class="rv e2-xl">利益は目的ではない。<br><em>手段である。</em></h2>
-${e2ln('私たちは、事業を通じて利益を追うことを否定しない。むしろ、価値を生み出した結果として、利益を得ることは当然だ。しかし、私たちは知っている。その利益を、どこに使うのか。誰のために使うのか。そこに、企業の存在価値が問われる。', '私たちは、自らの意思で稼ぎ、自らの意思で、この街に投資する。')}`)}
+${e2ln('私たちは、事業を通じて利益を生むことを大切にしている。利益は、価値を生み出した結果だ。そして本当に大切なのは、その利益を、どこに使うのか。誰のために使うのか。そこに、企業の存在価値がある。', '私たちは、自らの意思で稼ぎ、その利益を、この街の“こうなりたい”に投資する。')}`)}
 
 ${E2_CH('04', 'The Power of 1000', `<h2 class="rv">一社では小さな一歩。<br>1000社集まれば、<em>数千万円規模の意思</em>。</h2>
 ${e2ln('たとえば、各社が生み出した利益の中から、毎月わずか数万円を街づくりに使う。')}
@@ -1789,9 +1789,9 @@ ${e2ln('たとえば、各社が生み出した利益の中から、毎月わず
 <div class="e2-slab-t">${e2ln('もちろん、すべてがうまくいくわけではない。むしろ、うまくいかないことの方が多いかもしれない。時代は変わる。価値観も変わる。必要とされていた事業が、ある日突然、役目を終えることもある。', '挑戦した人間の価値は、決して失われない。', '終わりは、必ず訪れる。だが、それは“終焉”ではない。')}</div>
 <blockquote class="e2-q rv"><b>私たちには、1000の仲間がいる。<br>1000の挑戦がある。</b><p>一つが終わってもいい。<em>終わらせなければいい。</em><br>別の場所で、別の形で、また価値を生み出せばいい。<br>その人の価値は、絶対に消えない。</p></blockquote></div></section>
 
-${E2_CH('06', 'Break the Structure', `<h2 class="rv e2-xl">「失敗したら終わり」という<br><em>構造を壊す。</em></h2>
+${E2_CH('06', 'Break the Structure', `<h2 class="rv e2-xl">「失敗したら終わり」から、<br><em>「何度でも起こせる」へ。</em></h2>
 <div class="e2-pil">${['挑戦した人間が、<br>報われる社会。', '倒れても、<br>また立ち上がれる環境。', '人が、夢を<br>諦めなくていい仕組み。'].map((h, i) => `<div class="rv"><b>${String(i + 1).padStart(2, '0')}</b><h3>${h}</h3></div>`).join('')}</div>
-${e2ln('そのために、<strong>1000の会社</strong>を生み出す。これは理想論ではない。綺麗ごとでもない。私たちの出発点であり、どれだけ時代が変わっても変わることのない根拠である。')}`)}
+${e2ln('そのために、<strong>1000の会社</strong>を生み出し、そのためのアントレプレナーシップを醸成する。これは理想論ではない。私たちの出発点であり、どれだけ時代が変わっても変わることのない根拠である。')}`)}
 
 ${E2_CH('07', 'Circle of Life Power', `<h2 class="rv">私たちが目指すのは、<br><em>「生きる力が循環する社会」</em>。</h2>
 ${e2ln('一人の挑戦が、誰かを支え、その支えが、また次の挑戦を生む。この循環を、社会の中に実装する。')}
@@ -1946,8 +1946,8 @@ ${sh('Pick up', '注目のコンテンツ')}
 <div class="mf-n rv" aria-hidden="true">1000</div>
 <div><small class="rv">ENTREPRENEURSHIP 1000 ／ ONE THOUSAND</small>
 <h2 class="rv">モノを売る会社から、<br><em>コトを起こす会社</em>へ。</h2>
-<p class="rv">私たちが本気でやろうとしていることは、ただの事業拡大でも、成功者を増やすことでもない。<b>1000社。1000人のアントレプレナー。</b>それは単なる数字ではない。“生き方の選択肢”を、この社会に取り戻すための挑戦だ。</p>
-<div class="mf-kt rv"><span>モノより、コト。</span><span>利益は目的ではなく、手段。</span><span>失敗したら終わり、を壊す。</span></div>
+<p class="rv"><b>1000社。1000人のアントレプレナー。</b>そのためのアントレプレナーシップの醸成。それは単なる数字ではない。一人ひとりの“こうなりたい”を、自分の手で起こせる社会をつくる挑戦だ。</p>
+<div class="mf-kt rv"><span>モノより、コト。</span><span>利益は目的ではなく、手段。</span><span>何度でも、“こうなりたい”を起こす。</span></div>
 <a class="btn rv" href="e1000.html" style="margin-top:32px">マニフェストを読む →</a></div></div></div></section>
 
 <section><div class="wrap">

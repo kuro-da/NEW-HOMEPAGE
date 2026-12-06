@@ -381,8 +381,8 @@ ${BOARD.map((s) => `<h2 class="rs-bd-h" id="t${s.no}"><small>THEME ${s.no}</smal
 {
   const WHY = [['1000人の一人を、本気で増やす会社だから', '経営理念は、社員一人一人が志をもち、その志事に情熱を燃やし、人生を輝かせること。ミッションは「1000社1000人の志の創出」です。'], ['挑戦が、歓迎される会社だから', '「失敗ウェルカム！チャレンジした素直な証。」挑戦した人間の価値は、決して失われない。そう考える会社です。'], ['社長も、ゼロから挑み続けているから', '代表・黒田は、AIの素人から、いまはAIと一緒にホームページや業務アプリをつくっています。動いたからこそ、見える景色があります。'], ['この街の、当事者になれるから', '誰かに期待する前に、自分たちが、この街の当事者になる。山梨・甲府の企業や地域と向き合う仕事です。']];
   const body = `${pageHero('NEW GRADUATES', '新卒採用', 'アントレプレナーを、目指さないか。', OF(11), [['job_offer.html', '採用情報']])}
-<section class="rs-sec dark"><div class="rs-in rs-split"><div><p class="rs-en">MANIFESTO ／ ENTREPRENEURSHIP 1000</p><h2 class="rs-h2">誰かがつくったルールの中で、<br>誰かが決めた正解に従いながら、<br>文句を言い、諦め、流されていく<br><em>人生じゃなくていい。</em></h2></div>
-<div class="rs-prose"><p>メディアブレインは「1000社。1000人のアントレプレナー。」を、本気で目指している会社です。社会に出る最初の一歩を、その1000人の一人になるための一歩にしませんか。</p><p>「この街をこうしたい」「こんな未来を残したい」そう思った人間が、自分の意思で立ち上がり、自分の手で現実を変えていく。メディアブレインが掲げる ENTREPRENEURSHIP 1000 は、“生き方の選択肢”を、この社会に取り戻すための挑戦です。</p>
+<section class="rs-sec dark"><div class="rs-in rs-split"><div><p class="rs-en">MANIFESTO ／ ENTREPRENEURSHIP 1000</p><h2 class="rs-h2">自分の“こうなりたい”を、<br>自分の手で起こす。<br><em>そんな生き方を、選んでいい。</em></h2></div>
+<div class="rs-prose"><p>メディアブレインは「1000社。1000人のアントレプレナー。」を、本気で目指している会社です。社会に出る最初の一歩を、その1000人の一人になるための一歩にしませんか。</p><p>「この街をこうしたい」「こんな未来を残したい」。その“こうなりたい”を胸に、自分の意思で一歩を踏み出し、自分の手で現実を変えていく。そのためのアントレプレナーシップを、一人ひとりの中に育てていく。メディアブレインが掲げる ENTREPRENEURSHIP 1000 は、一人ひとりの“こうなりたい”を、自分の手で起こせる社会をつくる挑戦です。</p>
 <p class="rs-btns"><a class="rs-btn white" href="job_offer.html?job=new-consulting#entry" data-job="new-consulting">新卒採用にエントリー →</a><a class="rs-btn line-w" href="job_offer.html?job=talk#entry">まずは話を聞いてみる</a></p></div></div></section>
 <section class="rs-sec"><div class="rs-in">${sh('WHY HERE', 'なぜ、ここで目指すのか')}<div class="rs-why txt">${WHY.map(([t, d], i) => `<div><small>0${i + 1}</small><b>${t}</b><p>${d}</p></div>`).join('')}</div></div></section>
 <section class="rs-sec soft" id="req"><div class="rs-in">${sh('REQUIREMENTS', '新卒採用の募集要項', '入り口は4つ。どこから入っても、目指す場所は同じです。職種を選ぶと、くわしい内容が開きます。')}
