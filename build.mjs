@@ -1934,21 +1934,23 @@ ${storyMark('@media', 0, 'OUR MEDIA', '')}
 ${ofStrip([[2, '', '84% 40%'], [9, '', '62% 45%'], [6, '', '54% 40%'], [1, '', '55% 55%'], [5, '', '58% 40%']])}</div></section>
 <section class="soft"><div class="wrap">
 ${sh('Pick up', '注目のコンテンツ')}
-<div class="pick">
-<a class="pcard e1k entre-banner" href="e1000.html#entre-join">${ofi(11, '', 'center 30%')}<div class="e1k-top"><i></i>ENTRE 1000</div><div class="hn" aria-hidden="true"><em>1</em>000</div><div class="tx"><small>ENTREPRENEURSHIP 1000</small><b>「この街をこうしたい」<br>その想いから、始めよう。</b><span>挑戦に参加する →</span></div></a>
-<div class="pcol"><a class="pcard gpc rv" href="service.html#k-sales"><img class="gl" src="${A('gp-logo-horizontal.png')}" alt="GROWTH PLUS+"><div class="tx"><small>NEW SERVICE</small><b>営業にAIを実装する。<br><span>社員の幸せと営業成果を、両立させる。</span></b></div></a>
-<a class="pcard rv" href="book.html">${ofi(10, '', '60% 40%')}<div class="tx"><small>BOOK</small><b>「人生」も「会社」も一度ぜんぶ失ったからズバ抜けて働きがいのある職場を作ってみた</b></div></a></div>
+<div class="pick pick2">
+<a class="pcard gpc rv" href="service.html#k-sales"><img class="gl" src="${A('gp-logo-horizontal.png')}" alt="GROWTH PLUS+"><div class="tx"><small>NEW SERVICE</small><b>営業にAIを実装する。<br><span>社員の幸せと営業成果を、両立させる。</span></b></div></a>
+<a class="pcard rv" href="book.html">${ofi(10, '', '60% 40%')}<div class="tx"><small>BOOK</small><b>「人生」も「会社」も一度ぜんぶ失ったからズバ抜けて働きがいのある職場を作ってみた</b></div></a>
 </div>
 <a class="g360-ban rv" href="growth360.html"><div class="g360-ban-h"><small>SERIES</small><b>GROWTH <span>360</span></b><p>会社の成長を、360度から。</p></div><ul>${G360.map((g) => `<li${g.soon ? ' class="is-soon"' : ''}><b>${esc(g.n)}</b><span>${g.soon ? 'COMING SOON' : esc(g.h)}</span></li>`).join('')}</ul><i>VIEW SERIES →</i></a>
 </div></section>
 
-<section class="mf"><div class="wrap"><div class="mf-grid">
-<div class="mf-n rv" aria-hidden="true">1000</div>
-<div><small class="rv">ENTREPRENEURSHIP 1000 ／ ONE THOUSAND</small>
-<h2 class="rv">モノを売る会社から、<br><em>コトを起こす会社</em>へ。</h2>
-<p class="rv"><b>1000社。1000人のアントレプレナー。</b>そのためのアントレプレナーシップの醸成。それは単なる数字ではない。一人ひとりの“こうなりたい”を、自分の手で起こせる社会をつくる挑戦だ。</p>
-<div class="mf-kt rv"><span>モノより、コト。</span><span>利益は目的ではなく、手段。</span><span>何度でも、“こうなりたい”を起こす。</span></div>
-<a class="btn rv" href="e1000.html" style="margin-top:32px">マニフェストを読む →</a></div></div></div></section>
+<section class="e1k-duo" aria-label="ENTREPRENEURSHIP 1000"><div class="e1k-duo-in">
+<a class="e1k-half e1k-mf" href="e1000.html"><div class="e1k-n" aria-hidden="true"><em>1</em>000</div><small><i></i>MANIFESTO ／ ENTREPRENEURSHIP 1000</small>
+<h2>モノを売る会社から、<br><em>コトを起こす会社</em>へ。</h2>
+<p><b>1000社。1000人のアントレプレナー。</b><br>そのためのアントレプレナーシップの醸成。</p>
+<span class="e1k-go">マニフェストを読む →</span></a>
+<a class="e1k-half e1k-rc" href="recruit.html">${ofi(11, '', 'center 30%', '(max-width:760px) 100vw, 50vw')}<small><i></i>RECRUIT ／ 採用情報</small>
+<h2>1000人のアントレプレナー。<br><em>その一人へ。</em></h2>
+<p>「この街をこうしたい」。<br>その“こうなりたい”から、始めよう。</p>
+<span class="e1k-go">採用情報を見る →</span></a>
+</div></section>
 
 <section><div class="wrap">
 ${sh('Our Service', '私たちが届けるコト', 'service.html')}
