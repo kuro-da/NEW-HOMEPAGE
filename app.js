@@ -5,7 +5,7 @@
   if(seen){s.remove();return}
   document.body.style.overflow='hidden';
   const end=()=>{s.classList.add('out');document.body.style.overflow='';try{sessionStorage.setItem('mb-splash','1')}catch(e){}setTimeout(()=>s.remove(),1000)};
-  setTimeout(end,2200);s.addEventListener('click',end);
+  setTimeout(end,4200);s.addEventListener('click',end);
 })();
 
 const nav=document.getElementById('nav');
