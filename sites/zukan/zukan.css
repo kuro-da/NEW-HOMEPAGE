@@ -167,3 +167,5 @@ h1,h2,h3,p{word-break:auto-phrase;text-wrap:pretty}
 .zk-dc:not(.wide):not(.tall) .zk-n{font-size:clamp(60px,5.6vw,92px)}
 .zk-dc:not(.wide):not(.tall) .zk-ic{bottom:auto;top:64px;right:22px;width:clamp(48px,4.6vw,64px)}
 @media (max-width:760px){.zk-t{font-size:15vw}.zk-mb{font-size:12.5vw}.zk-art-en{font-size:19vw}}
+/* キャリア採用の職種リンク（2026-11-29） */
+.zk-mid{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:24px;font-size:14px;font-weight:700;line-height:1.8;color:#c2c2ca}.zk-mid a{color:#fff;text-decoration:underline;text-underline-offset:4px}.zk-mid a:hover{color:#ff5a53}

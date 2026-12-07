@@ -38,8 +38,8 @@ body.e2 p{line-break:strict;text-wrap:pretty;word-break:auto-phrase}
 @keyframes e2drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* ---- marquee ---- */
-.e2-marq{overflow:hidden;border-block:1px solid var(--e2line);padding:22px 0;white-space:nowrap}
-.e2-marq>div{display:inline-flex;align-items:center;gap:36px;animation:e2mq 40s linear infinite;font-family:var(--en);font-weight:700;font-size:clamp(20px,2.6vw,36px);letter-spacing:.06em}
+.e2-marq{overflow:hidden;border-block:1px solid var(--e2line);padding:11px 0;white-space:nowrap}
+.e2-marq>div{display:inline-flex;align-items:center;gap:24px;animation:e2mq 40s linear infinite;font-family:var(--en);font-weight:700;font-size:clamp(14px,1.8vw,23px);letter-spacing:.06em}
 .e2-marq span{color:transparent;-webkit-text-stroke:1px #6a6a74}.e2-marq i{width:10px;height:10px;border-radius:50%;background:var(--e2r);flex:none}
 @keyframes e2mq{to{transform:translateX(-50%)}}
 

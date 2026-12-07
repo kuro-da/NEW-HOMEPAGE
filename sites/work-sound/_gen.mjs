@@ -12,7 +12,10 @@
 import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { NEW_JOBS } from '../../data/jobs.mjs';
+import { NEW_JOBS, MID_JOBS, JOB_PAGE } from '../../data/jobs.mjs';
+// 職種リンクは該当職種へ（採用サイトに職種ページがあればそこ、なければ募集要項の該当箇所）。2026-11-29
+const JOB_HREF = (j) => (JOB_PAGE[j.k] ? `../recruit/${JOB_PAGE[j.k]}` : `../../recruit-shinsotsu.html#job-${j.k}`);
+const MID_ROW = `<p class="zk-mid rv">キャリア採用の職種：${MID_JOBS.map((j) => `<a href="../../recruit.html#cj-${j.k}">${j.name}</a>`).join('')}<a href="../recruit/job_offer.html?job=talk#entry">まずは話を聞いてみたい</a></p>`;
 
 const DIR = dirname(fileURLToPath(import.meta.url));
 const A = (p) => `../../assets/${p}`;
@@ -27,6 +30,7 @@ const GENRE = {
   consulting: ['ANTHEM ROCK', 'お客様と一緒に歌える、大合唱のアンセム。'],
   dealer: ['STADIUM ROCK', '全国のお取引先に響く、壮大なスタジアムロック。'],
   ai: ['POST-ROCK × ELECTRONIC', '機械と人の音が重なる、轟音のポストロック。'],
+  general: ['MIXTAPE', 'いろんな曲を一本に。幅広い仕事から、自分の音を見つける。'], // 2026-11-29 総合職（新卒）の追加に合わせて
   food: ['FUNK ROCK', '厨房とホールが刻む、ライブのグルーヴ。'],
   medicos: ['PUNK ROCK', '3コードでまっすぐ。跳んで、走って、楽しむ。'],
 };
@@ -53,9 +57,9 @@ const WALL = [
 const INTRO = [OF(4), IM('business/food-marimo-1.jpg'), OF(2), IM('works/medicos-1-1200.jpg'), OF(7), IM('business/food-yakiniku-1200.jpg'), OF(3), IM('story/crop/202606-p2-1.jpg'), OF(8), IM('business/food-kitchencar-1200.jpg'), OF(6), OF(10)];
 const INTRO_OFFSETS = [[0, 0], [-7, -3], [7, 3], [-3, 7], [4, -6], [-9, 5], [9, -5], [-5, -8], [5, 8], [-11, -1], [11, 1], [0, 10]];
 const TICKER = `▶ NOW PLAYING　${NAME}　Work is art.　メディアブレインで、はたらく。　`;
-// ENTRE 1000 のマニフェスト（e1000.html の原文から抜粋。言葉は変えない）
+// ENTRE 1000 のマニフェスト（e1000.html の原文から抜粋。原文が変わったら合わせる）
 const E1000 = [
-  ['それは単なる数字ではない。', '“生き方の選択肢”を、この社会に取り戻すための挑戦だ。'],
+  ['それは単なる数字ではない。', '一人ひとりの“こうなりたい”を、自分の手で起こせる社会をつくる挑戦だ。'],
   ['誰かに期待する前に、自分たちが、', 'この街の当事者になる。'],
   ['利益は目的ではない。', '手段である。'],
   ['挑戦した人間の価値は、', '決して失われない。'],
@@ -151,7 +155,7 @@ const html = `<!doctype html>
 <section class="wg-e1000" id="e1000"><div class="zk-w">
 <p class="wg-e-k rv">LINER NOTES ／ ENTREPRENEURSHIP 1000</p>
 <h2 class="wg-e-h rv">1000社。<br>1000人のアントレプレナー。</h2>
-<p class="wg-e-lead rv">私たちが本気でやろうとしていることは、ただの事業拡大でも、成功者を増やすことでもない。</p>
+<p class="wg-e-lead rv">そのための、アントレプレナーシップの醸成。</p>
 <ol class="wg-e-list">${E1000.map(([a, b], i) => `<li class="rv"><i>${String(i + 1).padStart(2, '0')}</i><p>${a}<br><em>${b}</em></p></li>`).join('')}</ol>
 <p class="wg-e-q rv">その事業は、その挑戦は、<br><em>生きる力を回しているか。</em></p>
 <a class="zk-b rv" href="../../e1000.html">マニフェスト全文を読む →</a></div></section>
@@ -165,7 +169,8 @@ const html = `<!doctype html>
 <section class="zk-jobs" id="jobs"><div class="zk-w">
 <h2 class="zk-bigen rv">TRACK LIST</h2>
 <p class="zk-lab rv">SIDE A ／ 新卒の募集職種</p>
-<div class="zk-jg">${NEW_JOBS.map((j, i) => `<a class="zk-job rv" href="../../recruit-shinsotsu.html#job-${j.k}"><small>TRACK ${String(i + 1).padStart(2, '0')}</small><b>${j.name}</b><span class="ws-jg"><em>${GENRE[j.k][0]}</em>${GENRE[j.k][1]}</span><span>${j.lead}</span><em>${j.salary}</em><i>募集要項を見る →</i></a>`).join('')}</div>
+<div class="zk-jg">${NEW_JOBS.map((j, i) => `<a class="zk-job rv" href="${JOB_HREF(j)}"><small>TRACK ${String(i + 1).padStart(2, '0')}</small><b>${j.name}</b><span class="ws-jg"><em>${GENRE[j.k][0]}</em>${GENRE[j.k][1]}</span><span>${j.lead}</span><em>${j.salary}</em><i>募集要項を見る →</i></a>`).join('')}</div>
+${MID_ROW}
 
 <div class="wg-biz" id="food">
 <p class="wg-biz-k rv">SIDE B ／ FOOD &amp; DINING　<span class="ws-g">${GENRE.food[0]}</span></p>
@@ -182,7 +187,7 @@ const html = `<!doctype html>
 <ul>${MEDICOS.map((m) => `<li>${m}</li>`).join('')}</ul>
 <dl class="wg-terms"><dt>待遇（仮）</dt><dd>${TERMS_FULL}</dd><dd>${TERMS_PART}</dd></dl></div></div></div>
 
-<div class="zk-btns rv"><a class="zk-b" href="${ENTRY}">エントリーする →</a><a class="zk-b line" href="../../contact.html?kind=other">まずは話を聞いてみたい</a><a class="zk-b line" href="../../recruit.html#career">キャリア採用（中途）</a></div></div></section>
+<div class="zk-btns rv"><a class="zk-b" href="${ENTRY}">エントリーする →</a><a class="zk-b line" href="../recruit/job_offer.html?job=talk#entry">まずは話を聞いてみる（カジュアル面談）</a><a class="zk-b line" href="../../recruit.html#career">キャリア採用（中途）</a></div></div></section>
 
 <section class="zk-rel"><div class="zk-w">
 <h2 class="zk-bigen dark rv">RELATED</h2>

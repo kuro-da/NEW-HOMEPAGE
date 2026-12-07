@@ -327,3 +327,5 @@ html.wg-pre .ws-np{opacity:0}
 .wg-ip{transform:translate(-50%,-50%)!important;opacity:0;box-shadow:none}
 .wg-plate{transition:background-color 1.2s ease,box-shadow 1.2s ease,border-color 1.2s ease}
 html.wg-pre:not(.wg-reveal) .wg-plate{background-color:transparent;box-shadow:none;border-top-color:transparent}
+/* キャリア採用の職種リンク（2026-11-29） */
+.zk-mid{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:24px;font-size:14px;font-weight:700;line-height:1.8;color:#c2c2ca}.zk-mid a{color:#fff;text-decoration:underline;text-underline-offset:4px}.zk-mid a:hover{color:#ff5a53}

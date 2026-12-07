@@ -17,6 +17,7 @@ const SITES = [
     'concierge' => ['label' => 'MBコンシェル ご相談', 'to' => 'info@media-b.com'],
     'medicos' => ['label' => 'メディコス お問い合わせ', 'to' => 'info@media-b.com'],
     'kintone' => ['label' => 'kintone 導入支援 ご相談', 'to' => 'info@media-b.com'],
+    'gprint' => ['label' => 'GROWTH PRINTER（Gプリ）お見積り・お問い合わせ', 'to' => 'info@media-b.com'],
     'chiyo' => ['label' => '肉処 千代 出店のご依頼', 'to' => 'info@media-b.com'], // 送り先は仮【要確認】
 ];
 
@@ -91,6 +92,10 @@ foreach ($_POST as $key => $value) {
 }
 // 名前と、連絡先（メールか電話）がないものは受け付けない
 if ($name === '' || ($email === '' && $tel === '')) {
+    done(false, 400);
+}
+// 採用サイト: 必須は名前・フリガナ・電話かメール。住所は任意（2026-11-29 黒田さん決定）
+if ($site === 'recruit' && clean($_POST['your-kana'] ?? '', 400) === '') {
     done(false, 400);
 }
 

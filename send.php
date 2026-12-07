@@ -36,12 +36,28 @@ function field(string $key, int $max): string
     return mb_substr($v, 0, $max);
 }
 
+// server-to-server posts (AIコンシェル ヒカリ): the X-HP-Inquiry-Key header must match HP_INQUIRY_KEY
+// (environment variable or <queue>/hikari-key.txt, 24+ chars). Only then the browser checks below are skipped.
+$serverKey = inbox_server_key(inbox_dir());
+$gotKey = (string) ($_SERVER['HTTP_X_HP_INQUIRY_KEY'] ?? '');
+$trusted = $serverKey !== '' && $gotKey !== '' && hash_equals($serverKey, $gotKey);
+if ($gotKey !== '' && !$trusted) {
+    done(false, 403);
+}
+$sources = ['hikari' => 'AIコンシェル ヒカリ'];
+$source = $trusted && isset($sources[field('source', 20)]) ? field('source', 20) : '';
+// ヒカリ（HP上の軽いチャット窓）: ブラウザから直接送る。スパム対策・同意は通常どおり。希望日は担当者が後で決める
+$chat = !$trusted && field('chat', 2) === '1';
+if ($chat) {
+    $source = 'hikari';
+}
+
 // spam traps: hidden field must stay empty, and a human takes more than 3 seconds
-if (field('website', 200) !== '') {
+if (!$trusted && field('website', 200) !== '') {
     done(true); // pretend success, send nothing
 }
 $ts = (int) field('ts', 20);
-if ($ts > 0 && (time() * 1000 - $ts) < 3000) {
+if (!$trusted && $ts > 0 && (time() * 1000 - $ts) < 3000) {
     done(false, 400);
 }
 
@@ -50,7 +66,13 @@ $kind = field('kind', 20);
 $name = str_replace(["\r", "\n"], ' ', field('name', 100));
 $email = field('email', 200);
 
-if ($name === '' || $kind === '' || field('agree', 5) !== '1' || !filter_var($email, FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n]/', $email)) {
+// ヒカリ: a logged-in customer may have no e-mail on file (then no Reply-To and no auto-reply)
+$emailOk = filter_var($email, FILTER_VALIDATE_EMAIL) && !preg_match('/[\r\n]/', $email);
+if ($name === '' || $kind === '' || (!$trusted && field('agree', 5) !== '1') || (!$emailOk && !($trusted && $email === ''))) {
+    done(false, 400);
+}
+// ヒカリ: 返事が要る用件（資料請求以外・採用応募）は電話番号も必須（2026-11-29）
+if ($chat && $kind !== 'docs' && field('tel', 40) === '') {
     done(false, 400);
 }
 
@@ -61,13 +83,13 @@ $kinds = [
 ];
 $topics = [
     'sales' => '営業AI（GROWTH PLUS+・AIテレアポ）', 'energy' => '節電（アイグリーズ）', 'web' => 'ホームページ', 'people' => 'カスハラ対策', 'ai' => 'AI活用・AIアプリ開発', 'training' => '人財育成・研修（COMMUNIA）', 'brand' => 'インナーブランディング', 'outer' => 'アウターブランディング', 'newsletter' => '社内報制作', 'consulting' => '経営・組織づくり（コンサルティング）',
-    'office' => '複合機・OA機器', 'ict' => 'ICT・セキュリティ', 'place' => '場づくり（サイネージ・ビッグパッド・家具）', 'food' => '飲食事業', 'other' => 'その他',
+    'office' => '複合機・OA機器', 'ict' => 'ICT・セキュリティ', 'place' => '場づくり（サイネージ・ビッグパッド・家具）', 'food' => '飲食事業', 'field' => '店舗・製造・物流・ヘルスケアの機器', 'other' => 'その他',
 ];
 $statuses = ['student' => '在学中', 'working' => '在職中', 'off' => '離職中', 'other' => 'その他'];
 $clients = ['yes' => 'あり', 'no' => 'はじめて', 'unknown' => '分からない'];
 $vias = ['mail' => 'メール', 'tel' => '電話', 'online' => 'オンライン', 'visit' => '訪問'];
 
-// preferred dates for the proposal meeting (weekdays, tomorrow .. 90 days ahead). 1 or more is required (2026-10-18) for consult / trial / quote
+// preferred dates for the proposal meeting (weekdays, tomorrow .. 90 days ahead). 1 or more is required (2026-10-18) for consult / quote. trial (free check) and docs need only company, name, e-mail and consent (2026-11-29)
 $times = ['am' => '午前（10:00〜12:00）', 'pm' => '午後（13:00〜15:00）', 'late' => '夕方（15:00〜17:00）', 'any' => '時間はいつでも'];
 $bands = ['am' => [10, 12], 'pm' => [13, 15], 'late' => [15, 17]];
 $week = ['日', '月', '火', '水', '木', '金', '土'];
@@ -97,7 +119,7 @@ if ($type === 'contact') {
         $slots[$d . $t . $s] ??= ['date' => $d, 'time' => $t, 'start' => $s, 'label' => $slotLabel];
     }
     $slots = array_values($slots);
-    if (in_array($kind, ['consult', 'trial', 'quote'], true) && count($slots) < 1) {
+    if (in_array($kind, ['consult', 'quote'], true) && count($slots) < 1 && !$trusted && !$chat) { // ヒカリ: the sales rep sets the date later
         done(false, 400);
     }
 }
@@ -127,17 +149,29 @@ if ($type === 'contact' && is_array($up) && ($up['error'] ?? UPLOAD_ERR_NO_FILE)
 $id = 'HP-' . date('Ymd') . '-' . bin2hex(random_bytes(3));
 $label = $kinds[$kind] ?? $kind;
 $company = $type === 'contact' ? str_replace(["\r", "\n"], ' ', field('company', 200)) : '';
+if ($type === 'contact' && $company === '') {
+    done(false, 400); // company is required on the contact form (all kinds)
+}
 $topic = field('topic', 20);
 $client = field('client', 10);
 $via = field('via', 10);
 $sc = preg_replace('/[^a-z0-9,-]/', '', field('sc', 300));
 $msgText = field('msg', 4000);
+$tag = $source !== '' ? '【' . $sources[$source] . '】' : ($type === 'entry' ? '【HPエントリー】' : '【HPお問い合わせ】');
+$page = $source !== '' ? str_replace(["\r", "\n"], ' ', field('page', 300)) : '';
+$ref = $source !== '' ? preg_replace('/[^A-Za-z0-9-]/', '', field('ref', 40)) : '';
 
 $lines = [
-    $type === 'entry' ? '【HPエントリー】' : '【HPお問い合わせ】',
+    $tag,
     '受付番号: ' . $id,
     '区分: ' . $label,
 ];
+if ($source !== '') {
+    $lines[] = '受付元: ' . $sources[$source] . ($ref !== '' ? '（受付番号 ' . $ref . '）' : '');
+    if ($page !== '') {
+        $lines[] = '入口ページ: ' . $page;
+    }
+}
 if ($type === 'contact') {
     $lines[] = '関心分野: ' . ($topics[$topic] ?? $topic);
     $lines[] = 'お取引: ' . ($clients[$client] ?? '未回答');
@@ -173,7 +207,7 @@ $lines[] = '--';
 $lines[] = '送信日時: ' . date('Y-m-d H:i:s');
 $body = implode("\n", $lines);
 
-$subject = ($type === 'entry' ? '【HPエントリー】' : '【HPお問い合わせ】') . $label . '（' . ($company !== '' ? $company . ' ' : '') . $name . ' 様）'
+$subject = $tag . $label . '（' . ($company !== '' ? $company . ' ' : '') . $name . ' 様）'
     . ($slots ? '［候補日' . count($slots) . '件］' : '') . ' ' . $id;
 
 // the sales team's copy gets a short how-to (not included in the auto-reply)
@@ -181,7 +215,9 @@ $staff = $body;
 if ($type === 'contact') {
     $staff .= "\n\n----------\n担当営業の方へ\n"
         . ($voice ? "※ お客様の音声メッセージを添付しています。\n" : '')
-        . "1. 上の候補日から日程を決め、このメールに返信してお客様にお知らせください（返信先はお客様のメールアドレスです）。\n"
+        . ($source !== ''
+            ? "1. AIコンシェル ヒカリで受けたお問い合わせです（候補日はまだありません）。お客様にご連絡して日程を決めてください。会話の全文は売り場のスタッフ画面で見られます。\n"
+            : "1. 上の候補日から日程を決め、このメールに返信してお客様にお知らせください（返信先はお客様のメールアドレスです）。\n")
         . "2. この問い合わせは数分後に AI案件ナビ に自動で登録されます（受付番号 {$id}・担当未定）。担当を選び、「HPからのお問い合わせ」で決めた日時を押すと次回予定に入ります。\n";
 }
 
@@ -191,10 +227,10 @@ if ($voice) {
     $mail = "--$b\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($staff))
         . "--$b\r\nContent-Type: {$voice['type']}; name=\"$fname\"\r\nContent-Transfer-Encoding: base64\r\nContent-Disposition: attachment; filename=\"$fname\"\r\n\r\n"
         . chunk_split(base64_encode((string) file_get_contents($voice['tmp']))) . "--$b--\r\n";
-    $headers = 'From: ' . FROM . "\r\nReply-To: " . $email . "\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"$b\"";
+    $headers = 'From: ' . FROM . ($emailOk ? "\r\nReply-To: " . $email : '') . "\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"$b\"";
     $sent = mail(TO, mb_encode_mimeheader($subject, 'UTF-8', 'B'), $mail, $headers, '-f' . FROM);
 } else {
-    $sent = mb_send_mail(TO, $subject, $staff, 'From: ' . FROM . "\r\n" . 'Reply-To: ' . $email, '-f' . FROM);
+    $sent = mb_send_mail(TO, $subject, $staff, 'From: ' . FROM . ($emailOk ? "\r\n" . 'Reply-To: ' . $email : ''), '-f' . FROM);
 }
 if (!$sent) {
     done(false, 500);
@@ -207,6 +243,7 @@ if ($type === 'contact') {
         'id' => $id, 'receivedAt' => date('c'), 'kind' => $kind, 'kindLabel' => $label, 'topic' => $topic, 'topicLabel' => $topics[$topic] ?? '',
         'company' => $company, 'name' => $name, 'email' => $email, 'tel' => field('tel', 40),
         'clientLabel' => $clients[$client] ?? '', 'viaLabel' => $vias[$via] ?? '', 'msg' => $msgText, 'sc' => $sc, 'slots' => $slots,
+        'source' => $source !== '' ? $source : 'hp', 'sourceLabel' => $source !== '' ? $sources[$source] : 'HPお問い合わせ', 'page' => $page, 'ref' => $ref,
         'audio' => $voice ? ['name' => 'voice-' . $id . '.' . $voice['ext'], 'type' => $voice['type'], 'bytes' => $voice['bytes'], 'seconds' => $voice['seconds']] : null,
     ];
     if ($dir === '') {
@@ -217,6 +254,11 @@ if ($type === 'contact') {
         }
         @file_put_contents("$dir/new/$id.json", json_encode($item, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX);
     }
+}
+
+// no auto-reply for ヒカリ (the customer did not use this form; ヒカリ already confirmed on screen) or without an e-mail
+if ($source !== '' || !$emailOk) {
+    done(true);
 }
 
 // auto-reply to the sender (best effort)

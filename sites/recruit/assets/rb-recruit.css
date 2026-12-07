@@ -108,3 +108,6 @@
 
 /* 職種ページはスマホで下部バーが1つだけになるよう、共通フローティングを隠す */
 @media (max-width: 768px) { body.rb-has-bar .pb-float { display: none !important; } }
+/* 職種の1行まとめ（2026-11-29） */
+.rb-sum{display:flex;flex-wrap:wrap;gap:4px 14px;margin:4px 0 14px;font-size:13px;line-height:1.7}.rb-sum b{color:#DB1D16;font-weight:900;margin-right:6px}.rb-job .rb-sum{margin:0}
+#apply-job{width:100%;max-width:calc(100vw - 48px);box-sizing:border-box;text-overflow:ellipsis}

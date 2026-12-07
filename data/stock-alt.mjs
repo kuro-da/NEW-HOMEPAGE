@@ -1,0 +1,36 @@
+// フリー素材の差し替え候補（2026-12-04）。メニューから行くページで同じ写真が2回目に出てきたら、ここに並べた同じテーマの写真を順に使う。
+// 写真は assets/stock/ に .jpg と .webp（ぱくたそ）。出典は assets/stock/CREDITS-svc.md の「重複解消用 pk-*」の表。
+// 重複をなくすページ（メニューから行くページを順に増やす。先に書き出したページが元の写真を持つ）
+export const STOCK_DEDUP_PAGES = ['service.html', 'solutions.html', 'products.html', 'ai-dev.html'];
+export const STOCK_ALT = {
+  'jp-app': ['pk-app-1', 'pk-app-2', 'pk-app-3', 'pk-app-4', 'pk-app-5', 'pk-app-6'],
+  'jp-meeting': ['pk-meeting-1', 'pk-meeting-2', 'pk-meeting-3', 'pk-meeting-4', 'pk-meeting-5', 'pk-meeting-6'],
+  'team-docs': ['pk-teamdocs-1', 'pk-teamdocs-2'],
+  'gp-team-talk': ['pk-teamtalk-1', 'pk-teamtalk-2'],
+  'hands-table': ['pk-handstable-1'],
+  'jp-care': ['pk-care-1', 'pk-care-2', 'pk-care-3', 'pk-care-4'],
+  'jp-school': ['pk-school-1', 'pk-school-2'],
+  'jp-counter': ['pk-counter-1', 'pk-counter-2'],
+  'jp-customer': ['pk-customer-1', 'pk-customer-2'],
+  'headset-smile': ['pk-callcenter-1'],
+  'jp-training': ['pk-training-1', 'pk-training-2'],
+  'jp-sales': ['pk-sales-1'],
+  'hands-laptops': ['pk-laptop-1', 'pk-laptop-2', 'pk-laptop-3', 'pk-laptop-4'],
+  'jp-accounting': ['pk-accounting-1', 'pk-accounting-2', 'pk-accounting-3'],
+  'jp-ai-hero': ['pk-ai-1', 'pk-ai-2', 'pk-ai-3'],
+  'jp-docs': ['pk-docs-1', 'pk-docs-2', 'pk-docs-3'],
+  'graph-think': ['pk-graph-1', 'pk-graph-2', 'pk-graph-3'],
+  'jp-manager': ['pk-manager-1'],
+  'gp-1on1': ['pk-oneonone-1'],
+  'gp-exec-talk': ['pk-exec-1'],
+  'jp-young': ['pk-young-1'],
+  'svc-security': ['pk-server-1'],
+  'jp-field': ['pk-factory-1', 'pk-factory-2', 'pk-factory-3', 'pk-factory-4', 'pk-factory-5'],
+  'jp-construction': ['pk-construction-1', 'pk-construction-2'],
+  'jp-shop': ['pk-shop-1', 'pk-shop-2', 'pk-shop-3', 'pk-shop-4'],
+  'jp-grape': ['pk-agri-1', 'pk-agri-2'],
+  'svc-tourism': ['pk-tourism-1', 'pk-tourism-2'],
+  'jp-city': ['pk-city-1'],
+  'jp-solar': ['pk-solar-1'],
+  'jp-aircon': ['pk-aircon-1'],
+};

@@ -66,3 +66,24 @@
 .vs-rel a{font-weight:700;border-bottom:1px solid currentColor}
 .vs-rel a:hover{color:var(--red)}
 @media (max-width:900px){.vs-body{grid-template-columns:1fr}.vs-client{position:static}.vs-flow{grid-template-columns:1fr}.vs-cover{aspect-ratio:16/9}}
+
+/* 2026-12-03 黒田さん指示: 余白を詰める・写真を小さく */
+.vs-hero{padding:clamp(36px,4.5vw,64px) 0 clamp(28px,3.5vw,48px)}
+.vs-hero h1{font-size:clamp(30px,4.2vw,58px)}
+.vs-hero .lead{margin-top:14px}
+.vs-spiral{margin-top:clamp(18px,2.4vw,32px)}
+.vs-card{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(20px,3vw,40px);padding-bottom:clamp(18px,2vw,28px)}
+.vs-card .vs-ph{max-height:320px}
+.vs-ah{padding-top:clamp(32px,4vw,56px)}
+.vs-ah h1{margin-bottom:clamp(20px,3vw,36px)}
+.vs-cover{aspect-ratio:21/8;max-height:420px;width:min(1100px,100%)}
+.vs-body{padding:clamp(36px,4.5vw,64px) 0;gap:clamp(24px,4vw,64px)}
+.vs-flow{margin-bottom:clamp(28px,4vw,48px)}
+.vs-ch{margin-bottom:clamp(28px,4vw,52px)}
+.vs-ch .vs-ph{aspect-ratio:16/9;max-width:620px;margin-top:20px}
+.vs-q{padding:18px 0;margin:4px 0 20px}
+.vs-end{padding:clamp(28px,3.5vw,44px) 24px}
+.vs .vs-cover,figure.vs-cover{margin-inline:auto}
+/* 引用は1行で（2026-12-03 黒田さん指示） */
+.vs-q{font-size:clamp(15px,1.75vw,24px);letter-spacing:0}
+@media (min-width:901px){.vs-q{white-space:nowrap}}

@@ -9,7 +9,10 @@
 import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { NEW_JOBS } from '../../data/jobs.mjs';
+import { NEW_JOBS, MID_JOBS, JOB_PAGE } from '../../data/jobs.mjs';
+// 職種リンクは該当職種へ（採用サイトに職種ページがあればそこ、なければ募集要項の該当箇所）。2026-11-29
+const JOB_HREF = (j) => (JOB_PAGE[j.k] ? `../recruit/${JOB_PAGE[j.k]}` : `../../recruit-shinsotsu.html#job-${j.k}`);
+const MID_ROW = `<p class="zk-mid rv">キャリア採用の職種：${MID_JOBS.map((j) => `<a href="../../recruit.html#cj-${j.k}">${j.name}</a>`).join('')}<a href="../recruit/job_offer.html?job=talk#entry">まずは話を聞いてみたい</a></p>`;
 
 const DIR = dirname(fileURLToPath(import.meta.url));
 const A = (p) => `../../assets/${p}`;
@@ -114,8 +117,9 @@ const html = `<!doctype html>
 <section class="zk-jobs" id="jobs"><div class="zk-w">
 <h2 class="zk-bigen rv">JOBS</h2>
 <p class="zk-lab rv">新卒の募集職種</p>
-<div class="zk-jg">${NEW_JOBS.map((j, i) => `<a class="zk-job rv" href="../../recruit-shinsotsu.html#job-${j.k}"><small>JOB ${String(i + 1).padStart(2, '0')}</small><b>${j.name}</b><span>${j.lead}</span><em>${j.salary}</em><i>募集要項を見る →</i></a>`).join('')}</div>
-<div class="zk-btns rv"><a class="zk-b" href="../recruit/job_offer.html#entry">エントリーする →</a><a class="zk-b line" href="../../contact.html?kind=other">まずは話を聞いてみたい</a><a class="zk-b line" href="../../recruit.html#career">キャリア採用（中途）</a></div></div></section>
+<div class="zk-jg">${NEW_JOBS.map((j, i) => `<a class="zk-job rv" href="${JOB_HREF(j)}"><small>JOB ${String(i + 1).padStart(2, '0')}</small><b>${j.name}</b><span>${j.lead}</span><em>${j.salary}</em><i>募集要項を見る →</i></a>`).join('')}</div>
+${MID_ROW}
+<div class="zk-btns rv"><a class="zk-b" href="../recruit/job_offer.html#entry">エントリーする →</a><a class="zk-b line" href="../recruit/job_offer.html?job=talk#entry">まずは話を聞いてみる（カジュアル面談）</a><a class="zk-b line" href="../../recruit.html#career">キャリア採用（中途）</a></div></div></section>
 
 <section class="zk-rel"><div class="zk-w">
 <h2 class="zk-bigen dark rv">RELATED</h2>

@@ -1,37 +1,61 @@
 # 株式会社メディアブレイン（mediaBRAIN）
 
-> 山梨県甲府市に本社を置く、OA機器・ICTの総合商社。2008年創立。「モノを売る会社から、コトを起こす会社へ」を掲げ、OA機器の卸売・直販、ICTソリューション、飲食事業を展開しています。代表取締役は黒田 啓彰。2025年 健康優良法人認定。グループ会社に株式会社メディコス。
+> 株式会社メディアブレインは、山梨県甲府市に本社を置く、企業の経営課題を解決するOA・ICT総合商社です。AIアプリ開発、DX支援、営業支援、ホームページ制作、カスタマーハラスメント対策、人財育成、インナーブランディングなどを通じて、中小企業の成長と働く人の幸せを支援しています。「日本でいちばん大切にしたい会社」大賞 審査員特別賞を受賞しています。
 
+## 会社情報
+- 会社名: 株式会社メディアブレイン（mediaBRAIN）
 - 所在地: 〒400-0046 山梨県甲府市下石田2-14-8
 - 電話: 055-268-2960（受付 月～金 9:30～18:00）
+- 設立: 2008年5月12日
+- 役員: 代表取締役 黒田 啓彰／取締役 黒田 幸夫／執行役員 深澤 のぞみ・井出 雄也・二宮 元気
+- 事業内容: オフィスソリューション・オフィスコンサルティング・AI開発・ICTソリューション・デジタルサービス・飲食事業
+- 物流センター: 山梨県南アルプス市桃園1717-1
+- 認定: 2025 健康優良法人／パートナーシップ構築宣言／ユースエール認定
+- 受賞: 第15回「日本でいちばん大切にしたい会社」大賞 審査員特別賞（2025年3月）
+- グループ会社: 株式会社山紫堂、株式会社メディコス、株式会社奥田商会、オークフィールド株式会社、株式会社タスクライズ、合同会社メディアブレインアグリエール、合同会社センヨフーズ、一般社団法人メディアブレインユナイテッドアカデミー（詳細: https://www.media-b.com/group.html）
+- 掲げている言葉: 「モノを売る会社から、コトを起こす会社へ」
 - お問い合わせ: https://www.media-b.com/contact.html
 
 ## 事業
-- ビジネスパートナー（オフィス機器・サプライ卸売）: 全国の販売店様向け。オフィス機器・消耗品に加え、メディアブレインのサービスを販売店様に展開。物流センターは山梨県南アルプス市。
+- ビジネスパートナー（オフィス機器・サプライ卸売）: 全国の販売店様向け。オフィス機器・消耗品に加え、メディアブレインのサービスを販売店様に展開。
 - オフィスコンサルティング（法人直販）: 法人のお客様のオフィスを丸ごと支える直販。
 - デジタルソリューション（ICT）: ビジネスフォン、パソコン、セキュリティ、ホームページ制作など。
-- 飲食事業部: キッチンカーの出店など。
+- AIアプリ開発: 社内ナレッジ、問い合わせ・電話応対、文書・音声、営業・採用、画像認識・需要予測などのAIを、小さく試して根づくまで伴走。
+- 飲食事業部: 焼肉店「肉処 千与」、キッチンカー「肉処 千代」、marimo café & dining。
 
 ## サービス（お客様のコトから選ぶ）
 - GROWTH PLUS+ / AIテレアポ: 営業にAIを実装し、社員の成長と営業成果を両立する成長支援アプリケーション。
+- GROWTH 360: GROWTH PLUS+、GROWTH LAB、GROWTH PRINTER、GROWTH CYBER PROTECT、GROWTH MEDIA のシリーズ。
 - アイグリーズ: 業務用エアコンの室外機に後付けする空調デマンド制御の節電システム。
 - 売れるHP: 問い合わせ・応募が来るホームページ制作・運用。
 - カスハラ対策: 方針づくり・対応フロー・記録の仕組みのパッケージ。
+- インナーブランディング・社内報制作: 理念を社員の言葉にする取り組みと、社内報・広報誌の制作。
+- 代表によるコンサルティング: 経営・組織づくりのご相談。
 - OA・複合機: 複合機、プリンター、トナー、保守・修理、レンタル、Gプリ（GiftPrinter）。
 - ICT・セキュリティ: ビジネスフォン、パソコン、ネットワーク、統合セキュリティ。
-- 場づくり: デジタルサイネージ、ビッグパッド、オフィス家具、業務用空気清浄機。
+- 場づくり: デジタルサイネージ、ビッグパッド、オフィス家具、業務用空気清浄機、オフィスづくり。
 
 ## 主なページ
 - [トップ](https://www.media-b.com/)
-- [ENTREPRENEURSHIP 1000](https://www.media-b.com/e1000.html): 1000社1000人のアントレプレナーを目指す取り組み
+- [会社概要](https://www.media-b.com/company.html): 会社情報・役員・沿革・アクセス
 - [ビジョン（経営理念・心得・ブランドビジョン）](https://www.media-b.com/vision.html)
+- [MBグループ](https://www.media-b.com/group.html): グループ会社9社と12事業
 - [事業案内](https://www.media-b.com/business.html): [オフィス機器・サプライ卸売（ビジネスパートナー）](https://www.media-b.com/business-bp.html) / [オフィスコンサルティング（法人直販）](https://www.media-b.com/business-am.html) / [ICTソリューション（デジタルソリューション）](https://www.media-b.com/business-it.html) / [飲食事業部](https://www.media-b.com/business-food.html)
-- [サービス](https://www.media-b.com/service.html)
-- [導入実績](https://www.media-b.com/works.html)
-- [採用情報](https://www.media-b.com/recruit.html) / [採用サイト（募集職種・エントリーフォーム）](https://mb-recruit.com/)
-- [会社概要](https://www.media-b.com/company.html)
-- [お知らせ](https://www.media-b.com/news.html)
+- [サービス](https://www.media-b.com/service.html): 課題・商品・業種から探す入口
+- [課題から探す](https://www.media-b.com/solutions.html): 企業のお困りごとと解決の進め方 / [かんたんセルフチェック](https://www.media-b.com/selfcheck.html)
+- [取り扱い商品・サービス](https://www.media-b.com/products.html)
+- [AIアプリ開発](https://www.media-b.com/ai-dev.html): AIサービスの一覧 / [AIサービス早見表](https://www.media-b.com/ai-dev/map.html)
+- [AIテレアポ](https://www.media-b.com/ai-teleapo.html) / [GROWTH 360](https://www.media-b.com/growth360.html)
 - [売れるHP（ホームページ制作・DTP・IT相談）](https://www.media-b.com/web.html)
+- [AI検索 無料診断（ChatGPT・Gemini などの生成AIにホームページがどう読まれるかを無料で診断し、診断書を提出。改善は有料・お見積り）](https://www.media-b.com/ai-search.html)
+- [インナーブランディング](https://www.media-b.com/inner-branding.html) / [ブランディングの考え方](https://www.media-b.com/branding.html) / [社内報・広報誌制作](https://www.media-b.com/newsletter-service.html) / [オフィスづくり](https://www.media-b.com/office-design.html) / [代表によるコンサルティング](https://www.media-b.com/consulting.html)
+- [導入実績](https://www.media-b.com/works.html)
+- [ENTREPRENEURSHIP 1000](https://www.media-b.com/e1000.html): 1000社1000人のアントレプレナーを目指す取り組み
+- [書籍](https://www.media-b.com/book.html): 代表・黒田 啓彰の著書（ダイヤモンド社）
+- [人道](https://www.media-b.com/jindo.html): 代表・黒田 啓彰の考え方
+- [特集：女性が活躍する職場](https://www.media-b.com/women.html)
+- [採用情報](https://www.media-b.com/recruit.html): 募集要項（新卒・キャリア採用） / [新卒採用](https://www.media-b.com/recruit-shinsotsu.html) / [採用サイト（募集職種・エントリーフォーム）](https://mb-recruit.com/)
+- [お知らせ](https://www.media-b.com/news.html)
 - [ブログ](https://www.media-b.com/blog.html): ホームページ運用・ITツール・パソコンの困りごとなどの情報
 - [ご販売店様へ（お取引のご案内）](https://www.media-b.com/partner.html)
 - [お問い合わせ](https://www.media-b.com/contact.html)
@@ -93,6 +117,20 @@
 - [商談ロールプレイAI](https://www.media-b.com/ai-dev/roleplay.html): 商談の練習相手を、いつでも。
 - [メール返信AI](https://www.media-b.com/ai-dev/email.html): メールの返信を、早く、ていねいに。
 - [新人オンボーディングAI](https://www.media-b.com/ai-dev/onboarding.html): 入社直後の「聞きにくい」を、なくす。
+
+## 導入実績（自動生成）
+- [導入実績（導入事例一覧）](https://www.media-b.com/works.html): 山梨の企業・店舗の導入事例11件
+- [FORTIS フォルティス 様（ホームページ＆コンサル）](https://www.media-b.com/works/fortis.html): 更新のしやすさとデザインの一新を目指して、ホームページをリニューアル。
+- [アイリス調剤薬局 竜王店 様（LED内照式自立サイン看板＆40型TV）](https://www.media-b.com/works/iris-ryuo.html): 新店舗オープンにつき看板とTVを設置。
+- [東京福幸株式会社 様（ホームページ＆コンサル）](https://www.media-b.com/works/tokyo-fukko.html): 見た目や運用の仕方を見直し、ホームページをリニューアル。
+- [デイサービス リハビリ道 様（ホームページ・チラシ（ロゴ・名刺も制作））](https://www.media-b.com/works/rehabilidou.html): 新規オープンに合わせて、認知度アップと集客を目指してホームページとチラシを作成。
+- [のりもの工房 ツカダ 様（アクリル板、アクリルスタンド、加湿機能付空気清浄機）](https://www.media-b.com/works/tsukada.html): 有効な補助金・助成金の情報提供から、感染対策商品の導入までをサポート。
+- [やまもと整骨院 様（ホームページ）](https://www.media-b.com/works/yamamoto.html): ホームページ制作を検討する中で、メディアブレインをお選びいただきました。
+- [有限会社シラネ精工 様（COCORO NAS（ネットワーク接続ストレージサービス））](https://www.media-b.com/works/shirane-nas.html): 「COCORO NAS」導入で、外部からも社内資料にアクセスできる環境を実現。
+- [有限会社シラネ精工 様（ビッグパッド（BigPad））](https://www.media-b.com/works/shirane-bigpad.html): 生産工程管理表などの「見える化」をBigPadで実現。会議資料が不要に。
+- [株式会社メディコス 様（ホームページ＆コンサルティング）](https://www.media-b.com/works/medicos.html): 施設の認知度アップと会員獲得を目指し、ホームページをリニューアル。
+- [社会福祉法人さかき会 様（CI策定支援／20周年記念誌制作／オフィシャルサイト制作）](https://www.media-b.com/works/sakakikai.html): CI施策支援（次代に向けた新しいブランド・アイデンティティの構築）
+- [農業生産法人 清里ジャム 様（リーフレット制作 及び オフィシャルサイトリニューアル）](https://www.media-b.com/works/kiyosato-jam.html): 制作支援（新規開発商品のPR・販路拡大）
 
 ## 業種から探す（自動生成）
 - [一般オフィス](https://www.media-b.com/industry/office.html): 毎日使うオフィス環境を、ひとつの窓口で

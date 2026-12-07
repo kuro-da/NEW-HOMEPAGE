@@ -1,11 +1,9 @@
-// opening splash (once per session, skippable)
+// opening splash (once per session, skippable; 2回目以降は splash 直後のインラインで描画前に消す)
 (()=>{
   const s=document.getElementById('splash');if(!s)return;
-  let seen=false;try{seen=sessionStorage.getItem('mb-splash')}catch(e){}
-  if(seen){s.remove();return}
   document.body.style.overflow='hidden';
   const end=()=>{s.classList.add('out');document.body.style.overflow='';try{sessionStorage.setItem('mb-splash','1')}catch(e){}setTimeout(()=>s.remove(),1000)};
-  setTimeout(end,2200);s.addEventListener('click',end);
+  setTimeout(end,4200);s.addEventListener('click',end);
 })();
 
 const nav=document.getElementById('nav');
@@ -25,14 +23,20 @@ nav?.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remov
 (()=>{
   const sl=document.querySelector('.slider');if(!sl)return;
   const slides=[...sl.querySelectorAll('.slide')],dots=[...document.querySelectorAll('.dots button')];
+  const manual = sl.hasAttribute('data-manual');
   let i=0,t;
-  const go=(n,ms)=>{i=(n+slides.length)%slides.length;slides.forEach((s,k)=>s.classList.toggle('on',k===i));
-    dots.forEach((d,k)=>{d.classList.remove('on');void d.offsetWidth;d.classList.toggle('on',k===i);d.style.setProperty('--dur',(ms||6000)+'ms')});
+  const go=(n,ms)=>{i=(n+slides.length)%slides.length;slides.forEach((s,k)=>{s.classList.toggle('on',k===i);if(manual)s.inert=k!==i});
+    if(manual){
+      dots.forEach((d,k)=>{d.classList.toggle('on',k===i);d.setAttribute('aria-pressed',String(k===i))});
+      document.getElementById('cap').textContent=slides[i].dataset.label;
+      return;
+    }
+    dots.forEach((d,k)=>{d.classList.remove('on');void d.offsetWidth;d.classList.toggle('on',k===i);d.style.setProperty('--dur',(ms||8000)+'ms')});
     document.getElementById('cap').textContent=slides[i].dataset.label;
-    clearTimeout(t);t=setTimeout(()=>go(i+1),ms||6000)};
+    clearTimeout(t);t=setTimeout(()=>go(i+1),ms||8000)};
   dots.forEach((d,k)=>d.addEventListener('click',()=>go(k)));
   document.querySelector('.prev').onclick=()=>go(i-1);document.querySelector('.next').onclick=()=>go(i+1);
-  go(0,slides[0].classList.contains('hero1')?+(slides[0].dataset.hold||9000):0);
+  go(0, !manual && slides[0].classList.contains('hero1') ? +(slides[0].dataset.hold||9000) : 0);
 })();
 
 // reveal + counters
@@ -63,13 +67,32 @@ catOpen();addEventListener('hashchange',catOpen);
 
 // measurement events (GTM / GA4 read window.dataLayer once a container is added to the pages)
 const dl=(event,p={})=>{(window.dataLayer=window.dataLayer||[]).push({event,...p})};
+// ページ種別（solution / product / service / recruit / ...）と、ボタンの位置（hero / mid / end / dock）
+const pageType=(()=>{const p=location.pathname.replace(/^.*NEW-HOMEPAGE\//,'').replace(/^\//,'');
+  const m=/(^|\/)(solutions|products|industry|works|blog|news|jindo)\//.exec(p);if(m)return{solutions:'solution',products:'product'}[m[2]]||m[2];
+  return /recruit|entry/.test(p)?'recruit':/(^|\/)(index\.html)?$/.test(p)?'top':/(service|solutions|products|web|ai-|growth|consulting|branding|newsletter-service|office-design|business)/.test(p)?'service':/selfcheck/.test(p)?'selfcheck':/contact|thanks/.test(p)?'contact':'other'})();
+const ctaPos=a=>{const d=a.closest('[data-pos]');if(d)return d.dataset.pos;if(a.closest('.dock'))return'dock';if(a.closest('.fcta,.post-cta,.cta-band,.cr-cta,footer'))return'end';if(a.closest('.phero,.svh,.cr-hero,.ns-hero'))return'hero';return'mid'};
 document.addEventListener('click',e=>{
   const a=e.target.closest('a');if(!a)return;
   const h=a.getAttribute('href')||'';
-  if(h.startsWith('tel:'))dl('tel_click');
-  else if(/^(\.\.\/)*(contact|entry)\.html/.test(h))dl('cta_click',{href:h,text:a.textContent.trim()});
+  if(a.hasAttribute('data-hikari'))dl('cta_click',{href:h,text:a.textContent.trim(),kind:'hikari',page_type:pageType,position:'hikari'}); // AIコンシェルジュ ヒカリの入口
+  else if(h.startsWith('tel:'))dl('tel_click',{page_type:pageType,position:ctaPos(a)});
+  else if(/^(\.\.\/)*(contact|entry|selfcheck)\.html|job_offer\.html.*#entry/.test(h)){
+    const url = new URL(h, location.href);
+    const page = url.pathname.split('/').pop();
+    const destination = page === 'contact.html' ? 'contact' : page === 'selfcheck.html' ? 'selfcheck' : 'recruit';
+    dl('cta_click', {
+      href: h,
+      text: a.textContent.trim(),
+      kind: url.searchParams.get('kind') || '',
+      topic: url.searchParams.get('topic') || '',
+      destination,
+      page_type: pageType,
+      position: ctaPos(a),
+    });
+  }
 });
-if(/thanks\.html$/.test(location.pathname))dl('thanks_view',{form:new URLSearchParams(location.search).get('t')||''});
+if(/thanks\.html$/.test(location.pathname)){const q=new URLSearchParams(location.search);dl('thanks_view',{form:q.get('t')||'',kind:q.get('k')||'',topic:q.get('tp')||''})}
 
 // contact / entry forms: POST to send.php (mails info@media-b.com), then thanks.html
 document.querySelectorAll('form[data-form]').forEach(f=>{
@@ -84,7 +107,17 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   // 提案のお打ち合わせ 希望日: 平日・明日〜90日後。相談・見積・無料診断は1つ以上（2026-10-18 黒田さん: 1つでも可）、資料請求では出さない
   const sl=f.querySelector('[data-slots]'),ds=sl?[...sl.querySelectorAll('input[type=date]')]:[];
   const ymd=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
-  const need=()=>['consult','trial','quote'].includes(f.elements.kind?.value);
+  // 2026-11-29: 無料診断（trial）は希望日も任意に。必須は 会社名・お名前・メール・同意だけ（相談・見積は従来どおり1つ以上）
+  const need=()=>['consult','quote'].includes(f.elements.kind?.value);
+  // 資料請求・無料診断では、任意の項目を折りたたむ（開いて入力もできる）。ボタンのそばの一言も種別に合わせる
+  const more=f.querySelector('[data-more]'),fn=f.querySelector('[data-fnote]');let moreTouched=false;
+  more?.querySelector('summary').addEventListener('click',()=>{moreTouched=true});
+  const light=()=>['docs','trial'].includes(f.elements.kind?.value);
+  const NOTE={docs:'必須は会社名・お名前・メールアドレスと同意だけです。担当者から、営業日にあわせてご連絡します。ご連絡の方法（メール・電話など）は「ほかの項目」で選べます。',trial:'必須は会社名・お名前・メールアドレスと同意だけです。希望日やご連絡の方法（メール・電話など）は「ほかの項目」で選べます（任意）。',consult:'希望日は確定ではありません。担当者が日程を決めて、メールでご連絡します。',quote:'希望日は確定ではありません。担当者が日程を決めて、メールでご連絡します。'};
+  const syncMore=()=>{if(more){more.classList.toggle('lt',light());if(!moreTouched)more.open=!light()}if(fn)fn.textContent=NOTE[f.elements.kind?.value]||''};
+  f.elements.kind?.addEventListener('change',syncMore);syncMore();
+  // 入力エラーの項目（GA4 の form_error）。閉じた中の項目なら開く
+  f.addEventListener('invalid',e=>{const x=e.target;if(more&&more.contains(x))more.open=true;dl('form_error',{form:type,field:x.name||'',kind:f.elements.kind?.value||''})},true);
   const slotCheck=()=>{const v=ds.filter(x=>x.value);ds.forEach(x=>{const d=x.value&&new Date(x.value+'T00:00');x.setCustomValidity(d&&(d.getDay()%6===0)?'土日・祝日以外の平日をお選びください':'')});
     if(ds[0]&&!sl.hidden&&need()&&!v.length&&!ds.some(x=>x.validationMessage))ds[0].setCustomValidity('候補日を1つ以上お選びください')};
   if(sl){const t=new Date();t.setDate(t.getDate()+1);const m=new Date();m.setDate(m.getDate()+90);ds.forEach(x=>{x.min=ymd(t);x.max=ymd(m)});
@@ -132,11 +165,11 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
       const fd=new FormData(f);
       if(sl?.hidden)for(const i of[1,2,3]){for(const k of['date','time','start','custom'])fd.delete('slot'+i+'_'+k)}
       if(voice){fd.append('voice',voice.blob,'voice.'+({'audio/mp4':'m4a','audio/ogg':'ogg'}[voice.blob.type]||'webm'));fd.append('voice_sec',voice.sec)}
-      const r=await fetch('send.php',{method:'POST',body:fd});
+      const r=await fetch(R+'send.php',{method:'POST',body:fd});
       const j=await r.json();
       if(!r.ok||!j.ok)throw new Error('send failed');
       dl('form_submit',{form:type,kind:f.elements.kind?.value||'',topic:f.elements.topic?.value||''});
-      location.href='thanks.html?t='+type;
+      location.href='thanks.html?t='+type+(f.elements.kind?.value?'&k='+encodeURIComponent(f.elements.kind.value):'')+(f.elements.topic?.value?'&tp='+encodeURIComponent(f.elements.topic.value):'');
     }catch(_){
       // never lose a lead silently: offer the phone number and a ready-made e-mail
       const lines=[...f.elements].filter(x=>x.name&&!['website','ts','agree'].includes(x.name)&&!/^slot\d_(time|start|custom)$/.test(x.name)&&x.value).map(x=>{const t=/^slot(\d)_date$/.exec(x.name),E=k=>f.elements['slot'+t[1]+'_'+k],st=t&&(E('start').value==='custom'?E('custom').value:E('start').value);return t?`${x.dataset.l}: ${x.value} ${E('time').selectedOptions[0].text}${st?` ${st}開始（1時間）`:''}`:`${x.dataset.l||x.name}: ${x.value}`});
@@ -185,14 +218,14 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     const wall=document.getElementById('wall');if(!wall)return;
     // [file, background-size, background-position]  (crops of the same photos give many different "faces")
     const S=[
-      ['p-2325.jpg','cover','50% 22%'],['p-2378.jpg','cover','50% 20%'],['p-it1.jpg','cover','50% 25%'],['p-it2.jpg','cover','50% 22%'],['p-kuroda.jpg','cover','50% 25%'],
-      ['p-2316.jpg','cover','35% 40%'],['p-2323.jpg','cover','50% 40%'],['p-2367.jpg','cover','40% 35%'],['p-2368.jpg','cover','60% 35%'],
+      ['office-2026/office-5-800.webp','cover','55% 35%'],['office-2026/office-8-800.webp','cover','55% 35%'],['p-it1.jpg','cover','50% 25%'],['p-it2.jpg','cover','50% 22%'],['p-kuroda.jpg','cover','50% 25%'],
+      ['office-2026/office-9-800.webp','cover','40% 40%'],['p-2323.jpg','cover','50% 40%'],['p-2367.jpg','cover','40% 35%'],['p-2368.jpg','cover','60% 35%'],
       ['p-two.webp','cover','28% 40%'],['p-two.webp','cover','78% 40%'],['p-job.png','cover','50% 50%'],
       ['p-job.png','290%','8% 64%'],['p-job.png','290%','24% 64%'],['p-job.png','290%','40% 62%'],['p-job.png','290%','56% 60%'],['p-job.png','290%','72% 62%'],['p-job.png','290%','90% 64%'],
       ['p-job.png','290%','18% 40%'],['p-job.png','290%','50% 38%'],['p-job.png','290%','82% 40%'],
       ['p-6910.jpg','cover','50% 35%'],['p-6910.jpg','260%','50% 30%'],
-      ['p-2325.jpg','230%','50% 18%'],['p-2378.jpg','230%','50% 15%'],['p-it1.jpg','250%','50% 16%'],['p-it2.jpg','250%','50% 14%'],['p-kuroda.jpg','210%','50% 16%'],
-      ['p-2316.jpg','210%','30% 25%'],['p-2367.jpg','230%','35% 28%'],['p-2368.jpg','210%','65% 28%'],['p-two.webp','240%','20% 30%'],['p-two.webp','240%','82% 30%'],
+      ['office-2026/office-5-800.webp','200%','55% 25%'],['office-2026/office-8-800.webp','200%','60% 30%'],['p-it1.jpg','250%','50% 16%'],['p-it2.jpg','250%','50% 14%'],['p-kuroda.jpg','210%','50% 16%'],
+      ['office-2026/office-9-800.webp','200%','70% 30%'],['p-2367.jpg','230%','35% 28%'],['p-2368.jpg','210%','65% 28%'],['p-two.webp','240%','20% 30%'],['p-two.webp','240%','82% 30%'],
       ['n-1006.jpg','210%','22% 42%'],['n-0828.jpg','240%','50% 30%'],['p-job.png','290%','34% 40%'],['p-job.png','290%','66% 40%'],['p-job.png','290%','12% 40%']
     ];
     let seed=20260508;const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
@@ -352,6 +385,9 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     try { sessionStorage.setItem('sck', c.slice(0, 8).map((i) => `・${i.dataset.p}（${i.dataset.c}）`).join('\n')); } catch (_) {}
   };
   f.addEventListener('change', up); up();
+  // GA4: セルフチェックの完了（結果から相談・課題ページへ進んだとき。1回だけ）
+  let sent = false;
+  r.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a || sent || a.classList.contains('sck-x')) return; const c = [...f.querySelectorAll('input:checked')]; if (!c.length) return; sent = true; dl('selfcheck_complete', { count: c.length, cats: [...new Set(c.map((i) => i.closest('.sck-g')?.id.replace('sk-', '')))].join(','), next: a.id === 'sck-go' ? 'contact' : 'solution' }); });
   // 2段階: STEP1 で分野を選ぶと、その分野のチェックリストだけを出す（JSが動かない環境では全分野を並べたまま）
   const pick = document.getElementById('sck-pick'), gs = [...f.querySelectorAll('.sck-g')], tiles = [...pick.querySelectorAll('[data-cat]')];
   const count = () => tiles.forEach((t) => { const k = f.querySelectorAll(`#sk-${t.dataset.cat} input:checked`).length; t.querySelector('[data-n]').textContent = k ? `・${k}件選択` : ''; t.classList.toggle('has', k > 0); });
@@ -402,4 +438,86 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
       for(const {segment} of seg.segment(tn.nodeValue)){const l=ps[ps.length-1];if(ps.length&&(tail.test(segment)||open.test(l)))ps[ps.length-1]+=segment;else ps.push(segment)}
       const f=document.createDocumentFragment();ps.forEach(p=>{const s=document.createElement('span');s.className='nw';s.textContent=p;f.appendChild(s)});tn.replaceWith(f)});
   });
+})();
+
+// AIコンシェルジュ ヒカリ（HP上の軽いチャット窓）: ちょっとした質問・見積依頼・資料請求・無料診断を、会話の形で受けて send.php に送る。
+// AIは使わない（選択肢＋短い入力だけ）。送り先は通常のお問い合わせと同じ（info@ へメール＋営業スイートの受付）。件名は【AIコンシェル ヒカリ】
+(()=>{
+  const links=[...document.querySelectorAll('a[data-hikari]')];if(!links.length)return;
+  // 下の階層のページ（blog/ など）でも画像・リンクが切れないよう、app.js の場所から HP のルートを求める
+  const R=((document.querySelector('script[src$="app.js"]')||{}).getAttribute?.('src')||'app.js').replace(/app\.js.*$/,'');
+  const FACE=R+'assets/hikari-face.jpg';
+  const MARK=R+'assets/mb-mark-w.png';
+  // メニュー（2026-12-03 黒田さん指示「ロゴを使ってMB感を出して・質問も1〜作って整理して」: 番号つきで、用件→分野→内容→連絡先の順に整理）
+  const KINDS=[['faq','よくある質問を見る'],['quote','お見積りを依頼したい'],['docs','資料がほしい'],['trial','無料診断・試算を受けたい'],['other','担当者に質問したい'],['recruit','採用について'],['etc','その他（自由に入力）']];
+  // よくある質問（答えはサイトに書いてあることだけ。価格・契約はお約束しない）
+  const FAQ=[
+    ['取引がなくても相談できますか？','はい。はじめての方からのご相談もお受けしております。'],
+    ['何を頼むか決まっていません。相談だけでもいいですか？','はい。いま困っていることを伺い、整理するところからご一緒いたします。'],
+    ['どんな相談ができますか？','複合機・OA機器、パソコン・ネットワーク・セキュリティ、ホームページ、AI活用・AIアプリ開発、営業の仕組み、電気代・節電、サイネージ・家具・オフィス、人財育成・社内報まで、窓口ひとつでお受けいたします。'],
+    ['相談やお見積りに費用はかかりますか？','ご相談とお見積りは無料です。無料診断・無料試算もご用意しております。'],
+    ['返事はいつもらえますか？','受付時間は月〜金 9:30〜18:00です。土日祝日・年末年始・夏期休暇中にいただいたお問い合わせは、翌営業日以降のご連絡となります。'],
+    ['連絡は電話ですか？メールですか？','担当者からメールまたはお電話でご連絡いたします。オンラインやご訪問でのご相談も承っております。'],
+    ['個人でも問い合わせできますか？','こちらは法人のお客様向けの窓口でございます。個人のお客様への直接販売は行っておりません。'],
+    ['会社はどこにありますか？','山梨県甲府市下石田2-14-8 の本社が法人営業窓口でございます（TEL <a href="tel:055-268-2960">055-268-2960</a>）。'],
+    ['採用情報はどこで見られますか？','<a href="'+R+'recruit.html">採用情報のページ</a>をご覧ください。このチャットの「採用について」からもご応募いただけます。']];
+  const TOPICS=[['office','複合機・OA機器'],['ict','パソコン・ネットワーク・セキュリティ'],['web','ホームページ'],['ai','AI活用・AIアプリ開発'],['sales','営業の仕組み（営業AI・テレアポ）'],['energy','電気代・節電'],['place','サイネージ・家具・オフィス'],['people','人財育成・カスハラ対策・社内報'],['other','その他（自由に入力）']];
+  const ROLES=[['new','新卒'],['mid','中途'],['intern','インターン'],['talk','まずは話を聞いてみたい']];
+  const ASK={quote:'かしこまりました。どのような内容のお見積りでしょうか。台数やご希望の時期など、分かる範囲でお聞かせください。',docs:'かしこまりました。気になっていることがございましたら、お聞かせください（特になければ、そのままお進みください）。',trial:'かしこまりました。いまお困りのことを、ひとことでお聞かせいただけますか。',other:'かしこまりました。ご質問をお聞かせください。担当者より、あらためてお返事いたします。',etc:'かしこまりました。ご用件をご自由にお書きください。担当者より、あらためてお返事いたします。',recruit:'ありがとうございます。ご希望の職種や、ひとことございましたらお聞かせください（特になければ、そのままお進みください）。'};
+  const OPT={docs:1,recruit:1}; // 内容の入力が任意の用件
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const dl=(e,p)=>{try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:e},p||{}))}catch(_){}};
+  let pop,log,foot,st={},last,t0=Date.now();
+  const say=(html,me)=>{const d=document.createElement('div');d.className='hk-m'+(me?' me':'');d.innerHTML=(me?'':'<img src="'+FACE+'" alt="">')+'<p>'+html+'</p>';log.appendChild(d);log.scrollTop=log.scrollHeight};
+  // 選択肢は 1〜 の番号つき（数字キーでも選べる）。back=true で「最初に戻る」を足す
+  const choices=(list,fn,back)=>{foot.innerHTML='<ol class="hk-ch'+(list.length>4&&list.every(([,l])=>l.length<=16)?' two':'')+'">'+list.map(([k,l],i)=>'<li><button type="button" data-k="'+k+'"><i>'+(i+1)+'</i>'+esc(l)+'</button></li>').join('')+'</ol>'+(back?'<button type="button" class="hk-back">↩ 最初に戻る</button>':'');
+    foot.querySelectorAll('.hk-ch button').forEach(b=>b.addEventListener('click',()=>{const l=b.textContent.replace(/^\d+/,'');say(esc(l),true);fn(b.dataset.k,l)}));
+    const bk=foot.querySelector('.hk-back');if(bk)bk.addEventListener('click',()=>{say('最初に戻る',true);menu()})};
+  // 日本時間で、あいさつと受付時間内かどうか（受付: 月〜金 9:30〜18:00。祝日は見ない）
+  const jst=()=>new Date(Date.now()+(new Date().getTimezoneOffset()+540)*60000);
+  const hello=()=>{const h=jst().getHours();return h>=4&&h<10?'おはようございます':h>=18||h<4?'こんばんは':'こんにちは'};
+  const open_=()=>{const d=jst(),m=d.getHours()*60+d.getMinutes(),w=d.getDay();return w>0&&w<6&&m>=570&&m<1080};
+  const menu=()=>{st={};say('本日はどのようなご用件でしょうか。下の番号からお選びください。');choices(KINDS,k=>{st.kind=k;dl('hikari_step',{step:'kind',kind:k});k==='faq'?faq():step2()})};
+  const step1=()=>{say(hello()+'。株式会社メディアブレインのホームページをご覧いただき、誠にありがとうございます。<br>お問い合わせ窓口を担当しております、<b>ヒカリ</b>と申します。');if(!open_()) say('ただいま営業時間外のため、担当者からのご連絡は翌営業日以降となります。ご用件はこちらでお預かりいたしますので、どうぞご安心ください。');menu()};
+  const faq=()=>{say('よくいただくご質問をまとめました。お知りになりたいものをお選びください。');choices(FAQ.map(([q],i)=>['q'+i,q]),k=>{const i=+k.slice(1);dl('hikari_step',{step:'faq',q:i+1});
+    say('<b class="hk-q">Q'+(i+1)+'.</b>'+FAQ[i][1]);say('お役に立てましたでしょうか。ほかにもお手伝いできることがございましたら、お選びください。');
+    choices([['more','ほかの質問を見る'],['ask','担当者に質問したい'],['top','最初に戻る']],c=>{if(c==='more')faq();else if(c==='top')menu();else{st.kind='other';step2()}})},true)};
+  // 「その他」を選んだら、短い自由入力を出す
+  const free=(ph,fn)=>{foot.innerHTML='<form class="hk-f1"><input maxlength="100" required placeholder="'+esc(ph)+'"><button class="btn">次へ</button></form>';
+    const f=foot.querySelector('form'),i=f.querySelector('input');i.focus();
+    f.addEventListener('submit',e=>{e.preventDefault();const v=i.value.trim();if(!v){i.focus();return}say(esc(v),true);fn(v)})};
+  const step2=()=>{if(st.kind==='recruit'){say('ご応募をご検討いただき、ありがとうございます。ご希望の区分をお選びください。');choices(ROLES,(k,l)=>{st.role=k;st.topicLabel=l;step3()},true);return}
+    say('ありがとうございます。どの分野についてのご用件でしょうか。');choices(TOPICS,(k,l)=>{st.topic=k;st.topicLabel=l;if(k==='other'){say('お手数ですが、分野やご用件をひとことでご入力ください。');free('例：防犯カメラ、名刺の印刷など',v=>{st.topicLabel='その他（'+v+'）';step3()})}else step3()},true)};
+  const step3=()=>{say(ASK[st.kind]);foot.innerHTML='<form class="hk-f1"><textarea rows="3" maxlength="2000" placeholder="入力してください"></textarea><button class="btn">次へ</button></form>';
+    const f=foot.querySelector('form'),ta=f.querySelector('textarea');ta.focus();
+    f.addEventListener('submit',e=>{e.preventDefault();const v=ta.value.trim();if(!v&&!OPT[st.kind]){ta.focus();return}st.msg=v;say(v?esc(v).replace(/\n/g,'<br>'):'（特になし）',true);step4()})};
+  // 連絡先: 資料=会社名・氏名・メール必須 / 返事が要る用件=会社名・氏名・電話・メール必須 / 採用=氏名・電話・メール必須
+  const step4=()=>{const rc=st.kind==='recruit',docs=st.kind==='docs';
+    say(docs?'ありがとうございます。資料をお送りいたしますので、ご連絡先をお聞かせください。':rc?'ありがとうございます。採用担当よりご連絡いたしますので、ご連絡先をお聞かせください。':'ありがとうございます。担当者よりご連絡いたしますので、ご連絡先をお聞かせください。');
+    foot.innerHTML='<form class="hk-f2">'+(rc?'':'<input name="company" required maxlength="200" placeholder="会社名・団体名（必須）" autocomplete="organization">')+'<input name="name" required maxlength="100" placeholder="お名前（必須）" autocomplete="name"><input name="email" type="email" required maxlength="200" placeholder="メールアドレス（必須）" autocomplete="email"><input name="tel" type="tel" maxlength="30"'+(docs?' placeholder="電話番号（任意）"':' required placeholder="電話番号（必須）"')+' autocomplete="tel"><input name="website" class="hk-hp" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="hk-ag"><input type="checkbox" name="agree" value="1" required> <a href="'+R+'privacy.html" target="_blank" rel="noopener">個人情報の取り扱い</a>に同意する</label><button class="btn">送信する</button><p class="hk-er" role="alert"></p></form>';
+    const f=foot.querySelector('form');f.querySelector('input').focus();dl('form_start',{form:'hikari'});
+    f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector('button'),er=f.querySelector('.hk-er');er.textContent='';b.disabled=true;
+      const fd=new FormData(f);fd.set('chat','1');fd.set('ts',String(t0));
+      if(rc){fd.set('type','entry');fd.set('kind',st.role)}else{fd.set('type','contact');fd.set('kind',st.kind==='etc'?'other':st.kind);fd.set('topic',st.topic)}
+      fd.set('msg','【ヒカリ（HP上のチャット）からの'+(rc?'採用応募':'お問い合わせ')+'】\n'+(rc?'区分: ':'分野: ')+st.topicLabel+'\n内容: '+(st.msg||'（なし）')+'\n入口ページ: '+location.pathname);
+      try{const r=await fetch(R+'send.php',{method:'POST',body:fd});if(!r.ok)throw 0;
+        dl('form_submit',{form:'hikari',kind:st.kind,topic:st.topic||st.role});foot.innerHTML='';
+        say('確かにお受けいたしました。お問い合わせいただき、誠にありがとうございます。<br>'+(st.kind==='recruit'?'採用担当':'担当者')+'より、メールまたはお電話にてご連絡いたします。<br>お急ぎの場合は、お電話 <a href="tel:055-268-2960">055-268-2960</a>（平日9:30〜18:00）でも承っております。今後ともメディアブレインをよろしくお願いいたします。')}
+      catch(_){b.disabled=false;er.textContent='送信できませんでした。お手数ですが、もう一度お試しいただくか、お問い合わせページからお送りください。';dl('form_error',{form:'hikari'})}})};
+  const build=()=>{pop=document.createElement('div');pop.className='hk-pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','AIコンシェルジュ ヒカリ');
+    pop.innerHTML='<div class="hk-pop-h"><img class="hk-mk" src="'+MARK+'" alt="MB"><b><span class="hk-en">MEDIA BRAIN</span>AIコンシェルジュ ヒカリ<small>お問い合わせ窓口・平日 9:30〜18:00</small></b><img class="hk-fc" src="'+FACE+'" alt=""><button type="button" class="hk-pop-x" aria-label="閉じる">×</button></div><div class="hk-log" aria-live="polite"></div><div class="hk-foot"></div><p class="hk-pop-f"><img src="'+MARK+'" alt="">Media Brain Inc.　<a href="tel:055-268-2960">055-268-2960</a></p>';
+    document.body.appendChild(pop);log=pop.querySelector('.hk-log');foot=pop.querySelector('.hk-foot');
+    pop.querySelector('.hk-pop-x').addEventListener('click',close);
+    pop.addEventListener('keydown',e=>{if(/^[1-9]$/.test(e.key)&&!/INPUT|TEXTAREA/.test(e.target.tagName)){const b=foot.querySelectorAll('.hk-ch button')[+e.key-1];if(b){e.preventDefault();b.click()}}});addEventListener('keydown',e=>{if(e.key==='Escape'&&pop.classList.contains('on'))close()});step1()};
+  const open=a=>{if(!pop)build();pop.classList.add('on');document.documentElement.classList.add('hk-open');last=a;hideTip();try{sessionStorage.setItem('hkTip','1')}catch(e){}};
+  function close(){pop.classList.remove('on');document.documentElement.classList.remove('hk-open');if(last)last.focus()}
+  links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open(a)}));
+  // 右下ボタンの吹き出し（1回の訪問で1度だけ、少し読んでから出す）
+  const fab=document.querySelector('.hk-fab');let tip;
+  function hideTip(){if(tip){tip.remove();tip=null}}
+  if(fab){fab.insertAdjacentHTML('afterbegin','<img src="'+FACE+'" alt="">');let seen=false;try{seen=!!sessionStorage.getItem('hkTip')}catch(e){}
+    if(!seen)setTimeout(()=>{if(pop&&pop.classList.contains('on'))return;tip=document.createElement('button');tip.type='button';tip.className='hk-tip'+(fab.classList.contains('hk-up')?' hk-up':'');
+      tip.innerHTML='いらっしゃいませ。お見積り・資料のご請求・ちょっとしたご質問は、ヒカリが承ります<span aria-hidden="true">×</span>';
+      tip.addEventListener('click',e=>{if(e.target.tagName==='SPAN'){hideTip();try{sessionStorage.setItem('hkTip','1')}catch(_){}}else open(fab)});
+      document.body.appendChild(tip)},8000)}
 })();
