@@ -57,7 +57,7 @@ const ARTS = nlIssues.flatMap((is) => is.articles.map((a) => ({ ...a, issue: is.
   .map((a) => { const ph = crops(a.issue, a.page || 1); return { ...a, group: GROUP(a), photos: ph, eye: ph[0] ? hp(ph[0]) : OF(10, 800), href: `mbstory/${a.slug}.html` }; });
 const ART_GROUPS = [['people', '社員紹介', 'PEOPLE', '社員一人ひとりの仕事と思いを、社内報のインタビューから。'], ['culture', '制度・取り組み', 'CULTURE', 'パラレルワーク、心得トレーナー、福利厚生など。働く環境づくりの取り組み。'], ['company', '会社のこと', 'COMPANY', '代表メッセージ、キックオフ、表彰式など、会社の歩み。']];
 // 社員紹介のうち、トップ・人を知るで先に見せる記事
-const FEATURE_PEOPLE = ['202608-pickup-amamiya', '202610-pickup-kwon', '202603-shinnyu-interview', '202512-pickup-nigu', '202604-pickup-iizuka', '202605-shinnyu-suzuki'];
+const FEATURE_PEOPLE = ['202608-pickup-amamiya', '202610-pickup-kwon', '202603-shinnyu-interview', '202512-pickup-nigu', '202605-shinnyu-suzuki'];
 const artBy = (slug) => ARTS.find((a) => a.slug === slug);
 
 // ---------- 共通の部品 ----------

@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const DIR = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(DIR, '../..');
 const NAME = 'MB WORK GALLERY';
-export const WG_PEOPLE = ['202608-pickup-amamiya', '202604-pickup-iizuka', '202606-keieikanbu-asami', '202604-keieikanbu-tokubetsusho', '202605-pickup-norose', '202602-pickup-fukayama', '202606-pickup-sakamoto', '202603-pickup-ishizaka-medicos'];
+export const WG_PEOPLE = ['202608-pickup-amamiya', '202610-pickup-kwon', '202606-keieikanbu-asami', '202604-keieikanbu-tokubetsusho', '202605-pickup-norose', '202602-pickup-fukayama', '202606-pickup-sakamoto', '202603-pickup-ishizaka-medicos'];
 // コーポレートのページ → 採用サイト内のページ（サイトのルートからのパス）
 export const WG_MAP = {
   'recruit-shinsotsu.html': 'sites/work-gallery/shinsotsu.html',
