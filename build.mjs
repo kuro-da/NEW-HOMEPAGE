@@ -48,7 +48,8 @@ const NAV = [
   ['business.html', '事業案内', [['business.html', '事業案内（一覧）'], ['business-bp.html', 'ビジネスパートナー事業（BP）'], ['business-am.html', 'オフィスコンサルティング事業（OC）'], ['business-food.html', '飲食事業']]],
   ['works.html', '導入実績', []],
   ['company.html', '会社情報', [['company.html', '会社概要'], ['vision.html', 'ビジョン<small class="sub-note">経営理念・心得・ブランドビジョン</small>'], ['vision-story.html', '<span class="sub-child">ビジョンが、かたちになったストーリー</span>'], ['group.html', 'MBグループ'], ['e1000.html', 'ENTRE 1000'], ['jindo.html', '人道（代表のブログ）']]],
-  ['recruit.html', '採用情報', []],
+  // 2026-12-07 採用サイト MB WORK GALLERY（sites/recruit = RECRUIT_BASE。ここでは RECRUIT_BASE より前なので直書き）へも飛べるように
+  ['recruit.html', '採用情報', [['recruit.html', '採用情報'], ['recruit-shinsotsu.html', '新卒採用'], ['sites/recruit/index.html', '採用サイト MB WORK GALLERY']]],
   ['news.html', 'お知らせ', [['news.html', 'お知らせ'], ['story/index.html', 'MB STORY（社内報）'], ['blog.html', 'ブログ']]],
 ];
 
@@ -1383,7 +1384,11 @@ ${crFlowSec}
 
 ${crCta(5, '資料を見ながら確認する社員', '58% 40%', 'その経験を、<br>一緒に、次の挑戦へ。')}`;
 
-page('recruit.html','採用情報｜山梨・甲府で働く', 'メディアブレインの採用情報。「ズバ抜けて働きがいのある職場」で、1000社1000人の志の創出に一緒に挑戦しませんか。キャリア採用・管理職・スペシャリスト・幹部クラスも募集しています。', heroImg('./company-meeting.jpg', 'Recruit', '採用情報', 'ズバ抜けて働きがいのある職場で、一緒に挑戦しませんか。') + `
+page('recruit.html','採用情報｜山梨・甲府で働く', 'メディアブレインの採用情報。「ズバ抜けて働きがいのある職場」で、1000社1000人の志の創出に一緒に挑戦しませんか。キャリア採用・管理職・スペシャリスト・幹部クラスも募集しています。', heroImg('./company-meeting.jpg', 'Recruit', '採用情報', 'ズバ抜けて働きがいのある職場で、一緒に挑戦しませんか。') +
+// 2026-12-07 黒田さん指示「採用情報から専門サイトに飛べるように」: 採用サイト（MB WORK GALLERY）への入口を冒頭に
+siteSec([
+  { href: `${RECRUIT_BASE}index.html`, img: `${RECRUIT_BASE}img/office-2026-office-11-800.webp`, en: 'MB WORK GALLERY', name: 'メディアブレイン採用サイト「MB WORK GALLERY」', desc: 'Work is art. はたらく人と仕事、募集中の職種、社員インタビュー、幹部座談会、社内報。新卒・キャリア採用のエントリーもこちらから。' },
+], '採用の専門サイト') + `
 <section style="padding-block:40px 0"><div class="wrap"><div class="qchips cr-nav rv"><a href="#why"><b>01</b>働く魅力</a><a href="#workplace"><b>02</b>職場の雰囲気</a><a href="recruit-shinsotsu.html"><b>03</b>新卒採用</a><a href="#jobs"><b>04</b>募集中の職種</a><a href="#req"><b>05</b>募集要項</a><a class="on" href="#career"><b>06</b>キャリア採用</a><a href="#cr-req"><b>07</b>キャリア採用の募集要項</a><a href="#cr-pos"><b>08</b>管理職・幹部クラス</a></div></div></section>
 <section id="why"><div class="wrap">${sh('Why MB', 'メディアブレインで働く魅力')}
 <div class="grid4">${[

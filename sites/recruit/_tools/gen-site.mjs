@@ -9,6 +9,9 @@ import { join, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { NEW_JOBS, MID_JOBS, SUPPORT_JOB, JOB_NOTES, CAREER_POS, jobKey, jobSummary } from '../../../data/jobs.mjs';
 import { nlIssues } from '../../../data/newsletter.mjs';
+// 2026-12-07 黒田さん指示「採用サイトとギャラリーを組み合わせて MB ギャラリー（枠組みはギャラリー）」: TOP は MB WORK GALLERY の枠組みで書き出す
+import { galleryHtml } from '../../work-gallery/_gen.mjs';
+const SITE_NAME = 'MB WORK GALLERY';
 
 const DIR = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ROOT = join(DIR, '..', '..');
@@ -61,7 +64,7 @@ const artBy = (slug) => ARTS.find((a) => a.slug === slug);
 const pre = (d) => '../'.repeat(d);
 const fix = (html, d) => (d ? html.replace(/(href|src)="(?!https?:|mailto:|tel:|#|\/|data:)([^"]+)"/g, (m, k, v) => `${k}="${pre(d)}${v}"`) : html);
 const header = (cur) => `<header class="rs-hd" id="top">
-<a class="rs-logo" href="index.html" aria-label="メディアブレイン採用サイト トップ"><img src="${LOGO}" alt="mediaBRAIN" width="320" height="55"><span>RECRUIT</span></a>
+<a class="rs-logo" href="index.html" aria-label="メディアブレイン採用サイト トップ"><img src="${LOGO}" alt="mediaBRAIN" width="320" height="55"><span>${SITE_NAME}</span></a>
 <nav class="rs-nav" aria-label="メニュー">${NAV.map(([jp, en, items]) => `<div class="rs-dd${items.some(([h]) => h.split('#')[0] === cur) ? ' on' : ''}"><a class="rs-top" href="${items[0][0]}"><small>${en}</small>${jp}</a><div class="rs-sub">${items.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div></div>`).join('')}</nav>
 <div class="rs-act"><a class="rs-btn rs-entry" href="job_offer.html#entry">エントリー</a>
 <details class="rs-m"><summary aria-label="メニューを開く"><i></i><i></i><i></i></summary><div class="rs-m-in">${NAV.map(([jp, en, items]) => `<div><p><small>${en}</small>${jp}</p>${items.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div>`).join('')}<a class="rs-btn" href="job_offer.html#entry">エントリーする</a><a class="rs-btn line" href="job_offer.html?job=talk#entry">まずは話を聞いてみる</a></div></details></div>
@@ -211,49 +214,110 @@ const form = `<section class="rs-sec" id="entry"><div class="rs-in rs-narrow">${
 
 // ================= ページ =================
 
-// ---------- TOP ----------
+// 採用サイトTOPとしてギャラリーに足す見た目（assets/gallery.css の末尾に付ける）
+const GALLERY_SITE_CSS = `
+/* ---- 採用サイトTOPとして（2026-12-07 gen-site.mjs が足す） ---- */
+.zk-hd{justify-content:flex-start}.wg-nav{margin-left:auto}
+@media (max-width:1100px){.zk-pill{margin-left:auto}}
+.wg-menu{position:relative;pointer-events:auto}
+.wg-menu summary{list-style:none;cursor:pointer;font-family:var(--en);font-size:13px;letter-spacing:.08em;background:#000;border:1px solid #444;border-radius:999px;padding:11px 18px;transition:.2s}
+.wg-menu summary::-webkit-details-marker{display:none}
+.wg-menu summary:hover,.wg-menu[open] summary{background:#fff;color:var(--ink);border-color:#fff}
+.wg-menu-in{position:absolute;right:0;top:calc(100% + 8px);width:min(600px,calc(100vw - 80px));max-height:calc(100svh - 110px);overflow:auto;background:#000;border:1px solid #333;padding:26px;display:grid;grid-template-columns:repeat(2,1fr);gap:22px 26px}
+.wg-menu-in p{margin:0 0 6px;font-family:var(--en);font-size:12px;letter-spacing:.1em;color:#ff5a53}
+.wg-menu-in div a{display:block;padding:7px 0;font-size:14px;font-weight:700;border-bottom:1px solid #222}
+.wg-menu-in div a:hover{color:#ff5a53}
+.wg-menu-in .zk-b{grid-column:span 2;text-align:center;padding:14px}
+.wg-c{justify-content:center;text-align:center}
+.zk-people .zk-btns,.zk-data .zk-btns,.zk-rel .zk-btns{margin-top:48px}
+.zk-people .zk-b.line,.zk-data .zk-b.line,.zk-rel .zk-b.line{border-color:var(--ink);color:var(--ink)}
+.zk-people .zk-b:hover,.zk-data .zk-b:hover,.zk-rel .zk-b:hover{background:var(--ink);color:#fff}
+.wg-about{padding-top:0}
+.wg-about .zk-pt strong{background:linear-gradient(transparent 62%,rgba(219,29,22,.6) 62%)}
+.wg-3{grid-template-columns:repeat(3,1fr)}
+.wg-work{border-top:1px solid #2a2a2e}
+.wg-work-l{max-width:780px;margin:28px 0 0;font-size:16px;line-height:2.1;color:#c9c9d1}
+.wg-work .zk-rc b{font-size:19px}
+.wg-rc-d{display:block;margin-top:6px;font-size:13.5px;line-height:1.8;color:#b9b9c2}
+.wg-story{border-bottom:1px solid #d8d4ca}
+.wg-ftnav{width:100%;max-width:1100px;display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin:0 auto 24px;text-align:left}
+.wg-ftnav p{margin:0 0 8px;color:#fff;font-weight:900;font-size:12px;letter-spacing:.04em}
+.wg-ftnav a{display:block;padding:3px 0;color:#9a9aa2}.wg-ftnav a:hover{color:#fff}
+@media (max-width:1000px){.wg-3{grid-template-columns:1fr 1fr}.wg-ftnav{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.wg-3{grid-template-columns:1fr}.wg-menu-in{grid-template-columns:1fr;width:calc(100vw - 56px);right:-10px}.wg-menu-in .zk-b{grid-column:auto}.wg-menu summary{padding:9px 12px;font-size:12px}}
+`;
+
+// 2026-12-07 黒田さん指示: チーム名は「ビジネスパートナー」「オフィスコンサルティング」「AI開発・Web制作・マーケティング/デジタル開発」（旧: エリアマーケティング・ITソリューション）
+const TEAMS = [
+  ['bp', 'ビジネスパートナーチーム', 'BUSINESS PARTNER TEAM', '全国のOAディーラー様への、提案型の法人営業', 'ビジネスパートナーチームでは、OAディーラー様への提案型の法人営業を行っています。プリンター消耗品や、SHARP製品など、さまざまな商品・サービスをご提案しています。お取引先企業様も官公庁、上場企業、事務機器系販売店、量販店などさまざまで、継続した取引実績があります。多様なご要望にお応えできるよう、独自の在庫の配送センターを構え、迅速に対応・お届けできる体制を整えています。', ['提案能力', '交渉力', '商品知識力'], [TH('img--bp_member-03.webp'), TH('mg--bp_member-01-5.webp'), TH('img--bp_member-04-02.webp')], 'job-dealer-sales.html', '内勤営業（ビジネスパートナー）の募集要項'],
+  ['oc', 'オフィスコンサルティングチーム', 'OFFICE CONSULTING TEAM', '表で活躍する、メディアブレインいちばんの要', 'メディアブレインの業績の多くを担っているのがオフィスコンサルティングチーム。主な仕事は、お客様がいま必要としている商品やサービスを把握し、的確に提案していくことです。「売る」のではなく「お客様の役に立つ」ことを一番に考えて行動しています。「まずはやってみよう！」という共通認識のもと、チーム一丸となって業務にあたっています。お客様にとっていちばん役に立てる商品やサービスを提案し続ける、メディアブレインの「顔」です。', ['提案能力', 'コミュニケーションスキル', '商品知識力'], [TH('img--am_member-01.webp'), TH('img--am_member-03-4.png'), TH('img--am_member-04.webp')], 'job-office-consulting.html', 'オフィスコンサルティング（外勤営業）の募集要項'],
+  ['ai', 'AI開発・Web制作・マーケティング/デジタル開発チーム', 'AI DEVELOPMENT TEAM', 'ITで、アナログを加速する', 'ITをフル活用し、お客様の「問題解決」や「顧客要求」を実現します。Web制作、DTP関連のデザイン・制作・印刷まで行っています。ヒアリングからディレクション、デザイン制作までを一貫して行うことで、より迅速にお客様のニーズに合った商品やサービスを提供します。', ['ヒアリング力', 'IT関連知識力', 'デザイン力'], [TH('img--it_member-01-2.webp'), TH('img--it_member-02.webp'), TH('img--it_member-03.webp')], 'job-ai.html', 'AI開発エンジニアの募集要項'],
+];
+
+// ---------- TOP（MB WORK GALLERY の枠組み。2026-12-07） ----------
+// 枠組み（写真の壁・タイトル・Work is art.・BEHIND THE GALLERY・人・ENTRE 1000・DATA・JOBS・RELATED）は sites/work-gallery/_gen.mjs。
+// ここでは採用サイトTOPにあった中身（ABOUT・仕事を知る・数字・職種・社内報・サイトのメニュー）を、ギャラリーの見た目で差し込む。
 {
-  const people = FEATURE_PEOPLE.map(artBy).filter(Boolean).slice(0, 3);
-  const body = `<section class="rs-hero">
-<div class="rs-hero-im">${[11, 10, 4].map((n, i) => `<img src="${OF(n)}" alt=""${i ? ' loading="lazy"' : ' fetchpriority="high"'} class="${i ? '' : 'on'}">`).join('')}</div>
-<div class="rs-in rs-hero-tx"><p class="rs-en">MEDIA BRAIN RECRUIT</p><h1>100年後も続く、<br>だれもが共に輝く地域（未来）を、<br><em>共に創りませんか？</em></h1>
-<p>メディアブレインは、山梨で1番、社員が楽しいと思える会社をめざしています。</p>
-<div class="rs-btns"><a class="rs-btn" href="job_offer.html#jobs">募集中の職種を見る →</a><a class="rs-btn line-w" href="job_offer.html?job=talk#entry">まずは話を聞いてみる</a></div></div>
-<p class="rs-hero-sc" aria-hidden="true">SCROLL</p>
-</section>
-
-<section class="rs-sec" id="about"><div class="rs-in rs-split">
-<div>${sh('ABOUT US', '“働く”って、<br>何だろう？')}</div>
-<div class="rs-prose"><p>メディアブレインでは、ただ「働く」ということを目的としていません。</p>
-<p>私たちが定義する、企業における社員のしあわせの土台は、<strong>社員一人一人が志をもち、その志事に情熱を燃やし、人生を輝かせること</strong>です。そのような企業をつくっていく覚悟を持ち、そこからさまざまなしあわせが派生していくと考えています。</p>
-<p>私【個人】と、私たち【企業】がより良くなっていくためには、私たちを取り巻く方々・お客様・環境・地域なども共に良くなっていくことが必要不可欠です。私たちはそれらステークホルダーとつながり、存在しているからです。</p>
-<p>私たちと一緒に、山梨を、地域を、より良くしていきませんか？</p>
-<p class="rs-btns"><a class="rs-btn line" href="company.html">メディアブレインについて →</a></p></div>
-</div></section>
-
-<section class="rs-sec soft" id="data"><div class="rs-in">${sh('NUMBERS', '数字で見るメディアブレイン', '※掲載の数値は2025年3月時点のものです（年間休日数は2026年）。')}
-<div class="rs-dg sm">${[DATA[3], DATA[2], DATA[5], DATA[6], DATA[9], DATA[8]].map((d) => dataCard(d, true)).join('')}</div>
-<p class="rs-btns center"><a class="rs-btn line" href="mediabrain-data.html">すべての数字を見る →</a></p></div></section>
-
-<section class="rs-sec" id="jobs"><div class="rs-in">${sh('OPEN POSITIONS', '募集中の職種', '新卒・キャリアともに、未経験から始められる職種があります。')}
-<div class="rs-jobs">${OPEN.map(jobCard).join('')}</div>
-<div class="rs-2b"><a class="rs-band" href="shinsotsu.html"><img src="${OF(11, 800)}" alt="" loading="lazy"><span><small>NEW GRADUATES</small><b>新卒採用</b>アントレプレナーを、目指さないか。</span></a><a class="rs-band" href="career.html"><img src="${OF(5, 800)}" alt="" loading="lazy"><span><small>CAREER</small><b>キャリア採用</b>これまでのキャリアを、この街の当事者として生かす。</span></a></div>
-</div></section>
-
-<section class="rs-sec dark" id="work"><div class="rs-in rs-split">
-<div>${sh('OUR WORK', '仕事を知る')}<p class="rs-lead">メディアブレインは、OA・ICT関連商品を扱う総合商社です。全国の販売店様向けのOAディーラー販売、山梨県を拠点にした複合機の販売・保守、Web・EC制作やWebマーケティング、IT導入支援まで。お客様の課題解決や事業の発展に、最適なサービスを届けています。</p><p class="rs-btns"><a class="rs-btn white" href="works.html">チームと仕事を見る →</a><a class="rs-btn line-w" href="ai-story.html">AI開発エンジニアのストーリー</a></p></div>
-<div class="rs-teams">${[['ビジネスパートナーチーム', '全国のOAディーラー様への提案型の法人営業', TH('img--bp_member-03.webp')], ['エリアマーケティングチーム', '表で活躍する、メディアブレインいちばんの要', TH('img--am_member-01.webp')], ['ITソリューションチーム', 'ITで、アナログを加速する', TH('img--it_member-01-2.webp')]].map(([t, d, im]) => `<a href="works.html"><img src="${im}" alt="" loading="lazy"><span><b>${t}</b>${d}</span></a>`).join('')}</div>
-</div></section>
-
-<section class="rs-sec" id="people"><div class="rs-in">${sh('PEOPLE', '人を知る', '社内報「MB STORY」のインタビューから、社員の仕事と思いを紹介します。')}
-<div class="rs-arts">${people.map(artCard).join('')}</div>
-<a class="rs-wide" href="board-discussion.html"><img src="${TH('opt/board_discussion_asset1.jpg')}" alt="" loading="lazy"><span><small>ROUNDTABLE</small><b>幹部座談会</b>求める人材、メディアブレインの魅力、これからの展望を、代表と幹部が語りました。</span></a>
-<p class="rs-btns center"><a class="rs-btn line" href="people.html">社員インタビューをもっと見る →</a></p></div></section>
-
-<section class="rs-sec soft" id="story"><div class="rs-in">${sh('MB STORY', '社内報', '毎月発行している社内報「MB STORY」。社内の取り組みや制度、イベントの様子をお届けしています。')}
-<div class="rs-arts">${ARTS.filter((a) => a.group !== 'people').slice(0, 3).map(artCard).join('')}</div>
-<p class="rs-btns center"><a class="rs-btn line" href="mbstory/index.html">社内報「MB STORY」を読む →</a><a class="rs-btn line" href="mbstory/index.html#digitalbook">デジタルブックで読む →</a></p></div></section>`;
-  page('index.html', '100年後も続く、だれもが共に輝く地域を共に創りませんか', 'メディアブレイン（山梨県甲府市）の採用サイト。募集中の職種、仕事内容、社員インタビュー、社内報、数字で見るメディアブレイン。新卒・キャリア採用のエントリーはこちら。', body, { cur: '' });
+  const GA = (p) => hp('assets/' + p); // ギャラリーの写真（HP の assets からのパス）を img/ にコピー
+  const ICONS = {
+    person: '<svg viewBox="0 0 80 80"><circle cx="40" cy="24" r="12"/><path d="M16 72c0-14 10-24 24-24s24 10 24 24"/></svg>',
+    stay: '<svg viewBox="0 0 80 80"><path d="M14 66h52M22 66V34l18-14 18 14v32"/><path d="M34 66V48h12v18"/></svg>',
+    lead: '<svg viewBox="0 0 80 80"><circle cx="26" cy="22" r="9"/><circle cx="54" cy="22" r="9"/><path d="M10 64c0-10 7-18 16-18s16 8 16 18M38 64c0-10 7-18 16-18s16 8 16 18"/></svg>',
+    badge: '<svg viewBox="0 0 80 80"><circle cx="40" cy="32" r="20"/><path d="M28 48l-6 24 18-8 18 8-6-24"/></svg>',
+  };
+  // 数字（2025年3月時点。DATA の値。年間休日はギャラリー側のカードのまま）
+  const dataCards = [
+    ['sky', '', '新卒採用定着率', '100', '%', '新卒で入社した社員の定着率（2025年3月時点）。', 'stay'],
+    ['mint', '', '直近の離職率', '2', '%', '転職的離職は含みません（2025年3月時点）。', 'person'],
+    ['lav', '', '女性管理職比率', '50', '%', '部長：女性1名・男性1名、次長：男性1名、課長：女性1名（2025年3月時点）。', 'lead'],
+    ['pink', '', '正規社員', '100', '%', '社員はすべて正規社員です（2025年3月時点）。', 'badge'],
+  ];
+  const navGroups = (cls = '') => NAV.map(([jp, en, items]) => `<div${cls}><p>${en}　${jp}</p>${items.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div>`).join('');
+  const TEAMS3 = TEAMS.map(([, t, , d, , , ims]) => [t, d, ims[0]]);
+  const html = galleryHtml(GA, {
+    desc: 'メディアブレイン（山梨県甲府市）の採用サイト「MB WORK GALLERY」。Work is art. はたらく人と仕事、募集中の職種、社員インタビュー、社内報、数字で見るメディアブレイン。新卒・キャリア採用のエントリーはこちら。',
+    head: `<meta property="og:type" content="website">
+<meta property="og:title" content="${SITE_NAME}｜メディアブレイン採用サイト">
+<meta property="og:image" content="${OF(11)}">
+<link rel="icon" href="${UP('2021/02/cropped-icon-32x32.png')}">
+<link rel="apple-touch-icon" href="${UP('2021/02/cropped-icon-180x180.png')}">`,
+    nav: `<nav class="wg-nav" aria-label="このページの中"><a href="#about">ABOUT</a><a href="#people">PEOPLE</a><a href="#work">WORK</a><a href="#data">DATA</a><a href="#jobs">JOBS</a><a href="#story">MB STORY</a></nav>`,
+    menu: `<details class="wg-menu"><summary>MENU</summary><div class="wg-menu-in">${navGroups()}<a class="zk-b" href="job_offer.html#entry">エントリーする →</a><a class="zk-b line" href="job_offer.html?job=talk#entry">まずは話を聞いてみる（カジュアル面談）</a></div></details>`,
+    about: `<section class="zk-proj wg-about" id="about"><div class="zk-w">
+<h2 class="zk-bigen rv">ABOUT US</h2>
+<p class="zk-lab rv">“働く”って、何だろう？</p>
+<div class="zk-pt">
+<p class="zk-lead rv">100年後も続く、<br>だれもが共に輝く地域（未来）を、<br>共に創りませんか？</p>
+<p class="rv">メディアブレインは、山梨で1番、社員が楽しいと思える会社をめざしています。</p>
+<p class="rv">メディアブレインでは、ただ「働く」ということを目的としていません。私たちが定義する、企業における社員のしあわせの土台は、<strong>社員一人一人が志をもち、その志事に情熱を燃やし、人生を輝かせること</strong>です。そのような企業をつくっていく覚悟を持ち、そこからさまざまなしあわせが派生していくと考えています。</p>
+<p class="rv">私【個人】と、私たち【企業】がより良くなっていくためには、私たちを取り巻く方々・お客様・環境・地域なども共に良くなっていくことが必要不可欠です。私たちはそれらステークホルダーとつながり、存在しているからです。</p>
+<p class="rv">私たちと一緒に、山梨を、地域を、より良くしていきませんか？</p>
+<p class="rv"><a class="zk-b line" href="company.html">メディアブレインについて →</a></p></div></div></section>`,
+    people: `<div class="zk-w"><div class="zk-btns wg-c"><a class="zk-b" href="people.html">社員インタビューをもっと見る →</a><a class="zk-b line" href="board-discussion.html">幹部座談会を読む →</a></div></div>`,
+    icons: ICONS,
+    dataCards,
+    dataNote: '※ 出典: 募集要項、会社概要。新卒採用定着率・離職率・女性管理職比率・正規社員は2025年3月時点。',
+    data: `<div class="zk-btns wg-c"><a class="zk-b" href="mediabrain-data.html">数字で見るメディアブレイン（すべての数字）→</a></div>`,
+    work: `<section class="zk-jobs wg-work" id="work"><div class="zk-w">
+<h2 class="zk-bigen rv">OUR WORK</h2>
+<p class="zk-lab rv">仕事を知る</p>
+<p class="wg-work-l rv">メディアブレインは、OA・ICT関連商品を扱う総合商社です。全国の販売店様向けのOAディーラー販売、山梨県を拠点にした複合機の販売・保守、Web・EC制作やWebマーケティング、IT導入支援まで。お客様の課題解決や事業の発展に、最適なサービスを届けています。</p>
+<div class="zk-rg wg-3">${TEAMS3.map(([t, d, im]) => `<a class="zk-rc rv" href="works.html"><span class="zk-rim"><img src="${im}" alt="" loading="lazy" decoding="async"></span><small>TEAM</small><b>${t}</b><span class="wg-rc-d">${d}</span></a>`).join('')}</div>
+<div class="zk-btns"><a class="zk-b" href="works.html">チームと仕事を見る →</a><a class="zk-b line" href="ai-story.html">AI開発エンジニアのストーリー</a></div></div></section>`,
+    jobs: `<p class="zk-mid rv">そのほか：<a href="job-sales-support.html">セールスサポート（新卒・中途／正社員・時短社員）</a><a href="job_offer.html">募集要項をすべて見る</a><a href="job_offer.html#faq">よくある質問</a></p>`,
+    story: `<section class="zk-rel wg-story" id="story"><div class="zk-w">
+<h2 class="zk-bigen dark rv">MB STORY</h2>
+<p class="zk-lab dark rv">社内報｜毎月発行している社内報「MB STORY」。社内の取り組みや制度、イベントの様子をお届けしています。</p>
+<div class="zk-rg wg-3">${ARTS.filter((a) => a.group !== 'people').slice(0, 3).map((a) => `<a class="zk-rc rv" href="${a.href}"><span class="zk-rim"><img src="${a.eye}" alt="" loading="lazy" decoding="async"></span><small>${a.cat}</small><b>${esc(a.title)}</b></a>`).join('')}</div>
+<div class="zk-btns wg-c"><a class="zk-b" href="mbstory/index.html">社内報「MB STORY」を読む →</a><a class="zk-b line" href="mbstory/index.html#digitalbook">デジタルブックで読む →</a></div></div></section>`,
+    footer: `<nav class="wg-ftnav" aria-label="サイトマップ">${navGroups()}</nav><a href="privacy.html">個人情報保護方針</a><a href="${IG}" target="_blank" rel="noopener">新卒採用 Instagram ↗</a>`,
+  });
+  writeFileSync(join(DIR, 'index.html'), html);
+  // ギャラリーの見た目（sites/work-gallery/gallery.css）＋採用サイトTOPとしての追加分
+  writeFileSync(join(DIR, 'assets/gallery.css'), readFileSync(join(ROOT, 'sites/work-gallery/gallery.css'), 'utf8') + GALLERY_SITE_CSS);
+  // 前に置いていた gallery/ は TOP へ
+  mkdirSync(join(DIR, 'gallery'), { recursive: true });
+  writeFileSync(join(DIR, 'gallery/index.html'), `<!DOCTYPE html>\n<html lang="ja"><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0;url=../index.html"><link rel="canonical" href="../index.html"><title>${SITE_NAME}</title></head><body><a href="../index.html">${SITE_NAME} へ</a></body></html>\n`);
 }
 
 // ---------- 会社を知る ----------
@@ -293,11 +357,6 @@ const form = `<section class="rs-sec" id="entry"><div class="rs-in rs-narrow">${
 
 // ---------- 仕事を知る ----------
 {
-  const TEAMS = [
-    ['bp', 'ビジネスパートナーチーム', 'BUSINESS PARTNER TEAM', '全国のOAディーラー様への、提案型の法人営業', 'ビジネスパートナーチームでは、OAディーラー様への提案型の法人営業を行っています。プリンター消耗品や、SHARP製品など、さまざまな商品・サービスをご提案しています。お取引先企業様も官公庁、上場企業、事務機器系販売店、量販店などさまざまで、継続した取引実績があります。多様なご要望にお応えできるよう、独自の在庫の配送センターを構え、迅速に対応・お届けできる体制を整えています。', ['提案能力', '交渉力', '商品知識力'], [TH('img--bp_member-03.webp'), TH('mg--bp_member-01-5.webp'), TH('img--bp_member-04-02.webp')], 'job-dealer-sales.html', '内勤営業（ビジネスパートナー）の募集要項'],
-    ['am', 'エリアマーケティングチーム', 'AREA MARKETING TEAM', '表で活躍する、メディアブレインいちばんの要', 'メディアブレインの業績の多くを担っているのがエリアマーケティングチーム。主な仕事は、お客様がいま必要としている商品やサービスを把握し、的確に提案していくことです。「売る」のではなく「お客様の役に立つ」ことを一番に考えて行動しています。「まずはやってみよう！」という共通認識のもと、チーム一丸となって業務にあたっています。お客様にとっていちばん役に立てる商品やサービスを提案し続ける、メディアブレインの「顔」です。', ['提案能力', 'コミュニケーションスキル', '商品知識力'], [TH('img--am_member-01.webp'), TH('img--am_member-03-4.png'), TH('img--am_member-04.webp')], 'job-office-consulting.html', 'オフィスコンサルティング（外勤営業）の募集要項'],
-    ['it', 'ITソリューションチーム', 'IT SOLUTION TEAM', 'ITで、アナログを加速する', 'ITをフル活用し、お客様の「問題解決」や「顧客要求」を実現します。Web制作、DTP関連のデザイン・制作・印刷まで行っています。ヒアリングからディレクション、デザイン制作までを一貫して行うことで、より迅速にお客様のニーズに合った商品やサービスを提供します。', ['ヒアリング力', 'IT関連知識力', 'デザイン力'], [TH('img--it_member-01-2.webp'), TH('img--it_member-02.webp'), TH('img--it_member-03.webp')], 'job-ai.html', 'AI開発エンジニアの募集要項'],
-  ];
   const body = `${pageHero('OUR WORK', 'チームと仕事', 'さまざまなチームが連携することで、山梨県内だけでなく、全国のお客様のお役に立てるよう努力しています。', OF(2))}
 <section class="rs-sec"><div class="rs-in"><p class="rs-lead big">メディアブレインは、OA・ICT関連商品を取り扱う総合商社です。全国の販売店様向けのオフィスサプライのOAディーラー販売と、山梨県を拠点にコピー機・複合機の販売や修理、オフィス機器や家具、オフィスサプライを取り扱っています。ICTベンダー事業では、Web・ECサイトなどの制作のほか、Webマーケティング、コンサルティング、IT導入補助金申請、RPA導入支援など、お客様の課題解決や事業発展に最適なサービスを提供しています。</p>
 <nav class="rs-jump">${TEAMS.map(([k, t]) => `<a href="#${k}">${t}</a>`).join('')}<a href="#support">セールスサポート</a></nav></div></section>
@@ -307,7 +366,7 @@ ${TEAMS.map(([k, t, en, h, p, sk, ims, jh, jt], i) => `<section class="rs-sec${i
 <section class="rs-sec soft" id="support"><div class="rs-in rs-team rev"><div class="rs-team-im one"><img src="${OF(9)}" alt="" loading="lazy"></div><div><p class="rs-en">SALES SUPPORT</p><h2>セールスサポート</h2><h3>営業チームを、うしろから支える</h3><p>${SUPPORT_JOB.lead}</p><p class="rs-btns"><a class="rs-btn line" href="job-sales-support.html">セールスサポートの募集要項 →</a></p></div></div></section>
 <section class="rs-sec"><div class="rs-in">${sh('GROUP', 'MBグループの事業', 'グループ会社とメディアブレインの事業をあわせて12事業で、挑戦する人と地域を支えています。パラレルワークで、グループ会社や新規事業の仕事に関わることもできます（強制ではありません）。')}
 <div class="rs-biz">${[['オフィス機器・サプライ卸売（ビジネスパートナー）', '全国のOAディーラー様へ、OA機器・オフィスサプライ品を卸売。法人営業と、受発注・配送管理のチームがあります。'], ['オフィスコンサルティング（法人直販）', '山梨県を中心に、複合機・OA機器・ホームページ制作などを直接ご提案します。'], ['ICT（デジタルソリューション）', 'ITツール導入、SFA・CRM・MA、AI活用、デジタルサイネージなどで、お客様の問題解決に伴走します。'], ['Web（MBコンシェル）', 'ホームページ制作・ネットショップ構築・システム構築・Webマーケティング。'], ['飲食事業部', 'キッチンカー「肉処 千代」、焼肉店「肉処 千与」、marimo café & dining。食を通じて、人と人、人と地域をつなぎます。']].map(([t, d]) => `<div><b>${t}</b><p>${d}</p></div>`).join('')}</div></div></section>`;
-  page('works.html', 'チームと仕事', 'メディアブレインの仕事。ビジネスパートナーチーム、エリアマーケティングチーム、ITソリューションチーム、セールスサポート、MBグループの事業。', body);
+  page('works.html', 'チームと仕事', 'メディアブレインの仕事。ビジネスパートナーチーム、オフィスコンサルティングチーム、AI開発・Web制作・マーケティング/デジタル開発チーム、セールスサポート、MBグループの事業。', body);
 }
 
 // ---------- AI開発エンジニアのストーリー（HP の recruit-ai-story.html から） ----------
