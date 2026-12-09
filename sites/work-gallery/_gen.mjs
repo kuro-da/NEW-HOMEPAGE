@@ -65,14 +65,14 @@ const ICON = {
   flag: '<svg viewBox="0 0 80 80"><path d="M18 74V8M18 10h44l-10 14 10 14H18"/></svg>',
   door: '<svg viewBox="0 0 80 80"><rect x="16" y="8" width="48" height="66" rx="2"/><circle cx="52" cy="42" r="3"/></svg>',
 };
-// 飲食事業・グループ会社（待遇は仮。2026-11-03 黒田さん指示）
+// 飲食事業・グループ会社（待遇は2026-11-03 黒田さん指示。2026-12-09 確定）
 const BP = NEW_JOBS.find((j) => j.k === 'dealer');
-const TERMS_FULL = `フルタイム：${BP.salary}<small>※ほかの待遇は、ビジネスパートナーの募集要項と同じ（仮）</small>`;
-const TERMS_PART = '時短：時給 1,150円〜1,500円<small>（仮）</small>';
+const TERMS_FULL = `フルタイム：${BP.salary}<small>※ほかの待遇は、ビジネスパートナーの募集要項と同じ</small>`;
+const TERMS_PART = '時短：時給 1,150円〜1,500円';
 const FOOD = [
-  ['marimo café & dining', 'カフェ＆ダイニング', 'business/food-marimo-1.jpg', '和×イタリアンのカフェ＆ダイニング。お店での接客・調理など（仮）。'],
-  ['肉処 千代', 'キッチンカー', 'business/food-kitchencar-1200.jpg', 'キッチンカーで、食を届ける。お店での接客・調理など（仮）。'],
-  ['肉処 千与', '焼肉店', 'business/food-yakiniku-1200.jpg', '焼肉店での接客・調理など（仮）。'],
+  ['marimo café & dining', 'カフェ＆ダイニング', 'business/food-marimo-1.jpg', '和×イタリアンのカフェ＆ダイニング。お店での接客・調理など。'],
+  ['肉処 千代', 'キッチンカー', 'business/food-kitchencar-1200.jpg', 'キッチンカーで、食を届ける。お店での接客・調理など。'],
+  ['肉処 千与', '焼肉店', 'business/food-yakiniku-1200.jpg', '焼肉店での接客・調理など。'],
 ];
 const MEDICOS = ['忍者ナインのインストラクター', '企業様を訪問して、体力測定を行う', '体力測定を広げるための周知活動', 'リズムジャンプの普及活動 など'];
 const RELATED = [
@@ -166,7 +166,7 @@ ${x.jobs || ''}
 <h3 class="wg-biz-h rv">飲食事業で、<em>彩</em>を創る。</h3>
 <p class="wg-biz-l rv">食を通じて、人と人、人と地域をつなぎます。</p>
 <div class="wg-shops">${FOOD.map(([n, t, im, p]) => `<div class="wg-shop rv"><span class="wg-sim"><img src="${A(im)}" alt="${esc(n)}" loading="lazy" decoding="async"></span><small>${t}</small><b>${esc(n)}</b><p>${p}</p></div>`).join('')}</div>
-<dl class="wg-terms rv"><dt>待遇（仮）</dt><dd>${TERMS_FULL}</dd><dd>${TERMS_PART}</dd></dl></div>
+<dl class="wg-terms rv"><dt>待遇</dt><dd>${TERMS_FULL}</dd><dd>${TERMS_PART}</dd></dl></div>
 
 <div class="wg-biz" id="group">
 <p class="wg-biz-k rv">GROUP COMPANY</p>
@@ -174,7 +174,7 @@ ${x.jobs || ''}
 <div class="wg-med rv"><span class="wg-mim"><img src="${A('news/2026-08-medicos-ninja-japan-cup-4-1200.jpg')}" alt="メディコスの忍者ナイン" loading="lazy" decoding="async"></span>
 <div><small>株式会社メディコス</small><b>体を動かす楽しさを、子どもと企業に。</b>
 <ul>${MEDICOS.map((m) => `<li>${m}</li>`).join('')}</ul>
-<dl class="wg-terms"><dt>待遇（仮）</dt><dd>${TERMS_FULL}</dd><dd>${TERMS_PART}</dd></dl></div></div></div>
+<dl class="wg-terms"><dt>待遇</dt><dd>${TERMS_FULL}</dd><dd>${TERMS_PART}</dd></dl></div></div></div>
 
 <div class="zk-btns rv"><a class="zk-b" href="${ENTRY}">エントリーする →</a><a class="zk-b line" href="job_offer.html?job=talk#entry">まずは話を聞いてみる（カジュアル面談）</a><a class="zk-b line" href="shinsotsu.html">新卒採用</a><a class="zk-b line" href="career.html">キャリア採用（リーダー候補）</a></div></div></section>
 

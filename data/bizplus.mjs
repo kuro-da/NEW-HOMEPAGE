@@ -6,7 +6,7 @@ export const dealerLineup = [
   { g: 'オフィス機器・サプライ', en: 'OFFICE & SUPPLY', items: [
     ['複合機・プリンター', 'メーカーをまたいだ機種のご提案と、安定した供給。', 'products/copy.html'],
     ['トナー・インク', '純正品から汎用品まで、幅広い消耗品を自社物流センターから。', 'products/toner-ink.html'],
-    ['Gプリ（GROWTH PRINTER）', '本体費用と導入費用が無料で、初期費用0円で導入できるプリンターのサービス（導入には一部条件があります）。', 'products/gift-printer.html'],
+    ['Gプリ（GROWTH PRINTER）', '本体・搬入設置・保守の費用が0円で導入できるプリンターのサービス（導入には一部条件があります）。', 'products/gift-printer.html'],
     ['シャープの法人向け商品', 'サイネージ、電子黒板、POS、空調・ヘルスケアまで。', 'products.html'],
   ] },
   { g: 'AI・DX', en: 'AI & DX', items: [
