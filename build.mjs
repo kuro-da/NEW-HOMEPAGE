@@ -49,7 +49,7 @@ const NAV = [
   ['works.html', '導入実績', []],
   ['company.html', '会社情報', [['company.html', '会社概要'], ['vision.html', 'ビジョン<small class="sub-note">経営理念・心得・ブランドビジョン</small>'], ['vision-story.html', '<span class="sub-child">ビジョンが、かたちになったストーリー</span>'], ['group.html', 'MBグループ'], ['e1000.html', 'ENTRE 1000'], ['jindo.html', '人道（代表のブログ）']]],
   ['recruit.html', '採用情報', []],
-  ['news.html', 'お知らせ', [['news.html', 'お知らせ'], ['story/index.html', 'MB STORY（社内報）'], ['blog.html', 'ブログ']]],
+  ['news.html', 'お知らせ', [['news.html', 'お知らせ'], ['awards.html', '受賞歴・メディア掲載・登壇'], ['story/index.html', 'MB STORY（社内報）'], ['blog.html', 'ブログ']]],
 ];
 
 const SITE = 'https://www.media-b.com/';
@@ -157,7 +157,7 @@ const footer = `</main><footer><div class="wrap">
 <div class="sns">${[['Facebook', 'f'], ['X', 'X'], ['Instagram', 'ig'], ['YouTube', 'yt']].map(([n, s]) => `<a href="${SNS[n]}" target="_blank" rel="noopener" aria-label="${n}">${s}</a>`).join('')}</div></div>
 <div><h4>ABOUT</h4><ul><li><a href="e1000.html">アントレプレナーシップ1000</a></li><li><a href="vision.html">ビジョン</a></li><li><a href="jindo.html">人道（代表のブログ）</a></li><li><a href="company.html">会社概要</a></li><li><a href="group.html">MBグループ</a></li><li><a href="business.html">事業案内</a></li><li><a href="business-food.html">飲食事業部</a></li><li><a href="recruit.html">採用情報</a></li></ul></div>
 <div><h4>SERVICE</h4><ul><li><a href="service.html">サービス一覧</a></li><li><a href="solutions.html">課題から探す</a></li><li><a href="products.html">取り扱い商品・サービス</a></li><li><a href="branding.html">ブランディング（インナー・アウター）</a></li><li><a href="newsletter-service.html">社内報制作</a></li><li><a href="inner-branding.html">インナーブランディング</a></li><li><a href="consulting.html">代表によるコンサルティング</a></li><li><a href="web.html">売れるHP（ホームページ制作）</a></li><li><a href="works.html">導入実績</a></li></ul></div>
-<div><h4>INFORMATION</h4><ul><li><a href="news.html">お知らせ</a></li><li><a href="story/index.html">MB STORY（社内報）</a></li><li><a href="starlight/index.html">MB STARLIGHT（読みもの）</a></li><li><a href="blog.html">ブログ</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="${PRIVACY}">個人情報の取扱いについて</a></li></ul></div></div>
+<div><h4>INFORMATION</h4><ul><li><a href="news.html">お知らせ</a></li><li><a href="awards.html">受賞歴・メディア掲載・登壇</a></li><li><a href="story/index.html">MB STORY（社内報）</a></li><li><a href="starlight/index.html">MB STARLIGHT（読みもの）</a></li><li><a href="blog.html">ブログ</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="${PRIVACY}">個人情報の取扱いについて</a></li></ul></div></div>
 <div class="copy"><span>© Media Brain Inc. All rights reserved.</span><span>しあわせの好循環スパイラル</span></div></div></footer>
 <nav class="dock" aria-label="お問い合わせ・採用"><a href="tel:${TEL}"><small>TEL</small>電話</a><a href="recruit.html"><small>RECRUIT</small>採用情報</a><a class="on" href="contact.html"><small>CONTACT</small>お問い合わせ</a></nav>
 <script src="app.js"></script><script src="assets/search.js" defer></script></body></html>`;
@@ -1232,7 +1232,7 @@ page('company.html', '会社概要', '山梨県甲府市下石田に本社を置
 <dt>事業内容</dt><dd>オフィスソリューション・オフィスコンサルティング・AI開発・ICTソリューション・デジタルサービス・飲食事業</dd>
 <dt>物流センター</dt><dd>山梨県南アルプス市桃園1717-1</dd>
 <dt>認定</dt><dd>2025 健康優良法人／パートナーシップ構築宣言／ユースエール認定</dd>
-<dt>受賞</dt><dd>第15回 日本でいちばん大切にしたい会社大賞 審査員特別賞</dd>
+<dt>受賞</dt><dd>第15回 日本でいちばん大切にしたい会社大賞 審査員特別賞（<a href="awards.html">受賞歴・メディア掲載・登壇の一覧</a>）</dd>
 <dt>グループ会社</dt><dd>${GROUP_COS.filter((c) => c.id !== 'mediabrain').map((c) => c.name).join('、')}（<a href="group.html">MBグループ</a>）</dd></dl></div></section>
 <section class="soft" id="history"><div class="wrap">${sh('History', '沿革')}
 <ol class="co-hist rv">${[
@@ -1269,6 +1269,27 @@ page('company.html', '会社概要', '山梨県甲府市下石田に本社を置
 page('news.html', 'お知らせ', 'お知らせ・プレスリリース・メディア掲載。', heroImg('office-2026/news-hero-1600.webp', 'News', 'お知らせ', '') + `
 <section><div class="wrap"><div class="tabs">${['ALL', 'お知らせ', 'プレスリリース', 'メディア掲載'].map((t, i) => `<button data-f="${t}"${i ? '' : ' class="on"'}>${t}</button>`).join('')}</div>
 <div class="ncards">${newsList.map(ncard).join('')}</div></div></section>`);
+
+// 受賞歴・メディア掲載・登壇の一覧（2026-12-11 追加）。受賞・認定は下の AWARDS、掲載・登壇はお知らせ（newsPosts）から自動で拾う
+// 年月は各お知らせ・認定証・甲府市の紹介ページによる。パートナーシップ構築宣言は宣言日が未確認のため年を空けている
+const AWARDS = [
+  ['2026', '12月', '甲府市「2026年度 女性活躍推進優良事業者」に選ばれる', 'news/2026-12-kofu-josei-yuryo.html'],
+  ['2026', '12月', '執行役員・深澤のぞみが甲府市「2026年度 女性活躍推進チャレンジ女性表彰」を受賞', 'news/2026-12-kofu-challenge-josei.html'],
+  ['2025', '8月', 'ユースエール認定企業に認定（山梨県で14番目）', 'news/2025-09-youth-yell.html'],
+  ['2025', '3月', '第15回「日本でいちばん大切にしたい会社」大賞 審査委員会特別賞を受賞（山梨県で初）', 'news/2025-04-taisetsu-award.html'],
+  ['2025', '3月', '「健康経営優良法人2025（中小規模法人部門）」に認定（2023年から3年連続）', 'news/2025-03-kenko-keiei-2025.html'],
+  ['', '', 'パートナーシップ構築宣言', ''],
+];
+const isTalk = (p) => /講演|登壇/.test(p.title) || (p.tags || []).includes('講演');
+const talkPosts = newsList.filter(isTalk);
+const mediaPosts = newsList.filter((p) => p.cat === 'メディア掲載' && !isTalk(p));
+page('awards.html', '受賞歴・メディア掲載・登壇', '株式会社メディアブレインの受賞歴・認定、メディア掲載、代表・社員の登壇情報の一覧。', heroImg('office-2026/news-hero-1600.webp', 'Awards & Media', '受賞歴・メディア掲載・登壇', '') + `
+<section><div class="wrap"><div class="tabs" style="margin-bottom:8px">${[['#awards', '受賞・認定'], ['#media', 'メディア掲載'], ['#talks', '登壇']].map(([h, t]) => `<a class="btn line" href="${h}">${t}</a>`).join(' ')}</div></div></section>
+<section id="awards"><div class="wrap">${sh('Awards', '受賞・認定')}
+<ol class="co-hist rv">${AWARDS.map(([y, m, t, h]) => `<li><b>${y || '—'}</b><span>${m}</span><p>${h ? `<a href="${h}">${esc(t)}</a>` : esc(t)}</p></li>`).join('')}</ol></div></section>
+<section class="soft" id="media"><div class="wrap">${sh('Media', `メディア掲載（${mediaPosts.length}件）`)}<div class="ncards">${mediaPosts.map(ncard).join('')}</div></div></section>
+<section id="talks"><div class="wrap">${sh('Talks', `登壇・講演（${talkPosts.length}件）`)}<div class="ncards">${talkPosts.map(ncard).join('')}</div>
+<p class="rv" style="margin-top:32px">取材・登壇のご依頼は、TEL 055-268-2960（広報担当者宛）または <a href="mailto:info@media-b.com?subject=取材依頼・問い合せ">info@media-b.com</a>（件名に「取材依頼・問い合せ」）までお気軽にご連絡ください。</p></div></section>`);
 
 // 募集中の職種（採用情報とトップで共用）
 const JOBS = [
@@ -1871,7 +1892,7 @@ ${HERO_FIELDS.map(([href, img, pos, en, who, lead, go]) => `<a class="slide dark
 
 <p class="home-lead"><span>複合機・オフィス機器から、AI・DX、営業支援、ホームページ制作、人財育成まで。</span><span>企業も、医療・介護も、自治体も、飲食店も。それぞれの現場で一緒に動きます。</span></p>
 <section class="home-proof proof-photo" aria-labelledby="home-proof-title"><div class="wrap">
-<div class="home-proof-head"><h2 id="home-proof-title">受賞・登壇・メディア掲載</h2><div class="home-proof-nav"><a href="news.html">お知らせ一覧 →</a><button type="button" id="proof-pause" aria-controls="home-proof-track" hidden>一時停止</button></div></div>
+<div class="home-proof-head"><h2 id="home-proof-title">受賞・登壇・メディア掲載</h2><div class="home-proof-nav"><a href="awards.html">受賞・掲載・登壇の一覧 →</a><button type="button" id="proof-pause" aria-controls="home-proof-track" hidden>一時停止</button></div></div>
 <div class="proof-window" id="home-proof-track" tabindex="0" aria-label="受賞・登壇・メディア掲載。横にスクロールできます"><div class="proof-belt">
 ${[false,true].map(copy => `<ul class="proof-group"${copy ? ' aria-hidden="true"' : ''}>${homeHighlights.map(([category,date,title,href,image,big]) => `<li><a href="${href}"${copy ? ' tabindex="-1"' : ''}><img src="${A(image)}" alt="" loading="lazy" decoding="async"><span><small>${category} ／ <time datetime="${date}">${date.replace('-', '年')}月</time></small><strong>${esc(title)}</strong></span></a></li>`).join('')}</ul>`).join('')}
 </div></div></div></section>
