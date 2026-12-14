@@ -86,6 +86,24 @@ a{color:inherit}
 .st p{margin-top:2.4em;color:var(--mute);font-size:15px}
 .st .en{display:block;margin-top:2.4em;font-size:20px;color:var(--wh)}
 
+/* ai roleplay */
+.rp{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:start}
+.rp .lead{font-size:clamp(18px,2.2vw,22px);line-height:2.3}
+.rp ol{list-style:none;margin-top:40px;border-top:1px solid var(--line)}
+.rp li{border-bottom:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:56px 1fr;gap:4px 10px}
+.rp li .en{font-size:24px;color:var(--red);grid-row:span 2;line-height:1.4}
+.rp li h3{font-weight:400;font-size:17px}
+.rp li p{font-size:14px;color:var(--mute);line-height:2.1}
+.rp .demo{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#14110f}
+.rp .demo iframe{display:block;width:100%;aspect-ratio:4/5;border:0}
+.rp .demo>img{display:block;width:100%;height:auto}
+.rp .demo .ph{display:flex;flex-direction:column;align-items:center;gap:16px;padding:28px 24px 32px;text-align:center;border-top:1px solid var(--line)}
+.rp .demo .ph small{font-family:var(--en);letter-spacing:.3em;color:var(--red);font-size:13px}
+.rp .demo .ph p{font-size:14px;line-height:2;color:var(--wh)}
+.rp .fb{margin-top:20px;border-left:1px solid var(--red);padding:4px 0 4px 18px;font-family:var(--sans);font-size:14px;line-height:2}
+.rp .fb small{display:block;font-family:var(--en);font-style:italic;color:var(--red);font-size:13px;letter-spacing:.08em}
+@media (max-width:860px){.rp{grid-template-columns:1fr;gap:48px}.rp .demo iframe{aspect-ratio:3/5}}
+
 /* section common */
 .sec{padding:140px 0;border-top:1px solid var(--line)}
 .hd2{display:flex;align-items:baseline;gap:24px;margin-bottom:64px}
@@ -335,7 +353,7 @@ body[data-side=player] .ocd[data-side=player],body[data-side=manager] .ocd[data-
 
 <header class="hd">
 <a class="lg" href="#top"><b>GROWTH PLUS+</b></a>
-<nav aria-label="ページ内"><a href="#days">Days</a><a href="#people">People</a><a href="#about">About</a><a href="#voice">Voice</a><a class="dl" href="../../contact.html?kind=trial&amp;topic=sales">Contact</a></nav>
+<nav aria-label="ページ内"><a href="#days">Days</a><a href="#people">People</a><a href="#about">About</a><a href="#roleplay">Roleplay</a><a href="#voice">Voice</a><a class="dl" href="../../contact.html?kind=trial&amp;topic=sales">Contact</a></nav>
 </header>
 
 <div class="day" id="dayc" aria-hidden="true"><b id="dayn">001</b><small>DAYS OF GROWTH</small></div>
@@ -671,6 +689,31 @@ body[data-side=player] .ocd[data-side=player],body[data-side=manager] .ocd[data-
 <figure class="fade par"><img src="../../assets/gp-screen-dashboard.jpg" alt="GROWTH PLUS+ 売上ダッシュボードの画面" loading="lazy"><figcaption><i>Dashboard</i>チーム全員の進捗を、目標比で一目で。</figcaption></figure>
 <figure class="fade par"><img src="../../assets/gp-screen-1on1.jpg" alt="GROWTH PLUS+ 1on1記録の画面" loading="lazy"><figcaption><i>1on1 support</i>AIが下書きする、納得できる1on1。</figcaption></figure>
 </div>
+</div></section>
+
+<section class="sec" id="roleplay"><div class="in">
+<div class="hd2 fade"><p class="en scr">AI Roleplay</p><span>話して、ふり返る。</span></div>
+<div class="rp">
+<div class="fade">
+<p class="lead">商談の練習相手は、AIが生成したお客様。<br>声で話しかけると、表情と声で返ってくる。<br>終わると、<b>伴走支援パートナー</b>がそばでふり返ります。</p>
+<ol>
+<li><span class="en">i.</span><h3>本物らしい、相手役</h3><p>初回訪問、「高い」と言われたとき、「検討します」で止まったとき。相手だけが知っている事情は、良い質問をしたときにだけ話してくれます。</p></li>
+<li><span class="en">ii.</span><h3>上司ではなく、伴走支援パートナー</h3><p>評価して終わりではなく、良かった一言を認め、次の商談でそのまま使える言い回しを添えて返します。SPIN・BANT・LAER など、営業研修で定番の型をもとにしています。</p></li>
+<li><span class="en">iii.</span><h3>伸びが、見える</h3><p>人ごとの点数の推移、スキルごとの強みと伸びしろ、会話の記録。チームの傾向から、次の2週間の練習プランも提案します。</p></li>
+</ol>
+<div class="fb fade"><small>Partner feedback</small>「具体的には？」ともう一段聞けたことで、相手の本当の課題が出てきました。次は、決める人と時期も聞いてみましょう。</div>
+</div>
+<div class="fade">
+<div class="demo" id="rpDemo">
+<img src="../../assets/gp-roleplay.jpg" alt="AIロープレの画面: 生成したお客様と会話している様子" width="900" height="304" loading="lazy">
+<div class="ph"><small>TRY IT</small><p>AIのお客様と、3分の商談練習。<br>マイクか文字で話しかけてください。</p><a class="btn r" href="../../contact.html?kind=trial&amp;topic=sales" id="rpGo">体験版を申し込む</a></div>
+</div>
+</div>
+</div>
+<script>
+/* 体験デモ（GROWTH STUDIO のインタラクティブ動画）。公開URLが決まったら RP_DEMO に入れると、ここで直接体験できる */
+(function(){var RP_DEMO="";if(!RP_DEMO)return;var d=document.getElementById("rpDemo"),go=document.getElementById("rpGo");go.textContent="体験する";go.removeAttribute("href");go.addEventListener("click",function(){var f=document.createElement("iframe");f.src=RP_DEMO+(RP_DEMO.indexOf("?")<0?"?":"&")+"embed=1";f.allow="microphone; autoplay";f.title="AIロープレ体験";d.replaceChildren(f)})})();
+</script>
 </div></section>
 
 <section class="sec" id="voice"><div class="in">
