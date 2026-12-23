@@ -704,8 +704,6 @@ header{transition:box-shadow .3s}
 header::after{content:"";position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:var(--red);transform:scaleX(var(--sp,0));transform-origin:left;pointer-events:none}
 body.sc header{box-shadow:0 10px 30px rgba(0,0,0,.06)}
 .hd-rec{padding-inline:16px}
-body.e header .btn.line{color:#fff;border-color:#fff}
-body.e header .btn.line:hover{background:#fff;color:#0a0a0b}
 @media (max-width:1439px){header .tel.h{display:none}}
 /* PCヘッダーを1行に保つ（メニュー名が長くなったため。2026-10-12） */
 nav>ul>li>a{white-space:nowrap}
@@ -1946,8 +1944,6 @@ div.hs{align-items:stretch}
   nav.open .hs{order:-1;display:block;padding:8px 0 12px}
   .hs-q{font-size:16px;height:46px}.hs-f .hs-i{top:23px}.hs-list{max-height:48vh}
 }
-body.e .hs-tg{color:#fff}
-body.e .hs-tg:hover,body.e .hs.open .hs-tg{color:#fff;border-color:rgba(255,255,255,.4)}
 body.e nav .hs-list a,body.e nav.open .hs-list a{color:var(--ink)}
 body.e nav .hs-list .hs-all a,body.e nav.open .hs-list .hs-all a{color:var(--red)}
 /* search.html */

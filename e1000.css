@@ -1,15 +1,10 @@
 /* ENTREPRENEURSHIP 1000 — dark / ember tone (only loaded on e1000.html) */
 body.e{background:#0a0a0b;color:#fff;--ember:#ff3d33}
-body.e header{background:rgba(10,10,11,.82);border-color:#222}
-body.e .logo img{filter:brightness(0) invert(1)}
-body.e nav>ul>li>a{color:#fff}
-body.e nav>ul>li>a.on{color:var(--ember)}
-body.e .tel{color:var(--ember)}
-body.e .menu{color:#fff;border-color:#fff}
+/* 2026-12-23 黒田さん指示: メニュー（ヘッダー）は他のページと同じ白い帯・濃い文字に */
+body.e header{color:var(--ink);background:#fff}
 body.e .btn:hover{background:#fff;color:#0a0a0b;border-color:#fff}
 body.e .btn.line-w{background:transparent;color:#fff;border-color:#fff}
 body.e footer{background:#000}
-@media (max-width:1100px){body.e nav.open{background:#0a0a0b;border-color:#222}body.e nav.open a{color:#fff}}
 
 /* hero */
 .e-hero{position:relative;min-height:calc(100svh - var(--hd));display:grid;align-items:center;overflow:hidden;padding:72px 0 96px}
