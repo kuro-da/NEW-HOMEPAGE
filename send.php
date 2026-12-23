@@ -148,6 +148,7 @@ if ($type === 'contact' && is_array($up) && ($up['error'] ?? UPLOAD_ERR_NO_FILE)
 }
 
 $to = ($type === 'entry' || in_array($kind, ['new', 'mid', 'intern', 'talk'], true)) ? TO_RECRUIT : TO;
+$from = $to === TO_RECRUIT ? TO_RECRUIT : FROM; // 求人系は差出人も saiyo@mb-recruit.com（2026-12-23）
 
 $id = 'HP-' . date('Ymd') . '-' . bin2hex(random_bytes(3));
 $label = $kinds[$kind] ?? $kind;
@@ -230,10 +231,10 @@ if ($voice) {
     $mail = "--$b\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($staff))
         . "--$b\r\nContent-Type: {$voice['type']}; name=\"$fname\"\r\nContent-Transfer-Encoding: base64\r\nContent-Disposition: attachment; filename=\"$fname\"\r\n\r\n"
         . chunk_split(base64_encode((string) file_get_contents($voice['tmp']))) . "--$b--\r\n";
-    $headers = 'From: ' . FROM . ($emailOk ? "\r\nReply-To: " . $email : '') . "\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"$b\"";
-    $sent = mail($to, mb_encode_mimeheader($subject, 'UTF-8', 'B'), $mail, $headers, '-f' . FROM);
+    $headers = 'From: ' . $from . ($emailOk ? "\r\nReply-To: " . $email : '') . "\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"$b\"";
+    $sent = mail($to, mb_encode_mimeheader($subject, 'UTF-8', 'B'), $mail, $headers, '-f' . $from);
 } else {
-    $sent = mb_send_mail($to, $subject, $staff, 'From: ' . FROM . ($emailOk ? "\r\n" . 'Reply-To: ' . $email : ''), '-f' . FROM);
+    $sent = mb_send_mail($to, $subject, $staff, 'From: ' . $from . ($emailOk ? "\r\n" . 'Reply-To: ' . $email : ''), '-f' . $from);
 }
 if (!$sent) {
     done(false, 500);
@@ -291,6 +292,6 @@ $reply .= "  （土日祝日・年末年始・夏期休暇中は、翌営業日�
     . "お急ぎの場合は、お電話（055-268-2960／月〜金 9:30〜18:00）でもお受けします。\n"
     . "お心当たりのない場合は、お手数ですがこのメールを破棄してください。\n\n"
     . "──────────────\n株式会社メディアブレイン\n〒400-0046 山梨県甲府市下石田2-14-8\nTEL 055-268-2960\nhttps://www.media-b.com/\n";
-@mb_send_mail($email, '【メディアブレイン】' . $what . 'を受け付けました（受付番号 ' . $id . '）', $reply, 'From: ' . FROM . "\r\nReply-To: " . FROM, '-f' . FROM);
+@mb_send_mail($email, '【メディアブレイン】' . $what . 'を受け付けました（受付番号 ' . $id . '）', $reply, 'From: ' . $from . "\r\nReply-To: " . $from, '-f' . $from);
 
 done(true);

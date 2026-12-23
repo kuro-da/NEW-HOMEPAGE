@@ -98,7 +98,7 @@ async function send(req, res) {
     return json(res, 200, { ok: true });
   }
   // お客様への自動返信（send.php と同じ雛形）。ローカルでは送らず、写しをファイルに残す
-  const reply = [`件名: 【メディアブレイン】お問い合わせを受け付けました（受付番号 ${id}）`, `宛先: ${email} / 差出人・返信先: info@media-b.com`, '',
+  const reply = [`件名: 【メディアブレイン】お問い合わせを受け付けました（受付番号 ${id}）`, `宛先: ${email} / 差出人・返信先: ${['new', 'mid', 'intern', 'talk'].includes(kind) ? 'saiyo@mb-recruit.com' : 'info@media-b.com'}`, '',
     ...(item.company ? [item.company] : []), `${name} 様`, '', 'このたびは、株式会社メディアブレインにお問い合わせいただき、ありがとうございます。', '以下の内容で受け付けました。', '',
     `■ 受付番号: ${id}`, `■ お問い合わせの種類: ${item.kindLabel}`, '■ ご提案のお打ち合わせ 希望日時',
     ...(slots.length ? [...slots.map((s, i) => `  第${i + 1}希望: ${s.label}`), '  ※まだ確定していません。担当者がご希望から日程を決め、メールでお知らせします。'] : ['  （指定なし）']), '',

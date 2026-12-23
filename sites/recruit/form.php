@@ -9,7 +9,7 @@ declare(strict_types=1);
 const FROM = 'info@media-b.com';
 // 送り先: 採用（求人系）は saiyo@mb-recruit.com（そこから n-fukasawa・kuroda・recruit@media-b.com に転送）。ほかはすべて info@media-b.com（2026-12-23 黒田さん指示）
 const SITES = [
-    'recruit' => ['label' => '採用サイト エントリー', 'to' => 'saiyo@mb-recruit.com'],
+    'recruit' => ['label' => '採用サイト エントリー', 'to' => 'saiyo@mb-recruit.com', 'from' => 'saiyo@mb-recruit.com'],
     'senyo' => ['label' => '肉処 千与 ご予約', 'to' => 'info@media-b.com'],
     'growth' => ['label' => 'GROWTH PLUS+ 資料請求・デモ', 'to' => 'info@media-b.com'],
     'growth-lab' => ['label' => 'Growth Lab ご相談', 'to' => 'info@media-b.com'],
@@ -100,6 +100,7 @@ if ($site === 'recruit' && clean($_POST['your-kana'] ?? '', 400) === '') {
 }
 
 $conf = SITES[$site];
+$from = $conf['from'] ?? FROM; // 採用サイトは差出人も saiyo@mb-recruit.com（2026-12-23）
 $no = date('ymd') . '-' . strtoupper(substr(bin2hex(random_bytes(3)), 0, 5));
 $body = "【{$conf['label']}】受付番号 {$no}\n" . date('Y-m-d H:i') . "\n\n";
 foreach ($rows as [$l, $v]) {
@@ -116,8 +117,8 @@ if ($site === 'growth' && is_file(__DIR__ . '/growth-leads.php')) {
 }
 $mark = $growth !== null ? "【{$growth['score']}】" : '';
 
-$headers = 'From: ' . FROM . ($email !== '' ? "\r\nReply-To: " . $email : '');
-$sent = mb_send_mail($conf['to'], "{$mark}【{$conf['label']}】{$name} 様（{$no}）", $body, $headers, '-f' . FROM);
+$headers = 'From: ' . $from . ($email !== '' ? "\r\nReply-To: " . $email : '');
+$sent = mb_send_mail($conf['to'], "{$mark}【{$conf['label']}】{$name} 様（{$no}）", $body, $headers, '-f' . $from);
 if (!$sent) {
     done(false, 500);
 }
@@ -136,7 +137,7 @@ if ($growth !== null && gl_send_step1($growth)) {
         $reply .= "■ {$l}\n{$v}\n\n";
     }
     $reply .= "──────────\n株式会社メディアブレイン\n〒400-0046 山梨県甲府市下石田2-14-8\nTEL 055-268-2960\n※このメールは送信専用です。\n";
-    mb_send_mail($email, "【{$conf['label']}】受け付けました（{$no}）", $reply, 'From: ' . FROM, '-f' . FROM);
+    mb_send_mail($email, "【{$conf['label']}】受け付けました（{$no}）", $reply, 'From: ' . $from, '-f' . $from);
 }
 
 done(true);
