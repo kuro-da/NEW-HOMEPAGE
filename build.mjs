@@ -1795,7 +1795,8 @@ ${ln('「この街をこうしたい」「こんな未来を残したい」。�
 <div class="res"><span>毎月、街に回る意思</span><b id="o-r">3,000万円</b><span id="o-y">年間 3億6,000万円</span></div></div>
 <div class="chain rv"><span>一社の小さな一歩</span><i>→</i><span>1000社の意思</span><i>→</i><span>新たな事業</span><i>→</i><span>新たな雇用</span><i>→</i><span>次の誰かが、この街に関わる理由</span></div></div></section>
 
-<section class="ch ph reveal" style="--bg:url(assets/p-job.png)"><div class="wrap">
+<!-- 2026-12-23 黒田さん指示: 05 REDEFINE FAILURE の背景を Downloads/IMG_5338.JPG（みんなの集合写真）に -->
+<section class="ch ph reveal" style="--bg:url(assets/e1000-redefine-failure.webp)"><div class="wrap">
 <div class="no rv">05 ／ REDEFINE FAILURE</div>
 <h2 class="rv">事業が終わること。会社が解散すること。<br>それは、この社会では「失敗」と呼ばれる。</h2>
 <h2 class="rv hot-t" style="margin-top:.6em">しかし、私たちはそうは考えない。</h2>
