@@ -48,7 +48,7 @@ const NAV = [
   ['business.html', '事業案内', [['business.html', '事業案内（一覧）'], ['business-bp.html', 'ビジネスパートナー事業（BP）'], ['business-am.html', 'オフィスコンサルティング事業（OC）'], ['business-food.html', '飲食事業']]],
   ['works.html', '導入実績', []],
   ['company.html', '会社情報', [['company.html', '会社概要'], ['vision.html', 'ビジョン<small class="sub-note">経営理念・心得・ブランドビジョン</small>'], ['vision-story.html', '<span class="sub-child">ビジョンが、かたちになったストーリー</span>'], ['group.html', 'MBグループ'], ['e1000.html', 'ENTRE 1000'], ['jindo.html', '人道（代表のブログ）']]],
-  ['recruit.html', '採用情報', []],
+  ['recruit.html', '採用情報', [['recruit.html', '採用情報（トップ）'], ['recruit-shinsotsu.html', '新卒採用'], ['sites/work-gallery/index.html', 'MB WORK GALLERY<small class="sub-note">社員の仕事と素顔を写真で</small>'], ['recruit.html#jobs', '募集中の職種']]],
   ['news.html', 'お知らせ', [['news.html', 'お知らせ'], ['awards.html', '受賞歴・メディア掲載・登壇'], ['story/index.html', 'MB STORY（社内報）'], ['blog.html', 'ブログ']]],
 ];
 
@@ -155,7 +155,7 @@ const footer = `</main><footer><div class="wrap">
 <div class="cols"><div><div class="ft-brand">${MBM('mbm-f')}<a href="index.html" class="logo" aria-label="株式会社メディアブレイン ホーム"><img src="${A('logo.png')}" alt=""></a></div>
 <p>株式会社メディアブレイン<br>〒400-0046 山梨県甲府市下石田2-14-8<br>TEL ${TEL}</p>
 <div class="sns">${[['Facebook', 'f'], ['X', 'X'], ['Instagram', 'ig'], ['YouTube', 'yt']].map(([n, s]) => `<a href="${SNS[n]}" target="_blank" rel="noopener" aria-label="${n}">${s}</a>`).join('')}</div></div>
-<div><h4>ABOUT</h4><ul><li><a href="e1000.html">アントレプレナーシップ1000</a></li><li><a href="vision.html">ビジョン</a></li><li><a href="jindo.html">人道（代表のブログ）</a></li><li><a href="company.html">会社概要</a></li><li><a href="group.html">MBグループ</a></li><li><a href="business.html">事業案内</a></li><li><a href="business-food.html">飲食事業部</a></li><li><a href="recruit.html">採用情報</a></li></ul></div>
+<div><h4>ABOUT</h4><ul><li><a href="e1000.html">アントレプレナーシップ1000</a></li><li><a href="vision.html">ビジョン</a></li><li><a href="jindo.html">人道（代表のブログ）</a></li><li><a href="company.html">会社概要</a></li><li><a href="group.html">MBグループ</a></li><li><a href="business.html">事業案内</a></li><li><a href="business-food.html">飲食事業部</a></li><li><a href="recruit.html">採用情報</a></li><li><a href="sites/work-gallery/index.html">MB WORK GALLERY（社員ギャラリー）</a></li></ul></div>
 <div><h4>SERVICE</h4><ul><li><a href="service.html">サービス一覧</a></li><li><a href="solutions.html">課題から探す</a></li><li><a href="products.html">取り扱い商品・サービス</a></li><li><a href="branding.html">ブランディング（インナー・アウター）</a></li><li><a href="newsletter-service.html">社内報制作</a></li><li><a href="inner-branding.html">インナーブランディング</a></li><li><a href="consulting.html">代表によるコンサルティング</a></li><li><a href="web.html">売れるHP（ホームページ制作）</a></li><li><a href="works.html">導入実績</a></li></ul></div>
 <div><h4>INFORMATION</h4><ul><li><a href="news.html">お知らせ</a></li><li><a href="awards.html">受賞歴・メディア掲載・登壇</a></li><li><a href="story/index.html">MB STORY（社内報）</a></li><li><a href="starlight/index.html">MB STARLIGHT（読みもの）</a></li><li><a href="blog.html">ブログ</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="${PRIVACY}">個人情報の取扱いについて</a></li></ul></div></div>
 <div class="copy"><span>© Media Brain Inc. All rights reserved.</span><span>しあわせの好循環スパイラル</span></div></div></footer>
@@ -2006,7 +2006,7 @@ ${sh('Case Study', 'コトの実績（導入実績）', 'works.html')}
 <div class="gate-r">${ofi(8, '', '12% 30%')}
 <div class="gate-in"><small class="rv">RECRUIT ／ 採用情報</small><h2 class="rv">ズバ抜けて働きがいのある職場で、<br>一緒に挑戦しませんか。</h2>
 <ul class="gate-l">${JOBS.map(([k, h]) => `<li class="rv"><a href="${RU(k)}">${h}<em aria-hidden="true">→</em></a></li>`).join('')}</ul>
-<div class="gate-b rv"><a class="btn white" href="${RU('entry')}">気軽にエントリー →</a><a class="btn line-w" href="recruit.html">採用情報を見る</a></div><div class="home-people-links"><a href="story/index.html">社員のストーリーを読む</a><a href="https://www.instagram.com/mb_saiyo/">採用Instagramを見る</a></div></div></div></section>`, { noCta: true, splashOn: true, css: '<link rel="stylesheet" href="home.css">' });
+<div class="gate-b rv"><a class="btn white" href="${RU('entry')}">気軽にエントリー →</a><a class="btn line-w" href="recruit.html">採用情報を見る</a></div><div class="home-people-links"><a href="sites/work-gallery/index.html">MB WORK GALLERY（社員の写真ギャラリー）</a><a href="story/index.html">社員のストーリーを読む</a><a href="https://www.instagram.com/mb_saiyo/">採用Instagramを見る</a></div></div></div></section>`, { noCta: true, splashOn: true, css: '<link rel="stylesheet" href="home.css">' });
 
 // ---------- Blog (moved from mb-concierge.com; new posts will be written by AI and checked by a person) ----------
 // 記事の追加方法（AI・人 共通）: 下の blog 配列に1件足して `node build.mjs`。並び順は date の新しい順に自動でそろう。
