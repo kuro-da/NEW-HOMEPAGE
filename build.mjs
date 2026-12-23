@@ -2236,7 +2236,9 @@ ${portalBan()}
 <div class="grid3">${cases.slice(0, 6).map(wcard).join('')}</div></div></section>
 <section id="news"><div class="wrap">${sh('News', 'お知らせ', 'news.html')}
 <div class="ncards">${newsList.slice(0, 3).map(ncard).join('')}</div></div></section>
-<section><div class="wrap"><a class="lp-sw-ban rv" href="kojin.html"><div><b>個人のお客様はこちら</b><span>山梨のお店（肉処 千代・肉処 千与・marimo café）と読みもの</span></div><i>個人のお客様のページへ →</i></a></div></section>`);
+<section><div class="wrap"><a class="lp-sw-ban rv" href="kojin.html"><div><b>個人のお客様はこちら</b><span>山梨のお店（肉処 千代・肉処 千与・marimo café）と読みもの</span></div><i>個人のお客様のページへ →</i></a></div></section>
+<!-- 2026-12-23 黒田さん指示: 法人のお客様は上のメニューバーも黒に。写真を最初の画面いっぱいに広げる -->
+<style>body.hj header{background:#000;border-color:#111;color:#fff}body.hj header::after{opacity:.9}body.hj .logo img{filter:brightness(0) invert(1)}body.hj nav>ul>li>a{color:#fff}body.hj nav>ul>li>a.on{color:#ff4a42}body.hj .tel{color:#fff}body.hj .menu{color:#fff;border-color:#fff}body.hj .hs-tg{color:#fff}body.hj nav .sub a,body.hj nav .hs-list a{color:var(--ink)}body.hj .lp-bar{background:#000;border-top:1px solid #1c1c1c}body.hj .lp-hero{min-height:calc(100vh - var(--hd,72px) - 66px);min-height:calc(100svh - var(--hd,72px) - 66px);background:#000}body.hj .lp-hero>img{object-position:62% 40%}body.hj .lp-hero::before{background:linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.45) 45%,rgba(0,0,0,0) 75%),linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0) 40%)}@media (max-width:1100px){body.hj nav.open{background:#000;border-color:#222}body.hj nav.open a{color:#fff}}@media (max-width:760px){body.hj .lp-hero{min-height:calc(100svh - var(--hd,64px) - 56px)}}</style>`, { cls: ' class="hj"' });
 }
 
 // ---------- GROWTH STUDIO（Coming soon の概要ページ） ----------
