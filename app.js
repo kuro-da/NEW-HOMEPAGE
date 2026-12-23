@@ -512,14 +512,14 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   const open=a=>{if(!pop)build();pop.classList.add('on');document.documentElement.classList.add('hk-open');last=a;hideTip();try{sessionStorage.setItem('hkTip','1')}catch(e){}};
   function close(){pop.classList.remove('on');document.documentElement.classList.remove('hk-open');if(last)last.focus()}
   links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open(a)}));
-  // 右下ボタンの吹き出し（1回の訪問で1度だけ、少し読んでから出す）
+  // 右下ボタンの吹き出し（1回の訪問で1度だけ、30秒たってから出す）
   const fab=document.querySelector('.hk-fab');let tip;
   function hideTip(){if(tip){tip.remove();tip=null}}
   if(fab){fab.insertAdjacentHTML('afterbegin','<img src="'+FACE+'" alt="">');let seen=false;try{seen=!!sessionStorage.getItem('hkTip')}catch(e){}
     if(!seen)setTimeout(()=>{if(pop&&pop.classList.contains('on'))return;tip=document.createElement('button');tip.type='button';tip.className='hk-tip'+(fab.classList.contains('hk-up')?' hk-up':'');
       tip.innerHTML='いらっしゃいませ。お見積り・資料のご請求・ちょっとしたご質問は、ヒカリが承ります<span aria-hidden="true">×</span>';
       tip.addEventListener('click',e=>{if(e.target.tagName==='SPAN'){hideTip();try{sessionStorage.setItem('hkTip','1')}catch(_){}}else open(fab)});
-      document.body.appendChild(tip)},8000)}
+      document.body.appendChild(tip)},30000)}
 })();
 
 // 2026-12-23 黒田さん指示: サイト全体で、カードのサムネ（写真）を押したらそのカードのリンクへ飛ぶ
@@ -540,4 +540,12 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     img.addEventListener('click',open);
     img.addEventListener('keydown',e=>{if(e.key==='Enter')open(e)});
   });
+})();
+
+// 最上部へ戻るボタン（少しスクロールしたら左下に出す）
+(function(){
+  const b=document.createElement("button");b.type="button";b.className="to-top";b.setAttribute("aria-label","ページの最上部へ");b.innerHTML="<span aria-hidden=\"true\">↑</span>TOP";
+  b.addEventListener("click",()=>window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
+  document.body.appendChild(b);
+  const f=()=>b.classList.toggle("on",scrollY>600);addEventListener("scroll",f,{passive:true});f();
 })();

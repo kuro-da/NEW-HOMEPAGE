@@ -1304,7 +1304,7 @@ const AWARDS = [
   ['2026', '12月', '執行役員・深澤のぞみが甲府市「2026年度 女性活躍推進チャレンジ女性表彰」を受賞', 'news/2026-12-kofu-challenge-josei.html'],
   ['2025', '8月', 'ユースエール認定企業に認定（山梨県で14番目）', 'news/2025-09-youth-yell.html'],
   ['2025', '3月', '第15回「日本でいちばん大切にしたい会社」大賞 審査委員会特別賞を受賞（山梨県で初）', 'news/2025-04-taisetsu-award.html'],
-  ['2025', '3月', '「健康経営優良法人2025（中小規模法人部門）」に認定（2023年から3年連続）', 'news/2025-03-kenko-keiei-2025.html'],
+  ['2023', '3月', '「健康経営優良法人（中小規模法人部門）」に認定（2023年から毎年認定・2025年で3年連続）', 'news/2025-03-kenko-keiei-2025.html'],
   ['', '', 'パートナーシップ構築宣言', ''],
 ];
 const isTalk = (p) => /講演|登壇/.test(p.title) || (p.tags || []).includes('講演');
@@ -2218,7 +2218,7 @@ ${sideMenu([...KOJIN_MENU, ['#h', 'グループの取り組み'], ...KOJIN_GROUP
 
   page('hojin.html', '法人のお客様｜オフィス機器・AI・営業支援', 'メディアブレインの法人のお客様向けページ。複合機・オフィス機器から、AI・DX、営業支援、ホームページ制作、人財育成まで。課題・商品・業種から探せます。', `${LPCSS}
 ${lpBar('FOR BUSINESS', '法人のお客様', [['#kd', '≡ すべてのメニュー'], ['sharp.html', 'SHARP 製品'], ['#group', 'メディコスの体力測定'], ['#find', '探す'], ['#koto', 'できること'], ['#series', 'GROWTH 360'], ['#sites', '専門サイト'], ['#case', '導入実績'], ['#news', 'お知らせ']], '<a class="lp-sw" href="kojin.html">個人のお客様はこちら →</a>')}
-<section class="lp-hero"><img src="${A('sharp/ai-robot-mfp.webp')}" alt="AIロボットとSHARPの複合機（AIで作成したイメージ）" fetchpriority="high" style="object-position:70% 50%"><div class="wrap"><small>MEDIA BRAIN ／ FOR BUSINESS</small><h1>会社の“こうなりたい”を、<br>一緒に起こす。</h1><p>複合機・オフィス機器から、AI・DX、営業支援、ホームページ、人財育成まで。山梨・甲府から、根づくまで伴走します。</p><div class="lp-btns"><a class="btn white" href="contact.html">お問い合わせ →</a><a class="btn line-w" href="contact.html?kind=docs">資料請求</a><a class="btn line-w" href="selfcheck.html">かんたんセルフチェック</a></div></div></section>
+<section class="lp-hero"><img src="${A('sharp/ai-robot-mfp.webp')}" alt="AIロボットとSHARPの複合機（AIで作成したイメージ）" fetchpriority="high" style="object-position:70% 50%"><div class="wrap"><small>MEDIA BRAIN ／ FOR BUSINESS</small><h1>会社の“こうなりたい”を、<br>一緒に起こす。</h1><p>複合機・オフィス機器から、AI・DX、営業支援、ホームページ、人財育成まで。山梨・甲府から、根づくまで伴走します。</p><div class="lp-btns"><a class="btn white" href="contact.html">お問い合わせ →</a><a class="btn line-w" href="contact.html?kind=docs">資料請求</a><a class="btn line-w" href="selfcheck.html">かんたんセルフチェック</a></div><p class="lp-note" style="margin-top:14px;font-size:11px;opacity:.75">※画像のロボットは架空のものです。</p></div></section>
 ${sideMenu(HOJIN_MENU, '法人のお客様')}
 ${portalBan()}
 <section id="sharp" style="padding-top:0"><div class="wrap"><a class="shb rv" href="sharp.html"><span class="shb-im"><img src="${A('sharp/ai-robot-mfp.webp')}" alt="" loading="lazy"></span><span class="shb-tx"><small>SHARP × MEDIA BRAIN</small><b>SHARP 製品 特設ページ</b><span>生成AIのチャットボットを載せた複合機、UTM、デジタルサイネージ、ビジネスフォン。機種から選んで、そのまま相談・お見積りへ。</span><em>${SHARP.items.map((x) => SHP_PAGES[x.id][2]).join('｜')}</em><i>特設ページを見る →</i></span></a></div></section>
