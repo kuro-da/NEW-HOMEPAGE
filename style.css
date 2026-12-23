@@ -777,6 +777,7 @@ body:not(.e) :is(.card,.tile,.ncard).rv.in .im::after,body:not(.e) .im.rv.in::af
 .gate-r::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,10,11,.55),rgba(10,10,11,.88))}
 .gate-in{position:relative;z-index:2;padding:clamp(40px,5.5vw,76px) clamp(20px,5vw,72px);max-width:660px}
 .gate-c .gate-in{margin-left:auto}
+.gate.solo{grid-template-columns:1fr}.gate.solo .gate-c .gate-in{margin:0 auto;max-width:900px}
 .gate small{font-family:var(--en);font-size:13px;font-weight:700;letter-spacing:.24em}
 .gate h2{font-size:clamp(24px,3vw,40px);font-weight:900;line-height:1.45;letter-spacing:-.01em;margin:14px 0 16px}
 .gate p{opacity:.92;font-size:14px}

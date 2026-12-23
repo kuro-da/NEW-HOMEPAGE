@@ -1923,29 +1923,26 @@ ${[false,true].map(copy => `<ul class="proof-group"${copy ? ' aria-hidden="true"
 <ul class="home-growth-mv">${[['', 'sp-prologue', 'SALESPERSON', '営業パーソン', '朝の宣言から、夜の振り返りまで。'], ['?sight=management', 'mg-1on1', 'MANAGER', 'マネージャー', '数字が落ちる前に、気づける。'], ['?sight=executive', 'ex-prologue', 'EXECUTIVE', '経営者', 'エースが辞めても、売上が消えない。']].map(([q, v, en, ja, c]) => `<li><a href="sites/growth-pd/index.html${q}"><span class="mv"><video muted loop playsinline preload="none" poster="assets/video/poster/${v}.jpg" data-src="assets/video/${v}.mp4"></video><i aria-hidden="true">▶</i></span><small>${en}</small><b>社内の${ja}の一年</b><span class="c">${c}</span></a></li>`).join('')}</ul></div>
 <script>document.querySelectorAll('.home-growth-mv a').forEach(function(a){var v=a.querySelector('video');function on(){if(!v.src)v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){})}function off(){v.pause()}a.addEventListener('mouseenter',on);a.addEventListener('focus',on);a.addEventListener('mouseleave',off);a.addEventListener('blur',off)});</script>
 </div></section>
-<div class="home-help"><div class="wrap">
-<h2>こんなとき、ご相談ください。</h2>
-<ul>
-<li><a href="service.html#k-office"><strong>オフィスを整えたい</strong><span>複合機・オフィス機器 etc…</span></a></li>
-<li><a href="ai-dev.html"><strong>手作業を減らしたい</strong><span>AI・DX etc…</span></a></li>
-<li><a href="web.html"><strong>お客様との接点を増やしたい</strong><span>ホームページ制作・運用 etc…</span></a></li>
-<li><a href="service.html#k-people"><strong>働きやすい職場にしたい</strong><span>カスハラ対策・人財育成・インナーブランディング etc…</span></a></li>
-</ul>
-</div></div>
 <section class="home-news"><div class="wrap">
 ${sh('News', 'お知らせ', 'news.html')}
 <div class="tabs rv">${['ALL', 'お知らせ', 'プレスリリース', 'メディア掲載'].map((t, i) => `<button data-f="${t}"${i ? '' : ' class="on"'}>${t}</button>`).join('')}</div>
 <div class="ncards feat">${newsList.slice(0, 9).map(ncard).join('')}</div></div></section>
-<section class="soft"><div class="wrap">
-${sh('Service', 'お客様のコトから選ぶ', 'service.html')}
-<p class="lead rv" style="margin:-16px 0 32px">私たちが売るのは「モノ」ではなく、お客様が「こうなる」コトです。</p>
-<div class="ix3 rv"><a href="service.html#find-issue"><small>BY ISSUE</small><b>課題から探す</b><span>${SCATS.length}分野・${solutions.length}のお困りごとから</span><i>${solutions.length}</i></a><a href="service.html#find-product"><small>BY PRODUCT</small><b>商品・サービスから探す</b><span>${PCATS.length}カテゴリの商品・サービスから</span><i>${new Set(PCATS.flatMap((c) => c.items)).size}</i></a><a href="solutions.html#industry"><small>BY INDUSTRY</small><b>業種から探す</b><span>オフィス・建設・製造・店舗・介護・学校・自治体・観光・農業</span><i>${INDS.length}</i></a></div>
-<div class="kg">${kotos.map((k) => `<a href="service.html#k-${k.id}" class="card kc rv"><div class="kc-im"><img src="${A(KC_IMG[k.n])}" alt="" width="720" height="450" loading="lazy"><span class="kc-pain"><small>BEFORE</small><s>${k.short}</s></span><span class="kc-en" aria-hidden="true">${k.en}</span></div><span class="kn">${k.n}</span><h3>${k.koto}</h3><div class="chips">${k.tags.slice(0, 3).map((t) => `<span>${t}</span>`).join('')}</div><span class="more">MORE</span></a>`).join('')}</div></div></section>
-
-<section class="svai"><div class="wrap svr-in rv"><div><small>NEW ／ AI APP DEVELOPMENT</small><h2>AIを、現場の道具に。</h2><p>社内ナレッジ、問い合わせ・電話応対、文書・音声、営業・採用、画像認識・需要予測まで${AI_DETAIL0.length + AI_MORE.length}のAIサービス。小さく試して、根づくまで伴走します。</p></div><a class="btn" href="ai-dev.html">AIアプリ開発を見る →</a></div></section>
+<!-- 2026-12-23 黒田さん指示: サービスが散らかっている。シャープのコーポレートサイト（製品・サービス＝個人／法人の2つの入り口）を参考に、入り口を2つにまとめる -->
+<section class="soft cx" id="products"><div class="wrap">
+${sh('Products &amp; Service', '製品・サービス')}
+<div class="cx-g">
+<article class="cx-d rv"><a class="cx-im" href="business-food.html"><img src="${A('business/food-marimo-1200.jpg')}" alt="" loading="lazy" style="object-position:50% 60%"><span class="cx-tag">FOR INDIVIDUALS</span></a>
+<h3 class="cx-h"><a href="business-food.html">個人のお客様</a></h3><p class="cx-l">山梨のお店と、読みもの。</p>
+<ul class="cx-ul">${[['sites/chiyo/index.html', '肉処 千代', 'メンチカツ・バーガー'], ['sites/senyo/index.html', '肉処 千与', '焼肉・ご予約'], ['sites/marimo/index.html', 'marimo café &amp; dining', 'カフェ・ダイニング'], ['book.html', '代表の著書', 'ダイヤモンド社刊'], ['starlight/index.html', 'MB STARLIGHT', '山梨で光る人の読みもの']].map(([h, t, s]) => `<li><a href="${h}"><b>${t}</b><span>${s}</span></a></li>`).join('')}</ul>
+<a class="btn line cx-go" href="business-food.html">飲食事業を見る →</a></article>
+<article class="cx-d rv"><a class="cx-im" href="service.html"><img src="${A('stock/pk-teamtalk-1.webp')}" alt="" loading="lazy" style="object-position:50% 35%"><span class="cx-tag">FOR BUSINESS</span></a>
+<h3 class="cx-h"><a href="service.html">法人のお客様</a></h3><p class="cx-l">オフィス機器・AI・営業支援・ホームページ・人財育成まで。</p>
+<ul class="cx-ul">${[['solutions.html', '課題から探す', `${solutions.length}のお困りごとから`], ['products.html', '商品・サービスから探す', '複合機・ICT・AI など'], ['solutions.html#industry', '業種から探す', `${INDS.length}業種`], ['sites/growth/index.html', 'GROWTH PLUS+', '営業にAIを実装する'], ['ai-dev.html', 'AIアプリ開発', `${AI_DETAIL0.length + AI_MORE.length}のAIサービス`], ['works.html', '導入実績', 'お客様の事例']].map(([h, t, s]) => `<li><a href="${h}"><b>${t}</b><span>${s}</span></a></li>`).join('')}</ul>
+<p class="cx-sp"><small>専門サイト</small>${SPEC_SITES.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}<a href="growth360.html">GROWTH 360</a></p>
+<a class="btn cx-go" href="service.html">法人のお客様向けサービスを見る →</a></article>
+</div></div></section>
+<style>.cx-g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px)}.cx-d{background:#fff;display:flex;flex-direction:column}.cx-im{position:relative;display:block;aspect-ratio:16/9;overflow:hidden}.cx-im img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.cx-im:hover img{transform:scale(1.04)}.cx-tag{position:absolute;left:0;bottom:0;background:var(--red);color:#fff;font-size:11px;letter-spacing:.18em;padding:6px 12px}.cx-h{font-size:clamp(22px,2.4vw,28px);margin:24px 24px 4px}.cx-h a{color:inherit;text-decoration:none}.cx-l{margin:0 24px 16px;color:#666;font-size:14px}.cx-ul{list-style:none;margin:0 24px;padding:0;border-top:1px solid #e5e5e5}.cx-ul a{display:flex;justify-content:space-between;gap:12px;padding:14px 4px;border-bottom:1px solid #e5e5e5;color:inherit;text-decoration:none}.cx-ul a::after{content:"→";color:var(--red)}.cx-ul b{font-weight:700}.cx-ul span{margin-left:auto;color:#888;font-size:13px}.cx-ul a:hover b{color:var(--red)}.cx-sp{margin:16px 24px 0;font-size:13px;line-height:2}.cx-sp small{display:block;color:#888;letter-spacing:.1em}.cx-sp a{display:inline-block;margin-right:14px;color:inherit}.cx-go{align-self:flex-start;margin:24px 24px 28px}.cx-d .cx-go{margin-top:auto}.cx-ul+.cx-go{margin-top:24px}@media (max-width:760px){.cx-g{grid-template-columns:1fr}.cx-ul span{display:none}}</style>
 ${storyMark('@media', 0, 'OUR MEDIA', '')}
-<section class="spx"><div class="wrap">${sh('Specialty Sites', '専門サイト')}
-<div class="spx-g">${[...SPEC_SITES, ['sites/senyo/index.html', '肉処 千与', '大切な人と過ごす、特別なひととき'], ['sites/marimo/index.html', 'marimo café &amp; dining', 'あなたにとって、ちょうどいい居心地を'], ['sites/book/index.html', 'BOOK', '代表・黒田啓彰の著書']].map(([h, t, p], i) => `<a href="${h}" class="spx-c rv"><span class="spx-im"><img src="${SPEC_IMG[h] || ''}" alt="" loading="lazy"></span><span class="spx-tx"><i>${String(i + 1).padStart(2, '0')}</i><b>${t}</b><span>${p}</span><em>サイトを見る →</em></span></a>`).join('')}</div></div></section>
 
 <section class="tband"><div class="tband-mq" aria-hidden="true"><div>${'<span>GRIT FOR THE CUSTOMER</span><span>あなたとつくる、いまとミライ</span>'.repeat(4)}</div></div>
 <div class="wrap tband-g"><div class="tband-t"><small class="rv">BRAND VISION</small>
@@ -1957,29 +1954,18 @@ ${storyMark('@media', 0, 'OUR MEDIA', '')}
 
 <section class="ofp"><div class="wrap">${sh('People', 'はたらく人', 'recruit.html')}
 ${ofStrip([[2, '', '84% 40%'], [9, '', '62% 45%'], [6, '', '54% 40%'], [1, '', '55% 55%'], [5, '', '58% 40%']])}</div></section>
-<section class="soft"><div class="wrap">
-${sh('Pick up', '注目のコンテンツ')}
-<div class="pick pick2">
-<a class="pcard gpc rv" href="service.html#k-sales"><img class="gl" src="${A('gp-logo-horizontal.png')}" alt="GROWTH PLUS+"><div class="tx"><small>NEW SERVICE</small><b>営業にAIを実装する。<br><span>社員の幸せと営業成果を、両立させる。</span></b></div></a>
-<a class="pcard rv" href="book.html">${ofi(10, '', '60% 40%')}<div class="tx"><small>BOOK</small><b>「人生」も「会社」も一度ぜんぶ失ったからズバ抜けて働きがいのある職場を作ってみた</b></div></a>
-</div>
-<a class="g360-ban rv" href="growth360.html"><div class="g360-ban-h"><small>SERIES</small><b>GROWTH <span>360</span></b><p>会社の成長を、360度から。</p></div><ul>${G360.map((g) => `<li${g.soon ? ' class="is-soon"' : ''}><b>${esc(g.n)}</b><span>${g.soon ? 'COMING SOON' : esc(g.h)}</span></li>`).join('')}</ul><i>VIEW SERIES →</i></a>
-</div></section>
 
 <section class="e1k-duo" aria-label="ENTREPRENEURSHIP 1000"><div class="e1k-duo-in">
 <a class="e1k-half e1k-mf" href="e1000.html"><div class="e1k-n" aria-hidden="true"><em>1</em>000</div><small><i></i>MANIFESTO ／ ENTREPRENEURSHIP 1000</small>
 <h2>モノを売る会社から、<br><em>コトを起こす会社</em>へ。</h2>
 <p><b>1000社。1000人のアントレプレナー。</b><br>そのためのアントレプレナーシップの醸成。</p>
 <span class="e1k-go">マニフェストを読む →</span></a>
-<a class="e1k-half e1k-rc" href="recruit.html">${ofi(11, '', 'center 30%', '(max-width:760px) 100vw, 50vw')}<small><i></i>RECRUIT ／ 採用情報</small>
+<a class="e1k-half e1k-rc" href="recruit.html">${ofi(7, '', '30% 30%', '(max-width:760px) 100vw, 50vw')}<small><i></i>RECRUIT ／ 採用情報</small>
 <h2>1000人のアントレプレナー。<br><em>その一人へ。</em></h2>
 <p>「この街をこうしたい」。<br>その“こうなりたい”から、始めよう。</p>
 <span class="e1k-go">採用情報を見る →</span></a>
 </div></section>
 
-<section><div class="wrap">
-${sh('Our Service', '私たちが届けるコト', 'service.html')}
-<div class="tiles">${['sales', 'people', 'cost', 'ai'].map((id) => { const [, ja, en, d] = SCATS.find((c) => c[0] === id), ss = solutions.filter((s) => s.cat === id), im = STK(...(SCAT_IMG[id] || [])); return `<a href="solutions.html#sc-${id}" class="tile rv"><div class="im">${im ? `<img src="assets/stock/${im}" alt="${esc(ja)}" loading="lazy">` : ''}</div><small>${en} ／ ${esc(ja)}</small><h3>${esc(d)}</h3><p>${ss.slice(0, 2).map((s) => `「${esc(s.title)}」`).join('')}など、${ss.length}件の課題から解決の進め方をご案内します。</p><span class="more">MORE</span></a>`; }).join('')}</div></div></section>
 
 ${vtrioSec}
 
@@ -1998,15 +1984,11 @@ ${sh('Case Study', 'コトの実績（導入実績）', 'works.html')}
 <div class="num rv"><strong data-to="1000">1000<small>社</small></strong><span>目指す、アントレプレナーの数</span></div>
 <div class="num rv"><strong data-to="1">1<small>冊</small></strong><span>ダイヤモンド社より発売</span></div></div></div></div></section>
 
-<section class="gate"><div class="gate-c">
+<section class="gate solo"><div class="gate-c">
 <div class="gate-in"><small class="rv">CONTACT ／ お問い合わせ</small><h2 class="rv">その挑戦、<br>一緒に楽しみましょう。</h2>
 <p class="rv">OA機器・ICT・ホームページ・採用まで。まずはお気軽にご相談ください。</p>
 <ul class="gate-l">${['sales', 'web', 'energy', 'office'].map((k) => `<li class="rv"><a href="contact.html?kind=${CTA[k][1]}&amp;topic=${k}">${CTA[k][0]}<em aria-hidden="true">→</em></a></li>`).join('')}</ul>
-<div class="gate-b rv"><a class="btn white" href="contact.html">お問い合わせはこちら →</a><a class="tel" href="tel:${TEL}">TEL ${TEL}</a></div></div></div>
-<div class="gate-r">${ofi(8, '', '12% 30%')}
-<div class="gate-in"><small class="rv">RECRUIT ／ 採用情報</small><h2 class="rv">ズバ抜けて働きがいのある職場で、<br>一緒に挑戦しませんか。</h2>
-<ul class="gate-l">${JOBS.map(([k, h]) => `<li class="rv"><a href="${RU(k)}">${h}<em aria-hidden="true">→</em></a></li>`).join('')}</ul>
-<div class="gate-b rv"><a class="btn white" href="${RU('entry')}">気軽にエントリー →</a><a class="btn line-w" href="recruit.html">採用情報を見る</a></div><div class="home-people-links"><a href="sites/work-gallery/index.html">MB WORK GALLERY（社員の写真ギャラリー）</a><a href="story/index.html">社員のストーリーを読む</a><a href="https://www.instagram.com/mb_saiyo/">採用Instagramを見る</a></div></div></div></section>`, { noCta: true, splashOn: true, css: '<link rel="stylesheet" href="home.css">' });
+<div class="gate-b rv"><a class="btn white" href="contact.html">お問い合わせはこちら →</a><a class="tel" href="tel:${TEL}">TEL ${TEL}</a></div></div></div></section>`, { noCta: true, splashOn: true, css: '<link rel="stylesheet" href="home.css">' });
 
 // ---------- Blog (moved from mb-concierge.com; new posts will be written by AI and checked by a person) ----------
 // 記事の追加方法（AI・人 共通）: 下の blog 配列に1件足して `node build.mjs`。並び順は date の新しい順に自動でそろう。
