@@ -3311,3 +3311,6 @@ section.bz-row h2{font-size:clamp(20px,2.2vw,28px)!important}
 .to-top:hover{background:var(--red);color:#fff}
 @media (max-width:760px){.to-top{left:12px;bottom:calc(68px + env(safe-area-inset-bottom));width:44px;height:44px}}
 @media print{.to-top{display:none}}
+/* 法人トップの GROWTH 360 の帯：各サービスにサムネ（2026-12-24） */
+.g360-ban li img{display:block;width:calc(100% + 28px);aspect-ratio:16/9;object-fit:cover;margin:-12px -14px 10px}
+.g360-ban li.is-soon img{filter:saturate(.85)}
