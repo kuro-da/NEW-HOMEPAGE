@@ -521,3 +521,23 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
       tip.addEventListener('click',e=>{if(e.target.tagName==='SPAN'){hideTip();try{sessionStorage.setItem('hkTip','1')}catch(_){}}else open(fab)});
       document.body.appendChild(tip)},8000)}
 })();
+
+// 2026-12-23 黒田さん指示: サイト全体で、カードのサムネ（写真）を押したらそのカードのリンクへ飛ぶ
+(()=>{
+  const CARDS='.gp-cd,.grp-k,.grp-f-b,.grp-f-l,.shp-m,.kz-b,.cr-exec,.bkh-g,.ns-role-c,.card,.lp-sc,.spx-c,article';
+  const SKIP='a,button,label,header,footer,nav,.post,.sl-post,.sx-art,.ms-art,.lp-hero';
+  const go=(img)=>{
+    if(img.closest(SKIP)) return null;
+    const card=img.closest(CARDS); if(!card) return null;
+    const links=[...card.querySelectorAll('a[href]')].filter(a=>!/^#/.test(a.getAttribute('href'))&&!a.classList.contains('gp-tag'));
+    return links.length&&links.length<=4?links[0]:null;
+  };
+  document.querySelectorAll('img').forEach(img=>{
+    const a=go(img); if(!a) return;
+    img.style.cursor='pointer'; img.setAttribute('role','link'); img.setAttribute('tabindex','0');
+    if(!img.alt) img.setAttribute('aria-label',(a.textContent||'').trim().slice(0,40)||'リンク');
+    const open=(e)=>{ if(a.target==='_blank'||e.ctrlKey||e.metaKey) window.open(a.href,'_blank','noopener'); else location.href=a.href; };
+    img.addEventListener('click',open);
+    img.addEventListener('keydown',e=>{if(e.key==='Enter')open(e)});
+  });
+})();
