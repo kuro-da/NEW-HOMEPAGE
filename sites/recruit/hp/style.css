@@ -159,7 +159,7 @@ main{padding-top:var(--hd)}
 
 /* ---------- entre / numbers ---------- */
 .split{display:grid;grid-template-columns:1fr 1.3fr;gap:64px;align-items:center}
-.split .im img{width:100%;object-fit:cover}
+.split .im img{width:100%;height:auto;object-fit:cover}
 .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px}
 .num{border-top:2px solid var(--red);padding-top:16px}
 .num strong{white-space:nowrap;font-family:var(--en);font-size:clamp(40px,5vw,64px);font-weight:500;line-height:1;letter-spacing:-.04em}
@@ -899,7 +899,7 @@ main form :is(select,input,textarea){max-width:100%}
 .bkh .tag{display:inline-block;background:#fff;color:var(--red);font-weight:900;padding:6px 16px;font-size:clamp(14px,1.6vw,18px);letter-spacing:.08em}
 .bkh h1{font-size:clamp(26px,3.8vw,52px);font-weight:900;line-height:1.45;margin:20px 0 16px;letter-spacing:.04em}
 .bkh h1 span{background:#fff;color:var(--red);padding:0 .2em}
-.bkh .lead{font-weight:700;line-height:2}
+.bkh .lead{font-weight:700;line-height:2;color:#fff}
 .bkh .meta{font-size:13px;margin-top:14px;opacity:.9}
 .bkh .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .bkh .btn.white{color:var(--red)}
@@ -940,7 +940,7 @@ main form :is(select,input,textarea){max-width:100%}
 .bk-do small{display:block;font-family:var(--en);font-size:12px;letter-spacing:.16em;opacity:.85;font-weight:700}
 .bk-note{font-size:13px;color:var(--mute);margin-top:14px}
 .bk-au{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:center}
-.bk-au img{background:var(--soft);aspect-ratio:900/1020;object-fit:cover;width:100%}
+.bk-au img{background:var(--soft);aspect-ratio:900/1020;object-fit:cover;width:100%;height:auto}
 .bk-au b{font-size:24px;font-weight:900}.bk-au small{display:block;color:var(--mute);font-size:13px;margin-bottom:12px}
 .bk-au p{line-height:2;font-size:14.5px}
 @media (max-width:900px){
@@ -3303,3 +3303,21 @@ section.bz-row h2{font-size:clamp(20px,2.2vw,28px)!important}
 .pick.pick2 .pcard.gpc .gl{height:36px;left:28px;top:26px}
 @media (max-width:760px){.e1k-n{font-size:42vw}}
 @media (max-width:760px){.g360-ban ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 最上部へ戻るボタン（右下はヒカリなので左下） */
+.to-top{position:fixed;left:20px;bottom:20px;z-index:78;display:grid;justify-items:center;width:52px;height:52px;align-content:center;border-radius:50%;background:#fff;color:var(--red);border:1px solid var(--red);box-shadow:0 8px 24px rgba(0,0,0,.14);font-family:inherit;font-weight:700;font-size:10px;line-height:1.1;letter-spacing:.08em;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s}
+.to-top span{font-size:18px;line-height:1}
+.to-top.on{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--red);color:#fff}
+@media (max-width:760px){.to-top{left:12px;bottom:calc(68px + env(safe-area-inset-bottom));width:44px;height:44px}}
+@media print{.to-top{display:none}}
+/* 法人トップの GROWTH 360 の帯：各サービスにサムネ（2026-12-24） */
+.g360-ban li img{display:block;width:calc(100% + 28px);aspect-ratio:16/9;object-fit:cover;margin:-12px -14px 10px}
+.g360-ban li.is-soon img{filter:saturate(.85)}
+/* 法人のお客様／個人のお客様の切り替え（トップのメニュー。白いヘッダー用） */
+nav>ul>li.pk-sw{display:flex;align-items:center;gap:6px;margin-left:8px}
+nav>ul>li.pk-sw>a{height:auto;padding:8px 14px;font-size:12.5px;font-weight:700;letter-spacing:.04em;background:#fff;color:#DB1D16;border:1.5px solid #DB1D16;white-space:nowrap}
+nav>ul>li.pk-sw>a::after{display:none}
+nav>ul>li.pk-sw>a.on{background:#DB1D16;color:#fff}
+nav>ul>li.pk-sw>a:not(.on):hover{background:#fdecea}
+@media (max-width:1100px){nav>ul>li.pk-sw{margin:12px 0 0;padding:0 20px}nav>ul>li.pk-sw>a{flex:1;justify-content:center;text-align:center}}

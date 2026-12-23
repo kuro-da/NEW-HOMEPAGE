@@ -1,25 +1,24 @@
 // MB WORK GALLERY（採用専用サイト・試作）。2026-11-03 黒田さん依頼。コーポレートHPはそのまま。目的は応募 月20人。
-// 実行: node sites/work-gallery/_gen.mjs → sites/work-gallery/index.html（旧名「MB 仕事図鑑」の試作は sites/zukan/ に残してある）
+// 2026-12-07 黒田さん指示「採用サイトとギャラリーを組み合わせて MB ギャラリーを作って（枠組みはギャラリー）」:
+//   このファイルはギャラリーの枠組み（galleryHtml）だけを持つ。採用サイトのTOP（sites/recruit/index.html）として
+//   sites/recruit/_tools/gen-site.mjs が呼び、採用サイトTOPの中身（ABOUT・仕事・数字・社内報など）を extra で差し込む。
+//   実行: node sites/recruit/_tools/gen-site.mjs（このファイルを直接実行しても同じ）。リンクは採用サイトのルートから。コーポレートへは CORP（絶対URL）だけ。
+//   それまでの sites/work-gallery/index.html と下層（_pages.mjs）は試作として残してある。
 // 作り: 参考 doda B.LEAGUE仕事図鑑。最初の動き（2026-11-03 黒田さん指示で変更: タイトルは黒い帯なし→写真12枚を同じ大きさ・同じ位置でタイトルの上に高速紙芝居→写真の列が流れ始めると同時にタイトルの黒い帯をフェードイン→写真の列が拡大・縮小から戻りつつ速く流れて落ち着く→ヘッダーと両端の帯が入る。1回の訪問で1度だけ）、
 //   縦3列の写真の壁（左右は下へ・中央は上へ）と手書き風の言葉、壁は背景に残る、両端に縦書きの流れる文字、写真タイル、淡い色のDATAカード、RELATED。
 // 文言: 「Work is art.」とメッセージ（黒田さん）、ENTRE 1000 のマニフェスト（e1000.html の原文から抜粋）、人物の言葉は社内報「MB STORY」の本人の言葉。
 // 募集: 新卒3職種（data/jobs.mjs）、飲食事業（marimo café & dining・肉処 千代・肉処 千与）とグループ会社（メディコス）は黒田さん指示の仮の待遇（フルタイムはビジネスパートナーと同じ、時短は時給1,150〜1,500円）。
 // 写真の粗さ対策: 社内報の切り抜きは幅700px以上だけ、社内写真は1600px版、飲食・メディコスは幅1200px以上の写真。写真は今後差し替える（黒田さん）。
-import { writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { NEW_JOBS, MID_JOBS, JOB_PAGE } from '../../data/jobs.mjs';
-// 職種リンクは該当職種へ（採用サイトに職種ページがあればそこ、なければ募集要項の該当箇所）。2026-11-29
-const JOB_HREF = (j) => (JOB_PAGE[j.k] ? `../recruit/${JOB_PAGE[j.k]}` : `shinsotsu.html#job-${j.k}`);
-const MID_ROW = `<p class="zk-mid rv">キャリア採用の職種：<a href="leader.html">各部門・各事業のリーダー候補</a>${MID_JOBS.map((j) => `<a href="../../recruit.html#cj-${j.k}" target="_blank" rel="noopener">${j.name}</a>`).join('')}<a href="../recruit/job_offer.html?job=talk#entry">まずは話を聞いてみたい</a></p>`;
 
-const DIR = dirname(fileURLToPath(import.meta.url));
-const A = (p) => `../../assets/${p}`;
+const CORP = 'https://www.media-b.com/';
 const NAME = 'MB WORK GALLERY';
 const AREAS = [['sales', '営業'], ['support', 'サポート'], ['creative', 'クリエイティブ'], ['admin', '管理部門'], ['group', 'グループ会社']];
 const PEOPLE = [
   ['202608-pickup-amamiya', 'sales', 'ビジネスパートナーチーム', '雨宮 絢夕', '「やってみたい」と思ったことには、積極的に挑戦していきたいです。', '202608-p3-1'],
-  ['202604-pickup-iizuka', 'support', 'カスタマーサポートチーム リーダー', '飯塚 紗英', '機会は待つだけではなく、自ら手を伸ばして掴みにいく。', '202604-p3-1'],
+  ['202610-pickup-kwon', 'sales', 'オフィスコンサルティングチーム', '権 曙熙', '誰かが困っているときに、自然と手を差し伸べられる人になりたいです。', '202610-p3-1'],
   ['202606-keieikanbu-asami', 'support', 'カスタマーサポートチーム 兼 肉処 千与 運営責任者', '浅水 保子', '仕事で一番大切にしていることは、スピードです。', '202606-p2-1'],
   ['202604-keieikanbu-tokubetsusho', 'support', 'カスタマーサポートチーム', '丸茂 ひな', 'この賞は、決して自分一人の力では取ることはできませんでした。', '202604-p2-1'],
   ['202605-pickup-norose', 'creative', 'デザインWEB制作チーム', '野呂瀬 尚人', '農業未経験の状態からでも、挑戦を続けてきました。', '202605-p4-1'],
@@ -27,6 +26,11 @@ const PEOPLE = [
   ['202606-pickup-sakamoto', 'group', '株式会社山紫堂 業務チーム', '坂本 葉喜', '問題を、一人で抱え込まないこと。', '202606-p5-1'],
   ['202603-pickup-ishizaka-medicos', 'group', '株式会社メディコス', '石坂 亮', '失敗してもいいから、何回もチャレンジしよう。', '202603-p3-1'],
 ];
+// img: HP の assets からのパス → 採用サイトの中の画像のパス（gen-site.mjs がコピーして返す）。x: 採用サイトTOPから差し込む部品
+export function galleryHtml(A, x = {}) {
+// 職種リンクは該当職種へ（採用サイトに職種ページがあればそこ、なければ募集要項の該当箇所）。2026-11-29
+const JOB_HREF = (j) => (JOB_PAGE[j.k] ? `${JOB_PAGE[j.k]}` : `shinsotsu.html#job-${j.k}`);
+const MID_ROW = `<p class="zk-mid rv">キャリア採用の職種：<a href="career.html">各部門・各事業のリーダー候補</a>${MID_JOBS.map((j) => `<a href="career.html#cj-${j.k}">${j.name}</a>`).join('')}<a href="job_offer.html?job=talk#entry">まずは話を聞いてみたい</a></p>`;
 const OF = (n) => ({ src: `office-2026/office-${n}-1600.webp`, set: `${A(`office-2026/office-${n}-800.webp`)} 800w, ${A(`office-2026/office-${n}-1600.webp`)} 1600w` });
 const IM = (p) => ({ src: p });
 // 写真の壁（手書き風の言葉は「メディアブレインの心得」）
@@ -61,41 +65,42 @@ const ICON = {
   flag: '<svg viewBox="0 0 80 80"><path d="M18 74V8M18 10h44l-10 14 10 14H18"/></svg>',
   door: '<svg viewBox="0 0 80 80"><rect x="16" y="8" width="48" height="66" rx="2"/><circle cx="52" cy="42" r="3"/></svg>',
 };
-// 飲食事業・グループ会社（待遇は仮。2026-11-03 黒田さん指示）
+// 飲食事業・グループ会社（待遇は2026-11-03 黒田さん指示。2026-12-09 確定）
 const BP = NEW_JOBS.find((j) => j.k === 'dealer');
-const TERMS_FULL = `フルタイム：${BP.salary}<small>※ほかの待遇は、ビジネスパートナーの募集要項と同じ（仮）</small>`;
-const TERMS_PART = '時短：時給 1,150円〜1,500円<small>（仮）</small>';
+const TERMS_FULL = `フルタイム：${BP.salary}<small>※ほかの待遇は、ビジネスパートナーの募集要項と同じ</small>`;
+const TERMS_PART = '時短：時給 1,150円〜1,500円';
 const FOOD = [
-  ['marimo café & dining', 'カフェ＆ダイニング', 'business/food-marimo-1.jpg', '和×イタリアンのカフェ＆ダイニング。お店での接客・調理など（仮）。'],
-  ['肉処 千代', 'キッチンカー', 'business/food-kitchencar-1200.jpg', 'キッチンカーで、食を届ける。お店での接客・調理など（仮）。'],
-  ['肉処 千与', '焼肉店', 'business/food-yakiniku-1200.jpg', '焼肉店での接客・調理など（仮）。'],
+  ['marimo café & dining', 'カフェ＆ダイニング', 'business/food-marimo-1.jpg', '和×イタリアンのカフェ＆ダイニング。お店での接客・調理など。'],
+  ['肉処 千代', 'キッチンカー', 'business/food-kitchencar-1200.jpg', 'キッチンカーで、食を届ける。お店での接客・調理など。'],
+  ['肉処 千与', '焼肉店', 'business/food-yakiniku-1200.jpg', '焼肉店での接客・調理など。'],
 ];
 const MEDICOS = ['忍者ナインのインストラクター', '企業様を訪問して、体力測定を行う', '体力測定を広げるための周知活動', 'リズムジャンプの普及活動 など'];
 const RELATED = [
   ['shinsotsu.html', 'NEW GRADUATES', '新卒採用｜アントレプレナーを、目指さないか。', 'office-2026/office-11-800.webp'],
-  ['../../e1000.html', 'ENTREPRENEURSHIP 1000', '1000社。1000人のアントレプレナー。マニフェスト全文へ。', 'office-2026/office-3-800.webp'],
-  ['leader.html', 'CAREER', 'キャリア採用｜各部門・各事業のリーダー候補。', 'office-2026/office-8-800.webp'],
+  [CORP + 'e1000.html', 'ENTREPRENEURSHIP 1000', '1000社。1000人のアントレプレナー。マニフェスト全文へ。', 'office-2026/office-3-800.webp'],
+  ['career.html', 'CAREER', 'キャリア採用｜各部門・各事業のリーダー候補。', 'office-2026/office-8-800.webp'],
   ['ai-story.html', 'STORY', 'AI開発エンジニア｜社長も、AIの素人だった。', 'office-2026/office-1-800.webp'],
-  ['../../mbstory/index.html', 'MB STORY', '社内報「MB STORY」｜人を大切にする会社の、毎日の物語。', 'office-2026/office-10-800.webp'],
+  ['mbstory/index.html', 'MB STORY', '社内報「MB STORY」｜人を大切にする会社の、毎日の物語。', 'office-2026/office-10-800.webp'],
 ];
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const img = (w, eager, sizes = '(max-width:760px) 50vw, 33vw') => `<img src="${A(w.src)}"${w.set ? ` srcset="${w.set}" sizes="${sizes}"` : ''} alt=""${eager ? '' : ' loading="lazy"'} decoding="async">`;
-const ENTRY = '../recruit/job_offer.html#entry';
+const ENTRY = 'job_offer.html#entry';
 
 const html = `<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${NAME}｜メディアブレイン採用サイト（試作）</title>
+<title>${NAME}｜メディアブレイン採用サイト</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Work is art. メディアブレインで、はたらく人と仕事を紹介する採用サイト「${NAME}」。">
+<meta name="description" content="${esc(x.desc || `Work is art. メディアブレインで、はたらく人と仕事を紹介する採用サイト「${NAME}」。`)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+JP:wght@400;500;700;900&family=Yomogi&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="assets/gallery.css">
+${x.head || ''}
 <script>try{if(sessionStorage.getItem('mbwgIntro')!=='1'&&!matchMedia('(prefers-reduced-motion:reduce)').matches||/[?&]intro/.test(location.search))document.documentElement.classList.add('wg-pre')}catch(e){}</script></head>
 <body>
 <div class="zk-tick l" aria-hidden="true"><div>${TICKER.repeat(6)}</div></div><div class="zk-tick r" aria-hidden="true"><div>${TICKER.repeat(6)}</div></div>
-<header class="zk-hd"><a class="zk-logo" href="#top"><img src="${A('logo.png')}" alt="メディアブレイン" width="150" height="26"><span>${NAME}</span></a>
-<nav class="wg-nav"><a href="#project">PROJECT</a><a href="#people">PEOPLE</a><a href="#e1000">ENTRE 1000</a><a href="#data">DATA</a><a href="#jobs">JOBS</a><a href="shinsotsu.html">新卒</a><a href="leader.html">リーダー候補</a></nav>
-<a class="zk-pill" href="${ENTRY}">エントリー</a></header>
+<header class="zk-hd"><a class="zk-logo" href="index.html" aria-label="メディアブレイン採用サイト トップ"><img src="${A('logo.png')}" alt="メディアブレイン" width="150" height="26"><span>${NAME}</span></a>
+${x.nav || ''}
+<a class="zk-pill" href="${ENTRY}">エントリー</a>${x.menu || ''}</header>
 
 <div class="wg-introl" aria-hidden="true">${INTRO.map((w) => `<span class="wg-ip">${img(w, true, '30vw')}</span>`).join('')}</div>
 
@@ -122,16 +127,17 @@ const html = `<!doctype html>
 <p class="rv">「${NAME}」は、社内報「MB STORY」で語られた社員の言葉から、その一人ひとりの“はたらく”を、作品のように並べて見せる採用サイトです。</p>
 <p class="rv">どの持ち場にも、挑戦があります。その先に、あなたの選択肢が広がっていきます。</p></div>
 <p class="zk-de rv"><span class="zk-de-mb">MEDIA BRAIN</span><span>で、はたらく。</span></p></div></section>
+${x.about || ''}
 </div>
 
 <section class="zk-people" id="people">
 <div class="zk-ph-hd"><p class="zk-tag">メディアブレインではたらく人たち</p>
 <div class="zk-tabs">${[['all', 'ALL'], ...AREAS].filter(([k]) => k === 'all' || PEOPLE.some((p) => p[1] === k)).map(([k, ja], i) => `<button${i ? '' : ' class="on"'} data-a="${k}">${ja}</button>`).join('')}</div></div>
-<div class="zk-grid">${PEOPLE.map(([slug, a, team, name, q, ph]) => `<a class="zk-card" data-a="${a}" href="people/${slug}.html">
+<div class="zk-grid">${PEOPLE.map(([slug, a, team, name, q, ph]) => `<a class="zk-card" data-a="${a}" href="mbstory/${slug}.html">
 <span class="zk-cph"><img src="${A(`story/crop/${ph}.jpg`)}" alt="${esc(name)}さん" loading="lazy" decoding="async" style="object-position:50% 30%"></span>
 <span class="zk-cap"><span class="zk-q"><mark>${esc(q)}</mark></span><span class="zk-who"><b>${esc(name)}</b><small>${esc(team)}</small></span></span>
 <i class="zk-go" aria-hidden="true">＋</i></a>`).join('')}</div>
-<p class="zk-pnote">※ 言葉は社内報「MB STORY」のインタビューから。カードを押すと全文が読めます。</p></section>
+<p class="zk-pnote">※ 言葉は社内報「MB STORY」のインタビューから。カードを押すと全文が読めます。</p>${x.people || ''}</section>
 
 <section class="wg-e1000" id="e1000"><div class="zk-w">
 <p class="wg-e-k rv">ENTREPRENEURSHIP 1000</p>
@@ -139,26 +145,28 @@ const html = `<!doctype html>
 <p class="wg-e-lead rv">そのための、アントレプレナーシップの醸成。</p>
 <ol class="wg-e-list">${E1000.map(([a, b], i) => `<li class="rv"><i>${String(i + 1).padStart(2, '0')}</i><p>${a}<br><em>${b}</em></p></li>`).join('')}</ol>
 <p class="wg-e-q rv">その事業は、その挑戦は、<br><em>生きる力を回しているか。</em></p>
-<a class="zk-b rv" href="../../e1000.html" target="_blank" rel="noopener">マニフェスト全文を読む →</a></div></section>
+<a class="zk-b rv" href="${CORP}e1000.html" target="_blank" rel="noopener">マニフェスト全文を読む →</a></div></section>
 
 <section class="zk-data" id="data"><div class="zk-w">
 <h2 class="zk-bigen dark rv">DATA <small>of</small> MB.</h2>
 <p class="zk-lab dark rv">データで見る、メディアブレインのはたらく</p>
-<div class="zk-bento">${DATA.map(([c, sz, t, n, u, s, ic]) => `<div class="zk-dc ${c} ${sz} rv"><p class="zk-dt">${t}</p><i class="zk-plus" aria-hidden="true">＋</i><div class="zk-dn"><b class="zk-n" data-n="${n}">${n}</b><em>${u}</em></div><span class="zk-ic" aria-hidden="true">${ICON[ic]}</span><p class="zk-ds">${esc(s)}</p></div>`).join('')}</div>
-<p class="zk-note">※ 出典: 募集要項、会社概要。</p></div></section>
+<div class="zk-bento">${[...DATA, ...(x.dataCards || [])].map(([c, sz, t, n, u, s, ic]) => `<div class="zk-dc ${c} ${sz} rv"><p class="zk-dt">${t}</p><i class="zk-plus" aria-hidden="true">＋</i><div class="zk-dn"><b class="zk-n" data-n="${n}">${n}</b><em>${u}</em></div><span class="zk-ic" aria-hidden="true">${(x.icons || {})[ic] || ICON[ic]}</span><p class="zk-ds">${esc(s)}</p></div>`).join('')}</div>
+<p class="zk-note">${x.dataNote || '※ 出典: 募集要項、会社概要。'}</p>${x.data || ''}</div></section>
+${x.work || ''}
 
 <section class="zk-jobs" id="jobs"><div class="zk-w">
 <h2 class="zk-bigen rv">JOBS</h2>
 <p class="zk-lab rv">新卒の募集職種</p>
 <div class="zk-jg">${NEW_JOBS.map((j, i) => `<a class="zk-job rv" href="${JOB_HREF(j)}"><small>JOB ${String(i + 1).padStart(2, '0')}</small><b>${j.name}</b><span>${j.lead}</span><em>${j.salary}</em><i>募集要項を見る →</i></a>`).join('')}</div>
 ${MID_ROW}
+${x.jobs || ''}
 
 <div class="wg-biz" id="food">
 <p class="wg-biz-k rv">FOOD &amp; DINING</p>
 <h3 class="wg-biz-h rv">飲食事業で、<em>彩</em>を創る。</h3>
 <p class="wg-biz-l rv">食を通じて、人と人、人と地域をつなぎます。</p>
 <div class="wg-shops">${FOOD.map(([n, t, im, p]) => `<div class="wg-shop rv"><span class="wg-sim"><img src="${A(im)}" alt="${esc(n)}" loading="lazy" decoding="async"></span><small>${t}</small><b>${esc(n)}</b><p>${p}</p></div>`).join('')}</div>
-<dl class="wg-terms rv"><dt>待遇（仮）</dt><dd>${TERMS_FULL}</dd><dd>${TERMS_PART}</dd></dl></div>
+<dl class="wg-terms rv"><dt>待遇</dt><dd>${TERMS_FULL}</dd><dd>${TERMS_PART}</dd></dl></div>
 
 <div class="wg-biz" id="group">
 <p class="wg-biz-k rv">GROUP COMPANY</p>
@@ -166,16 +174,17 @@ ${MID_ROW}
 <div class="wg-med rv"><span class="wg-mim"><img src="${A('news/2026-08-medicos-ninja-japan-cup-4-1200.jpg')}" alt="メディコスの忍者ナイン" loading="lazy" decoding="async"></span>
 <div><small>株式会社メディコス</small><b>体を動かす楽しさを、子どもと企業に。</b>
 <ul>${MEDICOS.map((m) => `<li>${m}</li>`).join('')}</ul>
-<dl class="wg-terms"><dt>待遇（仮）</dt><dd>${TERMS_FULL}</dd><dd>${TERMS_PART}</dd></dl></div></div></div>
+<dl class="wg-terms"><dt>待遇</dt><dd>${TERMS_FULL}</dd><dd>${TERMS_PART}</dd></dl></div></div></div>
 
-<div class="zk-btns rv"><a class="zk-b" href="${ENTRY}">エントリーする →</a><a class="zk-b line" href="../recruit/job_offer.html?job=talk#entry">まずは話を聞いてみる（カジュアル面談）</a><a class="zk-b line" href="shinsotsu.html">新卒採用</a><a class="zk-b line" href="leader.html">キャリア採用（リーダー候補）</a></div></div></section>
+<div class="zk-btns rv"><a class="zk-b" href="${ENTRY}">エントリーする →</a><a class="zk-b line" href="job_offer.html?job=talk#entry">まずは話を聞いてみる（カジュアル面談）</a><a class="zk-b line" href="shinsotsu.html">新卒採用</a><a class="zk-b line" href="career.html">キャリア採用（リーダー候補）</a></div></div></section>
 
+${x.story || ''}
 <section class="zk-rel"><div class="zk-w">
 <h2 class="zk-bigen dark rv">RELATED</h2>
 <p class="zk-lab dark rv">関連コンテンツ</p>
-<div class="zk-rg">${RELATED.map(([h, k, t, im]) => `<a class="zk-rc rv" href="${h}"${h.startsWith('../../') ? ' target="_blank" rel="noopener"' : ''}><span class="zk-rim"><img src="${A(im)}" alt="" loading="lazy" decoding="async"></span><small>${k}</small><b>${esc(t)}</b></a>`).join('')}</div></div></section>
+<div class="zk-rg">${RELATED.map(([h, k, t, im]) => `<a class="zk-rc rv" href="${h}"${h.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}><span class="zk-rim"><img src="${A(im)}" alt="" loading="lazy" decoding="async"></span><small>${k}</small><b>${esc(t)}</b></a>`).join('')}</div></div></section>
 
-<footer class="zk-ft"><a href="../../index.html"><img src="${A('logo.png')}" alt="メディアブレイン" width="150" height="26"></a><span>株式会社メディアブレイン　〒400-0046 山梨県甲府市下石田2-14-8</span><a href="../../index.html">コーポレートサイトへ →</a></footer>
+<footer class="zk-ft"><a href="index.html"><img src="${A('logo.png')}" alt="メディアブレイン" width="150" height="26"></a><span>株式会社メディアブレイン　〒400-0046 山梨県甲府市下石田2-14-8</span>${x.footer || ''}<a href="${CORP}" target="_blank" rel="noopener">コーポレートサイト ↗</a></footer>
 <script>
 (()=>{
   const de=document.documentElement,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -226,5 +235,9 @@ ${MID_ROW}
 })();
 </script>
 </body></html>`;
-writeFileSync(join(DIR, 'index.html'), html);
-console.log('work-gallery ok', PEOPLE.length, WALL.length);
+return html;
+}
+
+// 直接実行されたら、採用サイトごと書き出す
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await import('../recruit/_tools/gen-site.mjs');
+

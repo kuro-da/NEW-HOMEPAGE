@@ -15,7 +15,7 @@ const mainOf = (s) => (s.match(/<main[\s\S]*?<\/main>/) || [''])[0];
 const strip = (s) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const enc = (dir) => dir.split('/').map(encodeURIComponent).join('/');
 
-const TEL = '055-268-2960', FAX = '055-268-2961', HOURS = '9:00-18:00(土日・祝日除く)';
+const TEL = '055-268-2960', FAX = '055-268-2961', HOURS = '9:30-18:00(土日・祝日除く)';
 
 // ---------- 案内役 ----------
 const G = {
@@ -474,9 +474,9 @@ page({ file: 'company/index.html', title: '運営会社｜MBコンシェル', de
 <dl class="spec rv">
 <dt>会社名</dt><dd>株式会社メディアブレイン</dd>
 <dt>設立日</dt><dd>2008年5月12日</dd>
-<dt>資本金</dt><dd>1,500万円(グループ合計)</dd>
+<dt>資本金</dt><dd>3,000万円</dd>
 <dt>連絡先</dt><dd>TEL <a href="tel:${TEL.replace(/-/g, '')}">${TEL}</a> / FAX ${FAX}<br>受付時間 ${HOURS}</dd>
-<dt>所在地</dt><dd><p>本社オフィス<br>〒400-0046 山梨県甲府市下石田2-14-8</p>${mapSrc ? `<div class="map"><iframe src="${mapSrc}" width="600" height="450" style="border:0" loading="lazy" title="本社オフィスの地図" allowfullscreen></iframe></div>` : ''}<p>東京支店<br>〒101-0021 東京都千代田区外神田3丁目3-3 槇町ビル5階</p><p>名古屋支店<br>愛知県名古屋市南区中江2丁目5-30</p><p>物流センター<br>〒400-0043 山梨県甲府市国母4丁目-5-14</p></dd>
+<dt>所在地</dt><dd><p>本社オフィス<br>〒400-0046 山梨県甲府市下石田2-14-8</p>${mapSrc ? `<div class="map"><iframe src="${mapSrc}" width="600" height="450" style="border:0" loading="lazy" title="本社オフィスの地図" allowfullscreen></iframe></div>` : ''}<p>物流センター<br>山梨県南アルプス市桃園1717-1</p></dd>
 <dt>主要取引先</dt><dd>シャープビジネスソリューション株式会社<br>株式会社大塚商会<br>ダイワボウ情報システム株式会社<br>ハイブリッド・サービス株式会社<br>他150社</dd>
 </dl>
 <p class="center"><a class="btn line" href="${R}../../company.html">メディアブレインの会社情報 <span aria-hidden="true">→</span></a></p>
