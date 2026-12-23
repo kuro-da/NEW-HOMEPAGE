@@ -94,7 +94,7 @@ document.addEventListener('click',e=>{
 });
 if(/thanks\.html$/.test(location.pathname)){const q=new URLSearchParams(location.search);dl('thanks_view',{form:q.get('t')||'',kind:q.get('k')||'',topic:q.get('tp')||''})}
 
-// contact / entry forms: POST to send.php (mails info@media-b.com), then thanks.html
+// contact / entry forms: POST to send.php (採用は saiyo@mb-recruit.com、ほかは info@media-b.com), then thanks.html
 document.querySelectorAll('form[data-form]').forEach(f=>{
   const type=f.dataset.form,st=f.querySelector('.fs'),btn=f.querySelector('button[type=submit]');
   const q=new URLSearchParams(location.search);
@@ -174,7 +174,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
       // never lose a lead silently: offer the phone number and a ready-made e-mail
       const lines=[...f.elements].filter(x=>x.name&&!['website','ts','agree'].includes(x.name)&&!/^slot\d_(time|start|custom)$/.test(x.name)&&x.value).map(x=>{const t=/^slot(\d)_date$/.exec(x.name),E=k=>f.elements['slot'+t[1]+'_'+k],st=t&&(E('start').value==='custom'?E('custom').value:E('start').value);return t?`${x.dataset.l}: ${x.value} ${E('time').selectedOptions[0].text}${st?` ${st}開始（1時間）`:''}`:`${x.dataset.l||x.name}: ${x.value}`});
       const a=document.createElement('a');
-      a.href='mailto:info@media-b.com?subject='+encodeURIComponent(type==='entry'?'【HPエントリー】':'【HPお問い合わせ】')+'&body='+encodeURIComponent(lines.join('\n'));
+      a.href='mailto:'+(type==='entry'?'saiyo@mb-recruit.com':'info@media-b.com')+'?subject='+encodeURIComponent(type==='entry'?'【HPエントリー】':'【HPお問い合わせ】')+'&body='+encodeURIComponent(lines.join('\n'));
       a.textContent='メールソフトで送る';
       st.className='fs err';st.textContent='送信できませんでした。お手数ですが、お電話（055-268-2960）または ';
       st.append(a,' からご連絡ください。');

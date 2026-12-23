@@ -7,9 +7,9 @@
 declare(strict_types=1);
 
 const FROM = 'info@media-b.com';
-// 送り先は仮にすべて info@media-b.com。店舗・メディコスの受け取り先は【要確認】
+// 送り先: 採用（求人系）は saiyo@mb-recruit.com（そこから n-fukasawa・kuroda・recruit@media-b.com に転送）。ほかはすべて info@media-b.com（2026-12-23 黒田さん指示）
 const SITES = [
-    'recruit' => ['label' => '採用サイト エントリー', 'to' => 'info@media-b.com'],
+    'recruit' => ['label' => '採用サイト エントリー', 'to' => 'saiyo@mb-recruit.com'],
     'senyo' => ['label' => '肉処 千与 ご予約', 'to' => 'info@media-b.com'],
     'growth' => ['label' => 'GROWTH PLUS+ 資料請求・デモ', 'to' => 'info@media-b.com'],
     'growth-lab' => ['label' => 'Growth Lab ご相談', 'to' => 'info@media-b.com'],
@@ -18,7 +18,7 @@ const SITES = [
     'medicos' => ['label' => 'メディコス お問い合わせ', 'to' => 'info@media-b.com'],
     'kintone' => ['label' => 'kintone 導入支援 ご相談', 'to' => 'info@media-b.com'],
     'gprint' => ['label' => 'GROWTH PRINTER（Gプリ）お見積り・お問い合わせ', 'to' => 'info@media-b.com'],
-    'chiyo' => ['label' => '肉処 千代 出店のご依頼', 'to' => 'info@media-b.com'], // 送り先は仮【要確認】
+    'chiyo' => ['label' => '肉処 千代 出店のご依頼', 'to' => 'info@media-b.com'],
 ];
 
 header('Content-Type: application/json; charset=utf-8');

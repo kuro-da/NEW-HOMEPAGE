@@ -1,5 +1,5 @@
 <?php
-// Receives the contact / entry forms and mails them to info@media-b.com.
+// Receives the contact / entry forms. 採用（求人系: エントリー・ヒカリの採用応募）は saiyo@mb-recruit.com（そこから n-fukasawa・kuroda・recruit@media-b.com に転送）、ほかはすべて info@media-b.com（2026-12-23）.
 // Needs a PHP server with mail() configured (e.g. the existing media-b.com hosting). No third-party service is used.
 // Contact form: up to 3 preferred dates for the proposal meeting and an optional voice message (attached to the mail).
 // Each contact inquiry also waits in the queue (inbox-lib.php) until AI案件ナビ picks it up and registers the deal.
@@ -7,6 +7,7 @@ declare(strict_types=1);
 require __DIR__ . '/inbox-lib.php';
 
 const TO = 'info@media-b.com';
+const TO_RECRUIT = 'saiyo@mb-recruit.com';
 const FROM = 'info@media-b.com';
 
 header('Content-Type: application/json; charset=utf-8');
@@ -146,6 +147,8 @@ if ($type === 'contact' && is_array($up) && ($up['error'] ?? UPLOAD_ERR_NO_FILE)
     $voice = ['tmp' => $up['tmp_name'], 'type' => $mime, 'ext' => INBOX_AUDIO[$mime], 'bytes' => (int) $up['size'], 'seconds' => min(600, max(0, (int) field('voice_sec', 5)))];
 }
 
+$to = ($type === 'entry' || in_array($kind, ['new', 'mid', 'intern', 'talk'], true)) ? TO_RECRUIT : TO;
+
 $id = 'HP-' . date('Ymd') . '-' . bin2hex(random_bytes(3));
 $label = $kinds[$kind] ?? $kind;
 $company = $type === 'contact' ? str_replace(["\r", "\n"], ' ', field('company', 200)) : '';
@@ -228,9 +231,9 @@ if ($voice) {
         . "--$b\r\nContent-Type: {$voice['type']}; name=\"$fname\"\r\nContent-Transfer-Encoding: base64\r\nContent-Disposition: attachment; filename=\"$fname\"\r\n\r\n"
         . chunk_split(base64_encode((string) file_get_contents($voice['tmp']))) . "--$b--\r\n";
     $headers = 'From: ' . FROM . ($emailOk ? "\r\nReply-To: " . $email : '') . "\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"$b\"";
-    $sent = mail(TO, mb_encode_mimeheader($subject, 'UTF-8', 'B'), $mail, $headers, '-f' . FROM);
+    $sent = mail($to, mb_encode_mimeheader($subject, 'UTF-8', 'B'), $mail, $headers, '-f' . FROM);
 } else {
-    $sent = mb_send_mail(TO, $subject, $staff, 'From: ' . FROM . ($emailOk ? "\r\n" . 'Reply-To: ' . $email : ''), '-f' . FROM);
+    $sent = mb_send_mail($to, $subject, $staff, 'From: ' . FROM . ($emailOk ? "\r\n" . 'Reply-To: ' . $email : ''), '-f' . FROM);
 }
 if (!$sent) {
     done(false, 500);

@@ -88,7 +88,7 @@ async function send(req, res) {
     audio: voice ? { name: `voice-${id}.${voice.ext}`, type: voice.type, bytes: voice.bytes, seconds: voice.seconds } : null,
   };
   const tag = source ? `【${SOURCES[source]}】` : '【HPお問い合わせ】';
-  const mail = [`件名: ${tag}${item.kindLabel}（${item.company} ${name} 様）${slots.length ? `［候補日${slots.length}件］` : ''} ${id}`, `宛先: info@media-b.com / 返信先: ${emailOk ? email : '（なし）'}`, '',
+  const mail = [`件名: ${tag}${item.kindLabel}（${item.company} ${name} 様）${slots.length ? `［候補日${slots.length}件］` : ''} ${id}`, `宛先: ${['new', 'mid', 'intern', 'talk'].includes(kind) || (f('type', 10) || (fd.has('status') || fd.has('kana') ? 'entry' : 'contact')) === 'entry' ? 'saiyo@mb-recruit.com' : 'info@media-b.com'} / 返信先: ${emailOk ? email : '（なし）'}`, '',
     `受付番号: ${id}`, ...(source ? [`受付元: ${SOURCES[source]}${item.ref ? `（受付番号 ${item.ref}）` : ''}`, ...(item.page ? [`入口ページ: ${item.page}`] : [])] : []), `会社名: ${item.company}`, `お名前: ${name}`, `メール: ${email}`, `電話: ${item.tel}`, '', '■ ご提案のお打ち合わせ 希望日時',
     ...(slots.length ? slots.map((s, i) => `  第${i + 1}希望: ${s.label}`) : ['  （指定なし）']), `■ 音声メッセージ: ${voice ? `あり（約${voice.seconds}秒・添付 ${item.audio.name}）` : 'なし'}`, '', '■ お問い合わせ内容', item.msg].join('\n');
   await writeFile(join(DIR, 'mail', `${id}.txt`), mail);
