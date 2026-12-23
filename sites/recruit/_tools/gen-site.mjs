@@ -285,7 +285,7 @@ const form = `<section class="rs-sec" id="entry"><div class="rs-in rs-narrow">${
 {
   const body = `${pageHero('NUMBERS', '数字で見るメディアブレイン', '一目でわかる、メディアブレイン。※掲載の数値は2025年3月時点のものです。', OF(8))}
 <section class="rs-sec"><div class="rs-in"><div class="rs-dg">${DATA.map((d) => dataCard(d)).join('')}</div>
-<div class="rs-dc wide"><h3>福利厚生の見える化</h3><ul class="rs-tags">${['Family制度（社員の家族へのお祝い）', '5連休制度', '週休3日制（隔週）', '資格取得手当', 'ワクチン接種補助'].map((t) => `<li>${t}</li>`).join('')}</ul></div>
+<div class="rs-dc wide"><h3>福利厚生の見える化</h3><ul class="rs-tags">${['Family制度（社員の家族へのお祝い）', '5連休制度', '週休3日制（隔週）', '資格取得手当', 'ワクチン接種補助', 'リゾート宿泊施設', '感謝のスイーツ', 'ランチ会', 'グループ優待購買', 'KAIZEN（業務改善提案）'].map((t) => `<li>${t}</li>`).join('')}</ul></div>
 <div class="rs-voice"><div><h3>仕事のやりがいを感じるときは？</h3><img src="${UP('2025/04/yarigai.png')}" alt="自分で設定したタスクやToDoリストが漏れなく綺麗に完了した時／お客様に「メディアブレインだから」と選んでいただけた時／お客様に提案した際に「その発想は無かった！」と言われた時／「あなたに頼んで良かった」と言われた時" loading="lazy"></div><div><h3>成長を感じるときは？</h3><img src="${UP('2025/04/seityo.png')}" alt="若手社員：自分で新規のお客様を獲得した時／中堅社員：感謝される回数が増えた時／ベテラン社員：新たなステージで物事を考えられるようになった時" loading="lazy"></div></div>
 </div></section>`;
   page('mediabrain-data.html', '数字で見るメディアブレイン', '男女比、新卒採用定着率、離職率、平均年齢、女性管理職比率、残業時間、年間休日、有給取得率など、数字で見るメディアブレイン。', body);
