@@ -1,0 +1,20 @@
+# ページは WordPress 経由で表示する（直接は開かせない）
+<FilesMatch "\.(html|php)$">
+<IfModule mod_authz_core.c>
+Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+Deny from all
+</IfModule>
+</FilesMatch>
+
+# CSS と JS は、開くたびに新しいかどうかを確認させる（更新をすぐ反映するため）。画像はこれまでどおりブラウザに残す
+<FilesMatch "\.(css|js|json)$">
+<IfModule mod_expires.c>
+ExpiresActive Off
+</IfModule>
+<IfModule mod_headers.c>
+Header unset Expires
+Header set Cache-Control "no-cache"
+</IfModule>
+</FilesMatch>

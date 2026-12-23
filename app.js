@@ -165,7 +165,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
       const fd=new FormData(f);
       if(sl?.hidden)for(const i of[1,2,3]){for(const k of['date','time','start','custom'])fd.delete('slot'+i+'_'+k)}
       if(voice){fd.append('voice',voice.blob,'voice.'+({'audio/mp4':'m4a','audio/ogg':'ogg'}[voice.blob.type]||'webm'));fd.append('voice_sec',voice.sec)}
-      const r=await fetch(R+'send.php',{method:'POST',body:fd});
+      const r=await fetch(new URL('send.php',document.querySelector('script[src$="app.js"]')?.src||location.href),{method:'POST',body:fd});
       const j=await r.json();
       if(!r.ok||!j.ok)throw new Error('send failed');
       dl('form_submit',{form:type,kind:f.elements.kind?.value||'',topic:f.elements.topic?.value||''});
