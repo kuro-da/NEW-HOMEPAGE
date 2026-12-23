@@ -125,6 +125,7 @@ const CTA = {
 // OGP image per page (vision.html included: approved 2026-10-11)
 const ogKind = (f) => /^(recruit|entry)\.html$|^recruit-career-/.test(f) ? 'recruit' : /^(service|web|solutions|selfcheck|products|ai-dev|ai-teleapo)\.html$|^(products|solutions|industry|ai-dev)\//.test(f) ? 'service' : /^works/.test(f) ? 'works' : /^(news|blog)/.test(f) ? 'news' : f === 'e1000.html' ? 'e1000' : 'default';
 const ogImg = (f) => `<meta property="og:image" content="${SITE}assets/og/og-${ogKind(f)}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">`;
+// 2026-12-23 軽量化: 飾りのフォント（Anton・Cinzel など）は ENTRE 1000、Zen Kaku Gothic は飲食のページだけ読む
 
 const head = (title, desc, css = '', cls = '', file = '', noindex = false) => `<!doctype html>
 <html lang="ja"><head>
@@ -135,7 +136,7 @@ const head = (title, desc, css = '', cls = '', file = '', noindex = false) => `<
 <script type="application/ld+json">${ORG}</script>` : ''}${file === 'index.html' ? `<script type="application/ld+json">${WEBSITE}</script>` : ''}${file === 'company.html' ? `<script type="application/ld+json">${PERSON}</script>` : ''}${noindex ? '' : crumbLd(file, title)}
 <link rel="icon" href="${A('favicon-mb.png')}"><link rel="apple-touch-icon" href="${A('apple-touch-icon.png')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=${css ? 'Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Anton&family=Cinzel:wght@700;900&family=Zen+Antique&family=Alfa+Slab+One&family=Poppins:wght@700;800&family=Zen+Kaku+Gothic+New:wght@700;900&family=Noto+Serif+JP:wght@900&family=Montserrat:wght@600;700&family=Shippori+Mincho+B1:wght@700;800' : 'Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Montserrat:wght@600;700&family=Shippori+Mincho+B1:wght@700;800'}&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=${/e1000.css/.test(css) ? 'Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Anton&family=Cinzel:wght@700;900&family=Zen+Antique&family=Alfa+Slab+One&family=Poppins:wght@700;800&family=Zen+Kaku+Gothic+New:wght@700;900&family=Noto+Serif+JP:wght@900&family=Montserrat:wght@600;700&family=Shippori+Mincho+B1:wght@700;800' : /food.css/.test(css) ? 'Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Montserrat:wght@600;700&family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@700;900' : 'Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Montserrat:wght@600;700&family=Shippori+Mincho+B1:wght@700;800'}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">${css}${['index.html', 'vision.html', 'growth360.html', 'e1000.html'].includes(file) ? '<link rel="stylesheet" href="editorial.css">' : ''}</head><body${cls}>`;
 
 const splash = `<div id="splash" aria-hidden="true"><div class="in"><img class="l" src="${A('logo.png')}" alt=""><div class="bar"><i></i></div><div class="tg">GRIT FOR THE CUSTOMER</div></div></div><script>try{if(sessionStorage.getItem('mb-splash'))document.getElementById('splash').remove()}catch(e){}</script>`;
