@@ -3314,3 +3314,10 @@ section.bz-row h2{font-size:clamp(20px,2.2vw,28px)!important}
 /* 法人トップの GROWTH 360 の帯：各サービスにサムネ（2026-12-24） */
 .g360-ban li img{display:block;width:calc(100% + 28px);aspect-ratio:16/9;object-fit:cover;margin:-12px -14px 10px}
 .g360-ban li.is-soon img{filter:saturate(.85)}
+/* 法人のお客様／個人のお客様の切り替え（トップのメニュー。白いヘッダー用） */
+nav>ul>li.pk-sw{display:flex;align-items:center;gap:6px;margin-left:8px}
+nav>ul>li.pk-sw>a{height:auto;padding:8px 14px;font-size:12.5px;font-weight:700;letter-spacing:.04em;background:#fff;color:#DB1D16;border:1.5px solid #DB1D16;white-space:nowrap}
+nav>ul>li.pk-sw>a::after{display:none}
+nav>ul>li.pk-sw>a.on{background:#DB1D16;color:#fff}
+nav>ul>li.pk-sw>a:not(.on):hover{background:#fdecea}
+@media (max-width:1100px){nav>ul>li.pk-sw{margin:12px 0 0;padding:0 20px}nav>ul>li.pk-sw>a{flex:1;justify-content:center;text-align:center}}
