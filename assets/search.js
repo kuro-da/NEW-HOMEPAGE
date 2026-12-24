@@ -149,36 +149,40 @@
     form.addEventListener('submit', (e) => { e.preventDefault(); if (q.value.trim()) location.href = resultsUrl(q.value); });
   }
 
+  // ---------- 課題（お困りごと）さがし: 検索結果の「解決の提案」と、トップの「お困りごとから探す」で使う ----------
+  let SOLD = null;
+  const loadSol = () => (SOLD ? Promise.resolve(SOLD) : fetch(new URL('assets/search-solutions.json', BASE), { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : [])).catch(() => []).then((j) => (SOLD = Array.isArray(j) ? j : [])));
+  const U = (h) => new URL(h, BASE).href;
+  const TH = (p, c, cls) => `<span class="${cls}">${p ? `<img src="${U(p)}" alt="" loading="lazy" decoding="async">` : `<i>${esc(c || 'MEDIA BRAIN')}</i>`}</span>`;
+  const ask = (t) => U('contact.html' + (t ? '?topic=' + encodeURIComponent(t) : ''));
+  const findSols = (all, ts, SOL) => {
+    // 課題: ① 課題ページそのものが一致 → ② 一致した商品・サービスを「解決に使える」課題
+    const byU = {}; SOL.forEach((s) => { byU['solutions/' + s[0] + '.html'] = s; });
+    const sols = [], seen = {};
+    const addS = (s) => { if (s && !seen[s[0]]) { seen[s[0]] = 1; sols.push(s); } };
+    all.forEach((r) => addS(byU[r.u]));
+    all.filter((r) => !byU[r.u]).slice(0, 30).forEach((r) => SOL.forEach((s) => { if (s[5].some(([h]) => h === r.u)) addS(s); }));
+    // 検索語がそのまま書いてある課題を先に（課題名 > リード > 困りごと・商品名）
+    const lit = (x, t) => (norm(x).indexOf(t) >= 0 ? 1 : 0);
+    const sc = (q) => ts.reduce((p, t) => p + lit(q[1], t) * 6 + lit(q[2], t) * 3 + q[3].reduce((m, x) => m + lit(x, t), 0) * 2 + q[5].reduce((m, [, x]) => m + lit(x, t), 0) * 2, 0);
+    sols.forEach((q, i) => { q.sc = sc(q); q.ix = i; }); sols.sort((x, y) => y.sc - x.sc || x.ix - y.ix);
+    return sols;
+  };
   // ---------- search.html の結果一覧 ----------
   const sr = document.getElementById('sr');
   if (sr) {
     window.mbSearchStarted = true;
-    const v = (new URLSearchParams(location.search).get('q') || '').trim();
+    const P = new URLSearchParams(location.search), v = (P.get('q') || '').trim(), KADAI = P.get('type') === 'kadai';
     const inp = document.getElementById('sr-q'), n = document.getElementById('sr-n'), ol = document.getElementById('sr-list');
     inp.value = v;
     if (!v) { n.textContent = 'キーワードを入力して検索してください。'; inp.focus(); return; }
-    document.title = `「${v}」の検索結果 | 株式会社メディアブレイン`;
+    document.title = `「${v}」の${KADAI ? 'お困りごと' : ''}検索結果 | 株式会社メディアブレイン`;
     n.textContent = '検索しています…';
     // 課題解決の提案用データ（assets/search-solutions.json）。無くても検索は動く
-    const loadSol = () => fetch(new URL('assets/search-solutions.json', BASE), { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
     Promise.all([load(), loadSol()]).then(([, SOL]) => {
-      SOL = Array.isArray(SOL) ? SOL : [];
-      const all = search(v), ts = all.words;
+      const all = search(v), ts = all.words, sols = findSols(all, ts, SOL);
       const note = [...all.near.map(([a, b]) => `「${esc(a)}」は見つからなかったため、「${esc(b)}」で探しました。`), all.any ? 'すべてのことばを含むページが無かったため、どれかを含むページを出しています。' : ''].filter(Boolean).join('');
       const KW = ['複合機', 'AI', 'ホームページ', '電気代', 'セキュリティ', 'パソコン', 'ビジネスフォン', '採用', 'kintone', 'オフィス家具'];
-      const U = (h) => new URL(h, BASE).href;
-      const TH = (p, c, cls) => `<span class="${cls}">${p ? `<img src="${U(p)}" alt="" loading="lazy" decoding="async">` : `<i>${esc(c || 'MEDIA BRAIN')}</i>`}</span>`;
-      const ask = (t) => U('contact.html' + (t ? '?topic=' + encodeURIComponent(t) : ''));
-      // 課題: ① 課題ページそのものが一致 → ② 一致した商品・サービスを「解決に使える」課題
-      const byU = {}; SOL.forEach((s) => { byU['solutions/' + s[0] + '.html'] = s; });
-      const sols = [], seen = {};
-      const addS = (s) => { if (s && !seen[s[0]]) { seen[s[0]] = 1; sols.push(s); } };
-      all.forEach((r) => addS(byU[r.u]));
-      all.filter((r) => !byU[r.u]).slice(0, 30).forEach((r) => SOL.forEach((s) => { if (s[5].some(([h]) => h === r.u)) addS(s); }));
-      // 検索語がそのまま書いてある課題を先に（課題名 > リード > 困りごと・商品名）
-      const lit = (x, t) => (norm(x).indexOf(t) >= 0 ? 1 : 0);
-      const sc = (q) => ts.reduce((p, t) => p + lit(q[1], t) * 6 + lit(q[2], t) * 3 + q[3].reduce((m, x) => m + lit(x, t), 0) * 2 + q[5].reduce((m, [, x]) => m + lit(x, t), 0) * 2, 0);
-      sols.forEach((q, i) => { q.sc = sc(q); q.ix = i; }); sols.sort((x, y) => y.sc - x.sc || x.ix - y.ix);
       const isSol = (r) => r.u.indexOf('solutions/') === 0;
       const PROD = /^(取扱商品|サービス|専門サイト|事業案内)$/, READ = /^(導入実績|ブログ|MB STARLIGHT|お知らせ)$/;
       const prods = all.filter((r) => !isSol(r) && PROD.test(r.c));
@@ -197,6 +201,16 @@ ${s[5].length ? `<div class="sp-means"><p class="sp-k">解決に使える商品�
       const card = (r) => `<li><a href="${href(r)}">${TH(r.th, r.c, 'sr-th')}<span class="hs-c">${esc(r.c)}</span><h4>${hl(r.t, ts)}</h4><p>${snip(r, ts, 70)}</p></a></li>`;
       const row = (r) => `<li><a href="${href(r)}">${TH(r.th, r.c, 'sr-th')}<span class="sr-rx"><span class="hs-c">${esc(r.c)}</span><h4>${hl(r.t, ts)}</h4><p>${snip(r, ts, 110)}</p><small>${esc(r.u)}</small></span></a></li>`;
       const more = (arr, f, k, cls) => `<ol class="${cls}">${arr.slice(0, k).map(f).join('')}</ol>` + (arr.length > k ? `<details class="sr-more"><summary>ほか ${arr.length - k} 件を見る</summary><ol class="${cls}">${arr.slice(k).map(f).join('')}</ol></details>` : '');
+      if (KADAI) {
+        // お困りごと検索: 課題の提案だけを出す（サイト全体の検索とは別）
+        n.innerHTML = sols.length ? `「<b>${esc(v)}</b>」に関連するお困りごと <b>${sols.length}</b>件<a class="sr-alt" href="${resultsUrl(v)}">サイト全体から探す →</a>` : `「<b>${esc(v)}</b>」に合うお困りごとは見つかりませんでした。<a class="sr-alt" href="${resultsUrl(v)}">サイト全体から探す →</a>`;
+        let k = '';
+        if (sols.length) k += `<section class="sr-sec sr-prop" id="sr-s1"><p class="sr-en">SOLUTION</p><h2>「${esc(v)}」のお悩み、こう解決します</h2><p class="sr-sub">メディアブレインがお手伝いできる課題と、解決の進め方です。</p>${sols.slice(0, 5).map(prop).join('')}${sols.length > 5 ? `<div class="sp-more"><p class="sp-k">ほかにも関連する課題</p><ul>${sols.slice(5, 20).map((s) => `<li><a href="${U('solutions/' + s[0] + '.html')}">${TH(s[8], s[7], 'sr-th')}<span class="sr-rx">${s[7] ? `<span>${esc(s[7])}</span>` : ''}<b>${hl(s[1], ts)}</b></span></a></li>`).join('')}</ul></div>` : ''}</section>`;
+        k += `<section class="sr-cta"><p class="sr-en">CONSULTATION</p><h2>${sols.length ? 'ぴったりの答えが見つからないときは' : 'お困りごとを、そのままご相談ください'}</h2><p>お悩みをそのままお聞かせください。課題を整理して、解決の進め方をご提案します。</p><div class="sp-act"><a class="sp-b1" href="${ask('')}">無料で相談する</a><a class="sp-b2" href="${U('solutions.html')}">課題の一覧を見る</a></div></section>`;
+        ol.innerHTML = ''; const o0 = document.getElementById('sr-body'); if (o0) o0.remove();
+        ol.insertAdjacentHTML('afterend', `<div id="sr-body">${k}</div>`);
+        window.mbSearchDone = true; return;
+      }
       const jump = [sols.length && ['sr-s1', '解決の提案', sols.length], prods.length && ['sr-s2', '商品・サービス', prods.length], reads.length && ['sr-s3', '事例・お役立ち情報', reads.length], rest.length && ['sr-s4', 'そのほか', rest.length]].filter(Boolean);
       let h = '';
       if (jump.length > 1) h += `<nav class="sr-jump" aria-label="検索結果の種類">${jump.map(([id, t, c]) => `<a href="#${id}">${t}<b>${c}</b></a>`).join('')}</nav>`;
@@ -210,5 +224,25 @@ ${s[5].length ? `<div class="sp-means"><p class="sp-k">解決に使える商品�
       ol.insertAdjacentHTML('afterend', `<div id="sr-body">${h}</div>`);
       window.mbSearchDone = true;
     }).catch(() => { window.mbSearchDone = true; n.innerHTML = '検索の準備ができませんでした。通信の状態をご確認のうえ、もう一度お試しください。<a class="sr-retry" href="' + resultsUrl(v) + '&r=' + Date.now() + '">もう一度検索する</a>'; });
+  }
+  const cx = document.querySelector('form.cx-q');
+  if (cx) {
+    const ci = cx.querySelector('input[name="q"]');
+    const box = document.createElement('div'); box.className = 'cx-res'; box.setAttribute('aria-live', 'polite'); box.hidden = true; cx.after(box);
+    let tm = 0, seq = 0;
+    const kadaiUrl = (q) => resultsUrl(q) + '&type=kadai';
+    const run = () => {
+      const q = ci.value.trim(), my = ++seq;
+      if (!q) { box.hidden = true; box.innerHTML = ''; return; }
+      Promise.all([load(), loadSol()]).then(([, SOL]) => {
+        if (my !== seq) return;
+        const all = search(q), ts = all.words, sols = findSols(all, ts, SOL);
+        box.hidden = false;
+        box.innerHTML = sols.length ? `<p class="cx-rh">「${esc(q)}」に関連するお困りごと <b>${sols.length}</b>件</p><ul>${sols.slice(0, 6).map((s) => `<li><a href="${U('solutions/' + s[0] + '.html')}">${TH(s[8], s[7], 'sr-th')}<span class="sr-rx">${s[7] ? `<small>${esc(s[7])}</small>` : ''}<b>${hl(s[1], ts)}</b></span></a></li>`).join('')}</ul><p class="cx-rm"><a href="${kadaiUrl(q)}">解決の進め方もあわせて見る（${sols.length}件）→</a></p>`
+          : `<p class="cx-rh">「${esc(q)}」に合うお困りごとは見つかりませんでした。ことばを変えるか、<a href="${resultsUrl(q)}">サイト全体から探す</a>／<a href="${ask('')}">そのまま相談する</a></p>`;
+      }).catch(() => {});
+    };
+    ci.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(run, 180); });
+    cx.addEventListener('submit', (e) => { e.preventDefault(); if (ci.value.trim()) location.href = kadaiUrl(ci.value); });
   }
 })();
