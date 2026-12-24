@@ -87,34 +87,13 @@ jobs:
             printf 'open -u "%s" --env-password "ftp://%s"\n' "$FTP_USERNAME" "$FTP_SERVER"
           } > "$RUNNER_TEMP/head.lftp"
 
-      - name: 診断（curl で移動・フォルダ作成・送信を試す。応答だけ出す）
-        run: |
-          U="ftp://$FTP_SERVER"
-          D="$DEPLOY_DIR"
-          t() { # $1=見出し 残り=curl の引数。コマンドと応答だけを注記に1件で出す（一覧の中身は出さない：公開リポジトリのため）
-            title="$1"; shift
-            out=$(curl -sS -v -o /dev/null --ssl-reqd --user "$FTP_USERNAME:$LFTP_PASSWORD" "$@" 2>&1; echo "exit=$?")
-            msg=$(printf '%s\n' "$out" | grep -E '^(< |> |curl:|exit=)' | grep -v -E '^> (PASS|USER)' | tail -40 | tr -d '\r' | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
-            echo "::warning title=$title::$msg"
-          }
-          echo test > "$RUNNER_TEMP/t.txt"
-          t "2 送り先の一覧" --list-only "$U/$D"
-          t "3 送り先でMKD/RMD" --list-only "$U/$D" -Q "MKD _deploy_check" -Q "RMD _deploy_check"
-          t "4 送り先へ送信と削除" -T "$RUNNER_TEMP/t.txt" --ftp-create-dirs "$U/${D}_deploy_check/t.txt" -Q "-DELE t.txt" -Q "-CWD .." -Q "-RMD _deploy_check"
-          t "5 絶対パスで一覧" --list-only "$U/%2F$D"
-
       - name: サーバーに入れるか・フォルダを作れるかを確かめる
         run: |
           D="${DEPLOY_DIR%/}"
           {
             cat "$RUNNER_TEMP/head.lftp"
-            echo 'echo "===== ログイン直後の場所 ====="'
-            echo 'pwd'
-            echo 'cls -1'
             printf 'cd "%s" || mkdir -p "%s"\n' "$D" "$D"
             printf 'cd "%s"\n' "$D"
-            echo 'echo "===== 送り先の中身 ====="'
-            echo 'cls -1'
             echo 'echo "===== 送り先にフォルダを作って消せるか ====="'
             echo 'mkdir _deploy_check'
             echo 'rmdir _deploy_check'
@@ -125,7 +104,7 @@ jobs:
             # 注記は1ステップ10件までなので、1件にまとめる（改行は %0A）
             echo "::warning title=サーバーとのやり取り（最後の30行）::$(grep -v -i 'PASS ' "$RUNNER_TEMP/check.log" | tail -30 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
             grep -v -i 'PASS ' "$RUNNER_TEMP/check.log"
-            echo "::error::ロリポップへの接続か、送り先 $DEPLOY_DIR へのフォルダ作成に失敗しました。上のログのサーバーの返事（550 など）を見てください。FTP アカウントの書き込み権限・送り先フォルダの場所・ディスク容量を確認してください。"
+            echo "::error::ロリポップへの接続か、送り先 $DEPLOY_DIR へのフォルダ作成に失敗しました。上のログのサーバーの返事（550 など）を見てください。「PWD: 許可がありません」「/: そのようなファイルやディレクトリはありません」なら、FTP アカウントのフォルダ（ログイン先）が無いか権限が無い状態です。ロリポップの管理画面で FTP アカウントの設定・FTP サーバー名・送り先フォルダを確認してください。"
             exit 1
           fi
           cat "$RUNNER_TEMP/check.log" | grep -v -i 'PASS ' | grep -v -E '^(---|<---|--->|\*\*\*)' || true
