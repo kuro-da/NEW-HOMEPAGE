@@ -3469,5 +3469,5 @@ nav>ul>li.pk-sw>a:not(.on):hover{background:#fdecea}
 @media (max-width:900px){.hj-dark .shb{grid-template-columns:1fr}.hj-dark .shb-im{min-height:56vw}}
 /* 黒いヘッダーでも検索ボタンが見えるように */
 .hs-tg{background:transparent;border-color:currentColor!important}
-.hj-dark #sharp>.wrap{max-width:none!important;padding-left:0!important;padding-right:0!important;margin:0}
+.hj-dark #sharp>.wrap{width:auto!important;max-width:none!important;padding-left:0!important;padding-right:0!important;margin:0}
 .hj-dark .shb-tx b{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}

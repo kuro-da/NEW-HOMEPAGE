@@ -3292,7 +3292,7 @@
     "スマホ連携・テレワーク（外から内線）のご相談も",
     "複合機・パソコン・ネットワークと同じ窓口"
    ],
-   "img": "assets/sharp/products-phone-hero.jpg",
+   "img": "assets/stock/pk-callcenter-1.webp",
    "sections": [
     {
      "title": "ご相談で伺うこと",
@@ -3373,12 +3373,13 @@
      "features": [
       "SHARP 法人向けサイトのバーチャル展示会「コミュニケーション」で紹介されている商品（メーカーはナカヨ）"
      ],
-     "img": "",
+     "img": "assets/products/phone-hero.jpg",
      "url": "https://jp.sharp/business/event/virtual/",
      "source": {
       "url": "https://jp.sharp/business/event/virtual/",
       "fetched": "2026-11-28"
-     }
+     },
+     "imgFit": "cover"
     },
     {
      "id": "phone-aquos-business",
