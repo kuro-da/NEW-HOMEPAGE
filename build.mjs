@@ -2125,6 +2125,22 @@ const SHP_CSS = `<style>
 .shp-note{font-size:12.5px;color:#8b909b;line-height:1.8}.shp-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;border:1px solid #2a2d35;background:linear-gradient(120deg,#15171c,#1b1015);padding:clamp(24px,4vw,44px)}.shp-cta>div{flex:1;min-width:260px}.shp-cta b{display:block;font-size:clamp(20px,2.4vw,28px);color:#fff}.shp-cta span{color:#b3b7c0}
 .shp-sub{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}.shp-sub a{font-size:13px;padding:7px 14px;border:1px solid #3a3e48;text-decoration:none}.shp-sub a.on{background:#fff;color:#0b0c0f;font-weight:700}
 @media (max-width:900px){.shp-cats{grid-template-columns:1fr 1fr}.shp-pts{grid-template-columns:1fr 1fr}.shp-part{grid-template-columns:1fr}}@media (max-width:560px){.shp-cats,.shp-pts{grid-template-columns:1fr}}
+/* 白背景の製品写真が浮かないように: 一覧の手前で黒→白にグラデーションし、そこから下は明るい背景（2026-12-25） */
+.shp-fade{height:clamp(140px,16vw,240px);background:linear-gradient(180deg,#0b0c0f 0%,#1c1e23 20%,#5d6067 52%,#d6d8dd 82%,#f4f5f7 100%)}
+.shp-lt{background:#f4f5f7;color:#1c1e22}.shp-lt h2{color:#111}
+.shp-lt .shp-lab,.shp-lt .shp-m small,.shp-lt .shp-cat small{color:#0a7d91}
+.shp-lt .shp-m,.shp-lt .shp-cat,.shp-lt .shp-pts li,.shp-lt .shp-ask a,.shp-lt .shp-card,.shp-lt .shp-part{background:#fff;border-color:#e2e4e9}
+.shp-lt .shp-m,.shp-lt .shp-cat{box-shadow:0 6px 18px rgba(0,0,0,.05)}
+.shp-lt .shp-m .im,.shp-lt .shp-cat .im{border-bottom:1px solid #eef0f3}
+.shp-lt .shp-m b,.shp-lt .shp-cat b,.shp-lt .shp-m summary,.shp-lt .shp-cat i,.shp-lt .shp-card b,.shp-lt .shp-sec h3{color:#111}
+.shp-lt .shp-m .c,.shp-lt .shp-cat span{color:#5b5f68}
+.shp-lt .shp-m ul,.shp-lt .shp-pts li,.shp-lt .shp-sec p,.shp-lt .shp-card span{color:#33363c}
+.shp-lt .shp-m dl{color:#444}.shp-lt .shp-m dt{color:#777}.shp-lt .shp-m small em{color:#d1352a}
+.shp-lt .shp-m .lk a{border-color:#cfd2d8}.shp-lt .shp-m .lk a.ask{border-color:#ff4a3d}
+.shp-lt .shp-flt button{border-color:#cfd2d8;color:#33363c}.shp-lt .shp-flt button[aria-pressed=true]{background:#111;border-color:#111;color:#fff}
+.shp-lt .shp-note{color:#6b6f78}.shp-lt .shp-note a{text-decoration:underline}
+.shp-lt .shp-ask a:hover,.shp-lt .shp-cat:hover{border-color:#0a7d91}
+.shp-lt .shp-cta{background:linear-gradient(120deg,#15171c,#1b1015);color:#e9eaee}
 </style>`;
 {
   const credit = SHARP.credit.sharp;
@@ -2150,13 +2166,14 @@ const SHP_CSS = `<style>
   // hub
   page('sharp.html', 'SHARP 製品 特設ページ｜複合機・サイネージ・UTM・ビジネスフォン', 'メディアブレインが取り扱う SHARP の法人向け製品。複合機、デジタルサイネージ、UTM・セキュリティ、ビジネスフォン。機種から選んで、そのまま相談・お見積りへ。', `${SHP_CSS}<div class="shp">
 ${shpHero('SHARP × MEDIA BRAIN ／ FOR BUSINESS', 'オフィスの“いつもの機械”が、<br><em>AIの相棒</em>になる。', '生成AIのチャットボットを載せた複合機、UTM でネットワークの入口を守る仕組み、店頭や受付で伝えるサイネージ。メディアブレインは SHARP の法人向け製品を、選定から導入・保守まで伴走します。', 'sharp/ai-robot-mfp.webp', `<a class="btn" href="#lineup">製品を見る →</a><a class="btn line-w" href="contact.html?kind=consult&amp;topic=office">相談・見積り</a>`)}
+<div class="shp-fade" aria-hidden="true"></div><div class="shp-lt">
 <section id="lineup"><div class="wrap"><span class="shp-lab">PRODUCTS</span><h2>SHARP の法人向け製品</h2>
 <div class="shp-cats">${SHARP.items.map((x) => { const m0 = (x.models || []).find((m) => m.img); return `<a class="shp-cat rv" href="${SHP_PAGES[x.id][0]}"><span class="im"><img src="${(m0 && m0.img) || x.img}" alt="" loading="lazy"></span><span class="tx"><small>${SHP_PAGES[x.id][1]}</small><b>${SHP_PAGES[x.id][2]}</b><span>${esc(x.catch)}</span><i>${(x.models || []).length ? `${x.models.length}シリーズを見る →` : '詳しく見る →'}</i></span></a>`; }).join('')}</div></div></section>
 <section style="padding-top:0"><div class="wrap"><span class="shp-lab">WHY MEDIA BRAIN</span><h2>メディアブレインで導入する理由</h2>
 <ul class="shp-pts"><li>買取・リース・レンタルから、ご事情に合う導入方法を選べます</li><li>最新機種から中古機まで。ご予算と使い方に合わせてご提案</li><li>自社のメンテナンス担当が保守に対応（平日 9:30〜18:00）</li><li>複合機・UTM・サイネージ・電話をまとめて相談できます</li></ul></div></section>
 ${cta('SHARP 製品のご相談・お見積り')}
 <section style="padding-top:0"><div class="wrap"><p class="shp-note">${esc(credit)}。製品の情報は SHARP 公式サイトの掲載内容（2026-11-28 時点）をもとにしています。価格・料金はお見積りでご案内します。トップの画像は AI で作成したイメージです。</p></div></section>
-</div>`, { noCta: true });
+</div></div>`, { noCta: true });
 
   // category pages
   for (const x of SHARP.items) {
@@ -2169,11 +2186,11 @@ ${shpHero(`SHARP ／ ${en}`, esc(x.title), esc(x.lead), x.id === 'mfp' ? 'sharp/
 <ul class="shp-pts">${(x.points || []).map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div></section>
 ${(x.parts || []).length ? `<section style="padding-top:0"><div class="wrap">${x.parts.map((p) => `<div class="shp-part rv"><div class="shp-sec"><small class="shp-lab">${esc(p.maker || '')}</small><h3>${esc(p.title)}</h3><p>${esc(p.lead)}</p>${p.item === 'growth-cyber-protect' ? '<p><a class="btn line-w" href="growth-cyber-protect.html">GROWTH CYBER PROTECT を見る →</a></p>' : ''}</div><div class="vid">${p.video && p.video.youtube ? `<iframe src="https://www.youtube-nocookie.com/embed/${p.video.youtube}" title="${esc(p.video.title || '')}" loading="lazy" allowfullscreen></iframe>` : p.img ? `<img src="${p.img}" alt="${esc(p.imgCap || '')}" loading="lazy">` : ''}</div></div>`).join('')}</div></section>` : ''}
 ${(x.sections || []).map((s) => `<section style="padding-top:0"><div class="wrap shp-sec"><h2>${esc(s.title)}</h2>${blocks(s.blocks)}</div></section>`).join('\n')}
-${(x.models || []).length ? `<section id="models" style="padding-top:0"><div class="wrap"><span class="shp-lab">LINEUP</span><h2>${esc(x.modelsTitle || 'ラインアップ')}</h2>${filters}<div class="shp-models">${x.models.map(model).join('')}</div>${x.modelsNote ? `<p class="shp-note" style="margin-top:18px">${esc(x.modelsNote)}</p>` : ''}</div></section>${filters ? fltJs : ''}` : ''}
+${(x.models || []).length ? `<div class="shp-fade" aria-hidden="true"></div><div class="shp-lt"><section id="models" style="padding-top:0"><div class="wrap"><span class="shp-lab">LINEUP</span><h2>${esc(x.modelsTitle || 'ラインアップ')}</h2>${filters}<div class="shp-models">${x.models.map(model).join('')}</div>${x.modelsNote ? `<p class="shp-note" style="margin-top:18px">${esc(x.modelsNote)}</p>` : ''}</div></section>${filters ? fltJs : ''}` : ''}
 ${(x.ask || []).length ? `<section style="padding-top:0"><div class="wrap"><span class="shp-lab">ASK</span><h2>よくあるご相談</h2><div class="shp-ask">${x.ask.map((q) => `<a href="${ask(q)}">「${esc(q)}」 →</a>`).join('')}</div></div></section>` : ''}
 ${cta(`${ja}のご相談・お見積り`)}
 <section style="padding-top:0"><div class="wrap">${(x.links || []).length ? `<p class="shp-note">公式サイト：${x.links.map((l) => `<a href="${l.url}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('　')}</p>` : ''}<p class="shp-note">${esc(credit)}。製品の情報は公式サイトの掲載内容（2026-11-28 時点）をもとにしています。価格・料金はお見積りでご案内します。</p></div></section>
-</div>`, { noCta: true });
+${(x.models || []).length ? '</div>' : ''}</div>`, { noCta: true });
   }
 }
 
