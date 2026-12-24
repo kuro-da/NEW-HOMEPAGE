@@ -17,7 +17,7 @@ export const products = [
     ]
   },
 
-  { slug: 'gift-printer', name: 'Gプリ | GROWTH PRINTER', en: 'Growth Printer', src: 'https://g-pri.com/', img: 'gprint-hero.jpg', koto: 'office', win: 'am',
+  { slug: 'gift-printer', name: 'Gプリ | GROWTH PRINTER', en: 'Growth Printer', src: 'https://g-pri.com/', img: 'gprint-growth.jpg', koto: 'office', win: 'am',
     // 内容の根拠: Gプリ公式サイト https://g-pri.com/（トップ・サービスの特長・製品情報・サポート、2026年10月確認）。公式にない条件・数字は書かない。料金は載せない（お見積り）。
     catch: 'プリンターの本体費用・保守費用がかからない、プリンターのサービスです（導入には一部条件があります）。',
     lead: ['プリンターには、本体の費用、保守の料金、用紙やトナーなど、導入時と使い続けるための費用がかかります。', 'Gプリ（ジープリ）は、費用の負担が大きいプリンター本体と保守の費用を0円にしたサービスです。販売店様向けの卸売事業で得たスケールメリットと、複数のマシンメーカーから認定を受けたエンジニアのメンテナンス力を活かしています。', '導入には一部条件があります。詳しくはお問い合わせください。担当者からご案内します。サービスの内容は <a href="https://g-pri.com/" target="_blank" rel="noopener">Gプリ公式サイト ↗</a> でもご覧いただけます。'],
