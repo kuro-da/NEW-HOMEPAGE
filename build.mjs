@@ -3912,3 +3912,6 @@ ${sitemap.map((f) => `<url><loc>${f === 'index.html' ? SITE : SITE + f}</loc><la
   writeFileSync(join(OUT, 'assets', 'search-index.json'), json);
   console.log(`search-index: ${idx.length} pages, ${Math.round(Buffer.byteLength(json) / 1024)}KB`);
 }
+
+// 専門サイトの全ページに「← コーポレートサイト」ボタン（tools/corp-back.mjs）
+import('./tools/corp-back.mjs').then((m) => console.log(`corp-back: ${m.addCorpBack()} files updated`));
