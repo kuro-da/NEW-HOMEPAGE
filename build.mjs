@@ -1952,10 +1952,10 @@ page('index.html', '山梨・甲府のOA・ICT、AI・DX支援', '山梨県甲�
 <div class="slide hero1 on" data-label="“こうなりたい”を、起こす会社。"><picture><source media="(max-width:760px)" srcset="${A('hero-sp-clean.webp')}"><img src="${A('hero1-clean.webp')}" alt="" fetchpriority="high"></picture>
 <div class="h1-in"><h1 class="h1-c"><span class="h1-eb">OA・ICTとAIで、現場を変える伴走パートナー</span>“こうなりたい”を、<br class="h1-br">起こす会社。</h1>
 <p class="h1-sub">～ あなたとつくる、いまとミライ ～</p><p class="h1-alt">オルタナティブカンパニー</p>
-<img class="h1-logo" src="${A('logo.png')}" alt="メディアブレイン" width="320" height="55">
+<img class="h1-logo" src="${A('logo.png')}" alt="メディアブレイン" width="284" height="55">
 <div class="h1-b" data-pos="hero"><a class="btn white" href="contact.html">お問い合わせ</a><a class="btn line-w" href="${RU('entry')}">採用に応募</a></div></div>
 <div class="h1-mid h1-mid2" aria-hidden="true"><b>～ あなたとつくる、いまとミライ ～</b></div>
-<div class="h1-mid" aria-hidden="true"><b>オルタナティブカンパニー</b><img src="${A('logo.png')}" alt="" width="320" height="55"></div></div>
+<div class="h1-mid" aria-hidden="true"><b>オルタナティブカンパニー</b><img src="${A('logo.png')}" alt="" width="284" height="55"></div></div>
 <script>(()=>{const h=document.querySelector('.hero1');if(!h||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const d=document.getElementById('splash')?4700:150;h.classList.add('pre');h.dataset.hold=d+18500;setTimeout(()=>h.classList.add('play'),d);addEventListener('pageshow',e=>{if(e.persisted){h.classList.remove('play');void h.offsetWidth;h.classList.add('play')}})})()</script>
 ${HERO_FIELDS.map(([href, img, pos, en, who, lead, go]) => `<a class="slide dark fld-s" href="${href}" data-label="${who}の“こうなりたい”を、起こす。"><img src="${A('stock/' + img + '.webp')}" alt="" loading="lazy" style="object-position:${pos}"><div class="cap"><span>${en}</span><b><em>${who}</em>の<br>“こうなりたい”を、起こす。</b><p>${lead}</p><i class="go">${go} →</i></div></a>`).join('\n')}
 <a class="slide gp-s" href="service.html#k-sales" data-label="GROWTH PLUS+ ― 営業にAIを実装する仕組みで、企業の成長発展と社員のしあわせが両立する社会を実現する"><div class="wrap gp-in"><div class="gp-in-t"><img class="gl" src="${A('gp-logo-horizontal.png')}" loading="lazy" alt="GROWTH PLUS+ AI MANAGEMENT PARTNER"><span class="gp-pill">「日本でいちばん大切にしたい会社」大賞 審査員特別賞 受賞企業がつくった。</span><b class="t">営業にAIを実装する仕組みで<br>企業の成長発展と社員の<em>しあわせ</em>が<br>両立する社会を実現する</b><span class="en">GROW PEOPLE. GROW BUSINESS.</span><span class="go">サービスの詳細はこちら →</span></div><img class="ph" src="${A('gp-photo-hero.jpg')}" loading="lazy" alt=""></div></a>

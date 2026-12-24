@@ -65,7 +65,7 @@ for (const [src, dst] of PAGES) {
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Montserrat:wght@600;700&family=Shippori+Mincho+B1:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${R('style.css')}"><link rel="stylesheet" href="${R('sites/work-gallery/sub.css')}">${extra}</head>
 <body class="wg-sub${bodyCls ? ' ' + bodyCls : ''}">
-<header class="wgs-hd"><a class="wgs-logo" href="${R('sites/work-gallery/index.html')}"><img src="${R('assets/logo.png')}" alt="メディアブレイン" width="150" height="26"><span>${NAME}</span></a>
+<header class="wgs-hd"><a class="wgs-logo" href="${R('sites/work-gallery/index.html')}"><img src="${R('assets/logo.png')}" alt="メディアブレイン" width="134" height="26"><span>${NAME}</span></a>
 <nav class="wgs-nav"><a href="${R('sites/work-gallery/index.html')}#people">PEOPLE</a><a href="${R('sites/work-gallery/shinsotsu.html')}">新卒採用</a><a href="${R('sites/work-gallery/leader.html')}">リーダー候補採用</a><a href="${R('sites/work-gallery/index.html')}#jobs">JOBS</a></nav>
 <a class="wg-corp" href="${R('index.html')}">← コーポレートサイト</a><a class="wgs-pill" href="${R('sites/recruit/job_offer.html')}#entry">エントリー</a></header>
 ${body}

@@ -71,7 +71,7 @@ const html = `<!doctype html>
 <link rel="stylesheet" href="zukan.css"></head>
 <body>
 <div class="zk-tick l" aria-hidden="true"><div>${TICKER.repeat(6)}</div></div><div class="zk-tick r" aria-hidden="true"><div>${TICKER.repeat(6)}</div></div>
-<header class="zk-hd"><a class="zk-logo" href="../../index.html"><img src="${A('logo.png')}" alt="メディアブレイン" width="150" height="26"><span>MB 仕事図鑑</span></a>
+<header class="zk-hd"><a class="zk-logo" href="../../index.html"><img src="${A('logo.png')}" alt="メディアブレイン" width="134" height="26"><span>MB 仕事図鑑</span></a>
 <a class="zk-pill" href="#jobs">メディアブレインの募集を見る</a></header>
 
 <div class="zk-stage">
@@ -126,7 +126,7 @@ ${MID_ROW}
 <p class="zk-lab dark rv">関連コンテンツ</p>
 <div class="zk-rg">${RELATED.map(([h, k, t, im]) => `<a class="zk-rc rv" href="${h}"><span class="zk-rim"><img src="${A(im)}" alt="" loading="lazy" decoding="async"></span><small>${k}</small><b>${esc(t)}</b></a>`).join('')}</div></div></section>
 
-<footer class="zk-ft"><a href="../../index.html"><img src="${A('logo.png')}" alt="メディアブレイン" width="150" height="26"></a><span>株式会社メディアブレイン　〒400-0046 山梨県甲府市下石田2-14-8</span></footer>
+<footer class="zk-ft"><a href="../../index.html"><img src="${A('logo.png')}" alt="メディアブレイン" width="134" height="26"></a><span>株式会社メディアブレイン　〒400-0046 山梨県甲府市下石田2-14-8</span></footer>
 <script>
 (()=>{
   const sp=()=>document.querySelectorAll('.zk-track').forEach(t=>{t.style.animationDuration=(t.scrollHeight/2/28).toFixed(1)+'s'});addEventListener('load',sp);addEventListener('resize',sp);sp();

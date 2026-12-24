@@ -111,7 +111,7 @@ const html = `<!doctype html>
 <script>try{if(sessionStorage.getItem('mbwsIntro')!=='1'&&!matchMedia('(prefers-reduced-motion:reduce)').matches||/[?&]intro/.test(location.search))document.documentElement.classList.add('wg-pre')}catch(e){}</script></head>
 <body>
 <div class="zk-tick l" aria-hidden="true"><div>${TICKER.repeat(6)}</div></div><div class="zk-tick r" aria-hidden="true"><div>${TICKER.repeat(6)}</div></div>
-<header class="zk-hd"><a class="zk-logo" href="#top"><img src="${A('logo.png')}" alt="メディアブレイン" width="150" height="26"><span>${NAME}</span></a>
+<header class="zk-hd"><a class="zk-logo" href="#top"><img src="${A('logo.png')}" alt="メディアブレイン" width="134" height="26"><span>${NAME}</span></a>
 <nav class="wg-nav"><a href="#project">PROJECT</a><a href="#people">PEOPLE</a><a href="#e1000">ENTRE 1000</a><a href="#data">DATA</a><a href="#jobs">JOBS</a></nav>
 <a class="zk-pill" href="${ENTRY}">エントリー</a></header>
 
@@ -195,7 +195,7 @@ ${MID_ROW}
 <div class="zk-rg">${RELATED.map(([h, k, t, im]) => `<a class="zk-rc rv" href="${h}"><span class="zk-rim"><img src="${A(im)}" alt="" loading="lazy" decoding="async"></span><small>${k}</small><b>${esc(t)}</b></a>`).join('')}</div></div></section>
 
 <div class="ws-np" aria-hidden="true"><span class="ws-npeq"><i></i><i></i><i></i><i></i></span><small>NOW PLAYING</small><b id="ws-now">${NAME}</b></div>
-<footer class="zk-ft"><a href="../../index.html"><img src="${A('logo.png')}" alt="メディアブレイン" width="150" height="26"></a><span>株式会社メディアブレイン　〒400-0046 山梨県甲府市下石田2-14-8</span><a href="../../index.html">コーポレートサイトへ →</a></footer>
+<footer class="zk-ft"><a href="../../index.html"><img src="${A('logo.png')}" alt="メディアブレイン" width="134" height="26"></a><span>株式会社メディアブレイン　〒400-0046 山梨県甲府市下石田2-14-8</span><a href="../../index.html">コーポレートサイトへ →</a></footer>
 <script>
 (()=>{
   const de=document.documentElement,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
