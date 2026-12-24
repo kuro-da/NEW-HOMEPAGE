@@ -27,6 +27,8 @@ import { FOOD } from './data/food.mjs';
 import { VSTORY_INTRO, VSTORIES } from './data/vstories.mjs';
 import { NEW_JOBS, JOB_NOTES, MID_JOBS, SUPPORT_JOB, JOB_DATE, JOB_PAGE, jobKey, jobSummary, jobPosting } from './data/jobs.mjs';
 const OUT = dirname(fileURLToPath(import.meta.url));
+// assets/search.js を直したらブラウザに残った古い版を使わせない（中身から版を作る）
+const SEARCH_V = (await import('node:crypto')).createHash('md5').update(readFileSync(join(OUT, 'assets', 'search.js'))).digest('hex').slice(0, 8);
 const TEL = '055-268-2960';
 const A = (f) => `assets/${f}`;
 // TOPスライド: 業種ごとの「こうなりたい」→ 各業種ページへ [リンク, 写真, 位置, 英字, 業種, 一言, ボタン]
@@ -176,7 +178,7 @@ const footer = `</main><footer><div class="wrap">
 <div><h4>INFORMATION</h4><ul><li><a href="news.html">お知らせ</a></li><li><a href="awards.html">受賞歴・メディア掲載・登壇</a></li><li><a href="mbstory/index.html">MB STORY（社内報）</a></li><li><a href="starlight/index.html">MB STARLIGHT（読みもの）</a></li><li><a href="blog.html">ブログ</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="${PRIVACY}">個人情報の取扱いについて</a></li></ul></div></div>
 <div class="copy"><span>© Media Brain Inc. All rights reserved.</span><span>しあわせの好循環スパイラル</span></div></div></footer>
 <nav class="dock" aria-label="お問い合わせ・採用"><a href="tel:${TEL}"><small>TEL</small>電話</a><a href="recruit.html"><small>RECRUIT</small>採用情報</a><a class="on" href="contact.html"><small>CONTACT</small>お問い合わせ</a></nav>
-<script src="app.js"></script><script src="assets/search.js" defer></script></body></html>`;
+<script src="app.js"></script><script src="${A('search.js')}?v=${SEARCH_V}" defer></script></body></html>`;
 
 const bigHero = (en, h, lead, img, q, alt) => `<section class="svh svh-s"><div class="svh-bg"><img fetchpriority="high" src="assets/${img.includes('/') ? img : 'stock/' + img}" ${alt ? `alt="${esc(alt)}"` : 'alt="" aria-hidden="true"'}></div><div class="wrap svh-in"><p class="svh-en">${en}</p><h1 class="svh-h">${h}</h1>${lead ? `<p class="svh-l">${lead}</p>` : ''}${q ? `<div class="svh-q">${q.map(([hh, sm, t, n]) => `<a href="${hh}"><small>${sm}</small>${t}<i>${n}</i></a>`).join('')}</div>` : ''}</div></section>`;
 const heroImg = (img, en, ja, lead, alt) => bigHero(en.toUpperCase(), ja, lead, img, undefined, alt);

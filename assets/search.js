@@ -69,7 +69,7 @@
     return null;
   };
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const load = () => DATA ? Promise.resolve(DATA) : (loading ||= fetch(new URL('assets/search-index.json', BASE)).then((r) => r.json()).then((j) => (DATA = j.map(([u, t, c, d, h, b]) => ({ u, t, c, d, h, b, nt: norm(t), nc: norm(c), nd: norm(d), nh: norm(h), nb: norm(b) })))));
+  const load = () => DATA ? Promise.resolve(DATA) : (loading = loading || fetch(new URL('assets/search-index.json', BASE), { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r; }).then((r) => r.json()).then((j) => (DATA = j.map(([u, t, c, d, h, b]) => ({ u, t, c, d, h, b, nt: norm(t), nc: norm(c), nd: norm(d), nh: norm(h), nb: norm(b) })))));
   // 戻り値は結果の配列。res.words（強調に使うことば）、res.near（言い換えた語 [元, 使った語]）、res.any（どれかの語に一致で出した）を付ける
   const search = (q) => {
     const ts = terms(q); const res = []; res.words = ts; res.near = []; res.any = false;
