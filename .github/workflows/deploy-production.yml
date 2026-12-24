@@ -113,15 +113,34 @@ jobs:
         run: |
           O="$RUNNER_TEMP/out"
           echo "$GITHUB_SHA" > "$RUNNER_TEMP/deploy-sha.txt"
+          # 2026-12-24: 1ファイルの一時的なエラー（file size increased during transfer など）で全体が止まり、
+          #   ページが送られないことがあったので、mirror ごとに最大3回やり直す。2回目以降は違うファイルだけを送る。
+          send() {  # $1=送るフォルダ $2=名前
+            for i in 1 2 3; do
+              if [ "$i" = 1 ]; then opt='--transfer-all'; else opt=''; fi
+              { cat "$RUNNER_TEMP/head.lftp"
+                printf 'mirror -R --no-perms --no-symlinks %s --parallel=3 --verbose=1 "%s" .\n' "$opt" "$1"; } > "$RUNNER_TEMP/m.lftp"
+              if lftp -f "$RUNNER_TEMP/m.lftp"; then return 0; fi
+              echo "::warning::$2 の送信でエラー。やり直します（$i 回目）"; sleep 15
+            done
+            return 1
+          }
+          ok=1
+          # 画像・CSS を先に、ページをあとに送る（途中で画像が欠けて見えないように）。画像でエラーが残ってもページは送る
+          send "$O/assets" '画像・CSS' || { echo "::error::画像・CSS の一部が送れませんでした"; ok=0; }
+          send "$O/pages" 'ページ' || { echo "::error::ページの一部が送れませんでした"; ok=0; }
           {
             cat "$RUNNER_TEMP/head.lftp"
-            # 画像・CSS を先に、ページをあとに送る（途中で画像が欠けて見えないように）
-            printf 'mirror -R --no-perms --no-symlinks --transfer-all --parallel=3 --verbose=1 "%s" .\n' "$O/assets"
-            printf 'mirror -R --no-perms --no-symlinks --transfer-all --parallel=3 --verbose=1 "%s" .\n' "$O/pages"
-            while IFS= read -r f; do printf 'rm "%s" || echo "（サーバーに無かった）"\n' "$f"; done < "$O/delete.txt"
-            printf 'put "%s" -o .deploy-sha\n' "$RUNNER_TEMP/deploy-sha.txt"
-          } > "$RUNNER_TEMP/up.lftp"
-          lftp -f "$RUNNER_TEMP/up.lftp"
+            echo 'set cmd:fail-exit false'
+            while IFS= read -r f; do printf 'rm "%s"\n' "$f"; done < "$O/delete.txt"
+          } > "$RUNNER_TEMP/rm.lftp"
+          lftp -f "$RUNNER_TEMP/rm.lftp" || true
+          # 全部送れたときだけ記録を残す（次回は変わった分だけ送る）
+          if [ "$ok" = 1 ]; then
+            { cat "$RUNNER_TEMP/head.lftp"; printf 'put "%s" -o .deploy-sha\n' "$RUNNER_TEMP/deploy-sha.txt"; } > "$RUNNER_TEMP/sha-up.lftp"
+            lftp -f "$RUNNER_TEMP/sha-up.lftp"
+          fi
+          [ "$ok" = 1 ]
 
       - name: ホームページが開くか確かめる
         if: inputs.action == '本番に反映する'
