@@ -159,14 +159,55 @@
     if (!v) { n.textContent = 'キーワードを入力して検索してください。'; inp.focus(); return; }
     document.title = `「${v}」の検索結果 | 株式会社メディアブレイン`;
     n.textContent = '検索しています…';
-    load().then(() => {
+    // 課題解決の提案用データ（assets/search-solutions.json）。無くても検索は動く
+    const loadSol = () => fetch(new URL('assets/search-solutions.json', BASE), { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
+    Promise.all([load(), loadSol()]).then(([, SOL]) => {
+      SOL = Array.isArray(SOL) ? SOL : [];
       const all = search(v), ts = all.words;
       const note = [...all.near.map(([a, b]) => `「${esc(a)}」は見つからなかったため、「${esc(b)}」で探しました。`), all.any ? 'すべてのことばを含むページが無かったため、どれかを含むページを出しています。' : ''].filter(Boolean).join('');
       const KW = ['複合機', 'AI', 'ホームページ', '電気代', 'セキュリティ', 'パソコン', 'ビジネスフォン', '採用', 'kintone', 'オフィス家具'];
-      n.innerHTML = all.length ? `「<b>${esc(v)}</b>」の検索結果 <b>${all.length}</b>件${note ? `<small class="sr-note">${note}</small>` : ''}`
-        : `「<b>${esc(v)}</b>」に一致するページは見つかりませんでした。別のことばや、少し短いことばでお試しください。<span class="sr-kw"><small>よく探されることば</small>${KW.map((k) => `<a href="${resultsUrl(k)}">${esc(k)}</a>`).join('')}</span><span class="sr-kw"><a href="${new URL('service.html', BASE).href}">サービス一覧から探す →</a><a href="${new URL('contact.html', BASE).href}">お問い合わせで相談する →</a></span>`;
-      ol.innerHTML = all.map((r) => `<li><a href="${href(r)}"><span class="hs-c">${esc(r.c)}</span><h2>${hl(r.t, ts)}</h2><p>${snip(r, ts, 120)}</p><small>${esc(r.u)}</small></a></li>`).join('');
-    window.mbSearchDone = true;
+      const U = (h) => new URL(h, BASE).href;
+      const ask = (t) => U('contact.html' + (t ? '?topic=' + encodeURIComponent(t) : ''));
+      // 課題: ① 課題ページそのものが一致 → ② 一致した商品・サービスを「解決に使える」課題
+      const byU = {}; SOL.forEach((s) => { byU['solutions/' + s[0] + '.html'] = s; });
+      const sols = [], seen = {};
+      const addS = (s) => { if (s && !seen[s[0]]) { seen[s[0]] = 1; sols.push(s); } };
+      all.forEach((r) => addS(byU[r.u]));
+      all.filter((r) => !byU[r.u]).slice(0, 30).forEach((r) => SOL.forEach((s) => { if (s[5].some(([h]) => h === r.u)) addS(s); }));
+      // 検索語がそのまま書いてある課題を先に（課題名 > リード > 困りごと・商品名）
+      const lit = (x, t) => (norm(x).indexOf(t) >= 0 ? 1 : 0);
+      const sc = (q) => ts.reduce((p, t) => p + lit(q[1], t) * 6 + lit(q[2], t) * 3 + q[3].reduce((m, x) => m + lit(x, t), 0) * 2 + q[5].reduce((m, [, x]) => m + lit(x, t), 0) * 2, 0);
+      sols.forEach((q, i) => { q.sc = sc(q); q.ix = i; }); sols.sort((x, y) => y.sc - x.sc || x.ix - y.ix);
+      const isSol = (r) => r.u.indexOf('solutions/') === 0;
+      const PROD = /^(取扱商品|サービス|専門サイト|事業案内)$/, READ = /^(導入実績|ブログ|MB STARLIGHT|お知らせ)$/;
+      const prods = all.filter((r) => !isSol(r) && PROD.test(r.c));
+      const reads = all.filter((r) => !isSol(r) && READ.test(r.c));
+      const rest = all.filter((r) => !isSol(r) && !PROD.test(r.c) && !READ.test(r.c));
+      n.innerHTML = all.length || sols.length ? `「<b>${esc(v)}</b>」の検索結果 <b>${all.length}</b>件${note ? `<small class="sr-note">${note}</small>` : ''}`
+        : `「<b>${esc(v)}</b>」に一致するページは見つかりませんでした。別のことばや、少し短いことばでお試しください。<span class="sr-kw"><small>よく探されることば</small>${KW.map((k) => `<a href="${resultsUrl(k)}">${esc(k)}</a>`).join('')}</span>`;
+      const prop = (s, i) => `<article class="sp-card">
+<div class="sp-h"><span class="sp-no">PROPOSAL ${String(i + 1).padStart(2, '0')}</span>${s[7] ? `<span class="sp-cat">${esc(s[7])}</span>` : ''}</div>
+<h3><a href="${U('solutions/' + s[0] + '.html')}">${hl(s[1], ts)}</a></h3>
+<p class="sp-lead">${hl(s[2], ts)}</p>
+<div class="sp-g">${s[3].length ? `<div class="sp-pain"><p class="sp-k">こんなお困りごとはありませんか</p><ul>${s[3].slice(0, 3).map((p) => `<li>${hl(p, ts)}</li>`).join('')}</ul></div>` : ''}${s[4].length ? `<div class="sp-steps"><p class="sp-k">解決の進め方</p><ol>${s[4].map((t, k) => `<li><b>STEP ${k + 1}</b><span>${esc(t)}</span></li>`).join('')}</ol></div>` : ''}</div>
+${s[5].length ? `<div class="sp-means"><p class="sp-k">解決に使える商品・サービス</p><div>${s[5].map(([h, nm]) => `<a href="${U(h)}">${hl(nm, ts)}</a>`).join('')}</div></div>` : ''}
+<div class="sp-act"><a class="sp-b1" href="${ask(s[6])}">この課題を相談する（無料）</a><a class="sp-b2" href="${U('solutions/' + s[0] + '.html')}">解決策をくわしく見る →</a></div>
+</article>`;
+      const card = (r) => `<li><a href="${href(r)}"><span class="hs-c">${esc(r.c)}</span><h4>${hl(r.t, ts)}</h4><p>${snip(r, ts, 70)}</p></a></li>`;
+      const row = (r) => `<li><a href="${href(r)}"><span class="hs-c">${esc(r.c)}</span><h4>${hl(r.t, ts)}</h4><p>${snip(r, ts, 110)}</p><small>${esc(r.u)}</small></a></li>`;
+      const more = (arr, f, k, cls) => `<ol class="${cls}">${arr.slice(0, k).map(f).join('')}</ol>` + (arr.length > k ? `<details class="sr-more"><summary>ほか ${arr.length - k} 件を見る</summary><ol class="${cls}">${arr.slice(k).map(f).join('')}</ol></details>` : '');
+      const jump = [sols.length && ['sr-s1', '解決の提案', sols.length], prods.length && ['sr-s2', '商品・サービス', prods.length], reads.length && ['sr-s3', '事例・お役立ち情報', reads.length], rest.length && ['sr-s4', 'そのほか', rest.length]].filter(Boolean);
+      let h = '';
+      if (jump.length > 1) h += `<nav class="sr-jump" aria-label="検索結果の種類">${jump.map(([id, t, c]) => `<a href="#${id}">${t}<b>${c}</b></a>`).join('')}</nav>`;
+      if (sols.length) h += `<section class="sr-sec sr-prop" id="sr-s1"><p class="sr-en">SOLUTION</p><h2>「${esc(v)}」のお悩み、こう解決します</h2><p class="sr-sub">メディアブレインがお手伝いできる課題と、解決の進め方です。</p>${sols.slice(0, 3).map(prop).join('')}${sols.length > 3 ? `<div class="sp-more"><p class="sp-k">ほかにも関連する課題</p><ul>${sols.slice(3, 15).map((s) => `<li><a href="${U('solutions/' + s[0] + '.html')}">${s[7] ? `<span>${esc(s[7])}</span>` : ''}${hl(s[1], ts)}</a></li>`).join('')}</ul></div>` : ''}</section>`;
+      if (prods.length) h += `<section class="sr-sec" id="sr-s2"><p class="sr-en">PRODUCTS &amp; SERVICES</p><h2>解決に使える商品・サービス</h2>${more(prods, card, 6, 'sr-grid')}</section>`;
+      if (reads.length) h += `<section class="sr-sec" id="sr-s3"><p class="sr-en">CASES &amp; COLUMNS</p><h2>導入事例・お役立ち情報</h2>${more(reads, card, 6, 'sr-grid')}</section>`;
+      if (rest.length) h += `<section class="sr-sec" id="sr-s4"><p class="sr-en">OTHERS</p><h2>そのほかのページ</h2>${more(rest, row, 5, 'sr-list')}</section>`;
+      h += `<section class="sr-cta"><p class="sr-en">CONSULTATION</p><h2>${all.length ? 'ぴったりの答えが見つからないときは' : 'お探しの内容を、そのままご相談ください'}</h2><p>お悩みをそのままお聞かせください。課題を整理して、解決の進め方をご提案します。</p><div class="sp-act"><a class="sp-b1" href="${ask('')}">無料で相談する</a><a class="sp-b2" href="tel:055-268-2960">お電話 055-268-2960</a></div></section>`;
+      ol.innerHTML = '';
+      const old = document.getElementById('sr-body'); if (old) old.remove();
+      ol.insertAdjacentHTML('afterend', `<div id="sr-body">${h}</div>`);
+      window.mbSearchDone = true;
     }).catch(() => { window.mbSearchDone = true; n.innerHTML = '検索の準備ができませんでした。通信の状態をご確認のうえ、もう一度お試しください。<a class="sr-retry" href="' + resultsUrl(v) + '&r=' + Date.now() + '">もう一度検索する</a>'; });
   }
 })();

@@ -145,7 +145,7 @@ const splash = `<div id="splash" aria-hidden="true"><div class="in"><img class="
 
 // サイト内検索（assets/search.js・assets/search-index.json。検索語は外部に送らない。2026-10-14 黒田さん依頼）
 const HS_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-const HS = `<form class="hs" role="search" action="search.html" method="get" autocomplete="off"><button class="hs-tg" type="button" aria-label="サイト内検索を開く" aria-expanded="false" aria-controls="hs-f">${HS_ICON}</button><div class="hs-f" id="hs-f"><label class="vh" for="hs-q">サイト内検索</label><span class="hs-i">${HS_ICON}</span><input id="hs-q" class="hs-q" type="search" name="q" placeholder="サイト内検索" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hs-list" enterkeyhint="search"><ul class="hs-list" id="hs-list" role="listbox" aria-label="検索候補" hidden></ul></div></form>`;
+const HS = `<form class="hs" role="search" action="search.html" method="get" autocomplete="off"><button class="hs-tg" type="button" aria-label="サイト内検索を開く" aria-expanded="false" aria-controls="hs-f">${HS_ICON}<span>検索</span></button><div class="hs-f" id="hs-f"><label class="vh" for="hs-q">サイト内検索</label><span class="hs-i">${HS_ICON}</span><input id="hs-q" class="hs-q" type="search" name="q" placeholder="サイト内検索" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hs-list" enterkeyhint="search"><ul class="hs-list" id="hs-list" role="listbox" aria-label="検索候補" hidden></ul></div></form>`;
 // サブメニュー: ['#h', '見出し'] で区切ると、見出しつきの段組み（メガメニュー）になる
 const subHtml = (sub) => { if (!sub.some(([h]) => h === '#h')) return `<div class="sub">${sub.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>`; const cols = []; sub.forEach(([sh, st]) => { if (sh === '#h') cols.push([st, []]); else cols[cols.length - 1][1].push([sh, st]); }); return `<div class="sub mega">${cols.map(([h, xs]) => `<div class="sub-col"><b class="sub-h">${h}</b>${xs.map(([sh, st]) => `<a href="${sh}">${st}</a>`).join('')}</div>`).join('')}</div>`; };
 // 2026-12-23 黒田さん指示: 法人のお客様（hojin.html）は一番上のメニューを消し、「コーポレートサイトへ」だけにする（シャープの法人サイト風）
@@ -156,7 +156,7 @@ const PK_SW = (cur) => `<li class="pk-sw">${[['hojin.html', '法人のお客様'
 const header = (cur) => `<header><div class="wrap bar">
 <a href="index.html" class="logo" aria-label="株式会社メディアブレイン"><img src="${A('logo.png')}?v=20261225" alt=""></a>
 <nav id="nav"><ul>${cur === 'hojin.html' || cur === 'kojin.html' ? CORP_BACK + PK_SW(cur) : NAV.filter(([h]) => h !== 'hojin.html' && h !== 'kojin.html').map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'kojin.html' && /^(book|starlight\/)/.test(cur)) || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'hojin.html' && /^(sharp|service|growth|works|office-design|products[\/.]|solutions|inner-branding|branding|consulting|ai-dev|ai-teleapo|industry|selfcheck)/.test(cur)) || (h === 'vision.html' && /^(vision|e1000)/.test(cur)) || (h === 'company.html' && /^(group|jindo)/.test(cur)) || (h === 'recruit.html' && cur.startsWith('recruit-')) ? ' class="on"' : ''}>${t}</a>${sub.length ? subHtml(sub) : ''}</li>`).join('')}${cur === 'hojin.html' || cur === 'kojin.html' ? '' : PK_SW(cur)}</ul>${HS}</nav>
-<div class="hr"><a class="tel h" href="tel:${TEL}">${TEL}</a><a class="btn s" href="contact.html">お問い合わせ</a><button class="menu" id="menu" aria-label="メニュー" aria-controls="nav" aria-expanded="false">MENU</button></div></div></header><main>`;
+<div class="hr"><a class="tel h" href="tel:${TEL}">${TEL}</a><a class="btn s" href="contact.html">お問い合わせ</a><a class="hs-m" href="search.html" aria-label="サイト内検索">${HS_ICON}</a><button class="menu" id="menu" aria-label="メニュー" aria-controls="nav" aria-expanded="false">MENU</button></div></div></header><main>`;
 
 // 申込ボタンのそばの一言（フォームの実際の動きだけで書く。所要時間・料金は書かない。2026-11-29）
 const CTA_NOTE = '<p class="cta-note">資料請求・無料診断は、会社名・お名前・メールアドレスだけで申し込めます。ご連絡の方法（メール・電話など）はフォームで選べます。</p>';
@@ -3913,6 +3913,10 @@ ${sitemap.map((f) => `<url><loc>${f === 'index.html' ? SITE : SITE + f}</loc><la
   const json = JSON.stringify(idx);
   writeFileSync(join(OUT, 'assets', 'search-index.json'), json);
   console.log(`search-index: ${idx.length} pages, ${Math.round(Buffer.byteLength(json) / 1024)}KB`);
+  // 検索結果の「課題解決の提案」用（2026-12-25 黒田さん指示: 検索は課題解決にフィーチャー）。[slug, 課題, リード, 困りごと, 進め方, 使える商品・サービス[[href,名前]], 相談の関心分野, 分類]
+  const SCJ = Object.fromEntries(SCATS.map(([id, ja]) => [id, ja]));
+  const sol = solutions.map((s) => [s.slug, s.title, s.lead, s.pain || [], (s.steps || []).map(([t]) => t), [...s.means.map(ITEM).filter(Boolean), ...(s.extra || [])].slice(0, 5).map(([h, n]) => [h, n]), s.topic || '', SCJ[s.cat] || '']);
+  writeFileSync(join(OUT, 'assets', 'search-solutions.json'), JSON.stringify(sol));
 }
 
 // 専門サイトの全ページに「← コーポレートサイト」ボタン（tools/corp-back.mjs）
