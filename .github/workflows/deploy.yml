@@ -121,7 +121,8 @@ jobs:
 
           # 前回送った commit をサーバーから読む（無ければ空）
           { cat "$T/head.lftp"; printf 'cd "%s"\n' "$D"; echo 'cat .deploy-sha'; } > "$T/sha.lftp"
-          OLD=$(lftp -f "$T/sha.lftp" 2>/dev/null | tr -dc '0-9a-f' || true)
+          # 初回は記録が無く、lftp が待ち続けることがあるので 60 秒で打ち切る（読めなければ全部を送る）
+          OLD=$(timeout -k 5 60 lftp -f "$T/sha.lftp" 2>/dev/null | tr -dc '0-9a-f' || true)
           echo "前回送った commit: ${OLD:-（なし）}"
           echo "今回送る commit:   $NOW"
 

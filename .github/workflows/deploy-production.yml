@@ -94,7 +94,8 @@ jobs:
           FULL: ${{ inputs.full }}
         run: |
           { cat "$RUNNER_TEMP/head.lftp"; echo 'cat .deploy-sha'; } > "$RUNNER_TEMP/sha.lftp"
-          OLD=$(lftp -f "$RUNNER_TEMP/sha.lftp" 2>/dev/null | tr -dc '0-9a-f' || true)
+          # 初回は記録が無く、lftp が待ち続けることがあるので 60 秒で打ち切る（読めなければ全部を送る）
+          OLD=$(timeout -k 5 60 lftp -f "$RUNNER_TEMP/sha.lftp" 2>/dev/null | tr -dc '0-9a-f' || true)
           if [ "$FULL" = true ]; then OLD=''; fi
           O="$RUNNER_TEMP/out"
           python3 tools/deploy/production-files.py "$O" "$OLD"
