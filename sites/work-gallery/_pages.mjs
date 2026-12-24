@@ -67,7 +67,7 @@ for (const [src, dst] of PAGES) {
 <body class="wg-sub${bodyCls ? ' ' + bodyCls : ''}">
 <header class="wgs-hd"><a class="wgs-logo" href="${R('sites/work-gallery/index.html')}"><img src="${R('assets/logo.png')}" alt="メディアブレイン" width="150" height="26"><span>${NAME}</span></a>
 <nav class="wgs-nav"><a href="${R('sites/work-gallery/index.html')}#people">PEOPLE</a><a href="${R('sites/work-gallery/shinsotsu.html')}">新卒採用</a><a href="${R('sites/work-gallery/leader.html')}">リーダー候補採用</a><a href="${R('sites/work-gallery/index.html')}#jobs">JOBS</a></nav>
-<a class="wgs-pill" href="${R('sites/recruit/job_offer.html')}#entry">エントリー</a></header>
+<a class="wg-corp" href="${R('index.html')}">← コーポレートサイト</a><a class="wgs-pill" href="${R('sites/recruit/job_offer.html')}#entry">エントリー</a></header>
 ${body}
 <footer class="wgs-ft"><a href="${R('sites/work-gallery/index.html')}">← ${NAME} トップへ</a><span>株式会社メディアブレイン　〒400-0046 山梨県甲府市下石田2-14-8</span></footer>
 <script>(()=>{const els=[...document.querySelectorAll('.rv')];if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))})()</script>

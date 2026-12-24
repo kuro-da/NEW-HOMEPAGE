@@ -100,7 +100,7 @@ ${x.head || ''}
 <div class="zk-tick l" aria-hidden="true"><div>${TICKER.repeat(6)}</div></div><div class="zk-tick r" aria-hidden="true"><div>${TICKER.repeat(6)}</div></div>
 <header class="zk-hd"><a class="zk-logo" href="index.html" aria-label="メディアブレイン採用サイト トップ"><img src="${A('logo.png')}" alt="メディアブレイン" width="150" height="26"><span>${NAME}</span></a>
 ${x.nav || ''}
-<a class="zk-pill" href="${ENTRY}">エントリー</a>${x.menu || ''}</header>
+<a class="wg-corp" href="${CORP}">← コーポレートサイト</a><a class="zk-pill" href="${ENTRY}">エントリー</a>${x.menu || ''}</header>
 
 <div class="wg-introl" aria-hidden="true">${INTRO.map((w) => `<span class="wg-ip">${img(w, true, '30vw')}</span>`).join('')}</div>
 

@@ -263,6 +263,10 @@ html.wg-pre .wg-title{z-index:auto}
 html.wg-pre:not(.wg-reveal) .wg-plate{background-color:transparent;box-shadow:none;border-top-color:transparent}
 /* キャリア採用の職種リンク（2026-11-29） */
 .zk-mid{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:24px;font-size:14px;font-weight:700;line-height:1.8;color:#c2c2ca}.zk-mid a{color:#fff;text-decoration:underline;text-underline-offset:4px}.zk-mid a:hover{color:#ff5a53}
+/* コーポレートサイトへ戻るボタン */
+.wg-corp{font-size:12.5px;font-weight:700;color:#fff;background:rgba(0,0,0,.55);border:1px solid #888;border-radius:999px;padding:10px 18px;white-space:nowrap;text-decoration:none;transition:.2s;margin-right:8px}
+.wg-corp:hover{background:#fff;color:#111;border-color:#fff}
+@media (max-width:760px){.wg-corp{font-size:0;padding:9px 12px}.wg-corp::before{content:"← HP";font-size:11px}}
 
 /* ---- 採用サイトTOPとして（2026-12-07 gen-site.mjs が足す） ---- */
 .zk-hd{justify-content:flex-start}.wg-nav{margin-left:auto}

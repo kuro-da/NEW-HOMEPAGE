@@ -11,3 +11,8 @@
 /* MB STORY の固定ヘッダーは、採用サイトのヘッダーの下に重ねない */
 .wg-sub .ms-hd{position:relative;top:auto}
 @media (max-width:760px){.wgs-nav{display:none}.wgs-logo img{width:92px}.wgs-logo span{font-size:10.5px;padding-left:8px}.wgs-pill{font-size:11px;padding:9px 12px}}
+/* コーポレートサイトへ戻るボタン */
+.wg-corp{font-size:12.5px;font-weight:700;color:inherit;border:1px solid currentColor;border-radius:999px;padding:9px 18px;white-space:nowrap;text-decoration:none;margin-right:8px;opacity:.85}
+.wg-corp:hover{opacity:1;color:#e60012}
+@media (max-width:760px){.wg-corp{font-size:0;padding:8px 12px}.wg-corp::before{content:"← HP";font-size:11px}}
+.wgs-nav{margin-left:auto;margin-right:auto}
