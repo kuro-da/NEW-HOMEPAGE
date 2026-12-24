@@ -3447,7 +3447,7 @@ page('search.html', 'サイト内検索', '株式会社メディアブレイン�
 <p class="sr-n" id="sr-n" role="status" aria-live="polite"></p>
 <ol class="sr-list" id="sr-list"></ol>
 <noscript><p>検索には JavaScript を有効にしてください。</p></noscript>
-</div></section>`, { noCta: true, noindex: true });
+</div></section><script>/* 保険: 検索の仕組みが動かない・止まったとき（ブラウザに古い版が残っている、通信が途中で切れた など）でも、利用者が何もしなくても読み込み直す */(function(){var q=(new URLSearchParams(location.search).get("q")||"").trim();if(!q)return;var n=document.getElementById("sr-n");setTimeout(function(){if(window.mbSearchStarted)return;var s=document.createElement("script");s.src="assets/search.js?t="+Date.now();document.body.appendChild(s);},4000);setTimeout(function(){if(window.mbSearchDone)return;n.innerHTML='検索結果を表示できませんでした。<a class="sr-retry" href="search.html?q='+encodeURIComponent(q)+'&r='+Date.now()+'">もう一度検索する</a>';},25000);})();</script>`, { noCta: true, noindex: true });
 
 // ---------- solutions/story/<slug>.html（課題の物語版。映画の公式サイトの作りを手本にした版。データは data/story-mode.mjs、CSS/JS は assets/story-film.*） ----------
 {

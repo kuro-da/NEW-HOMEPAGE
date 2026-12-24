@@ -1954,6 +1954,7 @@ body.e nav .hs-list .hs-all a,body.e nav.open .hs-list .hs-all a{color:var(--red
 .sr-f .btn{flex:none}
 .sr-n{margin:22px 0 8px;font-size:14px;color:var(--mute)}
 .sr-n b{color:var(--ink)}
+.sr-n .sr-retry{display:inline-block;margin-left:10px;padding:6px 14px;border-radius:999px;background:#DB1D16;color:#fff;font-weight:700;text-decoration:none}
 .sr-n .sr-note{display:block;margin-top:6px;font-size:13px}
 .sr-n .sr-kw{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:14px}
 .sr-n .sr-kw small{font-size:12px;color:var(--mute);margin-right:4px}

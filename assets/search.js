@@ -69,7 +69,9 @@
     return null;
   };
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const load = () => DATA ? Promise.resolve(DATA) : (loading = loading || fetch(new URL('assets/search-index.json', BASE), { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r; }).then((r) => r.json()).then((j) => (DATA = j.map(([u, t, c, d, h, b]) => ({ u, t, c, d, h, b, nt: norm(t), nc: norm(c), nd: norm(d), nh: norm(h), nb: norm(b) })))));
+  // 索引の取得。失敗したら（途中で切れた・古いものが残っている など）ブラウザの保存分を使わずに取り直す
+  const getIndex = (fresh) => fetch(new URL('assets/search-index.json' + (fresh ? '?t=' + Date.now() : ''), BASE), { cache: fresh ? 'reload' : 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((j) => { if (!Array.isArray(j) || !j.length) throw new Error('empty'); return j; });
+  const load = () => DATA ? Promise.resolve(DATA) : (loading = loading || getIndex().catch(() => getIndex(true)).catch((e) => { loading = null; throw e; }).then((j) => (DATA = j.map(([u, t, c, d, h, b]) => ({ u, t, c, d, h, b, nt: norm(t), nc: norm(c), nd: norm(d), nh: norm(h), nb: norm(b) })))));
   // 戻り値は結果の配列。res.words（強調に使うことば）、res.near（言い換えた語 [元, 使った語]）、res.any（どれかの語に一致で出した）を付ける
   const search = (q) => {
     const ts = terms(q); const res = []; res.words = ts; res.near = []; res.any = false;
@@ -150,6 +152,7 @@
   // ---------- search.html の結果一覧 ----------
   const sr = document.getElementById('sr');
   if (sr) {
+    window.mbSearchStarted = true;
     const v = (new URLSearchParams(location.search).get('q') || '').trim();
     const inp = document.getElementById('sr-q'), n = document.getElementById('sr-n'), ol = document.getElementById('sr-list');
     inp.value = v;
@@ -163,6 +166,7 @@
       n.innerHTML = all.length ? `「<b>${esc(v)}</b>」の検索結果 <b>${all.length}</b>件${note ? `<small class="sr-note">${note}</small>` : ''}`
         : `「<b>${esc(v)}</b>」に一致するページは見つかりませんでした。別のことばや、少し短いことばでお試しください。<span class="sr-kw"><small>よく探されることば</small>${KW.map((k) => `<a href="${resultsUrl(k)}">${esc(k)}</a>`).join('')}</span><span class="sr-kw"><a href="${new URL('service.html', BASE).href}">サービス一覧から探す →</a><a href="${new URL('contact.html', BASE).href}">お問い合わせで相談する →</a></span>`;
       ol.innerHTML = all.map((r) => `<li><a href="${href(r)}"><span class="hs-c">${esc(r.c)}</span><h2>${hl(r.t, ts)}</h2><p>${snip(r, ts, 120)}</p><small>${esc(r.u)}</small></a></li>`).join('');
-    }).catch(() => { n.textContent = '検索の準備ができませんでした。時間をおいてもう一度お試しください。'; });
+    window.mbSearchDone = true;
+    }).catch(() => { window.mbSearchDone = true; n.innerHTML = '検索の準備ができませんでした。通信の状態をご確認のうえ、もう一度お試しください。<a class="sr-retry" href="' + resultsUrl(v) + '&r=' + Date.now() + '">もう一度検索する</a>'; });
   }
 })();
