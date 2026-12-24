@@ -1,5 +1,5 @@
 {
- "note": "portalsales-ninomiya の data-src/recommend.json から書き出し（2026-12-23）。価格は書かない。SHARP の情報・写真は公式ページから（写真の使用は2026-11-28 了承済み）。",
+ "note": "portalsales-ninomiya の data-src/recommend.json から書き出し（2026-12-23）。価格は書かない。SHARP の情報・写真は公式ページから（写真の使用は2026-11-28 了承済み）。 防犯カメラ・空気清浄機・POS・産業用太陽光は 2026-12-25 に SHARP 法人向け公式サイト（POS はシャープマーケティングジャパン）から追加。",
  "credit": {
   "sharp": "画像：シャープ株式会社"
  },
@@ -3419,6 +3419,1211 @@
     "fetched": "2026-11-28",
     "note": "中身は自社ホームページ（売り場の shop.json と同じ）。SHARP の関連商品は models[].source"
    }
+  },
+  {
+   "id": "camera",
+   "title": "防犯カメラ（ネットワークカメラ）",
+   "sub": "監視カメラ・録画機（NVR）",
+   "tag": "防犯・見守り",
+   "maker": "SHARP",
+   "catch": "店舗・倉庫・学校の「見えない時間」を記録に。カメラと録画機を、設置場所の下見から配線・設定までまとめてご提案します。",
+   "lead": "SHARP の法人向けネットワーク（監視）カメラは、LAN ケーブル1本で映像と電源をまかなえる PoE 対応のカメラと、録画用のネットワーク・ビデオレコーダー（NVR）の組み合わせです。屋外に置けるバレット型、天井に付けるドーム型があり、夜間の撮影や、線を越えた・レンズをふさがれたといったイベントの検知にも対応しています。どこを、何のために映したいかを伺い、台数と置き場所からご提案します。",
+   "points": [
+    "設置場所の下見から、台数・向き・配線までご提案",
+    "LAN ケーブル1本で映像と電源（PoE 対応）",
+    "屋外向けのバレット型、天井向けのドーム型",
+    "複合機・ネットワーク・UTM と同じ窓口"
+   ],
+   "img": "assets/stock/blog-security-basics.jpg",
+   "sections": [
+    {
+     "title": "ご相談で伺うこと",
+     "blocks": [
+      {
+       "t": "li",
+       "b": "映したい場所",
+       "s": "出入口・レジ・駐車場・倉庫・廊下など、映したい場所と屋内か屋外か。"
+      },
+      {
+       "t": "li",
+       "b": "目的",
+       "s": "防犯、トラブル時の確認、見守り、作業の記録など、何のために映したいか。"
+      },
+      {
+       "t": "li",
+       "b": "見る方法",
+       "s": "録画をどこで見るか（事務所のモニター、パソコンのブラウザーなど）と、どれくらいの期間残したいか。"
+      },
+      {
+       "t": "li",
+       "b": "いまの設備",
+       "s": "既存のカメラや録画機の有無、LAN 配線・ネットワークの状況。"
+      }
+     ]
+    },
+    {
+     "title": "こんな場面に",
+     "blocks": [
+      {
+       "t": "card",
+       "h": "店舗・ドラッグストア",
+       "p": "売り場やレジまわり、出入口の様子を記録したいときに。"
+      },
+      {
+       "t": "card",
+       "h": "物流倉庫・工場",
+       "p": "荷物の出入りや、夜間・休日の敷地の様子を確認したいときに。"
+      },
+      {
+       "t": "card",
+       "h": "学校・公共施設",
+       "p": "校門や通路など、人の出入りを見守りたいときに。"
+      }
+     ]
+    },
+    {
+     "title": "よくあるご質問",
+     "blocks": [
+      {
+       "t": "qa",
+       "q": "SHARP の防犯カメラはありますか。",
+       "a": "はい。SHARP の法人向けサイトに「法人向けネットワーク（監視）カメラ」として、SHARP 製のカメラ（YK シリーズ）と録画機（YC シリーズ）の製品ページがあります（2026-12-25 時点）。"
+      },
+      {
+       "t": "qa",
+       "q": "電源工事は必要ですか。",
+       "a": "カメラは PoE に対応しており、LAN ケーブルから電源を取れるため、カメラのそばにコンセントを用意する必要はありません。録画機（NVR）からも給電できますが、供給できる電力に上限があるため、台数や配線の長さによっては PoE ハブを別に用意します。"
+      },
+      {
+       "t": "qa",
+       "q": "スマートフォンから映像を見られますか。",
+       "a": "SHARP の遠隔視聴サービス「シャープモバイルビューイング」は、新規登録の受付が 2027年3月31日で、サービス自体が 2030年3月31日で終了すると案内されています。外から見たいご要望は、方法も含めてご相談ください。"
+      }
+     ]
+    }
+   ],
+   "modelsTitle": "SHARP の法人向けネットワーク（監視）カメラ",
+   "filters": [
+    "ネットワークカメラ",
+    "ネットワーク・ビデオレコーダー（NVR）"
+   ],
+   "models": [
+    {
+     "id": "cam-yk-b02af",
+     "name": "バレットカメラ YK-B02AF",
+     "models": [
+      {
+       "model": "YK-B02AF"
+      }
+     ],
+     "type": "ネットワークカメラ",
+     "status": "現行モデル",
+     "catch": "屋外にも設置できる、電動バリフォーカルのバレットカメラ",
+     "specs": [
+      [
+       "形状",
+       "バレット型"
+      ],
+      [
+       "画素数",
+       "約200万画素"
+      ],
+      [
+       "防塵・防水",
+       "IP67"
+      ],
+      [
+       "レンズ",
+       "電動バリフォーカル（光学4倍）"
+      ]
+     ],
+     "features": [
+      "PoE に対応し、電源工事なしで導入できます",
+      "動画圧縮規格「H.265」に対応し、録画容量やネットワーク帯域を節約できます",
+      "防塵・防水性能 IP67 で屋外設置に対応しています",
+      "赤外線照明で夜間の撮影に対応。モーション検知・ラインクロス検知・妨害検知などのイベント検知に対応"
+     ],
+     "img": "assets/sharp/camera-cam-yk-b02af.png",
+     "url": "https://jp.sharp/business/security-camera/lineup/ykb02af/",
+     "source": {
+      "url": "https://jp.sharp/business/security-camera/lineup/ykb02af/",
+      "fetched": "2026-12-25"
+     }
+    },
+    {
+     "id": "cam-yk-d02af",
+     "name": "ドームカメラ YK-D02AF",
+     "models": [
+      {
+       "model": "YK-D02AF"
+      }
+     ],
+     "type": "ネットワークカメラ",
+     "status": "現行モデル",
+     "catch": "天井に付けて使う、電動バリフォーカルのドームカメラ",
+     "specs": [
+      [
+       "形状",
+       "ドーム型"
+      ],
+      [
+       "画素数",
+       "約200万画素"
+      ],
+      [
+       "防塵・防水",
+       "IP67"
+      ],
+      [
+       "レンズ",
+       "電動バリフォーカル（光学4倍）"
+      ]
+     ],
+     "features": [
+      "PoE に対応し、電源工事なしで導入できます",
+      "動画圧縮規格「H.265」に対応し、録画容量やネットワーク帯域を節約できます",
+      "防塵・防水性能 IP67 で屋外設置に対応しています",
+      "遠隔から画角（光学倍率）を調整できます"
+     ],
+     "img": "assets/sharp/camera-cam-yk-d02af.png",
+     "url": "https://jp.sharp/business/security-camera/lineup/ykd02af/",
+     "source": {
+      "url": "https://jp.sharp/business/security-camera/lineup/ykd02af/",
+      "fetched": "2026-12-25"
+     }
+    },
+    {
+     "id": "cam-yk-d02ba",
+     "name": "ドームカメラ YK-D02BA",
+     "models": [
+      {
+       "model": "YK-D02BA"
+      }
+     ],
+     "type": "ネットワークカメラ",
+     "status": "在庫限り",
+     "catch": "マイクを内蔵した、固定焦点のドームカメラ",
+     "specs": [
+      [
+       "形状",
+       "ドーム型"
+      ],
+      [
+       "画素数",
+       "約200万画素"
+      ],
+      [
+       "レンズ",
+       "固定焦点"
+      ],
+      [
+       "音声",
+       "マイク内蔵"
+      ]
+     ],
+     "features": [
+      "PoE に対応し、電源工事なしで導入できます",
+      "動画圧縮規格「H.265」に対応しています",
+      "マイクを内蔵し、オーディオ検知にも対応しています"
+     ],
+     "img": "assets/sharp/camera-cam-yk-d02ba.png",
+     "url": "https://jp.sharp/business/security-camera/lineup/ykd02ba/",
+     "source": {
+      "url": "https://jp.sharp/business/security-camera/lineup/ykd02ba/",
+      "fetched": "2026-12-25"
+     }
+    },
+    {
+     "id": "cam-yc-r04b2",
+     "name": "4ch ネットワーク・ビデオレコーダー YC-R04B2",
+     "models": [
+      {
+       "model": "YC-R04B2"
+      }
+     ],
+     "type": "ネットワーク・ビデオレコーダー（NVR）",
+     "status": "現行モデル",
+     "catch": "カメラ4台までの録画に",
+     "specs": [
+      [
+       "カメラ入力",
+       "4ch（最大4台）"
+      ],
+      [
+       "PoE ポート",
+       "4"
+      ]
+     ],
+     "features": [
+      "動画圧縮規格「H.265」に対応し、HDD 容量やネットワーク帯域を節約できます",
+      "PoE 給電に対応し、カメラに電源を供給できます",
+      "録画データを MP4／AVI で書き出せます",
+      "本体のマウス操作に加え、パソコンのブラウザーからも操作・設定できます"
+     ],
+     "img": "assets/sharp/camera-cam-yc-r04b2.png",
+     "url": "https://jp.sharp/business/security-camera/lineup/ycr04b2/",
+     "source": {
+      "url": "https://jp.sharp/business/security-camera/lineup/ycr04b2/",
+      "fetched": "2026-12-25"
+     }
+    },
+    {
+     "id": "cam-yc-r08b4",
+     "name": "8ch ネットワーク・ビデオレコーダー YC-R08B4",
+     "models": [
+      {
+       "model": "YC-R08B4"
+      }
+     ],
+     "type": "ネットワーク・ビデオレコーダー（NVR）",
+     "status": "現行モデル",
+     "catch": "カメラ8台までの録画に",
+     "specs": [
+      [
+       "カメラ入力",
+       "8ch（最大8台）"
+      ]
+     ],
+     "features": [
+      "動画圧縮規格「H.265」に対応し、HDD 容量やネットワーク帯域を節約できます",
+      "直感的にわかりやすい画面で操作できます",
+      "カメラのイベント検知と連携し、録画からイベントの場面を探せます"
+     ],
+     "img": "assets/sharp/camera-cam-yc-r08b4.png",
+     "url": "https://jp.sharp/business/security-camera/lineup/ycr08b4/",
+     "source": {
+      "url": "https://jp.sharp/business/security-camera/lineup/ycr08b4/",
+      "fetched": "2026-12-25"
+     }
+    }
+   ],
+   "modelsNote": "取付金具（ジャンクションボックス YC-MJ01／YC-MJ02）も公式のラインアップに掲載されています。録画機の画像は公式ラインアップの共通画像です。",
+   "links": [
+    {
+     "label": "SHARP 法人向けネットワーク（監視）カメラ（公式）",
+     "url": "https://jp.sharp/business/security-camera/"
+    },
+    {
+     "label": "製品ラインアップ（公式）",
+     "url": "https://jp.sharp/business/security-camera/lineup/"
+    },
+    {
+     "label": "特長機能（公式）",
+     "url": "https://jp.sharp/business/security-camera/feature/"
+    },
+    {
+     "label": "活用シーン（公式）",
+     "url": "https://jp.sharp/business/security-camera/use/"
+    }
+   ],
+   "ask": [
+    "店舗に防犯カメラを付けたい",
+    "倉庫や駐車場の夜間の様子を残したい",
+    "古い監視カメラを入れ替えたい"
+   ],
+   "source": {
+    "url": "https://jp.sharp/business/security-camera/",
+    "fetched": "2026-12-25"
+   },
+   "fetched": "2026-12-25"
+  },
+  {
+   "id": "airclean",
+   "title": "空気清浄機・プラズマクラスター",
+   "sub": "法人向け空気清浄機・除電器",
+   "tag": "空間・衛生",
+   "maker": "SHARP",
+   "catch": "受付・待合・事務所・工場の空気環境に。広さと使い方に合わせて、プラズマクラスターの業務用機器をご提案します。",
+   "lead": "SHARP の法人向けサイトでは、プラズマクラスターを搭載した空気清浄機を、水道につないで給水の手間を減らすタイプ、工事なしで置ける床置きタイプ、工場の静電気対策に使う除電器、空調の吹き出し口に収める組み込みタイプに分けて紹介しています。部屋の広さや人の出入り、加湿が必要かどうかを伺い、置き場所と台数からご提案します。",
+   "points": [
+    "部屋の広さと使い方から、機種と台数をご提案",
+    "加湿つき・水道直結など、手間を減らすタイプも",
+    "工場の静電気対策（除電器）のご相談も",
+    "有償の保守サービス契約にも対応"
+   ],
+   "img": "assets/stock/pk-aircon-1.webp",
+   "sections": [
+    {
+     "title": "ご相談で伺うこと",
+     "blocks": [
+      {
+       "t": "li",
+       "b": "置く場所",
+       "s": "部屋の広さ（何㎡・何畳か）、天井の高さ、人の出入りの多さ。"
+      },
+      {
+       "t": "li",
+       "b": "目的",
+       "s": "ニオイ、ほこり・花粉、乾燥対策、静電気対策など、何に困っているか。"
+      },
+      {
+       "t": "li",
+       "b": "お手入れ",
+       "s": "給水やフィルター掃除を誰がするか。給水の手間を減らしたいか。"
+      },
+      {
+       "t": "li",
+       "b": "設置の条件",
+       "s": "コンセントの位置、水道の引き込みができるか、空調の吹き出し口の形。"
+      }
+     ]
+    },
+    {
+     "title": "こんな場面に",
+     "blocks": [
+      {
+       "t": "card",
+       "h": "受付・待合室",
+       "p": "人が集まる場所の空気を、すっきり保ちたいときに。"
+      },
+      {
+       "t": "card",
+       "h": "事務所・会議室",
+       "p": "乾燥やニオイが気になるオフィスに。"
+      },
+      {
+       "t": "card",
+       "h": "工場・生産ライン",
+       "p": "静電気によるトラブルを減らしたい工程に（除電器）。"
+      }
+     ]
+    },
+    {
+     "title": "よくあるご質問",
+     "blocks": [
+      {
+       "t": "qa",
+       "q": "家庭用と何が違いますか。",
+       "a": "法人向けサイトでは、広い空間に対応した機種や、水道直結で給水の手間を減らす機種、工場向けの除電器など、業務での使い方を想定した機種を紹介しています。"
+      },
+      {
+       "t": "qa",
+       "q": "保守はお願いできますか。",
+       "a": "SHARP の案内では、有償の保守サービス契約（提供はシャープワンストップサービス株式会社）があります。内容は導入時にご案内します。"
+      },
+      {
+       "t": "qa",
+       "q": "複合機と一緒に相談できますか。",
+       "a": "はい、オフィスの機器をまとめてご相談いただけます。"
+      }
+     ]
+    }
+   ],
+   "modelsTitle": "SHARP の法人向けサイトで紹介されている空気清浄機・プラズマクラスター機器",
+   "filters": [
+    "水道直結型空気清浄機",
+    "空気清浄機",
+    "除電器",
+    "空調ダクト収納型"
+   ],
+   "models": [
+    {
+     "id": "pci-ki-m1800",
+     "name": "プラズマクラスター加湿空気清浄機 KI-M1800（ピュアウォッシャープラス）",
+     "models": [
+      {
+       "model": "KI-M1800"
+      }
+     ],
+     "type": "水道直結型空気清浄機",
+     "status": "現行モデル",
+     "catch": "水で空気をキレイに。大空間向けの水道直結型",
+     "specs": [
+      [
+       "加湿方式",
+       "気化式"
+      ],
+      [
+       "給水方法",
+       "水道直結型（自動給水）"
+      ],
+      [
+       "プラズマクラスター",
+       "25000"
+      ]
+     ],
+     "features": [
+      "エアワッシャと微酸性電解水のダブルのチカラで空気をキレイにします",
+      "シャープ独自の空気浄化技術、プラズマクラスター25000を搭載",
+      "大容量加湿で大空間にうるおい。自動給排水でメンテナンスの手間を軽減します",
+      "微酸性電解水でさまざまなモノを除菌でき、自動洗浄機能で内部の清潔性にも配慮しています"
+     ],
+     "img": "assets/sharp/airclean-pci-ki-m1800.png",
+     "url": "https://jp.sharp/business/pci/products/kim1800/",
+     "source": {
+      "url": "https://jp.sharp/business/pci/products/kim1800/",
+      "fetched": "2026-12-25"
+     }
+    },
+    {
+     "id": "pci-fu-m1200",
+     "name": "床置き型プラズマクラスター空気清浄機 FU-M1200",
+     "models": [
+      {
+       "model": "FU-M1200"
+      }
+     ],
+     "type": "空気清浄機",
+     "status": "現行モデル",
+     "catch": "広い空間を清浄する大風量とコンパクトサイズを両立",
+     "specs": [
+      [
+       "プラズマクラスター",
+       "25000"
+      ],
+      [
+       "カラー",
+       "グレー系／ホワイト系"
+      ]
+     ],
+     "features": [
+      "Wワイド吸引構造で、コンパクトながら大風量と低騒音化を実現",
+      "シャープ独自の空気浄化技術、プラズマクラスター25000を搭載"
+     ],
+     "img": "assets/sharp/airclean-pci-fu-m1200.png",
+     "url": "https://jp.sharp/business/pci/products/fum1200/",
+     "source": {
+      "url": "https://jp.sharp/business/pci/products/fum1200/",
+      "fetched": "2026-12-25"
+     }
+    },
+    {
+     "id": "pci-ki-m851",
+     "name": "床置き型プラズマクラスター加湿空気清浄機 KI-M851",
+     "models": [
+      {
+       "model": "KI-M851"
+      }
+     ],
+     "type": "空気清浄機",
+     "status": "現行モデル",
+     "catch": "フレキシブルに置ける、パブリック空間向けの加湿空気清浄機",
+     "specs": [
+      [
+       "プラズマクラスター",
+       "25000"
+      ],
+      [
+       "加湿",
+       "あり"
+      ]
+     ],
+     "features": [
+      "シャープ独自の空気浄化技術、プラズマクラスター25000を搭載",
+      "乾燥が気になる時もパワフルに加湿します",
+      "両面パネルデザインで設置場所を選ばず、大空間でも効果を発揮します"
+     ],
+     "img": "assets/sharp/airclean-pci-ki-m851.png",
+     "url": "https://jp.sharp/business/pci/products/kim851/",
+     "source": {
+      "url": "https://jp.sharp/business/pci/products/kim851/",
+      "fetched": "2026-12-25"
+     }
+    },
+    {
+     "id": "pci-kc-m511",
+     "name": "床置き型プラズマクラスター加湿空気清浄機 KC-M511",
+     "models": [
+      {
+       "model": "KC-M511"
+      }
+     ],
+     "type": "空気清浄機",
+     "status": "現行モデル",
+     "catch": "スリムで省スペースのスタンダードモデル",
+     "specs": [
+      [
+       "プラズマクラスター",
+       "7000"
+      ],
+      [
+       "カラー",
+       "ホワイト系／ブラック系"
+      ]
+     ],
+     "features": [
+      "シャープ独自の空気浄化技術、プラズマクラスター7000を搭載",
+      "乾燥が気になる時もパワフルに加湿します",
+      "前吸い込み・上吹き出しで壁にぴったり置け、省スペースです"
+     ],
+     "img": "assets/sharp/airclean-pci-kc-m511.png",
+     "url": "https://jp.sharp/business/pci/products/kcm511/",
+     "source": {
+      "url": "https://jp.sharp/business/pci/products/kcm511/",
+      "fetched": "2026-12-25"
+     }
+    },
+    {
+     "id": "pci-ig-302jf",
+     "name": "除電器 IG-302JF",
+     "models": [
+      {
+       "model": "IG-302JF"
+      }
+     ],
+     "type": "除電器",
+     "status": "現行モデル",
+     "catch": "静電気を高速除去。工程上のトラブル対策に",
+     "specs": [
+      [
+       "タイプ",
+       "除電特化型プラズマクラスターイオン発生機"
+      ]
+     ],
+     "features": [
+      "優れたイオンバランスで静電気を高速に除去します",
+      "プラズマクラスターイオンが付着菌の増殖を抑制します",
+      "ラインの形状などに合わせ、天井への直付け設置も可能です"
+     ],
+     "img": "assets/sharp/airclean-pci-ig-302jf.png",
+     "url": "https://jp.sharp/business/pci/products/ig302jf/",
+     "source": {
+      "url": "https://jp.sharp/business/pci/products/ig302jf/",
+      "fetched": "2026-12-25"
+     }
+    },
+    {
+     "id": "pci-ig-002dc",
+     "name": "空調ダクト収納型プラズマクラスターイオン発生ユニット IG-002DC／IG-002DD",
+     "models": [
+      {
+       "model": "IG-002DC"
+      },
+      {
+       "model": "IG-002DD"
+      }
+     ],
+     "type": "空調ダクト収納型",
+     "status": "現行モデル",
+     "catch": "空調の吹き出し口に収納。お部屋の見た目はそのまま",
+     "specs": [],
+     "features": [
+      "お使いの空調吹き出し口スペースに収納設置できます",
+      "専用送風ファンが不要で、消費電力を抑えられます",
+      "ACアダプターと電源ボックスの2つの電源方式に対応しています"
+     ],
+     "img": "assets/sharp/airclean-pci-ig-002dc.png",
+     "url": "https://jp.sharp/business/pci/lineup/ig002dc.html",
+     "source": {
+      "url": "https://jp.sharp/business/pci/lineup/ig002dc.html",
+      "fetched": "2026-12-25"
+     }
+    }
+   ],
+   "modelsNote": "除電器は IG-251JF も公式の製品一覧に掲載されています。",
+   "links": [
+    {
+     "label": "SHARP 法人向け 空気清浄機（公式）",
+     "url": "https://jp.sharp/business/pci/"
+    },
+    {
+     "label": "製品一覧（公式）",
+     "url": "https://jp.sharp/business/pci/lineup/"
+    },
+    {
+     "label": "保守サービス（公式）",
+     "url": "https://jp.sharp/business/pci/maintenance/"
+    }
+   ],
+   "ask": [
+    "待合室の空気をきれいにしたい",
+    "事務所の乾燥が気になる",
+    "工場の静電気トラブルを減らしたい"
+   ],
+   "source": {
+    "url": "https://jp.sharp/business/pci/",
+    "fetched": "2026-12-25"
+   },
+   "fetched": "2026-12-25"
+  },
+  {
+   "id": "pos",
+   "title": "POS システム",
+   "sub": "POS ターミナル・店舗向けソフト",
+   "tag": "店舗・決済",
+   "maker": "SHARP",
+   "catch": "レジまわりをすっきり、会計をスムーズに。業種と売り場に合わせて、POS ターミナルとソフトをご提案します。",
+   "lead": "SHARP の法人向けサイトでは、キーボード付きの POS ターミナル、タッチ操作の POS ターミナル、セルフ・セミセルフにも使えるタッチターミナルを紹介しています。飲食・ドラッグストア・書店・ホームセンター・ファッションなど業種向けのソフト（RETAILACE21）もあります。売り場の広さやレジの台数、いまの運用を伺い、機種と組み合わせをご提案します。",
+   "points": [
+    "業種とレジの台数から、機種と構成をご提案",
+    "キーボード型・タッチ型・セルフ対応から選べる",
+    "飲食・小売など業種向けソフトのご相談も",
+    "複合機・ネットワーク・防犯カメラと同じ窓口"
+   ],
+   "img": "assets/stock/jp-store.webp",
+   "sections": [
+    {
+     "title": "ご相談で伺うこと",
+     "blocks": [
+      {
+       "t": "li",
+       "b": "業種と売り場",
+       "s": "業種、レジの台数、カウンターの広さ。"
+      },
+      {
+       "t": "li",
+       "b": "操作",
+       "s": "キーボードで打ちたいか、タッチで操作したいか。セルフレジにしたいか。"
+      },
+      {
+       "t": "li",
+       "b": "つなぐもの",
+       "s": "キャッシュレス決済の端末、バーコードスキャナー、本部や在庫のシステム。"
+      },
+      {
+       "t": "li",
+       "b": "いまのレジ",
+       "s": "メーカー・機種、困っていること、入れ替えの時期。"
+      }
+     ]
+    },
+    {
+     "title": "こんな場面に",
+     "blocks": [
+      {
+       "t": "card",
+       "h": "飲食店",
+       "p": "注文・会計・呼び出しまで、店舗の運用に合わせたいときに。"
+      },
+      {
+       "t": "card",
+       "h": "ドラッグストア・小売店",
+       "p": "売り場のレジを入れ替えたい、台数を増やしたいときに。"
+      },
+      {
+       "t": "card",
+       "h": "受付・公共施設",
+       "p": "セルフ受付やセルフ精算を取り入れたいときに。"
+      }
+     ]
+    },
+    {
+     "title": "よくあるご質問",
+     "blocks": [
+      {
+       "t": "qa",
+       "q": "セルフレジにできますか。",
+       "a": "タッチターミナル RZ-A21D は、混雑時などの状況に応じてセルフレジとセミセルフレジを切り替えて運用できると案内されています。"
+      },
+      {
+       "t": "qa",
+       "q": "業種向けのソフトはありますか。",
+       "a": "SHARP の法人向けサイトでは、POS ソフト RETAILACE21 の業種向けパッケージ（飲食、ドラッグストア、書店、ホームセンター、ファッション）が紹介されています。"
+      },
+      {
+       "t": "qa",
+       "q": "レジと一緒に防犯カメラも相談できますか。",
+       "a": "はい、店舗の機器をまとめてご相談いただけます。"
+      }
+     ]
+    }
+   ],
+   "modelsTitle": "SHARP の法人向けサイトで紹介されている POS ターミナル",
+   "filters": [
+    "キーボード付き POS",
+    "タッチ POS",
+    "タッチターミナル"
+   ],
+   "models": [
+    {
+     "id": "pos-rz-a476s",
+     "name": "POS ターミナル RZ-A476S／A396S",
+     "models": [
+      {
+       "model": "RZ-A476S"
+      },
+      {
+       "model": "RZ-A396S"
+      }
+     ],
+     "type": "キーボード付き POS",
+     "status": "現行モデル",
+     "catch": "さまざまな空間に調和する、スタイリッシュ＆コンパクト POS ターミナル",
+     "specs": [
+      [
+       "画面",
+       "15型 タッチパネル付液晶"
+      ],
+      [
+       "プリンター",
+       "一体型"
+      ]
+     ],
+     "features": [
+      "15型表示、プリンター一体型のコンパクト設計で、周辺機器の置き場所を確保できます",
+      "チルト・回転機能で、お客様に対面した状態でも見やすい画面",
+      "長尺のプリントにも対応した高速レシートプリンター",
+      "Wake On LAN に対応し、開店前の一斉起動など柔軟な運用ができます"
+     ],
+     "img": "assets/sharp/pos-rz-a476s.webp",
+     "url": "https://smj.jp.sharp/bs/pos/rza476s.html",
+     "source": {
+      "url": "https://smj.jp.sharp/bs/pos/rza476s.html",
+      "fetched": "2026-12-25"
+     }
+    },
+    {
+     "id": "pos-rz-a395s",
+     "name": "POS ターミナル RZ-A395S",
+     "models": [
+      {
+       "model": "RZ-A395S"
+      }
+     ],
+     "type": "キーボード付き POS",
+     "status": "現行モデル",
+     "catch": "さまざまな空間に調和する、スタイリッシュ＆コンパクト POS ターミナル",
+     "specs": [
+      [
+       "画面",
+       "15型 タッチパネル付液晶"
+      ],
+      [
+       "プリンター",
+       "一体型"
+      ]
+     ],
+     "features": [
+      "15型表示、プリンター一体搭載のコンパクト設計",
+      "タッチパネル付の大画面液晶"
+     ],
+     "img": "assets/sharp/pos-rz-a395s.png",
+     "url": "https://smj.jp.sharp/bs/pos/rza395s.html",
+     "source": {
+      "url": "https://smj.jp.sharp/bs/pos/rza395s.html",
+      "fetched": "2026-12-25"
+     }
+    },
+    {
+     "id": "pos-rz-e3818",
+     "name": "タッチ POS ターミナル RZ-E3618／E3818",
+     "models": [
+      {
+       "model": "RZ-E3618"
+      },
+      {
+       "model": "RZ-E3818"
+      }
+     ],
+     "type": "タッチ POS",
+     "status": "現行モデル",
+     "catch": "店舗に合わせてフレキシブルに対応。充実の基本性能を備えたタッチ POS ターミナル",
+     "specs": [
+      [
+       "画面",
+       "15型（4:3）／15.6型（16:9）から選択"
+      ],
+      [
+       "タッチパネル",
+       "投影型静電容量方式"
+      ]
+     ],
+     "features": [
+      "LCD タッチユニットと CPU ボックスを選んで組み合わせられます",
+      "タブレット端末感覚で操作できる静電容量方式タッチパネル",
+      "チルト機能でカウンター内にフラットに収められます",
+      "ファンレス設計と SSD 搭載で安定稼働。RZ-E3818 はミラー機能（RAID1）にも対応"
+     ],
+     "img": "assets/sharp/pos-rz-e3818.webp",
+     "url": "https://smj.jp.sharp/bs/pos/rze3818.html",
+     "source": {
+      "url": "https://smj.jp.sharp/bs/pos/rze3818.html",
+      "fetched": "2026-12-25"
+     }
+    },
+    {
+     "id": "pos-rz-a21d",
+     "name": "タッチターミナル RZ-A21D／A21S",
+     "models": [
+      {
+       "model": "RZ-A21D"
+      },
+      {
+       "model": "RZ-A21S"
+      }
+     ],
+     "type": "タッチターミナル",
+     "status": "現行モデル",
+     "catch": "シンプルデザインに両面タッチパネル（RZ-A21D）。スマート＆フレキシブルに対応",
+     "specs": [
+      [
+       "設置",
+       "縦型・省スペース"
+      ]
+     ],
+     "features": [
+      "混雑時などの状況に応じてセルフレジ／セミセルフレジを切り替えて運用できます（RZ-A21D）",
+      "正面と背面にタッチパネルを搭載（RZ-A21D）",
+      "2次元コードスキャナー（オプション）の一体設置で受付端末としても使えます",
+      "タッチパネルを縦型に搭載し、限られたスペースにもすっきり設置できます"
+     ],
+     "img": "assets/sharp/pos-rz-a21d.jpg",
+     "url": "https://smj.jp.sharp/bs/pos/rza21d.html",
+     "source": {
+      "url": "https://smj.jp.sharp/bs/pos/rza21d.html",
+      "fetched": "2026-12-25"
+     }
+    },
+    {
+     "id": "pos-rz-e3616",
+     "name": "タッチ POS ターミナル RZ-E3616／E3816／E3817",
+     "models": [
+      {
+       "model": "RZ-E3616"
+      },
+      {
+       "model": "RZ-E3816"
+      },
+      {
+       "model": "RZ-E3817"
+      }
+     ],
+     "type": "タッチ POS",
+     "status": "現行モデル",
+     "catch": "スタイリッシュ＆フレキシブル、新スタイルのタッチ POS ターミナル",
+     "specs": [],
+     "features": [
+      "省スペース設計で POS まわりをすっきりできます",
+      "LAN によるシステム立ち上げが可能です",
+      "液晶とフレームの境目がないフルフラットパネルで、お手入れしやすい",
+      "多彩なカスタマディスプレイ（オプション）を選べます"
+     ],
+     "img": "assets/sharp/pos-rz-e3616.jpg",
+     "url": "https://smj.jp.sharp/bs/pos/rze3616e3816.html",
+     "source": {
+      "url": "https://smj.jp.sharp/bs/pos/rze3616e3816.html",
+      "fetched": "2026-12-25"
+     }
+    }
+   ],
+   "modelsNote": "POS システムの製品ページは、SHARP 法人向けサイトからリンクされているシャープマーケティングジャパンのページ（smj.jp.sharp）です。ほかに RZ-E606/E806、RZ-E406/E407、RZ-A471S なども公式ラインアップに掲載されています。",
+   "links": [
+    {
+     "label": "SHARP POS システム（公式）",
+     "url": "https://smj.jp.sharp/bs/pos/"
+    },
+    {
+     "label": "POS ターミナル ラインアップ（公式）",
+     "url": "https://smj.jp.sharp/bs/pos/lineup.html"
+    },
+    {
+     "label": "POS ソフトウェア RETAILACE21（公式）",
+     "url": "https://smj.jp.sharp/bs/pos/retailace21/"
+    },
+    {
+     "label": "飲食業向け POS パッケージ（公式）",
+     "url": "https://smj.jp.sharp/bs/pos/retailace21food.html"
+    }
+   ],
+   "ask": [
+    "レジを入れ替えたい",
+    "セルフレジを取り入れたい",
+    "飲食店の注文と会計をまとめたい"
+   ],
+   "source": {
+    "url": "https://smj.jp.sharp/bs/pos/",
+    "fetched": "2026-12-25"
+   },
+   "fetched": "2026-12-25"
+  },
+  {
+   "id": "solar",
+   "title": "産業用太陽光発電",
+   "sub": "太陽電池モジュール・パワーコンディショナ",
+   "tag": "エネルギー",
+   "maker": "SHARP",
+   "catch": "屋根や敷地を、電気をつくる場所に。自家消費を中心に、建物と使い方に合わせた太陽光発電をご提案します。",
+   "lead": "SHARP の産業用太陽光発電システムのページでは、工場・倉庫・店舗などの屋根や地上に置く太陽電池モジュールと、つくった電気を使える形にするパワーコンディショナ、発電量を見せる表示装置を紹介しています。積雪地域向けのモジュールもあります。屋根の広さや向き、昼間の電気の使い方を伺い、メーカーの発電シミュレーションも活用しながらご提案します。",
+   "points": [
+    "屋根・敷地と電気の使い方から、規模をご提案",
+    "積雪地域向けのモジュールも",
+    "発電量を表示する装置で、環境への取り組みの PR にも",
+    "複合機・空気清浄機など、オフィス機器と同じ窓口"
+   ],
+   "img": "assets/stock/jp-solar.webp",
+   "sections": [
+    {
+     "title": "ご相談で伺うこと",
+     "blocks": [
+      {
+       "t": "li",
+       "b": "設置場所",
+       "s": "屋根の形・向き・広さ、または地上の敷地。積雪のある地域か。"
+      },
+      {
+       "t": "li",
+       "b": "電気の使い方",
+       "s": "昼間に電気をよく使うか、営業日や稼働時間。"
+      },
+      {
+       "t": "li",
+       "b": "目的",
+       "s": "電気代の見直し、脱炭素の取り組み、停電への備えなど。"
+      },
+      {
+       "t": "li",
+       "b": "建物",
+       "s": "築年数、屋根の材質、今後の改修の予定。"
+      }
+     ]
+    },
+    {
+     "title": "こんな場面に",
+     "blocks": [
+      {
+       "t": "card",
+       "h": "工場・倉庫",
+       "p": "広い屋根を活かして、自社で使う電気をつくりたいときに。"
+      },
+      {
+       "t": "card",
+       "h": "店舗・事務所",
+       "p": "昼間の電気を自家消費して、電気代を見直したいときに。"
+      },
+      {
+       "t": "card",
+       "h": "積雪地域の建物",
+       "p": "雪の多い地域で太陽光を検討したいときに。"
+      }
+     ]
+    },
+    {
+     "title": "よくあるご質問",
+     "blocks": [
+      {
+       "t": "qa",
+       "q": "どれくらい発電するか分かりますか。",
+       "a": "SHARP の産業用太陽光のページには発電シミュレーションがあります。設置場所を伺ったうえで、メーカーとあわせて試算をご案内します。"
+      },
+      {
+       "t": "qa",
+       "q": "蓄電池もありますか。",
+       "a": "SHARP の産業用太陽光のページから「クラウド蓄電池システム」が案内されていますが、単相機器のみ対応で三相回路には接続できないと記載されています。建物の電気の条件を伺ってご案内します。"
+      },
+      {
+       "t": "qa",
+       "q": "雪の多い地域でも設置できますか。",
+       "a": "積雪地域用の太陽電池モジュールが用意されています。設置方法や角度によって条件が変わるため、現地を確認してご提案します。"
+      }
+     ]
+    }
+   ],
+   "modelsTitle": "SHARP の産業用太陽光発電システム ラインアップ",
+   "filters": [
+    "太陽電池モジュール",
+    "積雪地域用モジュール",
+    "パワーコンディショナ"
+   ],
+   "models": [
+    {
+     "id": "sol-nu-d450l",
+     "name": "太陽電池モジュール NU-D450L（軽量モデル）",
+     "models": [
+      {
+       "model": "NU-D450L"
+      }
+     ],
+     "type": "太陽電池モジュール",
+     "status": "現行モデル",
+     "catch": "軽さと丈夫さを兼ね備えたガラス製の「軽量モデル」",
+     "specs": [
+      [
+       "セル種類",
+       "単結晶（N型セル）"
+      ],
+      [
+       "設置",
+       "地上・屋上・屋根"
+      ]
+     ],
+     "features": [
+      "地上・屋上・屋根に設置できるモジュール",
+      "ガラス製で軽さと丈夫さを兼ね備えています"
+     ],
+     "img": "assets/sharp/solar-nu-d450l.png",
+     "url": "https://jp.sharp/business/solar/lineup/substance/nu-d450l.html",
+     "source": {
+      "url": "https://jp.sharp/business/solar/lineup/substance/nu-d450l.html",
+      "fetched": "2026-12-25"
+     }
+    },
+    {
+     "id": "sol-nu-d460e",
+     "name": "太陽電池モジュール NU-D460E",
+     "models": [
+      {
+       "model": "NU-D460E"
+      }
+     ],
+     "type": "太陽電池モジュール",
+     "status": "現行モデル",
+     "catch": "高効率により環境貢献を支える太陽電池モジュール",
+     "specs": [
+      [
+       "セル種類",
+       "単結晶（N型セル）"
+      ],
+      [
+       "設置",
+       "地上・屋上・屋根"
+      ]
+     ],
+     "features": [
+      "地上・屋上・屋根に設置できるモジュール"
+     ],
+     "img": "assets/sharp/solar-nu-d460e.png",
+     "url": "https://jp.sharp/business/solar/lineup/substance/nu-d460e.html",
+     "source": {
+      "url": "https://jp.sharp/business/solar/lineup/substance/nu-d460e.html",
+      "fetched": "2026-12-25"
+     }
+    },
+    {
+     "id": "sol-nu-435kb",
+     "name": "太陽電池モジュール NU-435KB（防眩モデル）",
+     "models": [
+      {
+       "model": "NU-435KB"
+      }
+     ],
+     "type": "太陽電池モジュール",
+     "status": "現行モデル",
+     "catch": "高効率により環境貢献を支える太陽電池モジュール",
+     "specs": [
+      [
+       "セル種類",
+       "単結晶（N型セル）"
+      ],
+      [
+       "設置",
+       "地上・屋上・屋根"
+      ]
+     ],
+     "features": [
+      "公式ラインアップで「防眩モデル」と表記されているモジュール"
+     ],
+     "img": "assets/sharp/solar-nu-435kb.png",
+     "url": "https://jp.sharp/business/solar/lineup/substance/nu-435kb.html",
+     "source": {
+      "url": "https://jp.sharp/business/solar/lineup/substance/nu-435kb.html",
+      "fetched": "2026-12-25"
+     }
+    },
+    {
+     "id": "sol-nb-d450b",
+     "name": "太陽電池モジュール NB-D450B（両面発電モデル）",
+     "models": [
+      {
+       "model": "NB-D450B"
+      }
+     ],
+     "type": "太陽電池モジュール",
+     "status": "現行モデル",
+     "catch": "高効率により環境貢献を支える太陽電池モジュール",
+     "specs": [
+      [
+       "セル種類",
+       "単結晶（N型セル）"
+      ],
+      [
+       "設置",
+       "地上・屋上・屋根"
+      ]
+     ],
+     "features": [
+      "公式ラインアップで「両面発電モデル」と表記されているモジュール"
+     ],
+     "img": "assets/sharp/solar-nb-d450b.png",
+     "url": "https://jp.sharp/business/solar/lineup/substance/nb-d450b.html",
+     "source": {
+      "url": "https://jp.sharp/business/solar/lineup/substance/nb-d450b.html",
+      "fetched": "2026-12-25"
+     }
+    },
+    {
+     "id": "sol-nu-d460j",
+     "name": "積雪地域用 太陽電池モジュール NU-D460J",
+     "models": [
+      {
+       "model": "NU-D460J"
+      }
+     ],
+     "type": "積雪地域用モジュール",
+     "status": "現行モデル",
+     "catch": "積雪地域の設置に適したモジュール",
+     "specs": [
+      [
+       "セル種類",
+       "単結晶（N型セル）"
+      ],
+      [
+       "設置",
+       "横置き設置専用"
+      ]
+     ],
+     "features": [
+      "積雪地域の設置に適したモジュール（横置き設置専用）"
+     ],
+     "img": "assets/sharp/solar-nu-d460j.png",
+     "url": "https://jp.sharp/business/solar/lineup/efficient/nu-d460j.html",
+     "source": {
+      "url": "https://jp.sharp/business/solar/lineup/efficient/nu-d460j.html",
+      "fetched": "2026-12-25"
+     }
+    },
+    {
+     "id": "sol-jh-55tp4",
+     "name": "パワーコンディショナ JH-55TP4",
+     "models": [
+      {
+       "model": "JH-55TP4"
+      }
+     ],
+     "type": "パワーコンディショナ",
+     "status": "現行モデル",
+     "catch": "小規模太陽光発電システム向けのパワーコンディショナ",
+     "specs": [
+      [
+       "入力回路数",
+       "4回路"
+      ]
+     ],
+     "features": [
+      "小規模太陽光発電システム向けのパワーコンディショナ"
+     ],
+     "img": "assets/sharp/solar-jh-55tp4.png",
+     "url": "https://jp.sharp/business/solar/lineup/power/jh-55tp4.html",
+     "source": {
+      "url": "https://jp.sharp/business/solar/lineup/power/jh-55tp4.html",
+      "fetched": "2026-12-25"
+     }
+    }
+   ],
+   "modelsNote": "ほかに太陽電池モジュール NU-440KN・積雪地域用 NU-440SN（在庫僅少）、パワーコンディショナ JH-59TF4・JH-40TF2、表示装置なども公式ラインアップに掲載されています。",
+   "links": [
+    {
+     "label": "SHARP 産業用太陽光発電システム（公式）",
+     "url": "https://jp.sharp/business/solar/"
+    },
+    {
+     "label": "ラインアップ（公式）",
+     "url": "https://jp.sharp/business/solar/lineup/"
+    },
+    {
+     "label": "発電シミュレーション（公式）",
+     "url": "https://jp.sharp/business/solar/simulation/"
+    }
+   ],
+   "ask": [
+    "工場の屋根に太陽光を載せたい",
+    "昼間の電気代を見直したい",
+    "雪の多い地域で太陽光を検討したい"
+   ],
+   "source": {
+    "url": "https://jp.sharp/business/solar/",
+    "fetched": "2026-12-25"
+   },
+   "fetched": "2026-12-25"
   }
  ]
 }

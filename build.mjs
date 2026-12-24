@@ -2014,7 +2014,7 @@ ${(() => {
     ['issue', '課題から探す', 'BY ISSUE', 'solutions.html', SCATS.map(([id, ja, en, d]) => [`solutions.html#sc-${id}`, st(SCAT_IMG[id]), en, ja, d])],
     ['industry', '業種から探す', 'BY INDUSTRY', 'solutions.html#industry', INDS.map(([id, ja, en, im]) => [`industry/${id}.html`, 'stock/' + im, en, ja, `${ja}の課題と解決策`])],
     ['product', '商品・サービスから探す', 'BY PRODUCT', 'products.html', PCATS.map((p) => [`products.html#pc-${p.id}`, st(PCAT_IMG[p.id]), p.en, p.ja, p.lead])],
-    ['featured', '注目のサービス', 'FEATURED', 'service.html', [['sharp.html', 'sharp/ai-robot-mfp.webp', 'SHARP × MEDIA BRAIN', 'SHARP 製品 特設ページ', '複合機・UTM・サイネージ・ビジネスフォン'], ...G360.map((g) => [g.href, g.img, g.en + (g.soon ? '｜COMING SOON' : ''), g.n, g.h]), ['ai-dev.html', 'stock/jp-ai-hero.webp', 'AI APP', 'AIアプリ開発', `${AI_DETAIL0.length + AI_MORE.length}のAIサービス`], ['works.html', 'works/fortis-1.jpg', 'CASE STUDY', '導入実績', 'お客様の「こうなった」を事例で']]],
+    ['featured', '注目のサービス', 'FEATURED', 'service.html', [['sharp.html', 'sharp/ai-robot-mfp.webp', 'SHARP × MEDIA BRAIN', 'SHARP 製品 特設ページ', '複合機・防犯カメラ・UTM・サイネージ・POS など'], ...G360.map((g) => [g.href, g.img, g.en + (g.soon ? '｜COMING SOON' : ''), g.n, g.h]), ['ai-dev.html', 'stock/jp-ai-hero.webp', 'AI APP', 'AIアプリ開発', `${AI_DETAIL0.length + AI_MORE.length}のAIサービス`], ['works.html', 'works/fortis-1.jpg', 'CASE STUDY', '導入実績', 'お客様の「こうなった」を事例で']]],
     ['personal', '個人のお客様', 'FOR INDIVIDUALS', 'kojin.html', [['business-food.html#kitchencar', 'business/food/kc-fireworks.webp', 'KITCHEN CAR', '肉処 千代', 'メンチカツのキッチンカー'], ['business-food.html#yakiniku', 'business/food/sy-flame.webp', 'YAKINIKU', '肉処 千与', '焼肉・ご予約'], ['business-food.html#marimo', 'business/food/mr-house.webp', 'CAFE', 'marimo café &amp; dining', 'カフェ＆ダイニング'], ['kojin.html#group', 'business/food/sy-pork.webp', 'BUTCHER', 'とことん871', '山梨の精肉店'], ['kojin.html#group', 'news/2025-12-kiwifruit-1.webp', 'ONLINE STORE', 'やまなしだもの 結 musubi', '山梨の果物の通販'], ['kojin.html#group', 'news/ninja-nine-hayaku-card.jpg', 'KIDS SPORTS', '忍者ナイン・ダンス・サッカー', 'メディコス・エアフォルク'], ['studio.html', 'portal/gstudio-card.webp', 'COMING SOON', 'GROWTH STUDIO', 'アーティスト・クリエイター必見'], ['book.html', 'book-cover.webp', 'BOOK', '代表の著書', 'ダイヤモンド社刊']]],
   ];
   return `<div class="cx-tabs rv" role="tablist">${CATS.map(([k, ja, en, , xs], i) => `<button type="button" role="tab" id="cxt-${k}" aria-controls="cxp-${k}" aria-selected="${i ? 'false' : 'true'}"><small>${en}</small>${ja}<i>${xs.length}</i></button>`).join('')}</div>
@@ -2031,7 +2031,7 @@ ${CATS.map(([k, ja, , all, xs], i) => `<div class="cx-pn" role="tabpanel" id="cx
 <a class="btn line cx-go" href="kojin.html">個人のお客様のページへ →</a></article>
 <article class="cx-d rv"><a class="cx-im" href="hojin.html"><img src="${A('stock/pk-teamtalk-1.webp')}" alt="" loading="lazy" style="object-position:50% 35%"><span class="cx-tag">FOR BUSINESS</span></a>
 <h3 class="cx-h"><a href="hojin.html">法人のお客様</a></h3><p class="cx-l">オフィス機器・AI・営業支援・ホームページ・人財育成まで。</p>
-<ul class="cx-ul">${[['solutions.html', '課題から探す', `${solutions.length}のお困りごとから`], ['products.html', '商品・サービスから探す', '複合機・ICT・AI など'], ['solutions.html#industry', '業種から探す', `${INDS.length}業種`], ['sharp.html', 'SHARP 製品 特設ページ', '複合機・UTM・サイネージ'], ['sites/growth/index.html', 'GROWTH PLUS+', '営業にAIを実装する'], ['ai-dev.html', 'AIアプリ開発', `${AI_DETAIL0.length + AI_MORE.length}のAIサービス`], ['works.html', '導入実績', 'お客様の事例']].map(([h, t, s]) => `<li><a href="${h}"><b>${t}</b><span>${s}</span></a></li>`).join('')}</ul>
+<ul class="cx-ul">${[['solutions.html', '課題から探す', `${solutions.length}のお困りごとから`], ['products.html', '商品・サービスから探す', '複合機・ICT・AI など'], ['solutions.html#industry', '業種から探す', `${INDS.length}業種`], ['sharp.html', 'SHARP 製品 特設ページ', '複合機・防犯カメラ・UTM・サイネージ'], ['sites/growth/index.html', 'GROWTH PLUS+', '営業にAIを実装する'], ['ai-dev.html', 'AIアプリ開発', `${AI_DETAIL0.length + AI_MORE.length}のAIサービス`], ['works.html', '導入実績', 'お客様の事例']].map(([h, t, s]) => `<li><a href="${h}"><b>${t}</b><span>${s}</span></a></li>`).join('')}</ul>
 <p class="cx-sp"><small>専門サイト</small>${SPEC_SITES.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}<a href="growth360.html">GROWTH 360</a></p>
 <a class="btn cx-go" href="hojin.html">法人のお客様のページへ →</a></article>
 </div>
@@ -2107,9 +2107,9 @@ const SHARP = JSON.parse(readFileSync(join(OUT, 'data/sharp.json'), 'utf8'));
 for (const x of SHARP.items) if (x.models) x.models = x.models.filter((m) => !/スマートフォン|パソコン|PC/.test(m.type || ''));
 // サイトの禁止表現（check.mjs）に合わせて言い換える
 SHARP.items = JSON.parse(JSON.stringify(SHARP.items).replace(/圧倒的な/g, '高い'));
-const SHP_ORDER = ['mfp', 'signage', 'cyber', 'phone'];
+const SHP_ORDER = ['mfp', 'camera', 'signage', 'cyber', 'phone', 'pos', 'airclean', 'solar'];
 SHARP.items.sort((p, q) => SHP_ORDER.indexOf(p.id) - SHP_ORDER.indexOf(q.id));
-const SHP_PAGES = { mfp: ['sharp-mfp.html', 'MULTIFUNCTION PRINTER', '複合機'], signage: ['sharp-signage.html', 'DIGITAL SIGNAGE', 'デジタルサイネージ'], cyber: ['sharp-security.html', 'SECURITY', 'UTM・セキュリティ'], phone: ['sharp-phone.html', 'BUSINESS PHONE', 'ビジネスフォン・通信'] };
+const SHP_PAGES = { mfp: ['sharp-mfp.html', 'MULTIFUNCTION PRINTER', '複合機'], signage: ['sharp-signage.html', 'DIGITAL SIGNAGE', 'デジタルサイネージ'], cyber: ['sharp-security.html', 'SECURITY', 'UTM・セキュリティ'], phone: ['sharp-phone.html', 'BUSINESS PHONE', 'ビジネスフォン・通信'], camera: ['sharp-camera.html', 'SECURITY CAMERA', '防犯カメラ'], pos: ['sharp-pos.html', 'POS SYSTEM', 'POS システム'], airclean: ['sharp-airclean.html', 'AIR PURIFIER', '空気清浄機'], solar: ['sharp-solar.html', 'SOLAR POWER', '産業用太陽光'] };
 const SHP_CSS = `<style>
 .shp{background:#0b0c0f;color:#e9eaee}.shp a{color:inherit}
 .shp-hero{position:relative;min-height:min(86vh,760px);display:grid;align-content:end;overflow:hidden;background:#000}.shp-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}.shp-hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,0) 75%),linear-gradient(0deg,#0b0c0f 0%,rgba(11,12,15,0) 30%)}.shp-hero .wrap{position:relative;z-index:2;padding-block:clamp(56px,9vw,120px)}
@@ -2164,13 +2164,13 @@ const SHP_CSS = `<style>
   const cta = (t) => `<section><div class="wrap"><div class="shp-cta rv"><div><b>${t}</b><span>使い方・台数・設置場所を伺って、合う機種と導入方法（買取・リース・レンタル）をご提案します。保守も自社のメンテナンス担当が対応します。</span></div><a class="btn" href="contact.html?kind=consult&amp;topic=office">相談・見積りを依頼する →</a><a class="btn line-w" href="contact.html?kind=docs&amp;topic=office">資料請求</a><a class="btn line-w" href="tel:${TEL}">TEL ${TEL}</a></div></div></section>`;
 
   // hub
-  page('sharp.html', 'SHARP 製品 特設ページ｜複合機・サイネージ・UTM・ビジネスフォン', 'メディアブレインが取り扱う SHARP の法人向け製品。複合機、デジタルサイネージ、UTM・セキュリティ、ビジネスフォン。機種から選んで、そのまま相談・お見積りへ。', `${SHP_CSS}<div class="shp">
+  page('sharp.html', 'SHARP 製品 特設ページ｜複合機・防犯カメラ・サイネージ・UTM・POS', 'メディアブレインが取り扱う SHARP の法人向け製品。複合機、防犯カメラ、デジタルサイネージ、UTM・セキュリティ、ビジネスフォン、POS システム、空気清浄機、産業用太陽光。機種から選んで、そのまま相談・お見積りへ。', `${SHP_CSS}<div class="shp">
 ${shpHero('SHARP × MEDIA BRAIN ／ FOR BUSINESS', 'オフィスの“いつもの機械”が、<br><em>AIの相棒</em>になる。', '生成AIのチャットボットを載せた複合機、UTM でネットワークの入口を守る仕組み、店頭や受付で伝えるサイネージ。メディアブレインは SHARP の法人向け製品を、選定から導入・保守まで伴走します。', 'sharp/ai-robot-mfp.webp', `<a class="btn" href="#lineup">製品を見る →</a><a class="btn line-w" href="contact.html?kind=consult&amp;topic=office">相談・見積り</a>`)}
 <div class="shp-fade" aria-hidden="true"></div><div class="shp-lt">
 <section id="lineup"><div class="wrap"><span class="shp-lab">PRODUCTS</span><h2>SHARP の法人向け製品</h2>
 <div class="shp-cats">${SHARP.items.map((x) => { const m0 = (x.models || []).find((m) => m.img); return `<a class="shp-cat rv" href="${SHP_PAGES[x.id][0]}"><span class="im"><img src="${(m0 && m0.img) || x.img}" alt="" loading="lazy"></span><span class="tx"><small>${SHP_PAGES[x.id][1]}</small><b>${SHP_PAGES[x.id][2]}</b><span>${esc(x.catch)}</span><i>${(x.models || []).length ? `${x.models.length}シリーズを見る →` : '詳しく見る →'}</i></span></a>`; }).join('')}</div></div></section>
 <section style="padding-top:0"><div class="wrap"><span class="shp-lab">WHY MEDIA BRAIN</span><h2>メディアブレインで導入する理由</h2>
-<ul class="shp-pts"><li>買取・リース・レンタルから、ご事情に合う導入方法を選べます</li><li>最新機種から中古機まで。ご予算と使い方に合わせてご提案</li><li>自社のメンテナンス担当が保守に対応（平日 9:30〜18:00）</li><li>複合機・UTM・サイネージ・電話をまとめて相談できます</li></ul></div></section>
+<ul class="shp-pts"><li>買取・リース・レンタルから、ご事情に合う導入方法を選べます</li><li>最新機種から中古機まで。ご予算と使い方に合わせてご提案</li><li>自社のメンテナンス担当が保守に対応（平日 9:30〜18:00）</li><li>複合機・防犯カメラ・UTM・サイネージ・電話・POS をまとめて相談できます</li></ul></div></section>
 ${cta('SHARP 製品のご相談・お見積り')}
 <section style="padding-top:0"><div class="wrap"><p class="shp-note">${esc(credit)}。製品の情報は SHARP 公式サイトの掲載内容（2026-11-28 時点）をもとにしています。価格・料金はお見積りでご案内します。トップの画像は AI で作成したイメージです。</p></div></section>
 </div></div>`, { noCta: true });
@@ -2189,7 +2189,7 @@ ${(x.sections || []).map((s) => `<section style="padding-top:0"><div class="wrap
 ${(x.models || []).length ? `<div class="shp-fade" aria-hidden="true"></div><div class="shp-lt"><section id="models" style="padding-top:0"><div class="wrap"><span class="shp-lab">LINEUP</span><h2>${esc(x.modelsTitle || 'ラインアップ')}</h2>${filters}<div class="shp-models">${x.models.map(model).join('')}</div>${x.modelsNote ? `<p class="shp-note" style="margin-top:18px">${esc(x.modelsNote)}</p>` : ''}</div></section>${filters ? fltJs : ''}` : ''}
 ${(x.ask || []).length ? `<section style="padding-top:0"><div class="wrap"><span class="shp-lab">ASK</span><h2>よくあるご相談</h2><div class="shp-ask">${x.ask.map((q) => `<a href="${ask(q)}">「${esc(q)}」 →</a>`).join('')}</div></div></section>` : ''}
 ${cta(`${ja}のご相談・お見積り`)}
-<section style="padding-top:0"><div class="wrap">${(x.links || []).length ? `<p class="shp-note">公式サイト：${x.links.map((l) => `<a href="${l.url}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('　')}</p>` : ''}<p class="shp-note">${esc(credit)}。製品の情報は公式サイトの掲載内容（2026-11-28 時点）をもとにしています。価格・料金はお見積りでご案内します。</p></div></section>
+<section style="padding-top:0"><div class="wrap">${(x.links || []).length ? `<p class="shp-note">公式サイト：${x.links.map((l) => `<a href="${l.url}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('　')}</p>` : ''}<p class="shp-note">${esc(credit)}。製品の情報は公式サイトの掲載内容（${x.fetched || '2026-11-28'} 時点）をもとにしています。価格・料金はお見積りでご案内します。</p></div></section>
 ${(x.models || []).length ? '</div>' : ''}</div>`, { noCta: true });
   }
 }
@@ -2255,7 +2255,7 @@ ${lpBar('FOR BUSINESS', '法人のお客様', [['#kd', '≡ すべてのメニ�
 ${sideMenu(HOJIN_MENU, '法人のお客様')}
 <div class="hj-dark">
 ${portalBan()}
-<section id="sharp" style="padding-top:0"><div class="wrap"><a class="shb rv" href="sharp.html"><span class="shb-im"><img src="${A('sharp/ai-robot-mfp.webp')}" alt="" loading="lazy"></span><span class="shb-tx"><small>SHARP × MEDIA BRAIN</small><b>SHARP 製品 特設ページ</b><span>生成AIのチャットボットを載せた複合機、UTM、デジタルサイネージ、ビジネスフォン。機種から選んで、そのまま相談・お見積りへ。</span><em>${SHARP.items.map((x) => SHP_PAGES[x.id][2]).join('｜')}</em><i>特設ページを見る →</i><span class="shb-note" style="font-size:11px;color:#8b909b;margin-top:12px">※画像のロボットは架空のものです。</span></span></a></div></section>
+<section id="sharp" style="padding-top:0"><div class="wrap"><a class="shb rv" href="sharp.html"><span class="shb-im"><img src="${A('sharp/ai-robot-mfp.webp')}" alt="" loading="lazy"></span><span class="shb-tx"><small>SHARP × MEDIA BRAIN</small><b>SHARP 製品 特設ページ</b><span>生成AIのチャットボットを載せた複合機、防犯カメラ、UTM、デジタルサイネージ、POS など。機種から選んで、そのまま相談・お見積りへ。</span><em>${SHARP.items.map((x) => SHP_PAGES[x.id][2]).join('｜')}</em><i>特設ページを見る →</i><span class="shb-note" style="font-size:11px;color:#8b909b;margin-top:12px">※画像のロボットは架空のものです。</span></span></a></div></section>
 <style>.shb{display:grid;grid-template-columns:1.2fr 1fr;background:#0b0c0f;color:#fff;text-decoration:none;overflow:hidden}.shb-im{display:block;min-height:300px;overflow:hidden}.shb-im img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;transition:transform .8s}.shb:hover .shb-im img{transform:scale(1.04)}.shb-tx{display:block;padding:clamp(24px,4vw,52px)}.shb-tx small{display:block;color:#5fd3e6;letter-spacing:.24em;font-size:11px}.shb-tx b{display:block;font-size:clamp(24px,3vw,38px);margin:10px 0}.shb-tx span{display:block;color:#c9ccd3;line-height:1.9;font-size:14.5px}.shb-tx em{display:block;font-style:normal;color:#8b909b;font-size:13px;margin:14px 0 18px}.shb-tx i{font-style:normal;display:inline-block;background:#ff4a3d;padding:10px 18px;font-weight:700}@media (max-width:760px){.shb{grid-template-columns:1fr}.shb-im{min-height:200px}}</style>
 </div><div class="hj-fade" aria-hidden="true"></div>
 <section class="soft" id="group"><div class="wrap">${sh('Group', 'グループのサービス')}
