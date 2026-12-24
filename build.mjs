@@ -2092,7 +2092,8 @@ ${sh('Case Study', 'コトの実績（導入実績）', 'works.html')}
 <div class="gate-in"><small class="rv">CONTACT ／ お問い合わせ</small><h2 class="rv">その挑戦、<br>一緒に楽しみましょう。</h2>
 <p class="rv">OA機器・ICT・ホームページ・採用まで。まずはお気軽にご相談ください。</p>
 <ul class="gate-l">${['sales', 'web', 'energy', 'office'].map((k) => `<li class="rv"><a href="contact.html?kind=${CTA[k][1]}&amp;topic=${k}">${CTA[k][0]}<em aria-hidden="true">→</em></a></li>`).join('')}</ul>
-<div class="gate-b rv"><a class="btn white" href="contact.html">お問い合わせはこちら →</a><a class="tel" href="tel:${TEL}">TEL ${TEL}</a></div></div></div></section>`, { noCta: true, splashOn: true, css: '<link rel="stylesheet" href="home.css">' });
+<div class="gate-b rv"><a class="btn white" href="contact.html">お問い合わせはこちら →</a><a class="tel" href="tel:${TEL}">TEL ${TEL}</a></div></div></div>
+</section>`, { noCta: true, splashOn: true, css: '<link rel="stylesheet" href="home.css">' });
 
 
 // ---------- SHARP 製品などの特設ページ（sharp.html ＋ 各カテゴリ） ----------
@@ -3322,6 +3323,120 @@ ${nrel(p)}
 <nav class="pnav" aria-label="前後の記事">${nb[0] ? `<a href="news/${nb[0].slug}.html">← ${esc(nb[0].title)}</a>` : '<span></span>'}<a href="news.html">一覧へ</a>${nb[1] ? `<a href="news/${nb[1].slug}.html">${esc(nb[1].title)} →</a>` : '<span></span>'}</nav>
 <script type="application/ld+json">${ld}</script></div></section>`);
 });
+
+// ---------- sites/kintone/index.html（kintone 導入支援）----------
+// 2026-12-24 指示「旧サイトのテイストと作り・メニューも違う」: 旧 WordPress の静的コピーをやめ、HP 共通のヘッダー・メニュー・フッターで作り直す。
+// 文言・料金は旧ページ（media-b.com/kintone/）のまま。イラストは旧ページの赤い線画を切り出して使う（sites/kintone/img/）。
+// 旧ページと一緒に写していた会社案内などの5ページ（case/company/message/outline/works.html）は、HP の同じ内容のページへ転送する。
+{
+  const KI = (f) => `sites/kintone/img/${f}`;
+  const KO = (f) => `sites/kintone/assets/wp-content/themes/habakiri-child/images/kintone-img/${f}`;
+  const ASK = (ref) => `contact.html?kind=consult&amp;topic=ai&amp;ref=${encodeURIComponent('kintone導入支援：' + ref)}`;
+  const pains = ['紙やエクセルでの管理に限界を感じている', '社内で同じ情報を何度も入力している', '外出先から情報を確認・入力できない', '属人化していて、誰が何をやっているかわからない', 'お客様対応の履歴が社内で共有されていない', '進捗や期限の管理があいまいになっている'];
+  const feats = [['自分で作れるから、思いついた業務改善をすぐに形にできる'], ['データを共有し、見える化できる'], ['コミュニケーションをシンプルにできる'], ['外部システムや基幹システムとの連携も'], ['キントーンさえ見れば、仕事が進められる'], ['様々なデバイスからアクセスできる']];
+  const appf = [['データを蓄積できる', '文字情報から、ファイルの添付まで、統一したフォーマットでデータを管理できます。'], ['データを検索できる', '文字情報だけでなく、添付したファイルの中身まで検索できます。'], ['データを一覧できる', '条件を絞り込んで一覧で表示する情報を変えたり、集計してグラフ化することも可能です。'], ['コミュニケーションができる', '一つ一つのデータに対して、指示やアドバイス、コメントを書き込めます。関連する情報が分散せず、一箇所に集約できます。']];
+  const steps = [['相談', '現在の業務の要件定義から相談可能です。もちろん「まずは相談だけでも…」という方も大歓迎です。業務内容を丁寧にヒアリングし、要件を整理したうえで、最適な進め方をご提案いたします。'], ['見積・契約', '要件に応じて「月額契約」「アプリケーション構築」「開発支援サポート」など、複数プランをご提案。ご予算やご希望の進め方に合わせて契約内容を決定します。'], ['納品・サポート', '納品後も、定着に向けた現場支援や細かな修正対応などが可能。アプリ制作後もお客様と伴走し続ける「浸透支援」と、必要な時のみ対応する「スポット」のサポートプランからお選びいただけます。訪問・リモートどちらでも対応いたします。']];
+  const plans = [
+    ['plan-monthly.webp', 'MONTHLY', '月額契約', '一人で悩まず、支援を受けながら kintone を使いたい方へ', [['ライトコース', '月額 1,100円'], ['スタンダードコース', '月額 2,200円']], '最低契約数：10ライセンスから', true],
+    ['plan-build.webp', 'BUILD', 'アプリケーション構築', '打ち合わせ4回（無料相談を除く）で、業務アプリをおつくりします', [['1アプリ', '50,000円']], '※無料相談の内容によって金額が変動する場合がございます。'],
+    ['plan-dev.webp', 'CO-DEVELOP', '開発支援サポート', '自社で作れるようになりたい方へ。一緒に手を動かして進めます', [['① アプリを一緒に構築するフルサポート支援（1時間×4回）', '80,000円'], ['② 操作支援、要件定義サポート（1時間×2回）', '1回 55,000円']], ''],
+  ];
+  const opts = [['OPTION', '外部システム連携', 'ほかのシステムとのデータ連携を行います。', '100,000円〜'], ['SUPPORT', '定額サポート', '作っただけで終わらせず、今後も課題や修正などの伴走支援をします（修正は月4件まで）。', '月 10,000円〜'], ['SUPPORT', 'スポット修正', '必要なときのみ、訪問やリモートでのサポートが可能です。', '30,000円〜']];
+  const faq = [['今の業務でも、kintone って使えるの？', '業務が kintone でできるかの判断・相談を、無料相談（60分〜90分）で承ります。'], ['kintone って難しそう…', 'わからなくても大丈夫です。専門家と一緒に進める支援型導入なら、はじめてでも安心です。私たちが一緒に業務内容を整理しながら、kintone でできることを一緒に見つけていきます。業務の要件定義から丁寧にサポートいたしますので、まずはお気軽にご相談ください。'], ['相談だけでも大丈夫ですか？', 'もちろん「まずは相談だけでも…」という方も大歓迎です。業務内容を丁寧にヒアリングし、要件を整理したうえで、最適な進め方をご提案いたします。'], ['導入後のサポートはありますか？', '納品後も、定着に向けた現場支援や細かな修正対応などが可能です。アプリ制作後もお客様と伴走し続ける「浸透支援」と、必要な時のみ対応する「スポット」のサポートプランからお選びいただけます。訪問・リモートどちらでも対応いたします。']];
+  const btns = (ref) => `<div class="kt-btns"><a class="btn" href="${ASK(ref)}">無料相談を申し込む<small>60分〜90分</small></a><a class="btn line" href="tel:${TEL}">電話で相談する<small>${TEL}</small></a></div>`;
+  const KTCSS = `<style>
+.kt-fv{background:#fff;padding:clamp(20px,3vw,36px) 0 clamp(40px,5vw,72px);border-bottom:1px solid var(--line)}
+.kt-fv-g{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,64px);align-items:center;margin-top:clamp(16px,2vw,28px)}
+.kt-fv h1{font-size:clamp(28px,3.6vw,48px);line-height:1.35;letter-spacing:.02em;margin:10px 0 18px}
+.kt-fv h1 em{font-style:normal;color:var(--red)}
+.kt-fv .kt-sub{font-size:clamp(15px,1.3vw,17px);line-height:1.9;color:var(--mute);margin:0 0 22px}
+.kt-logo{display:flex;align-items:center;gap:14px;margin:0 0 6px}.kt-logo img{width:min(280px,60%);height:auto}
+.kt-fv-im img{width:100%;height:auto;display:block}
+.kt-btns{display:flex;flex-wrap:wrap;gap:12px}.kt-btns .btn{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.3}.kt-btns .btn small{font-size:11px;font-weight:400;opacity:.85}
+.kt-pain{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none;margin:0;padding:0}
+.kt-pain li{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);padding:14px 18px 14px 10px;font-weight:700;line-height:1.6}
+.kt-pain img{width:62px;height:auto;flex:none}
+.kt-msg{margin:clamp(22px,3vw,36px) 0 0;text-align:center;font-size:clamp(16px,1.6vw,20px);font-weight:700}.kt-msg b{color:var(--red)}
+.kt-what{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(24px,4vw,56px);align-items:start}
+.kt-what p{line-height:2}
+.kt-feat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kt-feat div{background:#fdecea;padding:16px 14px 18px;text-align:center}.kt-feat img{width:100%;max-width:150px;height:auto;display:block;margin:0 auto 10px;mix-blend-mode:multiply}.kt-feat b{display:block;font-size:14px;line-height:1.6;color:var(--red)}
+.kt-app{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,2vw,20px);margin-top:clamp(28px,3vw,44px)}
+.kt-app div{border-top:3px solid var(--red);background:#fff;padding:18px 18px 20px}.kt-app b{display:block;margin-bottom:8px}.kt-app p{font-size:14px;line-height:1.8;color:var(--mute);margin:0}
+.kt-easy{background:#fff;border:2px solid var(--red);padding:clamp(24px,3.4vw,44px);text-align:center}
+.kt-easy h3{font-size:clamp(20px,2.2vw,28px);margin:0 0 14px}.kt-easy p{line-height:2;margin:0 auto 22px;max-width:46em}.kt-easy .kt-btns{justify-content:center}
+.kt-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,24px);counter-reset:kt;list-style:none;padding:0;margin:0}
+.kt-steps li{position:relative;background:#fff;padding:26px 22px 24px;border:1px solid var(--line)}
+.kt-steps li::before{counter-increment:kt;content:'STEP ' counter(kt,decimal-leading-zero);display:block;font:700 12px/1 var(--en,inherit);letter-spacing:.14em;color:var(--red);margin-bottom:10px}
+.kt-steps h3{margin:0 0 10px;font-size:20px}.kt-steps p{margin:0;font-size:14.5px;line-height:1.9;color:var(--mute)}
+.kt-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,24px);align-items:stretch}
+.kt-plan{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line)}
+.kt-plan.rec{border:2px solid var(--red)}.kt-plan .rec-b{position:absolute;top:-12px;left:16px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:5px 12px}
+.kt-plan .im{background:#fdecea;display:grid;place-items:center;aspect-ratio:16/9;overflow:hidden}.kt-plan .im img{height:88%;width:auto}
+.kt-plan .tx{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.kt-plan small{font-weight:700;letter-spacing:.14em;color:var(--red);font-size:11px}.kt-plan h3{margin:0;font-size:22px}.kt-plan .lead{margin:0;font-size:14px;line-height:1.8;color:var(--mute)}
+.kt-plan dl{margin:4px 0 0;border-top:1px solid var(--line)}.kt-plan dl div{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.kt-plan dt{font-size:14px;line-height:1.6}.kt-plan dd{margin:0;font-weight:700;font-size:18px;white-space:nowrap}.kt-plan .note{font-size:12.5px;color:var(--mute);margin:0}
+.kt-opt{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,20px);margin-top:clamp(20px,2.6vw,32px)}
+.kt-opt div{background:#fff;border:1px solid var(--line);padding:18px 20px}.kt-opt small{color:var(--red);font-weight:700;letter-spacing:.14em;font-size:11px}.kt-opt b{display:block;font-size:17px;margin:4px 0 6px}.kt-opt p{margin:0 0 8px;font-size:13.5px;line-height:1.8;color:var(--mute)}.kt-opt em{font-style:normal;font-weight:700;font-size:17px}
+.kt-tax{font-size:12.5px;color:var(--mute);margin:14px 0 0}
+.kt-faq details{background:#fff;border:1px solid var(--line);margin-bottom:10px}
+.kt-faq summary{cursor:pointer;list-style:none;padding:18px 48px 18px 22px;font-weight:700;position:relative}.kt-faq summary::-webkit-details-marker{display:none}
+.kt-faq summary::before{content:'Q';color:var(--red);margin-right:12px;font-weight:800}.kt-faq summary::after{content:'+';position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--red)}.kt-faq details[open] summary::after{content:'−'}
+.kt-faq details p{margin:0;padding:0 22px 20px 48px;line-height:1.9;color:var(--ink)}
+.kt-rel{display:flex;flex-wrap:wrap;gap:10px}.kt-rel a{border:1px solid var(--line);padding:10px 16px;text-decoration:none;color:var(--ink);background:#fff}.kt-rel a:hover{border-color:var(--red);color:var(--red)}
+[class^="kt-"]>*{min-width:0}
+@media (max-width:900px){.kt-fv-g,.kt-what{grid-template-columns:minmax(0,1fr)}.kt-pain,.kt-steps,.kt-plans,.kt-opt{grid-template-columns:minmax(0,1fr)}.kt-app,.kt-feat{grid-template-columns:repeat(2,minmax(0,1fr))}.kt-fv-im{order:-1}}
+@media (max-width:560px){.kt-app{grid-template-columns:minmax(0,1fr)}.kt-btns{flex-direction:column}.kt-btns .btn{width:100%;box-sizing:border-box}}
+</style>`;
+  page('sites/kintone/index.html', 'kintone導入支援｜専門家と一緒に進める支援型導入', 'はじめての kintone 導入も、専門家と一緒に進める支援型導入なら安心です。業務が kintone でできるかの判断・相談から（無料相談60分〜90分）。月額契約・アプリ構築・開発支援サポート・導入後のサポートまで。株式会社メディアブレイン（山梨県甲府市）。', `${KTCSS}
+<section class="kt-fv"><div class="wrap"><div class="crumb"><a href="index.html">HOME</a> / <a href="service.html">サービス</a> / kintone 導入支援</div>
+<div class="kt-fv-g"><div>
+<div class="kt-logo"><img src="${KO('mv_02_2.webp')}" alt="ラクラク MB APP（らくらくメディアブレイン アプリケーション）kintone" width="560" height="273"></div>
+<div class="en-l">KINTONE SUPPORT</div>
+<h1>あなたの業務改善を、<br><em>kintone × 専門家支援</em>で<br>伴走サポート</h1>
+<p class="kt-sub">まずは、業務が kintone でできるかの判断・相談から。専門家と一緒に進める「支援型導入」なら、はじめてでも安心です。</p>
+${btns('トップ')}</div>
+<div class="kt-fv-im"><img src="${KO('mv--01.webp')}" alt="" width="934" height="612"></div></div></div></section>
+
+<section><div class="wrap">${sh('Problems', 'こんなお困りごと、ありませんか？')}
+<ul class="kt-pain">${pains.map((t, i) => `<li class="rv"><img src="${KI(`pain-${i + 1}.webp`)}" alt="" loading="lazy">${t}</li>`).join('')}</ul>
+<p class="kt-msg rv">ちょっとした「困った」も、<b>kintone なら仕組みで解決</b>できるかもしれません。</p></div></section>
+
+<section class="soft"><div class="wrap">${sh('What is kintone', 'kintone（キントーン）とは')}
+<div class="kt-what"><div class="rv"><p>表計算ソフトよりも快適に、専門システムより柔軟に、自社でシステムを開発するよりスピーディー＆低コストに。<br>「サクッと」思いついた業務改善をすぐに実行できるのが kintone の特徴です。</p>
+<p>チームの業務から、全社の業務まで。<b>ノーコードで業務アプリがつくれます。</b></p></div>
+<div class="kt-feat">${feats.map(([t], i) => `<div class="rv"><img src="${KI(`feat-${i + 1}.webp`)}" alt="" loading="lazy"><b>${t}</b></div>`).join('')}</div></div>
+<h3 class="kt-msg rv" style="margin-top:clamp(36px,4vw,56px)">あらゆる仕事に使える「アプリ」</h3>
+<p class="rv" style="text-align:center;line-height:2;margin:10px auto 0;max-width:44em">「アプリ」とは、“kintone という箱”の中に、あなたの仕事の数だけ追加できる業務システムです。データを蓄積・一覧・検索できるデータベース機能と、業務を円滑に進めるためのコミュニケーション機能が備わっています。</p>
+<div class="kt-app">${appf.map(([h, p]) => `<div class="rv"><b>${h}</b><p>${p}</p></div>`).join('')}</div>
+</div></section>
+
+<section><div class="wrap"><div class="kt-easy rv"><h3>「kintone って難しそう…」と思っていませんか？</h3>
+<p>わからなくても大丈夫です。専門家と一緒に進める“支援型導入”なら、はじめてでも安心です。私たちが一緒に業務内容を整理しながら、kintone でできることを一緒に見つけていきます。業務の要件定義から丁寧にサポートいたしますので、まずはお気軽にご相談ください。</p>
+${btns('難しそう')}</div></div></section>
+
+<section class="soft"><div class="wrap">${sh('Flow', 'ご利用の流れ')}
+<p class="rv" style="margin:0 0 22px">まずは、業務が kintone でできるかの判断・相談から（無料相談60分〜90分）。</p>
+<ol class="kt-steps">${steps.map(([h, p]) => `<li class="rv"><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol></div></section>
+
+<section id="plan"><div class="wrap">${sh('Plan', 'あなたに寄り添う支援サービス')}
+<div class="kt-plans">${plans.map(([im, en, h, lead, rows, note, rec]) => `<div class="kt-plan rv${rec ? ' rec' : ''}">${rec ? '<span class="rec-b">おすすめ</span>' : ''}<div class="im"><img src="${KI(im)}" alt="" loading="lazy"></div><div class="tx"><small>${en}</small><h3>${h}</h3><p class="lead">${lead}</p><dl>${rows.map(([t, v]) => `<div><dt>${t}</dt><dd>${v}</dd></div>`).join('')}</dl>${note ? `<p class="note">${note}</p>` : ''}</div></div>`).join('')}</div>
+<h3 class="kt-msg rv" style="margin-top:clamp(36px,4vw,52px)">オプション・導入後のサポート（任意）</h3>
+<p class="rv" style="text-align:center;margin:6px 0 0">導入後も一緒に改善を続けられます。</p>
+<div class="kt-opt">${opts.map(([en, h, p, v]) => `<div class="rv"><small>${en}</small><b>${h}</b><p>${p}</p><em>${v}</em></div>`).join('')}</div>
+<p class="kt-tax rv">※料金はご相談の内容によって変わる場合があります。詳しくは無料相談でお見積りします。</p></div></section>
+
+<section class="soft"><div class="wrap">${sh('FAQ', 'よくあるご質問')}
+<div class="kt-faq">${faq.map(([q, a]) => `<details class="rv"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>
+
+<section><div class="wrap"><div class="kt-easy rv"><h3>お気軽にご相談ください</h3><p>業務が kintone でできるかの判断から、無料（60分〜90分）でご相談いただけます。</p>${btns('ページ下')}</div>
+<div class="kt-rel rv" style="margin-top:28px">${[['ai-dev.html', 'AIアプリ開発'], ['solutions/excel-person.html', 'Excel担当者に頼りきり'], ['solutions/paperwork.html', '書類仕事が多い'], ['service.html', 'サービス一覧']].map(([h, t]) => `<a href="${h}">${t} →</a>`).join('')}</div></div></section>`);
+  // 旧サイトから一緒に写していたページは、HP の同じ内容のページへ転送（noindex）
+  for (const [f, to, t] of [['case', 'works.html', '導入事例'], ['works', 'business.html', '事業案内'], ['outline', 'company.html', '会社概要'], ['message', 'company.html', '会社案内'], ['company', 'vision.html', '経営理念']]) {
+    writeFileSync(join(OUT, `sites/kintone/${f}.html`), `<!DOCTYPE html>\n<html lang="ja"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>${t}｜株式会社メディアブレイン</title><link rel="canonical" href="${SITE}${to}"><meta http-equiv="refresh" content="0; url=../../${to}"></head><body><p><a href="../../${to}">${t}のページへ移動しました</a></p></body></html>\n`);
+  }
+}
 
 // ---------- search.html（サイト内検索の結果一覧。?q= を assets/search.js が読んで表示。noindex） ----------
 page('search.html', 'サイト内検索', '株式会社メディアブレインのサイト内検索。', phero('Search', 'サイト内検索', '') + `
