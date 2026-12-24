@@ -147,7 +147,7 @@ jobs:
             if grep -q '["\\]' "$T/up2.txt" "$T/del2.txt"; then echo '::error::ファイル名に " か \ が入っていて送れません'; exit 1; fi
             echo "送るファイル: $(wc -l < "$T/up2.txt") 件 / 消すファイル: $(wc -l < "$T/del2.txt") 件"
             # フォルダを作ってから送る（既にあるときのエラーは無視）
-            while IFS= read -r f; do d=$(dirname "$f"); [ "$d" != . ] && echo "$d"; done < "$T/up2.txt" | sort -u | while IFS= read -r d; do
+            while IFS= read -r f; do d=$(dirname "$f"); if [ "$d" != . ]; then echo "$d"; fi; done < "$T/up2.txt" | sort -u | while IFS= read -r d; do
               printf 'mkdir -p -f "%s" || echo -n ""\n' "$d"
             done >> "$T/up.lftp"
             while IFS= read -r f; do printf 'echo "送る: %s"\nput "%s" -o "%s"\n' "$f" "$f" "$f"; done < "$T/up2.txt" >> "$T/up.lftp"
