@@ -160,6 +160,6 @@ export const SITES = [
   { href: 'sites/kintone/index.html', name: 'kintone 導入支援', en: 'KINTONE', desc: '紙やExcelの業務を、専門家と一緒に進める「支援型導入」で仕組みに。', img: 'sites/kintone/assets/wp-content/themes/habakiri-child/images/kintone-img/mv--01.webp', sols: ['paperwork', 'info-share', 'inventory'], pcats: ['meeting'] },
   { href: 'sites/pcs/index.html', name: 'COMMUNIA', en: 'HUMAN DEVELOPMENT', desc: '人と組織の可能性をひらく、メディアブレインの人財育成プロジェクト。', img: 'sites/pcs/img/band-1920.webp', sols: ['training', 'hiring', 'management'], pcats: ['people'] },
   { href: 'sites/growth-lab/index.html', name: 'Growth Lab', en: 'DIGITAL FOR SHOPS', desc: '山梨のお店を、デジタルで育てる。まずはGoogleマップ（MEO）診断から。', img: 'assets/business/food-marimo-1200.jpg', sols: ['restaurant', 'store-checkout', 'storefront', 'waiting-line'], pcats: ['store', 'web'] },
-  { href: 'sites/medicos/index.html#corp', name: 'メディコス 法人様向け体力測定', en: 'GROUP · HEALTH', desc: 'グループ会社メディコスの体力測定。社員の健康づくりや健康経営の取り組みに。', img: 'assets/works/medicos-2-1200.jpg', sols: ['health-care'], pcats: ['health'] },
+  { href: 'https://mb-medicos.com/', name: 'メディコス 法人様向け体力測定', en: 'GROUP · HEALTH', desc: 'グループ会社メディコスの体力測定。社員の健康づくりや健康経営の取り組みに。', img: 'assets/works/medicos-2-1200.jpg', sols: ['health-care'], pcats: ['health'] },
   { href: 'sites/book/index.html', name: '代表・黒田の著書', en: 'BOOK', desc: '倒産の危機から、働きがいのある職場をつくるまで。代表が自社で実践してきたこと。', img: 'assets/book-cover.webp', sols: ['management', 'inner-branding'], pcats: ['people'] },
 ];

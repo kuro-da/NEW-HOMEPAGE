@@ -171,7 +171,7 @@ ${x.jobs || ''}
 <div class="wg-biz" id="group">
 <p class="wg-biz-k rv">GROUP COMPANY</p>
 <h3 class="wg-biz-h rv">グループ会社で、<em>リズム</em>を奏でる。</h3>
-<div class="wg-med rv"><span class="wg-mim"><img src="${A('news/2026-08-medicos-ninja-japan-cup-4-1200.jpg')}" alt="メディコスの忍者ナイン" loading="lazy" decoding="async"></span>
+<div class="wg-med rv"><span class="wg-mim" style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><img src="${A('news/2026-08-medicos-ninja-japan-cup-3-1200.jpg')}" alt="メディコスの忍者ナイン" loading="lazy" decoding="async"><img src="${A('group-ill/erfolg-team-1200.jpg')}" alt="エアフォルク山梨・長野" loading="lazy" decoding="async" style="object-position:50% 45%"></span>
 <div><small>株式会社メディコス</small><b>体を動かす楽しさを、子どもと企業に。</b>
 <ul>${MEDICOS.map((m) => `<li>${m}</li>`).join('')}</ul>
 <dl class="wg-terms"><dt>待遇</dt><dd>${TERMS_FULL}</dd><dd>${TERMS_PART}</dd></dl></div></div></div>
