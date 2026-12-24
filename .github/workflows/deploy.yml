@@ -104,10 +104,15 @@ jobs:
             echo 'rmdir _deploy_check'
             echo 'echo "OK: フォルダを作れました"'
           } > "$RUNNER_TEMP/check.lftp"
-          if ! lftp -f "$RUNNER_TEMP/check.lftp"; then
+          if ! lftp -d -f "$RUNNER_TEMP/check.lftp" > "$RUNNER_TEMP/check.log" 2>&1; then
+            # どこで止まったか分かるよう、最後のやり取りを注記（Annotations）にも出す（PASS の行は出さない）
+            # 注記は1ステップ10件までなので、1件にまとめる（改行は %0A）
+            echo "::warning title=サーバーとのやり取り（最後の30行）::$(grep -v -i 'PASS ' "$RUNNER_TEMP/check.log" | tail -30 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+            grep -v -i 'PASS ' "$RUNNER_TEMP/check.log"
             echo "::error::ロリポップへの接続か、送り先 $DEPLOY_DIR へのフォルダ作成に失敗しました。上のログのサーバーの返事（550 など）を見てください。FTP アカウントの書き込み権限・送り先フォルダの場所・ディスク容量を確認してください。"
             exit 1
           fi
+          cat "$RUNNER_TEMP/check.log" | grep -v -i 'PASS ' | grep -v -E '^(---|<---|--->|\*\*\*)' || true
 
       - name: ロリポップへアップロード
         env:
