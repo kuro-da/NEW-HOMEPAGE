@@ -1930,7 +1930,7 @@ div.hs{align-items:stretch}
 .hs-list small{display:block;font-size:13px;color:var(--mute);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .hs-c{display:inline-block;font-size:12px;font-weight:700;color:var(--red);letter-spacing:.06em;margin-bottom:2px}
 .hs-all a{font-size:13px;font-weight:700;color:var(--red)}
-.hs mark,.sr mark{background:var(--pink);color:var(--red);padding:0 1px}
+.hs mark,.srch mark{background:var(--pink);color:var(--red);padding:0 1px}
 @media (min-width:1101px){
   nav{display:flex;align-items:center;gap:6px}
   .hs-f{display:none;position:absolute;top:var(--hd);right:max(32px,(100% - 1280px) / 2);width:min(460px,100% - 64px);padding:14px;background:#fff;border:1px solid var(--line);border-top:0;box-shadow:0 20px 40px rgba(0,0,0,.08)}
@@ -1947,7 +1947,7 @@ div.hs{align-items:stretch}
 body.e nav .hs-list a,body.e nav.open .hs-list a{color:var(--ink)}
 body.e nav .hs-list .hs-all a,body.e nav.open .hs-list .hs-all a{color:var(--red)}
 /* search.html */
-.sr{max-width:880px}
+.srch{max-width:880px}
 .sr-f{position:relative;display:flex;gap:10px}
 .sr-f .hs-i{left:14px;top:26px}
 .sr-f input{height:52px;font-size:16px;flex:1}

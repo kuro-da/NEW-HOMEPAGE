@@ -3442,7 +3442,7 @@ ${btns('難しそう')}</div></div></section>
 
 // ---------- search.html（サイト内検索の結果一覧。?q= を assets/search.js が読んで表示。noindex） ----------
 page('search.html', 'サイト内検索', '株式会社メディアブレインのサイト内検索。', phero('Search', 'サイト内検索', '') + `
-<section><div class="wrap sr" id="sr">
+<section><div class="wrap srch" id="sr">
 <form class="sr-f" role="search" action="search.html" method="get" autocomplete="off"><label class="vh" for="sr-q">サイト内検索のキーワード</label><span class="hs-i">${HS_ICON}</span><input id="sr-q" type="search" name="q" placeholder="キーワードを入力（例: 複合機、採用、kintone）" enterkeyhint="search"><button class="btn s" type="submit">検索</button></form>
 <p class="sr-n" id="sr-n" role="status" aria-live="polite"></p>
 <ol class="sr-list" id="sr-list"></ol>
