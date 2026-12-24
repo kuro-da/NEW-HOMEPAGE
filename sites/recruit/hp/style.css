@@ -3456,3 +3456,18 @@ nav>ul>li.pk-sw>a:not(.on):hover{background:#fdecea}
   nav.open .sub{display:none}
   nav.open li.sub-open>.sub{display:block}
 }
+
+/* 法人のお客様: GROUP の手前まで黒（SHARP は画面いっぱい）、そこからグラデーションで今の色へ（2026-12-25 黒田さん指示） */
+.hj-dark{background:#000;color:#fff}
+.hj-dark .pt-sec{padding-bottom:clamp(48px,6vw,80px)}
+.hj-dark #sharp{padding-bottom:0}
+.hj-dark #sharp .wrap{max-width:none;padding:0}
+.hj-dark .shb{background:#000;grid-template-columns:1.3fr 1fr}
+.hj-dark .shb-im{min-height:min(78vh,720px)}
+.hj-dark .shb-tx{padding:clamp(32px,5vw,80px)}
+.hj-fade{height:clamp(160px,18vw,260px);background:linear-gradient(180deg,#000 0%,#151515 22%,#5f5d5a 55%,#d9d6d2 82%,var(--soft,#f6f5f4) 100%)}
+@media (max-width:900px){.hj-dark .shb{grid-template-columns:1fr}.hj-dark .shb-im{min-height:56vw}}
+/* 黒いヘッダーでも検索ボタンが見えるように */
+.hs-tg{background:transparent;border-color:currentColor!important}
+.hj-dark #sharp>.wrap{max-width:none!important;padding-left:0!important;padding-right:0!important;margin:0}
+.hj-dark .shb-tx b{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
