@@ -98,7 +98,7 @@ ${x.head || ''}
 <script>try{if(sessionStorage.getItem('mbwgIntro')!=='1'&&!matchMedia('(prefers-reduced-motion:reduce)').matches||/[?&]intro/.test(location.search))document.documentElement.classList.add('wg-pre')}catch(e){}</script></head>
 <body>
 <div class="zk-tick l" aria-hidden="true"><div>${TICKER.repeat(6)}</div></div><div class="zk-tick r" aria-hidden="true"><div>${TICKER.repeat(6)}</div></div>
-<header class="zk-hd"><a class="zk-logo" href="index.html" aria-label="メディアブレイン採用サイト トップ"><img src="${A('logo.png')}" alt="メディアブレイン" width="134" height="26"><span>${NAME}</span></a>
+<header class="zk-hd"><a class="zk-logo" href="index.html" aria-label="メディアブレイン採用サイト トップ"><img src="${A('logo.png')}?v=20261225" alt="メディアブレイン" width="134" height="26"><span>${NAME}</span></a>
 ${x.nav || ''}
 <a class="wg-corp" href="${CORP}">← コーポレートサイト</a><a class="zk-pill" href="${ENTRY}">エントリー</a>${x.menu || ''}</header>
 
@@ -184,7 +184,7 @@ ${x.story || ''}
 <p class="zk-lab dark rv">関連コンテンツ</p>
 <div class="zk-rg">${RELATED.map(([h, k, t, im]) => `<a class="zk-rc rv" href="${h}"${h.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}><span class="zk-rim"><img src="${A(im)}" alt="" loading="lazy" decoding="async"></span><small>${k}</small><b>${esc(t)}</b></a>`).join('')}</div></div></section>
 
-<footer class="zk-ft"><a href="index.html"><img src="${A('logo.png')}" alt="メディアブレイン" width="134" height="26"></a><span>株式会社メディアブレイン　〒400-0046 山梨県甲府市下石田2-14-8</span>${x.footer || ''}<a href="${CORP}" target="_blank" rel="noopener">コーポレートサイト ↗</a></footer>
+<footer class="zk-ft"><a href="index.html"><img src="${A('logo.png')}?v=20261225" alt="メディアブレイン" width="134" height="26"></a><span>株式会社メディアブレイン　〒400-0046 山梨県甲府市下石田2-14-8</span>${x.footer || ''}<a href="${CORP}" target="_blank" rel="noopener">コーポレートサイト ↗</a></footer>
 <script>
 (()=>{
   const de=document.documentElement,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;

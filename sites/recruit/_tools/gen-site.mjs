@@ -35,7 +35,7 @@ const OF = (n, w = 1600) => hp(`assets/office-2026/office-${n}-${w}.webp`);
 // フォーム送信の部品は HP と同じものをコピーして使う
 copyFileSync(join(ROOT, 'assets/site-form.js'), join(DIR, 'assets/site-form.js'));
 copyFileSync(join(ROOT, 'form.php'), join(DIR, 'form.php'));
-const LOGO = hp('assets/logo.png');
+const LOGO = hp('assets/logo.png') + '?v=20261225';
 const MARK = hp('assets/mb-mark-w.png');
 
 // ---------- サイトの構成（メニュー） ----------

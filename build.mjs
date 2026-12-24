@@ -139,7 +139,7 @@ const head = (title, desc, css = '', cls = '', file = '', noindex = false) => `<
 <link href="https://fonts.googleapis.com/css2?family=${/e1000.css/.test(css) ? 'Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Anton&family=Cinzel:wght@700;900&family=Zen+Antique&family=Alfa+Slab+One&family=Poppins:wght@700;800&family=Zen+Kaku+Gothic+New:wght@700;900&family=Noto+Serif+JP:wght@900&family=Montserrat:wght@600;700&family=Shippori+Mincho+B1:wght@700;800' : /food.css/.test(css) ? 'Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Montserrat:wght@600;700&family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@700;900' : 'Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Montserrat:wght@600;700&family=Shippori+Mincho+B1:wght@700;800'}&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">${css}${['index.html', 'vision.html', 'growth360.html', 'e1000.html'].includes(file) ? '<link rel="stylesheet" href="editorial.css">' : ''}</head><body${cls}>`;
 
-const splash = `<div id="splash" aria-hidden="true"><div class="in"><img class="l" src="${A('logo.png')}" alt=""><div class="bar"><i></i></div><div class="tg">GRIT FOR THE CUSTOMER</div></div></div><script>try{if(sessionStorage.getItem('mb-splash'))document.getElementById('splash').remove()}catch(e){}</script>`;
+const splash = `<div id="splash" aria-hidden="true"><div class="in"><img class="l" src="${A('logo.png')}?v=20261225" alt=""><div class="bar"><i></i></div><div class="tg">GRIT FOR THE CUSTOMER</div></div></div><script>try{if(sessionStorage.getItem('mb-splash'))document.getElementById('splash').remove()}catch(e){}</script>`;
 
 // サイト内検索（assets/search.js・assets/search-index.json。検索語は外部に送らない。2026-10-14 黒田さん依頼）
 const HS_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -152,7 +152,7 @@ const CORP_BACK = '<li><a href="index.html" class="corp-back">コーポレート
 // 2026-12-24 黒田さん指示: 表記は「法人のお客様／個人のお客様」。すべてのページのメニューに置く（いまのページが属する側を赤。どちらでもないページは法人を赤）
 const PK_SW = (cur) => `<li class="pk-sw">${[['hojin.html', '法人のお客様'], ['kojin.html', '個人のお客様']].map(([h, t]) => `<a href="${h}"${h === cur ? ' class="on" aria-current="page"' : cur !== 'hojin.html' && cur !== 'kojin.html' && h === (/^(book|starlight\/|business-food)/.test(cur) ? 'kojin.html' : 'hojin.html') ? ' class="on"' : ''}>${t}</a>`).join('')}</li>`;
 const header = (cur) => `<header><div class="wrap bar">
-<a href="index.html" class="logo" aria-label="株式会社メディアブレイン"><img src="${A('logo.png')}" alt=""></a>
+<a href="index.html" class="logo" aria-label="株式会社メディアブレイン"><img src="${A('logo.png')}?v=20261225" alt=""></a>
 <nav id="nav"><ul>${cur === 'hojin.html' || cur === 'kojin.html' ? CORP_BACK + PK_SW(cur) : NAV.filter(([h]) => h !== 'hojin.html' && h !== 'kojin.html').map(([h, t, sub]) => `<li><a href="${h}"${h === cur || (h === 'kojin.html' && /^(book|starlight\/)/.test(cur)) || (h === 'business.html' && /^(business-|partner)/.test(cur)) || (h === 'hojin.html' && /^(sharp|service|growth|works|office-design|products[\/.]|solutions|inner-branding|branding|consulting|ai-dev|ai-teleapo|industry|selfcheck)/.test(cur)) || (h === 'vision.html' && /^(vision|e1000)/.test(cur)) || (h === 'company.html' && /^(group|jindo)/.test(cur)) || (h === 'recruit.html' && cur.startsWith('recruit-')) ? ' class="on"' : ''}>${t}</a>${sub.length ? subHtml(sub) : ''}</li>`).join('')}${cur === 'hojin.html' || cur === 'kojin.html' ? '' : PK_SW(cur)}</ul>${HS}</nav>
 <div class="hr"><a class="tel h" href="tel:${TEL}">${TEL}</a><a class="btn s" href="contact.html">お問い合わせ</a><button class="menu" id="menu" aria-label="メニュー" aria-controls="nav" aria-expanded="false">MENU</button></div></div></header><main>`;
 
@@ -168,7 +168,7 @@ ${MBM('mbm-s rv')}<small class="rv">CONTACT</small><h2 class="rv">その挑戦�
 <p class="cta-alt rv"><a href="service.html#find-issue">課題から探す</a><a href="selfcheck.html">かんたんセルフチェック</a><a href="contact.html?kind=docs">資料請求</a><a href="recruit.html">採用情報</a></p></div></section>`;
 
 const footer = `</main><footer><div class="wrap">
-<div class="cols"><div><div class="ft-brand">${MBM('mbm-f')}<a href="index.html" class="logo" aria-label="株式会社メディアブレイン ホーム"><img src="${A('logo.png')}" alt=""></a></div>
+<div class="cols"><div><div class="ft-brand">${MBM('mbm-f')}<a href="index.html" class="logo" aria-label="株式会社メディアブレイン ホーム"><img src="${A('logo.png')}?v=20261225" alt=""></a></div>
 <p>株式会社メディアブレイン<br>〒400-0046 山梨県甲府市下石田2-14-8<br>TEL ${TEL}</p>
 <div class="sns">${[['Facebook', 'f'], ['X', 'X'], ['Instagram', 'ig'], ['YouTube', 'yt']].map(([n, s]) => `<a href="${SNS[n]}" target="_blank" rel="noopener" aria-label="${n}">${s}</a>`).join('')}</div></div>
 <div><h4>ABOUT</h4><ul><li><a href="e1000.html">アントレプレナーシップ1000</a></li><li><a href="vision.html">ビジョン</a></li><li><a href="jindo.html">人道（代表のブログ）</a></li><li><a href="company.html">会社概要</a></li><li><a href="group.html">MBグループ</a></li><li><a href="business.html">事業案内</a></li><li><a href="business-food.html">飲食事業部</a></li><li><a href="recruit.html">採用情報</a></li><li><a href="sites/work-gallery/index.html">MB WORK GALLERY（社員ギャラリー）</a></li></ul></div>
@@ -327,7 +327,7 @@ const nbody = (p) => p.body.split('https://mb-recruit.com/newsletter/').join(NEW
 // 文字パネル（2026-12-03 黒田さん指示: 代表の顔ばかり並ばないように。tile のある記事は一覧で写真の代わりに媒体名・イベント名を見せる）
 const tileKind = (cat, title = '') => /受賞/.test(cat) ? 'award' : /講演|登壇/.test(cat + title) ? 'talk' : /メディア/.test(cat) ? 'media' : 'news';
 const ntile = (kind, big) => `<span class="ntile t-${kind}"><small>${{ award: 'AWARD', talk: 'TALK', media: 'MEDIA', news: 'NEWS' }[kind]}</small><b>${big.split('/').map(esc).join('<br>')}</b></span>`;
-const ncard = (p) => `<a href="news/${p.slug}.html" class="ncard nw rv" data-c="${esc(p.cat)}"><div class="im">${p.tile ? ntile(tileKind(p.cat, p.title), p.tile) : p.thumb ? `<img src="${NA(p.thumb)}" alt="" loading="lazy">` : `<img class="logo-ph" src="${A('logo.png')}" alt="" loading="lazy">`}</div><div class="meta"><time datetime="${p.date}">${p.date.replace(/-/g, '.').slice(2)}</time><span class="ct">${esc(p.cat)}</span></div><h3>${esc(p.title)}</h3>${p.tags ? `<div class="tg">${p.tags.map((x) => '#' + x).join(' ')}</div>` : ''}</a>`;
+const ncard = (p) => `<a href="news/${p.slug}.html" class="ncard nw rv" data-c="${esc(p.cat)}"><div class="im">${p.tile ? ntile(tileKind(p.cat, p.title), p.tile) : p.thumb ? `<img src="${NA(p.thumb)}" alt="" loading="lazy">` : `<img class="logo-ph" src="${A('logo.png')}?v=20261225" alt="" loading="lazy">`}</div><div class="meta"><time datetime="${p.date}">${p.date.replace(/-/g, '.').slice(2)}</time><span class="ct">${esc(p.cat)}</span></div><h3>${esc(p.title)}</h3>${p.tags ? `<div class="tg">${p.tags.map((x) => '#' + x).join(' ')}</div>` : ''}</a>`;
 // 記事下の導線: 内容に合わせた関連ページ（最大3つ）＋お問い合わせ
 const nrel = (p) => {
   const t = p.title + p.body; const r = [];
@@ -1952,10 +1952,10 @@ page('index.html', '山梨・甲府のOA・ICT、AI・DX支援', '山梨県甲�
 <div class="slide hero1 on" data-label="“こうなりたい”を、起こす会社。"><picture><source media="(max-width:760px)" srcset="${A('hero-sp-clean.webp')}"><img src="${A('hero1-clean.webp')}" alt="" fetchpriority="high"></picture>
 <div class="h1-in"><h1 class="h1-c"><span class="h1-eb">OA・ICTとAIで、現場を変える伴走パートナー</span>“こうなりたい”を、<br class="h1-br">起こす会社。</h1>
 <p class="h1-sub">～ あなたとつくる、いまとミライ ～</p><p class="h1-alt">オルタナティブカンパニー</p>
-<img class="h1-logo" src="${A('logo.png')}" alt="メディアブレイン" width="284" height="55">
+<img class="h1-logo" src="${A('logo.png')}?v=20261225" alt="メディアブレイン" width="284" height="55">
 <div class="h1-b" data-pos="hero"><a class="btn white" href="contact.html">お問い合わせ</a><a class="btn line-w" href="${RU('entry')}">採用に応募</a></div></div>
 <div class="h1-mid h1-mid2" aria-hidden="true"><b>～ あなたとつくる、いまとミライ ～</b></div>
-<div class="h1-mid" aria-hidden="true"><b>オルタナティブカンパニー</b><img src="${A('logo.png')}" alt="" width="284" height="55"></div></div>
+<div class="h1-mid" aria-hidden="true"><b>オルタナティブカンパニー</b><img src="${A('logo.png')}?v=20261225" alt="" width="284" height="55"></div></div>
 <script>(()=>{const h=document.querySelector('.hero1');if(!h||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const d=document.getElementById('splash')?4700:150;h.classList.add('pre');h.dataset.hold=d+18500;setTimeout(()=>h.classList.add('play'),d);addEventListener('pageshow',e=>{if(e.persisted){h.classList.remove('play');void h.offsetWidth;h.classList.add('play')}})})()</script>
 ${HERO_FIELDS.map(([href, img, pos, en, who, lead, go]) => `<a class="slide dark fld-s" href="${href}" data-label="${who}の“こうなりたい”を、起こす。"><img src="${A('stock/' + img + '.webp')}" alt="" loading="lazy" style="object-position:${pos}"><div class="cap"><span>${en}</span><b><em>${who}</em>の<br>“こうなりたい”を、起こす。</b><p>${lead}</p><i class="go">${go} →</i></div></a>`).join('\n')}
 <a class="slide gp-s" href="service.html#k-sales" data-label="GROWTH PLUS+ ― 営業にAIを実装する仕組みで、企業の成長発展と社員のしあわせが両立する社会を実現する"><div class="wrap gp-in"><div class="gp-in-t"><img class="gl" src="${A('gp-logo-horizontal.png')}" loading="lazy" alt="GROWTH PLUS+ AI MANAGEMENT PARTNER"><span class="gp-pill">「日本でいちばん大切にしたい会社」大賞 審査員特別賞 受賞企業がつくった。</span><b class="t">営業にAIを実装する仕組みで<br>企業の成長発展と社員の<em>しあわせ</em>が<br>両立する社会を実現する</b><span class="en">GROW PEOPLE. GROW BUSINESS.</span><span class="go">サービスの詳細はこちら →</span></div><img class="ph" src="${A('gp-photo-hero.jpg')}" loading="lazy" alt=""></div></a>
@@ -2328,7 +2328,7 @@ const bcatId = (c) => 'cat-' + ((BCAT.find(([n]) => n === c) || [])[1] || 'other
 const WOMEN_REF = 'contact.html?kind=consult&amp;topic=consulting&amp;ref=' + encodeURIComponent('女性が活躍する職場');
 const womenPosts = posts.filter((p) => p.feature === 'women');
 const featBand = (lead) => `<section class="smb"><a class="smb-in rv" href="women.html"><span class="smb-im"><img src="assets/stock/jp-meeting.jpg" alt="" loading="lazy"></span><span class="smb-tx"><small>SPECIAL FEATURE</small><b>女性が活躍する職場</b><span>${lead}</span><em>特集を読む →</em></span></a></section>`;
-const bcard = (p) => `<a href="blog/${p.slug}.html" class="ncard rv" data-c="${esc(p.cat)}"><div class="im">${p.thumb ? `<img src="${BA(p.thumb)}" alt="" loading="lazy">` : `<img class="logo-ph" src="${A('logo.png')}" alt="" loading="lazy">`}</div><div class="meta"><time>${p.date.replace(/-/g, '.').slice(2)}</time><span class="ct">${esc(p.cat)}</span></div><h3>${esc(p.title)}</h3></a>`;
+const bcard = (p) => `<a href="blog/${p.slug}.html" class="ncard rv" data-c="${esc(p.cat)}"><div class="im">${p.thumb ? `<img src="${BA(p.thumb)}" alt="" loading="lazy">` : `<img class="logo-ph" src="${A('logo.png')}?v=20261225" alt="" loading="lazy">`}</div><div class="meta"><time>${p.date.replace(/-/g, '.').slice(2)}</time><span class="ct">${esc(p.cat)}</span></div><h3>${esc(p.title)}</h3></a>`;
 
 // ---------- 売れるHP (web.html): MBコンシェル (mb-concierge.com) merged into the corporate site. No prices on this page. ----------
 const WEB_CTA = 'contact.html?kind=trial&amp;topic=web';
@@ -3309,7 +3309,7 @@ TEL：055-268-2960　FAX：055-268-2961`)}
 
 // ---------- news/<slug>.html ----------
 newsList.forEach((p, i) => {
-  const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: p.title, datePublished: p.date, image: [SITE + (p.thumb ? NA(p.thumb) : 'assets/logo.png')], mainEntityOfPage: `${SITE}news/${p.slug}.html`, author: { '@type': 'Organization', name: '株式会社メディアブレイン', url: SITE }, publisher: { '@type': 'Organization', name: '株式会社メディアブレイン', logo: { '@type': 'ImageObject', url: `${SITE}assets/logo.png` } } });
+  const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: p.title, datePublished: p.date, image: [SITE + (p.thumb ? NA(p.thumb) : 'assets/logo.png?v=20261225')], mainEntityOfPage: `${SITE}news/${p.slug}.html`, author: { '@type': 'Organization', name: '株式会社メディアブレイン', url: SITE }, publisher: { '@type': 'Organization', name: '株式会社メディアブレイン', logo: { '@type': 'ImageObject', url: `${SITE}assets/logo.png` } } });
   const nb = [newsList[i + 1], newsList[i - 1]];
   const body = nbody(p);
   page(`news/${p.slug}.html`, `${esc(p.title)}｜お知らせ`, esc(plain(p)), `<div class="phero" data-en="News"><div class="wrap">

@@ -147,7 +147,7 @@ export const jobPosting = (j, { site = 'https://www.media-b.com/', url = '' } = 
   const m = String(j.salary).match(/([\d,]+)円?(?:〜([\d,]+))?円/);
   return { '@context': 'https://schema.org', '@type': 'JobPosting', title: j.title, description: [j.lead, j.work].filter(Boolean).map((x) => '<p>' + tx(x) + '</p>').join(''), datePosted: JOB_DATE, employmentType: 'FULL_TIME', directApply: true,
     ...(url ? { url } : {}),
-    hiringOrganization: { '@type': 'Organization', name: '株式会社メディアブレイン', sameAs: site, logo: site + 'assets/logo.png' },
+    hiringOrganization: { '@type': 'Organization', name: '株式会社メディアブレイン', sameAs: site, logo: site + 'assets/logo.png?v=20261225' },
     jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', streetAddress: '下石田2-14-8', addressLocality: '甲府市', addressRegion: '山梨県', postalCode: '400-0046', addressCountry: 'JP' } },
     ...(m ? { baseSalary: { '@type': 'MonetaryAmount', currency: 'JPY', value: { '@type': 'QuantitativeValue', ...(m[2] ? { minValue: n(m[1]), maxValue: n(m[2]) } : { value: n(m[1]) }), unitText: 'MONTH' } } } : {}) };
 };

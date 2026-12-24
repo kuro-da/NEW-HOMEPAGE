@@ -4,9 +4,9 @@ const ROOT = 'C:/Users/kuroda/Desktop/CLAUDE OAK/NEW-HOMEPAGE/';
 const OUT = ROOT + 'assets/og/';
 fs.mkdirSync(OUT, { recursive: true });
 const b64 = async (buf) => 'data:image/png;base64,' + buf.toString('base64');
-const logoRed = await b64(fs.readFileSync(ROOT + 'assets/logo.png'));
+const logoRed = await b64(fs.readFileSync(ROOT + 'assets/logo.png?v=20261225'));
 // white version of logo
-const logoWhite = await b64(await sharp(ROOT + 'assets/logo.png').ensureAlpha().linear([0, 0, 0, 1], [255, 255, 255, 0]).png().toBuffer());
+const logoWhite = await b64(await sharp(ROOT + 'assets/logo.png?v=20261225').ensureAlpha().linear([0, 0, 0, 1], [255, 255, 255, 0]).png().toBuffer());
 const gpLogo = await b64(fs.readFileSync(ROOT + 'assets/gp-logo-horizontal.png'));
 
 const JP = "'Yu Gothic','YuGothic','Noto Sans JP','Meiryo',sans-serif";

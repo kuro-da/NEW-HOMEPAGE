@@ -40,7 +40,7 @@ function mb_news_cards(): array
         $tags = implode(' ', array_map(fn($t) => '#' . $t->name, get_the_tags($p->ID) ?: []));
         $out[] = [get_the_date('Y-m-d', $p), sprintf(
             '<a href="%s" class="ncard nw rv" data-c="%s"><div class="im"><img%s src="%s" alt="" loading="lazy"></div><div class="meta"><time datetime="%s">%s</time><span class="ct">%s</span></div><h3>%s</h3><div class="tg">%s</div></a>',
-            esc_url(get_permalink($p)), esc_attr($label), $img ? '' : ' class="logo-ph"', esc_url($img ?: home_url('/assets/logo.png')),
+            esc_url(get_permalink($p)), esc_attr($label), $img ? '' : ' class="logo-ph"', esc_url($img ?: home_url('/assets/logo.png?v=20261225')),
             esc_attr(get_the_date('Y-m-d', $p)), esc_html(get_the_date('y.m.d', $p)), esc_html($label), esc_html(get_the_title($p)), esc_html($tags)
         )];
     }

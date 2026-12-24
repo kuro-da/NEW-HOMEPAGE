@@ -52,7 +52,7 @@ function mb_checks(): array
     return [
         ['PHP 8.1 以上（現在 ' . PHP_VERSION . '）', PHP_VERSION_ID >= 80100, 'サーバーの管理画面でPHPのバージョンを上げてください。'],
         ['site フォルダのページ', is_file(MB_SITE_DIR . '/index.html') && is_file(MB_SITE_DIR . '/news.html'), 'テーマの中の site フォルダが、最後までアップロードされているか確認してください。'],
-        ['site フォルダの画像', is_file(MB_SITE_DIR . '/assets/logo.png') && is_dir(MB_SITE_DIR . '/sites/recruit'), 'site/assets と site/sites がアップロードされているか確認してください。'],
+        ['site フォルダの画像', is_file(MB_SITE_DIR . '/assets/logo.png?v=20261225') && is_dir(MB_SITE_DIR . '/sites/recruit'), 'site/assets と site/sites がアップロードされているか確認してください。'],
         ['パーマリンク設定', (bool) get_option('permalink_structure'), '設定 → パーマリンク で「基本」以外を選んで保存してください。'],
         ['.htaccess の表示高速化の設定', is_file($ht) && str_contains((string) file_get_contents($ht), '/site/$1'), '設定 → パーマリンク を開き、そのまま「変更を保存」を押してください。'],
         ['お問い合わせデータの保存先', mb_private_ready(), 'wp-content に書き込めるか確認してください。'],
