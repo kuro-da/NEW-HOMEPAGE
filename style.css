@@ -3326,3 +3326,26 @@ nav>ul>li.pk-sw>a::after{display:none}
 nav>ul>li.pk-sw>a.on{background:#DB1D16;color:#fff}
 nav>ul>li.pk-sw>a:not(.on):hover{background:#fdecea}
 @media (max-width:1100px){nav>ul>li.pk-sw{margin:12px 0 0;padding:0 20px}nav>ul>li.pk-sw>a{flex:1;justify-content:center;text-align:center}}
+
+/* service.html 課題から探す／商品から探す：一覧はマウスを乗せたときだけ開く（PCのみ。タッチ端末は従来どおり常に表示） */
+@media (hover:hover) and (pointer:fine){
+.svf-c{position:relative}
+.svf-ch i::after{content:" ▾";display:inline-block;transition:transform .25s}
+.svf-c:hover .svf-ch i::after,.svf-c:focus-within .svf-ch i::after{transform:rotate(180deg)}
+.svf-c>ul{position:absolute;left:-14px;right:-14px;top:100%;z-index:30;background:#fff;padding:4px 14px 8px;border-top:2px solid var(--red);box-shadow:0 18px 40px rgba(0,0,0,.14);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .22s,transform .22s,visibility 0s .22s;max-height:min(60vh,520px);overflow:auto}
+.svf-c:hover>ul,.svf-c:focus-within>ul{opacity:1;visibility:visible;transform:none;transition:opacity .22s,transform .22s,visibility 0s}
+.svf-c:hover,.svf-c:focus-within{z-index:31}
+.svf-c>ul::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
+}
+
+/* スマホのメニュー：下の項目は「＋」を押したときだけ開く（PCは従来どおり乗せたら開く） */
+.sub-tg{display:none}
+@media (max-width:1100px){
+  nav.open>ul>li:has(>.sub){position:relative}
+  nav.open>ul>li>a{padding-right:56px}
+  nav.open .sub-tg{display:block;position:absolute;right:0;top:6px;width:48px;height:48px;border:0;background:none;cursor:pointer;color:var(--red);font-size:24px;line-height:1}
+  nav.open .sub-tg::before{content:"＋";display:inline-block;transition:transform .25s}
+  nav.open li.sub-open>.sub-tg::before{transform:rotate(45deg)}
+  nav.open .sub{display:none}
+  nav.open li.sub-open>.sub{display:block}
+}

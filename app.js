@@ -10,6 +10,7 @@ const nav=document.getElementById('nav');
 const menuBtn=document.getElementById('menu');
 menuBtn?.addEventListener('click',()=>{const o=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o)});
 nav?.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');menuBtn?.setAttribute('aria-expanded','false')}});
+nav?.querySelectorAll(':scope>ul>li').forEach(li=>{const s=li.querySelector(':scope>.sub');if(!s)return;const b=document.createElement('button');b.type='button';b.className='sub-tg';b.setAttribute('aria-expanded','false');b.setAttribute('aria-label',(li.querySelector('a')?.textContent||'')+'のメニューを開く');b.addEventListener('click',()=>{const o=li.classList.toggle('sub-open');b.setAttribute('aria-expanded',o)});li.insertBefore(b,s)});
 
 // header: scrolled state (shadow, mobile dock) + reading progress line
 (()=>{
