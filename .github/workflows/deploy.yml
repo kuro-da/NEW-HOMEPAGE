@@ -92,7 +92,8 @@ jobs:
           D="${DEPLOY_DIR%/}"
           {
             cat "$RUNNER_TEMP/head.lftp"
-            printf 'cd "%s" || mkdir -p "%s"\n' "$D" "$D"
+            # フォルダが無ければ作る（既にあるときのエラーは無視）。移動は次の1回だけにする（相対パスなので2回 cd すると二重の場所を探して失敗する）
+            printf 'mkdir -p -f "%s" || echo -n ""\n' "$D"
             printf 'cd "%s"\n' "$D"
             echo 'echo "===== 送り先にフォルダを作って消せるか ====="'
             echo 'mkdir _deploy_check'
