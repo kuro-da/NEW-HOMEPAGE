@@ -87,6 +87,22 @@ jobs:
             printf 'open -u "%s" --env-password "ftp://%s"\n' "$FTP_USERNAME" "$FTP_SERVER"
           } > "$RUNNER_TEMP/head.lftp"
 
+      - name: 診断（curl で移動・フォルダ作成・送信を試す。応答だけ出す）
+        run: |
+          U="ftp://$FTP_SERVER"
+          D="$DEPLOY_DIR"
+          t() { # $1=見出し 残り=curl の引数。コマンドと応答だけを注記に1件で出す（一覧の中身は出さない：公開リポジトリのため）
+            title="$1"; shift
+            out=$(curl -sS -v -o /dev/null --ssl-reqd --user "$FTP_USERNAME:$LFTP_PASSWORD" "$@" 2>&1; echo "exit=$?")
+            msg=$(printf '%s\n' "$out" | grep -E '^(< |> |curl:|exit=)' | grep -v -E '^> (PASS|USER)' | tail -40 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+            echo "::warning title=$title::$msg"
+          }
+          echo test > "$RUNNER_TEMP/t.txt"
+          t "2 送り先の一覧" --list-only "$U/$D"
+          t "3 送り先でMKD/RMD" --list-only "$U/$D" -Q "MKD _deploy_check" -Q "RMD _deploy_check"
+          t "4 送り先へ送信と削除" -T "$RUNNER_TEMP/t.txt" --ftp-create-dirs "$U/${D}_deploy_check/t.txt" -Q "-DELE t.txt" -Q "-CWD .." -Q "-RMD _deploy_check"
+          t "5 絶対パスで一覧" --list-only "$U/%2F$D"
+
       - name: サーバーに入れるか・フォルダを作れるかを確かめる
         run: |
           D="${DEPLOY_DIR%/}"
