@@ -1,13 +1,18 @@
-# メディアブレイン HP：main に push したら、ロリポップへ FTP で自動アップロードする
+# メディアブレイン HP：main に push したら、ロリポップへ FTP(FTPS) で自動アップロードする
 #
 # ■ 最初に GitHub の Settings → Secrets and variables → Actions → New repository secret で3つ登録する
 #   FTP_SERVER    … ロリポップの FTP サーバー（例: ftp.lolipop.jp）
 #   FTP_USERNAME  … FTP アカウント（例: main.jp-media-b）
 #   FTP_PASSWORD  … FTP パスワード
 #
+# ■ しくみ（lftp を使う）
+#   送り終えたら、その commit 番号を送り先の .deploy-sha に書いておく。
+#   次からは .deploy-sha との差分（変わったファイル・消したファイル）だけを送る。
+#   .deploy-sha が無い・読めないときは全部を送る。手動実行で「全部送る」を選んでも全部送る。
+#
 # ■ 送り先とモード（下の env で切り替える）
 #   今はテスト環境（media-b/mb-test2/）に送る設定。先頭に / は付けない。
-#   本番に切り替えるときは DEPLOY_DIR と server-dir を media-b/ に、DEPLOY_MODE を production にする。
+#   本番に切り替えるときは DEPLOY_DIR を media-b/ に、DEPLOY_MODE を production にする。
 #   ※本番に切り替える前に、お問い合わせデータの保存先（inbox-lib.php / growth-leads.php）を決めること。
 #
 # ■ 手動で動かすとき：Actions タブ → 「HPをロリポップへアップロード」→ Run workflow
@@ -18,6 +23,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      full:
+        description: '差分ではなく全部のファイルを送る'
+        type: boolean
+        default: false
 
 concurrency:
   group: deploy-lolipop
@@ -26,14 +36,22 @@ concurrency:
 env:
   DEPLOY_DIR: media-b/mb-test2/
   DEPLOY_MODE: test   # test または production
+  # サーバーへ送らないもの（正規表現。lftp に渡すので \ は使わず [.] と書く）
+  EXCLUDE: '^([.]git|data/|docs/|tools/|server/|_inbox/)|^(build|check|serve|dev-form|dev-inbox|test-story)[.]mjs$|^(README|CLAUDE)[.]md$|^(lab[.]html|inbox[.]php|growth-step[.]php|growth-stop[.]php)$|(^|/)(node_modules/|[.]DS_Store$|Thumbs[.]db$)'
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
     steps:
       - name: 最新のファイルを取得
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # 前回送った commit との差分を取るため、履歴ごと取る
 
       - name: テスト環境用の設定を入れる（検索よけ・お問い合わせデータの保存先）
         if: env.DEPLOY_MODE == 'test'
@@ -51,47 +69,92 @@ jobs:
           grep -q "\[__DIR__ . '/_inbox'\]" inbox-lib.php
           grep -q "_inbox/growth-leads-data" growth-leads.php
 
-      - name: サーバーのフォルダを確認（ログイン直後の場所と、送り先の中身）
-        env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      - name: lftp を入れて、接続の設定を作る
         run: |
-          echo "===== ログイン直後の場所にあるもの ====="
-          curl -sS --ssl-reqd --list-only --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/" | head -40 || true
-          echo "===== 送り先 $DEPLOY_DIR にあるもの（先頭20件） ====="
-          curl -sS --ssl-reqd --list-only --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/$DEPLOY_DIR" | head -20 || true
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lftp > /dev/null
+          for v in FTP_SERVER FTP_USERNAME LFTP_PASSWORD; do
+            if [ -z "${!v}" ]; then echo "::error::Secret が空です: $v（FTP_PASSWORD は LFTP_PASSWORD として渡しています）"; exit 1; fi
+          done
+          # 全部の lftp で使う先頭部分（パスワードは環境変数 LFTP_PASSWORD から読む。ファイルには書かない）
+          {
+            echo 'set ftp:ssl-force true'
+            echo 'set ftp:ssl-protect-data true'
+            echo 'set net:timeout 60'
+            echo 'set net:max-retries 3'
+            echo 'set net:reconnect-interval-base 5'
+            echo 'set cmd:fail-exit true'
+            printf 'open -u "%s" --env-password "ftp://%s"\n' "$FTP_USERNAME" "$FTP_SERVER"
+          } > "$RUNNER_TEMP/head.lftp"
 
-      - name: ロリポップへアップロード（変わったファイルだけ）
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          server-dir: media-b/mb-test2/
-          timeout: 120000
-          log-level: verbose
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/node_modules/**
-            .github/**
-            data/**
-            docs/**
-            tools/**
-            build.mjs
-            check.mjs
-            serve.mjs
-            dev-form.mjs
-            dev-inbox.mjs
-            test-story.mjs
-            README.md
-            CLAUDE.md
-            lab.html
-            inbox.php
-            growth-step.php
-            growth-stop.php
-            _inbox/**
-            **/.DS_Store
-            **/Thumbs.db
+      - name: サーバーに入れるか・フォルダを作れるかを確かめる
+        run: |
+          D="${DEPLOY_DIR%/}"
+          {
+            cat "$RUNNER_TEMP/head.lftp"
+            echo 'echo "===== ログイン直後の場所 ====="'
+            echo 'pwd'
+            echo 'cls -1'
+            printf 'cd "%s" || mkdir -p "%s"\n' "$D" "$D"
+            printf 'cd "%s"\n' "$D"
+            echo 'echo "===== 送り先の中身 ====="'
+            echo 'cls -1'
+            echo 'echo "===== 送り先にフォルダを作って消せるか ====="'
+            echo 'mkdir _deploy_check'
+            echo 'rmdir _deploy_check'
+            echo 'echo "OK: フォルダを作れました"'
+          } > "$RUNNER_TEMP/check.lftp"
+          if ! lftp -f "$RUNNER_TEMP/check.lftp"; then
+            echo "::error::ロリポップへの接続か、送り先 $DEPLOY_DIR へのフォルダ作成に失敗しました。上のログのサーバーの返事（550 など）を見てください。FTP アカウントの書き込み権限・送り先フォルダの場所・ディスク容量を確認してください。"
+            exit 1
+          fi
+
+      - name: ロリポップへアップロード
+        env:
+          FULL: ${{ github.event.inputs.full }}
+        run: |
+          set -eo pipefail
+          D="${DEPLOY_DIR%/}"
+          T="$RUNNER_TEMP"
+          NOW=$(git rev-parse HEAD)
+
+          # 前回送った commit をサーバーから読む（無ければ空）
+          { cat "$T/head.lftp"; printf 'cd "%s"\n' "$D"; echo 'cat .deploy-sha'; } > "$T/sha.lftp"
+          OLD=$(lftp -f "$T/sha.lftp" 2>/dev/null | tr -dc '0-9a-f' || true)
+          echo "前回送った commit: ${OLD:-（なし）}"
+          echo "今回送る commit:   $NOW"
+
+          MODE=full
+          if [ "$FULL" != "true" ] && [ ${#OLD} -eq 40 ] && git cat-file -e "$OLD^{commit}" 2>/dev/null; then
+            MODE=diff
+          fi
+
+          { cat "$T/head.lftp"; printf 'cd "%s"\n' "$D"; } > "$T/up.lftp"
+
+          if [ "$MODE" = full ]; then
+            echo "===== 全部のファイルを送ります ====="
+            printf 'mirror -R --no-perms --no-symlinks --parallel=3 --verbose=1 --exclude "%s" ./ ./\n' "$EXCLUDE" >> "$T/up.lftp"
+          else
+            echo "===== 差分だけ送ります ====="
+            git -c core.quotepath=off diff --name-only --no-renames --diff-filter=ACMRT "$OLD" "$NOW" > "$T/up.txt"
+            git -c core.quotepath=off diff --name-only --no-renames --diff-filter=D "$OLD" "$NOW" > "$T/del.txt"
+            # テスト環境用に書き換えたファイルは毎回送る
+            if [ "$DEPLOY_MODE" = test ]; then printf '%s\n' robots.txt .htaccess inbox-lib.php growth-leads.php >> "$T/up.txt"; fi
+            grep -Ev "$EXCLUDE" "$T/up.txt" | sort -u > "$T/up2.txt" || true
+            grep -Ev "$EXCLUDE" "$T/del.txt" | sort -u > "$T/del2.txt" || true
+            if grep -q '["\\]' "$T/up2.txt" "$T/del2.txt"; then echo '::error::ファイル名に " か \ が入っていて送れません'; exit 1; fi
+            echo "送るファイル: $(wc -l < "$T/up2.txt") 件 / 消すファイル: $(wc -l < "$T/del2.txt") 件"
+            # フォルダを作ってから送る（既にあるときのエラーは無視）
+            while IFS= read -r f; do d=$(dirname "$f"); [ "$d" != . ] && echo "$d"; done < "$T/up2.txt" | sort -u | while IFS= read -r d; do
+              printf 'mkdir -p -f "%s" || echo -n ""\n' "$d"
+            done >> "$T/up.lftp"
+            while IFS= read -r f; do printf 'echo "送る: %s"\nput "%s" -o "%s"\n' "$f" "$f" "$f"; done < "$T/up2.txt" >> "$T/up.lftp"
+            while IFS= read -r f; do printf 'echo "消す: %s"\nrm "%s" || echo "（サーバーに無かった）"\n' "$f" "$f"; done < "$T/del2.txt" >> "$T/up.lftp"
+          fi
+
+          # 最後に、今回送った commit を記録する
+          echo "$NOW" > "$T/deploy-sha.txt"
+          printf 'put "%s" -o .deploy-sha\n' "$T/deploy-sha.txt" >> "$T/up.lftp"
+
+          lftp -f "$T/up.lftp"
+          echo "完了: $MODE で $NOW を $DEPLOY_DIR へ送りました"
