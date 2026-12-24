@@ -1,0 +1,133 @@
+# 本番のホームページ（https://www.media-b.com/）へ、GitHub の main を反映するボタン
+#
+# ■ 使い方
+#   1. main を更新すると、まずテスト環境（/mb-test2/）に自動で入る（deploy.yml）
+#   2. テスト環境で見た目を確かめる
+#   3. Actions タブ →「本番のホームページに反映」→ Run workflow
+#      「確認だけ（本番には送らない）」… 送るファイル・消すファイルの一覧を出すだけ
+#      「本番に反映する」            … 実際に送る
+#
+# ■ しくみ
+#   本番は WordPress のテーマ mediabrain の中の site/ を表示している。送り先はここだけ。
+#   前回反映した commit を site/.deploy-sha に書いておき、次からは変わったファイルだけを送る。
+#   何を送るかは tools/deploy/production-files.py で決めている（非公開のサイト・作業用のものは送らない）。
+#   テーマ本体（tools/wordpress-theme/）と WordPress の投稿には触らない。
+#
+# ■ 注意
+#   本番のファイルを FTP で直接直すと、次に同じファイルを更新したとき上書きされて消える。修正は GitHub に入れる。
+
+name: 本番のホームページに反映
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'どちらを行いますか'
+        type: choice
+        options:
+          - 確認だけ（本番には送らない）
+          - 本番に反映する
+        default: 確認だけ（本番には送らない）
+      full:
+        description: '変わった分だけでなく、全部のファイルを送る（ふだんは使わない）'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  DEPLOY_DIR: media-b/wp-content/themes/mediabrain/site
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+    steps:
+      - name: 最新のファイルを取得
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # 前回反映した commit との差分を取るため
+
+      - name: lftp を入れて、接続の設定を作る
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lftp > /dev/null
+          for v in FTP_SERVER FTP_USERNAME LFTP_PASSWORD; do
+            if [ -z "${!v}" ]; then echo "::error::Secret が空です: $v（LFTP_PASSWORD は FTP_PASSWORD のこと）"; exit 1; fi
+          done
+          {
+            echo 'set ftp:ssl-force true'
+            echo 'set ftp:ssl-protect-data true'
+            echo 'set net:timeout 60'
+            echo 'set net:max-retries 3'
+            echo 'set net:reconnect-interval-base 5'
+            echo 'set cmd:fail-exit true'
+            printf 'open -u "%s" --env-password "ftp://%s"\n' "$FTP_USERNAME" "$FTP_SERVER"
+            printf 'cd "%s"\n' "$DEPLOY_DIR"
+          } > "$RUNNER_TEMP/head.lftp"
+
+      - name: 送り先が本番の site フォルダか確かめる
+        run: |
+          # index.html・style.css・sites があることを確かめる。フォルダは作らない（場所を間違えたまま送らないため）
+          { cat "$RUNNER_TEMP/head.lftp"; echo 'cls -1'; } > "$RUNNER_TEMP/check.lftp"
+          if ! lftp -f "$RUNNER_TEMP/check.lftp" > "$RUNNER_TEMP/list.txt" 2> "$RUNNER_TEMP/err.txt"; then
+            echo "::error::本番のフォルダに入れませんでした: $(tail -1 "$RUNNER_TEMP/err.txt")"; exit 1
+          fi
+          for f in index.html style.css sites; do
+            if ! sed 's#/$##' "$RUNNER_TEMP/list.txt" | grep -qx "$f"; then echo "::error::送り先に $f がありません。本番の site フォルダではない可能性があるので止めました"; exit 1; fi
+          done
+          echo "送り先を確認しました: $DEPLOY_DIR"
+
+      - name: 送るファイルを選ぶ
+        id: pick
+        env:
+          FULL: ${{ inputs.full }}
+        run: |
+          { cat "$RUNNER_TEMP/head.lftp"; echo 'cat .deploy-sha'; } > "$RUNNER_TEMP/sha.lftp"
+          OLD=$(lftp -f "$RUNNER_TEMP/sha.lftp" 2>/dev/null | tr -dc '0-9a-f' || true)
+          if [ "$FULL" = true ]; then OLD=''; fi
+          O="$RUNNER_TEMP/out"
+          python3 tools/deploy/production-files.py "$O" "$OLD"
+          UP=$(wc -l < "$O/upload.txt"); DEL=$(wc -l < "$O/delete.txt"); MODE=$(cat "$O/mode.txt")
+          echo "count=$((UP + DEL))" >> "$GITHUB_OUTPUT"
+          echo "::notice title=本番に送る内容::$([ "$MODE" = full ] && echo 全部のファイル || echo 変わった分だけ) / 送る $UP 件（$(du -sh "$O" | cut -f1)）/ 消す $DEL 件 / 前回 ${OLD:-なし} / 今回 $GITHUB_SHA"
+          {
+            echo "## 送る $UP 件 / 消す $DEL 件"
+            echo '### 消すファイル'; echo '```'; cat "$O/delete.txt"; echo '```'
+            echo '### 送るファイル（先頭300件）'; echo '```'; head -300 "$O/upload.txt"; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 本番に送る
+        if: inputs.action == '本番に反映する' && steps.pick.outputs.count != '0'
+        run: |
+          O="$RUNNER_TEMP/out"
+          echo "$GITHUB_SHA" > "$RUNNER_TEMP/deploy-sha.txt"
+          {
+            cat "$RUNNER_TEMP/head.lftp"
+            # 画像・CSS を先に、ページをあとに送る（途中で画像が欠けて見えないように）
+            printf 'mirror -R --no-perms --no-symlinks --transfer-all --parallel=3 --verbose=1 "%s" .\n' "$O/assets"
+            printf 'mirror -R --no-perms --no-symlinks --transfer-all --parallel=3 --verbose=1 "%s" .\n' "$O/pages"
+            while IFS= read -r f; do printf 'rm "%s" || echo "（サーバーに無かった）"\n' "$f"; done < "$O/delete.txt"
+            printf 'put "%s" -o .deploy-sha\n' "$RUNNER_TEMP/deploy-sha.txt"
+          } > "$RUNNER_TEMP/up.lftp"
+          lftp -f "$RUNNER_TEMP/up.lftp"
+
+      - name: ホームページが開くか確かめる
+        if: inputs.action == '本番に反映する'
+        run: |
+          for p in '' style.css recruit.html contact.html sites/recruit/job_offer.html; do
+            c=$(curl -sL -m 30 -o /dev/null -w '%{http_code}' "https://www.media-b.com/$p" || true)
+            echo "$c /$p"
+            if [ "$c" != 200 ]; then echo "::error::https://www.media-b.com/$p が開けません（$c）。すぐに確認してください"; bad=1; fi
+          done
+          [ -z "$bad" ]
