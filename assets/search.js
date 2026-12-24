@@ -71,7 +71,7 @@
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   // 索引の取得。失敗したら（途中で切れた・古いものが残っている など）ブラウザの保存分を使わずに取り直す
   const getIndex = (fresh) => fetch(new URL('assets/search-index.json' + (fresh ? '?t=' + Date.now() : ''), BASE), { cache: fresh ? 'reload' : 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((j) => { if (!Array.isArray(j) || !j.length) throw new Error('empty'); return j; });
-  const load = () => DATA ? Promise.resolve(DATA) : (loading = loading || getIndex().catch(() => getIndex(true)).catch((e) => { loading = null; throw e; }).then((j) => (DATA = j.map(([u, t, c, d, h, b]) => ({ u, t, c, d, h, b, nt: norm(t), nc: norm(c), nd: norm(d), nh: norm(h), nb: norm(b) })))));
+  const load = () => DATA ? Promise.resolve(DATA) : (loading = loading || getIndex().catch(() => getIndex(true)).catch((e) => { loading = null; throw e; }).then((j) => (DATA = j.map(([u, t, c, d, h, b, th]) => ({ u, t, c, d, h, b, th: th || '', nt: norm(t), nc: norm(c), nd: norm(d), nh: norm(h), nb: norm(b) })))));
   // 戻り値は結果の配列。res.words（強調に使うことば）、res.near（言い換えた語 [元, 使った語]）、res.any（どれかの語に一致で出した）を付ける
   const search = (q) => {
     const ts = terms(q); const res = []; res.words = ts; res.near = []; res.any = false;
@@ -167,6 +167,7 @@
       const note = [...all.near.map(([a, b]) => `「${esc(a)}」は見つからなかったため、「${esc(b)}」で探しました。`), all.any ? 'すべてのことばを含むページが無かったため、どれかを含むページを出しています。' : ''].filter(Boolean).join('');
       const KW = ['複合機', 'AI', 'ホームページ', '電気代', 'セキュリティ', 'パソコン', 'ビジネスフォン', '採用', 'kintone', 'オフィス家具'];
       const U = (h) => new URL(h, BASE).href;
+      const TH = (p, c, cls) => `<span class="${cls}">${p ? `<img src="${U(p)}" alt="" loading="lazy" decoding="async">` : `<i>${esc(c || 'MEDIA BRAIN')}</i>`}</span>`;
       const ask = (t) => U('contact.html' + (t ? '?topic=' + encodeURIComponent(t) : ''));
       // 課題: ① 課題ページそのものが一致 → ② 一致した商品・サービスを「解決に使える」課題
       const byU = {}; SOL.forEach((s) => { byU['solutions/' + s[0] + '.html'] = s; });
@@ -186,20 +187,20 @@
       n.innerHTML = all.length || sols.length ? `「<b>${esc(v)}</b>」の検索結果 <b>${all.length}</b>件${note ? `<small class="sr-note">${note}</small>` : ''}`
         : `「<b>${esc(v)}</b>」に一致するページは見つかりませんでした。別のことばや、少し短いことばでお試しください。<span class="sr-kw"><small>よく探されることば</small>${KW.map((k) => `<a href="${resultsUrl(k)}">${esc(k)}</a>`).join('')}</span>`;
       const prop = (s, i) => `<article class="sp-card">
-<div class="sp-h"><span class="sp-no">PROPOSAL ${String(i + 1).padStart(2, '0')}</span>${s[7] ? `<span class="sp-cat">${esc(s[7])}</span>` : ''}</div>
+<div class="sp-top"><div class="sp-tx"><div class="sp-h"><span class="sp-no">PROPOSAL ${String(i + 1).padStart(2, '0')}</span>${s[7] ? `<span class="sp-cat">${esc(s[7])}</span>` : ''}</div>
 <h3><a href="${U('solutions/' + s[0] + '.html')}">${hl(s[1], ts)}</a></h3>
-<p class="sp-lead">${hl(s[2], ts)}</p>
+<p class="sp-lead">${hl(s[2], ts)}</p></div><a class="sp-img" href="${U('solutions/' + s[0] + '.html')}" tabindex="-1" aria-hidden="true">${TH(s[8], s[7], 'sp-th')}</a></div>
 <div class="sp-g">${s[3].length ? `<div class="sp-pain"><p class="sp-k">こんなお困りごとはありませんか</p><ul>${s[3].slice(0, 3).map((p) => `<li>${hl(p, ts)}</li>`).join('')}</ul></div>` : ''}${s[4].length ? `<div class="sp-steps"><p class="sp-k">解決の進め方</p><ol>${s[4].map((t, k) => `<li><b>STEP ${k + 1}</b><span>${esc(t)}</span></li>`).join('')}</ol></div>` : ''}</div>
 ${s[5].length ? `<div class="sp-means"><p class="sp-k">解決に使える商品・サービス</p><div>${s[5].map(([h, nm]) => `<a href="${U(h)}">${hl(nm, ts)}</a>`).join('')}</div></div>` : ''}
 <div class="sp-act"><a class="sp-b1" href="${ask(s[6])}">この課題を相談する（無料）</a><a class="sp-b2" href="${U('solutions/' + s[0] + '.html')}">解決策をくわしく見る →</a></div>
 </article>`;
-      const card = (r) => `<li><a href="${href(r)}"><span class="hs-c">${esc(r.c)}</span><h4>${hl(r.t, ts)}</h4><p>${snip(r, ts, 70)}</p></a></li>`;
-      const row = (r) => `<li><a href="${href(r)}"><span class="hs-c">${esc(r.c)}</span><h4>${hl(r.t, ts)}</h4><p>${snip(r, ts, 110)}</p><small>${esc(r.u)}</small></a></li>`;
+      const card = (r) => `<li><a href="${href(r)}">${TH(r.th, r.c, 'sr-th')}<span class="hs-c">${esc(r.c)}</span><h4>${hl(r.t, ts)}</h4><p>${snip(r, ts, 70)}</p></a></li>`;
+      const row = (r) => `<li><a href="${href(r)}">${TH(r.th, r.c, 'sr-th')}<span class="sr-rx"><span class="hs-c">${esc(r.c)}</span><h4>${hl(r.t, ts)}</h4><p>${snip(r, ts, 110)}</p><small>${esc(r.u)}</small></span></a></li>`;
       const more = (arr, f, k, cls) => `<ol class="${cls}">${arr.slice(0, k).map(f).join('')}</ol>` + (arr.length > k ? `<details class="sr-more"><summary>ほか ${arr.length - k} 件を見る</summary><ol class="${cls}">${arr.slice(k).map(f).join('')}</ol></details>` : '');
       const jump = [sols.length && ['sr-s1', '解決の提案', sols.length], prods.length && ['sr-s2', '商品・サービス', prods.length], reads.length && ['sr-s3', '事例・お役立ち情報', reads.length], rest.length && ['sr-s4', 'そのほか', rest.length]].filter(Boolean);
       let h = '';
       if (jump.length > 1) h += `<nav class="sr-jump" aria-label="検索結果の種類">${jump.map(([id, t, c]) => `<a href="#${id}">${t}<b>${c}</b></a>`).join('')}</nav>`;
-      if (sols.length) h += `<section class="sr-sec sr-prop" id="sr-s1"><p class="sr-en">SOLUTION</p><h2>「${esc(v)}」のお悩み、こう解決します</h2><p class="sr-sub">メディアブレインがお手伝いできる課題と、解決の進め方です。</p>${sols.slice(0, 3).map(prop).join('')}${sols.length > 3 ? `<div class="sp-more"><p class="sp-k">ほかにも関連する課題</p><ul>${sols.slice(3, 15).map((s) => `<li><a href="${U('solutions/' + s[0] + '.html')}">${s[7] ? `<span>${esc(s[7])}</span>` : ''}${hl(s[1], ts)}</a></li>`).join('')}</ul></div>` : ''}</section>`;
+      if (sols.length) h += `<section class="sr-sec sr-prop" id="sr-s1"><p class="sr-en">SOLUTION</p><h2>「${esc(v)}」のお悩み、こう解決します</h2><p class="sr-sub">メディアブレインがお手伝いできる課題と、解決の進め方です。</p>${sols.slice(0, 3).map(prop).join('')}${sols.length > 3 ? `<div class="sp-more"><p class="sp-k">ほかにも関連する課題</p><ul>${sols.slice(3, 15).map((s) => `<li><a href="${U('solutions/' + s[0] + '.html')}">${TH(s[8], s[7], 'sr-th')}<span class="sr-rx">${s[7] ? `<span>${esc(s[7])}</span>` : ''}<b>${hl(s[1], ts)}</b></span></a></li>`).join('')}</ul></div>` : ''}</section>`;
       if (prods.length) h += `<section class="sr-sec" id="sr-s2"><p class="sr-en">PRODUCTS &amp; SERVICES</p><h2>解決に使える商品・サービス</h2>${more(prods, card, 6, 'sr-grid')}</section>`;
       if (reads.length) h += `<section class="sr-sec" id="sr-s3"><p class="sr-en">CASES &amp; COLUMNS</p><h2>導入事例・お役立ち情報</h2>${more(reads, card, 6, 'sr-grid')}</section>`;
       if (rest.length) h += `<section class="sr-sec" id="sr-s4"><p class="sr-en">OTHERS</p><h2>そのほかのページ</h2>${more(rest, row, 5, 'sr-list')}</section>`;

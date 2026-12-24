@@ -3902,20 +3902,31 @@ ${sitemap.map((f) => `<url><loc>${f === 'index.html' ? SITE : SITE + f}</loc><la
     const desc = txt((html.match(/<meta name="description" content="([^"]*)"/i) || [])[1] || '');
     const cat = (CAT.find(([re]) => re.test(f)) || [, 'メディアブレイン'])[1];
     let hd = '', body = '';
+    // サムネイル: 本文の最初の写真（ロゴ・マーク・アイコンは除く）。サイトのトップから見たパスにする
+    let th = '';
+    {
+      const mm = (html.match(/<main[^>]*>([\s\S]*)<\/main>/i) || [])[1] || '';
+      for (const x of mm.matchAll(/<img\b[^>]*?\ssrc="([^"]+)"/gi)) {
+        const s = x[1].split('?')[0];
+        if (/^(https?:|data:)/.test(s) || /logo|mb-mark|icon|\.svg$|\.gif$|ill\//i.test(s)) continue;
+        const p = join(dirname(f), s).split('\\').join('/');
+        if (!p.startsWith('..') && existsSync(join(OUT, p))) { th = p; break; }
+      }
+    }
     if (!f.startsWith('sites/')) {
       let m = (html.match(/<main[^>]*>([\s\S]*)<\/main>/i) || [])[1] || (html.match(/<body[^>]*>([\s\S]*)<\/body>/i) || [])[1] || '';
       m = m.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|noscript|svg|nav|header|footer|form|button)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<section class="cta-band"[\s\S]*?<\/section>/, ' ').replace(/<div class="crumb">[\s\S]*?<\/div>/, ' ');
       hd = [...new Set([...m.matchAll(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/gi)].map((x) => txt(x[1])).filter(Boolean))].join(' / ').slice(0, HEAD_MAX);
       body = txt(m.replace(/<h[1-3][^>]*>[\s\S]*?<\/h[1-3]>/gi, ' ')).slice(0, /^(mbstory|news)\//.test(f) ? BODY_SHORT : BODY_MAX);
     }
-    idx.push([f, title, cat, desc, hd, body]);
+    idx.push([f, title, cat, desc, hd, body, th]);
   }
   const json = JSON.stringify(idx);
   writeFileSync(join(OUT, 'assets', 'search-index.json'), json);
   console.log(`search-index: ${idx.length} pages, ${Math.round(Buffer.byteLength(json) / 1024)}KB`);
   // 検索結果の「課題解決の提案」用（2026-12-25 黒田さん指示: 検索は課題解決にフィーチャー）。[slug, 課題, リード, 困りごと, 進め方, 使える商品・サービス[[href,名前]], 相談の関心分野, 分類]
   const SCJ = Object.fromEntries(SCATS.map(([id, ja]) => [id, ja]));
-  const sol = solutions.map((s) => [s.slug, s.title, s.lead, s.pain || [], (s.steps || []).map(([t]) => t), [...s.means.map(ITEM).filter(Boolean), ...(s.extra || [])].slice(0, 5).map(([h, n]) => [h, n]), s.topic || '', SCJ[s.cat] || '']);
+  const sol = solutions.map((s) => [s.slug, s.title, s.lead, s.pain || [], (s.steps || []).map(([t]) => t), [...s.means.map(ITEM).filter(Boolean), ...(s.extra || [])].slice(0, 5).map(([h, n]) => [h, n]), s.topic || '', SCJ[s.cat] || '', (idx.find((r) => r[0] === 'solutions/' + s.slug + '.html') || [])[6] || '']);
   writeFileSync(join(OUT, 'assets', 'search-solutions.json'), JSON.stringify(sol));
 }
 
