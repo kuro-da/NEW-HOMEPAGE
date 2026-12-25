@@ -1,32 +1,46 @@
-# 本番 site/ の画像・CSS・JS のキャッシュと圧縮（tools/deploy/production-files.py が毎回送る）
-# ページ（HTML）からの参照には中身の版（?v=）が付くので、CSS・JS は長く保存させてよい。
-# CSS の中から参照する画像などは版が付かないので、画像は 7 日にしておく。
+# 本番 site/（wp-content/themes/mediabrain/site/.htaccess）。tools/deploy/production-files.py が毎回送る
+# テーマ側の控え: tools/wordpress-theme/mediabrain/site/.htaccess（同じ内容にしておく）
+
+# ページは WordPress 経由で表示する（直接は開かせない）
+<FilesMatch "\.(html|php)$">
+<IfModule mod_authz_core.c>
+Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+Deny from all
+</IfModule>
+</FilesMatch>
+
+# 2026-12-25 速度対策: 本番のページからの参照には中身の版（?v=）が付くので、CSS・JS も長くブラウザに残してよい
+# （中身が変われば URL が変わり、すぐ新しい版が読まれる）。CSS の中から読む画像などは版が付かないので、画像は 7 日。
+# 検索用の JSON は毎回確認する。
 <IfModule mod_expires.c>
-  ExpiresActive On
-  ExpiresByType text/css "access plus 30 days"
-  ExpiresByType application/javascript "access plus 30 days"
-  ExpiresByType text/javascript "access plus 30 days"
-  ExpiresByType image/webp "access plus 7 days"
-  ExpiresByType image/jpeg "access plus 7 days"
-  ExpiresByType image/png "access plus 7 days"
-  ExpiresByType image/gif "access plus 7 days"
-  ExpiresByType image/svg+xml "access plus 7 days"
-  ExpiresByType image/x-icon "access plus 7 days"
-  ExpiresByType video/mp4 "access plus 7 days"
-  ExpiresByType font/woff2 "access plus 30 days"
-  ExpiresByType application/json "access plus 0 seconds"
+ExpiresActive On
+ExpiresByType text/css "access plus 30 days"
+ExpiresByType application/javascript "access plus 30 days"
+ExpiresByType text/javascript "access plus 30 days"
+ExpiresByType image/webp "access plus 7 days"
+ExpiresByType image/jpeg "access plus 7 days"
+ExpiresByType image/png "access plus 7 days"
+ExpiresByType image/gif "access plus 7 days"
+ExpiresByType image/svg+xml "access plus 7 days"
+ExpiresByType image/x-icon "access plus 7 days"
+ExpiresByType video/mp4 "access plus 7 days"
+ExpiresByType font/woff2 "access plus 30 days"
 </IfModule>
 <IfModule mod_headers.c>
-  <FilesMatch "\.(css|js|woff2?)$">
-    Header set Cache-Control "public, max-age=2592000"
-  </FilesMatch>
-  <FilesMatch "\.(webp|jpe?g|png|gif|svg|ico|mp4|webm)$">
-    Header set Cache-Control "public, max-age=604800"
-  </FilesMatch>
-  <FilesMatch "\.(json|xml|txt)$">
-    Header set Cache-Control "no-cache"
-  </FilesMatch>
+<FilesMatch "\.(css|js|woff2?)$">
+Header unset Expires
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+<FilesMatch "\.(webp|jpe?g|png|gif|svg|ico|mp4|webm)$">
+Header set Cache-Control "public, max-age=604800"
+</FilesMatch>
+<FilesMatch "\.(json|xml|txt)$">
+Header unset Expires
+Header set Cache-Control "no-cache"
+</FilesMatch>
 </IfModule>
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/css application/javascript text/javascript application/json image/svg+xml text/plain application/xml
+AddOutputFilterByType DEFLATE text/css application/javascript text/javascript application/json image/svg+xml text/plain application/xml
 </IfModule>
