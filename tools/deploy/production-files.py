@@ -8,6 +8,7 @@
 出力: assets/（画像・CSS など）, pages/（HTML）, upload.txt, delete.txt, mode.txt
 """
 import os
+import posixpath
 import re
 import subprocess
 import sys
@@ -18,6 +19,68 @@ UNPUBLISHED = ('chiyo', 'growth-start', 'newsletter', 'work-sound', 'zukan')
 SKIP_DIRS = ('data/', 'docs/', 'tools/', 'server/')
 SKIP_EXT = ('.php', '.mjs', '.md', '.py', '.bat', '.ps1', '.docx', '.jsonl')
 MAX_DELETE = 50   # これより多く消えるときは、間違いの可能性があるので止める
+
+# 2026-12-25 速度対策（指示「サイトが少し重い。画質は落とさずに」）:
+# 本番ではページは PHP（テーマの router.php）が出し、画像・CSS・JS は .htaccess の直通設定が効かず
+# WordPress の 302 転送を毎回通っていた。送るページの中の参照先を、テーマ内のファイルを直接指す形にし、
+# 中身から作った版（?v=）を付ける（中身が変われば URL も変わるので、ブラウザに長く保存させてよい）。
+# 画像そのものは変えない。テスト環境・社内の確認サーバーに出すファイルは変えない（本番へ送るものだけ）。
+SITE_BASE = '/wp-content/themes/mediabrain/site'
+STATIC_EXT = re.compile(r'\.(?:css|js|webp|jpe?g|png|gif|svg|ico|mp4|webm|pdf|woff2?|ttf|otf)$', re.I)
+ATTR = re.compile(
+    r'(\s(?:src|href|poster|data-src|data-poster|data-bg)=")([^"]+)(")'
+    r'|(\s(?:srcset|data-srcset)=")([^"]+)(")'
+    r"|(url\(\s*['\"]?)([^'\")]+)(['\"]?\s*\))",
+    re.I)
+HTACCESS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'site.htaccess')
+
+
+def localize_assets(page, html, tree):
+    """page（サイトのルートからのパス）の HTML の中の、画像・CSS・JS への相対参照を本番の直通 URL に書き換える"""
+    base_dir = posixpath.dirname(page)
+
+    def one(u):
+        if re.match(r'^(?:[a-z][a-z0-9+.-]*:|//|/|#|\{|\$)', u, re.I):
+            return u
+        path = re.split(r'[?#]', u, maxsplit=1)[0]
+        if not STATIC_EXT.search(path):
+            return u
+        full = posixpath.normpath(posixpath.join(base_dir, path))
+        sha = tree.get(full)
+        if not sha or full.startswith('..'):
+            return u
+        return f'{SITE_BASE}/{full}?v={sha[:8]}'
+
+    def rep(m):
+        if m.group(2) is not None:
+            return m.group(1) + one(m.group(2)) + m.group(3)
+        if m.group(5) is not None:
+            parts = []
+            for part in m.group(5).split(','):
+                bits = part.strip().split(None, 1)
+                if bits:
+                    bits[0] = one(bits[0])
+                parts.append(' '.join(bits))
+            return m.group(4) + ', '.join(parts) + m.group(6)
+        return m.group(7) + one(m.group(8)) + m.group(9)
+
+    return ATTR.sub(rep, html)
+
+
+def read_blobs(shas):
+    out = {}
+    if not shas:
+        return out
+    proc = subprocess.Popen(['git', 'cat-file', '--batch'], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+    for sha in shas:
+        proc.stdin.write((sha + '\n').encode())
+        proc.stdin.flush()
+        size = int(proc.stdout.readline().split()[2])
+        out[sha] = proc.stdout.read(size)
+        proc.stdout.read(1)
+    proc.stdin.close()
+    proc.wait()
+    return out
 
 
 def git(*args, data=None):
@@ -57,6 +120,17 @@ def main():
         if known:
             old = public_tree(old_sha)
     upload = sorted(p for p in new if old.get(p) != new[p])
+    # ページは「書き換えたあとの中身」で比べる（参照している画像・CSS が変わったページも送り直す）
+    old_has_localize = bool(old) and b'def localize_assets' in subprocess.run(['git', 'show', f'{old_sha}:tools/deploy/production-files.py'], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL).stdout
+    pages = [p for p in new if p.endswith('.html')]
+    new_html = read_blobs({new[p] for p in pages})
+    old_html = read_blobs({old[p] for p in pages if p in old}) if old_has_localize else {}
+    changed_pages = set()
+    for p in pages:
+        a = localize_assets(p, new_html[new[p]].decode('utf-8', 'replace'), new)
+        if not old_has_localize or p not in old or a != localize_assets(p, old_html[old[p]].decode('utf-8', 'replace'), old):
+            changed_pages.add(p)
+    upload = sorted(set(q for q in upload if not q.endswith('.html')) | changed_pages)
     delete = sorted(p for p in old if p not in new)
     bad = [p for p in upload + delete if re.search(r'["\\\r\n]', p)]
     if bad:
@@ -73,6 +147,8 @@ def main():
         size = int(proc.stdout.readline().split()[2])
         body = proc.stdout.read(size)
         proc.stdout.read(1)
+        if p.endswith('.html'):
+            body = localize_assets(p, body.decode('utf-8', 'replace'), new).encode('utf-8')
         dst = os.path.join(out, 'pages' if p.endswith('.html') else 'assets', *p.split('/'))
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         with open(dst, 'wb') as f:
@@ -80,6 +156,11 @@ def main():
     proc.stdin.close()
     proc.wait()
 
+    # キャッシュと圧縮の設定（site/.htaccess）。毎回送る（小さい）
+    if os.path.exists(HTACCESS):
+        with open(HTACCESS, 'rb') as f, open(os.path.join(out, 'assets', '.htaccess'), 'wb') as g:
+            g.write(f.read())
+        upload.append('.htaccess')
     for name, rows in (('upload.txt', upload), ('delete.txt', delete), ('mode.txt', ['diff' if old else 'full'])):
         with open(os.path.join(out, name), 'w', encoding='utf-8', newline='\n') as f:
             f.write(''.join(r + '\n' for r in rows))
