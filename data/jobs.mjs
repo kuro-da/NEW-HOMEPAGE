@@ -128,6 +128,16 @@ export const SUPPORT_JOB = {
   ],
 };
 
+// CS（カスタマーサービス）。2026-12-25 黒田さん指示: 年俸制 月額200,000〜250,000円、ほかの条件はセールスサポートと同じ
+const CS_WORK = '・受注・発注の処理<br>・お客様からの電話応対<br>・営業サポート<br>・その他、他部門のバックアップ・サポート等';
+const CS_SAL = '年俸制（月額 200,000〜250,000円）';
+export const CS_JOB = {
+  ...SUPPORT_JOB, k: 'cs', key: 'cs', en: 'Customer Service', name: 'CS（カスタマーサービス）', sub: '受注発注・電話応対・営業サポート',
+  lead: '受注・発注の処理、お客様からの電話応対、営業サポートなどを担当し、お客様と営業チームをつなぐ仕事です。時短社員での勤務も相談でき、未経験OKです。',
+  title: 'CS（カスタマーサービス）', salary: CS_SAL, work: CS_WORK,
+  rows: SUPPORT_JOB.rows.map(([h, v]) => [h, h === '募集職種' ? 'CS（カスタマーサービス）' : h === '仕事内容' ? CS_WORK : h === '給与' ? `<b>${CS_SAL}</b><small>時短社員は応相談</small>` : v]),
+};
+
 // ---------- 共有（build.mjs・sites/recruit/_tools/gen-recruit.mjs・試作サイトで使う。2026-11-29） ----------
 // 募集要項の最終更新日（JobPosting の datePosted。recruit.html と採用サイトの職種ページで同じ値を使う）
 export const JOB_DATE = '2026-11-27';
