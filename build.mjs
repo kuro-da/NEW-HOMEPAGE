@@ -1933,6 +1933,7 @@ ${e2ln('一人の挑戦が、誰かを支え、その支えが、また次の挑
 
 const homeHighlights = [
   ['受賞', '2025-03', '「日本でいちばん大切にしたい会社」大賞 審査員特別賞', 'book.html', 'ceo-cut-a.webp', '日本でいちばん/大切にしたい会社'],
+  ['メディア掲載', '2026-12', '月刊誌『企業実務』「事例研究」に執行役員・深澤が掲載', 'news/2026-12-kigyo-jitsumu.html', 'news/2026-12-kigyo-jitsumu-1.webp', '企業実務'],
   // 2026-12-03 Instagram の新着6件
   ['講演', '2026-11', '山梨採用サミット2026に登壇', 'news/2026-11-yamanashi-saiyo-summit.html', 'news/2026-11-yamanashi-saiyo-summit-1.webp', '山梨採用/サミット2026'],
   ['メディア掲載', '2026-11', 'WEBメディア「coki（公器）」にインタビュー掲載', 'news/2026-11-coki.html', 'news/2026-11-coki-1.webp', 'coki'],

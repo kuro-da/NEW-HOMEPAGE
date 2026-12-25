@@ -1,5 +1,22 @@
 // newsPosts: build.mjs から分離（2026-10-11）。編集後は `node build.mjs`。
 export const newsPosts = [
+  // 2026-12-25 追加: Instagram https://www.instagram.com/p/DhXCoFepV_6/ 。黒田さん指示「弊社執行役員 深澤のぞみ が」
+  { slug: "2026-12-kigyo-jitsumu", tags: ["働き方","女性活躍"], date: "2026-12-25", cat: "メディア掲載", title: "【メディア掲載】月刊誌『企業実務』2027年1月号の「事例研究」に、執行役員・深澤のぞみが掲載されました。", thumb: "2026-12-kigyo-jitsumu-1.webp", src: "https://www.instagram.com/p/DhXCoFepV_6/", body: `
+本日12月25日発売の月刊誌『企業実務』（2027年1月号）の「事例研究」コーナーに、弊社執行役員・深澤のぞみが掲載されました。
+**「週休3日制、年間休日150日など 社員の要望を制度に変える」** というテーマで、3ページにわたってメディアブレインの取り組みをご紹介いただいています。
+![](2026-12-kigyo-jitsumu-1.webp)
+## 紹介いただいた主な内容
+- 週休3日制など、休みを取りやすくする制度
+- 社員が主体となって立案した、さまざまな社内制度
+- 「社員とその家族の幸せ」を第一に考える経営理念
+経営危機をきっかけに現場の声に耳を傾け、社員が主導して制度を変えてきた歩みを、詳しく取材していただきました。
+書店やオンラインで『企業実務』を見かけられた際は、ぜひ手に取ってご覧ください。
+本件に関する取材・お問い合わせは随時受け付けております。ご希望の際は、お気軽にご連絡ください。
+お問い合わせ窓口：TEL 055-268-2960 広報担当者宛
+[info@media-b.com](mailto:info@media-b.com?subject=取材依頼・問い合せ) 件名に「取材依頼・問い合せ」とご記載ください
+▼公式 Instagram の投稿はこちら
+[https://www.instagram.com/p/DhXCoFepV_6/](https://www.instagram.com/p/DhXCoFepV_6/)
+` },
   // 2026-12-11 追加: 甲府市「女性活躍推進優良事業者・チャレンジ女性表彰」（2026年度）。写真は甲府市の紹介ページから
   { slug: "2026-12-kofu-josei-yuryo", tags: ["受賞","女性活躍"], date: "2026-12-09", cat: "お知らせ", title: "【受賞】2026年度「甲府市女性活躍推進優良事業者」に選ばれました", thumb: "2026-12-kofu-josei-yuryo-1.png", src: "https://www.city.kofu.lg.jp/nadeshiko-plus/worklifebalance/hyosho/yuryojigyosha/p008051.html", body: `
 株式会社メディアブレインは、甲府市の **2026年度「女性活躍推進優良事業者」** に選ばれました。
