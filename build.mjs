@@ -1531,7 +1531,7 @@ ${ch(3, 'Discovery', '「これは、<br><span class="nw">誰にでもできる�
 // 2026-12-23 黒田さん指示: 旧採用サイト（sites/recruit/mediabrain-data.html）の数字（休日・残業・女性管理職・有給・男女比など）を、採用のメニューから見られるように。数値を更新するときは ND を直す
 {
   const ND_NOTE = '※掲載の数値は2025年3月時点のものです（年間休日数・週休3日制・新卒採用の定着率・女性管理職比率は2026年12月時点、社員の平均年齢・平均勤続年数は2027年1月時点）。';
-  const ND = [
+  const ND = globalThis.ND_ALL = [
     ['休日・働き方', 'HOLIDAYS &amp; WORKSTYLE', [
       ['年間休日数', '140', '日以上', '過去4年間、140日以上を続けています（現在も継続中）', true],
       ['月平均の残業時間', '3.45', '時間', '月平均の所定外労働時間'],
@@ -1613,6 +1613,14 @@ ${crFlowSec}
 // 文言の根拠: 人道（data/jindo.mjs）、経営理念・心得・ブランドビジョン・スピリット（vision.html）、ENTRE 1000（e1000.html）、事業案内（business-*.html）、MBグループ（group.html）、トップの代表紹介。
 // 部下の人数・売上目標・出資や独立支援の制度などは書かない（根拠がないため）。募集要項は crReqTbl（採用サイトの既存項目＋応相談）。
 const crCards = (list) => `<div class="cr-cards">${list.map(([h, p], i) => `<div class="cr-wc rv"><i>${String(i + 1).padStart(2, '0')}</i><h3>${h}</h3><p>${p}</p></div>`).join('')}</div>`;
+// 2026-12-25 黒田さん指示「字ばかりで訴求できない」: 役割は写真付き、活躍の場・魅力は写真カード、人物像は写真＋チェックリスト、数字の帯を追加
+const CR_IMG = { 'business-bp.html': 'biz-bp-1200.jpg', 'business-am.html': 'biz-am-1200.jpg', 'business-it.html': 'biz-it-1200.jpg', 'sites/concierge/index.html': 's-web.jpg', 'business-food.html': 'biz-food-1200.jpg', 'group.html': 'brochure-group-1200.webp', 'partner.html': 'p-two.webp', 'recruit.html#why': 'p-intern.jpg', 'vision.html': 'bv-illustrat_vision.webp', 'mbstory/index.html': 'office-2026/11-group.jpg', 'e1000.html': 'e1000-redefine-failure.webp', 'book.html': 'book-cover.webp', 'jindo.html': 'book-author.webp' };
+const CR_FIT = new Set(['bv-illustrat_vision.webp', 'book-cover.webp', 'brochure-group-1200.webp']);
+const crImg = (h, alt = '') => { const f = CR_IMG[h]; return f ? `<span class="crx-im${CR_FIT.has(f) ? ' fit' : ''}"><img src="${A(f)}" alt="${alt}" loading="lazy"></span>` : ''; };
+const crNum = () => { const all = (globalThis.ND_ALL || []).flatMap((g) => g[2]); const v = (k) => all.find((x) => x[0] === k) || ['', '', '']; const items = [['グループの事業', '12', '事業', '9社のグループ'], [...v('年間休日数').slice(0, 3), '過去4年間継続'], [...v('女性管理職比率').slice(0, 3), '部長・次長・課長'], [...v('社員の平均年齢').slice(0, 3), '2027年1月時点']]; return `<section class="crx-num"><div class="wrap"><div class="crx-ng">${items.map(([k, n, u, s]) => `<a class="rv" href="recruit-data.html"><small>${k}</small><b>${n}<em>${u}</em></b><span>${s}</span></a>`).join('')}</div></div></section>`; };
+const crRoles = (list, imgs) => `<div class="crx-roles">${list.map(([h, p], i) => `<div class="crx-role rv"><span class="crx-rp">${ofi(imgs[i % imgs.length], '', '50% 40%', '(max-width:760px) 100vw, 25vw')}</span><div><i>${String(i + 1).padStart(2, '0')}</i><h3>${h}</h3><p>${p}</p></div></div>`).join('')}</div>`;
+const crWho = (list, img) => `<div class="crx-who"><div class="crx-wp rv">${ofi(img, '', '50% 40%', '(max-width:760px) 100vw, 40vw')}</div><ul class="crx-wl">${list.map(([h, p]) => `<li class="rv"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#DB1D16"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>${h}</b><span>${p}</span></div></li>`).join('')}</ul></div>`;
+const CRX_CSS = `<style>.crx-num{padding:0;background:#111;color:#fff}.crx-ng{display:grid;grid-template-columns:repeat(4,1fr)}.crx-ng a{display:block;padding:clamp(22px,3vw,36px) 18px;text-align:center;color:#fff;text-decoration:none;border-left:1px solid #2a2a2a}.crx-ng a:first-child{border-left:0}.crx-ng small{display:block;font-size:12.5px;color:#bbb;letter-spacing:.08em}.crx-ng b{display:block;font-family:var(--en);font-size:clamp(38px,4.6vw,60px);font-weight:800;line-height:1.15;color:#fff}.crx-ng b em{font-style:normal;font-size:.36em;margin-left:4px;font-family:var(--jp);font-weight:700}.crx-ng span{display:block;font-size:12px;color:#ff6b63}.crx-roles{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.crx-role{display:grid;grid-template-columns:40% 1fr;background:#fff;overflow:hidden}.crx-rp{display:block;min-height:200px}.crx-rp img{width:100%;height:100%;object-fit:cover}.crx-role>div{padding:24px 24px 26px;border-top:4px solid var(--red)}.crx-role i{font-family:var(--en);font-style:normal;color:var(--red);font-weight:800;font-size:28px;line-height:1}.crx-role h3{font-size:19px;font-weight:900;margin:8px 0 10px}.crx-role p{font-size:14px;line-height:1.9;margin:0;color:#444}.crx-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.crx-cards.c4{grid-template-columns:repeat(4,1fr)}.crx-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);text-decoration:none;color:inherit;overflow:hidden;transition:box-shadow .3s,transform .3s}.crx-card:hover{box-shadow:0 14px 34px rgba(0,0,0,.1);transform:translateY(-3px)}.crx-im{display:block;aspect-ratio:16/10;overflow:hidden;background:#f3f3f3}.crx-im img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.crx-im.fit{background:#111}.crx-im.fit img{object-fit:contain;padding:10px}.crx-card:hover .crx-im img{transform:scale(1.05)}.crx-card .tx{padding:18px 18px 20px;flex:1;display:flex;flex-direction:column}.crx-card b{font-size:16.5px;font-weight:900;line-height:1.5}.crx-card span.p{font-size:13.5px;line-height:1.85;color:#555;margin-top:8px}.crx-card i{margin-top:auto;padding-top:12px;font-style:normal;font-family:var(--en);font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--red)}.crx-who{display:grid;grid-template-columns:42% 1fr;gap:clamp(24px,4vw,56px);align-items:center}.crx-wp img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}.crx-wl{list-style:none;margin:0;padding:0;display:grid;gap:14px}.crx-wl li{display:flex;gap:14px;align-items:flex-start;background:#fff;padding:18px 20px;box-shadow:0 6px 20px rgba(0,0,0,.05)}.crx-wl svg{flex:none;margin-top:2px}.crx-wl b{display:block;font-size:17px;font-weight:900}.crx-wl span{display:block;font-size:14px;color:#555;line-height:1.8;margin-top:4px}@media (max-width:900px){.crx-ng{grid-template-columns:repeat(2,1fr)}.crx-ng a:nth-child(3){border-left:0}.crx-ng a{border-top:1px solid #2a2a2a}.crx-roles,.crx-who{grid-template-columns:1fr}.crx-cards,.crx-cards.c4{grid-template-columns:repeat(2,1fr)}}@media (max-width:560px){.crx-role{grid-template-columns:1fr}.crx-rp{aspect-ratio:16/9;min-height:0}.crx-cards,.crx-cards.c4{grid-template-columns:1fr}}</style>`;
 const CR_PAGES = [
   { file: 'recruit-career-sales.html', en: 'Sales Leader', ja: '営業部門のトップ・サブ候補',
     title: 'キャリア採用｜営業部門のトップ・サブ候補', desc: 'メディアブレインのキャリア採用。営業部長・副部長クラスの候補を募集しています。給与・待遇は応相談。山梨県甲府市。',
@@ -1656,6 +1664,7 @@ for (const c of CR_PAGES) {
 <h2 class="cr-h rv"><small>キャリア採用｜${c.ja}</small>${c.h}</h2>
 <p class="cr-lead rv">${c.lead}</p>
 <div class="cr-hb rv"><a class="btn white" href="${ENTRY_JOB('career-' + c.file.replace(/^recruit-career-|.html$/g, ''))}">この職種にエントリー →</a><a class="btn line-w" href="${TALK_URL}">まずは話を聞いてみる（カジュアル面談）</a><a class="btn line-w" href="#cr-req">募集要項を見る</a></div></div></section>
+${crNum()}${CRX_CSS}
 
 <section class="cr-msg"><div class="wrap">${sh('Message', '代表・黒田の言葉から')}
 <div class="cr-mg"><div class="cr-mi rv">${ofi(c.msgImg[0], c.msgImg[1], c.msgImg[2], '(max-width:760px) 100vw, 40vw')}</div>
@@ -1666,17 +1675,17 @@ for (const c of CR_PAGES) {
 <div class="cr-qs">${c.quotes.map(([q, s, h]) => crQ(q, s, h)).join('')}</div></div></section>
 
 <section class="soft"><div class="wrap">${sh('Role', '期待する役割')}
-${crCards(c.roles)}</div></section>
+${crRoles(c.roles, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].filter((n) => ![c.hero[0], c.msgImg[0], c.cta[0]].includes(n)))}</div></section>
 ${c.fields ? `
 <section><div class="wrap">${sh('Fields', '活躍の場（事業・グループ会社）', 'group.html')}
-<div class="grid3 cr-biz">${[['business-bp.html', 'オフィス機器・サプライ卸売（ビジネスパートナー）'], ['business-am.html', 'オフィスコンサルティング（法人直販）'], ['business-it.html', 'ICT（デジタルソリューション）'], ['sites/concierge/index.html', 'Web（MBコンシェル）'], ['business-food.html', '飲食事業部'], ['group.html', `MBグループ（${GROUP_COS.filter((g) => g.id !== 'mediabrain').map((g) => g.short || g.name).join('・')}）`]].map(([h, b]) => `<a href="${h}" class="bz-link rv"><b>${b}</b><i>VIEW</i></a>`).join('')}</div></div></section>` : ''}
+<div class="crx-cards">${[['business-bp.html', 'オフィス機器・サプライ卸売（ビジネスパートナー）'], ['business-am.html', 'オフィスコンサルティング（法人直販）'], ['business-it.html', 'ICT（デジタルソリューション）'], ['sites/concierge/index.html', 'Web（MBコンシェル）'], ['business-food.html', '飲食事業部'], ['group.html', `MBグループ（${GROUP_COS.filter((g) => g.id !== 'mediabrain').map((g) => g.short || g.name).join('・')}）`]].map(([h, b]) => `<a href="${h}" class="crx-card rv">${crImg(h)}<span class="tx"><b>${b}</b><i>VIEW →</i></span></a>`).join('')}</div></div></section>` : ''}
 
 <section${c.fields ? ' class="soft"' : ''}><div class="wrap">${sh('Who We Want', '求める経験・人物像')}
-${crCards(c.who)}
+${crWho(c.who, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].filter((n) => ![c.hero[0], c.msgImg[0], c.cta[0]].includes(n)).at(-2))}
 <p class="note rv" style="margin-top:18px;font-size:13px;color:var(--mute)">すべてに当てはまらなくてもかまいません。まずはお話ししましょう。${c.note || ''}</p></div></section>
 
 <section${c.fields ? '' : ' class="soft"'}><div class="wrap">${sh('Attraction', 'このポジションの魅力')}
-<div class="grid4">${c.merit.map(([h, b, p]) => `<a href="${h}" class="bz-link rv"><b>${b}</b><span>${p}</span><i>VIEW</i></a>`).join('')}</div></div></section>
+<div class="crx-cards c4">${c.merit.map(([h, b, p]) => `<a href="${h}" class="crx-card rv">${crImg(h)}<span class="tx"><b>${b}</b><span class="p">${p}</span><i>VIEW →</i></span></a>`).join('')}</div></div></section>
 
 <section class="soft" id="cr-req"><div class="wrap">${sh('Requirements', '募集要項')}
 ${crReqTbl(['募集ポジション', `${c.ja}<small>管理職・スペシャリスト・幹部クラスのポジションです。</small>`])}</div></section>
