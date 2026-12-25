@@ -373,24 +373,26 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
 // selfcheck.html: チェックした課題を一覧に出す（入力内容は送信しない）
 (() => {
   const f = document.getElementById('sck'); if (!f) return;
-  const r = document.getElementById('sck-r'), ul = r.querySelector('ol'), n = r.querySelector('.sck-n b'), go = document.getElementById('sck-go');
+  const r = document.getElementById('sck-r'), ul = r.querySelector('ol, ul'), n = r.querySelector('.sck-n b'), go = document.getElementById('sck-go');
   const top = (a) => { const m = {}; a.forEach((v) => { m[v] = (m[v] || 0) + 1; }); return Object.keys(m).sort((x, y) => m[y] - m[x])[0] || ''; };
   const up = () => {
     const c = [...f.querySelectorAll('input:checked')]; n.textContent = c.length;
-    ul.innerHTML = ''; c.forEach((i) => { const li = document.createElement('li'), a = document.createElement('a'), sm = document.createElement('small'); a.href = `solutions/${i.value}.html`; sm.textContent = i.dataset.c; a.append(sm, i.dataset.t); li.append(a); if (i.dataset.f) { const p = document.createElement('p'); p.textContent = '最初の一歩：' + i.dataset.f; li.append(p); } ul.append(li); });
+    ul.innerHTML = ''; c.forEach((i) => { const li = document.createElement('li'), a = document.createElement('a'), sm = document.createElement('small'); a.href = i.dataset.href || `solutions/${i.value}.html`; sm.textContent = i.dataset.c; a.append(sm, i.dataset.t); li.append(a); if (i.dataset.f) { const p = document.createElement('p'); p.textContent = '最初の一歩：' + i.dataset.f; li.append(p); } ul.append(li); });
     r.classList.toggle('on', c.length > 0);
     // 相談フォームへ: 種別・関心分野は選んだ課題で一番多いもの。選んだ項目（8件まで）は内容欄の書き出しに使う
     const kinds = c.map((i) => i.dataset.k), q = new URLSearchParams({ kind: !c.length || kinds.includes('consult') ? 'consult' : top(kinds), topic: top(c.map((i) => i.dataset.tp)) });
     if (c.length) q.set('sc', c.slice(0, 8).map((i) => i.value).join(','));
-    go.href = 'contact.html?' + q;
-    try { sessionStorage.setItem('sck', c.slice(0, 8).map((i) => `・${i.dataset.p}（${i.dataset.c}）`).join('\n')); } catch (_) {}
+    if (go) go.href = 'contact.html?' + q;
+    if (go) try { sessionStorage.setItem('sck', c.slice(0, 8).map((i) => `・${i.dataset.p}（${i.dataset.c}）`).join('\n')); } catch (_) {}
   };
   f.addEventListener('change', up); up();
   // GA4: セルフチェックの完了（結果から相談・課題ページへ進んだとき。1回だけ）
   let sent = false;
   r.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a || sent || a.classList.contains('sck-x')) return; const c = [...f.querySelectorAll('input:checked')]; if (!c.length) return; sent = true; dl('selfcheck_complete', { count: c.length, cats: [...new Set(c.map((i) => i.closest('.sck-g')?.id.replace('sk-', '')))].join(','), next: a.id === 'sck-go' ? 'contact' : 'solution' }); });
   // 2段階: STEP1 で分野を選ぶと、その分野のチェックリストだけを出す（JSが動かない環境では全分野を並べたまま）
-  const pick = document.getElementById('sck-pick'), gs = [...f.querySelectorAll('.sck-g')], tiles = [...pick.querySelectorAll('[data-cat]')];
+  // ai-dev.html の AIチェックは1段階だけ（STEP1 の分野選びが無い）
+  const pick = document.getElementById('sck-pick'); if (!pick) return;
+  const gs = [...f.querySelectorAll('.sck-g')], tiles = [...pick.querySelectorAll('[data-cat]')];
   const count = () => tiles.forEach((t) => { const k = f.querySelectorAll(`#sk-${t.dataset.cat} input:checked`).length; t.querySelector('[data-n]').textContent = k ? `・${k}件選択` : ''; t.classList.toggle('has', k > 0); });
   const show = (id, scroll) => {
     const g = gs.find((x) => x.id === 'sk-' + id);
