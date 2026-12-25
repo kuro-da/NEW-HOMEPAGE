@@ -37,7 +37,7 @@ const IM = (p) => ({ src: p });
 const WALL = [
   [OF(4), 'まずやってみる'], [IM('story/crop/202606-p2-1.jpg')], [IM('business/food-marimo-1.jpg')], [IM('story/crop/202603-p1-1.jpg'), '思いあう'], [OF(2)], [IM('works/medicos-1-1200.jpg')], [OF(7), '笑顔を絶やさない'],
   [IM('story/crop/202604-p5-1.jpg')], [OF(3)], [IM('business/food-yakiniku-1200.jpg'), 'やりぬく'], [OF(8)], [IM('story/crop/202602-p5-1.jpg')], [OF(6), '感謝'], [IM('business/food-kitchencar-1200.jpg')],
-  [OF(9)], [IM('story/crop/202608-p2-1.jpg'), '素直'], [OF(10)], [IM('news/2026-08-medicos-ninja-japan-cup-4-1200.jpg')], [OF(5), '明るく'], [IM('story/crop/202605-p1-1.jpg')], [OF(1)],
+  [OF(9)], [IM('story/crop/202608-p2-1.jpg'), '素直'], [OF(10)], [IM('group-ill/erfolg-team-1200.jpg')], [OF(5), '明るく'], [IM('story/crop/202605-p1-1-wg.jpg')], [OF(1)],
 ];
 // 最初の動きで中央に重なる12枚（大きい写真だけ）
 const INTRO = [OF(4), IM('business/food-marimo-1.jpg'), OF(2), IM('works/medicos-1-1200.jpg'), OF(7), IM('business/food-yakiniku-1200.jpg'), OF(3), IM('story/crop/202606-p2-1.jpg'), OF(8), IM('business/food-kitchencar-1200.jpg'), OF(6), OF(10)];
