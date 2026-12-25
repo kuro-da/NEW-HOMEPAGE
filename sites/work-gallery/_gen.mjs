@@ -83,11 +83,13 @@ const FOOD = [
 // メディコスの求人（2026-12-25 黒田さん指示）: 忍者ナイン（体力測定業務も）とサッカー（勤務地 長野県佐久市）。
 // 応募はこのページのフォームから。送り先は info@mb-medicos.com・ako@mb-medicos.com（テーマの _site=medicos-entry）
 const MEDICOS_JOBS = [
-  ['NINJA NINE', '忍者ナインのインストラクター', ['忍者ナインのインストラクター', '企業様を訪問して、体力測定を行う（体力測定業務）', '体力測定を広げるための周知活動', 'リズムジャンプの普及活動 など']],
-  ['SOCCER', 'サッカーコーチ', ['勤務地：長野県佐久市', '勤務時間などは応相談', 'メディアブレインの業務をしながら、サッカーコーチをすることもできます']],
+  ['NINJA NINE', '忍者ナインの<br>インストラクター', '../medicos/index.html#ninja', 'メディコスの忍者ナイン', ['忍者ナインのインストラクター', '企業様を訪問して、体力測定を行う（体力測定業務）', '体力測定を広げるための周知活動', 'リズムジャンプの普及活動 など']],
+  ['SOCCER', 'サッカーコーチ', 'https://erfolg-yamanashi.com/e-nagano/', 'エアフォルク長野のサイト', ['勤務地：長野県佐久市', '勤務時間などは応相談', 'メディアブレインの業務をしながら、サッカーコーチをすることもできます']],
 ];
 const MEDICOS_OPT = ['忍者ナインのインストラクター（体力測定業務も）', 'サッカーコーチ（長野県佐久市）', 'まずは話を聞いてみたい'];
-const MF_CSS = `<style>.wg-mj{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}.wg-mj>div{padding:20px 22px;background:#17171a;border-top:3px solid var(--red)}.wg-mj em{display:block;font-style:normal;font-size:11px;letter-spacing:.2em;font-weight:700;color:#ff5a53}.wg-mj h4{margin:4px 0 10px;font-size:18px;font-weight:900}.wg-mj ul{border-top:0}.wg-mj li{padding:8px 0 8px 18px;font-size:14px;border-bottom:1px solid #2a2a2e}.wg-mj li:last-child{border-bottom:0}.wg-mj li::before{width:8px;height:8px}
+// 外部サイトへのリンク（別タブ）
+const LK = (url, t) => `<a class="wg-lk" href="${url}" target="_blank" rel="noopener">${t} ↗</a>`;
+const MF_CSS = `<style>.wg-lk{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:8px 14px;border:1px solid #3a3a40;color:#fff;font-size:13px;font-weight:700;text-decoration:none}.wg-lk:hover{border-color:var(--red);color:#ff5a53}.wg-lks{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 14px}.wg-lks .wg-lk{margin-top:0}.wg-mj{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}.wg-mj>div{padding:20px 22px;background:#17171a;border-top:3px solid var(--red)}.wg-mj em{display:block;font-style:normal;font-size:11px;letter-spacing:.2em;font-weight:700;color:#ff5a53}.wg-mj h4{margin:4px 0 10px;font-size:18px;font-weight:900}.wg-mj ul{border-top:0}.wg-mj li{padding:8px 0 8px 18px;font-size:14px;border-bottom:1px solid #2a2a2e}.wg-mj li:last-child{border-bottom:0}.wg-mj li::before{width:8px;height:8px}
 .wg-mf{margin-top:22px;background:#17171a;border:1px solid #2a2a2e}.wg-mf>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 20px;background:var(--red);color:#fff;font-weight:900;font-size:16px}.wg-mf>summary::-webkit-details-marker{display:none}.wg-mf[open]>summary{background:#2a2a2e}.wg-mf form{display:grid;gap:14px;padding:22px}.wg-mf label{display:block;font-size:13px;font-weight:700}.wg-mf label>input,.wg-mf label>select,.wg-mf label>textarea{display:block;margin-top:6px}.wg-mf .rq,.wg-mf .an{display:inline-block;vertical-align:1px}.wg-mf .rq{margin-left:6px;padding:1px 6px;font-size:10px;background:var(--red);color:#fff}.wg-mf .an{margin-left:6px;font-size:10px;color:#9a9aa2}.wg-mf input,.wg-mf select,.wg-mf textarea{width:100%;padding:11px 12px;font:inherit;font-size:15px;color:#fff;background:#0e0e10;border:1px solid #3a3a40;border-radius:0}.wg-mf .ag{display:flex;align-items:center;gap:8px}.wg-mf .ag input{width:auto}.wg-mf .ag a{color:#fff;text-decoration:underline}.wg-mf button{justify-self:center;padding:14px 48px;font:inherit;font-weight:900;color:#fff;background:var(--red);border:0;cursor:pointer}.wg-mf .nt{margin:0;font-size:12px;color:#9a9aa2}
 #group .wg-med{align-items:start}#group .wg-mim{position:sticky;top:90px}@media(max-width:760px){.wg-mj{grid-template-columns:1fr}#group .wg-mim{position:static}}</style>`;
 // グループ会社の求人の応募フォーム（その場で開く）。key は テーマ側の _site（送り先は inc/forms.php の MB_FORM_DEFAULTS）
@@ -218,11 +220,13 @@ ${x.jobs || ''}
 <h3 class="wg-biz-h rv">グループ会社で、<em>リズム</em>を奏でる。</h3>
 <div class="wg-med rv"><span class="wg-mim" style="display:grid;gap:6px;aspect-ratio:auto"><img src="${A('news/ninja-nine-hayaku-card.jpg')}" style="aspect-ratio:16/10" alt="メディコスの忍者ナイン" loading="lazy" decoding="async"><img src="${A('group-ill/erfolg-team-1200.jpg')}" alt="エアフォルク山梨・長野" loading="lazy" decoding="async" style="aspect-ratio:16/10;object-position:50% 45%"></span>
 <div><small>株式会社メディコス</small><b>体を動かす楽しさを、子どもと企業に。</b>
-<div class="wg-mj">${MEDICOS_JOBS.map(([k, h, li]) => `<div><em>${k}</em><h4>${h}</h4><ul>${li.map((m) => `<li>${m}</li>`).join('')}</ul></div>`).join('')}</div>
+<p class="wg-lks">${LK('https://mb-medicos.com/', 'メディコスのサイト')}</p>
+<div class="wg-mj">${MEDICOS_JOBS.map(([k, h, url, lt, li]) => `<div><em>${k}</em><h4>${h}</h4><ul>${li.map((m) => `<li>${m}</li>`).join('')}</ul>${LK(url, lt)}</div>`).join('')}</div>
 <dl class="wg-terms"><dt>待遇</dt><dd>${TERMS_FULL}</dd><dd>${TERMS_PART}</dd></dl>
 ${entryForm(MEDICOS_ENTRY, 0, x.privacy || '../recruit/privacy.html')}</div></div>
-<div class="wg-med rv" id="sanshido"><span class="wg-mim" style="display:grid;gap:6px;aspect-ratio:auto"><img src="${A('stock/pk-school-1.webp')}" alt="小学校の授業のようす" loading="lazy" decoding="async" style="aspect-ratio:16/10"><img src="${A('stock/g-school.jpg')}" alt="学校の教室" loading="lazy" decoding="async" style="aspect-ratio:16/10"></span>
+<div class="wg-med rv" id="sanshido"><span class="wg-mim" style="display:grid;gap:6px;aspect-ratio:auto"><img src="${A('group-ill/sanshido-gaikan-1200.webp')}" alt="山紫堂の外観（甲府市下石田）" loading="lazy" decoding="async" style="aspect-ratio:16/10"><img src="${A('stock/pk-school-1.webp')}" alt="学校の授業のようす" loading="lazy" decoding="async" style="aspect-ratio:16/10"></span>
 <div><small>株式会社山紫堂</small><b>教材で、学校と子どもたちを支える。</b>
+<p class="wg-lks">${LK('https://sanshido.net/', '山紫堂のサイト')}</p>
 <p style="margin:0 0 14px;font-size:14px;line-height:1.9;color:#c9c9cf">昭和27年創業。教育図書・教材を核に、県内の小・中学校をトータルにサポートしています。私たちと共に、子どもたちの明るい未来をつくりませんか。</p>
 <div class="wg-mj" style="grid-template-columns:1fr"><div><em>SALES</em><h4>営業（教材の納品・ご案内）</h4><ul>${SANSHIDO_JOB.map((m) => `<li>${m}</li>`).join('')}</ul></div></div>
 <dl class="wg-sj">${SANSHIDO_TERMS.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
