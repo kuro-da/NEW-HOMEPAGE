@@ -221,7 +221,7 @@ ${x.jobs || ''}
 <div class="wg-mj">${MEDICOS_JOBS.map(([k, h, li]) => `<div><em>${k}</em><h4>${h}</h4><ul>${li.map((m) => `<li>${m}</li>`).join('')}</ul></div>`).join('')}</div>
 <dl class="wg-terms"><dt>待遇</dt><dd>${TERMS_FULL}</dd><dd>${TERMS_PART}</dd></dl>
 ${entryForm(MEDICOS_ENTRY, 0, x.privacy || '../recruit/privacy.html')}</div></div>
-<div class="wg-med rv" id="sanshido"><span class="wg-mim" style="aspect-ratio:auto;background:#f4f1f7;display:grid;place-items:center"><img src="${A('group-ill/sanshido.webp')}" alt="山紫堂（教育図書・教材）" loading="lazy" decoding="async" style="width:80%;aspect-ratio:1;object-fit:contain"></span>
+<div class="wg-med rv" id="sanshido"><span class="wg-mim" style="display:grid;gap:6px;aspect-ratio:auto"><img src="${A('stock/pk-school-1.webp')}" alt="小学校の授業のようす" loading="lazy" decoding="async" style="aspect-ratio:16/10"><img src="${A('stock/pk-school-2.webp')}" alt="教材を使って学ぶ子どもたち" loading="lazy" decoding="async" style="aspect-ratio:16/10"></span>
 <div><small>株式会社山紫堂</small><b>教材で、学校と子どもたちを支える。</b>
 <p style="margin:0 0 14px;font-size:14px;line-height:1.9;color:#c9c9cf">昭和27年創業。教育図書・教材を核に、県内の小・中学校をトータルにサポートしています。私たちと共に、子どもたちの明るい未来をつくりませんか。</p>
 <div class="wg-mj" style="grid-template-columns:1fr"><div><em>SALES</em><h4>営業（教材の納品・ご案内）</h4><ul>${SANSHIDO_JOB.map((m) => `<li>${m}</li>`).join('')}</ul></div></div>
