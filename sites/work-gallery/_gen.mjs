@@ -115,11 +115,11 @@ const MEDICOS_JOBS = [
 const MEDICOS_OPT = ['忍者ナインのインストラクター（体力測定業務も）', 'サッカーコーチ（長野県佐久市）', 'まずは話を聞いてみたい'];
 // 外部サイトへのリンク（別タブ）
 const LK = (url, t) => `<a class="wg-lk" href="${url}" target="_blank" rel="noopener">${t} ↗</a>`;
-const MF_CSS = `<style>.wg-lk{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:8px 14px;border:1px solid #3a3a40;color:#fff;font-size:13px;font-weight:700;text-decoration:none}.wg-lk:hover{border-color:var(--red);color:#ff5a53}.wg-lks{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 14px}.wg-lks .wg-lk{margin-top:0}.wg-mj{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}.wg-mj>div{padding:20px 22px;background:#17171a;border-top:3px solid var(--red)}.wg-mj em{display:block;font-style:normal;font-size:11px;letter-spacing:.2em;font-weight:700;color:#ff5a53}.wg-mj h4{margin:4px 0 10px;font-size:18px;font-weight:900}.wg-mj ul{border-top:0}.wg-mj li{padding:8px 0 8px 18px;font-size:14px;border-bottom:1px solid #2a2a2e}.wg-mj li:last-child{border-bottom:0}.wg-mj li::before{width:8px;height:8px}
+const MF_CSS = `<style>.wg-shop{display:flex;flex-direction:column}.wg-shop>p{padding-bottom:18px}.wg-ap{margin:auto 24px 0;padding:12px 14px;background:var(--red);color:#fff;font-size:14px;font-weight:900;text-align:center;text-decoration:none}.wg-ap:hover{opacity:.85}.wg-lk{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:8px 14px;border:1px solid #3a3a40;color:#fff;font-size:13px;font-weight:700;text-decoration:none}.wg-lk:hover{border-color:var(--red);color:#ff5a53}.wg-lks{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 14px}.wg-lks .wg-lk{margin-top:0}.wg-mj{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}.wg-mj>div{padding:20px 22px;background:#17171a;border-top:3px solid var(--red)}.wg-mj em{display:block;font-style:normal;font-size:11px;letter-spacing:.2em;font-weight:700;color:#ff5a53}.wg-mj h4{margin:4px 0 10px;font-size:18px;font-weight:900}.wg-mj ul{border-top:0}.wg-mj li{padding:8px 0 8px 18px;font-size:14px;border-bottom:1px solid #2a2a2e}.wg-mj li:last-child{border-bottom:0}.wg-mj li::before{width:8px;height:8px}
 .wg-mf{margin-top:22px;background:#17171a;border:1px solid #2a2a2e}.wg-mf>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 20px;background:var(--red);color:#fff;font-weight:900;font-size:16px}.wg-mf>summary::-webkit-details-marker{display:none}.wg-mf[open]>summary{background:#2a2a2e}.wg-mf form{display:grid;gap:14px;padding:22px}.wg-mf label{display:block;font-size:13px;font-weight:700}.wg-mf label>input,.wg-mf label>select,.wg-mf label>textarea{display:block;margin-top:6px}.wg-mf .rq,.wg-mf .an{display:inline-block;vertical-align:1px}.wg-mf .rq{margin-left:6px;padding:1px 6px;font-size:10px;background:var(--red);color:#fff}.wg-mf .an{margin-left:6px;font-size:10px;color:#9a9aa2}.wg-mf input,.wg-mf select,.wg-mf textarea{width:100%;padding:11px 12px;font:inherit;font-size:15px;color:#fff;background:#0e0e10;border:1px solid #3a3a40;border-radius:0}.wg-mf .ag{display:flex;align-items:center;gap:8px}.wg-mf .ag input{width:auto}.wg-mf .ag a{color:#fff;text-decoration:underline}.wg-mf button{justify-self:center;padding:14px 48px;font:inherit;font-weight:900;color:#fff;background:var(--red);border:0;cursor:pointer}.wg-mf .nt{margin:0;font-size:12px;color:#9a9aa2}
 #group .wg-med{align-items:start}#group .wg-mim{position:sticky;top:90px}@media(max-width:760px){.wg-mj{grid-template-columns:1fr}#group .wg-mim{position:static}}</style>`;
 // グループ会社の求人の応募フォーム（その場で開く）。key は テーマ側の _site（送り先は inc/forms.php の MB_FORM_DEFAULTS）
-const entryForm = ({ key, co, opts, style = true, styles = ['フルタイム', '時短', '相談したい'] }, formJs, privacy) => `<details class="wg-mf" id="${key}"><summary>${co}の求人に応募する →</summary>
+const entryForm = ({ key, co, opts, style = true, styles = ['フルタイム', '時短', '相談したい'], sum }, formJs, privacy) => `<details class="wg-mf" id="${key}"><summary>${sum || `${co}の求人に応募する →`}</summary>
 <form action="form.php" method="post" data-site-form="${key}" aria-label="${co}の求人 応募フォーム">
 <input type="hidden" name="_site" value="${key}">
 <label>応募する仕事<span class="rq">必須</span><select name="job" required><option value="">選択してください</option>${opts.map((o) => `<option>${o}</option>`).join('')}</select></label>
@@ -134,7 +134,7 @@ ${style ? `<label>働き方<span class="an">任意</span><select name="style"><o
 <button type="submit">応募する</button>
 </form></details>`;
 // 飲食事業の求人（メディアブレインの飲食事業部）。送り先はテーマの food-entry（未設定なら info@media-b.com）
-const FOOD_ENTRY = { key: 'food-entry', co: 'メディアブレイン 飲食事業', opts: ['marimo café & dining（カフェ＆ダイニング）', '肉処 千与（焼肉店）', '肉処 千代（キッチンカー・パート／アルバイト）', 'まずは話を聞いてみたい'], styles: ['フルタイム', '時短', 'パート／アルバイト', '相談したい'] };
+const FOOD_ENTRY = { key: 'food-entry', co: 'メディアブレイン 飲食事業', opts: ['marimo café & dining（カフェ＆ダイニング）', '肉処 千与（焼肉店）', '肉処 千代（キッチンカー・パート／アルバイト）', 'まずは話を聞いてみたい'], styles: ['フルタイム', '時短', 'パート／アルバイト', '相談したい'], sum: '応募フォームを開く（お店はフォームで選べます）' };
 const MEDICOS_ENTRY = { key: 'medicos-entry', co: '株式会社メディコス', opts: MEDICOS_OPT };
 // 山紫堂の求人（2026-12-25 黒田さん指示。ハローワーク求人票 令和8年12月15日受付の内容）。応募の送り先は求人票の採用担当（sanshido-biz@jeans.ocn.ne.jp）
 const SANSHIDO_ENTRY = { key: 'sanshido-entry', co: '株式会社山紫堂', opts: ['営業（小・中学校への教材の納品・ご案内）', 'まずは話を聞いてみたい'], style: false };
@@ -240,7 +240,7 @@ ${x.jobs || ''}
 <p class="wg-biz-k rv">FOOD &amp; DINING</p>
 <h3 class="wg-biz-h rv">飲食事業で、<em>彩</em>を創る。</h3>
 <p class="wg-biz-l rv">食を通じて、人と人、人と地域をつなぎます。</p>
-<div class="wg-shops">${FOOD.map(([n, t, im, p]) => `<div class="wg-shop rv"><span class="wg-sim"><img src="${A(im)}" alt="${esc(n)}" loading="lazy" decoding="async"></span><small>${t}</small><b>${esc(n)}</b><p>${p}</p></div>`).join('')}</div>
+<div class="wg-shops">${FOOD.map(([n, t, im, p], i) => `<div class="wg-shop rv"><span class="wg-sim"><img src="${A(im)}" alt="${esc(n)}" loading="lazy" decoding="async"></span><small>${t}</small><b>${esc(n)}</b><p>${p}</p><a class="wg-ap" href="#food-entry" data-pick="${esc(FOOD_ENTRY.opts[i])}">${esc(n)}に応募する →</a></div>`).join('')}</div>
 ${SJ(FOOD_TERMS)}
 ${entryForm(FOOD_ENTRY, 0, x.privacy || '../recruit/privacy.html')}</div>
 
@@ -259,7 +259,7 @@ ${entryForm(MEDICOS_ENTRY, 0, x.privacy || '../recruit/privacy.html')}</div></di
 <p style="margin:0 0 14px;font-size:14px;line-height:1.9;color:#c9c9cf">昭和27年創業。教育図書・教材を核に、県内の小・中学校をトータルにサポートしています。私たちと共に、子どもたちの明るい未来をつくりませんか。</p>
 <div class="wg-mj" style="grid-template-columns:1fr"><div><em>SALES</em><h4>営業（教材の納品・ご案内）</h4><ul>${SANSHIDO_JOB.map((m) => `<li>${m}</li>`).join('')}</ul></div></div>
 ${SJ(SANSHIDO_TERMS)}
-${entryForm(SANSHIDO_ENTRY, 0, x.privacy || '../recruit/privacy.html')}</div></div></div>${MF_CSS}${SJ_CSS}<script src="${x.formJs || '../recruit/assets/site-form.js'}" defer></script>
+${entryForm(SANSHIDO_ENTRY, 0, x.privacy || '../recruit/privacy.html')}</div></div></div>${MF_CSS}${SJ_CSS}<script src="${x.formJs || '../recruit/assets/site-form.js'}" defer></script><script>document.addEventListener('click',(e)=>{const a=e.target.closest&&e.target.closest('a[data-pick]');if(!a)return;e.preventDefault();const d=document.querySelector(a.getAttribute('href'));if(!d)return;d.open=true;const s=d.querySelector('select[name=job]');if(s)s.value=a.dataset.pick;d.scrollIntoView({behavior:'smooth',block:'start'});})</script>
 
 <div class="zk-btns rv"><a class="zk-b" href="${ENTRY}">エントリーする →</a><a class="zk-b line" href="job_offer.html?job=talk#entry">まずは話を聞いてみる（カジュアル面談）</a><a class="zk-b line" href="shinsotsu.html">新卒採用</a><a class="zk-b line" href="career.html">キャリア採用（リーダー候補）</a></div></div></section>
 
