@@ -273,6 +273,7 @@ const TEAMS = [
   const navGroups = (cls = '') => NAV.map(([jp, en, items]) => `<div${cls}><p>${en}　${jp}</p>${items.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div>`).join('');
   const TEAMS3 = TEAMS.map(([, t, , d, , , ims]) => [t, d, ims[0]]);
   const html = galleryHtml(GA, {
+    formJs: 'assets/site-form.js', privacy: 'privacy.html', // メディコスの応募フォーム
     desc: 'メディアブレイン（山梨県甲府市）の採用サイト「MB WORK GALLERY」。Work is art. はたらく人と仕事、募集中の職種、社員インタビュー、社内報、数字で見るメディアブレイン。新卒・キャリア採用のエントリーはこちら。',
     head: `<meta property="og:type" content="website">
 <meta property="og:title" content="${SITE_NAME}｜メディアブレイン採用サイト">

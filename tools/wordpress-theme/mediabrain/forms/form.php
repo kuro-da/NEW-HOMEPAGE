@@ -17,6 +17,8 @@ const SITES = [
     'pcs' => ['label' => 'COMMUNIA 研修のお申し込み・お問い合わせ', 'to' => 'info@media-b.com'],
     'concierge' => ['label' => 'MBコンシェル ご相談', 'to' => 'info@media-b.com'],
     'medicos' => ['label' => 'メディコス お問い合わせ', 'to' => 'info@media-b.com'],
+    'sanshido-entry' => ['label' => '山紫堂 求人応募', 'to' => 'sanshido-biz@jeans.ocn.ne.jp'], // 送り先は inc/forms.php の MB_FORM_DEFAULTS
+    'medicos-entry' => ['label' => 'メディコス 求人応募', 'to' => 'info@mb-medicos.com, ako@mb-medicos.com'], // 送り先は inc/forms.php の MB_FORM_DEFAULTS
     'kintone' => ['label' => 'kintone 導入支援 ご相談', 'to' => 'info@media-b.com'],
     'gprint' => ['label' => 'GROWTH PRINTER（Gプリ）お見積り・お問い合わせ', 'to' => 'info@media-b.com'],
     'chiyo' => ['label' => '肉処 千代 出店のご依頼', 'to' => 'info@media-b.com'], // 送り先は仮【要確認】
@@ -75,6 +77,16 @@ function auto_reply_text(string $site, string $label, string $no): array
             . "以下の内容で受け付けました（受付番号 {$no}）。担当者からご連絡します。\n"
             . "体験などの日程は、担当者からのご連絡をもって確定となります。",
             "株式会社メディコス（メディアブレイン グループ）\nTEL 055-269-8153",
+        ],
+        'medicos-entry' => [
+            "このたびは、株式会社メディコスの求人にご応募いただき、ありがとうございます。\n"
+            . "以下の内容で受け付けました（受付番号 {$no}）。採用担当者からご連絡します。",
+            "株式会社メディコス（メディアブレイン グループ）\nTEL 055-269-8153",
+        ],
+        'sanshido-entry' => [
+            "このたびは、株式会社山紫堂の求人にご応募いただき、ありがとうございます。\n"
+            . "以下の内容で受け付けました（受付番号 {$no}）。採用担当者からご連絡します。",
+            "株式会社山紫堂（メディアブレイン グループ）\n〒400-0046 山梨県甲府市下石田2-14-8\nTEL 055-288-1370",
         ],
         default => [
             "このたびは、{$label}をお送りいただき、ありがとうございます。\n"

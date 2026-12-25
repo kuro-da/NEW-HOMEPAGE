@@ -80,7 +80,46 @@ const FOOD = [
   ['肉処 千代', 'キッチンカー', 'business/food-kitchencar-1200.jpg', 'キッチンカーで、食を届ける。お店での接客・調理など。'],
   ['肉処 千与', '焼肉店', 'business/food-yakiniku-1200.jpg', '焼肉店での接客・調理など。'],
 ];
-const MEDICOS = ['忍者ナインのインストラクター', '企業様を訪問して、体力測定を行う', '体力測定を広げるための周知活動', 'リズムジャンプの普及活動 など'];
+// メディコスの求人（2026-12-25 黒田さん指示）: 忍者ナイン（体力測定業務も）とサッカー（勤務地 長野県佐久市）。
+// 応募はこのページのフォームから。送り先は info@mb-medicos.com・ako@mb-medicos.com（テーマの _site=medicos-entry）
+const MEDICOS_JOBS = [
+  ['NINJA NINE', '忍者ナインのインストラクター', ['忍者ナインのインストラクター', '企業様を訪問して、体力測定を行う（体力測定業務）', '体力測定を広げるための周知活動', 'リズムジャンプの普及活動 など']],
+  ['SOCCER', 'サッカーコーチ', ['勤務地：長野県佐久市', '勤務時間などは応相談', 'メディアブレインの業務をしながら、サッカーコーチをすることもできます']],
+];
+const MEDICOS_OPT = ['忍者ナインのインストラクター（体力測定業務も）', 'サッカーコーチ（長野県佐久市）', 'まずは話を聞いてみたい'];
+const MF_CSS = `<style>.wg-mj{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}.wg-mj>div{padding:20px 22px;background:#17171a;border-top:3px solid var(--red)}.wg-mj em{display:block;font-style:normal;font-size:11px;letter-spacing:.2em;font-weight:700;color:#ff5a53}.wg-mj h4{margin:4px 0 10px;font-size:18px;font-weight:900}.wg-mj ul{border-top:0}.wg-mj li{padding:8px 0 8px 18px;font-size:14px;border-bottom:1px solid #2a2a2e}.wg-mj li:last-child{border-bottom:0}.wg-mj li::before{width:8px;height:8px}
+.wg-mf{margin-top:22px;background:#17171a;border:1px solid #2a2a2e}.wg-mf>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 20px;background:var(--red);color:#fff;font-weight:900;font-size:16px}.wg-mf>summary::-webkit-details-marker{display:none}.wg-mf[open]>summary{background:#2a2a2e}.wg-mf form{display:grid;gap:14px;padding:22px}.wg-mf label{display:block;font-size:13px;font-weight:700}.wg-mf label>input,.wg-mf label>select,.wg-mf label>textarea{display:block;margin-top:6px}.wg-mf .rq,.wg-mf .an{display:inline-block;vertical-align:1px}.wg-mf .rq{margin-left:6px;padding:1px 6px;font-size:10px;background:var(--red);color:#fff}.wg-mf .an{margin-left:6px;font-size:10px;color:#9a9aa2}.wg-mf input,.wg-mf select,.wg-mf textarea{width:100%;padding:11px 12px;font:inherit;font-size:15px;color:#fff;background:#0e0e10;border:1px solid #3a3a40;border-radius:0}.wg-mf .ag{display:flex;align-items:center;gap:8px}.wg-mf .ag input{width:auto}.wg-mf .ag a{color:#fff;text-decoration:underline}.wg-mf button{justify-self:center;padding:14px 48px;font:inherit;font-weight:900;color:#fff;background:var(--red);border:0;cursor:pointer}.wg-mf .nt{margin:0;font-size:12px;color:#9a9aa2}
+#group .wg-med{align-items:start}#group .wg-mim{position:sticky;top:90px}@media(max-width:760px){.wg-mj{grid-template-columns:1fr}#group .wg-mim{position:static}}</style>`;
+// グループ会社の求人の応募フォーム（その場で開く）。key は テーマ側の _site（送り先は inc/forms.php の MB_FORM_DEFAULTS）
+const entryForm = ({ key, co, opts, style = true }, formJs, privacy) => `<details class="wg-mf" id="${key}"><summary>${co}の求人に応募する →</summary>
+<form action="form.php" method="post" data-site-form="${key}" aria-label="${co}の求人 応募フォーム">
+<input type="hidden" name="_site" value="${key}">
+<label>応募する仕事<span class="rq">必須</span><select name="job" required><option value="">選択してください</option>${opts.map((o) => `<option>${o}</option>`).join('')}</select></label>
+${style ? '<label>働き方<span class="an">任意</span><select name="style"><option value="">選択してください</option><option>フルタイム</option><option>時短</option><option>相談したい</option></select></label>' : ''}
+<label>お名前<span class="rq">必須</span><input type="text" name="your-name" required autocomplete="name"></label>
+<label>フリガナ<span class="rq">必須</span><input type="text" name="your-kana" required></label>
+<label>電話番号<span class="rq">必須</span><input type="tel" name="your-tel" required autocomplete="tel"></label>
+<label>メールアドレス<span class="an">任意</span><input type="email" name="your-email" autocomplete="email"></label>
+<label>ご質問・自由記入欄<span class="an">任意</span><textarea name="your-message" rows="4" maxlength="2000"></textarea></label>
+<label class="ag"><input type="checkbox" name="acceptance-entry" value="1"><span><a href="${privacy}" target="_blank" rel="noopener">個人情報保護方針</a>に同意します</span></label>
+<p class="nt">送信すると、${co}の採用担当に届きます。担当者からご連絡します。</p>
+<button type="submit">応募する</button>
+</form></details>`;
+const MEDICOS_ENTRY = { key: 'medicos-entry', co: '株式会社メディコス', opts: MEDICOS_OPT };
+// 山紫堂の求人（2026-12-25 黒田さん指示。ハローワーク求人票 令和8年12月15日受付の内容）。応募の送り先は求人票の採用担当（sanshido-biz@jeans.ocn.ne.jp）
+const SANSHIDO_ENTRY = { key: 'sanshido-entry', co: '株式会社山紫堂', opts: ['営業（小・中学校への教材の納品・ご案内）', 'まずは話を聞いてみたい'], style: false };
+const SANSHIDO_JOB = ['県内の小・中学校（国公私立）に、教育関連の商品・サービスを納品・ご案内する営業です', '営業エリアは甲府市・甲斐市・南アルプス市・北杜市など', '未経験から活躍しているスタッフも多く、ていねいに教えます'];
+const SANSHIDO_TERMS = [
+  ['雇用形態', '正社員（期間の定めなし）・試用期間3か月（条件は同じ）'],
+  ['給与', '月額 220,000〜300,000円<small>基本給 180,000〜260,000円＋固定残業代 40,000円（基本給の上限で19時間分・下限で23時間分。超えた分は別に支給）</small>'],
+  ['手当・昇給・賞与', '通勤手当（実費・上限なし）、家族手当、インフルエンザワクチン接種補助<small>昇給 年1回（月3,000〜10,000円）・賞与 年2回（計2.00か月分）。いずれも前年度実績</small>'],
+  ['勤務時間', '8:30〜17:30（休憩60分）<small>時間外労働は月平均10時間</small>'],
+  ['休日・休暇', '土・日・祝日（週休2日制）・年間休日125日<small>年末年始、GW、夏季休暇、バースデー休暇、5連休制度（入社1年後から）</small>'],
+  ['勤務地', '山梨県甲府市下石田2-14-8（甲府駅から車で15分）<small>マイカー通勤可・駐車場あり・転勤なし</small>'],
+  ['応募の条件', '普通自動車運転免許（AT限定可）・パソコン操作（Word・Excel で表を作れる程度）<small>学歴・経験は不問。35歳以下（長期勤続によるキャリア形成のため）</small>'],
+  ['保険・制度', '雇用・労災・健康・厚生年金、退職金制度（勤続5年以上）<small>定年60歳（再雇用は65歳まで）</small>'],
+];
+const SJ_CSS = `<style>.wg-sj{display:grid;grid-template-columns:auto 1fr;margin:18px 0 0;background:#17171a;border-left:4px solid var(--red)}.wg-sj dt,.wg-sj dd{margin:0;padding:12px 18px;border-bottom:1px solid #2a2a2e;font-size:14px}.wg-sj dt{font-weight:900;white-space:nowrap;color:#ff5a53}.wg-sj dd{font-weight:700}.wg-sj small{display:block;margin-top:2px;font-size:12px;font-weight:500;color:#9a9aa2}@media(max-width:760px){.wg-sj{grid-template-columns:1fr}.wg-sj dt{border-bottom:0;padding-bottom:0}}</style>`;
 const RELATED = [
   ['shinsotsu.html', 'NEW GRADUATES', '新卒採用｜アントレプレナーを、目指さないか。', 'office-2026/office-11-800.webp'],
   [CORP + 'e1000.html', 'ENTREPRENEURSHIP 1000', '1000社。1000人のアントレプレナー。マニフェスト全文へ。', 'office-2026/office-3-800.webp'],
@@ -179,8 +218,15 @@ ${x.jobs || ''}
 <h3 class="wg-biz-h rv">グループ会社で、<em>リズム</em>を奏でる。</h3>
 <div class="wg-med rv"><span class="wg-mim" style="display:grid;gap:6px;aspect-ratio:auto"><img src="${A('news/ninja-nine-hayaku-card.jpg')}" style="aspect-ratio:16/10" alt="メディコスの忍者ナイン" loading="lazy" decoding="async"><img src="${A('group-ill/erfolg-team-1200.jpg')}" alt="エアフォルク山梨・長野" loading="lazy" decoding="async" style="aspect-ratio:16/10;object-position:50% 45%"></span>
 <div><small>株式会社メディコス</small><b>体を動かす楽しさを、子どもと企業に。</b>
-<ul>${MEDICOS.map((m) => `<li>${m}</li>`).join('')}</ul>
-<dl class="wg-terms"><dt>待遇</dt><dd>${TERMS_FULL}</dd><dd>${TERMS_PART}</dd></dl></div></div></div>
+<div class="wg-mj">${MEDICOS_JOBS.map(([k, h, li]) => `<div><em>${k}</em><h4>${h}</h4><ul>${li.map((m) => `<li>${m}</li>`).join('')}</ul></div>`).join('')}</div>
+<dl class="wg-terms"><dt>待遇</dt><dd>${TERMS_FULL}</dd><dd>${TERMS_PART}</dd></dl>
+${entryForm(MEDICOS_ENTRY, 0, x.privacy || '../recruit/privacy.html')}</div></div>
+<div class="wg-med rv" id="sanshido"><span class="wg-mim" style="aspect-ratio:auto;background:#f4f1f7;display:grid;place-items:center"><img src="${A('group-ill/sanshido.webp')}" alt="山紫堂（教育図書・教材）" loading="lazy" decoding="async" style="width:80%;aspect-ratio:1;object-fit:contain"></span>
+<div><small>株式会社山紫堂</small><b>教材で、学校と子どもたちを支える。</b>
+<p style="margin:0 0 14px;font-size:14px;line-height:1.9;color:#c9c9cf">昭和27年創業。教育図書・教材を核に、県内の小・中学校をトータルにサポートしています。私たちと共に、子どもたちの明るい未来をつくりませんか。</p>
+<div class="wg-mj" style="grid-template-columns:1fr"><div><em>SALES</em><h4>営業（教材の納品・ご案内）</h4><ul>${SANSHIDO_JOB.map((m) => `<li>${m}</li>`).join('')}</ul></div></div>
+<dl class="wg-sj">${SANSHIDO_TERMS.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+${entryForm(SANSHIDO_ENTRY, 0, x.privacy || '../recruit/privacy.html')}</div></div></div>${MF_CSS}${SJ_CSS}<script src="${x.formJs || '../recruit/assets/site-form.js'}" defer></script>
 
 <div class="zk-btns rv"><a class="zk-b" href="${ENTRY}">エントリーする →</a><a class="zk-b line" href="job_offer.html?job=talk#entry">まずは話を聞いてみる（カジュアル面談）</a><a class="zk-b line" href="shinsotsu.html">新卒採用</a><a class="zk-b line" href="career.html">キャリア採用（リーダー候補）</a></div></div></section>
 

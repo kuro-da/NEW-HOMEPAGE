@@ -11,6 +11,8 @@ const MB_FORMS = [
     'senyo' => '肉処 千与 ご予約',
     'chiyo' => '肉処 千代 出店のご依頼',
     'medicos' => 'メディコス お問い合わせ',
+    'medicos-entry' => 'メディコス 求人応募（MB WORK GALLERY）',
+    'sanshido-entry' => '山紫堂 求人応募（MB WORK GALLERY）',
     'growth' => 'GROWTH PLUS+ 資料請求・デモ',
     'growth-lab' => 'Growth Lab ご相談',
     'pcs' => 'COMMUNIA 研修のお申し込み・お問い合わせ',
@@ -26,12 +28,18 @@ function mb_parse_mails(mixed $v): array
     return array_slice(array_values(array_unique(array_filter(array_map('sanitize_email', $list), 'is_email'))), 0, 10);
 }
 
-/** フォームごとの送り先（複数なら「, 」区切り）。未設定なら info@media-b.com */
+// 管理画面で未設定のときの送り先（フォームごと）。2026-12-25 黒田さん指示: メディコスの求人応募はメディコスへ
+const MB_FORM_DEFAULTS = [
+    'medicos-entry' => 'info@mb-medicos.com, ako@mb-medicos.com',
+    'sanshido-entry' => 'sanshido-biz@jeans.ocn.ne.jp', // ハローワーク求人票の採用担当のメール
+];
+
+/** フォームごとの送り先（複数なら「, 」区切り）。未設定なら MB_FORM_DEFAULTS、それもなければ info@media-b.com */
 function mb_form_to(string $key): string
 {
     $to = mb_opt('to');
     $list = mb_parse_mails(is_array($to) ? ($to[$key] ?? '') : '');
-    return implode(', ', $list ?: [MB_FORM_DEFAULT_TO]);
+    return implode(', ', $list ?: (mb_parse_mails(MB_FORM_DEFAULTS[$key] ?? '') ?: [MB_FORM_DEFAULT_TO]));
 }
 
 function mb_forms_route(string $path): void
