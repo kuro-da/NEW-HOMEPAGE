@@ -25,7 +25,7 @@ import { slPosts } from './data/starlight.mjs';
 import { KK_INTRO, KK_WORDS, KK_THANKS, KK_VOICES } from './data/kokoroe.mjs';
 import { FOOD } from './data/food.mjs';
 import { VSTORY_INTRO, VSTORIES } from './data/vstories.mjs';
-import { NEW_JOBS, JOB_NOTES, MID_JOBS, SUPPORT_JOB, CS_JOB, JOB_DATE, JOB_PAGE, jobKey, jobSummary, jobPosting } from './data/jobs.mjs';
+import { NEW_JOBS, JOB_NOTES, MID_JOBS, SUPPORT_JOB, JOB_DATE, JOB_PAGE, jobKey, jobSummary, jobPosting } from './data/jobs.mjs';
 const OUT = dirname(fileURLToPath(import.meta.url));
 // assets/search.js を直したらブラウザに残った古い版を使わせない（中身から版を作る）
 const SEARCH_V = (await import('node:crypto')).createHash('md5').update(readFileSync(join(OUT, 'assets', 'search.js'))).digest('hex').slice(0, 8);
@@ -1348,7 +1348,7 @@ ${jobSumHtml(j)}<dl class="cr-tbl">${j.rows.map(([t, d]) => `<dt>${t}</dt><dd>${
 <dl class="jb-notes rv">${JOB_NOTES.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>${ld ? jobLd(pre === 'cj-' ? JS : JS.filter((j) => !JOB_PAGE[j.k])) : ''}`;
 const jobReqSec = `<section id="req"><div class="wrap">${sh('Requirements', '募集要項')}
 <p class="lead rv" style="margin:-12px 0 28px">新卒採用（正社員）とセールスサポートの募集要項です。職種を選ぶと、くわしい内容が開きます。<a href="recruit-shinsotsu.html" style="color:var(--red);font-weight:700;margin-left:.5em">新卒採用ページへ →</a></p>
-${jobAccs([...NEW_JOBS, SUPPORT_JOB, CS_JOB], 'job-', true)}
+${jobAccs([...NEW_JOBS, SUPPORT_JOB], 'job-', true)}
 <p class="note rv" style="margin-top:14px;font-size:12.5px;color:var(--mute)">セールスサポートは新卒・中途の両方で募集しています（時短社員も相談できます）。</p></div></section>`;
 // キャリア採用（中途）。2026-10-14 黒田さん依頼。文言は経営理念・心得・ブランドビジョン（vision.html）、ENTRE 1000（e1000.html）、人道（data/jindo.mjs）、書籍（book.html）の既存の言葉から引用。
 // 募集要項は採用サイト sites/recruit/job-*.html の既存項目だけ。給与・雇用形態・待遇は「応相談」（黒田さん指示）。選考の流れは採用サイトの既存の段階名だけ（回数・期間は書かない）。

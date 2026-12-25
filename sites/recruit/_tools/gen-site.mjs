@@ -7,7 +7,7 @@
 import { readFileSync, writeFileSync, copyFileSync, mkdirSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { NEW_JOBS, MID_JOBS, SUPPORT_JOB, CS_JOB, JOB_NOTES, CAREER_POS, jobKey, jobSummary } from '../../../data/jobs.mjs';
+import { NEW_JOBS, MID_JOBS, SUPPORT_JOB, JOB_NOTES, CAREER_POS, jobKey, jobSummary } from '../../../data/jobs.mjs';
 import { nlIssues, NL_HIDE } from '../../../data/newsletter.mjs';
 // 2026-12-07 黒田さん指示「採用サイトとギャラリーを組み合わせて MB ギャラリー（枠組みはギャラリー）」: TOP は MB WORK GALLERY の枠組みで書き出す
 import { galleryHtml } from '../../work-gallery/_gen.mjs';
@@ -166,7 +166,7 @@ const TALK = 'まずは話を聞いてみたい';
 const OPT_GROUPS = [
   ['新卒採用', NEW_JOBS.map((j) => [jobKey(j), `【新卒】${j.title}`])],
   ['キャリア採用', [...MID_JOBS.map((j) => [jobKey(j, true), `【キャリア】${j.title}`]), ...CAREER_POS.map(([k, n]) => [k, `【キャリア】${n}`])]],
-  ['そのほか', [[SUPPORT_JOB.key, `${SUPPORT_JOB.name}（${SUPPORT_JOB.sub}）`], [CS_JOB.key, `${CS_JOB.name}（${CS_JOB.sub}）`], ['talk', TALK]]],
+  ['そのほか', [[SUPPORT_JOB.key, `${SUPPORT_JOB.name}（${SUPPORT_JOB.sub}）`], ['talk', TALK]]],
 ];
 const OPT = Object.fromEntries(OPT_GROUPS.flatMap(([, xs]) => xs));
 const OPT_ALIAS = { 'dealer-sales': 'new-dealer', 'office-consulting': 'new-consulting', ai: 'new-ai' };
@@ -444,7 +444,7 @@ ${BOARD.map((s) => `<h2 class="rs-bd-h" id="t${s.no}"><small>THEME ${s.no}</smal
 <p class="rs-btns"><a class="rs-btn white" href="job_offer.html?job=new-consulting#entry" data-job="new-consulting">新卒採用にエントリー →</a><a class="rs-btn line-w" href="job_offer.html?job=talk#entry">まずは話を聞いてみる</a></p></div></div></section>
 <section class="rs-sec"><div class="rs-in">${sh('WHY HERE', 'なぜ、ここで目指すのか')}<div class="rs-why txt">${WHY.map(([t, d], i) => `<div><small>0${i + 1}</small><b>${t}</b><p>${d}</p></div>`).join('')}</div></div></section>
 <section class="rs-sec soft" id="req"><div class="rs-in">${sh('REQUIREMENTS', '新卒採用の募集要項', '入り口は4つ。どこから入っても、目指す場所は同じです。職種を選ぶと、くわしい内容が開きます。')}
-${[...NEW_JOBS, SUPPORT_JOB, CS_JOB].map((j, i) => jobAcc(j, false, !i)).join('')}${notes}</div></section>
+${[...NEW_JOBS, SUPPORT_JOB].map((j, i) => jobAcc(j, false, !i)).join('')}${notes}</div></section>
 <section class="rs-sec"><div class="rs-in">${sh('INTERNSHIP', 'インターンシップ', 'メディアブレインで働いてみたい方、「働くこと」に興味がある方、新しいことに挑戦してみたい方。少しでも興味があれば、エントリーフォームの「種別」で「インターン」を選んでお問い合わせください。')}
 <div class="rs-arts">${['202509-internship', '202603-shinnyu-interview', '202605-shinnyu-suzuki'].map(artBy).filter(Boolean).map(artCard).join('')}</div></div></section>
 ${flowSec}`;
@@ -465,7 +465,7 @@ ${flowSec}`;
 <section class="rs-sec soft"><div class="rs-in">${sh('WHO WE WANT', 'こんな人と働きたい')}<div class="rs-why txt three">${WANT.map(([t, d], i) => `<div><small>0${i + 1}</small><b>${t}</b><p>${d}</p></div>`).join('')}</div>
 <div class="rs-kk"><p class="rs-en">KOKOROE</p><h3>メディアブレインの心得</h3><ul>${['思いあう', '明るく', '感謝', '素直', '気持ちのいい挨拶', 'やりぬく', 'まずやってみる', '笑顔を絶やさない'].map((k) => `<li>${k}</li>`).join('')}</ul></div></div></section>
 <section class="rs-sec" id="cr-req"><div class="rs-in">${sh('REQUIREMENTS', 'キャリア採用の募集要項', '職種を選ぶと、くわしい内容が開きます。')}
-${[...MID_JOBS].map((j, i) => jobAcc(j, true, !i)).join('')}${jobAcc(SUPPORT_JOB, false)}${jobAcc(CS_JOB, false)}${notes}</div></section>
+${[...MID_JOBS].map((j, i) => jobAcc(j, true, !i)).join('')}${jobAcc(SUPPORT_JOB, false)}${notes}</div></section>
 <section class="rs-sec dark" id="executive"><div class="rs-in">${sh('EXECUTIVE', '管理職・スペシャリスト・幹部クラス', '組織や事業を率いる方を募集しています。給与・待遇は応相談です。')}
 <div class="rs-why txt three">${EXEC.map(([k, en, t, d]) => `<div><small>${en}</small><b>${t}</b><p>${d}</p><p><a class="rs-btn white sm" href="job_offer.html?job=${k}#entry">このポジションでエントリー →</a></p></div>`).join('')}</div>
 <div class="rs-tbl-w">${tbl(EXEC_ROWS)}</div></div></section>
