@@ -17,6 +17,7 @@ const SITES = [
     'pcs' => ['label' => 'COMMUNIA 研修のお申し込み・お問い合わせ', 'to' => 'info@media-b.com'],
     'concierge' => ['label' => 'MBコンシェル ご相談', 'to' => 'info@media-b.com'],
     'medicos' => ['label' => 'メディコス お問い合わせ', 'to' => 'info@media-b.com'],
+    'food-entry' => ['label' => '飲食事業 求人応募', 'to' => 'info@media-b.com'],
     'sanshido-entry' => ['label' => '山紫堂 求人応募', 'to' => 'sanshido-biz@jeans.ocn.ne.jp'], // 送り先は inc/forms.php の MB_FORM_DEFAULTS
     'medicos-entry' => ['label' => 'メディコス 求人応募', 'to' => 'info@mb-medicos.com, ako@mb-medicos.com'], // 送り先は inc/forms.php の MB_FORM_DEFAULTS
     'kintone' => ['label' => 'kintone 導入支援 ご相談', 'to' => 'info@media-b.com'],

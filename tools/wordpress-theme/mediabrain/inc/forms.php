@@ -11,6 +11,7 @@ const MB_FORMS = [
     'senyo' => '肉処 千与 ご予約',
     'chiyo' => '肉処 千代 出店のご依頼',
     'medicos' => 'メディコス お問い合わせ',
+    'food-entry' => '飲食事業 求人応募（MB WORK GALLERY）',
     'medicos-entry' => 'メディコス 求人応募（MB WORK GALLERY）',
     'sanshido-entry' => '山紫堂 求人応募（MB WORK GALLERY）',
     'growth' => 'GROWTH PLUS+ 資料請求・デモ',
