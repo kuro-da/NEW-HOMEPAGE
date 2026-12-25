@@ -55,6 +55,8 @@ const DATA = [
   ['pink', 'wide', '年間休日', '140', '日以上', '過去4年間、140日以上を続けています（現在も継続中）。', 'cal'],
   ['lav', 'wide', '週休3日制', '1', '日／月', '導入中。現在は月に1日の公休が取れます。給与・勤務時間に影響はありません。入社1年経過後から使えます。', 'cal'],
   ['mint', 'wide', '新卒の定着率', '100', '%', '直近3年間。入社した新卒社員は、全員がいまも働いています。', 'ring'],
+  ['sky', 'wide', '障がい者雇用率', '6.66', '%', '国の法定雇用率は2.5%。社会福祉法人への業務委託で、雇用の創出も（2025年3月時点）。', 'hand'],
+  ['cream', 'wide', '結婚後、県外へ移住', '2', '人', 'リモートワークで、移住後も勤続しています。', 'home'],
   ['lav', 'tall', '最大の連休', '5', '連休', '5連休制度。ほかにバースデー休暇、時間単位で取れる年次有給休暇もあります。', 'ring'],
   ['mint', '', '転勤・出向', '0', '件', '勤務地は山梨県甲府市の本社。転勤・出向はありません。', 'pin'],
   ['cream', 'wide', 'はたらく入り口', String(NEW_JOBS.length + 4), '職種', '新卒3職種と、飲食事業3店舗、グループ会社メディコス。', 'door'],
@@ -65,6 +67,8 @@ const ICON = {
   ring: '<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="30"/><path d="M40 10a30 30 0 0 1 28 40"/></svg>',
   pin: '<svg viewBox="0 0 80 80"><path d="M40 72s24-24 24-40a24 24 0 0 0-48 0c0 16 24 40 24 40z"/><circle cx="40" cy="32" r="8"/></svg>',
   flag: '<svg viewBox="0 0 80 80"><path d="M18 74V8M18 10h44l-10 14 10 14H18"/></svg>',
+  hand: '<svg viewBox="0 0 80 80"><circle cx="28" cy="22" r="9"/><circle cx="54" cy="22" r="9"/><path d="M10 70c0-12 8-22 18-22s18 10 18 22M36 70c0-12 8-22 18-22s16 10 16 22"/></svg>',
+  home: '<svg viewBox="0 0 80 80"><path d="M10 40L40 14l30 26M18 34v36h44V34"/><path d="M34 70V52h12v18"/></svg>',
   door: '<svg viewBox="0 0 80 80"><rect x="16" y="8" width="48" height="66" rx="2"/><circle cx="52" cy="42" r="3"/></svg>',
 };
 // 飲食事業・グループ会社（待遇は2026-11-03 黒田さん指示。2026-12-09 確定）
@@ -199,7 +203,7 @@ ${x.story || ''}
   addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(refit,150)});addEventListener('load',refit);
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv,.zk-card').forEach(el=>io.observe(el));
   const tabs=document.querySelector('.zk-tabs');tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.zk-card').forEach(c=>{c.hidden=b.dataset.a!=='all'&&c.dataset.a!==b.dataset.a})});
-  const nio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;nio.unobserve(e.target);const el=e.target,to=+el.dataset.n;if(reduce||!to)return;const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.5});document.querySelectorAll('.zk-n').forEach(n=>nio.observe(n));
+  const nio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;nio.unobserve(e.target);const el=e.target,to=+el.dataset.n;if(reduce||!to)return;const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1400);el.textContent=(to*(1-Math.pow(1-p,3))).toFixed((el.dataset.n.split('.')[1]||'').length);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.5});document.querySelectorAll('.zk-n').forEach(n=>nio.observe(n));
   const st=document.querySelector('.zk-stage'),w=document.querySelector('.zk-wallw');const dim=()=>{const r=st.getBoundingClientRect();const p=Math.min(1,Math.max(0,-r.top/(innerHeight*1.4)));w.style.setProperty('--dim',(p*.62).toFixed(3))};addEventListener('scroll',dim,{passive:true});dim();
 
   // 最初の動き（参考サイトの KV イントロと同じ段取り・数値）
