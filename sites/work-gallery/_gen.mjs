@@ -75,6 +75,31 @@ const ICON = {
 const BP = NEW_JOBS.find((j) => j.k === 'dealer');
 const TERMS_FULL = `フルタイム：${BP.salary}<small>※ほかの待遇は、ビジネスパートナーの募集要項と同じ</small>`;
 const TERMS_PART = '時短：時給 1,150円〜1,500円';
+// 待遇の項目（2026-12-25 黒田さん指示「ビジネスパートナーと同じ、ではなく項目を出す」）。TODO の値は確認待ち（画面に「入力してください」と出る）
+const TODO = '<span class="wg-todo">【入力してください】</span>';
+const FOOD_TERMS = [
+  ['雇用形態', `正社員（フルタイム）・時短 ${TODO}`],
+  ['給与', 'フルタイム：年俸制（月額 220,000〜300,000円）<small>時短：時給 1,150円〜1,500円</small>'],
+  ['勤務時間', TODO],
+  ['休日・休暇', TODO],
+  ['勤務地', TODO],
+  ['手当・賞与', TODO],
+  ['保険', `労災保険・雇用保険・厚生年金・健康保険 ${TODO}`],
+  ['試用期間', TODO],
+  ['福利厚生', TODO],
+];
+const MEDICOS_TERMS = [
+  ['雇用形態', `正社員（フルタイム）・時短 ${TODO}`],
+  ['給与', 'フルタイム：年俸制（月額 220,000〜300,000円）<small>時短：時給 1,150円〜1,500円</small>'],
+  ['勤務時間', `${TODO}<small>サッカーコーチは応相談</small>`],
+  ['休日・休暇', TODO],
+  ['勤務地', `忍者ナイン：${TODO}<small>サッカーコーチ：長野県佐久市</small>`],
+  ['手当・賞与', TODO],
+  ['保険', `労災保険・雇用保険・厚生年金・健康保険 ${TODO}`],
+  ['試用期間', TODO],
+  ['福利厚生', TODO],
+];
+const SJ = (rows) => `<dl class="wg-sj">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
 const FOOD = [
   ['marimo café & dining', 'カフェ＆ダイニング', 'business/food-marimo-1.jpg', '和×イタリアンのカフェ＆ダイニング。お店での接客・調理など。'],
   ['肉処 千代', 'キッチンカー', 'business/food-kitchencar-1200.jpg', 'キッチンカーで、食を届ける。お店での接客・調理など。'],
@@ -121,7 +146,7 @@ const SANSHIDO_TERMS = [
   ['応募の条件', '普通自動車運転免許（AT限定可）・パソコン操作（Word・Excel で表を作れる程度）<small>学歴・経験は不問。35歳以下（長期勤続によるキャリア形成のため）</small>'],
   ['保険・制度', '雇用・労災・健康・厚生年金、退職金制度（勤続5年以上）<small>定年60歳（再雇用は65歳まで）</small>'],
 ];
-const SJ_CSS = `<style>.wg-sj{display:grid;grid-template-columns:auto 1fr;margin:18px 0 0;background:#17171a;border-left:4px solid var(--red)}.wg-sj dt,.wg-sj dd{margin:0;padding:12px 18px;border-bottom:1px solid #2a2a2e;font-size:14px}.wg-sj dt{font-weight:900;white-space:nowrap;color:#ff5a53}.wg-sj dd{font-weight:700}.wg-sj small{display:block;margin-top:2px;font-size:12px;font-weight:500;color:#9a9aa2}@media(max-width:760px){.wg-sj{grid-template-columns:1fr}.wg-sj dt{border-bottom:0;padding-bottom:0}}</style>`;
+const SJ_CSS = `<style>.wg-sj{display:grid;grid-template-columns:auto 1fr;margin:18px 0 0;background:#17171a;border-left:4px solid var(--red)}.wg-sj dt,.wg-sj dd{margin:0;padding:12px 18px;border-bottom:1px solid #2a2a2e;font-size:14px}.wg-sj dt{font-weight:900;white-space:nowrap;color:#ff5a53}.wg-sj dd{font-weight:700}.wg-todo{display:inline-block;padding:0 6px;background:#ffd400;color:#111;font-size:12px;font-weight:900}.wg-sj small{display:block;margin-top:2px;font-size:12px;font-weight:500;color:#9a9aa2}@media(max-width:760px){.wg-sj{grid-template-columns:1fr}.wg-sj dt{border-bottom:0;padding-bottom:0}}</style>`;
 const RELATED = [
   ['shinsotsu.html', 'NEW GRADUATES', '新卒採用｜アントレプレナーを、目指さないか。', 'office-2026/office-11-800.webp'],
   [CORP + 'e1000.html', 'ENTREPRENEURSHIP 1000', '1000社。1000人のアントレプレナー。マニフェスト全文へ。', 'office-2026/office-3-800.webp'],
@@ -213,7 +238,7 @@ ${x.jobs || ''}
 <h3 class="wg-biz-h rv">飲食事業で、<em>彩</em>を創る。</h3>
 <p class="wg-biz-l rv">食を通じて、人と人、人と地域をつなぎます。</p>
 <div class="wg-shops">${FOOD.map(([n, t, im, p]) => `<div class="wg-shop rv"><span class="wg-sim"><img src="${A(im)}" alt="${esc(n)}" loading="lazy" decoding="async"></span><small>${t}</small><b>${esc(n)}</b><p>${p}</p></div>`).join('')}</div>
-<dl class="wg-terms rv"><dt>待遇</dt><dd>${TERMS_FULL}</dd><dd>${TERMS_PART}</dd></dl></div>
+${SJ(FOOD_TERMS)}</div>
 
 <div class="wg-biz" id="group">
 <p class="wg-biz-k rv">GROUP COMPANY</p>
@@ -222,14 +247,14 @@ ${x.jobs || ''}
 <div><small>株式会社メディコス</small><b>体を動かす楽しさを、子どもと企業に。</b>
 <p class="wg-lks">${LK('https://mb-medicos.com/', 'メディコスのサイト')}</p>
 <div class="wg-mj">${MEDICOS_JOBS.map(([k, h, url, lt, li]) => `<div><em>${k}</em><h4>${h}</h4><ul>${li.map((m) => `<li>${m}</li>`).join('')}</ul>${LK(url, lt)}</div>`).join('')}</div>
-<dl class="wg-terms"><dt>待遇</dt><dd>${TERMS_FULL}</dd><dd>${TERMS_PART}</dd></dl>
+${SJ(MEDICOS_TERMS)}
 ${entryForm(MEDICOS_ENTRY, 0, x.privacy || '../recruit/privacy.html')}</div></div>
 <div class="wg-med rv" id="sanshido"><span class="wg-mim" style="display:grid;gap:6px;aspect-ratio:auto"><img src="${A('group-ill/sanshido-gaikan-1200.webp')}" alt="山紫堂の外観（甲府市下石田）" loading="lazy" decoding="async" style="aspect-ratio:16/10"><img src="${A('stock/pk-school-1.webp')}" alt="学校の授業のようす" loading="lazy" decoding="async" style="aspect-ratio:16/10"></span>
 <div><small>株式会社山紫堂</small><b>教材で、学校と子どもたちを支える。</b>
 <p class="wg-lks">${LK('https://sanshido.net/', '山紫堂のサイト')}</p>
 <p style="margin:0 0 14px;font-size:14px;line-height:1.9;color:#c9c9cf">昭和27年創業。教育図書・教材を核に、県内の小・中学校をトータルにサポートしています。私たちと共に、子どもたちの明るい未来をつくりませんか。</p>
 <div class="wg-mj" style="grid-template-columns:1fr"><div><em>SALES</em><h4>営業（教材の納品・ご案内）</h4><ul>${SANSHIDO_JOB.map((m) => `<li>${m}</li>`).join('')}</ul></div></div>
-<dl class="wg-sj">${SANSHIDO_TERMS.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+${SJ(SANSHIDO_TERMS)}
 ${entryForm(SANSHIDO_ENTRY, 0, x.privacy || '../recruit/privacy.html')}</div></div></div>${MF_CSS}${SJ_CSS}<script src="${x.formJs || '../recruit/assets/site-form.js'}" defer></script>
 
 <div class="zk-btns rv"><a class="zk-b" href="${ENTRY}">エントリーする →</a><a class="zk-b line" href="job_offer.html?job=talk#entry">まずは話を聞いてみる（カジュアル面談）</a><a class="zk-b line" href="shinsotsu.html">新卒採用</a><a class="zk-b line" href="career.html">キャリア採用（リーダー候補）</a></div></div></section>
