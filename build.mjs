@@ -1447,7 +1447,7 @@ page('recruit.html','採用情報｜山梨・甲府で働く', 'メディアブ�
 ].map(([h, p, im]) => `<div class="rv why-c"><div class="why-im">${im}</div><h3 style="font-size:17px;font-weight:900;margin:0 0 8px;border-top:3px solid var(--red);padding-top:14px">${h}</h3><p style="font-size:14px;line-height:1.9;color:var(--mute)">${p}</p></div>`).join('')}</div></div></section>
 <section id="workplace" style="padding-top:0"><div class="wrap">${sh('Workplace', '職場の雰囲気')}
 ${ofStrip([[4, 'デスクで話す社員', '50% 40%'], [10, 'ミーティングスペースでの打合せ', '60% 40%'], [7, '席での打合せ', '40% 40%'], [8, 'オフィスでの一コマ', '45% 35%']], 'cap')}</div></section>
-<section id="numbers" style="padding-top:0"><div class="wrap"><a class="nd-tz rv" href="recruit-data.html"><div class="nd-tz-h"><small>NUMBERS</small><b>数字で見る<br>メディアブレイン</b><i>すべての数字を見る →</i></div><ul>${[['年間休日', '140', '日以上'], ['月平均残業', '3.45', '時間'], ['有給取得率', '80.65', '%'], ['女性管理職比率', '50', '%'], ['男女比（女性）', '55', '%'], ['新卒定着率', '100', '%']].map(([l, v, u]) => `<li><small>${l}</small><b>${v}<span>${u}</span></b></li>`).join('')}</ul></a>
+<section id="numbers" style="padding-top:0"><div class="wrap"><a class="nd-tz rv" href="recruit-data.html"><div class="nd-tz-h"><small>NUMBERS</small><b>数字で見る<br>メディアブレイン</b><i>すべての数字を見る →</i></div><ul>${[['年間休日', '140', '日以上'], ['月平均残業', '3.45', '時間'], ['有給取得率', '80.65', '%'], ['女性管理職比率', '60', '%'], ['男女比（女性）', '55', '%'], ['新卒定着率', '100', '%']].map(([l, v, u]) => `<li><small>${l}</small><b>${v}<span>${u}</span></b></li>`).join('')}</ul></a>
 <style>.nd-tz{display:grid;grid-template-columns:260px 1fr;gap:0;background:var(--red);color:#fff;text-decoration:none}.nd-tz-h{padding:clamp(24px,3vw,36px)}.nd-tz-h small{letter-spacing:.2em;font-size:11px;opacity:.85}.nd-tz-h b{display:block;font-size:clamp(22px,2.4vw,30px);line-height:1.35;margin:8px 0 14px}.nd-tz-h i{font-style:normal;font-size:13px;font-weight:700;border-bottom:1px solid #fff}.nd-tz ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;color:var(--ink);border:3px solid var(--red)}.nd-tz li{padding:16px 18px;border:1px solid #eee}.nd-tz li small{display:block;font-size:12px;font-weight:700}.nd-tz li b{font-family:var(--en);font-weight:500;font-size:clamp(30px,3.4vw,42px);color:var(--red);line-height:1.2}.nd-tz li b span{font-size:.4em;color:var(--ink);margin-left:3px}@media (max-width:760px){.nd-tz{grid-template-columns:1fr}.nd-tz ul{grid-template-columns:1fr 1fr}}</style></div></section>
 <section id="gallery" style="padding-top:0"><div class="wrap"><a class="wg-door rv" href="sites/work-gallery/index.html">
 <div class="wg-door-t"><p>MB WORK GALLERY</p><b>MB WORK<br>GALLERY</b><span class="wg-door-l">社員の仕事と素顔を、写真で並べたギャラリー。どんな人が、どんな仕事をしているのか、のぞいてみてください。</span><span class="btn white">ギャラリーを見る →</span></div>
@@ -1530,7 +1530,7 @@ ${ch(3, 'Discovery', '「これは、<br><span class="nw">誰にでもできる�
 // ---------- 数字で見るメディアブレイン（recruit-data.html） ----------
 // 2026-12-23 黒田さん指示: 旧採用サイト（sites/recruit/mediabrain-data.html）の数字（休日・残業・女性管理職・有給・男女比など）を、採用のメニューから見られるように。数値を更新するときは ND を直す
 {
-  const ND_NOTE = '※掲載の数値は2025年3月時点のものです（年間休日数・週休3日制・新卒採用の定着率は2026年12月時点）。';
+  const ND_NOTE = '※掲載の数値は2025年3月時点のものです（年間休日数・週休3日制・新卒採用の定着率・女性管理職比率は2026年12月時点、社員の平均年齢・平均勤続年数は2027年1月時点）。';
   const ND = [
     ['休日・働き方', 'HOLIDAYS &amp; WORKSTYLE', [
       ['年間休日数', '140', '日以上', '過去4年間、140日以上を続けています（現在も継続中）', true],
@@ -1540,9 +1540,9 @@ ${ch(3, 'Discovery', '「これは、<br><span class="nw">誰にでもできる�
       ['女性の育児休暇 取得率・復帰率', '100', '%', '', true],
     ]],
     ['人と組織', 'PEOPLE', [
-      ['女性管理職比率', '50', '%', '部長：女性1名・男性1名／次長：男性1名／課長：女性1名', true],
-      ['社員の平均年齢', '38.2', '歳', '同規模の一般企業の平均は46歳。新卒採用を積極的に行っています'],
-      ['平均勤続年数', '4.27', '年', '毎年新入社員を採用。新卒〜勤続15年の社員まで在籍'],
+      ['女性管理職比率', '60', '%', '部長：女性1名・男性1名／次長：女性1名・男性1名／課長：女性1名', true],
+      ['社員の平均年齢', '36.1', '歳', '同規模の一般企業の平均は46歳。新卒採用を積極的に行っています（2027年1月時点）'],
+      ['平均勤続年数', '4.55', '年', '毎年新入社員を採用。新卒〜勤続15年の社員まで在籍（2027年1月時点）'],
       ['正規社員の割合', '100', '%', '飲食事業を除く', true],
       ['障がい者雇用率', '6.66', '%', '国の法定雇用率は2.5%。社会福祉法人への業務委託で雇用創出も'],
     ]],
@@ -1551,9 +1551,10 @@ ${ch(3, 'Discovery', '「これは、<br><span class="nw">誰にでもできる�
     ]],
   ];
   const ndCard = ([l, v, u, n, cnt]) => `<div class="nd-c rv"><small>${l}</small><strong${cnt ? ` data-to="${v}"` : ''}>${v}<small>${u}</small></strong>${n ? `<p>${n}</p>` : ''}</div>`;
-  const WELFARE = [['5連休制度', 'まとまったお休みで、しっかりリフレッシュ'], ['週休3日制', '現在は月に1日の公休。給与・勤務時間に影響はありません'], ['バースデー休暇', '誕生日はお休みに'], ['時間有給制度', '1時間単位で有給休暇を'], ['Family制度', '社員の家族へのお祝い'], ['資格取得手当', '学びと挑戦を応援'], ['ワクチン接種補助', '社員の健康を守る'], ['リゾート宿泊施設', 'エクシブなどのリゾートホテルを利用できる'], ['感謝のスイーツ', '日ごろの「ありがとう」をスイーツで'], ['ランチ会', '仲間と食卓を囲んで、部署をこえて話す'], ['グループ優待購買', 'メディコス・とことん871などグループのお店をおトクに'], ['KAIZEN（業務改善提案）', '現場の気づきを提案し、仕事に生かす']];
+  const WELFARE = [['5連休制度', 'まとまったお休みで、しっかりリフレッシュ'], ['週休3日制', '現在は月に1日の公休。給与・勤務時間に影響はありません'], ['バースデー休暇', '誕生日はお休みに'], ['時間有給制度', '1時間単位で有給休暇を'], ['Family制度', '社員の家族へのお祝い'], ['資格取得手当', '学びと挑戦を応援'], ['ワクチン接種補助', '社員の健康を守る'], ['リゾート宿泊施設', 'エクシブなどのリゾートホテルを利用できる'], ['感謝のスイーツ', '日ごろの「ありがとう」をスイーツで'], ['ランチ会', '仲間と食卓を囲んで、部署をこえて話す'], ['グループ優待購買', 'メディコス・とことん871などグループのお店をおトクに'], ['KAIZEN（業務改善提案）', '現場の気づきを提案し、仕事に生かす'], ['家族手当', '家族のいる社員の暮らしを支える'], ['退職金制度', '長く安心して働けるように'], ['年次・月次表彰制度', '年次表彰式と月間MVPで、がんばりを称える'], ['リファラル採用褒賞', '社員の紹介で仲間が入社したら、褒賞を'], ['体力測定', 'グループのメディコスによる体力測定で、健康づくり']];
+  // 2026-12-25 黒田さん指示（HP内容確認.xlsx）: 家族手当・リファラル採用褒賞・体力測定・退職金制度・年次月次表彰制度を追加。女性管理職60%（次長職級を含む）・平均年齢36.1歳・平均勤続4.55年（2027年1月時点）
   // 2026-12-23 黒田さん指示: 福利厚生に リゾート宿泊施設・感謝のスイーツ・ランチ会・グループ優待購買・改善 を追加（根拠: 社内報 202510-fukuri-kousei・202509-kaizen）
-  page('recruit-data.html', '数字で見るメディアブレイン｜休日・残業・女性管理職・有給・男女比', '年間休日140日以上、週休3日制（月に1日）、新卒定着率100%、月平均残業3.45時間、有給取得率80.65%、女性管理職比率50%、男女比 男性45%・女性55%。数字で見るメディアブレインの働きやすさ。', `${phero('Numbers', '数字で見るメディアブレイン', `休日・残業・有給・女性管理職・男女比。はたらく環境を、数字でお見せします。<br><small style="color:#888">${ND_NOTE}</small>`)}
+  page('recruit-data.html', '数字で見るメディアブレイン｜休日・残業・女性管理職・有給・男女比', '年間休日140日以上、週休3日制（月に1日）、新卒定着率100%、月平均残業3.45時間、有給取得率80.65%、女性管理職比率60%、男女比 男性45%・女性55%。数字で見るメディアブレインの働きやすさ。', `${phero('Numbers', '数字で見るメディアブレイン', `休日・残業・有給・女性管理職・男女比。はたらく環境を、数字でお見せします。<br><small style="color:#888">${ND_NOTE}</small>`)}
 <section style="padding-top:clamp(32px,4vw,48px)"><div class="wrap">
 <div class="nd-gender rv"><div class="nd-gh"><small>男女比</small><b>男性 <em>45</em>% ／ 女性 <em>55</em>%</b></div><div class="nd-bar" role="img" aria-label="男性45%、女性55%"><span class="m" style="width:45%">男性 45%</span><span class="f" style="width:55%">女性 55%</span></div></div>
 ${ND.map(([ja, en, cs]) => `<h2 class="nd-h rv"><small>${en}</small>${ja}</h2><div class="nd-g">${cs.map(ndCard).join('')}</div>`).join('\n')}
