@@ -19,7 +19,7 @@ export const newsPosts = [
 お問い合わせ窓口：TEL 055-268-2960 広報担当者宛
 [info@media-b.com](mailto:info@media-b.com?subject=取材依頼・問い合せ) 件名に「取材依頼・問い合せ」とご記載ください
 ` },
-  { slug: "2026-12-kofu-challenge-josei", tags: ["受賞","女性活躍"], date: "2026-12-09", cat: "お知らせ", title: "【受賞】執行役員・深澤が2026年度「甲府市女性活躍推進チャレンジ女性表彰」を受賞しました", thumb: "2026-12-kofu-challenge-josei-1.jpg", src: "https://www.city.kofu.lg.jp/nadeshiko-plus/worklifebalance/hyosho/challenge/p008052.html", body: `
+  { slug: "2026-12-kofu-challenge-josei", tags: ["受賞","女性活躍"], date: "2026-12-09", cat: "お知らせ", title: "【受賞】執行役員・深澤が2026年度「甲府市女性活躍推進チャレンジ女性表彰」を受賞しました", thumb: "2026-12-kofu-challenge-josei-1.jpg", card: "2026-12-kofu-challenge-josei-card.jpg", src: "https://www.city.kofu.lg.jp/nadeshiko-plus/worklifebalance/hyosho/challenge/p008052.html", body: `
 弊社執行役員の深澤のぞみが、**2026年度「甲府市女性活躍推進チャレンジ女性表彰」** を受賞しました。
 本表彰は、甲府市に在住または在勤の女性で、業務に真摯に取り組み、その姿勢や企画力、優れた実績などが模範となる方を表彰するものです。公募により雇用事業者などから推薦を受け、選考委員会で選ばれます。
 ![](2026-12-kofu-challenge-josei-1.jpg)

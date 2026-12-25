@@ -318,7 +318,7 @@ const plain = (p) => (p.desc || (p.body.split('\n').find((l) => l.trim() && !/^(
 // 記事の追加方法: 下の newsPosts に1件足して `node build.mjs`。並び順は date の新しい順に自動でそろう。
 //   slug : 英小文字・数字・ハイフン（URL は news/<slug>.html）   date : 公開日 'YYYY-MM-DD'
 //   cat  : 'お知らせ' / 'プレスリリース' / 'メディア掲載'（一覧のタブ）   title: 記事タイトル
-//   thumb: 一覧と記事上部の画像。assets/news/ のファイル名（省略可）   tags : 一覧に出すタグ（省略可）
+//   thumb: 一覧と記事上部の画像。assets/news/ のファイル名（省略可）   card: 一覧のカードだけ別の画像にするとき（顔を大きく見せる切り抜きなど。省略可）   tags : 一覧に出すタグ（省略可）
 //   src  : 移行元の URL（記録用）   draft: true の記事は生成しない   body : 上の「body の書き方」と同じ
 //   画像は assets/news/ に置く。500KB を超える画像は、同じ名前の '-1200.jpg'（幅1200px程度の縮小版）があれば自動でそちらを使う。
 // newsPosts は data/news.mjs にある
@@ -329,7 +329,7 @@ const nbody = (p) => p.body.split('https://mb-recruit.com/newsletter/').join(NEW
 // 文字パネル（2026-12-03 黒田さん指示: 代表の顔ばかり並ばないように。tile のある記事は一覧で写真の代わりに媒体名・イベント名を見せる）
 const tileKind = (cat, title = '') => /受賞/.test(cat) ? 'award' : /講演|登壇/.test(cat + title) ? 'talk' : /メディア/.test(cat) ? 'media' : 'news';
 const ntile = (kind, big) => `<span class="ntile t-${kind}"><small>${{ award: 'AWARD', talk: 'TALK', media: 'MEDIA', news: 'NEWS' }[kind]}</small><b>${big.split('/').map(esc).join('<br>')}</b></span>`;
-const ncard = (p) => `<a href="news/${p.slug}.html" class="ncard nw rv" data-c="${esc(p.cat)}"><div class="im">${p.tile ? ntile(tileKind(p.cat, p.title), p.tile) : p.thumb ? `<img src="${NA(p.thumb)}" alt="" loading="lazy">` : `<img class="logo-ph" src="${A('logo.png')}?v=20261225" alt="" loading="lazy">`}</div><div class="meta"><time datetime="${p.date}">${p.date.replace(/-/g, '.').slice(2)}</time><span class="ct">${esc(p.cat)}</span></div><h3>${esc(p.title)}</h3>${p.tags ? `<div class="tg">${p.tags.map((x) => '#' + x).join(' ')}</div>` : ''}</a>`;
+const ncard = (p) => `<a href="news/${p.slug}.html" class="ncard nw rv" data-c="${esc(p.cat)}"><div class="im">${p.tile ? ntile(tileKind(p.cat, p.title), p.tile) : p.thumb ? `<img src="${NA(p.card || p.thumb)}" alt="" loading="lazy">` : `<img class="logo-ph" src="${A('logo.png')}?v=20261225" alt="" loading="lazy">`}</div><div class="meta"><time datetime="${p.date}">${p.date.replace(/-/g, '.').slice(2)}</time><span class="ct">${esc(p.cat)}</span></div><h3>${esc(p.title)}</h3>${p.tags ? `<div class="tg">${p.tags.map((x) => '#' + x).join(' ')}</div>` : ''}</a>`;
 // 記事下の導線: 内容に合わせた関連ページ（最大3つ）＋お問い合わせ
 const nrel = (p) => {
   const t = p.title + p.body; const r = [];
