@@ -3,6 +3,12 @@
 (() => {
   const me = document.currentScript;
   const BASE = new URL('../', me ? me.src : location.href);
+  // 本番（WordPress）では、このファイルがテーマの中（/wp-content/themes/…/site/）から読み込まれる（tools/deploy/production-files.py）。
+  // そこのページは直接開けない（403）ので、リンク先は公開側の住所に直す
+  const PUB = BASE.pathname.replace(/wp-content\/themes\/[^/]+\/site\/$/, ''), LIVE = PUB !== BASE.pathname;
+  BASE.pathname = PUB;
+  // 本番に送っていない専門サイト（production-files.py の UNPUBLISHED と同じ）は、本番の検索に出さない（404 になるため）
+  const HIDE = /^sites\/(chiyo|growth-start|newsletter|work-sound|zukan)\//;
   let DATA = null, loading = null;
   // 全角半角（NFKC）・大文字小文字・カタカナ→ひらがな をそろえる
   // 記号（- ・ / . など）は無視する（wifi と Wi-Fi、e-mail と email をそろえる）
@@ -71,7 +77,7 @@
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   // 索引の取得。失敗したら（途中で切れた・古いものが残っている など）ブラウザの保存分を使わずに取り直す
   const getIndex = (fresh) => fetch(new URL('assets/search-index.json' + (fresh ? '?t=' + Date.now() : ''), BASE), { cache: fresh ? 'reload' : 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((j) => { if (!Array.isArray(j) || !j.length) throw new Error('empty'); return j; });
-  const load = () => DATA ? Promise.resolve(DATA) : (loading = loading || getIndex().catch(() => getIndex(true)).catch((e) => { loading = null; throw e; }).then((j) => (DATA = j.map(([u, t, c, d, h, b, th]) => ({ u, t, c, d, h, b, th: th || '', nt: norm(t), nc: norm(c), nd: norm(d), nh: norm(h), nb: norm(b) })))));
+  const load = () => DATA ? Promise.resolve(DATA) : (loading = loading || getIndex().catch(() => getIndex(true)).catch((e) => { loading = null; throw e; }).then((j) => (DATA = (LIVE ? j.filter(([u]) => !HIDE.test(u)) : j).map(([u, t, c, d, h, b, th]) => ({ u, t, c, d, h, b, th: th || '', nt: norm(t), nc: norm(c), nd: norm(d), nh: norm(h), nb: norm(b) })))));
   // 戻り値は結果の配列。res.words（強調に使うことば）、res.near（言い換えた語 [元, 使った語]）、res.any（どれかの語に一致で出した）を付ける
   const search = (q) => {
     const ts = terms(q); const res = []; res.words = ts; res.near = []; res.any = false;
