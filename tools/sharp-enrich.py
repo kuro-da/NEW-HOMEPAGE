@@ -27,7 +27,7 @@ def clean(d):
     for x in d['items']:
         for m in x.get('models') or []:
             if 'can' in m:
-                m['can'] = [g for g in ({'h': g['h'], 'items': [i for i in g['items'] if not SKIP_ITEM.search(i['h']) and not i['p'].startswith('※')]} for g in m['can']) if g['items'] and not SKIP_ITEM.search(g['h'])]
+                m['can'] = [g for g in ({'h': g['h'], 'items': [i for i in g['items'] if not SKIP_ITEM.search(i['h']) and not i['p'].startswith('※') and 'こちら' not in i['p']]} for g in m['can']) if g['items'] and not SKIP_ITEM.search(g['h'])]
                 if not m['can']:
                     del m['can']
             if 'specGroups' in m:
@@ -110,9 +110,9 @@ def tables(s):
     return out
 
 
-def features(s):
+def features(s, base=''):
     b = body(s)
-    toks = list(re.finditer(r'<(h[2-5])\b[^>]*>(.*?)</\1>|<p\b[^>]*>(.*?)</p>|<li\b[^>]*>(.*?)</li>', b, re.S | re.I))
+    toks = list(re.finditer(r'<(h[2-5])\b[^>]*>(.*?)</\1>|<p\b[^>]*>(.*?)</p>|<li\b[^>]*>(.*?)</li>|<img\b[^>]*?src="([^"]+)"', b, re.S | re.I))
     groups, cur, item = [], None, None
     for t in toks:
         if t.group(1):
@@ -128,6 +128,10 @@ def features(s):
                     continue
             item = {'h': re.sub(r'^ポイント\s*\d+\s*', '', h), 'p': ''}
             cur['items'].append(item)
+        elif t.group(5):
+            src = t.group(5)
+            if item is not None and 'img' not in item and not re.search(r'logo|icon|btn|arrow|mark|bnr|banner|\.gif|\.svg|spacer|line', src, re.I):
+                item['img'] = urllib.parse.urljoin(base, src)
         else:
             p = txt(t.group(3) or t.group(4) or '')
             if item is not None and not item['p'] and 25 <= len(p) and not PRICE.search(p) and 'http' not in p and '下記' not in p:
@@ -182,10 +186,57 @@ def enrich(m):
         specs = tables(top)
     can = []
     for u in feat_pages[:1]:
-        can = features(get(u))
+        can = features(get(u), u)
     if not can:
-        can = features(top)
+        can = features(top, url)
     return specs[:8], can
+
+
+FEAT_DIR = ROOT / 'assets' / 'sharp' / 'feat'
+
+
+def save_img(src):
+    import hashlib, io
+    from PIL import Image
+    name = hashlib.sha1(src.encode()).hexdigest()[:14] + '.webp'
+    out = FEAT_DIR / name
+    if not out.exists():
+        try:
+            req = urllib.request.Request(src, headers={'User-Agent': UA})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                im = Image.open(io.BytesIO(r.read()))
+            im = im.convert('RGBA') if im.mode in ('P', 'LA', 'RGBA') else im.convert('RGB')
+            if im.width < 200 or im.height < 120:
+                return None
+            if im.width > 720:
+                im = im.resize((720, round(im.height * 720 / im.width)), Image.LANCZOS)
+            FEAT_DIR.mkdir(parents=True, exist_ok=True)
+            im.save(out, 'WEBP', quality=78, method=6)
+            time.sleep(0.4)
+        except Exception as e:
+            print('  img x', src, e, file=sys.stderr)
+            return None
+    return f'assets/sharp/feat/{name}'
+
+
+def pick_images(m, limit=8):
+    # グループごとに順番に1枚ずつ選び、最大 limit 枚を保存する。選ばなかった項目の写真は使わない
+    cand = [[i for i in g['items'] if i.get('img')] for g in m.get('can') or []]
+    chosen, k = [], 0
+    while len(chosen) < limit and any(len(c) > k for c in cand):
+        for c in cand:
+            if len(c) > k and len(chosen) < limit:
+                chosen.append(c[k])
+        k += 1
+    for g in m.get('can') or []:
+        for i in g['items']:
+            src = i.pop('img', None)
+            if i in chosen and src and not src.startswith('assets/'):
+                path = save_img(src)
+                if path:
+                    i['img'] = path
+            elif src and src.startswith('assets/'):
+                i['img'] = src
 
 
 def main():
@@ -221,7 +272,8 @@ def main():
             if specs:
                 m['specGroups'] = specs
             if can:
-                m['can'] = can
+                m['can'] = json.loads(json.dumps(can))
+                pick_images(m)
             m.setdefault('source', {})['enriched'] = time.strftime('%Y-%m-%d')
             print(m['id'], 'spec', sum(len(g['rows']) for g in specs), 'can', sum(len(g['items']) for g in can))
     clean(d)
