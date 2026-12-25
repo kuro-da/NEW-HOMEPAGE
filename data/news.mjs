@@ -1,8 +1,8 @@
 // newsPosts: build.mjs から分離（2026-10-11）。編集後は `node build.mjs`。
 export const newsPosts = [
-  // 2026-12-25 追加: Instagram https://www.instagram.com/p/DhXCoFepV_6/ 。黒田さん指示「弊社執行役員 深澤のぞみ が」
-  { slug: "2026-12-kigyo-jitsumu", tags: ["働き方","女性活躍"], date: "2026-12-25", cat: "メディア掲載", title: "【メディア掲載】月刊誌『企業実務』2027年1月号の「事例研究」に、執行役員・深澤のぞみが掲載されました。", thumb: "2026-12-kigyo-jitsumu-1.webp", src: "https://www.instagram.com/p/DhXCoFepV_6/", body: `
-本日12月25日発売の月刊誌『企業実務』（2027年1月号）の「事例研究」コーナーに、弊社執行役員・深澤のぞみが掲載されました。
+  // 2026-12-25 追加: Instagram https://www.instagram.com/p/DhXCoFepV_6/ 。黒田さん指示「会社が取り上げられた」に
+  { slug: "2026-12-kigyo-jitsumu", tags: ["働き方","女性活躍"], date: "2026-12-25", cat: "メディア掲載", title: "【メディア掲載】月刊誌『企業実務』2027年1月号の「事例研究」で、メディアブレインが紹介されました。", thumb: "2026-12-kigyo-jitsumu-1.webp", src: "https://www.instagram.com/p/DhXCoFepV_6/", body: `
+本日12月25日発売の月刊誌『企業実務』（2027年1月号）の「事例研究」コーナーで、メディアブレインが紹介されました。
 **「週休3日制、年間休日150日など 社員の要望を制度に変える」** というテーマで、3ページにわたってメディアブレインの取り組みをご紹介いただいています。
 ![](2026-12-kigyo-jitsumu-1.webp)
 ## 紹介いただいた主な内容
