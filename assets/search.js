@@ -107,6 +107,8 @@
     res.push(...out);
     return res;
   };
+  // ヒカリ（app.js）の「質問を入力」から使う（2026-12-26。検索語は外部に送らない）
+  window.mbSearch = { load, search: (q) => search(q).filter((r) => !/^(search|404|thanks|privacy).html$/.test(r.u)).slice(0, 5).map((r) => ({ url: new URL(r.u, BASE).href, title: r.t })) };
   // 文字列の一致部分を <mark> で強調
   const hl = (s, ts) => {
     const { out, map } = normMap(s); const on = new Array(s.length).fill(false);

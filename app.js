@@ -447,6 +447,8 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
 
 // AIコンシェルジュ ヒカリ（HP上の軽いチャット窓）: ちょっとした質問・見積依頼・資料請求・無料診断を、会話の形で受けて send.php に送る。
 // AIは使わない（選択肢＋短い入力だけ）。送り先は通常のお問い合わせと同じ（info@ へメール＋営業スイートの受付）。件名は【AIコンシェル ヒカリ】
+// 2026-12-26 黒田さん「進化した MA・ヒカリのブラッシュアップ」: 入力した質問に、よくある質問とサイト内検索（assets/search.js。外に送らない）で答える。
+//   送れたら閲覧の記録（ANOKUTA の MA.identify。同意した人だけ）にもつなぐ＝担当の自動振り分け・営業スイートへ
 (()=>{
   const links=[...document.querySelectorAll('a[data-hikari]')];if(!links.length)return;
   // 下の階層のページ（blog/ など）でも画像・リンクが切れないよう、app.js の場所から HP のルートを求める
@@ -454,7 +456,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   const FACE=R+'assets/hikari-face.jpg';
   const MARK=R+'assets/mb-mark-w.png';
   // メニュー（2026-12-03 黒田さん指示「ロゴを使ってMB感を出して・質問も1〜作って整理して」: 番号つきで、用件→分野→内容→連絡先の順に整理）
-  const KINDS=[['faq','よくある質問を見る'],['quote','お見積りを依頼したい'],['docs','資料がほしい'],['trial','無料診断・試算を受けたい'],['other','担当者に質問したい'],['recruit','採用について'],['etc','その他（自由に入力）']];
+  const KINDS=[['ask','質問を入力して探す'],['faq','よくある質問を見る'],['quote','お見積りを依頼したい'],['docs','資料がほしい'],['trial','無料診断・試算を受けたい'],['other','担当者に質問したい'],['recruit','採用について'],['etc','その他（自由に入力）']];
   // よくある質問（答えはサイトに書いてあることだけ。価格・契約はお約束しない）
   const FAQ=[
     ['取引がなくても相談できますか？','はい。はじめての方からのご相談もお受けしております。'],
@@ -482,17 +484,29 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   const jst=()=>new Date(Date.now()+(new Date().getTimezoneOffset()+540)*60000);
   const hello=()=>{const h=jst().getHours();return h>=4&&h<10?'おはようございます':h>=18||h<4?'こんばんは':'こんにちは'};
   const open_=()=>{const d=jst(),m=d.getHours()*60+d.getMinutes(),w=d.getDay();return w>0&&w<6&&m>=570&&m<1080};
-  const menu=()=>{st={};say('本日はどのようなご用件でしょうか。下の番号からお選びください。');choices(KINDS,k=>{st.kind=k;dl('hikari_step',{step:'kind',kind:k});k==='faq'?faq():step2()})};
+  const menu=()=>{st={};say('本日はどのようなご用件でしょうか。下の番号からお選びください。');choices(KINDS,k=>{st.kind=k;dl('hikari_step',{step:'kind',kind:k});k==='faq'?faq():k==='ask'?ask():step2()})};
   const step1=()=>{say(hello()+'。株式会社メディアブレインのホームページをご覧いただき、誠にありがとうございます。<br>お問い合わせ窓口を担当しております、<b>ヒカリ</b>と申します。');if(!open_()) say('ただいま営業時間外のため、担当者からのご連絡は翌営業日以降となります。ご用件はこちらでお預かりいたしますので、どうぞご安心ください。');menu()};
   const faq=()=>{say('よくいただくご質問をまとめました。お知りになりたいものをお選びください。');choices(FAQ.map(([q],i)=>['q'+i,q]),k=>{const i=+k.slice(1);dl('hikari_step',{step:'faq',q:i+1});
     say('<b class="hk-q">Q'+(i+1)+'.</b>'+FAQ[i][1]);say('お役に立てましたでしょうか。ほかにもお手伝いできることがございましたら、お選びください。');
     choices([['more','ほかの質問を見る'],['ask','担当者に質問したい'],['top','最初に戻る']],c=>{if(c==='more')faq();else if(c==='top')menu();else{st.kind='other';step2()}})},true)};
+  // 入力した質問に答える: よくある質問（文字の重なり）→ サイトのページ（サイト内検索）。答えられないときは担当者へ（質問をそのまま内容に）
+  const STOP=/(でしょうか|できますか|ありますか|ですか|ますか|ください|教えて|したい|について|のですが|って|は|が|を|に|で|の|も|と|か)/g; // 言い回し・助詞は比べない
+  const bi=s=>{const t=String(s).normalize('NFKC').toLowerCase().replace(/[s、。？?！!・「」（）()]/g,'').replace(STOP,' '),o=new Set();for(const w of t.split(' '))for(let i=0;i<w.length-1;i++)o.add(w.slice(i,i+2));return o};
+  const near=(a,b)=>{const x=bi(a),y=bi(b);let n=0;x.forEach(g=>{if(y.has(g))n++});return n/Math.max(1,Math.min(x.size,y.size))};
+  const ask=()=>{say('ご質問をひとことでご入力ください。サイトの中から、お答えやご案内のページをお探しいたします。');
+    free('例：複合機のリースはできますか',async v=>{dl('hikari_step',{step:'ask'});st.q=v;
+      const fq=FAQ.map(([q,a],i)=>[near(v,q),i]).sort((x,y)=>y[0]-x[0])[0];
+      if(fq&&fq[0]>=0.5)say('<b class="hk-q">Q.</b>'+FAQ[fq[1]][0]+'<br>'+FAQ[fq[1]][1]);
+      let pages=[];try{if(window.mbSearch){await window.mbSearch.load();pages=window.mbSearch.search(v).slice(0,3)}}catch(_){}
+      if(pages.length)say('こちらのページが参考になるかと存じます。<br>'+pages.map(p=>'・<a href="'+esc(p.url)+'">'+esc(p.title)+'</a>').join('<br>'));
+      if(!pages.length&&!(fq&&fq[0]>=0.5))say('申し訳ございません。サイトの中には、ぴったりのご案内が見つかりませんでした。担当者がお答えいたしますので、よろしければお送りください。');
+      choices([['send','担当者に質問する（この内容で）'],['again','ほかの質問を入力する'],['top','最初に戻る']],c=>{if(c==='again')ask();else if(c==='top')menu();else{st.kind='other';st.msg=v;step2()}})})};
   // 「その他」を選んだら、短い自由入力を出す
   const free=(ph,fn)=>{foot.innerHTML='<form class="hk-f1"><input maxlength="100" required placeholder="'+esc(ph)+'"><button class="btn">次へ</button></form>';
     const f=foot.querySelector('form'),i=f.querySelector('input');i.focus();
     f.addEventListener('submit',e=>{e.preventDefault();const v=i.value.trim();if(!v){i.focus();return}say(esc(v),true);fn(v)})};
   const step2=()=>{if(st.kind==='recruit'){say('ご応募をご検討いただき、ありがとうございます。ご希望の区分をお選びください。');choices(ROLES,(k,l)=>{st.role=k;st.topicLabel=l;step3()},true);return}
-    say('ありがとうございます。どの分野についてのご用件でしょうか。');choices(TOPICS,(k,l)=>{st.topic=k;st.topicLabel=l;if(k==='other'){say('お手数ですが、分野やご用件をひとことでご入力ください。');free('例：防犯カメラ、名刺の印刷など',v=>{st.topicLabel='その他（'+v+'）';step3()})}else step3()},true)};
+    say('ありがとうございます。どの分野についてのご用件でしょうか。');choices(TOPICS,(k,l)=>{st.topic=k;st.topicLabel=l;const go=()=>st.msg?step4():step3();if(k==='other'){say('お手数ですが、分野やご用件をひとことでご入力ください。');free('例：防犯カメラ、名刺の印刷など',v=>{st.topicLabel='その他（'+v+'）';go()})}else go()},true)};
   const step3=()=>{say(ASK[st.kind]);foot.innerHTML='<form class="hk-f1"><textarea rows="3" maxlength="2000" placeholder="入力してください"></textarea><button class="btn">次へ</button></form>';
     const f=foot.querySelector('form'),ta=f.querySelector('textarea');ta.focus();
     f.addEventListener('submit',e=>{e.preventDefault();const v=ta.value.trim();if(!v&&!OPT[st.kind]){ta.focus();return}st.msg=v;say(v?esc(v).replace(/\n/g,'<br>'):'（特になし）',true);step4()})};
@@ -507,6 +521,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
       fd.set('msg','【ヒカリ（HP上のチャット）からの'+(rc?'採用応募':'お問い合わせ')+'】\n'+(rc?'区分: ':'分野: ')+st.topicLabel+'\n内容: '+(st.msg||'（なし）')+'\n入口ページ: '+location.pathname);
       try{const r=await fetch(R+'send.php',{method:'POST',body:fd});if(!r.ok)throw 0;
         dl('form_submit',{form:'hikari',kind:st.kind,topic:st.topic||st.role});foot.innerHTML='';
+        if(!rc&&window.MA?.identify){try{window.MA.identify({email:fd.get('email')||'',name:fd.get('name')||'',company:fd.get('company')||'',tel:fd.get('tel')||'',form:'hikari'})}catch(_){}}
         say('確かにお受けいたしました。お問い合わせいただき、誠にありがとうございます。<br>'+(st.kind==='recruit'?'採用担当':'担当者')+'より、メールまたはお電話にてご連絡いたします。<br>お急ぎの場合は、お電話 <a href="tel:055-268-2960">055-268-2960</a>（平日9:30〜18:00）でも承っております。今後ともメディアブレインをよろしくお願いいたします。')}
       catch(_){b.disabled=false;er.textContent='送信できませんでした。お手数ですが、もう一度お試しいただくか、お問い合わせページからお送りください。';dl('form_error',{form:'hikari'})}})};
   const build=()=>{pop=document.createElement('div');pop.className='hk-pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','AIコンシェルジュ ヒカリ');
