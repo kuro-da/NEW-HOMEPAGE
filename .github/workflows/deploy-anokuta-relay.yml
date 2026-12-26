@@ -1,0 +1,93 @@
+# ANOKUTA の HP 受け口（tools/anokuta-relay/）をロリポップに送る
+#
+# ■ 送り先
+#   テスト … media-b/anokuta-test/ → https://www.media-b.com/anokuta-test/
+#   本番   … media-b/anokuta/      → https://www.media-b.com/anokuta/
+#   WordPress（テーマ）とは別のフォルダ。ホームページの反映（deploy.yml・deploy-production.yml）とは関係しない。
+#
+# ■ しくみ
+#   tools/anokuta-relay/ の中身を送り、data/key.php に Secret の ANOKUTA_RELAY_TOKEN（社内の ANOKUTA と同じ合言葉）を書く。
+#   サーバーの data/queue.jsonl（取り込み待ち）・tag-config.json は消さない。
+#   中身は kuro-da/sales-completely の ma-service/lib/relay.mjs と対。tag.js・stop.html・style.css は ma-service/public の写し。
+
+name: ANOKUTA の HP 受け口を送る
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: '送り先'
+        type: choice
+        options:
+          - テスト（anokuta-test）
+          - 本番（anokuta）
+        default: テスト（anokuta-test）
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-anokuta-relay
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      RELAY_TOKEN: ${{ secrets.ANOKUTA_RELAY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 送るものを作る
+        run: |
+          case "${{ inputs.target }}" in
+            本番*) DIR=anokuta ;;
+            *) DIR=anokuta-test ;;
+          esac
+          echo "DIR=$DIR" >> "$GITHUB_ENV"
+          for v in FTP_SERVER FTP_USERNAME LFTP_PASSWORD RELAY_TOKEN; do
+            if [ -z "${!v}" ]; then echo "::error::Secret が空です: $v（RELAY_TOKEN は ANOKUTA_RELAY_TOKEN）"; exit 1; fi
+          done
+          if ! printf '%s' "$RELAY_TOKEN" | grep -Eq '^[A-Za-z0-9_-]{24,128}$'; then echo "::error::ANOKUTA_RELAY_TOKEN は英数字24文字以上"; exit 1; fi
+          O="$RUNNER_TEMP/relay"
+          cp -r tools/anokuta-relay "$O"
+          sed -i "s#^RewriteBase .*#RewriteBase /$DIR/#" "$O/.htaccess"
+          printf "<?php return '%s';\n" "$RELAY_TOKEN" > "$O/data/key.php"
+          php -l "$O/index.php"
+          ls -la "$O" "$O/data"
+
+      - name: ロリポップに送る
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lftp > /dev/null
+          {
+            echo 'set ftp:ssl-force true'
+            echo 'set ftp:ssl-protect-data true'
+            echo 'set net:timeout 60'
+            echo 'set net:max-retries 3'
+            echo 'set cmd:fail-exit true'
+            printf 'open -u "%s" --env-password "ftp://%s"\n' "$FTP_USERNAME" "$FTP_SERVER"
+            echo 'cd media-b'
+            printf 'mkdir -f -p "%s/data"\n' "$DIR"
+            printf 'mirror -R --no-perms --verbose=1 "%s" "%s"\n' "$RUNNER_TEMP/relay" "$DIR"
+          } > "$RUNNER_TEMP/m.lftp"
+          lftp -f "$RUNNER_TEMP/m.lftp"
+
+      - name: 動いているか確かめる
+        run: |
+          U="https://www.media-b.com/$DIR/"
+          sleep 3
+          code=$(curl -s -o /dev/null -w '%{http_code}' "${U}?p=_health" -H "Authorization: Bearer $RELAY_TOKEN")
+          echo "health: $code"; curl -s "${U}?p=_health" -H "Authorization: Bearer $RELAY_TOKEN"; echo
+          [ "$code" = 200 ] || { echo "::error::受け口が 200 を返しません（$code）"; exit 1; }
+          k=$(curl -s -o /dev/null -w '%{http_code}' "${U}data/key.php"); echo "data/key.php: $k"
+          q=$(curl -s -o /dev/null -w '%{http_code}' "${U}data/queue.jsonl"); echo "data/queue.jsonl: $q"
+          [ "$q" = 403 ] || [ "$q" = 404 ] || { echo "::error::data/ が外から読めます"; exit 1; }
+          t=$(curl -s -o /dev/null -w '%{http_code}' "${U}tag.js"); echo "tag.js: $t"
+          r=$(curl -s -o /dev/null -w '%{http_code}' "${U}r?t=000000000000000000000000&m=s1&i=0&u=https%3A%2F%2Fevil.example%2F&s=x"); echo "署名なしのリンク: $r"
+          [ "$r" = 404 ] || { echo "::error::署名のないリンクで飛んでしまいます"; exit 1; }

@@ -1,0 +1,10 @@
+# ANOKUTA の HP 受け口。ファイルがない道は index.php へ（/anokuta/r?t=… → index.php?p=r&t=…）
+# RewriteBase は送るときに送り先に合わせて書き換える（.github/workflows/deploy-anokuta-relay.yml）
+DirectoryIndex index.php
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /anokuta/
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*)$ index.php?p=$1 [QSA,L]
+</IfModule>
