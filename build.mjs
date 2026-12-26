@@ -129,6 +129,9 @@ const ogKind = (f) => /^(recruit|entry)\.html$|^recruit-career-/.test(f) ? 'recr
 const ogImg = (f) => `<meta property="og:image" content="${SITE}assets/og/og-${ogKind(f)}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">`;
 // 2026-12-23 軽量化: 飾りのフォント（Anton・Cinzel など）は ENTRE 1000、Zen Kaku Gothic は飲食のページだけ読む
 
+// ANOKUTA の計測タグ（2026-12-26 黒田さん「HP につないで本番に」「全ページ」）。同意した人だけ閲覧を記録し、当社の受け口 /anokuta/ に送る（外部には送らない）。
+// 本番（www.media-b.com）だけで動かす（テスト環境の閲覧を本番の記録に混ぜない）。商材は hp-contact（ANOKUTA の「HPお問い合わせ」）
+const MA_TAG = () => `<script>if(location.hostname==='www.media-b.com'){var s=document.createElement('script');s.src='/anokuta/tag.js';s.setAttribute('data-product','hp-contact');document.head.appendChild(s)}</script>`;
 const head = (title, desc, css = '', cls = '', file = '', noindex = false) => `<!doctype html>
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -139,7 +142,7 @@ const head = (title, desc, css = '', cls = '', file = '', noindex = false) => `<
 <link rel="icon" href="${A('favicon-mb.png')}"><link rel="apple-touch-icon" href="${A('apple-touch-icon.png')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=${/e1000.css/.test(css) ? 'Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Anton&family=Cinzel:wght@700;900&family=Zen+Antique&family=Alfa+Slab+One&family=Poppins:wght@700;800&family=Zen+Kaku+Gothic+New:wght@700;900&family=Noto+Serif+JP:wght@900&family=Montserrat:wght@600;700&family=Shippori+Mincho+B1:wght@700;800' : /food.css/.test(css) ? 'Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Montserrat:wght@600;700&family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@700;900' : 'Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Montserrat:wght@600;700&family=Shippori+Mincho+B1:wght@700;800'}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">${css}${['index.html', 'vision.html', 'growth360.html', 'e1000.html'].includes(file) ? '<link rel="stylesheet" href="editorial.css">' : ''}</head><body${cls}>`;
+<link rel="stylesheet" href="style.css">${css}${['index.html', 'vision.html', 'growth360.html', 'e1000.html'].includes(file) ? '<link rel="stylesheet" href="editorial.css">' : ''}${MA_TAG()}</head><body${cls}>`;
 
 const splash = `<div id="splash" aria-hidden="true"><div class="in"><img class="l" src="${A('logo.png')}?v=20261225" alt=""><div class="bar"><i></i></div><div class="tg">GRIT FOR THE CUSTOMER</div></div></div><script>try{if(sessionStorage.getItem('mb-splash'))document.getElementById('splash').remove()}catch(e){}</script>`;
 
@@ -3414,6 +3417,13 @@ ${md(`## 1：個人情報の取得
 お客様からご提供頂いた個人情報に関して、照会、訂正、削除を要望される場合は、お問い合わせ先窓口までご請求ください。当該ご請求が当社の業務に著しい支障をきたす場合等を除き、お客様ご本人によるものであることが確認できた場合に限り、合理的な期間内に、お客様の個人情報を開示、訂正、削除致します。
 ## 5：個人情報の開示等に要する手数料
 開示請求者（お客様ご本人と認められる方）に対し開示等に要する手数料のご負担をお願いする場合がありますが、その場合はあらかじめその旨を明らかにし、ご負担頂くことと致します。
+## 6：ホームページの閲覧の記録（Cookie）について
+当社のホームページでは、ご案内の参考にするため、画面の下に表示する確認で「同意する」を選んだ方に限り、閲覧したページ・日時・滞在時間・参照元を、Cookie（当社のドメインに保存する匿名の番号）を使って記録します。同意いただく前や同意いただけない場合、またブラウザで「トラッキングしない（GPC）」を設定している場合は記録しません。
+- 記録は当社のサーバーにだけ保存し、広告会社など外部には送りません。
+- アクセス元の IP アドレスは、法人のお客様の会社名を判別するためだけに一時的に使い、保存しません。
+- お問い合わせ・資料請求などでお名前・メールアドレスをいただいた場合は、その前後の閲覧の記録と合わせて、上記「利用目的の範囲」で利用します。
+- 同意は、このページの下の「閲覧記録の設定」から、いつでも取り消せます。取り消すと Cookie を削除し、以後は記録しません。
+- 記録の開示・削除のご請求は、下記の窓口までご連絡ください。
 ## 個人情報の保護に関する法令・規範の遵守について
 当社は、当社が保有する個人情報に関して適用される個人情報保護関連法令及び規範を遵守します。また本方針は、日本国の法律、その他規範により判断致します。本方針は、当社の個人情報の取り扱いに関しての基本的な方針を定めるものであり、当社は本方針に則って、個人情報保護法等の法令・規範に基づく個人情報の保護に努めます。
 ## 個人情報の安全管理措置について
@@ -3424,6 +3434,7 @@ ${md(`## 1：個人情報の取得
 株式会社メディアブレイン
 〒400-0046 山梨県甲府市下石田2-14-8
 TEL：055-268-2960　FAX：055-268-2961`)}
+<p><a href="#" class="btn" data-ma-consent>閲覧記録の設定</a></p>
 </article></div></section>`);
 
 // ---------- news/<slug>.html ----------

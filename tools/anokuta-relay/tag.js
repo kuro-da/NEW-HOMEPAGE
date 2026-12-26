@@ -358,7 +358,8 @@
   });
   addEventListener("pagehide", flush);
 
-  addEventListener("DOMContentLoaded", async () => {
+  // 後から差し込まれて読み込みが終わった後に動いたときも始める（HP は表示が終わってから差し込む）
+  const boot = async () => {
     cfg = await fetch(base + `api/tag-config?product=${encodeURIComponent(product)}`)
       .then((r) => r.json())
       .catch(() => ({}));
@@ -382,5 +383,7 @@
       }
     } else if (!answer() || (answer().a === "yes" && !agreed())) banner(); // まだ答えていない・同意した後に文が変わった
     track();
-  });
+  };
+  if (document.readyState === "loading") addEventListener("DOMContentLoaded", boot);
+  else boot();
 })();
