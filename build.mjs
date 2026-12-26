@@ -130,8 +130,8 @@ const ogImg = (f) => `<meta property="og:image" content="${SITE}assets/og/og-${o
 // 2026-12-23 軽量化: 飾りのフォント（Anton・Cinzel など）は ENTRE 1000、Zen Kaku Gothic は飲食のページだけ読む
 
 // ANOKUTA の計測タグ（2026-12-26 黒田さん「HP につないで本番に」「全ページ」）。同意した人だけ閲覧を記録し、当社の受け口 /anokuta/ に送る（外部には送らない）。
-// 本番（www.media-b.com）だけで動かす（テスト環境の閲覧を本番の記録に混ぜない）。商材は hp-contact（ANOKUTA の「HPお問い合わせ」）
-const MA_TAG = () => `<script>if(location.hostname==='www.media-b.com'){var s=document.createElement('script');s.src='/anokuta/tag.js';s.setAttribute('data-product','hp-contact');document.head.appendChild(s)}</script>`;
+// 本番（www.media-b.com と www なしの media-b.com）だけで動かす（テスト環境の閲覧を本番の記録に混ぜない）。商材は hp-contact（ANOKUTA の「HPお問い合わせ」）
+const MA_TAG = () => `<script>if(/^(www\\.)?media-b\\.com$/.test(location.hostname)){var s=document.createElement('script');s.src='/anokuta/tag.js';s.setAttribute('data-product','hp-contact');document.head.appendChild(s)}</script>`;
 const head = (title, desc, css = '', cls = '', file = '', noindex = false) => `<!doctype html>
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
