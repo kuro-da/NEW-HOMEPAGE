@@ -170,6 +170,8 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
       const j=await r.json();
       if(!r.ok||!j.ok)throw new Error('send failed');
       dl('form_submit',{form:type,kind:f.elements.kind?.value||'',topic:f.elements.topic?.value||''});
+      // ANOKUTA: 閲覧の記録に同意した人だけ、送る前の閲覧とメール・名前をひも付ける（採用の応募は除く。メールは送らない）。2026-12-26
+      if(window.MA?.identify&&!/entry|recruit/.test(type)){try{await Promise.race([window.MA.identify({email:fd.get('email')||'',name:fd.get('name')||'',company:fd.get('company')||'',tel:fd.get('tel')||'',form:type}),new Promise(r=>setTimeout(r,1500))])}catch(_){}}
       location.href='thanks.html?t='+type+(f.elements.kind?.value?'&k='+encodeURIComponent(f.elements.kind.value):'')+(f.elements.topic?.value?'&tp='+encodeURIComponent(f.elements.topic.value):'');
     }catch(_){
       // never lose a lead silently: offer the phone number and a ready-made e-mail

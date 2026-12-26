@@ -200,6 +200,7 @@ const POST_PATHS = [
     'api/slot-event' => ['ok' => true],
     'api/leads' => ['ok' => true, 'lead' => ['no' => '-']],
     'api/stop' => ['ok' => true, 'scope' => 'all'],
+    'api/identify' => ['ok' => true], // HP のフォームを送った人（同意した人だけ。ANOKUTA で名前が分かった人に）
 ];
 if (isset(POST_PATHS[$p]) && $method === 'POST') {
     $b = read_body();

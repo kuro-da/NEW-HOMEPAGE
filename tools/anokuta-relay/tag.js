@@ -331,7 +331,16 @@
   };
 
   // フォームから使う: 同意していれば ID、していなければ null
-  window.MA = { vid: () => (agreed() ? getC("ma_vid") : null), settings: () => banner(true) };
+  window.MA = {
+    vid: () => (agreed() ? getC("ma_vid") : null),
+    settings: () => banner(true),
+    // フォームを送ったあとに呼ぶ: 同意した人だけ、その訪問の番号とメール・名前をひも付ける（名前が分かった人になる）。メールは送らない
+    identify: (x = {}) => {
+      const vid = agreed() ? getC("ma_vid") : null;
+      if (!vid || !x.email) return Promise.resolve(false);
+      return post("api/identify", { product, vid, email: x.email, name: x.name, company: x.company, tel: x.tel, form: x.form, path: location.pathname }).then(() => true, () => false);
+    },
+  };
 
   // 滞在時間: 画面に出ていた間だけ数え、隠れたとき・離れるときに送る（同意した人だけ）
   let shownAt = document.visibilityState === "visible" ? Date.now() : 0,
