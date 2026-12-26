@@ -56,6 +56,13 @@
 
   const css = `.ma-bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ccc;padding:12px 16px;font:14px/1.6 system-ui,sans-serif;color:#1f2328;z-index:9999;box-shadow:0 -2px 8px rgba(0,0,0,.08)}
 .ma-bar p{margin:0 0 8px}.ma-bar.ma-box-left,.ma-bar.ma-box-right{left:16px;right:auto;bottom:16px;max-width:380px;border:1px solid #ccc;border-radius:8px}.ma-bar.ma-box-right{left:auto;right:16px}.ma-now{font-size:12.5px;color:#555}.ma-bar .ma-btns{display:flex;gap:8px;flex-wrap:wrap}.ma-bar button,.ma-pop button,.ma-pop a.ma-go{flex:1 1 140px;max-width:220px;padding:8px 12px;font:inherit;border-radius:6px;cursor:pointer;border:1px solid #1d5c8f;background:#fff;color:#1d5c8f;text-align:center;text-decoration:none}
+.ma-bar.ma-card{--ma-accent:#1d5c8f;left:24px;right:auto;bottom:24px;max-width:400px;border:0;border-radius:16px;padding:20px 22px 18px;background:#fff;box-shadow:0 14px 44px rgba(17,17,17,.18),0 2px 6px rgba(17,17,17,.06);font:13.5px/1.8 "Noto Sans JP","Hiragino Sans",system-ui,sans-serif;color:#333;animation:ma-up .5s cubic-bezier(.2,.8,.2,1) both}
+.ma-card .ma-ttl{display:flex;align-items:center;gap:9px;margin:0 0 6px;font-weight:700;font-size:14.5px;letter-spacing:.04em;color:#111}.ma-card .ma-ttl::before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:var(--ma-accent)}
+.ma-card p{margin:0;color:#4a4a4a}.ma-card a{color:#111;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}.ma-card .ma-now{margin-top:6px}
+.ma-card .ma-btns{gap:10px;margin-top:14px;flex-wrap:nowrap}.ma-bar.ma-card button{flex:1 1 0;max-width:none;padding:11px 12px;border-radius:999px;font-weight:700;letter-spacing:.06em;border:1px solid #d9d9d9;background:#fff;color:#444;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
+.ma-bar.ma-card button[data-v=yes]{background:var(--ma-accent);border-color:var(--ma-accent);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.12)}.ma-bar.ma-card button:hover{transform:translateY(-1px)}.ma-bar.ma-card button[data-v=no]:hover{border-color:#999;color:#111}
+.ma-bar.ma-card button:focus-visible{outline:2px solid var(--ma-accent);outline-offset:2px}.ma-bar.ma-card.ma-out{opacity:0;transform:translateY(12px);transition:opacity .3s,transform .3s}
+@keyframes ma-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}@media (max-width:560px){.ma-bar.ma-card{left:12px;right:12px;bottom:12px;max-width:none;padding:16px 18px 14px}}@media (prefers-reduced-motion:reduce){.ma-bar.ma-card{animation:none}.ma-bar.ma-card.ma-out{transition:none}}
 .ma-pop{position:fixed;right:16px;bottom:16px;max-width:320px;width:calc(100% - 32px);background:#fff;border:1px solid #ccc;border-radius:8px;padding:14px 16px;font:14px/1.6 system-ui,sans-serif;color:#1f2328;z-index:9998;box-shadow:0 4px 16px rgba(0,0,0,.12)}
 .ma-pop.ma-left{right:auto;left:16px}.ma-pop.ma-center{right:auto;left:50%;bottom:auto;top:50%;transform:translate(-50%,-50%)}
 .ma-pop h4{margin:0 0 4px;font-size:15px}.ma-pop p{margin:0 0 10px}.ma-pop .ma-btns{display:flex;gap:8px}.ma-pop a.ma-go{background:#1d5c8f;color:#fff}
@@ -77,21 +84,28 @@
 
   function banner(again = false) {
     document.querySelector(".ma-bar")?.remove();
+    if (!cfg.consent_text) return; // 設定が読めないときは出さない（空の帯を出さない）
     const ui = cfg.ui ?? {};
-    const pos = ["box-left", "box-right"].includes(ui.position) ? ` ma-${ui.position}` : "";
+    // card: 角の丸いカードを左下に（少し遅れてふわっと出す・色は ui.accent）。2026-12-26 黒田さん「同意の出し方をもうちょっと洗練」
+    const pos = ["box-left", "box-right", "card"].includes(ui.position) ? ` ma-${ui.position}` : "";
+    const card = ui.position === "card";
     const now = answer();
     const b =
-      el(`<div class="ma-bar${pos}" role="dialog" aria-label="閲覧記録の同意"><p>${esc(cfg.consent_text)} ${cfg.policy_url ? `<a href="${esc(cfg.policy_url)}">詳しく</a>` : ""}</p>
+      el(`<div class="ma-bar${pos}" role="dialog" aria-label="閲覧記録の同意">${card ? `<p class="ma-ttl">${esc(ui.title || "閲覧記録についてのお願い")}</p>` : ""}<p>${esc(cfg.consent_text)} ${cfg.policy_url ? `<a href="${esc(cfg.policy_url)}">詳しく</a>` : ""}</p>
       ${again && now ? `<p class="ma-now">今の設定: ${now.a === "yes" && now.v >= (cfg.version || 1) ? "同意しています" : "同意していません"}</p>` : ""}
       <div class="ma-btns"><button data-v="yes">${esc(ui.yes_label || "同意する")}</button><button data-v="no">${esc(ui.no_label || "同意しない")}</button></div></div>`);
     stat(again ? "change" : "show");
+    if (card && /^#[0-9a-f]{6}$/i.test(ui.accent || "")) b.style.setProperty("--ma-accent", ui.accent);
     b.addEventListener("click", (e) => {
       const v = e.target.dataset?.v;
       if (!v) return;
       choose(v);
-      b.remove();
+      if (!card) return b.remove();
+      b.classList.add("ma-out");
+      setTimeout(() => b.remove(), 320);
     });
-    document.body.appendChild(b);
+    if (card && !again) setTimeout(() => document.body.appendChild(b), Math.min(5000, Math.max(0, Number(ui.delay_ms ?? 1200))));
+    else document.body.appendChild(b);
   }
 
   function choose(v) {
