@@ -162,6 +162,16 @@ if ($p === '_config' && $method === 'POST') {
     file_put_contents(RELAY_DIR . '/tag-config.json', json_encode($j, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX);
     out_json(['ok' => true]);
 }
+if ($p === '_seminars' && $method === 'POST') {
+    require_key();
+    $raw = (string) file_get_contents('php://input', false, null, 0, 500000);
+    $j = json_decode($raw, true);
+    if (!is_array($j)) {
+        out_json(['error' => 'bad json'], 400);
+    }
+    file_put_contents(RELAY_DIR . '/seminars.json', json_encode($j, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX);
+    out_json(['ok' => true]);
+}
 if ($p === '_health') {
     require_key();
     clearstatcache();
@@ -190,6 +200,11 @@ if ($p === 'api/tag-config') {
     out_json(is_array($cfg) ? $cfg : ['consent_text' => 'このサイトでは、ご案内の参考にするため、同意いただいた方のみ閲覧したページを記録します（当社のサーバーにだけ保存し、外部には送りません）。', 'policy_url' => '/privacy.html', 'cookie_days' => 180, 'version' => 1]);
 }
 
+// セミナーの申込のページが読む一覧（ANOKUTA が置いた写し）
+if ($p === 'api/seminar-defs') {
+    $j = is_file(RELAY_DIR . '/seminars.json') ? json_decode((string) file_get_contents(RELAY_DIR . '/seminars.json'), true) : null;
+    out_json(is_array($j) ? $j : ['items' => []]);
+}
 // 記録して決まった返事だけ返すもの
 const POST_PATHS = [
     'api/track' => ['popup' => null, 'slots' => []], // ポップアップ・出し分けは HP の受け口では出さない（その人の記録が手元にないため）
@@ -201,6 +216,7 @@ const POST_PATHS = [
     'api/leads' => ['ok' => true, 'lead' => ['no' => '-']],
     'api/stop' => ['ok' => true, 'scope' => 'all'],
     'api/identify' => ['ok' => true], // HP のフォームを送った人（同意した人だけ。ANOKUTA で名前が分かった人に）
+    'api/seminar-register' => ['ok' => true, 'status' => 'received'], // セミナーの申込（定員・二重の申込は ANOKUTA が取り込むときに決める）
 ];
 if (isset(POST_PATHS[$p]) && $method === 'POST') {
     $b = read_body();
