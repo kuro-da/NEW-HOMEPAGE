@@ -3475,13 +3475,12 @@ nav>ul>li.pk-sw>a:not(.on):hover{background:#fdecea}
 .hk-pop.speaking-mode .hk-voice{display:flex!important;flex-direction:column;min-height:0;height:100%;color:#241b19;overflow:auto}
 .hk-scene{position:relative;flex:1;min-height:220px;container-type:size;background:#bc101d url(assets/hikari-reception.jpg) center 82%/100% 180% no-repeat;overflow:hidden}
 .hk-scene img,.hk-scene video,.hk-scene canvas{position:absolute;left:50%;transform:translateX(-50%);width:auto;max-width:none;max-height:none;background:transparent}
-.hk-scene img{top:23%;height:99%}
+.hk-scene img{bottom:0;height:81%;aspect-ratio:2/3;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 750'%3E%3Cpath fill-rule='evenodd' d='M228 21 Q239 0 282 16 Q331 34 346 127 Q355 159 342 222 L352 281 Q385 295 411 300 Q421 297 433 336 Q453 412 454 436 L466 505 L468 528 Q484 545 467 571 Q468 590 452 616 L416 685 L430 737 L418 746 L419 750 H80 L81 741 L69 735 L96 658 L43 597 Q22 569 29 552 Q24 538 31 511 Q37 472 41 461 Q43 423 53 398 Q52 381 63 364 Q64 341 77 320 Q81 290 97 294 L159 276 Q158 248 164 223 Q144 151 169 79 Q197 9 228 21 Z M119 470 Q114 500 107 514 Q111 530 105 549 L105 558 Q115 560 128 582 L136 543 Z M389 490 L381 542 L389 584 L396 570 L394 547 L397 519 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .hk-scene video,.hk-scene canvas{bottom:0;height:79%}
 .hk-fab img,.hk-pop .hk-fc,.hk-m img{object-position:center top;background:#fff}
 .hk-scene canvas{pointer-events:none}
 @supports(width:1cqh){
   .hk-scene::before{content:"";position:absolute;inset:0;background:#bb151b url(assets/hikari-reception.jpg) center calc(13cqh - max(60cqw,56cqh))/max(100%,93.34cqh) auto no-repeat}
-  .hk-scene img{height:clamp(77cqh,105cqw,103cqh)}
 }
 .hk-scene:has(video:not([hidden])) img{visibility:hidden}
 .hk-scene button{position:absolute;right:12px;top:12px;border:0;background:#251f21cc;color:white;border-radius:50%;width:38px;height:38px;font-size:24px;cursor:pointer}

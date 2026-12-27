@@ -453,7 +453,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   const links=[...document.querySelectorAll('a[data-hikari]')];if(!links.length)return;
   // 下の階層のページ（blog/ など）でも画像・リンクが切れないよう、app.js の場所から HP のルートを求める
   const R=location.hostname==='www.media-b.com'||location.hostname==='media-b.com'?(location.pathname.startsWith('/mb-test2/')?'/mb-test2/':'/'):((document.querySelector('script[src$="app.js"]')||{}).getAttribute?.('src')||'app.js').replace(/app\.js.*$/,'');
-  const FACE=R+'assets/hikari-blue.webp';
+  const FACE=R+'assets/hikari-welcome.webp';
   const MARK=R+'assets/mb-mark-w.png';
   // メニュー（2026-12-03 黒田さん指示「ロゴを使ってMB感を出して・質問も1〜作って整理して」: 番号つきで、用件→分野→内容→連絡先の順に整理）
   const KINDS=[['ask','質問を入力して探す'],['guide','具体的な提案を聞く'],['faq','よくある質問を見る'],['quote','お見積りを依頼したい'],['docs','資料がほしい'],['trial','無料診断・試算を受けたい'],['other','担当者に質問したい'],['recruit','採用について'],['etc','その他（自由に入力）']];
