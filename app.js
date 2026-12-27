@@ -651,7 +651,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     const canvas=document.createElement('canvas'),mask=document.createElement('canvas');
     const ctx=canvas.getContext('2d'),matte=mask.getContext('2d');
     if(!ctx||!matte)return;
-    let model,frame,stopped=false,working=false,last=-Infinity,valid=0;
+    let model,frame,stopped=false,working=false,last=-Infinity,valid=0,painted=-Infinity;
     canvas.hidden=true;canvas.setAttribute('aria-hidden','true');v.after(canvas);
     s.stopBackdrop=()=>{
       if(stopped)return;
@@ -672,25 +672,45 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
         matte.drawImage(r.segmentationMask,0,0,mask.width,mask.height);
         valid=performance.now();
       });
-      function draw(t){
+    }).catch(()=>{portraitLib=null;model=null});
+    // Keep the reception visible while the model loads or if it becomes unavailable.
+    function draw(t){
         if(stopped)return;
         frame=requestAnimationFrame(draw);
-        if(v.readyState<2||!v.videoWidth)return;
-        const w=Math.min(900,v.videoWidth),h=Math.round(w*v.videoHeight/v.videoWidth);
+        if(v.readyState<2||!v.videoWidth||!v.videoHeight||t-painted<32)return;
+        painted=t;
+        const scale=Math.min(1,640/Math.max(v.videoWidth,v.videoHeight));
+        const w=Math.round(v.videoWidth*scale),h=Math.round(v.videoHeight*scale);
         if(canvas.width!==w||canvas.height!==h){
           canvas.width=mask.width=w;canvas.height=mask.height=h;valid=0;
         }
-        if(!working&&t-last>95){
+        if(model&&!working&&t-last>95){
           working=true;last=t;
-          model.send({image:v}).catch(s.stopBackdrop).finally(()=>{working=false});
+          Promise.resolve().then(()=>model.send({image:v})).catch(()=>{model=null;valid=0}).finally(()=>{working=false});
         }
-        if(!valid||t-valid>550){v.style.opacity='';canvas.hidden=true;return}
         ctx.globalCompositeOperation='copy';ctx.drawImage(v,0,0,w,h);
-        ctx.globalCompositeOperation='destination-in';ctx.drawImage(mask,0,0);
+        if(valid&&t-valid<550){
+          ctx.globalCompositeOperation='destination-in';ctx.drawImage(mask,0,0);
+        }else{
+          // Only key pale neutral pixels connected to the frame edge, preserving eyes and teeth.
+          const img=ctx.getImageData(0,0,w,h),d=img.data;
+          function fade(i){
+            const lo=Math.min(d[i],d[i+1],d[i+2]),hi=Math.max(d[i],d[i+1],d[i+2]);
+            if(lo<205||hi-lo>25)return false;
+            d[i+3]=Math.min(255,Math.max(0,(242-lo)*7));
+            return true;
+          }
+          for(let row=0;row<h;row++){
+            const a=row*w*4,b=a+w*4;
+            let left=a;
+            while(left<b&&fade(left))left+=4;
+            for(let i=b-4;i>left&&fade(i);i-=4){}
+          }
+          ctx.putImageData(img,0,0);
+        }
         canvas.hidden=false;v.style.opacity='0';
-      }
-      frame=requestAnimationFrame(draw);
-    }).catch(s.stopBackdrop);
+    }
+    frame=requestAnimationFrame(draw);
   }
   function voiceDraft(turns){
     const users=turns.filter(t=>t.user).map(t=>t.text);
