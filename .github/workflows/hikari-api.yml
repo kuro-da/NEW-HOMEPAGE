@@ -1,0 +1,65 @@
+name: HP Hikari API
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        type: choice
+        options: ['3-30-90','3-30-0','5-60-0','off']
+        required: true
+        default: 'off'
+permissions:
+  contents: read
+concurrency: hp-hikari-api
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          php -l hikari-call.php
+          node test-hikari.mjs
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lftp >/dev/null
+      - name: Deploy HP endpoint only
+        env:
+          KEY: ${{ secrets.HIKARI_TAVUS_KEY }}
+          LIMIT: ${{ inputs.limit }}
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          set -eu
+          umask 077
+          cd "$RUNNER_TEMP"
+          trap 'rm -f config.php' EXIT
+          php <<'PHP'
+          <?php
+          $limit=getenv('LIMIT');
+          $cfg=[];
+          if($limit!=='off'){
+            if(!in_array($limit,['3-30-90','3-30-0','5-60-0'],true))exit(1);
+            $key=trim(getenv('KEY'));
+            if(!$key)exit(1);
+            [$minutes,$day,$month]=array_map('intval',explode('-',$limit));
+            $cfg=compact('key','minutes','day','month');
+          }
+          file_put_contents('config.php','<?php return '.var_export($cfg,true).';');
+          PHP
+          printf 'Require all denied\n' > .htaccess
+          cp "$GITHUB_WORKSPACE/hikari-call.php" .
+          lftp <<EOF
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set net:max-retries 2
+          set cmd:fail-exit true
+          open -u "$FTP_USERNAME" --env-password "ftp://$FTP_SERVER"
+          cls media-b/wp-content/themes/mediabrain/site/index.html
+          mkdir -f -p .mb-hikari
+          put .htaccess -o .mb-hikari/.htaccess
+          put config.php -o .mb-hikari/config.php
+          put hikari-call.php -o media-b/hikari-call.php
+          EOF
+          code=$(curl -sS -o status.json -w '%{http_code}' -X POST -H 'Origin: https://www.media-b.com' -H 'X-Hikari: consult' 'https://www.media-b.com/hikari-call.php?status')
+          echo "HP status $code"
+          if [ "$LIMIT" = off ]; then test "$code" = 503; else test "$code" = 200; jq -e '.minutes > 0' status.json; fi

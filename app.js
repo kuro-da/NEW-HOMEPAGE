@@ -452,7 +452,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
 (()=>{
   const links=[...document.querySelectorAll('a[data-hikari]')];if(!links.length)return;
   // 下の階層のページ（blog/ など）でも画像・リンクが切れないよう、app.js の場所から HP のルートを求める
-  const R=((document.querySelector('script[src$="app.js"]')||{}).getAttribute?.('src')||'app.js').replace(/app\.js.*$/,'');
+  const R=location.hostname==='www.media-b.com'||location.hostname==='media-b.com'?(location.pathname.startsWith('/mb-test2/')?'/mb-test2/':'/'):((document.querySelector('script[src$="app.js"]')||{}).getAttribute?.('src')||'app.js').replace(/app\.js.*$/,'');
   const FACE=R+'assets/hikari-face.jpg';
   const MARK=R+'assets/mb-mark-w.png';
   // メニュー（2026-12-03 黒田さん指示「ロゴを使ってMB感を出して・質問も1〜作って整理して」: 番号つきで、用件→分野→内容→連絡先の順に整理）
@@ -612,7 +612,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     pop.addEventListener('keydown',e=>{if(/^[1-9]$/.test(e.key)&&!/INPUT|TEXTAREA/.test(e.target.tagName)){const b=foot.querySelectorAll('.hk-ch button')[+e.key-1];if(b){e.preventDefault();b.click()}}});addEventListener('keydown',e=>{if(e.key==='Escape'&&pop.classList.contains('on'))close()});step1()};
 let liveSession=null,voicePanel,voiceNote,scriptReady;
   const headers={'X-Hikari':'consult'};
-  const endCall=id=>fetch(R+'hikari-call.php?end',{method:'POST',headers,body:id,keepalive:true}).catch(()=>{});
+  const endCall=id=>fetch('/hikari-call.php?end',{method:'POST',headers,body:id,keepalive:true}).catch(()=>{});
   function stopVoice(){
     const s=liveSession;liveSession=null;
     if(!s)return;
@@ -644,7 +644,7 @@ let liveSession=null,voicePanel,voiceNote,scriptReady;
     pop.insertAdjacentHTML('afterbegin','<section class="hk-voice"><div class="hk-scene"><img src="'+FACE+'" alt="ヒカリ"><video hidden playsinline autoplay></video><button type="button" aria-label="音声相談を閉じる">×</button></div><div class="hk-controls"><b>AIコンシェルジュ　ヒカリ</b><small role="status"></small><button type="button" class="btn">マイクで相談を始める</button><button type="button" hidden>会話をフォームに転記</button><button type="button">テキストに切り替える</button></div></section>');
     voicePanel=pop.querySelector('.hk-voice');
     const [x,start,draft,toggle]=voicePanel.querySelectorAll('button'),msg=voicePanel.querySelector('small'),v=voicePanel.querySelector('video');
-    const ready='音声をTavusに送信します。カメラ不要・最長5分。個人情報や機密情報は話さないでください。';
+    const ready='音声をTavusに送信します。カメラ不要・時間制限あり。個人情報や機密情報は話さないでください。';
     const begin=start.textContent;
     msg.textContent=ready;x.onclick=close;
     function textMode(){
@@ -670,13 +670,17 @@ let liveSession=null,voicePanel,voiceNote,scriptReady;
       if(liveSession){stopVoice();msg.textContent=ready;start.textContent=begin;return}
       const s=liveSession={};start.textContent='音声相談を終了';msg.textContent='マイクと接続を確認中…';
       try{
+        const check=await fetch('/hikari-call.php?status',{method:'POST',headers});
+        if(!check.ok||s!==liveSession)throw Error();
+        const limit=await check.json();
+        if(!limit.minutes||s!==liveSession)throw Error();
         const input=await navigator.mediaDevices.getUserMedia({video:false,audio:{echoCancellation:true,noiseSuppression:true}});
         if(s!==liveSession){input.getTracks().forEach(t=>t.stop());return}
         s.mic=input;
         await script();
         if(s!==liveSession)return;
         if(!window.Daily?.createCallObject)throw Error();
-        const response=await fetch(R+'hikari-call.php',{method:'POST',headers});
+        const response=await fetch('/hikari-call.php',{method:'POST',headers});
         if(!response.ok)throw Error();
         const info=await response.json();
         if(!info.id||!info.token||!/^https:\/\/[\w-]+\.daily\.co\//.test(info.url))throw Error();
@@ -702,7 +706,7 @@ let liveSession=null,voicePanel,voiceNote,scriptReady;
         const finish=()=>{if(s===liveSession){stopVoice();start.textContent=begin;msg.textContent='通話が終了しました。'+ready}};
         call.on('left-meeting',finish);call.on('error',finish);
         await call.join({url:info.url,token:info.token,userName:'HP相談者'});
-        if(s===liveSession)msg.textContent='お話しください。転記後に内容を編集できます。';
+        if(s===liveSession)msg.textContent='最長'+limit.minutes+'分です。転記後に内容を編集できます。';
       }catch(err){
         if(s!==liveSession)return;
         stopVoice();start.textContent=begin;
@@ -713,7 +717,7 @@ let liveSession=null,voicePanel,voiceNote,scriptReady;
     pop.classList.add('speaking-mode');
   }
 
-  const open=a=>{if(!pop)build();else{pop.classList.add('speaking-mode');voicePanel.querySelector('.btn').textContent='マイクで相談を始める';voicePanel.querySelector('small').textContent='音声をTavusに送信します。カメラ不要・最長5分。個人情報や機密情報は話さないでください。'}pop.classList.add('on');document.documentElement.classList.add('hk-open');last=a;hideTip();try{sessionStorage.setItem('hkTip','1')}catch(e){}};
+  const open=a=>{if(!pop)build();else{pop.classList.add('speaking-mode');voicePanel.querySelector('.btn').textContent='マイクで相談を始める';voicePanel.querySelector('small').textContent='音声をTavusに送信します。カメラ不要・時間制限あり。個人情報や機密情報は話さないでください。'}pop.classList.add('on');document.documentElement.classList.add('hk-open');last=a;hideTip();try{sessionStorage.setItem('hkTip','1')}catch(e){}};
   function close(){stopVoice();pop.classList.remove('on');document.documentElement.classList.remove('hk-open');if(last)last.focus()}
   links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open(a)}));
   // 右下ボタンの吹き出し（1回の訪問で1度だけ、30秒たってから出す）
