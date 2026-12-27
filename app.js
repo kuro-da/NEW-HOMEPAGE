@@ -892,7 +892,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
       }
     };
     const availability=async()=>{
-      const r=await fetch('/hikari-call.php?status',{method:'POST',headers,signal:AbortSignal.timeout(7000)});
+      const r=await fetch('/hikari-call.php?status'+(location.hash==='#hikari-preview'?'&preview':''),{method:'POST',headers,signal:AbortSignal.timeout(15000)});
       if(!r.ok)throw Error();
       return r.json();
     };
@@ -910,6 +910,13 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
       }
       start.disabled=false;
       if(purpose==='pitch'){textMode();notice.textContent='営業のご提案は文字で承ります。';return}
+      if(!compare.hidden){
+        const usage='本日、通常枠の確保 '+limit.reserved+'分／'+limit.day+'分。全予約 '+limit.bookings+'回（テスト含む）。専用テスト残り '+limit.previewLeft+'分。';
+        if(!limit.available){textMode();notice.textContent=usage+(limit.reason==='access'?' 本日の登録端末枠が上限です。':' テスト枠を使い切りました。');return}
+        resume.hidden=false;
+        msg.textContent=usage+' 1回2分、無言20秒で終了。マイク音声はTavusに送信します。';
+        return;
+      }
       if(!limit?.available){
         const why={month:'今月の全体枠',day:'本日の全体枠',access:limit?.registered?'本日の登録端末枠':'本日の回線別枠'};
         textMode();notice.textContent=limit?(why[limit.reason]||'音声の利用枠')+'が上限に達しました。文字でご相談ください。':'現在は文字でご相談いただけます。';
@@ -939,7 +946,9 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
         if(s!==liveSession)return;
         textMode();notice.textContent=reason;checkAvailability(false);
       };
-      s.guard=silenceGuard(()=>fallback('20秒経過したため音声を終了しました。'));
+      const idle=()=>fallback('20秒経過したため音声を終了しました。');
+      s.guard=silenceGuard(idle);
+      if(!compare.hidden)s.guard.stop();
       try{
         const limit=await availability();
         if(!limit.available||s!==liveSession)throw Error();
@@ -951,7 +960,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
         await script();
         if(s!==liveSession)return;
         if(!window.Daily?.createCallObject)throw Error();
-        const response=await fetch('/hikari-call.php',{method:'POST',headers:{...headers,'X-Hikari-Purpose':purpose}});
+        const response=await fetch('/hikari-call.php'+(s.preview?'?preview':''),{method:'POST',headers:{...headers,'X-Hikari-Purpose':purpose}});
         if(!response.ok)throw Error();
         const info=await response.json();
         if(!info.id||!info.token||!/^https:\/\/[\w-]+\.daily\.co\//.test(info.url))throw Error();
@@ -984,7 +993,10 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
         call.on('track-started',({track,participant})=>{
           if(s!==liveSession||!participant||participant.local||!track)return;
           media.getTracks().filter(t=>t.kind===track.kind).forEach(t=>media.removeTrack(t));
-          media.addTrack(track);if(track.kind==='video'){v.hidden=false;receptionBackdrop(s,v)}
+          media.addTrack(track);if(track.kind==='video'){
+            if(s.preview&&!s.stopBackdrop)s.guard=silenceGuard(idle);
+            v.hidden=false;receptionBackdrop(s,v)
+          }
           v.play().catch(()=>{msg.textContent='映像をタップして音声を再生してください。'});
         });
         v.onclick=()=>v.play();

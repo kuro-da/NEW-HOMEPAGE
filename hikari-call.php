@@ -98,7 +98,7 @@ $counts=$raw===''?[]:json_decode(substr($raw,strlen($guard)),true);
 if(!is_array($counts))reply(503);
 if(($counts['day']??'')!==$today){
  $carry=substr($counts['day']??'',0,6)===substr($today,0,6)?$counts['monthly']:0;
- $counts=['day'=>$today,'total'=>0,'monthly'=>$carry];
+ $counts=['day'=>$today,'total'=>0,'monthly'=>$carry,'previewUsed'=>$counts['previewUsed']??0];
 }
 $ip=hash_hmac('sha256',$_SERVER['REMOTE_ADDR'],$key.$today);
 if($registered)$ip='owner';
@@ -106,7 +106,19 @@ $tries=$registered?20:5;
 $reason=$monthly&&$counts['monthly']+$minutes>$monthly?'month':($counts['total']+$minutes>$cap?'day':(($counts[$ip]??0)>=$tries?'access':''));
 $available=$reason==='';
 $extra=($minutes===3&&$counts['total']+6<=$cap&&(!$monthly||$counts['monthly']+6<=$monthly))?3:0;
-if($status)reply(200,['minutes'=>$minutes,'day'=>$cap,'month'=>$monthly,'available'=>$available,'reason'=>$reason,'registered'=>$registered,'extra'=>$available?$extra:0]);
+$preview=isset($_GET['preview'])&&!$refund;
+$usage=[];
+if($preview){
+ if(!$registered&&!$status)reply(403);
+ if($registered){
+   $left=max(0,10-(int)($counts['previewUsed']??0));
+   $minutes=2;$extra=0;
+   $reason=$left<$minutes?'preview':(($counts['owner']??0)>=20?'access':'');
+   $available=$reason==='';
+   $usage=['reserved'=>$counts['total'],'previewLeft'=>$left,'bookings'=>array_sum(array_filter($counts,static fn($k)=>$k==='owner'||strlen((string)$k)===64,ARRAY_FILTER_USE_KEY))];
+ }
+}
+if($status)reply(200,$usage+['minutes'=>$minutes,'day'=>$cap,'month'=>$monthly,'available'=>$available,'reason'=>$reason,'registered'=>$registered,'extra'=>$available?$extra:0]);
 if($refund){
  if($_SESSION['hk_day']===$today)$counts['total']=max(0,$counts['total']-$refund);
  if(substr($_SESSION['hk_day'],0,6)===substr($today,0,6))$counts['monthly']=max(0,$counts['monthly']-$refund);
@@ -114,7 +126,9 @@ if($refund){
  if(!$available)reply(429);
  $purpose=$_SERVER['HTTP_X_HIKARI_PURPOSE']??'consult';
  if(!in_array($purpose,['consult','installed','project'],true))reply(403);
- $counts['total']+=$minutes+$extra;$counts['monthly']+=$minutes+$extra;$counts[$ip]=($counts[$ip]??0)+1;
+ if($preview)$counts['previewUsed']=($counts['previewUsed']??0)+$minutes;
+ else{$counts['total']+=$minutes+$extra;$counts['monthly']+=$minutes+$extra;}
+ $counts[$ip]=($counts[$ip]??0)+1;
 }
 rewind($file);ftruncate($file,0);
 $payload=$guard.json_encode($counts);
@@ -122,7 +136,7 @@ if(fwrite($file,$payload)!==strlen($payload))reply(503);
 fclose($file);
 if($refund)reply(200);
 $_SESSION['hk_start']=time();
-$c=tavus('',['pal_id'=>'p39c29e4286f','require_auth'=>true,'conversation_name'=>'HP 法人相談',
+$c=tavus('',['pal_id'=>'p39c29e4286f','require_auth'=>true,'conversation_name'=>$preview?'HP 映像確認':'HP 法人相談',
  'conversational_context'=>'日本語でご相談を伺います。挨拶は一度だけ。相談メモは画面で本人が確認して転記します。送信や予約はしません。',
  'properties'=>['max_call_duration'=>($minutes+$extra)*60,'participant_left_timeout'=>10,'participant_absent_timeout'=>20,'enable_recording'=>false,'languages'=>['ja']]]);
 if(empty($c['conversation_id'])||empty($c['meeting_token'])||!preg_match('~^https://[\w-]+\.daily\.co/~',$c['conversation_url']??''))reply(502);
