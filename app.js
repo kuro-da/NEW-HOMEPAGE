@@ -171,7 +171,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
       if(!r.ok||!j.ok)throw new Error('send failed');
       dl('form_submit',{form:type,kind:f.elements.kind?.value||'',topic:f.elements.topic?.value||''});
       // ANOKUTA: 閲覧の記録に同意した人だけ、送る前の閲覧とメール・名前をひも付ける（採用の応募は除く。メールは送らない）。2026-12-26
-      if(window.MA?.identify&&!/entry|recruit/.test(type)){try{await Promise.race([window.MA.identify({email:fd.get('email')||'',name:fd.get('name')||'',company:fd.get('company')||'',tel:fd.get('tel')||'',form:type}),new Promise(r=>setTimeout(r,1500))])}catch(_){}}
+      if(window.MA?.identify&&!/entry|recruit/.test(type)){try{await Promise.race([window.MA.identify({email:fd.get('email')||'',name:fd.get('name')||'',company:fd.get('company')||'',tel:fd.get('tel')||'',form:f.dataset.hikariForm||type}),new Promise(r=>setTimeout(r,1500))])}catch(_){}}
       location.href='thanks.html?t='+type+(f.elements.kind?.value?'&k='+encodeURIComponent(f.elements.kind.value):'')+(f.elements.topic?.value?'&tp='+encodeURIComponent(f.elements.topic.value):'');
     }catch(_){
       // never lose a lead silently: offer the phone number and a ready-made e-mail
@@ -454,6 +454,11 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   // 下の階層のページ（blog/ など）でも画像・リンクが切れないよう、app.js の場所から HP のルートを求める
   const R=location.hostname==='www.media-b.com'||location.hostname==='media-b.com'?(location.pathname.startsWith('/mb-test2/')?'/mb-test2/':'/'):((document.querySelector('script[src$="app.js"]')||{}).getAttribute?.('src')||'app.js').replace(/app\.js.*$/,'');
   const FACE=R+'assets/hikari-welcome.webp';
+  const purposes={consult:'新規の導入・見積相談',project:'進行中の案件について',installed:'導入済み製品のご相談',pitch:'当社への営業提案（文字受付）'};
+  let purpose='consult';
+  function inquiryMemo(body){
+    return '【ヒカリ受付・ご本人選択】'+(purpose==='pitch'?'営業のご提案（弊社から貴社へのご紹介）':purposes[purpose])+'\n'+body;
+  }
   const MARK=R+'assets/mb-mark-w.png';
   // メニュー（2026-12-03 黒田さん指示「ロゴを使ってMB感を出して・質問も1〜作って整理して」: 番号つきで、用件→分野→内容→連絡先の順に整理）
   const KINDS=[['ask','質問を入力して探す'],['guide','具体的な提案を聞く'],['faq','よくある質問を見る'],['quote','お見積りを依頼したい'],['docs','資料がほしい'],['trial','無料診断・試算を受けたい'],['other','担当者に質問したい'],['recruit','採用について'],['etc','その他（自由に入力）']];
@@ -552,6 +557,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     const f=document.querySelector('form[data-form="contact"]');
     if(!f||typeof d?.msg!=='string'||!d.msg)return;
     const {kind,topic,msg}=f.elements;
+    if(f.dataset&&['consult','installed','project','pitch'].includes(d.purpose))f.dataset.hikariForm='hikari-'+d.purpose;
     for(const field of [kind,topic]){
       const value=d[field.name];
       if(!field.value&&value&&[...field.options].some(o=>o.value===value)){
@@ -573,6 +579,8 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   function transfer(stOverride){
     const state=stOverride||st;
     const d={kind:state.intent|| (state.kind==='guide'?'consult':state.kind),topic:state.topic,msg:state.memo,time:Date.now()};
+    d.purpose=state.purpose||purpose;
+    d.msg=inquiryMemo(d.msg);
     dl('hikari_step',{step:'handoff',topic:d.topic});
     if(!stOverride&&voiceNote?.value&&pop.querySelector('.hk-include')?.checked)d.msg+='\n\n'+voiceNote.value;
     if(document.querySelector('form[data-form="contact"]')){close();applyMemo(d);return}
@@ -667,9 +675,10 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
       const fd=new FormData(f);fd.set('chat','1');fd.set('ts',String(t0));
       if(rc){fd.set('type','entry');fd.set('kind',st.role)}else{fd.set('type','contact');fd.set('kind',st.kind==='etc'?'other':st.kind);fd.set('topic',st.topic)}
       fd.set('msg','【ヒカリ（HP上のチャット）からの'+(rc?'採用応募':'お問い合わせ')+'】\n'+(rc?'区分: ':'分野: ')+st.topicLabel+'\n内容: '+(st.msg||'（なし）')+'\n入口ページ: '+location.pathname);
+      if(!rc)fd.set('msg',inquiryMemo(fd.get('msg')));
       try{const r=await fetch(R+'send.php',{method:'POST',body:fd});if(!r.ok)throw 0;
         dl('form_submit',{form:'hikari',kind:st.kind,topic:st.topic||st.role});foot.innerHTML='';
-        if(!rc&&window.MA?.identify){try{window.MA.identify({email:fd.get('email')||'',name:fd.get('name')||'',company:fd.get('company')||'',tel:fd.get('tel')||'',form:'hikari'})}catch(_){}}
+        if(!rc&&window.MA?.identify){try{window.MA.identify({email:fd.get('email')||'',name:fd.get('name')||'',company:fd.get('company')||'',tel:fd.get('tel')||'',form:'hikari-'+purpose})}catch(_){}}
         say('確かにお受けいたしました。お問い合わせいただき、誠にありがとうございます。<br>'+(st.kind==='recruit'?'採用担当':'担当者')+'より、メールまたはお電話にてご連絡いたします。<br>お急ぎの場合は、お電話 <a href="tel:055-268-2960">055-268-2960</a>（平日9:30〜18:00）でも承っております。今後ともメディアブレインをよろしくお願いいたします。')}
       catch(_){b.disabled=false;er.textContent='送信できませんでした。お手数ですが、もう一度お試しいただくか、お問い合わせページからお送りください。';dl('form_error',{form:'hikari'})}})};
   const build=()=>{pop=document.createElement('div');pop.className='hk-pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','AIコンシェルジュ ヒカリ');
@@ -705,6 +714,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   const headers={'X-Hikari':'consult'};
   const endCall=id=>fetch('/hikari-call.php?end',{method:'POST',headers,body:id,keepalive:true}).catch(()=>{});
   function stopVoice(){
+    voicePanel.querySelector('.hk-purpose').disabled=false;
     const s=liveSession;liveSession=null;
     if(!s)return;
     s.guard?.stop();s.stopBackdrop?.();clearTimeout(s.deadline);clearTimeout(s.warn);clearTimeout(s.extend);clearTimeout(s.speak);
@@ -816,6 +826,22 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     const [resume,memo]=pop.querySelectorAll('.hk-resume button');
     const notice=document.createElement('small');
     pop.querySelector('.hk-resume').prepend(notice);
+    const picker=document.createElement('select');
+    picker.className='hk-purpose';picker.setAttribute('aria-label','ご相談の種類');
+    for(const [key,label] of Object.entries(purposes))picker.add(new Option(label,key));
+    const other=picker.cloneNode(true);
+    start.before(picker);pop.querySelector('.hk-resume').after(other);
+    picker.onchange=other.onchange=e=>{
+      if(liveSession)return;
+      purpose=picker.value=other.value=e.target.value;
+      if(purpose==='pitch'){
+        textMode();resume.hidden=true;notice.textContent='営業のご提案は文字で承ります。';
+        say('ご提案の商品・サービス、対象、費用、ご希望の連絡方法をお書きください。');
+        free('ご提案内容を入力',v=>choices([['handoff','ご提案をフォームに転記']],()=>transfer({kind:'other',topic:'other',memo:v}),false));
+      }else{
+        if(!pop.classList.contains('speaking-mode')){notice.textContent='';menu();checkAvailability(false)}
+      }
+    };
     const availability=async()=>{
       const r=await fetch('/hikari-call.php?status',{method:'POST',headers,signal:AbortSignal.timeout(7000)});
       if(!r.ok)throw Error();
@@ -829,8 +855,10 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
       const limit=await availability().catch(()=>null);
       if(ticket!==version||liveSession)return;
       start.disabled=false;
+      if(purpose==='pitch'){textMode();notice.textContent='営業のご提案は文字で承ります。';return}
       if(!limit?.available){
-        textMode();notice.textContent=limit?'音声の利用上限に達しました。文字でご相談ください。':'現在は文字でご相談いただけます。';
+        const why={month:'今月の全体枠',day:'本日の全体枠',access:limit?.registered?'本日の登録端末枠':'本日の回線別枠'};
+        textMode();notice.textContent=limit?(why[limit.reason]||'音声の利用枠')+'が上限に達しました。文字でご相談ください。':'現在は文字でご相談いただけます。';
       }else{
         resume.hidden=false;
         msg.textContent=limit.minutes+'分'+(limit.extra?'（会話中は一度だけ＋3分）':'')+'。20秒間会話がないと文字相談に切り替わります。音声はTavusに送信します。';
@@ -850,6 +878,8 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     };
     start.onclick=async()=>{
       if(liveSession){textMode();checkAvailability(false);return}
+      if(purpose==='pitch'){textMode();return}
+      picker.disabled=true;
       const s=liveSession={};start.textContent='音声相談を終了';msg.textContent='マイクと接続を確認中…';
       const fallback=reason=>{
         if(s!==liveSession)return;
@@ -865,7 +895,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
         await script();
         if(s!==liveSession)return;
         if(!window.Daily?.createCallObject)throw Error();
-        const response=await fetch('/hikari-call.php',{method:'POST',headers});
+        const response=await fetch('/hikari-call.php',{method:'POST',headers:{...headers,'X-Hikari-Purpose':purpose}});
         if(!response.ok)throw Error();
         const info=await response.json();
         if(!info.id||!info.token||!/^https:\/\/[\w-]+\.daily\.co\//.test(info.url))throw Error();
@@ -930,6 +960,32 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   const open=a=>{if(!pop)build();else{pop.classList.add('speaking-mode');voicePanel.querySelector('.btn').textContent='マイクで相談を始める';voicePanel.querySelector('small').textContent='音声をTavusに送信します。カメラ不要・時間制限あり。個人情報や機密情報は話さないでください。'}pop.classList.add('on');document.documentElement.classList.add('hk-open');last=a;hideTip();try{sessionStorage.setItem('hkTip','1')}catch(e){}};
   function close(){stopVoice();pop.classList.remove('on');document.documentElement.classList.remove('hk-open');if(last)last.focus()}
   links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open(a);checkAvailability(true)}));
+  if(location.hash==='#hikari-owner'){
+    const box=document.createElement('dialog');
+    box.className='hk-register';
+    box.innerHTML='<form><b>ヒカリ｜管理ブラウザ登録</b><p>確認済みのブラウザは90日間有効です。再登録すると前の登録は解除されます。</p><input type="email" required autocomplete="email" aria-label="登録メールアドレス" placeholder="登録メールアドレス"><input inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" maxlength="8" aria-label="確認コード" placeholder="確認コード 8桁"><button class="btn">このブラウザを登録</button><button type="button">コードを再送する</button><small role="status"></small><button type="button">閉じる</button></form>';
+    document.body.append(box);
+    const [email,code]=box.querySelectorAll('input'),[verify,resend,quit]=box.querySelectorAll('button'),status=box.querySelector('small');
+    quit.onclick=()=>box.close();
+    async function register(retry){
+      if(!email.reportValidity())return;
+      if(!retry&&!code.value){code.focus();return}
+      verify.disabled=resend.disabled=true;
+      try{
+        const r=await fetch('/hikari-call.php?register',{method:'POST',headers,body:JSON.stringify({email:email.value.trim(),code:retry?undefined:code.value})});
+        if(!r.ok)throw Error();
+        if(retry){status.textContent='登録先が一致するとメールが届きます。再送は2分間隔です。';return}
+        const check=await fetch('/hikari-call.php?status',{method:'POST',headers});
+        if(!(await check.json()).registered)throw Error();
+        box.querySelector('form').replaceChildren('登録しました。1日20回まで。HP全体の時間上限も適用されます。',quit);
+        quit.onclick=()=>{box.close();links[0].click()};
+      }catch{status.textContent='登録できませんでした。メールアドレスとコードの有効期限（15分）をご確認ください。'}
+      finally{verify.disabled=resend.disabled=false}
+    }
+    resend.onclick=()=>register(true);
+    box.querySelector('form').onsubmit=e=>{e.preventDefault();register(false)};
+    box.showModal();
+  }
   // 右下ボタンの吹き出し（1回の訪問で1度だけ、30秒たってから出す）
   const fab=document.querySelector('.hk-fab');let tip;
   function hideTip(){if(tip){tip.remove();tip=null}}
