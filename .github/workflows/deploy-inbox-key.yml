@@ -2,11 +2,11 @@
 #
 # ■ しくみ
 #   HP のフォーム・ヒカリの問い合わせは send.php が受付キューにためる（inbox-lib.php）。
-#   本番のキューの置き場所は テーマの site/ の隣 = media-b/wp-content/themes/mediabrain/mb-inbox/
+#   本番のキューの置き場所は テーマの functions.php の MB_PRIVATE_DIR = media-b/wp-content/mb-private/mb-inbox/
 #   ここに Secret の MB_INBOX_TOKEN（合言葉）を token.txt として置くと inbox.php が開き、
 #   社内の営業スイート（sales-suite/lib/hpinbox.mjs、SS_HP_INBOX_URL / SS_HP_INBOX_TOKEN）が5分ごとに取りに来て
 #   顧客（CRM）と商談（SFA）を作る。
-#   mb-inbox はテーマのフォルダの中（外から開ける場所）なので、.htaccess で外から読めないようにする。
+#   wp-content の中（外から開ける場所）なので、.htaccess で外から読めないようにする。
 #   キューの中身（new/・done/）は消さない。
 
 name: HP の受付キューを営業スイートにつなぐ
@@ -31,7 +31,7 @@ jobs:
       FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
       LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
       INBOX_TOKEN: ${{ secrets.MB_INBOX_TOKEN }}
-      DIR: media-b/wp-content/themes/mediabrain/mb-inbox
+      DIR: media-b/wp-content/mb-private/mb-inbox
     steps:
       - name: 送るものを作る
         run: |
@@ -57,6 +57,9 @@ jobs:
             printf 'mkdir -f -p "%s/new" "%s/done"\n' "$DIR" "$DIR"
             printf 'put -O "%s" "%s/.htaccess"\n' "$DIR" "$RUNNER_TEMP/inbox"
             printf 'put -O "%s" "%s/token.txt"\n' "$DIR" "$RUNNER_TEMP/inbox"
+            # 2026-12-28 に一度まちがえて置いた場所（テーマの中）を片づける。無ければ何もしない
+            echo 'set cmd:fail-exit false'
+            echo 'rm -r -f media-b/wp-content/themes/mediabrain/mb-inbox'
           } > "$RUNNER_TEMP/m.lftp"
           lftp -f "$RUNNER_TEMP/m.lftp"
 
@@ -70,7 +73,7 @@ jobs:
           echo "取り込み待ち: $(grep -o '"id":"HP-' "$RUNNER_TEMP/list.json" | wc -l) 件"
           bad=$(curl -s -o /dev/null -w '%{http_code}' "$U" -H "Authorization: Bearer wrong-token-000000000000000"); echo "合言葉ちがい: $bad"
           [ "$bad" = 401 ] || { echo "::error::合言葉ちがいで 401 になりません"; exit 1; }
-          B="https://www.media-b.com/wp-content/themes/mediabrain/mb-inbox"
+          B="https://www.media-b.com/wp-content/mb-private/mb-inbox"
           for p in token.txt .htaccess; do
             c=$(curl -s -o /dev/null -w '%{http_code}' "$B/$p"); echo "$p: $c"
             [ "$c" = 403 ] || [ "$c" = 404 ] || { echo "::error::$p が外から読めます"; exit 1; }
