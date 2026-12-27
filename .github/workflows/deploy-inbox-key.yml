@@ -1,0 +1,77 @@
+# HP の受付キュー（inbox.php）を開ける = 営業スイート（kuro-da/sales-completely の CRM・SFA）につなぐ
+#
+# ■ しくみ
+#   HP のフォーム・ヒカリの問い合わせは send.php が受付キューにためる（inbox-lib.php）。
+#   本番のキューの置き場所は テーマの site/ の隣 = media-b/wp-content/themes/mediabrain/mb-inbox/
+#   ここに Secret の MB_INBOX_TOKEN（合言葉）を token.txt として置くと inbox.php が開き、
+#   社内の営業スイート（sales-suite/lib/hpinbox.mjs、SS_HP_INBOX_URL / SS_HP_INBOX_TOKEN）が5分ごとに取りに来て
+#   顧客（CRM）と商談（SFA）を作る。
+#   mb-inbox はテーマのフォルダの中（外から開ける場所）なので、.htaccess で外から読めないようにする。
+#   キューの中身（new/・done/）は消さない。
+
+name: HP の受付キューを営業スイートにつなぐ
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-inbox-key
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      INBOX_TOKEN: ${{ secrets.MB_INBOX_TOKEN }}
+      DIR: media-b/wp-content/themes/mediabrain/mb-inbox
+    steps:
+      - name: 送るものを作る
+        run: |
+          for v in FTP_SERVER FTP_USERNAME LFTP_PASSWORD INBOX_TOKEN; do
+            if [ -z "${!v}" ]; then echo "::error::Secret が空です: $v（INBOX_TOKEN は MB_INBOX_TOKEN）"; exit 1; fi
+          done
+          if ! printf '%s' "$INBOX_TOKEN" | grep -Eq '^[A-Za-z0-9_-]{24,128}$'; then echo "::error::MB_INBOX_TOKEN は英数字24文字以上"; exit 1; fi
+          O="$RUNNER_TEMP/inbox"; mkdir -p "$O"
+          printf '%s\n' "$INBOX_TOKEN" > "$O/token.txt"
+          printf 'Require all denied\nDeny from all\n' > "$O/.htaccess"
+
+      - name: ロリポップに送る
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lftp > /dev/null
+          {
+            echo 'set ftp:ssl-force true'
+            echo 'set ftp:ssl-protect-data true'
+            echo 'set net:timeout 60'
+            echo 'set net:max-retries 3'
+            echo 'set cmd:fail-exit true'
+            printf 'open -u "%s" --env-password "ftp://%s"\n' "$FTP_USERNAME" "$FTP_SERVER"
+            printf 'mkdir -f -p "%s/new" "%s/done"\n' "$DIR" "$DIR"
+            printf 'put -O "%s" "%s/.htaccess"\n' "$DIR" "$RUNNER_TEMP/inbox"
+            printf 'put -O "%s" "%s/token.txt"\n' "$DIR" "$RUNNER_TEMP/inbox"
+          } > "$RUNNER_TEMP/m.lftp"
+          lftp -f "$RUNNER_TEMP/m.lftp"
+
+      - name: 動いているか確かめる
+        run: |
+          sleep 3
+          U="https://www.media-b.com/inbox.php"
+          code=$(curl -s -o "$RUNNER_TEMP/list.json" -w '%{http_code}' "$U" -H "Authorization: Bearer $INBOX_TOKEN")
+          echo "inbox.php: $code"
+          [ "$code" = 200 ] || { echo "::error::inbox.php が 200 を返しません（$code）"; head -c 200 "$RUNNER_TEMP/list.json"; exit 1; }
+          echo "取り込み待ち: $(grep -o '"id":"HP-' "$RUNNER_TEMP/list.json" | wc -l) 件"
+          bad=$(curl -s -o /dev/null -w '%{http_code}' "$U" -H "Authorization: Bearer wrong-token-000000000000000"); echo "合言葉ちがい: $bad"
+          [ "$bad" = 401 ] || { echo "::error::合言葉ちがいで 401 になりません"; exit 1; }
+          B="https://www.media-b.com/wp-content/themes/mediabrain/mb-inbox"
+          for p in token.txt .htaccess; do
+            c=$(curl -s -o /dev/null -w '%{http_code}' "$B/$p"); echo "$p: $c"
+            [ "$c" = 403 ] || [ "$c" = 404 ] || { echo "::error::$p が外から読めます"; exit 1; }
+          done
