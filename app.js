@@ -610,12 +610,26 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     document.body.appendChild(pop);voiceUI();log=pop.querySelector('.hk-log');foot=pop.querySelector('.hk-foot');
     pop.querySelector('.hk-pop-x').addEventListener('click',close);
     pop.addEventListener('keydown',e=>{if(/^[1-9]$/.test(e.key)&&!/INPUT|TEXTAREA/.test(e.target.tagName)){const b=foot.querySelectorAll('.hk-ch button')[+e.key-1];if(b){e.preventDefault();b.click()}}});addEventListener('keydown',e=>{if(e.key==='Escape'&&pop.classList.contains('on'))close()});step1()};
-let liveSession=null,voicePanel,voiceNote,scriptReady;
+  let liveSession=null,voicePanel,voiceNote,scriptReady,checkAvailability;
+  function silenceGuard(expire){
+    let timer;
+    const speakers=new Set();
+    function reset(){clearTimeout(timer);if(!speakers.size)timer=setTimeout(expire,20000)}
+    reset();
+    return {stop(){clearTimeout(timer)},event(type,role){
+      const who=role==='user'?'user':'hikari';
+      if(type==='conversation.started_speaking')speakers.add(who);
+      else if(type==='conversation.stopped_speaking')speakers.delete(who);
+      else if(type!=='conversation.utterance')return;
+      reset();
+    }};
+  }
   const headers={'X-Hikari':'consult'};
   const endCall=id=>fetch('/hikari-call.php?end',{method:'POST',headers,body:id,keepalive:true}).catch(()=>{});
   function stopVoice(){
     const s=liveSession;liveSession=null;
     if(!s)return;
+    s.guard?.stop();clearTimeout(s.deadline);
     s.mic?.getTracks().forEach(t=>t.stop());
     if(s.id)endCall(s.id);
     if(s.call)s.call.destroy().catch(()=>{});
@@ -651,10 +665,32 @@ let liveSession=null,voicePanel,voiceNote,scriptReady;
       stopVoice();pop.classList.remove('speaking-mode');start.textContent=begin;msg.textContent=ready;
       if(voiceNote)voiceNote.hidden=!voiceNote.value;
     }
-    toggle.onclick=textMode;
+    toggle.onclick=()=>{textMode();checkAvailability(false)};
     pop.querySelector('.hk-pop-h').insertAdjacentHTML('afterend','<div class="hk-resume"><button type="button">音声で相談</button><button type="button" hidden>会話をフォームに転記</button></div>');
     const [resume,memo]=pop.querySelectorAll('.hk-resume button');
-    resume.onclick=()=>pop.classList.add('speaking-mode');
+    const notice=document.createElement('small');
+    pop.querySelector('.hk-resume').prepend(notice);
+    const availability=async()=>{
+      const r=await fetch('/hikari-call.php?status',{method:'POST',headers,signal:AbortSignal.timeout(7000)});
+      if(!r.ok)throw Error();
+      return r.json();
+    };
+    let version=0;
+    checkAvailability=async(initial)=>{
+      const ticket=++version;
+      if(initial){start.disabled=true;msg.textContent='音声の空き状況を確認中…';notice.textContent=''}
+      resume.hidden=true;
+      const limit=await availability().catch(()=>null);
+      if(ticket!==version||liveSession)return;
+      start.disabled=false;
+      if(!limit?.available){
+        textMode();notice.textContent=limit?'音声の利用上限に達しました。文字でご相談ください。':'現在は文字でご相談いただけます。';
+      }else{
+        resume.hidden=false;
+        msg.textContent='最長'+limit.minutes+'分。20秒間会話がないと文字相談に切り替わります。音声はTavusに送信します。';
+      }
+    };
+    resume.onclick=()=>{pop.classList.add('speaking-mode');checkAvailability(true)};
     voiceNote=document.createElement('textarea');voiceNote.hidden=true;voiceNote.readOnly=true;
     voiceNote.setAttribute('aria-label','音声相談メモ');voiceNote.rows=3;
     pop.querySelector('.hk-resume').after(voiceNote);
@@ -667,13 +703,16 @@ let liveSession=null,voicePanel,voiceNote,scriptReady;
       textMode();transfer({kind,topic,memo:summary});
     };
     start.onclick=async()=>{
-      if(liveSession){stopVoice();msg.textContent=ready;start.textContent=begin;return}
+      if(liveSession){textMode();checkAvailability(false);return}
       const s=liveSession={};start.textContent='音声相談を終了';msg.textContent='マイクと接続を確認中…';
+      const fallback=reason=>{
+        if(s!==liveSession)return;
+        textMode();notice.textContent=reason;checkAvailability(false);
+      };
+      s.guard=silenceGuard(()=>fallback('20秒経過したため音声を終了しました。'));
       try{
-        const check=await fetch('/hikari-call.php?status',{method:'POST',headers});
-        if(!check.ok||s!==liveSession)throw Error();
-        const limit=await check.json();
-        if(!limit.minutes||s!==liveSession)throw Error();
+        const limit=await availability();
+        if(!limit.available||s!==liveSession)throw Error();
         const input=await navigator.mediaDevices.getUserMedia({video:false,audio:{echoCancellation:true,noiseSuppression:true}});
         if(s!==liveSession){input.getTracks().forEach(t=>t.stop());return}
         s.mic=input;
@@ -686,6 +725,7 @@ let liveSession=null,voicePanel,voiceNote,scriptReady;
         if(!info.id||!info.token||!/^https:\/\/[\w-]+\.daily\.co\//.test(info.url))throw Error();
         if(s!==liveSession){endCall(info.id);return}
         s.id=info.id;
+        s.deadline=setTimeout(()=>fallback('通話時間が終了しました。'),limit.minutes*60000);
         const call=s.call=window.Daily.createCallObject({audioSource:input.getAudioTracks()[0],videoSource:false});
         const media=new MediaStream();v.srcObject=media;
         call.on('track-started',({track,participant})=>{
@@ -697,20 +737,20 @@ let liveSession=null,voicePanel,voiceNote,scriptReady;
         v.onclick=()=>v.play();
         call.on('app-message',({data})=>{
           const p=data?.properties;
+          if(s===liveSession&&['user','pal','replica'].includes(p?.role))s.guard.event(data.event_type,p.role);
           if(s!==liveSession||data?.event_type!=='conversation.utterance'||p?.final===false||!p?.speech||!['pal','user','replica'].includes(p.role))return;
           const user=p.role==='user',text=String(p.speech).trim();
           if(!text||(turns.at(-1)?.text===text&&turns.at(-1)?.user===user))return;
           if(user||turns.length)turns.push({user,text});
           voiceNote.value=voiceDraft(turns);draft.hidden=memo.hidden=!voiceNote.value;
         });
-        const finish=()=>{if(s===liveSession){stopVoice();start.textContent=begin;msg.textContent='通話が終了しました。'+ready}};
+        const finish=()=>fallback('通話が終了しました。');
         call.on('left-meeting',finish);call.on('error',finish);
         await call.join({url:info.url,token:info.token,userName:'HP相談者'});
         if(s===liveSession)msg.textContent='最長'+limit.minutes+'分です。転記後に内容を編集できます。';
       }catch(err){
         if(s!==liveSession)return;
-        stopVoice();start.textContent=begin;
-        msg.textContent=(err.name==='NotAllowedError'?'マイクの許可が必要です。':'現在、音声に接続できません。')+'テキストでもご相談いただけます。';
+        fallback(err.name==='NotAllowedError'?'マイクの許可が必要です。':'音声に接続できませんでした。');
       }
     };
     addEventListener('pagehide',stopVoice);
@@ -719,7 +759,7 @@ let liveSession=null,voicePanel,voiceNote,scriptReady;
 
   const open=a=>{if(!pop)build();else{pop.classList.add('speaking-mode');voicePanel.querySelector('.btn').textContent='マイクで相談を始める';voicePanel.querySelector('small').textContent='音声をTavusに送信します。カメラ不要・時間制限あり。個人情報や機密情報は話さないでください。'}pop.classList.add('on');document.documentElement.classList.add('hk-open');last=a;hideTip();try{sessionStorage.setItem('hkTip','1')}catch(e){}};
   function close(){stopVoice();pop.classList.remove('on');document.documentElement.classList.remove('hk-open');if(last)last.focus()}
-  links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open(a)}));
+  links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open(a);checkAvailability(true)}));
   // 右下ボタンの吹き出し（1回の訪問で1度だけ、30秒たってから出す）
   const fab=document.querySelector('.hk-fab');let tip;
   function hideTip(){if(tip){tip.remove();tip=null}}

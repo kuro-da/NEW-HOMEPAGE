@@ -13,7 +13,6 @@ $minutes=(int)($config['minutes']??0);
 $cap=(int)($config['day']??0);
 $monthly=(int)($config['month']??0);
 if(!$key||$cap<1||$minutes<1||$minutes>5||!function_exists('curl_init'))reply(503);
-if(isset($_GET['status']))reply(200,['minutes'=>$minutes,'day'=>$cap,'month'=>$monthly]);
 session_start(['cookie_secure'=>true,'cookie_httponly'=>true,'cookie_samesite'=>'Strict']);
 function tavus($suffix,$data){
  global $key;
@@ -33,7 +32,8 @@ if(isset($_GET['end'])){
  }
  reply(200);
 }
-if(time()-($_SESSION['hk_start']??0)<15)reply(429);
+$status=isset($_GET['status']);
+if(!$status&&time()-($_SESSION['hk_start']??0)<15)reply(429);
 $file=fopen($private.'usage.php','c+');
 if(!$file||!flock($file,LOCK_EX))reply(503);
 $today=(new DateTime('now',new DateTimeZone('Asia/Tokyo')))->format('Ymd');
@@ -46,7 +46,9 @@ if(($counts['day']??'')!==$today){
  $counts=['day'=>$today,'total'=>0,'monthly'=>$carry];
 }
 $ip=hash_hmac('sha256',$_SERVER['REMOTE_ADDR'],$key.$today);
-if($counts['total']+$minutes>$cap||($monthly>0&&$counts['monthly']+$minutes>$monthly)||($counts[$ip]??0)>=5)reply(429);
+$available=$counts['total']+$minutes<=$cap&&(!$monthly||$counts['monthly']+$minutes<=$monthly)&&($counts[$ip]??0)<5;
+if($status)reply(200,['minutes'=>$minutes,'day'=>$cap,'month'=>$monthly,'available'=>$available]);
+if(!$available)reply(429);
 $counts['total']+=$minutes;$counts['monthly']+=$minutes;$counts[$ip]=($counts[$ip]??0)+1;
 rewind($file);ftruncate($file,0);
 $payload=$guard.json_encode($counts);

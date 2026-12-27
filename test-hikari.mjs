@@ -15,3 +15,17 @@ assert.equal(elements.kind.value,'consult');
 assert.equal(elements.topic.value,'ai');
 assert.equal(elements.msg.value,'以前の入力\n\n'+sample);
 console.log('Hikari: voice memo, prefill, repeat transfer OK');
+let timer;
+const guard=new Function('setTimeout','clearTimeout',cut('function silenceGuard(','const headers=')+';return silenceGuard')(
+  (fn,ms)=>{assert.equal(ms,20000);timer=fn},()=>{timer=null}
+)(()=>{});
+assert.ok(timer);
+guard.event('conversation.started_speaking','pal');
+guard.event('conversation.started_speaking','user');
+guard.event('conversation.stopped_speaking','replica');
+assert.equal(timer,null);
+guard.event('conversation.stopped_speaking','user');
+assert.ok(timer);
+guard.stop();
+assert.equal(timer,null);
+console.log('Hikari: 20s guard and speaker priority OK');
