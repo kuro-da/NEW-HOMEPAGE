@@ -28,7 +28,11 @@ if(filter_var($owner,FILTER_VALIDATE_EMAIL)){
  $identity=hash('sha256',$owner);
  if(($reg['id']??'')!==$identity)$reg=['id'=>$identity];
  $cookie=$_COOKIE['__Host-hikari']??'';
- $registered=is_string($cookie)&&$cookie!==''&&($reg['until']??0)>time()&&hash_equals($reg['device']??'',hash('sha256',$cookie));
+ $devices=$reg['devices']??[];
+ if(isset($reg['device'],$reg['until']))$devices[$reg['device']]=$reg['until'];
+ $devices=array_filter($devices,static fn($expiry)=>$expiry>time());
+ $digest=is_string($cookie)&&$cookie!==''?hash('sha256',$cookie):'';
+ $registered=isset($devices[$digest]);
  if(isset($_GET['register'])){
    $input=json_decode(file_get_contents('php://input',false,null,0,1024),true);
    $verify=isset($input['code']);
@@ -41,7 +45,10 @@ if(filter_var($owner,FILTER_VALIDATE_EMAIL)){
        $ok=$match&&is_string($input['code'])&&password_verify($input['code'],$reg['otp']);
        if($ok){
          $token=bin2hex(random_bytes(32));
-         $reg['device']=hash('sha256',$token);$reg['until']=$now+90*86400;
+         unset($devices[$digest],$reg['device'],$reg['until']);
+         $expires=$now+90*86400;
+         $devices[hash('sha256',$token)]=$expires;
+         $reg['devices']=array_slice($devices,-3,null,true);
          unset($reg['otp'],$reg['expires']);
        }
      }
@@ -55,7 +62,7 @@ if(filter_var($owner,FILTER_VALIDATE_EMAIL)){
    rewind($db);
    if(!ftruncate($db,0)||fwrite($db,$record)!==strlen($record))reply(503);
    fclose($db);
-   if($ok)setcookie('__Host-hikari',$token,['expires'=>$reg['until'],'path'=>'/','secure'=>true,'httponly'=>true,'samesite'=>'Strict']);
+   if($ok)setcookie('__Host-hikari',$token,['expires'=>$expires,'path'=>'/','secure'=>true,'httponly'=>true,'samesite'=>'Strict']);
    reply($verify&&!$ok?403:200,['verified'=>$ok]);
  }
  fclose($db);

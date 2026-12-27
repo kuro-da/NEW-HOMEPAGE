@@ -960,10 +960,16 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   const open=a=>{if(!pop)build();else{pop.classList.add('speaking-mode');voicePanel.querySelector('.btn').textContent='マイクで相談を始める';voicePanel.querySelector('small').textContent='音声をTavusに送信します。カメラ不要・時間制限あり。個人情報や機密情報は話さないでください。'}pop.classList.add('on');document.documentElement.classList.add('hk-open');last=a;hideTip();try{sessionStorage.setItem('hkTip','1')}catch(e){}};
   function close(){stopVoice();pop.classList.remove('on');document.documentElement.classList.remove('hk-open');if(last)last.focus()}
   links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open(a);checkAvailability(true)}));
-  if(location.hash==='#hikari-owner'){
+  ownerDialog();
+  addEventListener('hashchange',ownerDialog);
+  function ownerDialog(){
+    if(location.hash!=='#hikari-owner')return;
+    const existing=document.querySelector('.hk-register');
+    if(existing?.open)return;
+    existing?.remove();
     const box=document.createElement('dialog');
     box.className='hk-register';
-    box.innerHTML='<form><b>ヒカリ｜管理ブラウザ登録</b><p>確認済みのブラウザは90日間有効です。再登録すると前の登録は解除されます。</p><input type="email" required autocomplete="email" aria-label="登録メールアドレス" placeholder="登録メールアドレス"><input inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" maxlength="8" aria-label="確認コード" placeholder="確認コード 8桁"><button class="btn">このブラウザを登録</button><button type="button">コードを再送する</button><small role="status"></small><button type="button">閉じる</button></form>';
+    box.innerHTML='<form><b>ヒカリ｜管理ブラウザ登録</b><p>確認済みのブラウザは90日間有効です。直近3ブラウザで1日20回を共有します。各ブラウザで別々にコードを取得してください。</p><input type="email" required autocomplete="email" aria-label="登録メールアドレス" placeholder="登録メールアドレス"><input inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" maxlength="8" aria-label="確認コード" placeholder="確認コード 8桁"><button class="btn">このブラウザを登録</button><button type="button">コードを再送する</button><small role="status"></small><button type="button">閉じる</button></form>';
     document.body.append(box);
     const [email,code]=box.querySelectorAll('input'),[verify,resend,quit]=box.querySelectorAll('button'),status=box.querySelector('small');
     quit.onclick=()=>box.close();
