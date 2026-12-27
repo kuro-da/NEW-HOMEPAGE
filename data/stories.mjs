@@ -162,8 +162,8 @@ export const stories = {
     "en": "SCENE",
     "h": "昼どき、レジの前に列ができる",
     "photo": {
-     "src": "stock/g-retail.jpg",
-     "alt": "小売店の店内",
+     "src": "stock/pos-bakery.webp",
+     "alt": "パン店のPOSレジで会計する様子（イメージ）",
      "stock": true
     },
     "p": [
@@ -180,9 +180,9 @@ export const stories = {
     "en": "NOTICE",
     "h": "売り切れと、売れ残り",
     "photo": {
-     "src": "stock/jp-sweets.jpg",
-     "want": "和菓子が並ぶショーケース。人は写らず、店名やロゴも写らない",
-     "alt": "和菓子が並ぶショーケース",
+     "src": "stock/pos-dining.webp",
+     "want": "飲食店のスタッフがPOSレジで注文内容を確認する場面。店名やロゴは写さない",
+     "alt": "飲食店で注文内容を確認して会計する様子（イメージ）",
      "stock": true
     },
     "p": [
