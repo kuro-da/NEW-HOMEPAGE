@@ -3474,8 +3474,12 @@ nav>ul>li.pk-sw>a:not(.on):hover{background:#fdecea}
 .hk-pop .hk-voice,.hk-pop.speaking-mode>:not(.hk-voice),.hk-pop [hidden]{display:none!important}
 .hk-pop.speaking-mode .hk-voice{display:flex!important;flex-direction:column;min-height:0;height:100%;color:#241b19;overflow:auto}
 .hk-scene{position:relative;flex:1;min-height:145px;background:#bc101d url(assets/hikari-reception.jpg) center 48%/cover no-repeat;overflow:hidden}
-.hk-scene img,.hk-scene video{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:100%;height:100%;object-fit:cover;background:#251f21}
-.hk-scene img{height:43%;width:auto;aspect-ratio:1;border-radius:50%;border:4px solid white;bottom:2%;object-position:center 24%}
+.hk-scene img,.hk-scene video{position:absolute;left:50%;object-fit:contain;object-position:center;box-sizing:border-box}
+.hk-scene img{bottom:3%;transform:translateX(-50%);height:39%;max-height:168px;width:auto;aspect-ratio:1;border-radius:26%;border:4px solid white;background:white}
+.hk-scene video{top:52%;transform:translate(-50%,-50%);width:auto;height:auto;max-width:94%;max-height:78%;border-radius:12px;background:transparent}
+.hk-scene canvas{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:100%;height:78%;object-fit:contain;object-position:center bottom;pointer-events:none}
+.hk-scene:has(canvas:not([hidden])){background-position:center 90%}
+.hk-scene:has(video:not([hidden])) img{visibility:hidden}
 .hk-scene button{position:absolute;right:12px;top:12px;border:0;background:#251f21cc;color:white;border-radius:50%;width:38px;height:38px;font-size:24px;cursor:pointer}
 .hk-controls{display:grid;gap:9px;padding:14px 18px;text-align:center}
 .hk-controls small{font-size:12px;line-height:1.55}

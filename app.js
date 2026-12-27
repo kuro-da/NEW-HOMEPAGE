@@ -629,7 +629,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   function stopVoice(){
     const s=liveSession;liveSession=null;
     if(!s)return;
-    s.guard?.stop();clearTimeout(s.deadline);clearTimeout(s.warn);clearTimeout(s.extend);clearTimeout(s.speak);
+    s.guard?.stop();s.stopBackdrop?.();clearTimeout(s.deadline);clearTimeout(s.warn);clearTimeout(s.extend);clearTimeout(s.speak);
     s.mic?.getTracks().forEach(t=>t.stop());
     if(s.id)endCall(s.id);
     if(s.call)s.call.destroy().catch(()=>{});
@@ -643,6 +643,54 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
       el.onload=ok;el.onerror=()=>{scriptReady=null;no(Error())};document.head.append(el);
     });
     return scriptReady;
+  }
+  let portraitLib;
+  function receptionBackdrop(s,v){
+    if(s.stopBackdrop)return;
+    const root='https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/';
+    const canvas=document.createElement('canvas'),mask=document.createElement('canvas');
+    const ctx=canvas.getContext('2d'),matte=mask.getContext('2d');
+    if(!ctx||!matte)return;
+    let model,frame,stopped=false,working=false,last=-Infinity,valid=0;
+    canvas.hidden=true;canvas.setAttribute('aria-hidden','true');v.after(canvas);
+    s.stopBackdrop=()=>{
+      if(stopped)return;
+      stopped=true;cancelAnimationFrame(frame);canvas.remove();v.style.opacity='';
+      try{Promise.resolve(model?.close()).catch(()=>{})}catch{}
+    };
+    if(!portraitLib)portraitLib=new Promise((ok,no)=>{
+      const el=document.createElement('script');el.src=root+'selfie_segmentation.js';
+      el.onload=ok;el.onerror=no;document.head.append(el);
+    });
+    portraitLib.then(()=>{
+      if(stopped)return;
+      model=new window.SelfieSegmentation({locateFile:f=>root+f});
+      model.setOptions({modelSelection:1,selfieMode:false});
+      model.onResults(r=>{
+        if(stopped||!r.segmentationMask)return;
+        matte.globalCompositeOperation='copy';
+        matte.drawImage(r.segmentationMask,0,0,mask.width,mask.height);
+        valid=performance.now();
+      });
+      function draw(t){
+        if(stopped)return;
+        frame=requestAnimationFrame(draw);
+        if(v.readyState<2||!v.videoWidth)return;
+        const w=Math.min(900,v.videoWidth),h=Math.round(w*v.videoHeight/v.videoWidth);
+        if(canvas.width!==w||canvas.height!==h){
+          canvas.width=mask.width=w;canvas.height=mask.height=h;valid=0;
+        }
+        if(!working&&t-last>95){
+          working=true;last=t;
+          model.send({image:v}).catch(s.stopBackdrop).finally(()=>{working=false});
+        }
+        if(!valid||t-valid>550){v.style.opacity='';canvas.hidden=true;return}
+        ctx.globalCompositeOperation='copy';ctx.drawImage(v,0,0,w,h);
+        ctx.globalCompositeOperation='destination-in';ctx.drawImage(mask,0,0);
+        canvas.hidden=false;v.style.opacity='0';
+      }
+      frame=requestAnimationFrame(draw);
+    }).catch(s.stopBackdrop);
   }
   function voiceDraft(turns){
     const users=turns.filter(t=>t.user).map(t=>t.text);
@@ -752,7 +800,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
         call.on('track-started',({track,participant})=>{
           if(s!==liveSession||!participant||participant.local||!track)return;
           media.getTracks().filter(t=>t.kind===track.kind).forEach(t=>media.removeTrack(t));
-          media.addTrack(track);if(track.kind==='video')v.hidden=false;
+          media.addTrack(track);if(track.kind==='video'){v.hidden=false;receptionBackdrop(s,v)}
           v.play().catch(()=>{msg.textContent='映像をタップして音声を再生してください。'});
         });
         v.onclick=()=>v.play();
