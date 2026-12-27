@@ -15,6 +15,28 @@ assert.equal(elements.kind.value,'consult');
 assert.equal(elements.topic.value,'ai');
 assert.equal(elements.msg.value,'以前の入力\n\n'+sample);
 console.log('Hikari: voice memo, prefill, repeat transfer OK');
+
+const consult=new Function(
+  cut('const playbook=', 'const menu=')+cut('const guides=', 'const step3=')+
+  `let st={},R='',follow,action,result;
+  const dl=()=>{},say=()=>{},esc=s=>s,free=(_,cb)=>follow=cb,choices=(_,cb)=>action=cb,transfer=()=>result=st;
+  return {playbook,starters,workload,run(v,d,extra){
+    follow=null;beginConsult(v);if(follow)follow(d);
+    if(extra){action('add');follow(extra)}
+    action('form');return result;
+  }}`)();
+for(const row of consult.playbook){
+  assert.ok(readFileSync(new URL(row[6],import.meta.url)).length);
+  assert.equal(consult.run(row[1],'不明').topic,row[3],row[1]);
+}
+assert.equal(consult.starters('/products/sharp-pos.html')[0][1],'レジの行列を短縮');
+assert.match(consult.run('パン屋のレジ','商品入力','来月').memo,/来月.*写真/s);
+assert.match(consult.run('AIで転記 月６００件、１件３分').memo,/月約30時間/);
+assert.equal(consult.workload('月600件、1枚3分'),'');
+assert.equal(consult.workload('月600件、1件3分短縮'),'');
+assert.equal(consult.run('複合機の見積','月300枚').intent,'quote');
+assert.match(consult.run('AIで感染被害の相談').memo,/至急/);
+console.log('Hikari: page suggestions, consultation, workload and handoff OK');
 let timer;
 const guard=new Function('setTimeout','clearTimeout',cut('function silenceGuard(','const headers=')+';return silenceGuard')(
   (fn,ms)=>{assert.equal(ms,20000);timer=fn},()=>{timer=null}

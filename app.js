@@ -453,7 +453,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   const links=[...document.querySelectorAll('a[data-hikari]')];if(!links.length)return;
   // 下の階層のページ（blog/ など）でも画像・リンクが切れないよう、app.js の場所から HP のルートを求める
   const R=location.hostname==='www.media-b.com'||location.hostname==='media-b.com'?(location.pathname.startsWith('/mb-test2/')?'/mb-test2/':'/'):((document.querySelector('script[src$="app.js"]')||{}).getAttribute?.('src')||'app.js').replace(/app\.js.*$/,'');
-  const FACE=R+'assets/hikari-face.jpg';
+  const FACE=R+'assets/hikari-blue.webp';
   const MARK=R+'assets/mb-mark-w.png';
   // メニュー（2026-12-03 黒田さん指示「ロゴを使ってMB感を出して・質問も1〜作って整理して」: 番号つきで、用件→分野→内容→連絡先の順に整理）
   const KINDS=[['ask','質問を入力して探す'],['guide','具体的な提案を聞く'],['faq','よくある質問を見る'],['quote','お見積りを依頼したい'],['docs','資料がほしい'],['trial','無料診断・試算を受けたい'],['other','担当者に質問したい'],['recruit','採用について'],['etc','その他（自由に入力）']];
@@ -477,33 +477,72 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   let pop,log,foot,st={},last,t0=Date.now();
   const say=(html,me)=>{const d=document.createElement('div');d.className='hk-m'+(me?' me':'');d.innerHTML=(me?'':'<img src="'+FACE+'" alt="">')+'<p>'+html+'</p>';log.appendChild(d);log.scrollTop=log.scrollHeight};
   // 選択肢は 1〜 の番号つき（数字キーでも選べる）。back=true で「最初に戻る」を足す
-  const choices=(list,fn,back)=>{foot.innerHTML='<ol class="hk-ch'+(list.length>4&&list.every(([,l])=>l.length<=16)?' two':'')+'">'+list.map(([k,l],i)=>'<li><button type="button" data-k="'+k+'"><i>'+(i+1)+'</i>'+esc(l)+'</button></li>').join('')+'</ol>'+(back?'<button type="button" class="hk-back">↩ 最初に戻る</button>':'');
+  const choices=(list,fn,back)=>{foot.classList.remove("hk-start");foot.innerHTML='<ol class="hk-ch'+(list.length>4&&list.every(([,l])=>l.length<=16)?' two':'')+'">'+list.map(([k,l],i)=>'<li><button type="button" data-k="'+k+'"><i>'+(i+1)+'</i>'+esc(l)+'</button></li>').join('')+'</ol>'+(back?'<button type="button" class="hk-back">↩ 最初に戻る</button>':'');
     foot.querySelectorAll('.hk-ch button').forEach(b=>b.addEventListener('click',()=>{const l=b.textContent.replace(/^\d+/,'');say(esc(l),true);fn(b.dataset.k,l)}));
     const bk=foot.querySelector('.hk-back');if(bk)bk.addEventListener('click',()=>{say('最初に戻る',true);menu()})};
   // 日本時間で、あいさつと受付時間内かどうか（受付: 月〜金 9:30〜18:00。祝日は見ない）
   const jst=()=>new Date(Date.now()+(new Date().getTimezoneOffset()+540)*60000);
   const hello=()=>{const h=jst().getHours();return h>=4&&h<10?'おはようございます':h>=18||h<4?'こんばんは':'こんにちは'};
   const open_=()=>{const d=jst(),m=d.getHours()*60+d.getMinutes(),w=d.getDay();return w>0&&w<6&&m>=570&&m<1080};
-  const menu=()=>{st={};say('本日はどのようなご用件でしょうか。下の番号からお選びください。');choices(KINDS,k=>{st.kind=k;dl('hikari_step',{step:'kind',kind:k});k==='guide'?step3():k==='faq'?faq():k==='ask'?ask():step2()})};
-  const step1=()=>{say(hello()+'。株式会社メディアブレインのホームページをご覧いただき、誠にありがとうございます。<br>お問い合わせ窓口を担当しております、<b>ヒカリ</b>と申します。');if(!open_()) say('ただいま営業時間外のため、担当者からのご連絡は翌営業日以降となります。ご用件はこちらでお預かりいたしますので、どうぞご安心ください。');menu()};
+  // 業務別の相談台帳。ページ、入口、相談の特徴、分野、確認事項、比較方法、関連資料
+  const playbook=[
+    [/restaurant|kitchen/,'飲食店の注文ミス',/飲食|厨房|居酒屋|注文ミス/,'field','間違いが起きるのは注文・厨房への伝達・会計のどこですか？','厨房への伝達ならPOSとキッチンプリンターの連携、注文時ならハンディ入力を比較。追加注文・取消・席移動を通しで試し、作り直し件数を比べます。','solutions/restaurant.html'],
+    [/pos[-.]|retail/,'レジの行列を短縮',/レジ|POS|パン屋|ベーカリー|スーパー/i,'field','混雑する時間帯に、商品入力と決済のどちらで待ちますか？','商品入力なら売れ筋を大きく並べた画面、決済ならセミセルフを比較。ピーク時の同じ買い物かごで会計秒数と訂正回数を測ります。','sharp-pos.html'],
+    [/toner/,'トナーの調達',/トナー|カートリッジ/,'office','本体型番・色・本数と、純正品の指定はありますか？','本体とカートリッジの型番を照合し、保守契約に含まれる分を除いて比較。送料込み単価と納入希望日を分けて見積もります。','products/toner-ink.html'],
+    [/mfp|copy/,'印刷コストの見直し',/印刷費|印刷コスト|カウンター料金|コピー代/,'office','月の白黒・カラー枚数と現在の基本料金は分かりますか？','基本料・最低料金・従量料金の重複に注意し、本体費と保守費を含む総額で比較します。繁忙月と通常月の両方で現契約と更新案を比べましょう。','products/copy.html'],
+    [/wifi|network/,'Wi-Fiの不調',/Wi.?Fi|無線LAN/i,'ict','特定の部屋だけですか？ 同じ時間に有線でも遅くなりますか？','有線も遅ければ回線側、特定の部屋だけなら電波と同時接続数を確認。機器を増やす前に、同じ端末で場所と時間帯を変えて比較します。','products/network.html'],
+    [/security/,'セキュリティ対策',/セキュリティ|バックアップ|UTM|EDR/i,'ict','守りたいのは端末、拠点間通信、業務データのどれですか？','端末監視・通信対策・復旧手順の現状を整理します。復旧を優先するなら、必要な復旧時間と直近の復元テスト結果を照合します。','products/security.html'],
+    [/energy/,'電気代を抑える',/電気代|節電|電力費/,'energy','使用量と契約単価のどちらが上がりましたか？','前年同月の使用量・単価・最大需要電力を分け、運転時間の調整と設備更新を比較。投資額を年間削減見込額で割り、回収年数を確認します。','solutions/energy-cost.html'],
+    [/sales-team/,'営業の仕組みづくり',/営業の仕組み|商談化|営業管理/,'sales','新規接点・商談化・見積後の追客のどこで止まりますか？','接点数、商談数、受注数を同じ期間で集計。商談化が課題なら初回質問の共通化、見積後なら次回連絡日の記録と通知を試します。','solutions/sales-team.html'],
+    [/ai-dev/,'AIで転記を削減',/注文書の入力|手入力の削減/,'ai','入力元と転記先、月の件数を教えてください。','匿名サンプルで読取精度と修正時間を測り、CSV取込と専用連携を比較します。','ai-dev.html']
+  ];
+  function starters(path){
+    const pick=playbook.find(row=>row[0].test(path));
+    return [...new Set([pick,playbook[8],playbook[3],playbook[5],playbook[1]].filter(Boolean))].slice(0,4);
+  }
+  function beginConsult(v){
+    st={kind:'guide',msg:v};
+    if(/採用応募|求人に応募/.test(v)){st.kind='recruit';return step2()}
+    if(/見積/.test(v))st.intent='quote';
+    else if(/資料請求|資料がほしい/.test(v))st.intent='docs';
+    if(playbook.some(r=>r[2].test(v))||guides.some(r=>r[0].test(v))||/自動化|開発|見積/.test(v))return propose();
+    searchQuestion(v);
+  }
+  const menu=()=>{
+    st={};
+    const rows=starters(location.pathname);
+    say('気になるテーマを選ぶか、そのままご入力ください。個人情報・機密情報は不要です。');
+    choices([...rows.map((r,i)=>['case'+i,r[1]]),['more','見積・資料・その他'],['ask','自由に相談']],k=>{
+      if(k==='more')return allKinds();
+      if(k==='ask')return ask();
+      beginConsult(rows[Number(k.slice(4))][1]);
+    });
+    foot.classList.add('hk-start');
+  };
+  const allKinds=()=>{choices(KINDS,k=>{st.kind=k;dl('hikari_step',{step:'kind',kind:k});k==='guide'?step3():k==='faq'?faq():k==='ask'?ask():step2()},true)};
+  const step1=()=>{say(hello()+'。<b>ヒカリ</b>です。ご相談に合わせて、比較のポイントと次の一歩をご案内します。'+(open_()?'':'<br>担当者からのご連絡は翌営業日以降です。'));menu()};
   const faq=()=>{say('よくいただくご質問をまとめました。お知りになりたいものをお選びください。');choices(FAQ.map(([q],i)=>['q'+i,q]),k=>{const i=+k.slice(1);dl('hikari_step',{step:'faq',q:i+1});
     say('<b class="hk-q">Q'+(i+1)+'.</b>'+FAQ[i][1]);say('お役に立てましたでしょうか。ほかにもお手伝いできることがございましたら、お選びください。');
     choices([['more','ほかの質問を見る'],['ask','担当者に質問したい'],['top','最初に戻る']],c=>{if(c==='more')faq();else if(c==='top')menu();else{st.kind='other';step2()}})},true)};
   // 入力した質問に答える: よくある質問（文字の重なり）→ サイトのページ（サイト内検索）。答えられないときは担当者へ（質問をそのまま内容に）
   const STOP=/(でしょうか|できますか|ありますか|ですか|ますか|ください|教えて|したい|について|のですが|って|は|が|を|に|で|の|も|と|か)/g; // 言い回し・助詞は比べない
-  const bi=s=>{const t=String(s).normalize('NFKC').toLowerCase().replace(/[s、。？?！!・「」（）()]/g,'').replace(STOP,' '),o=new Set();for(const w of t.split(' '))for(let i=0;i<w.length-1;i++)o.add(w.slice(i,i+2));return o};
+  const bi=s=>{const t=String(s).normalize('NFKC').toLowerCase().replace(/[\s、。？?！!・「」（）()]/g,'').replace(STOP,' '),o=new Set();for(const w of t.split(' '))for(let i=0;i<w.length-1;i++)o.add(w.slice(i,i+2));return o};
   const near=(a,b)=>{const x=bi(a),y=bi(b);let n=0;x.forEach(g=>{if(y.has(g))n++});return n/Math.max(1,Math.min(x.size,y.size))};
-  const ask=()=>{say('ご質問をひとことでご入力ください。サイトの中から、お答えやご案内のページをお探しいたします。');
-    free('例：複合機のリースはできますか',async v=>{dl('hikari_step',{step:'ask'});st.q=v;
+  const ask=()=>{say('どんなことにお困りですか？');free('例：注文書をExcelに転記したい',beginConsult)};
+  async function searchQuestion(v){
+    const current=st;dl('hikari_step',{step:'ask'});st.q=v;
       const fq=FAQ.map(([q,a],i)=>[near(v,q),i]).sort((x,y)=>y[0]-x[0])[0];
       if(fq&&fq[0]>=0.5)say('<b class="hk-q">Q.</b>'+FAQ[fq[1]][0]+'<br>'+FAQ[fq[1]][1]);
       let pages=[];try{if(window.mbSearch){await window.mbSearch.load();pages=window.mbSearch.search(v).slice(0,3)}}catch(_){}
+      if(current!==st)return;
       if(pages.length)say('こちらのページが参考になるかと存じます。<br>'+pages.map(p=>'・<a href="'+esc(p.url)+'">'+esc(p.title)+'</a>').join('<br>'));
+      if(!pages.length&&!(fq&&fq[0]>=0.5))dl('hikari_step',{step:'unanswered'});
       if(!pages.length&&!(fq&&fq[0]>=0.5))say('申し訳ございません。サイトの中には、ぴったりのご案内が見つかりませんでした。担当者がお答えいたしますので、よろしければお送りください。');
-      choices([['send','担当者に質問する（この内容で）'],['again','ほかの質問を入力する'],['top','最初に戻る']],c=>{if(c==='again')ask();else if(c==='top')menu();else{st.kind='other';st.msg=v;step2()}})})};
+      choices([['send','担当者に質問する（この内容で）'],['again','ほかの質問を入力する'],['top','最初に戻る']],c=>{if(c==='again')ask();else if(c==='top')menu();else{st.kind='other';st.msg=v;step2()}})}
   // 「その他」を選んだら、短い自由入力を出す
-  const free=(ph,fn)=>{foot.innerHTML='<form class="hk-f1"><input maxlength="100" required placeholder="'+esc(ph)+'"><button class="btn">次へ</button></form>';
-    const f=foot.querySelector('form'),i=f.querySelector('input');i.focus();
+  const free=(ph,fn)=>{foot.innerHTML='<form class="hk-f1"><textarea rows="3" maxlength="2000" required aria-label="相談の詳細" placeholder="'+esc(ph)+'"></textarea><button class="btn">次へ</button></form><button type="button" class="hk-back">最初に戻る</button>';
+    foot.querySelector('.hk-back').onclick=menu;
+    const f=foot.querySelector('form'),i=f.querySelector('textarea');i.focus();
     f.addEventListener('submit',e=>{e.preventDefault();const v=i.value.trim();if(!v){i.focus();return}say(esc(v),true);fn(v)})};
   const step2=()=>{if(st.kind==='recruit'){say('ご応募をご検討いただき、ありがとうございます。ご希望の区分をお選びください。');choices(ROLES,(k,l)=>{st.role=k;st.topicLabel=l;step3()},true);return}
     say('ありがとうございます。どの分野についてのご用件でしょうか。');choices(TOPICS,(k,l)=>{st.topic=k;st.topicLabel=l;const go=()=>st.msg?step4():step3();if(k==='other'){say('お手数ですが、分野やご用件をひとことでご入力ください。');free('例：防犯カメラ、名刺の印刷など',v=>{st.topicLabel='その他（'+v+'）';go()})}else go()},true)};
@@ -533,7 +572,9 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   }
   function transfer(stOverride){
     const state=stOverride||st;
-    const d={kind:state.kind==='guide'?'consult':state.kind,topic:state.topic,msg:state.memo,time:Date.now()};
+    const d={kind:state.intent|| (state.kind==='guide'?'consult':state.kind),topic:state.topic,msg:state.memo,time:Date.now()};
+    dl('hikari_step',{step:'handoff',topic:d.topic});
+    if(!stOverride&&voiceNote?.value&&pop.querySelector('.hk-include')?.checked)d.msg+='\n\n'+voiceNote.value;
     if(document.querySelector('form[data-form="contact"]')){close();applyMemo(d);return}
     try{
       sessionStorage.setItem(draftKey,JSON.stringify(d));
@@ -567,15 +608,36 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     [/議事録|会議|日報|建設|介護/,'記録の後にどんな報告や転記が必要ですか？','同意を得た音声から決定事項・担当・期限を抽出し、既存の報告様式に下書きする案。聞き取れない箇所は空欄にして確認し、修正時間と漏れを比べます。'],
     [/.*/,'業種と、毎週手作業で繰り返している業務を一つ教えてください。','中小企業なら、まず1業務で既製AIの下書きと個別開発を比較。社内台帳の照合や承認が必要なら、閲覧権限・操作履歴付きの試作を提案します。月の件数×確認を含む短縮分÷60が月間の削減時間です。']
   ];
+  function workload(input){
+    const text=input.normalize('NFKC').replace(/(\d),(?=\d{3})/g,'$1');
+    const counts=[...text.matchAll(/月(?:間|に|あたり)?約?\s*(\d+)\s*(?:件|枚)/g)];
+    const times=[...text.matchAll(/(?:1件|1枚)(?:あたり|につき|に|当たり)?約?\s*(\d+(?:\.\d+)?)\s*分/g)];
+    if(counts.length!==1||times.length!==1||/削減|短縮|目標|変更|訂正|以内|以下|以上|[〜～~]/.test(text))return '';
+    const n=Number(counts[0][1]),m=Number(times[0][1]);
+    if(!n||!m||!Number.isFinite(n*m)||counts[0][0].slice(-1)!==times[0][0][1])return '';
+    return ' 月'+n+'件分'.replace('件',counts[0][0].slice(-1))+' × '+m+'分で、現状の作業時間は月約'+(n*m/60).toLocaleString('ja-JP',{maximumFractionDigits:2})+'時間です。試作後は確認・手直しを含めて測りましょう。';
+  }
   function propose(){
-    const ai=/AI|ＡＩ|自動化|アプリ開発|生成系|DX|転記|需要予測/i.test(st.msg)&&!guides[2][0].test(st.msg);
-    const match=ai?[null,'ai',aiCases.find(c=>c[0].test(st.msg))[1],'']:guides[2][0].test(st.msg)?guides[2]:guides.find(g=>g[0].test(st.msg));
+    const urgent=guides[2][0].test(st.msg);
+    const row=!urgent&&playbook.find(r=>r[2].test(st.msg));
+    const ai=/AI|ＡＩ|自動化|アプリ開発|生成系|DX|転記|需要予測/i.test(st.msg)&&!urgent;
+    const match=ai?[null,'ai',aiCases.find(c=>c[0].test(st.msg))[1],'']:row?row.slice(2):guides[2][0].test(st.msg)?guides[2]:guides.find(g=>g[0].test(st.msg));
     const [,topic,q,plan]=match||[null,st.topic||'other','いつまでに、どんな状態にしたいですか？','現状を活かす案と入れ替える案で、初期費用・運用負担・切替時期を比較する相談として整理します。'];
     st.topic=topic;
+    dl('hikari_step',{step:'diagnosis',topic});
+    if(urgent){present('緊急対応を優先');return}
+    if(ai&&workload(st.msg)){present('入力内容から試算');return}
     say(q+'<br>概算や「不明」でも大丈夫です。');
-    free('分かる範囲で入力',detail=>{
+    free('分かる範囲で入力',present);
+    function present(detail){
       const text=st.msg+' '+detail;
+      if(!urgent&&guides[2][0].test(detail)){st.msg=text;st.intent=null;return propose()}
       let proposal=ai?aiCases.find(c=>c[0].test(text))[2]:plan;
+      const specific=!ai&&!urgent&&playbook.find(r=>r[3]===topic&&r[2].test(text));
+      if(specific)proposal=specific[5];
+      if(ai)proposal+=workload(text);
+      if(specific===playbook[1]&&/パン屋|ベーカリー/.test(text))proposal+=' パン屋さんなら、バーコードのないパンを写真で選ぶ操作と、セット値引きの訂正をデモ項目にしましょう。';
+      if(specific&&!ai)say('<a target="_blank" rel="noopener" href="'+R+specific[6]+'">'+specific[1]+'の関連ページ ↗</a>');
       if(ai)say('<a href="'+R+'ai-dev.html" target="_blank" rel="noopener">メディアブレインのAI活用・アプリ開発を見る</a>');
       if(topic==='office'&&match===guides[1]){
         const brands=[[/シャープ|sharp/i,'シャープはCOCORO OFFICEとの連携'],[/キヤノン|キャノン|canon/i,'キヤノンはimageFORCEの給紙・仕上げ構成'],[/リコー|ricoh/i,'リコーはIM Cシリーズのスキャン先設定'],[/富士フ|apeos/i,'富士フイルムBIはApeosのスキャンオート対応']];
@@ -585,8 +647,13 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
       }
       st.memo='【ご相談】'+st.msg+'\n【条件】'+detail+'\n【ヒカリの提案候補・要確認】'+proposal;
       say(esc(proposal)+'<br>取扱い・価格・納期は担当が確認します。フォームで内容を編集できます。まだ送信されません。');
-      choices([['form','フォームに転記して確認'],['again','相談内容を変える']],k=>k==='form'?transfer():step3(),true);
-    });
+      choices([['form','フォームに転記して確認'],...(!urgent&&!st.intent?[['quote','この条件で見積相談']]:[]),['add','条件を追加'],['again','別の相談']],k=>{
+        if(k==='quote'){st.intent='quote';return transfer()}
+        if(k==='form')return transfer();
+        if(k==='again')return menu();
+        free('追加したい条件',v=>present(detail+'\n'+v));
+      },true);
+    }
   }
   const step3=()=>{say(ASK[st.kind]||'どんなことでお困りですか？ 例「リコーの複合機で紙の請求書を電子化したい」。個人情報やパスワードは入力しないでください。');foot.innerHTML='<form class="hk-f1"><textarea rows="3" maxlength="2000" placeholder="入力してください"></textarea><button class="btn">次へ</button></form>';
     const f=foot.querySelector('form'),ta=f.querySelector('textarea');ta.focus();
@@ -608,6 +675,17 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   const build=()=>{pop=document.createElement('div');pop.className='hk-pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-label','AIコンシェルジュ ヒカリ');
     pop.innerHTML='<div class="hk-pop-h"><img class="hk-mk" src="'+MARK+'" alt="MB"><b><span class="hk-en">MEDIA BRAIN</span>AIコンシェルジュ ヒカリ<small>お問い合わせ窓口・平日 9:30〜18:00</small></b><img class="hk-fc" src="'+FACE+'" alt=""><button type="button" class="hk-pop-x" aria-label="閉じる">×</button></div><div class="hk-log" aria-live="polite"></div><div class="hk-foot"></div><p class="hk-pop-f"><img src="'+MARK+'" alt="">Media Brain Inc.　<a href="tel:055-268-2960">055-268-2960</a></p>';
     document.body.appendChild(pop);voiceUI();log=pop.querySelector('.hk-log');foot=pop.querySelector('.hk-foot');
+    foot.insertAdjacentHTML('afterend','<form class="hk-compose"><label hidden><input class="hk-include" type="checkbox"> 音声メモも転記する</label><textarea rows="3" maxlength="2000" required aria-label="自由相談" placeholder="ご相談を入力してください"></textarea><button class="btn">相談する</button></form>');
+    const compose=pop.querySelector('.hk-compose');
+    compose.onsubmit=e=>{
+      e.preventDefault();
+      const field=compose.querySelector('textarea'),v=field.value.trim();
+      if(!v)return;
+      say(esc(v),true);field.value='';beginConsult(v);
+    };
+    const include=compose.querySelector('label');
+    include.className='hk-opt-in';foot.before(include);
+    new MutationObserver(()=>{include.hidden=!voiceNote.value}).observe(voiceNote,{attributes:true,attributeFilter:['hidden']});
     pop.querySelector('.hk-pop-x').addEventListener('click',close);
     pop.addEventListener('keydown',e=>{if(/^[1-9]$/.test(e.key)&&!/INPUT|TEXTAREA/.test(e.target.tagName)){const b=foot.querySelectorAll('.hk-ch button')[+e.key-1];if(b){e.preventDefault();b.click()}}});addEventListener('keydown',e=>{if(e.key==='Escape'&&pop.classList.contains('on'))close()});step1()};
   let liveSession=null,voicePanel,voiceNote,scriptReady,checkAvailability;
