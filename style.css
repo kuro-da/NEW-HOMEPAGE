@@ -3471,3 +3471,16 @@ nav>ul>li.pk-sw>a:not(.on):hover{background:#fdecea}
 .hs-tg{background:transparent;border-color:currentColor!important}
 .hj-dark #sharp>.wrap{width:auto!important;max-width:none!important;padding-left:0!important;padding-right:0!important;margin:0}
 .hj-dark .shb-tx b{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+.hk-pop .hk-voice,.hk-pop.speaking-mode>:not(.hk-voice),.hk-pop [hidden]{display:none!important}
+.hk-pop.speaking-mode .hk-voice{display:flex!important;flex-direction:column;min-height:0;height:100%;color:#241b19;overflow:auto}
+.hk-scene{position:relative;flex:1;min-height:145px;background:#bc101d url(assets/hikari-reception.jpg) center 48%/cover no-repeat;overflow:hidden}
+.hk-scene img,.hk-scene video{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:100%;height:100%;object-fit:cover;background:#251f21}
+.hk-scene img{height:43%;width:auto;aspect-ratio:1;border-radius:50%;border:4px solid white;bottom:2%;object-position:center 24%}
+.hk-scene button{position:absolute;right:12px;top:12px;border:0;background:#251f21cc;color:white;border-radius:50%;width:38px;height:38px;font-size:24px;cursor:pointer}
+.hk-controls{display:grid;gap:9px;padding:14px 18px;text-align:center}
+.hk-controls small{font-size:12px;line-height:1.55}
+.hk-controls button,.hk-resume button{min-height:38px;cursor:pointer;font-weight:700}
+.hk-controls button:not(.btn),.hk-resume button{background:white;border:1px solid #dacccc;color:#9b0f1b;border-radius:7px;font-size:14px}
+.hk-resume{display:flex;justify-content:space-evenly;padding:6px;gap:4px}
+.hk-pop>textarea{font:inherit;font-size:13px;padding:8px}
+.hk-pop .hk-pop-h .hk-fc{width:46px;height:46px}

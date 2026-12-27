@@ -1,0 +1,17 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const src=readFileSync(new URL('app.js',import.meta.url),'utf8');
+const cut=(start,end)=>src.slice(src.indexOf(start),src.indexOf(end,src.indexOf(start)));
+const memo=new Function(cut('function voiceDraft(','function voiceUI(')+';return voiceDraft')();
+assert.equal(memo([{user:false,text:'こんにちは'}]),'');
+const sample=memo([{user:true,text:'受注をAIで自動化したい'},{user:true,text:'月500枚、Excelに入力'},{user:false,text:'CSV連携を試しましょう'}]);
+for(const field of ['受注','月500枚','CSV連携'])assert.ok(sample.includes(field));
+const field=value=>({value,options:[{value:'consult'},{value:'ai'}],dispatchEvent(){},focus(){},scrollIntoView(){}});
+const elements={kind:field(''),topic:field(''),msg:field('以前の入力')};
+for(const name of Object.keys(elements))elements[name].name=name;
+const apply=new Function('document',cut('function applyMemo(','if(location.hash===\'#hikari-draft\'')+';return applyMemo')({querySelector:()=>({elements,querySelector:()=>({})})});
+for(let i=0;i<2;i++)apply({msg:sample,kind:'consult',topic:'ai'});
+assert.equal(elements.kind.value,'consult');
+assert.equal(elements.topic.value,'ai');
+assert.equal(elements.msg.value,'以前の入力\n\n'+sample);
+console.log('Hikari: voice memo, prefill, repeat transfer OK');
