@@ -55,3 +55,20 @@ assert.ok(timer);
 guard.stop();
 assert.equal(timer,null);
 console.log('Hikari: 20s guard and speaker priority OK');
+{
+  let tick,shown=0;
+  const session={};
+  const reveal=new Function('liveSession',cut('function revealVideo(', 'function voiceDraft(')+';return revealVideo')(session);
+  const video={requestVideoFrameCallback(fn){tick=fn;return 1},cancelVideoFrameCallback(){},
+    parentElement:{classList:{add(c){assert.equal(c,'hk-playing');shown++}}}};
+  reveal(session,video,()=>{});
+  tick();
+  assert.equal(shown,0);
+  Object.assign(video,{readyState:3,videoWidth:720,videoHeight:964,paused:false});
+  tick();
+  assert.equal(shown,1);
+  reveal(session,video,()=>{});
+  session.cancelReveal();tick();
+  assert.equal(shown,1);
+  console.log('Hikari: wait for video frame and cancel stale transition OK');
+}

@@ -742,7 +742,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     voicePanel.querySelector('.hk-purpose').disabled=false;
     const s=liveSession;liveSession=null;
     if(!s)return;
-    s.guard?.stop();s.stopBackdrop?.();clearTimeout(s.deadline);clearTimeout(s.warn);clearTimeout(s.extend);clearTimeout(s.speak);
+    s.guard?.stop();s.cancelReveal?.();voicePanel.querySelector('.hk-scene').classList.remove('hk-playing');clearTimeout(s.deadline);clearTimeout(s.warn);clearTimeout(s.extend);clearTimeout(s.speak);
     s.mic?.getTracks().forEach(t=>t.stop());
     if(s.id)endCall(s.id);
     if(s.call)s.call.destroy().catch(()=>{});
@@ -757,79 +757,26 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     });
     return scriptReady;
   }
-  let portraitLib;
-  function receptionBackdrop(s,v){
-    if(s.stopBackdrop)return;
-    const root='https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/';
-    const canvas=document.createElement('canvas'),mask=document.createElement('canvas');
-    const ctx=canvas.getContext('2d'),matte=mask.getContext('2d');
-    if(!ctx||!matte)return;
-    let model,frame,stopped=false,working=false,last=-Infinity,valid=0,painted=-Infinity;
-    canvas.hidden=true;canvas.setAttribute('aria-hidden','true');v.after(canvas);
-    s.stopBackdrop=()=>{
-      if(stopped)return;
-      stopped=true;cancelAnimationFrame(frame);canvas.remove();v.style.opacity='';
-      try{Promise.resolve(model?.close()).catch(()=>{})}catch{}
-    };
-    if(!portraitLib)portraitLib=new Promise((ok,no)=>{
-      const el=document.createElement('script');el.src=root+'selfie_segmentation.js';
-      el.onload=ok;el.onerror=no;document.head.append(el);
-    });
-    portraitLib.then(()=>{
-      if(stopped)return;
-      model=new window.SelfieSegmentation({locateFile:f=>root+f});
-      model.setOptions({modelSelection:1,selfieMode:false});
-      model.onResults(r=>{
-        if(stopped||!r.segmentationMask)return;
-        matte.globalCompositeOperation='copy';
-        matte.filter=s.preview?'blur(1px)':'none';
-        matte.drawImage(r.segmentationMask,0,0,mask.width,mask.height);
-        valid=performance.now();
-      });
-    }).catch(()=>{portraitLib=null;model=null});
-    // Keep the reception visible while the model loads or if it becomes unavailable.
-    function draw(t){
-        if(stopped)return;
-        frame=requestAnimationFrame(draw);
-        if(v.readyState<2||!v.videoWidth||!v.videoHeight||t-painted<32)return;
-        painted=t;
-        const scale=Math.min(1,(s.preview?1280:640)/Math.max(v.videoWidth,v.videoHeight));
-        const w=Math.round(v.videoWidth*scale),h=Math.round(v.videoHeight*scale);
-        if(canvas.width!==w||canvas.height!==h){
-          canvas.width=mask.width=w;canvas.height=mask.height=h;valid=0;
-          if(s.preview){ctx.imageSmoothingQuality='high';matte.imageSmoothingQuality='high'}
-        }
-        if(model&&!working&&t-last>95){
-          working=true;last=t;
-          Promise.resolve().then(()=>model.send({image:v})).catch(()=>{model=null;valid=0}).finally(()=>{working=false});
-        }
-        ctx.globalCompositeOperation='copy';ctx.drawImage(v,0,0,w,h);
-        if(valid&&t-valid<550){
-          ctx.globalCompositeOperation='destination-in';ctx.drawImage(mask,0,0);
-        }else{
-          // Only key pale neutral pixels connected to the frame edge, preserving eyes and teeth.
-          const img=ctx.getImageData(0,0,w,h),d=img.data;
-          function fade(i){
-            const lo=Math.min(d[i],d[i+1],d[i+2]),hi=Math.max(d[i],d[i+1],d[i+2]);
-            if(lo<205||hi-lo>25)return false;
-            d[i+3]=Math.min(255,Math.max(0,(242-lo)*7));
-            return true;
-          }
-          for(let row=0;row<h;row++){
-            const a=row*w*4,b=a+w*4;
-            let left=a;
-            while(left<b&&fade(left))left+=4;
-            for(let i=b-4;i>left&&fade(i);i-=4){}
-          }
-          ctx.putImageData(img,0,0);
-        }
-        canvas.hidden=false;v.style.opacity='0';
-        if(s.preview&&s.size!==w+'×'+h){
-          s.size=w+'×'+h;
-          voicePanel.querySelector('.hk-compare output').textContent='映像 '+s.size;
-        }
+  // Leave the still visible until a real remote frame has been presented.
+  function revealVideo(s,v,onReady){
+    s.cancelReveal?.();
+    let frame,stopped=false;
+    const native=typeof v.requestVideoFrameCallback==='function';
+    function ready(){
+      if(stopped||s!==liveSession)return;
+      if(!v.videoWidth||!v.videoHeight||v.readyState<2||v.paused){schedule();return}
+      v.parentElement.classList.add('hk-playing');
+      onReady();
     }
-    frame=requestAnimationFrame(draw);
+    function schedule(){
+      frame=native?v.requestVideoFrameCallback(ready):requestAnimationFrame(ready);
+    }
+    s.cancelReveal=()=>{
+      stopped=true;
+      if(native)v.cancelVideoFrameCallback(frame);
+      else cancelAnimationFrame(frame);
+    };
+    schedule();
   }
   function voiceDraft(turns){
     const users=turns.filter(t=>t.user).map(t=>t.text);
@@ -842,29 +789,12 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
       (advice.length?'\n【ヒカリのご案内・要確認】\n'+advice.join('\n'):'');
   }
   function voiceUI(){
-    pop.insertAdjacentHTML('afterbegin','<section class="hk-voice"><div class="hk-scene"><img src="'+FACE+'" alt="ヒカリ"><video hidden playsinline autoplay></video><button type="button" aria-label="音声相談を閉じる">×</button></div><div class="hk-controls"><b>AIコンシェルジュ　ヒカリ</b><small role="status"></small><button type="button" class="btn">マイクで相談を始める</button><button type="button" hidden>会話をフォームに転記</button><button type="button">テキストに切り替える</button></div></section>');
+    pop.insertAdjacentHTML('afterbegin','<section class="hk-voice"><div class="hk-scene"><img class="hk-brand" src="'+R+'assets/logo.png" alt="mediaBRAIN"><img class="hk-still" src="'+FACE+'" alt="ヒカリ"><video hidden playsinline autoplay></video><button type="button" aria-label="音声相談を閉じる">×</button></div><div class="hk-controls"><b>AIコンシェルジュ　ヒカリ</b><small role="status"></small><button type="button" class="btn">マイクで相談を始める</button><button type="button" hidden>会話をフォームに転記</button><button type="button">テキストに切り替える</button></div></section>');
     voicePanel=pop.querySelector('.hk-voice');
     const [x,start,draft,toggle]=voicePanel.querySelectorAll('button'),msg=voicePanel.querySelector('small'),v=voicePanel.querySelector('video');
     const ready='音声をTavusに送信します。カメラ不要・時間制限あり。個人情報や機密情報は話さないでください。';
     const begin=start.textContent;
-    const compare=document.createElement('div');
-    compare.className='hk-compare';compare.hidden=true;
-    compare.innerHTML='<button type="button" aria-pressed="true">背景ぼかし ON</button><output>プレビュー</output>';
-    const scene=v.parentElement;
-    scene.append(compare);
-    const switchBlur=compare.querySelector('button');
-    function showPreview(enabled){
-      compare.hidden=!enabled;
-      compare.querySelector('output').textContent='プレビュー';
-      scene.classList.toggle('hk-soft',enabled);
-      switchBlur.setAttribute('aria-pressed',String(enabled));
-      switchBlur.textContent='背景ぼかし '+(enabled?'ON':'OFF');
-    }
-    switchBlur.onclick=()=>{
-      const on=scene.classList.toggle('hk-soft');
-      switchBlur.setAttribute('aria-pressed',String(on));
-      switchBlur.textContent='背景ぼかし '+(on?'ON':'OFF');
-    };
+    let previewEnabled=false;
     msg.textContent=ready;x.onclick=close;
     function textMode(){
       stopVoice();pop.classList.remove('speaking-mode');start.textContent=begin;msg.textContent=ready;
@@ -903,14 +833,14 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
       resume.hidden=true;
       const limit=await availability().catch(()=>null);
       if(ticket!==version||liveSession)return;
-      showPreview(Boolean(limit?.registered&&location.hash==='#hikari-preview'));
+      previewEnabled=Boolean(limit?.registered&&location.hash==='#hikari-preview');
       if(location.hash==='#hikari-preview'&&limit&&!limit.registered){
         textMode();notice.innerHTML='<a href="#hikari-owner">このブラウザを登録して映像を確認する</a>';
         notice.firstChild.onclick=()=>{previewPending=true};return;
       }
       start.disabled=false;
       if(purpose==='pitch'){textMode();notice.textContent='営業のご提案は文字で承ります。';return}
-      if(!compare.hidden){
+      if(previewEnabled){
         const usage='本日、通常枠の確保 '+limit.reserved+'分／'+limit.day+'分。全予約 '+limit.bookings+'回（テスト含む）。専用テスト残り '+limit.previewLeft+'分。';
         if(!limit.available){textMode();notice.textContent=usage+(limit.reason==='access'?' 本日の登録端末枠が上限です。':' テスト枠を使い切りました。');return}
         resume.hidden=false;
@@ -948,12 +878,12 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
       };
       const idle=()=>fallback('20秒経過したため音声を終了しました。');
       s.guard=silenceGuard(idle);
-      if(!compare.hidden)s.guard.stop();
+      if(previewEnabled)s.guard.stop();
       try{
         const limit=await availability();
         if(!limit.available||s!==liveSession)throw Error();
-        s.preview=Boolean(limit.registered&&!compare.hidden);
-        if(!compare.hidden&&!s.preview)throw Error();
+        s.preview=Boolean(limit.registered&&previewEnabled);
+        if(previewEnabled&&!s.preview)throw Error();
         const input=await navigator.mediaDevices.getUserMedia({video:false,audio:{echoCancellation:true,noiseSuppression:true}});
         if(s!==liveSession){input.getTracks().forEach(t=>t.stop());return}
         s.mic=input;
@@ -994,8 +924,10 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
           if(s!==liveSession||!participant||participant.local||!track)return;
           media.getTracks().filter(t=>t.kind===track.kind).forEach(t=>media.removeTrack(t));
           media.addTrack(track);if(track.kind==='video'){
-            if(s.preview&&!s.stopBackdrop)s.guard=silenceGuard(idle);
-            v.hidden=false;receptionBackdrop(s,v)
+            v.hidden=false;
+            revealVideo(s,v,()=>{
+              if(s.preview&&!s.started){s.started=true;s.guard=silenceGuard(idle)}
+            });
           }
           v.play().catch(()=>{msg.textContent='映像をタップして音声を再生してください。'});
         });

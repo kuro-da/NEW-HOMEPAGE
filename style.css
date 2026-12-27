@@ -3472,23 +3472,17 @@ nav>ul>li.pk-sw>a:not(.on):hover{background:#fdecea}
 .hj-dark #sharp>.wrap{width:auto!important;max-width:none!important;padding-left:0!important;padding-right:0!important;margin:0}
 .hj-dark .shb-tx b{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
 .hk-pop .hk-voice,.hk-pop.speaking-mode>:not(.hk-voice),.hk-pop [hidden]{display:none!important}
-.hk-pop.speaking-mode .hk-voice{display:flex!important;flex-direction:column;min-height:0;height:100%;color:#241b19;overflow:auto}
-.hk-scene{position:relative;flex:1;min-height:220px;container-type:size;background:#bc101d url(assets/hikari-reception.jpg) center 82%/100% 180% no-repeat;overflow:hidden}
-.hk-scene img,.hk-scene video,.hk-scene canvas{position:absolute;left:50%;transform:translateX(-50%);width:auto;max-width:none;max-height:none;background:transparent}
-.hk-scene img{bottom:0;height:81%;aspect-ratio:2/3;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 750'%3E%3Cpath fill-rule='evenodd' d='M228 21 Q239 0 282 16 Q331 34 346 127 Q355 159 342 222 L352 281 Q385 295 411 300 Q421 297 433 336 Q453 412 454 436 L466 505 L468 528 Q484 545 467 571 Q468 590 452 616 L416 685 L430 737 L418 746 L419 750 H80 L81 741 L69 735 L96 658 L43 597 Q22 569 29 552 Q24 538 31 511 Q37 472 41 461 Q43 423 53 398 Q52 381 63 364 Q64 341 77 320 Q81 290 97 294 L159 276 Q158 248 164 223 Q144 151 169 79 Q197 9 228 21 Z M119 470 Q114 500 107 514 Q111 530 105 549 L105 558 Q115 560 128 582 L136 543 Z M389 490 L381 542 L389 584 L396 570 L394 547 L397 519 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
-.hk-scene img{height:87%}
-.hk-scene video,.hk-scene canvas{bottom:0;height:91%}
+.hk-pop.speaking-mode .hk-voice{display:flex!important;flex-direction:column;min-height:0;height:100%;padding:0;margin:0;color:#241b19;overflow:auto}
+.hk-pop .hk-controls>.btn{justify-content:center;text-align:center}
+.hk-scene{position:relative;flex:1;min-height:220px;overflow:hidden;background:white;container-type:size;--hk-top:clamp(48px,12cqh,76px)}
+.hk-scene .hk-brand{position:absolute;left:50%;top:calc(var(--hk-top)/2);transform:translate(-50%,-50%);width:min(35%,144px);height:auto}
+.hk-scene .hk-still,.hk-scene video{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:auto;max-width:100%;height:calc(100% - var(--hk-top));object-fit:contain;object-position:center bottom}
+.hk-scene .hk-still{aspect-ratio:2/3;width:min(100%,calc((100cqh - var(--hk-top))*2/3));height:auto;max-height:calc(100% - var(--hk-top));mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 750'%3E%3Cpath fill-rule='evenodd' d='M228 21 Q239 0 282 16 Q331 34 346 127 Q355 159 342 222 L352 281 Q385 295 411 300 Q421 297 433 336 Q453 412 454 436 L466 505 L468 528 Q484 545 467 571 Q468 590 452 616 L416 685 L430 737 L418 746 L419 750 H80 L81 741 L69 735 L96 658 L43 597 Q22 569 29 552 Q24 538 31 511 Q37 472 41 461 Q43 423 53 398 Q52 381 63 364 Q64 341 77 320 Q81 290 97 294 L159 276 Q158 248 164 223 Q144 151 169 79 Q197 9 228 21 Z M119 470 Q114 500 107 514 Q111 530 105 549 L105 558 Q115 560 128 582 L136 543 Z M389 490 L381 542 L389 584 L396 570 L394 547 L397 519 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;opacity:1;transition:opacity .45s ease}
+.hk-scene video{width:100%;opacity:0;transition:opacity .55s ease .18s}
+.hk-scene.hk-playing .hk-still{opacity:0}
+.hk-scene.hk-playing video{opacity:1}
+@media(prefers-reduced-motion:reduce){.hk-scene .hk-still,.hk-scene video{transition:none}}
 .hk-fab img,.hk-pop .hk-fc,.hk-m img{object-position:center top;background:#fff}
-.hk-scene canvas{pointer-events:none}
-.hk-scene.hk-soft::before{filter:blur(var(--hk-blur,2.4px));transform:scale(1.025)}
-.hk-scene .hk-compare{position:absolute;z-index:2;bottom:10px;left:10px;right:10px;display:flex;align-items:center;justify-content:space-between;gap:6px}
-.hk-scene .hk-compare button,.hk-scene .hk-compare output{position:static;width:auto;height:auto;border-radius:9px;background:#201e20eb;color:white;font-size:14px;padding:10px}
-.hk-scene .hk-compare button[aria-pressed=true]{background:#8f101c}
-@supports(width:1cqh){
-  .hk-scene::before{content:"";position:absolute;inset:0;background:#bb151b url(assets/hikari-reception.jpg) center calc(max(8cqh,7cqw) - max(60cqw,53cqh))/max(100%,88.34cqh) auto no-repeat}
-  .hk-scene img{height:min(87cqh,152cqw)}
-}
-.hk-scene:has(video:not([hidden])) img{visibility:hidden}
 .hk-scene button{position:absolute;right:12px;top:12px;border:0;background:#251f21cc;color:white;border-radius:50%;width:38px;height:38px;font-size:24px;cursor:pointer}
 .hk-controls{display:grid;grid-template-columns:1.1fr 1fr;gap:6px;padding:10px 12px;text-align:center}
 .hk-controls>*{grid-column:1/-1}
