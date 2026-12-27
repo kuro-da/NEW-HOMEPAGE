@@ -14,6 +14,52 @@ $cap=(int)($config['day']??0);
 $monthly=(int)($config['month']??0);
 if(!$key||$cap<1||$minutes<1||$minutes>5||!function_exists('curl_init'))reply(503);
 session_start(['cookie_secure'=>true,'cookie_httponly'=>true,'cookie_samesite'=>'Strict']);
+header('Cache-Control: no-store');
+$owner=strtolower(trim($config['owner']??''));
+$registered=false;
+if(filter_var($owner,FILTER_VALIDATE_EMAIL)){
+ $deviceFile=$private.'browser.php';
+ $guard='<?php exit; ?>';
+ $db=fopen($deviceFile,'c+');
+ if(!$db||!flock($db,LOCK_EX))reply(503);
+ $data=stream_get_contents($db);
+ $reg=$data===''?[]:json_decode(substr($data,strlen($guard)),true);
+ if(!is_array($reg))reply(503);
+ $identity=hash('sha256',$owner);
+ if(($reg['id']??'')!==$identity)$reg=['id'=>$identity];
+ $cookie=$_COOKIE['__Host-hikari']??'';
+ $registered=is_string($cookie)&&$cookie!==''&&($reg['until']??0)>time()&&hash_equals($reg['device']??'',hash('sha256',$cookie));
+ if(isset($_GET['register'])){
+   $input=json_decode(file_get_contents('php://input',false,null,0,1024),true);
+   $verify=isset($input['code']);
+   $match=is_string($input['email']??null)&&hash_equals($owner,strtolower(trim($input['email'])));
+   $now=time();
+   $ok=false;
+   if($verify){
+     if(($reg['expires']??0)>$now&&($reg['tries']??0)<5){
+       $reg['tries']++;
+       $ok=$match&&is_string($input['code'])&&password_verify($input['code'],$reg['otp']);
+       if($ok){
+         $token=bin2hex(random_bytes(32));
+         $reg['device']=hash('sha256',$token);$reg['until']=$now+90*86400;
+         unset($reg['otp'],$reg['expires']);
+       }
+     }
+   }elseif($match&&($reg['sent']??0)<=$now-120){
+     $code=(string)random_int(10000000,99999999);
+     $reg['sent']=$now;$reg['tries']=0;$reg['expires']=$now+900;
+     $reg['otp']=password_hash($code,PASSWORD_DEFAULT);
+     if(!mail($owner,'Hikari - browser verification',$code."\r\nhttps://www.media-b.com/contact.html#hikari-owner\r\nValid for 15 minutes. Do not share this code.",'From: info@media-b.com','-finfo@media-b.com'))reply(503);
+   }
+   $record=$guard.json_encode($reg);
+   rewind($db);
+   if(!ftruncate($db,0)||fwrite($db,$record)!==strlen($record))reply(503);
+   fclose($db);
+   if($ok)setcookie('__Host-hikari',$token,['expires'=>$reg['until'],'path'=>'/','secure'=>true,'httponly'=>true,'samesite'=>'Strict']);
+   reply($verify&&!$ok?403:200,['verified'=>$ok]);
+ }
+ fclose($db);
+}elseif(isset($_GET['register']))reply(503);
 function tavus($suffix,$data){
  global $key;
  $ch=curl_init('https://tavusapi.com/v2/conversations'.$suffix);
@@ -48,14 +94,19 @@ if(($counts['day']??'')!==$today){
  $counts=['day'=>$today,'total'=>0,'monthly'=>$carry];
 }
 $ip=hash_hmac('sha256',$_SERVER['REMOTE_ADDR'],$key.$today);
-$available=$counts['total']+$minutes<=$cap&&(!$monthly||$counts['monthly']+$minutes<=$monthly)&&($counts[$ip]??0)<5;
+if($registered)$ip='owner';
+$tries=$registered?20:5;
+$reason=$monthly&&$counts['monthly']+$minutes>$monthly?'month':($counts['total']+$minutes>$cap?'day':(($counts[$ip]??0)>=$tries?'access':''));
+$available=$reason==='';
 $extra=($minutes===3&&$counts['total']+6<=$cap&&(!$monthly||$counts['monthly']+6<=$monthly))?3:0;
-if($status)reply(200,['minutes'=>$minutes,'day'=>$cap,'month'=>$monthly,'available'=>$available,'extra'=>$available?$extra:0]);
+if($status)reply(200,['minutes'=>$minutes,'day'=>$cap,'month'=>$monthly,'available'=>$available,'reason'=>$reason,'registered'=>$registered,'extra'=>$available?$extra:0]);
 if($refund){
  if($_SESSION['hk_day']===$today)$counts['total']=max(0,$counts['total']-$refund);
  if(substr($_SESSION['hk_day'],0,6)===substr($today,0,6))$counts['monthly']=max(0,$counts['monthly']-$refund);
 }else{
  if(!$available)reply(429);
+ $purpose=$_SERVER['HTTP_X_HIKARI_PURPOSE']??'consult';
+ if(!in_array($purpose,['consult','installed','project'],true))reply(403);
  $counts['total']+=$minutes+$extra;$counts['monthly']+=$minutes+$extra;$counts[$ip]=($counts[$ip]??0)+1;
 }
 rewind($file);ftruncate($file,0);

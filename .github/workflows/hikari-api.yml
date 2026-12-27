@@ -24,6 +24,7 @@ jobs:
       - name: Deploy HP endpoint only
         env:
           KEY: ${{ secrets.HIKARI_TAVUS_KEY }}
+          OWNER: ${{ secrets.HIKARI_OWNER_EMAIL }}
           LIMIT: ${{ inputs.limit }}
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
@@ -43,6 +44,7 @@ jobs:
             if(!$key)exit(1);
             [$minutes,$day,$month]=array_map('intval',explode('-',$limit));
             $cfg=compact('key','minutes','day','month');
+            $cfg['owner']=strtolower(trim(getenv('OWNER')));
           }
           file_put_contents('config.php','<?php return '.var_export($cfg,true).';');
           PHP
