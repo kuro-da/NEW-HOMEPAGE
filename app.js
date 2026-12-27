@@ -782,6 +782,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
       model.onResults(r=>{
         if(stopped||!r.segmentationMask)return;
         matte.globalCompositeOperation='copy';
+        matte.filter=s.preview?'blur(1px)':'none';
         matte.drawImage(r.segmentationMask,0,0,mask.width,mask.height);
         valid=performance.now();
       });
@@ -792,10 +793,11 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
         frame=requestAnimationFrame(draw);
         if(v.readyState<2||!v.videoWidth||!v.videoHeight||t-painted<32)return;
         painted=t;
-        const scale=Math.min(1,640/Math.max(v.videoWidth,v.videoHeight));
+        const scale=Math.min(1,(s.preview?1280:640)/Math.max(v.videoWidth,v.videoHeight));
         const w=Math.round(v.videoWidth*scale),h=Math.round(v.videoHeight*scale);
         if(canvas.width!==w||canvas.height!==h){
           canvas.width=mask.width=w;canvas.height=mask.height=h;valid=0;
+          if(s.preview){ctx.imageSmoothingQuality='high';matte.imageSmoothingQuality='high'}
         }
         if(model&&!working&&t-last>95){
           working=true;last=t;
@@ -822,6 +824,10 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
           ctx.putImageData(img,0,0);
         }
         canvas.hidden=false;v.style.opacity='0';
+        if(s.preview&&s.size!==w+'×'+h){
+          s.size=w+'×'+h;
+          voicePanel.querySelector('.hk-compare output').textContent='映像 '+s.size;
+        }
     }
     frame=requestAnimationFrame(draw);
   }
@@ -841,6 +847,24 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     const [x,start,draft,toggle]=voicePanel.querySelectorAll('button'),msg=voicePanel.querySelector('small'),v=voicePanel.querySelector('video');
     const ready='音声をTavusに送信します。カメラ不要・時間制限あり。個人情報や機密情報は話さないでください。';
     const begin=start.textContent;
+    const compare=document.createElement('div');
+    compare.className='hk-compare';compare.hidden=true;
+    compare.innerHTML='<button type="button" aria-pressed="true">背景ぼかし ON</button><output>プレビュー</output>';
+    const scene=v.parentElement;
+    scene.append(compare);
+    const switchBlur=compare.querySelector('button');
+    function showPreview(enabled){
+      compare.hidden=!enabled;
+      compare.querySelector('output').textContent='プレビュー';
+      scene.classList.toggle('hk-soft',enabled);
+      switchBlur.setAttribute('aria-pressed',String(enabled));
+      switchBlur.textContent='背景ぼかし '+(enabled?'ON':'OFF');
+    }
+    switchBlur.onclick=()=>{
+      const on=scene.classList.toggle('hk-soft');
+      switchBlur.setAttribute('aria-pressed',String(on));
+      switchBlur.textContent='背景ぼかし '+(on?'ON':'OFF');
+    };
     msg.textContent=ready;x.onclick=close;
     function textMode(){
       stopVoice();pop.classList.remove('speaking-mode');start.textContent=begin;msg.textContent=ready;
@@ -879,6 +903,11 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
       resume.hidden=true;
       const limit=await availability().catch(()=>null);
       if(ticket!==version||liveSession)return;
+      showPreview(Boolean(limit?.registered&&location.hash==='#hikari-preview'));
+      if(location.hash==='#hikari-preview'&&limit&&!limit.registered){
+        textMode();notice.innerHTML='<a href="#hikari-owner">このブラウザを登録して映像を確認する</a>';
+        notice.firstChild.onclick=()=>{previewPending=true};return;
+      }
       start.disabled=false;
       if(purpose==='pitch'){textMode();notice.textContent='営業のご提案は文字で承ります。';return}
       if(!limit?.available){
@@ -914,6 +943,8 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
       try{
         const limit=await availability();
         if(!limit.available||s!==liveSession)throw Error();
+        s.preview=Boolean(limit.registered&&!compare.hidden);
+        if(!compare.hidden&&!s.preview)throw Error();
         const input=await navigator.mediaDevices.getUserMedia({video:false,audio:{echoCancellation:true,noiseSuppression:true}});
         if(s!==liveSession){input.getTracks().forEach(t=>t.stop());return}
         s.mic=input;
@@ -985,6 +1016,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   const open=a=>{if(!pop)build();else{pop.classList.add('speaking-mode');voicePanel.querySelector('.btn').textContent='マイクで相談を始める';voicePanel.querySelector('small').textContent='音声をTavusに送信します。カメラ不要・時間制限あり。個人情報や機密情報は話さないでください。'}pop.classList.add('on');document.documentElement.classList.add('hk-open');last=a;hideTip();try{sessionStorage.setItem('hkTip','1')}catch(e){}};
   function close(){stopVoice();pop.classList.remove('on');document.documentElement.classList.remove('hk-open');if(last)last.focus()}
   links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open(a);checkAvailability(true)}));
+  let previewPending=false;
   ownerDialog();
   addEventListener('hashchange',ownerDialog);
   function ownerDialog(){
@@ -1009,7 +1041,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
         const check=await fetch('/hikari-call.php?status',{method:'POST',headers});
         if(!(await check.json()).registered)throw Error();
         box.querySelector('form').replaceChildren('登録しました。1日20回まで。HP全体の時間上限も適用されます。',quit);
-        quit.onclick=()=>{box.close();links[0].click()};
+        quit.onclick=()=>{box.close();if(previewPending){previewPending=false;location.hash='hikari-preview'}else links[0].click()};
       }catch{status.textContent='登録できませんでした。メールアドレスとコードの有効期限（15分）をご確認ください。'}
       finally{verify.disabled=resend.disabled=false}
     }
@@ -1020,6 +1052,11 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   // 右下ボタンの吹き出し（1回の訪問で1度だけ、30秒たってから出す）
   const fab=document.querySelector('.hk-fab');let tip;
   function hideTip(){if(tip){tip.remove();tip=null}}
+  function previewLink(){
+    if(location.hash==='#hikari-preview'&&!liveSession)links[0].click();
+  }
+  addEventListener('hashchange',previewLink);
+  previewLink();
   if(fab){fab.insertAdjacentHTML('afterbegin','<img src="'+FACE+'" alt="">');let seen=false;try{seen=!!sessionStorage.getItem('hkTip')}catch(e){}
     if(!seen)setTimeout(()=>{if(pop&&pop.classList.contains('on'))return;tip=document.createElement('button');tip.type='button';tip.className='hk-tip'+(fab.classList.contains('hk-up')?' hk-up':'');
       tip.innerHTML='いらっしゃいませ。お見積り・資料のご請求・ちょっとしたご質問は、ヒカリが承ります<span aria-hidden="true">×</span>';
