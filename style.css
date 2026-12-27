@@ -3489,7 +3489,7 @@ nav>ul>li.pk-sw>a:not(.on):hover{background:#fdecea}
 .hk-controls>.btn,.hk-controls>button:last-child{grid-column:auto;grid-row:4;min-width:0;padding:9px 3px;font-size:14px;white-space:normal;line-height:1.35}
 .hk-controls>.hk-purpose:disabled{display:none}
 @media(min-width:761px){
-  .hk-pop.speaking-mode{width:min(470px,calc(100vw - 40px));height:min(830px,calc(100dvh - 40px))}
+  .hk-pop.speaking-mode{width:380px;height:min(640px,calc(100dvh - 56px))}
 }
 @media(max-width:370px){
   .hk-controls>.btn,.hk-controls>button:last-child{font-size:12px}
@@ -3517,7 +3517,7 @@ nav>ul>li.pk-sw>a:not(.on):hover{background:#fdecea}
 .hk-start .hk-ch li:last-child button{background:#faeff0;color:#941628}
 .hk-pop .hk-log{min-height:65px}
 .hk-pop .hk-m{flex-shrink:0;overflow-wrap:anywhere}
-.hk-pop:not(.speaking-mode){height:min(760px,calc(100dvh - 40px));width:min(460px,calc(100vw - 40px));overflow:auto}
+.hk-pop:not(.speaking-mode){height:min(640px,calc(100dvh - 56px));width:380px;overflow:auto}
 .hk-pop .hk-pop-h{flex:none;padding:7px 12px;background:#aa1121}
 .hk-pop .hk-pop-h::after,.hk-pop .hk-pop-h small,.hk-pop .hk-pop-h .hk-en,.hk-pop .hk-pop-f,.hk-pop .hk-ch i{display:none}
 .hk-pop .hk-pop-h .hk-fc{width:38px;height:38px}
