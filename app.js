@@ -516,7 +516,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   const menu=()=>{
     st={};
     const rows=starters(location.pathname);
-    say('気になるテーマを選ぶか、そのままご入力ください。個人情報・機密情報は不要です。');
+    say('気になるテーマを選ぶか、下にご入力ください。個人情報・機密情報は不要です。');
     choices([...rows.map((r,i)=>['case'+i,r[1]]),['more','見積・資料・その他'],['ask','自由に相談']],k=>{
       if(k==='more')return allKinds();
       if(k==='ask')return ask();
@@ -525,7 +525,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     foot.classList.add('hk-start');
   };
   const allKinds=()=>{choices(KINDS,k=>{st.kind=k;dl('hikari_step',{step:'kind',kind:k});k==='guide'?step3():k==='faq'?faq():k==='ask'?ask():step2()},true)};
-  const step1=()=>{say(hello()+'。<b>ヒカリ</b>です。ご相談に合わせて、比較のポイントと次の一歩をご案内します。'+(open_()?'':'<br>担当者からのご連絡は翌営業日以降です。'));menu()};
+  const step1=()=>menu();
   const faq=()=>{say('よくいただくご質問をまとめました。お知りになりたいものをお選びください。');choices(FAQ.map(([q],i)=>['q'+i,q]),k=>{const i=+k.slice(1);dl('hikari_step',{step:'faq',q:i+1});
     say('<b class="hk-q">Q'+(i+1)+'.</b>'+FAQ[i][1]);say('お役に立てましたでしょうか。ほかにもお手伝いできることがございましたら、お選びください。');
     choices([['more','ほかの質問を見る'],['ask','担当者に質問したい'],['top','最初に戻る']],c=>{if(c==='more')faq();else if(c==='top')menu();else{st.kind='other';step2()}})},true)};
@@ -545,9 +545,19 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
       if(!pages.length&&!(fq&&fq[0]>=0.5))say('申し訳ございません。サイトの中には、ぴったりのご案内が見つかりませんでした。担当者がお答えいたしますので、よろしければお送りください。');
       choices([['send','担当者に質問する（この内容で）'],['again','ほかの質問を入力する'],['top','最初に戻る']],c=>{if(c==='again')ask();else if(c==='top')menu();else{st.kind='other';st.msg=v;step2()}})}
   // 「その他」を選んだら、短い自由入力を出す
-  const free=(ph,fn)=>{foot.innerHTML='<form class="hk-f1"><textarea rows="3" maxlength="2000" required aria-label="相談の詳細" placeholder="'+esc(ph)+'"></textarea><button class="btn">次へ</button></form><button type="button" class="hk-back">最初に戻る</button>';
+  const free=(ph,fn,shortcuts=[])=>{foot.innerHTML='<form class="hk-f1"><textarea rows="3" maxlength="2000" required aria-label="相談の詳細" placeholder="'+esc(ph)+'"></textarea><button class="btn">次へ</button></form><button type="button" class="hk-back">最初に戻る</button>';
+    if(shortcuts.length){
+      const quick=document.createElement('div');quick.className='hk-quick';
+      for(const answer of shortcuts){
+        const b=document.createElement('button');b.type='button';b.textContent=answer;
+        b.onclick=()=>{say(esc(answer),true);fn(answer)};
+        quick.append(b);
+      }
+      foot.prepend(quick);
+    }
     foot.querySelector('.hk-back').onclick=menu;
-    const f=foot.querySelector('form'),i=f.querySelector('textarea');i.focus();
+    const f=foot.querySelector('form'),i=f.querySelector('textarea');if(!shortcuts.length)i.focus();
+    requestAnimationFrame(()=>{log.scrollTop=log.scrollHeight});
     f.addEventListener('submit',e=>{e.preventDefault();const v=i.value.trim();if(!v){i.focus();return}say(esc(v),true);fn(v)})};
   const step2=()=>{if(st.kind==='recruit'){say('ご応募をご検討いただき、ありがとうございます。ご希望の区分をお選びください。');choices(ROLES,(k,l)=>{st.role=k;st.topicLabel=l;step3()},true);return}
     say('ありがとうございます。どの分野についてのご用件でしょうか。');choices(TOPICS,(k,l)=>{st.topic=k;st.topicLabel=l;const go=()=>st.msg?step4():step3();if(k==='other'){say('お手数ですが、分野やご用件をひとことでご入力ください。');free('例：防犯カメラ、名刺の印刷など',v=>{st.topicLabel='その他（'+v+'）';go()})}else go()},true)};
@@ -625,6 +635,16 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     if(!n||!m||!Number.isFinite(n*m)||counts[0][0].slice(-1)!==times[0][0][1])return '';
     return ' 月'+n+'件分'.replace('件',counts[0][0].slice(-1))+' × '+m+'分で、現状の作業時間は月約'+(n*m/60).toLocaleString('ja-JP',{maximumFractionDigits:2})+'時間です。試作後は確認・手直しを含めて測りましょう。';
   }
+  const routes=[
+    [['注文','注文端末で品切れ表示と復唱確認を試し、聞き直し回数を比較しましょう。'],['厨房','厨房ごとに伝票を振り分け、追加・取消が調理前に伝わるかテストしましょう。'],['会計','分割会計と席移動を実機で行い、会計のやり直し件数を比べましょう。']],
+    [['商品入力','まず売れ筋を最初の画面に集めます。現行レジで配置を直した場合と、新しいPOSで同じ商品を入力した場合の秒数を比較しましょう。'],['決済','今のレジのまま決済端末を連携する案と、セミセルフ化を比較しましょう。会計時間と締め作業の差が判断材料です。']],
+    [['純正品指定','まず本体型番と今のカートリッジ番号を照合します。純正品に絞り、希望本数・送料込み総額・納期を確認しましょう。']],
+    [['枚数は未確認','まず直近の請求書で白黒とカラーの枚数、基本料金、保守範囲を確認しましょう。本体を替える前に、印刷設定を変えた場合の差額も比較できます。']],
+    [['特定の部屋','同じ端末を部屋の入口と奥で比較します。壁や棚の影響を切り分け、配置変更で改善しなければ中継機器の追加を検討します。'],['有線も遅い','無線機器の購入は保留し、有線の速度を朝と混雑時に比較して回線側と社内設備のどちらが混み合うか確認しましょう。']],
+    [['端末','管理対象の台数と更新状況を棚卸しし、検知後に誰が対応するかまで含めて端末監視サービスを比較します。'],['データ復旧','何時間で業務を再開したいか決め、バックアップからテスト環境に戻す時間と比較します。']],
+    [['使用量','前年同月の使用量を営業日数で割り、営業時間と空調の運転時間を比べてみましょう。'],['契約単価','使用量を同じにして料金明細を比較し、契約見直しと設備更新の効果を分けて試算します。']],
+    [['商談化','面談につながった初回質問を共通化し、問合せから面談に進んだ割合を比べます。'],['見積後','見積を出す際に次回連絡日と先方の検討事項を記録。期限超過件数を毎週確認しましょう。']]
+  ];
   function propose(){
     const urgent=guides[2][0].test(st.msg);
     const row=!urgent&&playbook.find(r=>r[2].test(st.msg));
@@ -635,14 +655,17 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     dl('hikari_step',{step:'diagnosis',topic});
     if(urgent){present('緊急対応を優先');return}
     if(ai&&workload(st.msg)){present('入力内容から試算');return}
-    say(q+'<br>概算や「不明」でも大丈夫です。');
-    free('分かる範囲で入力',present);
+    const options=ai?[]:routes[playbook.indexOf(row)]||[];
+    say(q);
+    free('自由に入力できます',present,[...options.map(r=>r[0]),'まだ不明']);
     function present(detail){
       const text=st.msg+' '+detail;
       if(!urgent&&guides[2][0].test(detail)){st.msg=text;st.intent=null;return propose()}
       let proposal=ai?aiCases.find(c=>c[0].test(text))[2]:plan;
       const specific=!ai&&!urgent&&playbook.find(r=>r[3]===topic&&r[2].test(text));
       if(specific)proposal=specific[5];
+      const route=!ai&&routes[playbook.indexOf(specific)]?.find(([label])=>detail.split('\n')[0]===label);
+      if(route)proposal=route[1];
       if(ai)proposal+=workload(text);
       if(specific===playbook[1]&&/パン屋|ベーカリー/.test(text))proposal+=' パン屋さんなら、バーコードのないパンを写真で選ぶ操作と、セット値引きの訂正をデモ項目にしましょう。';
       if(specific&&!ai)say('<a target="_blank" rel="noopener" href="'+R+specific[6]+'">'+specific[1]+'の関連ページ ↗</a>');
@@ -654,13 +677,15 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
         if(/スキャン|OCR|電子化/i.test(text))proposal+=' 両面原稿を使い、検索可能なPDFと保存先の権限を実機で試す案です。';
       }
       st.memo='【ご相談】'+st.msg+'\n【条件】'+detail+'\n【ヒカリの提案候補・要確認】'+proposal;
-      say(esc(proposal)+'<br>取扱い・価格・納期は担当が確認します。フォームで内容を編集できます。まだ送信されません。');
+      say('<b>'+(urgent?'先に必要な対応':'ヒカリからのご提案')+'</b><br>'+esc(proposal)+'<br><small>価格・納期は要確認です。転記だけでは送信されません。'+(open_()?'':'担当者の返信は翌営業日以降です。')+'</small>');
       choices([['form','フォームに転記して確認'],...(!urgent&&!st.intent?[['quote','この条件で見積相談']]:[]),['add','条件を追加'],['again','別の相談']],k=>{
         if(k==='quote'){st.intent='quote';return transfer()}
         if(k==='form')return transfer();
         if(k==='again')return menu();
         free('追加したい条件',v=>present(detail+'\n'+v));
-      },true);
+      },false);
+      foot.querySelector('.hk-ch').classList.add('hk-result');
+      requestAnimationFrame(()=>log.lastElementChild?.scrollIntoView({block:'start'}));
     }
   }
   const step3=()=>{say(ASK[st.kind]||'どんなことでお困りですか？ 例「リコーの複合機で紙の請求書を電子化したい」。個人情報やパスワードは入力しないでください。');foot.innerHTML='<form class="hk-f1"><textarea rows="3" maxlength="2000" placeholder="入力してください"></textarea><button class="btn">次へ</button></form>';

@@ -19,6 +19,7 @@ console.log('Hikari: voice memo, prefill, repeat transfer OK');
 const consult=new Function(
   cut('const playbook=', 'const menu=')+cut('const guides=', 'const step3=')+
   `let st={},R='',follow,action,result;
+  const foot={querySelector:()=>({classList:{add(){}}})},requestAnimationFrame=()=>{},open_=()=>true;
   const dl=()=>{},say=()=>{},esc=s=>s,free=(_,cb)=>follow=cb,choices=(_,cb)=>action=cb,transfer=()=>result=st;
   return {playbook,starters,workload,run(v,d,extra){
     follow=null;beginConsult(v);if(follow)follow(d);
@@ -31,6 +32,9 @@ for(const row of consult.playbook){
 }
 assert.equal(consult.starters('/products/sharp-pos.html')[0][1],'レジの行列を短縮');
 assert.match(consult.run('パン屋のレジ','商品入力','来月').memo,/来月.*写真/s);
+assert.match(consult.run('レジの行列を短縮','決済').memo,/締め作業/);
+assert.match(consult.run('レジの行列を短縮','商品入力').memo,/売れ筋/);
+assert.match(consult.run('Wi-Fiの不調','有線も遅い').memo,/購入は保留/);
 assert.match(consult.run('AIで転記 月６００件、１件３分').memo,/月約30時間/);
 assert.equal(consult.workload('月600件、1枚3分'),'');
 assert.equal(consult.workload('月600件、1件3分短縮'),'');
