@@ -616,7 +616,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     const speakers=new Set();
     function reset(){clearTimeout(timer);if(!speakers.size)timer=setTimeout(expire,20000)}
     reset();
-    return {stop(){clearTimeout(timer)},event(type,role){
+    return {speaking:()=>speakers.size>0,stop(){clearTimeout(timer)},event(type,role){
       const who=role==='user'?'user':'hikari';
       if(type==='conversation.started_speaking')speakers.add(who);
       else if(type==='conversation.stopped_speaking')speakers.delete(who);
@@ -629,7 +629,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   function stopVoice(){
     const s=liveSession;liveSession=null;
     if(!s)return;
-    s.guard?.stop();clearTimeout(s.deadline);
+    s.guard?.stop();clearTimeout(s.deadline);clearTimeout(s.warn);clearTimeout(s.extend);clearTimeout(s.speak);
     s.mic?.getTracks().forEach(t=>t.stop());
     if(s.id)endCall(s.id);
     if(s.call)s.call.destroy().catch(()=>{});
@@ -687,7 +687,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
         textMode();notice.textContent=limit?'音声の利用上限に達しました。文字でご相談ください。':'現在は文字でご相談いただけます。';
       }else{
         resume.hidden=false;
-        msg.textContent='最長'+limit.minutes+'分。20秒間会話がないと文字相談に切り替わります。音声はTavusに送信します。';
+        msg.textContent=limit.minutes+'分'+(limit.extra?'（会話中は一度だけ＋3分）':'')+'。20秒間会話がないと文字相談に切り替わります。音声はTavusに送信します。';
       }
     };
     resume.onclick=()=>{pop.classList.add('speaking-mode');checkAvailability(true)};
@@ -725,8 +725,29 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
         if(!info.id||!info.token||!/^https:\/\/[\w-]+\.daily\.co\//.test(info.url))throw Error();
         if(s!==liveSession){endCall(info.id);return}
         s.id=info.id;
-        s.deadline=setTimeout(()=>fallback('通話時間が終了しました。'),limit.minutes*60000);
+        const base=info.minutes||limit.minutes,extra=info.extra||0;
+        const until=sec=>Math.max(0,(sec-(info.elapsed||0))*1000);
+        const total=(base+extra)*60;
+        const finishChat=()=>fallback('続きはチャットからお願いします。ご相談メモを引き継ぎました。');
+        s.deadline=setTimeout(finishChat,until(total));
+        if(extra)s.extend=setTimeout(()=>{
+          if(s!==liveSession)return;
+          if(!s.customer)return finishChat();
+          msg.textContent='お話が続いているので、あと3分延長しました。';
+        },until(base*60));
         const call=s.call=window.Daily.createCallObject({audioSource:input.getAudioTracks()[0],videoSource:false});
+        s.warn=setTimeout(()=>{
+          if(s!==liveSession)return;
+          const line='まもなく音声相談が終了します。続きはチャットからお願いします。';
+          msg.textContent=line;
+          const latest=Date.now()+22000;
+          function announce(){
+            if(s!==liveSession||Date.now()>latest)return;
+            if(s.guard.speaking()){s.speak=setTimeout(announce,500);return}
+            try{Promise.resolve(call.sendAppMessage({message_type:'conversation',conversation_id:s.id,event_type:'conversation.respond',properties:{text:'次の案内だけを一度読み上げてください。'+line}},'*')).catch(()=>{})}catch{}
+          }
+          announce();
+        },until(total-30));
         const media=new MediaStream();v.srcObject=media;
         call.on('track-started',({track,participant})=>{
           if(s!==liveSession||!participant||participant.local||!track)return;
@@ -737,7 +758,10 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
         v.onclick=()=>v.play();
         call.on('app-message',({data})=>{
           const p=data?.properties;
-          if(s===liveSession&&['user','pal','replica'].includes(p?.role))s.guard.event(data.event_type,p.role);
+          if(s===liveSession&&['user','pal','replica'].includes(p?.role)){
+            if(p.role==='user'&&(data.event_type==='conversation.started_speaking'||p.speech))s.customer=true;
+            s.guard.event(data.event_type,p.role);
+          }
           if(s!==liveSession||data?.event_type!=='conversation.utterance'||p?.final===false||!p?.speech||!['pal','user','replica'].includes(p.role))return;
           const user=p.role==='user',text=String(p.speech).trim();
           if(!text||(turns.at(-1)?.text===text&&turns.at(-1)?.user===user))return;
@@ -747,7 +771,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
         const finish=()=>fallback('通話が終了しました。');
         call.on('left-meeting',finish);call.on('error',finish);
         await call.join({url:info.url,token:info.token,userName:'HP相談者'});
-        if(s===liveSession)msg.textContent='最長'+limit.minutes+'分です。転記後に内容を編集できます。';
+        if(s===liveSession)msg.textContent=base+'分'+(extra?'（会話中は一度だけ＋3分）':'')+'です。転記後に内容を編集できます。';
       }catch(err){
         if(s!==liveSession)return;
         fallback(err.name==='NotAllowedError'?'マイクの許可が必要です。':'音声に接続できませんでした。');

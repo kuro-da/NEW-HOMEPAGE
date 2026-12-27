@@ -24,16 +24,18 @@ function tavus($suffix,$data){
  if($code<200||$code>=300)reply(502);
  return json_decode($body,true);
 }
+$refund=0;
 if(isset($_GET['end'])){
  $id=$_SESSION['hk_call']??'';
  if($id!==''&&hash_equals($id,file_get_contents('php://input'))){
    tavus('/'.rawurlencode($id).'/end',(object)[]);
+   if(time()-$_SESSION['hk_start']<180)$refund=$_SESSION['hk_extra']??0;
    unset($_SESSION['hk_call']);
  }
- reply(200);
+ if(!$refund)reply(200);
 }
 $status=isset($_GET['status']);
-if(!$status&&time()-($_SESSION['hk_start']??0)<15)reply(429);
+if(!$status&&!$refund&&time()-($_SESSION['hk_start']??0)<15)reply(429);
 $file=fopen($private.'usage.php','c+');
 if(!$file||!flock($file,LOCK_EX))reply(503);
 $today=(new DateTime('now',new DateTimeZone('Asia/Tokyo')))->format('Ymd');
@@ -47,17 +49,26 @@ if(($counts['day']??'')!==$today){
 }
 $ip=hash_hmac('sha256',$_SERVER['REMOTE_ADDR'],$key.$today);
 $available=$counts['total']+$minutes<=$cap&&(!$monthly||$counts['monthly']+$minutes<=$monthly)&&($counts[$ip]??0)<5;
-if($status)reply(200,['minutes'=>$minutes,'day'=>$cap,'month'=>$monthly,'available'=>$available]);
-if(!$available)reply(429);
-$counts['total']+=$minutes;$counts['monthly']+=$minutes;$counts[$ip]=($counts[$ip]??0)+1;
+$extra=($minutes===3&&$counts['total']+6<=$cap&&(!$monthly||$counts['monthly']+6<=$monthly))?3:0;
+if($status)reply(200,['minutes'=>$minutes,'day'=>$cap,'month'=>$monthly,'available'=>$available,'extra'=>$available?$extra:0]);
+if($refund){
+ if($_SESSION['hk_day']===$today)$counts['total']=max(0,$counts['total']-$refund);
+ if(substr($_SESSION['hk_day'],0,6)===substr($today,0,6))$counts['monthly']=max(0,$counts['monthly']-$refund);
+}else{
+ if(!$available)reply(429);
+ $counts['total']+=$minutes+$extra;$counts['monthly']+=$minutes+$extra;$counts[$ip]=($counts[$ip]??0)+1;
+}
 rewind($file);ftruncate($file,0);
 $payload=$guard.json_encode($counts);
 if(fwrite($file,$payload)!==strlen($payload))reply(503);
 fclose($file);
+if($refund)reply(200);
 $_SESSION['hk_start']=time();
 $c=tavus('',['pal_id'=>'p39c29e4286f','require_auth'=>true,'conversation_name'=>'HP 法人相談',
  'conversational_context'=>'日本語でご相談を伺います。挨拶は一度だけ。相談メモは画面で本人が確認して転記します。送信や予約はしません。',
- 'properties'=>['max_call_duration'=>$minutes*60,'participant_left_timeout'=>10,'participant_absent_timeout'=>45,'enable_recording'=>false,'languages'=>['ja']]]);
+ 'properties'=>['max_call_duration'=>($minutes+$extra)*60,'participant_left_timeout'=>10,'participant_absent_timeout'=>20,'enable_recording'=>false,'languages'=>['ja']]]);
 if(empty($c['conversation_id'])||empty($c['meeting_token'])||!preg_match('~^https://[\w-]+\.daily\.co/~',$c['conversation_url']??''))reply(502);
 $_SESSION['hk_call']=$c['conversation_id'];
-reply(200,['id'=>$c['conversation_id'],'url'=>$c['conversation_url'],'token'=>$c['meeting_token']]);
+$_SESSION['hk_extra']=$extra;
+$_SESSION['hk_day']=$today;
+reply(200,['id'=>$c['conversation_id'],'url'=>$c['conversation_url'],'token'=>$c['meeting_token'],'minutes'=>$minutes,'extra'=>$extra,'elapsed'=>time()-$_SESSION['hk_start']]);
