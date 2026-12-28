@@ -590,7 +590,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     const wait=document.createElement('div');wait.className='hk-m hk-typing';wait.innerHTML='<img src="'+FACE+'" alt=""><p aria-label="入力中"><i></i><i></i><i></i></p>';log.appendChild(wait);log.scrollTop=log.scrollHeight;
     let j=null,busy=false;
     try{
-      const r=await fetch(AI_URL,{method:'POST',headers:{'X-Hikari':'chat','Content-Type':'application/json'},body:JSON.stringify({messages:aiLog,page:location.pathname.replace(/^\/(mb-test2\/)?/,'')}),signal:AbortSignal.timeout(50000)});
+      const r=await fetch(AI_URL,{method:'POST',headers:{'X-Hikari':'chat','Content-Type':'application/json'},body:JSON.stringify({messages:aiLog,profile:cur.profile||{},page:location.pathname.replace(/^\/(mb-test2\/)?/,'')}),signal:AbortSignal.timeout(50000)});
       if(r.ok)j=await r.json();else busy=r.status===429;
     }catch(_){}
     wait.remove();
@@ -601,7 +601,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
       st={};return beginConsult(v);
     }
     aiLog.push({role:'assistant',text:j.reply});
-    st.summary=j.summary;st.aiKind=j.kind;st.topic=j.topic;
+    st.summary=j.summary;st.aiKind=j.kind;st.topic=j.topic;if(j.profile&&typeof j.profile==='object')st.profile=j.profile;
     dl('hikari_step',{step:'ai',kind:j.kind,topic:j.topic,handoff:j.handoff,turn:aiLog.length/2});
     const links=(j.links||[]).map(l=>'<a href="'+R+esc(l.path)+'" target="_blank" rel="noopener">'+esc(l.title)+' ↗</a>').join('');
     say(esc(j.reply).replace(/\n/g,'<br>')+(links?'<span class="hk-links">'+links+'</span>':''));

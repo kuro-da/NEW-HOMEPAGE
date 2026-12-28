@@ -5,3 +5,4 @@ Thumbs.db
 _inbox/
 __pycache__/
 hikari-kb.txt
+tools/hikari/eval-out/

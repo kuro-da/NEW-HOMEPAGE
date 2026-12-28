@@ -12,7 +12,7 @@ function reply($code,$body=[]){ http_response_code($code); echo json_encode($bod
 $private=dirname(__DIR__).'/.mb-hikari/';
 $config=is_file($private.'chat.php')?require $private.'chat.php':[];
 $dev=getenv('HIKARI_DEV')==='1'; // 手元の試験だけ（php -S）。本番では使わない
-if($dev&&!$config){ $config=['key'=>getenv('ANTHROPIC_API_KEY')?:'','day'=>1000,'ip'=>1000,'model'=>getenv('HIKARI_MODEL')?:'claude-sonnet-5-5','effort'=>getenv('HIKARI_EFFORT')?:'medium']; $private=sys_get_temp_dir().'/mb-hikari-dev/'; @mkdir($private,0700,true); }
+if($dev&&!$config){ $config=['key'=>getenv('ANTHROPIC_API_KEY')?:'','day'=>1000,'ip'=>1000,'model'=>getenv('HIKARI_MODEL')?:'claude-opus-5-5','effort'=>getenv('HIKARI_EFFORT')?:'low']; $private=sys_get_temp_dir().'/mb-hikari-dev/'; @mkdir($private,0700,true); }
 $host=$_SERVER['HTTP_HOST']??'';
 $okHost=in_array($host,['www.media-b.com','media-b.com'],true)||($dev&&preg_match('/^(localhost|127\.0\.0\.1)(:\d+)?$/',$host));
 if($_SERVER['REQUEST_METHOD']!=='POST'||!$okHost||($_SERVER['HTTP_X_HIKARI']??'')!=='chat'
@@ -20,8 +20,8 @@ if($_SERVER['REQUEST_METHOD']!=='POST'||!$okHost||($_SERVER['HTTP_X_HIKARI']??''
 $key=$config['key']??'';
 if(!$key||!function_exists('curl_init')||!function_exists('mb_substr')) reply(503);
 $dayCap=(int)($config['day']??300); $ipCap=(int)($config['ip']??40);
-$model=$config['model']??'claude-sonnet-5-5';
-$effort=in_array($config['effort']??'',['low','medium','high'],true)?$config['effort']:'medium';
+$model=$config['model']??'claude-opus-5-5';
+$effort=in_array($config['effort']??'',['low','medium','high'],true)?$config['effort']:'low';
 if(isset($_GET['status'])) reply(200,['ok'=>true]);
 
 // ---- 入力 ----
@@ -36,6 +36,10 @@ foreach($msgs as $m){
   if($history&&end($history)['role']===$role){ $history[count($history)-1]['content'].="\n".$text; continue; }
   $history[]=['role'=>$role,'content'=>$text];
 }
+// これまでに分かったお客様の事情（前回の返事の profile を画面が送り返す。項目と長さだけ受け付ける）
+const PROFILE_KEYS=['who','now','pain','impact','goal','timing','decider','budget','more','next'];
+$profile=[];
+foreach(PROFILE_KEYS as $k){ $v=$in['profile'][$k]??''; $profile[$k]=is_string($v)?mb_substr(trim($v),0,200):''; }
 while($history&&$history[0]['role']!=='user')array_shift($history);
 if(!$history||end($history)['role']!=='user') reply(400);
 
@@ -71,7 +75,8 @@ function grams($s){
   return array_keys($out);
 }
 $users=array_values(array_filter($history,fn($m)=>$m['role']==='user'));
-$q=implode(' ',array_map(fn($m)=>$m['content'],array_slice($users,-2)));
+// 最新の入力を重く、これまでの入力と分かった事情も軽く足す（話題が続いても近いページを外さない）
+$q=end($users)['content'].' '.end($users)['content'].' '.implode(' ',array_map(fn($m)=>$m['content'],array_slice($users,0,-1))).' '.$profile['who'].' '.$profile['pain'].' '.$profile['more'];
 $gs=grams($q);
 $scored=[];
 if($gs){
@@ -90,17 +95,20 @@ if($gs){
   usort($scored,fn($a,$b)=>$b[0]<=>$a[0]);
 }
 $ref=[];
-foreach(array_slice($scored,0,4) as [$s,$r]) $ref[]="◆ {$r[0]}｜{$r[1]}\n".mb_substr(preg_replace('/\s+/u',' ',$r[5]),0,2200);
+foreach(array_slice($scored,0,5) as [$s,$r]) $ref[]="◆ {$r[0]}｜{$r[1]}\n".mb_substr(preg_replace('/\s+/u',' ',$r[5]),0,2000);
+$known=implode("\n",array_filter(array_map(fn($k)=>$profile[$k]!==''?"- $k: {$profile[$k]}":'',PROFILE_KEYS)));
 $jst=new DateTime('now',new DateTimeZone('Asia/Tokyo'));
 $w=(int)$jst->format('N'); $mins=(int)$jst->format('G')*60+(int)$jst->format('i');
 $open=$w<=5&&$mins>=570&&$mins<1080;
-$ctx="【この会話の状況】今は ".$jst->format('Y年n月j日 G:i')."（".($open?'受付時間内':'受付時間外。担当者の返事は翌営業日以降')."）。お客様が見ているページ: ".($page?:'不明')."\n"
+$ctx="【この会話の状況】今は ".$jst->format('Y年n月j日 G:i')."（".($open?'受付時間内':'受付時間外。担当者の返事は翌営業日以降')."）。お客様が見ているページ: ".($page?:'不明')."。やりとり ".count($users)." 回目。\n"
+ ."【これまでに分かったお客様の事情（profile）】\n".($known?:'（まだ何も分かっていない）')."\n"
  ."【質問に近いHPのページ（本文の抜粋）】\n".($ref?implode("\n\n",$ref):'（近いページは見つかりませんでした。一般的な知識と下敷きで答える）');
 $last=array_pop($history);
 $history[]=['role'=>'user','content'=>[['type'=>'text','text'=>$ctx],['type'=>'text','text'=>"【お客様の入力】\n".$last['content']]]];
 
 // ---- Claude に聞く ----
-$schema=['type'=>'object','additionalProperties'=>false,'required'=>['reply','links','options','handoff','kind','topic','summary'],'properties'=>[
+$schema=['type'=>'object','additionalProperties'=>false,'required'=>['reply','links','options','handoff','kind','topic','profile','summary'],'properties'=>[
+  'profile'=>['type'=>'object','additionalProperties'=>false,'required'=>PROFILE_KEYS,'properties'=>array_fill_keys(PROFILE_KEYS,['type'=>'string'])],
   'reply'=>['type'=>'string'],
   'links'=>['type'=>'array','items'=>['type'=>'string']],
   'options'=>['type'=>'array','items'=>['type'=>'string']],
@@ -151,5 +159,6 @@ reply(200,[
   'handoff'=>in_array($out['handoff']??'',['none','offer','now'],true)?$out['handoff']:'none',
   'kind'=>(string)($out['kind']??'other'),
   'topic'=>(string)($out['topic']??'other'),
-  'summary'=>mb_substr((string)($out['summary']??''),0,400),
+  'summary'=>mb_substr((string)($out['summary']??''),0,500),
+  'profile'=>array_map(fn($k)=>is_string($out['profile'][$k]??null)?mb_substr($out['profile'][$k],0,200):'',array_combine(PROFILE_KEYS,PROFILE_KEYS)),
 ]);
