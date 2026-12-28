@@ -454,7 +454,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   // 下の階層のページ（blog/ など）でも画像・リンクが切れないよう、app.js の場所から HP のルートを求める
   const R=location.hostname==='www.media-b.com'||location.hostname==='media-b.com'?(location.pathname.startsWith('/mb-test2/')?'/mb-test2/':'/'):((document.querySelector('script[src$="app.js"]')||{}).getAttribute?.('src')||'app.js').replace(/app\.js.*$/,'');
   const FACE=R+'assets/hikari-welcome.webp';
-  const purposes={consult:'新規の導入・見積相談',project:'進行中の案件について',installed:'導入済み製品のご相談',recruit:'採用・インターン・会社見学',general:'取材・販売店・その他のお問い合わせ',pitch:'当社への営業提案（文字受付）'};
+  const purposes={consult:'新規の導入・見積相談',project:'進行中の案件について',installed:'導入済み製品のご相談',recruit:'求人応募・採用相談・インターン',general:'取材・販売店・その他のお問い合わせ',pitch:'当社への営業提案（文字受付）'};
   const textOnly=k=>['pitch','recruit','general'].includes(k);
   function setPurpose(k){
     purpose=k;
@@ -548,7 +548,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     st={};
     const rows=starters(location.pathname);
     say('気になるテーマを選ぶか、下にご入力ください。個人情報・機密情報は不要です。');
-    choices([...rows.slice(0,3).map((r,i)=>['case'+i,r[1]]),['more','見積・資料・よくある質問'],['recruit','採用・インターン'],['general','その他のお問い合わせ']],k=>{
+    choices([...rows.slice(0,3).map((r,i)=>['case'+i,r[1]]),['more','見積・資料・よくある質問'],['recruit','求人応募・採用相談'],['general','その他のお問い合わせ']],k=>{
       if(k==='more')return allKinds();
       if(k==='recruit'||k==='general')return desk(k);
       beginConsult(rows[Number(k.slice(4))][1]);
@@ -590,7 +590,21 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     const f=foot.querySelector('form'),i=f.querySelector('textarea');if(!shortcuts.length)i.focus();
     requestAnimationFrame(()=>{log.scrollTop=log.scrollHeight});
     f.addEventListener('submit',e=>{e.preventDefault();const v=i.value.trim();if(!v){i.focus();return}say(esc(v),true);fn(v)})};
-  const step2=()=>{if(st.kind==='recruit'){setPurpose('recruit');say('応募前のご質問も採用担当が受け付けます。会社見学は「まずは話を聞いてみたい」をお選びください。<br><a href="'+R+'recruit.html" target="_blank" rel="noopener">採用情報を見る ↗</a>');choices(ROLES,(k,l)=>{st.role=k;st.topicLabel=l;step3()},true);return}
+  const step2=()=>{if(st.kind==='recruit'){
+      setPurpose('recruit');
+      say('応募と、応募前のご相談を別々に受け付けています。<br><a href="'+R+'recruit.html" target="_blank" rel="noopener">採用情報を見る ↗</a>');
+      choices([['apply','求人に応募したい'],['talk','応募前に相談したい'],['visit','会社見学を希望']],intent=>{
+        if(intent==='apply'){
+          say('ご希望の応募区分を選んでください。');
+          choices(ROLES.filter(([key])=>key!=='talk'),(key,label)=>{st.role=key;st.topicLabel=label;step3()},true);
+        }else{
+          st.role='talk';st.topicLabel=intent==='visit'?'会社見学のご相談':'応募前のご相談';
+          say('応募にはなりません。'+(intent==='visit'?'見学の希望日や、見てみたい仕事を教えてください。':'仕事内容や働き方など、採用担当に聞きたいことをお書きください。'));
+          free('ご相談内容を入力',v=>{st.msg=v;step4()});
+          foot.querySelector('textarea').value=st.msg||'';
+        }
+      },true);return
+    }
     say('ありがとうございます。どの分野についてのご用件でしょうか。');choices(TOPICS,(k,l)=>{st.topic=k;st.topicLabel=l;const go=()=>st.msg?step4():step3();if(k==='other'){say('お手数ですが、分野やご用件をひとことでご入力ください。');free('例：防犯カメラ、名刺の印刷など',v=>{st.topicLabel='その他（'+v+'）';go()})}else go()},true)};
   // ヒカリの相談メモ。本人が選んだ場合だけ同一タブのフォームへ渡す。
   const draftKey='mb.hikari.contact.v1';
@@ -723,14 +737,14 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     const f=foot.querySelector('form'),ta=f.querySelector('textarea');ta.value=st.msg||'';ta.focus();
     f.addEventListener('submit',e=>{e.preventDefault();const v=ta.value.trim();if(!v&&!OPT[st.kind]){ta.focus();return}st.msg=v;say(v?esc(v).replace(/\n/g,'<br>'):'（特になし）',true);if(st.kind==='guide')return propose();if(st.kind==='recruit')return step4();st.memo=v||st.topicLabel;choices([['form','フォームに転記して確認'],['chat','このまま連絡先を入力']],k=>k==='form'?transfer():step4(),true)})};
   // 連絡先: 資料=会社名・氏名・メール必須 / 返事が要る用件=会社名・氏名・電話・メール必須 / 採用=氏名・電話・メール必須
-  const step4=()=>{const rc=st.kind==='recruit',docs=st.kind==='docs';
+  const step4=()=>{const rc=st.kind==='recruit',talk=rc&&st.role==='talk',docs=st.kind==='docs';
     say(docs?'ありがとうございます。資料をお送りいたしますので、ご連絡先をお聞かせください。':rc?'ありがとうございます。採用担当よりご連絡いたしますので、ご連絡先をお聞かせください。':'ありがとうございます。担当者よりご連絡いたしますので、ご連絡先をお聞かせください。');
     foot.innerHTML='<form class="hk-f2">'+(rc?'':'<input name="company" required maxlength="200" placeholder="会社名・団体名（必須）" autocomplete="organization">')+'<input name="name" required maxlength="100" placeholder="お名前（必須）" autocomplete="name"><input name="email" type="email" required maxlength="200" placeholder="メールアドレス（必須）" autocomplete="email"><input name="tel" type="tel" maxlength="30"'+(docs?' placeholder="電話番号（任意）"':' required placeholder="電話番号（必須）"')+' autocomplete="tel"><input name="website" class="hk-hp" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="hk-ag"><input type="checkbox" name="agree" value="1" required> <a href="'+R+'privacy.html" target="_blank" rel="noopener">個人情報の取り扱い</a>に同意する</label><button class="btn">送信する</button><p class="hk-er" role="alert"></p></form>';
-    const f=foot.querySelector('form');f.querySelector('input').focus();dl('form_start',{form:'hikari'});
+    const f=foot.querySelector('form');if(rc)f.querySelector('button').textContent=talk?'採用担当に相談を送る':'求人に応募する';f.querySelector('input').focus();dl('form_start',{form:'hikari'});
     f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector('button'),er=f.querySelector('.hk-er');er.textContent='';b.disabled=true;
       const fd=new FormData(f);fd.set('chat','1');fd.set('ts',String(t0));
       if(rc){fd.set('type','entry');fd.set('kind',st.role)}else{fd.set('type','contact');fd.set('kind',st.kind==='etc'?'other':st.kind);fd.set('topic',st.topic)}
-      fd.set('msg','【ヒカリ（HP上のチャット）からの'+(rc?'採用応募':'お問い合わせ')+'】\n'+(rc?'区分: ':'分野: ')+st.topicLabel+'\n内容: '+(st.msg||'（なし）')+'\n入口ページ: '+location.pathname);
+      fd.set('msg','【ヒカリ（HP上のチャット）からの'+(talk?'採用相談':rc?'採用応募':'お問い合わせ')+'】\n'+(rc?'区分: ':'分野: ')+st.topicLabel+'\n内容: '+(st.msg||'（なし）')+'\n入口ページ: '+location.pathname);
       if(!rc)fd.set('msg',inquiryMemo(fd.get('msg')));
       try{const r=await fetch(R+'send.php',{method:'POST',body:fd});if(!r.ok)throw 0;
         dl('form_submit',{form:'hikari',kind:st.kind,topic:st.topic||st.role});foot.innerHTML='';
@@ -843,7 +857,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     start.before(picker);pop.querySelector('.hk-resume').after(other);
     const desksNav=document.createElement('div');
     desksNav.className='hk-desks';
-    for(const [key,label] of [['recruit','採用・インターン'],['general','その他のお問い合わせ']]){
+    for(const [key,label] of [['recruit','求人応募・採用相談'],['general','その他のお問い合わせ']]){
       const btn=document.createElement('button');btn.type='button';btn.textContent=label;
       btn.onclick=()=>{if(!liveSession){textMode();desk(key)}};
       desksNav.append(btn);

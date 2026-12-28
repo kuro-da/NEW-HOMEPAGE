@@ -1,0 +1,55 @@
+name: ヒカリ採用相談の返信文を更新
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency: hikari-recruit-reply
+jobs:
+  reply:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          php -l send.php
+          php -l tools/wordpress-theme/mediabrain/forms/send.php
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lftp >/dev/null
+      - name: 返信の件名と本文に使う変数のみ更新
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          set -eu
+          umask 077
+          cd "$RUNNER_TEMP"
+          remote() {
+            lftp <<EOF
+          set cmd:fail-exit true
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set net:max-retries 2
+          open -u "$FTP_USERNAME" --env-password "ftp://$FTP_SERVER"
+          cd media-b/wp-content/themes/mediabrain/forms
+          $1
+          EOF
+          }
+          remote 'get send.php -o before.php'
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          old = "$what = $type === 'entry' ? 'エントリー' : 'お問い合わせ';".encode()
+          src = Path(os.environ["GITHUB_WORKSPACE"], "tools/wordpress-theme/mediabrain/forms/send.php").read_bytes()
+          new, = [line for line in src.splitlines() if line.startswith(b"$what = ")]
+          data = Path("before.php").read_bytes()
+          if data.count(old)+data.count(new)!=1: raise SystemExit("Unexpected reply format")
+          Path("after.php").write_bytes(data.replace(old,new))
+          PY
+          php -l after.php
+          if ! cmp -s before.php after.php; then
+            remote 'get send.php -o check.php'
+            cmp -s before.php check.php
+            remote 'put after.php -o send.php'
+          fi
+          remote 'get send.php -o verified.php'
+          cmp -s after.php verified.php

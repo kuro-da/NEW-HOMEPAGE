@@ -265,7 +265,7 @@ if ($source !== '' || !$emailOk) {
 
 // auto-reply to the sender (best effort)
 // the same template is in dev-inbox.mjs (autoReply). Keep both in sync
-$what = $type === 'entry' ? 'エントリー' : 'お問い合わせ';
+$what = $type === 'entry' ? ($kind === 'talk' ? '採用に関するご相談' : 'エントリー') : 'お問い合わせ';
 $reply = ($company !== '' ? $company . "\n" : '') . $name . " 様\n\n"
     . "このたびは、株式会社メディアブレインに{$what}いただき、ありがとうございます。\n"
     . "以下の内容で受け付けました。\n\n"

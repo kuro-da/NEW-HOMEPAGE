@@ -3,6 +3,18 @@ import assert from 'node:assert/strict';
 const src=readFileSync(new URL('app.js',import.meta.url),'utf8');
 const cut=(start,end)=>src.slice(src.indexOf(start),src.indexOf(end,src.indexOf(start)));
 const deskFor=new Function(cut('function deskFor(', 'const desks=')+';return deskFor')();
+for(const intent of ['apply','talk','visit']){
+  const st={kind:'recruit'},R='';
+  let list,select,next;
+  const choices=(rows,fn)=>{list=rows.map(r=>r[0]);select=fn};
+  const step2=new Function('st','R','choices','step3','step4','free','foot',
+    'const setPurpose=()=>{},say=()=>{};'+cut('const ROLES=', 'const ASK=')+cut('const step2=', 'const draftKey=')+';return step2')(
+    st,R,choices,()=>next='apply',()=>next='talk',(_,fn)=>fn('質問'),{querySelector:()=>({})});
+  step2();assert.deepEqual(list,['apply','talk','visit']);select(intent);
+  if(intent==='apply'){assert.deepEqual(list,['new','mid','intern']);select('mid','中途')}
+  assert.equal(st.role,intent==='apply'?'mid':'talk');
+  assert.equal(next,intent==='apply'?'apply':'talk');
+}
 for(const msg of ['新卒の採用はありますか','中途採用','会社見学を希望','インターン希望'])assert.equal(deskFor(msg),'recruit');
 for(const msg of ['取材の依頼','講演依頼','卸取引について'])assert.equal(deskFor(msg),'general');
 for(const msg of ['採用サイトの制作','採用管理をAI化','複合機の見積依頼'])assert.equal(deskFor(msg),'');
