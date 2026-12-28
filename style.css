@@ -3543,6 +3543,22 @@ nav>ul>li.pk-sw>a:not(.on):hover{background:#fdecea}
 .hk-quick button{font-size:15px;color:#871525;background:#fff4f3;border:1px solid #e4bfc2;border-radius:9px;padding:8px 10px;cursor:pointer}
 .hk-quick button:hover,.hk-quick button:focus-visible{background:#a61022;color:#fff}
 .hk-pop .hk-back{margin:5px 0 0;font-size:14px}
+/* AIのヒカリ（hikari-chat.php）: 入力中の点・紹介ページ・次の一言の候補。会話中も下の入力欄は出したまま */
+.hk-pop .hk-foot:has(.hk-ai)+.hk-compose,.hk-pop .hk-foot:empty+.hk-compose{display:grid}
+.hk-typing p{display:flex;gap:5px;align-items:center;min-height:24px}
+.hk-typing i{width:7px;height:7px;border-radius:50%;background:#b9a9a6;animation:hkdot 1s infinite ease-in-out}
+.hk-typing i:nth-child(2){animation-delay:.15s}.hk-typing i:nth-child(3){animation-delay:.3s}
+@keyframes hkdot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.hk-typing i{animation:none}}
+.hk-links{display:flex;flex-direction:column;gap:4px;margin-top:8px;padding-top:8px;border-top:1px dashed #e4d5d2}
+.hk-links a{font-size:14px;line-height:1.45}
+.hk-pop .hk-ch.hk-ai{display:flex;flex-wrap:wrap;gap:6px}
+.hk-pop .hk-ch.hk-ai li{flex:0 1 auto}
+.hk-pop .hk-ch.hk-ai button{width:auto;min-height:36px;padding:7px 12px;color:#871525;background:#fff4f3;border:1px solid #e4bfc2}
+.hk-pop .hk-ch.hk-ai button:hover,.hk-pop .hk-ch.hk-ai button:focus-visible{background:#a61022;color:#fff}
+.hk-pop .hk-ch.hk-ai li:last-child{flex-basis:100%}
+.hk-pop .hk-ch.hk-ai li:last-child button{width:100%;background:#fff;color:#5a5252;border-color:#d8cfcd}
+.hk-pop .hk-ch.hk-ai.hk-hand li:last-child button{background:#a61022;color:#fff;border-color:#a61022}
 .hk-pop>.hk-purpose,.hk-pop>.hk-resume{flex:none}
 @media(max-width:760px){.hk-pop:not(.speaking-mode){width:100vw;height:100dvh}}
 @media(max-height:650px){

@@ -34,7 +34,7 @@ console.log('Hikari: voice memo, prefill, repeat transfer OK');
 
 const consult=new Function(
   cut('const playbook=', 'const menu=')+cut('const guides=', 'const step3=')+
-  `let st={},R='',follow,action,result;
+  `let st={},R='',follow,action,result,aiOk=false;const AI_URL='';
   const foot={querySelector:()=>({classList:{add(){}}})},requestAnimationFrame=()=>{},open_=()=>true;
   const dl=()=>{},say=()=>{},esc=s=>s,free=(_,cb)=>follow=cb,choices=(_,cb)=>action=cb,transfer=()=>result=st;
   return {playbook,starters,workload,run(v,d,extra){

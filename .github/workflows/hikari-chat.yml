@@ -1,0 +1,79 @@
+name: テキストのヒカリ（AI）を本番に置く
+# hikari-chat.php（AIの受け口）と下敷き hikari-kb.txt（tools/hikari-kb.mjs が作る）を本番に置く。
+#   キー（Secret HIKARI_ANTHROPIC_KEY）と1日の上限は .mb-hikari/chat.php（公開フォルダの外・Require all denied）にだけ置く。
+#   limit: keep=設定はそのまま（ページ・下敷きの更新だけ） / off=AIを止める（選択肢の流れに戻る） / 全体-1人 の回数/日
+#   HP のページ・営業の型・業界の動きを直して main に push すると、下敷きだけ自動で置き直す（keep）。
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        type: choice
+        options: ['keep', '300-40', '600-60', '150-30', 'off']
+        required: true
+        default: 'keep'
+  push:
+    branches: [main]
+    paths: ['hikari-chat.php', 'tools/hikari/**', 'tools/hikari-kb.mjs', 'llms.txt', 'assets/search-index.json', 'assets/search-solutions.json']
+permissions:
+  contents: read
+concurrency: hp-hikari-chat
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          php -l hikari-chat.php
+          node tools/hikari-kb.mjs
+          node test-hikari-chat.mjs
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lftp >/dev/null
+      - name: 本番に置く
+        env:
+          KEY: ${{ secrets.HIKARI_ANTHROPIC_KEY }}
+          LIMIT: ${{ inputs.limit || 'keep' }}
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          set -eu
+          umask 077
+          cd "$RUNNER_TEMP"
+          trap 'rm -f chat.php' EXIT
+          cp "$GITHUB_WORKSPACE/hikari-kb.txt" kb.txt
+          cp "$GITHUB_WORKSPACE/hikari-chat.php" .
+          printf 'Require all denied\n' > .htaccess
+          php <<'PHP'
+          <?php
+          $limit=getenv('LIMIT');
+          if($limit==='keep')exit(0);
+          $cfg=[];
+          if($limit!=='off'){
+            if(!preg_match('/^(\d+)-(\d+)$/',$limit,$m))exit(1);
+            $key=trim(getenv('KEY'));
+            if(!$key){fwrite(STDERR,"Secret HIKARI_ANTHROPIC_KEY がありません\n");exit(1);}
+            $cfg=['key'=>$key,'day'=>(int)$m[1],'ip'=>(int)$m[2],'model'=>'claude-opus-5-5'];
+          }
+          file_put_contents('chat.php','<?php return '.var_export($cfg,true).';');
+          PHP
+          CONF=''
+          if [ -f chat.php ]; then CONF='put chat.php -o .mb-hikari/chat.php'; fi
+          lftp <<EOF
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set net:max-retries 2
+          set cmd:fail-exit true
+          open -u "$FTP_USERNAME" --env-password "ftp://$FTP_SERVER"
+          cls media-b/wp-content/themes/mediabrain/site/index.html
+          mkdir -f -p .mb-hikari
+          put .htaccess -o .mb-hikari/.htaccess
+          put kb.txt -o .mb-hikari/kb.txt
+          $CONF
+          put hikari-chat.php -o media-b/hikari-chat.php
+          EOF
+          code=$(curl -sS -o status.json -w '%{http_code}' -X POST -H 'Origin: https://www.media-b.com' -H 'X-Hikari: chat' 'https://www.media-b.com/hikari-chat.php?status')
+          echo "HP status $code"
+          if [ "$LIMIT" = off ]; then test "$code" = 503; elif [ "$LIMIT" != keep ]; then test "$code" = 200; fi
+          # 下敷きが外から読めないこと
+          test "$(curl -s -o /dev/null -w '%{http_code}' https://www.media-b.com/hikari-kb.txt)" != 200 || { echo 'hikari-kb.txt が公開されています'; exit 1; }

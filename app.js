@@ -446,7 +446,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
 })();
 
 // AIコンシェルジュ ヒカリ（HP上の軽いチャット窓）: ちょっとした質問・見積依頼・資料請求・無料診断を、会話の形で受けて send.php に送る。
-// AIは使わない（選択肢＋短い入力だけ）。送り先は通常のお問い合わせと同じ（info@ へメール＋営業スイートの受付）。件名は【AIコンシェル ヒカリ】
+// 選択肢の流れは AI なしで動く（入力した相談だけ、下の aiChat が /hikari-chat.php の AI で答える。使えなければ選択肢のまま）。送り先は通常のお問い合わせと同じ（info@ へメール＋営業スイートの受付）。件名は【AIコンシェル ヒカリ】
 // 2026-12-26 黒田さん「進化した MA・ヒカリのブラッシュアップ」: 入力した質問に、よくある質問とサイト内検索（assets/search.js。外に送らない）で答える。
 //   送れたら閲覧の記録（ANOKUTA の MA.identify。同意した人だけ）にもつなぐ＝担当の自動振り分け・営業スイートへ
 (()=>{
@@ -536,6 +536,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     },true);
   }
   function beginConsult(v){
+    if(AI_URL&&aiOk!==false){const keep=st;return aiReady().then(ok=>{if(st!==keep)return;if(ok)return aiChat(v);beginConsult(v)})}
     st={kind:'guide',msg:v};
     const dest=deskFor(v);if(dest)return desk(dest,v);
     if(/見積/.test(v))st.intent='quote';
@@ -575,6 +576,54 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
       if(!pages.length&&!(fq&&fq[0]>=0.5))dl('hikari_step',{step:'unanswered'});
       if(!pages.length&&!(fq&&fq[0]>=0.5))say('申し訳ございません。サイトの中には、ぴったりのご案内が見つかりませんでした。担当者がお答えいたしますので、よろしければお送りください。');
       choices([['send','担当者に質問する（この内容で）'],['again','ほかの質問を入力する'],['top','最初に戻る']],c=>{if(c==='again')ask();else if(c==='top')menu();else{st.kind='other';st.msg=v;step2()}})}
+  // 2026-12-28 黒田さん「一個質問したら全部担当者からになる・全然コンシェルジュじゃない・HPを全部読み、他メーカーや販売店の動きも熟知し、最強のセールスに」:
+  //   入力した相談は AI（/hikari-chat.php。下敷き＝HP全体・業界の動き・営業の型）が自分で答え、次の一言の候補を出す。担当者へは、お客様が望んだとき・見積や訪問が要るときだけ、要点をまとめて渡す。
+  //   使えないとき（手元のプレビュー・1日の上限・故障）は、これまでの選択肢の流れのまま。
+  const AI_URL=/(^|\.)media-b\.com$/.test(location.hostname)||location.port==='4466'?'/hikari-chat.php':'';
+  let aiOk=null,aiLog=[];
+  const aiReady=()=>aiOk!==null?Promise.resolve(aiOk):!AI_URL?Promise.resolve(aiOk=false):
+    fetch(AI_URL+'?status',{method:'POST',headers:{'X-Hikari':'chat'},signal:AbortSignal.timeout(6000)}).then(r=>aiOk=r.ok).catch(()=>aiOk=false);
+  async function aiChat(v){
+    if(!st.ai){st={kind:'guide',ai:1,msg:v};aiLog=[]}
+    const cur=st;aiLog.push({role:'user',text:v});
+    foot.innerHTML='';
+    const wait=document.createElement('div');wait.className='hk-m hk-typing';wait.innerHTML='<img src="'+FACE+'" alt=""><p aria-label="入力中"><i></i><i></i><i></i></p>';log.appendChild(wait);log.scrollTop=log.scrollHeight;
+    let j=null,busy=false;
+    try{
+      const r=await fetch(AI_URL,{method:'POST',headers:{'X-Hikari':'chat','Content-Type':'application/json'},body:JSON.stringify({messages:aiLog,page:location.pathname.replace(/^\/(mb-test2\/)?/,'')}),signal:AbortSignal.timeout(50000)});
+      if(r.ok)j=await r.json();else busy=r.status===429;
+    }catch(_){}
+    wait.remove();
+    if(cur!==st)return;
+    if(!j||typeof j.reply!=='string'){
+      aiLog.pop();aiOk=false;dl('hikari_step',{step:'ai_error'});
+      if(busy)say('ただいま大変混み合っております。ご案内の形を切り替えて、続けてお手伝いいたします。');
+      st={};return beginConsult(v);
+    }
+    aiLog.push({role:'assistant',text:j.reply});
+    st.summary=j.summary;st.aiKind=j.kind;st.topic=j.topic;
+    dl('hikari_step',{step:'ai',kind:j.kind,topic:j.topic,handoff:j.handoff,turn:aiLog.length/2});
+    const links=(j.links||[]).map(l=>'<a href="'+R+esc(l.path)+'" target="_blank" rel="noopener">'+esc(l.title)+' ↗</a>').join('');
+    say(esc(j.reply).replace(/\n/g,'<br>')+(links?'<span class="hk-links">'+links+'</span>':''));
+    const acts=(j.options||[]).filter(o=>!/担当|人と話|電話で/.test(o)).slice(0,4).map((o,i)=>['o'+i,o]);
+    acts.push(['hand',j.handoff==='none'?'担当者に相談する':'担当者につなぐ（この内容で）']);
+    choices(acts,(k,l)=>k==='hand'?aiHandoff():aiChat(l));
+    const ol=foot.querySelector('.hk-ch');ol.classList.add('hk-ai');if(j.handoff!=='none')ol.classList.add('hk-hand');
+    requestAnimationFrame(()=>log.lastElementChild?.scrollIntoView({block:'start'}));
+  }
+  // 担当者へ: ヒカリのまとめと会話の記録を内容に入れて、連絡先（またはフォームへの転記）へ
+  function aiHandoff(){
+    const k=st.aiKind;
+    if(k==='recruit'){st.ai=0;return desk('recruit',st.summary||'')}
+    setPurpose({support:'installed',partner:'general',pitch:'pitch',other:'general'}[k]||'consult');
+    const log2=aiLog.map(m=>(m.role==='user'?'お客様: ':'ヒカリ: ')+m.text.replace(/\s+/g,' ').slice(0,260)).join('\n');
+    st.kind={consult:'consult',docs:'docs',trial:'trial',partner:'partner'}[k]||'other';
+    st.topicLabel=(TOPICS.find(t=>t[0]===st.topic)||[0,'その他'])[1];
+    st.msg=('【ヒカリのまとめ】'+(st.summary||'')+'\n【会話の記録】\n'+log2).slice(0,3200);st.memo=st.msg;
+    dl('hikari_step',{step:'ai_handoff',kind:k,topic:st.topic});
+    say('かしこまりました。ここまでのお話をまとめて、'+(k==='pitch'?'担当部署':'担当者')+'にお渡しします。'+(open_()?'':'担当者からのご連絡は、翌営業日以降になります。'));
+    choices([['chat','ここで連絡先を入力'],['form','フォームに転記して確認'],['back','ヒカリとの相談に戻る']],c=>c==='form'?transfer():c==='chat'?step4():(say('ほかにも気になることがあれば、続けてお書きください。'),foot.innerHTML=''));
+  }
   // 「その他」を選んだら、短い自由入力を出す
   const free=(ph,fn,shortcuts=[])=>{foot.innerHTML='<form class="hk-f1"><textarea rows="3" maxlength="2000" required aria-label="相談の詳細" placeholder="'+esc(ph)+'"></textarea><button class="btn">次へ</button></form><button type="button" class="hk-back">最初に戻る</button>';
     if(shortcuts.length){
