@@ -27,6 +27,15 @@ export const SCENES = [
     hidden: '記録は手書き→パソコンに転記、1日1人30分以上。職員は高齢者も多くスマホは使える程度。個人情報が漏れるのが心配でAIは怖い。まず小さく試したい。' },
   { page: 'business-am.html', who: '食品卸（20人）の社長、大手販売店と契約中', first: '今の業者の対応が遅くて不満なんだけど、乗り換えるのって大変？',
     hidden: '大手販売店で複合機2台・ビジネスフォン・PC保守。故障時の対応が翌々日になる。リースは複合機が残り1年半。乗り換えの手間と違約金が心配。顔の見える近くの業者がいい。' },
+  // 9〜12: 指示書を直すときに見ない「確かめ用」（node tools/hikari/eval.mjs 1 8,9,10,11）
+  { page: 'products/desktop-pc.html', who: '会計事務所（職員15人）の所長', first: 'パソコンが古くて遅い。全部替えた方がいいのかな',
+    hidden: 'PC15台、うち8台が6年以上前。確定申告の繁忙期（2〜3月）に止まると致命的。会計ソフトの移行が不安。顧客の個人情報を扱うのでセキュリティも気になる。バックアップは外付けHDDに所長が手動で時々。' },
+  { page: 'index.html', who: '甲府の美容室オーナー（スタッフ5人）', first: 'ホームページって作ったほうがいい？インスタはやってるけど',
+    hidden: '新規客が減っている。予約は電話とLINE。施術中に電話に出られず取りこぼしがある。ホットペッパーの掲載料が月4万円で重い。' },
+  { page: 'solutions/hiring.html', who: '運送会社（ドライバー40人）の社長', first: '人が採れない。何か方法ある？',
+    hidden: '求人誌とハローワークだけ。応募が月1〜2件。若い人がいない。会社のHPはあるが採用ページがない。2024年の残業規制で人手がさらに足りない。' },
+  { page: 'ai-dev.html', who: '部品メーカー（従業員80人）の製造部長', first: '検査をAIでできるって聞いたけど本当？',
+    hidden: '目視検査に4人張り付き。見逃しで客先クレームが年数件。不良品の画像はほとんど撮っていない。社長は懐疑的で、まず小さく効果を見たい。' },
 ];
 
 async function claude(model, system, messages, max = 1500, effort = 'medium', format) {
@@ -86,7 +95,7 @@ async function runScene(s, idx) {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const reps = Number(process.argv[2] || 1);
-  const pick = process.argv[3] ? process.argv[3].split(',').map(Number) : SCENES.map((_, i) => i);
+  const pick = process.argv[3] ? process.argv[3].split(',').map(Number) : [0, 1, 2, 3, 4, 5, 6, 7];
   mkdirSync(OUT, { recursive: true });
   const jobs = [];
   for (let r = 0; r < reps; r++) for (const i of pick) jobs.push([SCENES[i], i]);

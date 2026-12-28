@@ -12,7 +12,7 @@ function reply($code,$body=[]){ http_response_code($code); echo json_encode($bod
 $private=dirname(__DIR__).'/.mb-hikari/';
 $config=is_file($private.'chat.php')?require $private.'chat.php':[];
 $dev=getenv('HIKARI_DEV')==='1'; // 手元の試験だけ（php -S）。本番では使わない
-if($dev&&!$config){ $config=['key'=>getenv('ANTHROPIC_API_KEY')?:'','day'=>1000,'ip'=>1000,'model'=>getenv('HIKARI_MODEL')?:'claude-opus-5-5','effort'=>getenv('HIKARI_EFFORT')?:'low']; $private=sys_get_temp_dir().'/mb-hikari-dev/'; @mkdir($private,0700,true); }
+if($dev&&!$config){ $config=['key'=>getenv('ANTHROPIC_API_KEY')?:'','day'=>1000,'ip'=>1000,'review'=>getenv('HIKARI_REVIEW')==='1','model'=>getenv('HIKARI_MODEL')?:'claude-opus-5-5','effort'=>getenv('HIKARI_EFFORT')?:'low']; $private=sys_get_temp_dir().'/mb-hikari-dev/'; @mkdir($private,0700,true); }
 $host=$_SERVER['HTTP_HOST']??'';
 $okHost=in_array($host,['www.media-b.com','media-b.com'],true)||($dev&&preg_match('/^(localhost|127\.0\.0\.1)(:\d+)?$/',$host));
 if($_SERVER['REQUEST_METHOD']!=='POST'||!$okHost||($_SERVER['HTTP_X_HIKARI']??'')!=='chat'
@@ -117,31 +117,56 @@ $schema=['type'=>'object','additionalProperties'=>false,'required'=>['reply','li
   'topic'=>['type'=>'string','enum'=>['office','ict','web','ai','sales','energy','place','people','field','other']],
   'summary'=>['type'=>'string'],
 ]];
-$body=[
-  'model'=>$model,'max_tokens'=>2000,
-  'system'=>[['type'=>'text','text'=>$kb,'cache_control'=>['type'=>'ephemeral','ttl'=>'1h']]],
-  'messages'=>$history,
-  'output_config'=>['effort'=>$effort,'format'=>['type'=>'json_schema','schema'=>$schema]],
-  'fallbacks'=>'default',
-];
-$payload=json_encode($body,JSON_UNESCAPED_UNICODE);
-for($try=0;$try<2;$try++){ // つながらない・混雑(429/5xx/529)は1回だけやり直す
-  $ch=curl_init('https://api.anthropic.com/v1/messages');
-  curl_setopt_array($ch,[CURLOPT_POST=>true,CURLOPT_RETURNTRANSFER=>true,CURLOPT_TIMEOUT=>40,CURLOPT_CONNECTTIMEOUT=>8,
-    CURLOPT_HTTPHEADER=>['content-type: application/json','x-api-key: '.$key,'anthropic-version: 2026-10-21','anthropic-beta: server-side-fallback-2026-07-01'],
-    CURLOPT_POSTFIELDS=>$payload]);
-  $raw=curl_exec($ch); $code=curl_getinfo($ch,CURLINFO_HTTP_CODE); $cerr=curl_error($ch); curl_close($ch);
-  if($code===200||($code>=400&&$code<500&&$code!==429))break;
-  if($dev)error_log("hikari-chat retry: $code $cerr");
-  usleep(800000);
+// 1回聞いて JSON を返す。失敗・お断りは null
+function ask($messages){
+  global $model,$kb,$effort,$schema,$key,$dev;
+  $payload=json_encode([
+    'model'=>$model,'max_tokens'=>3000,
+    'system'=>[['type'=>'text','text'=>$kb,'cache_control'=>['type'=>'ephemeral','ttl'=>'1h']]],
+    'messages'=>$messages,
+    'output_config'=>['effort'=>$effort,'format'=>['type'=>'json_schema','schema'=>$schema]],
+    'fallbacks'=>'default',
+  ],JSON_UNESCAPED_UNICODE);
+  for($try=0;$try<2;$try++){ // つながらない・混雑(429/5xx/529)は1回だけやり直す
+    $ch=curl_init('https://api.anthropic.com/v1/messages');
+    curl_setopt_array($ch,[CURLOPT_POST=>true,CURLOPT_RETURNTRANSFER=>true,CURLOPT_TIMEOUT=>40,CURLOPT_CONNECTTIMEOUT=>8,
+      CURLOPT_HTTPHEADER=>['content-type: application/json','x-api-key: '.$key,'anthropic-version: 2026-10-21','anthropic-beta: server-side-fallback-2026-07-01'],
+      CURLOPT_POSTFIELDS=>$payload]);
+    $raw=curl_exec($ch); $code=curl_getinfo($ch,CURLINFO_HTTP_CODE); $cerr=curl_error($ch); curl_close($ch);
+    if($code===200||($code>=400&&$code<500&&$code!==429))break;
+    if($dev)error_log("hikari-chat retry: $code $cerr");
+    usleep(800000);
+  }
+  $res=$raw?json_decode($raw,true):null;
+  if($code!==200||!is_array($res)){ if($dev)error_log("hikari-chat: $code ".substr((string)$raw,0,500)); return null; }
+  // 断られた（安全機能の誤判定を含む）ときは null（画面が選択肢の流れに切り替える。同じお断りをくり返さない）
+  if(($res['stop_reason']??'')==='refusal'){ error_log('hikari-chat refusal: '.json_encode($res['stop_details']??null)); return null; }
+  if($dev)error_log('hikari-chat usage: '.json_encode($res['usage']??[]));
+  $text='';
+  foreach($res['content']??[] as $b) if(($b['type']??'')==='text')$text.=$b['text'];
+  $out=json_decode($text,true);
+  return is_array($out)&&is_string($out['reply']??null)?$out:null;
 }
-$res=$raw?json_decode($raw,true):null;
-if($code!==200||!is_array($res)){ if($dev)error_log("hikari-chat: $code ".substr((string)$raw,0,500)); reply(502); }
-if(($res['stop_reason']??'')==='refusal') reply(200,['reply'=>'申し訳ございません。その内容にはお答えできかねます。メディアブレインのサービスについてのご質問でしたら、喜んでお手伝いいたします。','links'=>[],'options'=>['サービスを知りたい','担当者と話したい'],'handoff'=>'none','kind'=>'other','topic'=>'other','summary'=>'']);
-$text='';
-foreach($res['content']??[] as $b) if(($b['type']??'')==='text')$text.=$b['text'];
-$out=json_decode($text,true);
-if(!is_array($out)||!is_string($out['reply']??null)) reply(502);
+$out=ask($history);
+if(!$out) reply(502);
+// 見直し（設定 review=true）: 下書きをトップ営業の目で点検し、直した版を返す。直せなければ下書きのまま
+if(!empty($config['review'])){
+  $check=$history;
+  $lastBlocks=$check[count($check)-1]['content'];
+  $lastBlocks[]=['type'=>'text','text'=>"【ヒカリの返事の下書き】\n".json_encode($out,JSON_UNESCAPED_UNICODE)."\n\n"
+    ."【見直し】あなたはメディアブレインのトップ営業として、この下書きを点検し、お客様に送る最終版を同じJSONの形で返してください。点検すること:\n"
+    ."- お客様の業種・立場に合っているか。分かっていなければ自然に聞いているか\n"
+    ."- お客様が書いた心配・質問・条件に、すべて答えているか\n"
+    ."- お客様の数字を使って、月・年の時間や金額に直して得を示しているか（数字がなければ、損の大きさを聞いているか）\n"
+    ."- HPにある具体的なサービス名と、合う理由・進め方があるか。相談の「周り」の困りごとを1つ掘っているか\n"
+    ."- 決める人・判断基準・期限・予算で、分かっていないものを確かめる流れになっているか。前向きなら進め方と次の一歩を出して決めてもらっているか\n"
+    ."- 前の返事と同じ案内のくり返しがないか。当社の価格・納期の約束や、根拠のない断定・作った実績がないか\n"
+    ."- 200字前後で読みやすいか（冷たい・急ぐ相手には短く）。options はお客様の立場の言葉で、業種に合っているか\n"
+    ."良い所は残し、足りない所だけ直す。"];
+  $check[count($check)-1]['content']=$lastBlocks;
+  $better=ask($check);
+  if($better)$out=$better;
+}
 
 // ---- 返す前に整える（リンクは HP に実在するページだけ） ----
 $links=[];
@@ -151,7 +176,6 @@ foreach(array_slice((array)$out['links'],0,3) as $p){
 }
 $opts=[];
 foreach(array_slice((array)$out['options'],0,4) as $o){ $o=trim(mb_substr((string)$o,0,24)); if($o!=='')$opts[]=$o; }
-if($dev)error_log('hikari-chat usage: '.json_encode($res['usage']??[]));
 reply(200,[
   'reply'=>mb_substr(trim($out['reply']),0,1500),
   'links'=>array_values($links),
