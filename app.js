@@ -454,7 +454,14 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
   // 下の階層のページ（blog/ など）でも画像・リンクが切れないよう、app.js の場所から HP のルートを求める
   const R=location.hostname==='www.media-b.com'||location.hostname==='media-b.com'?(location.pathname.startsWith('/mb-test2/')?'/mb-test2/':'/'):((document.querySelector('script[src$="app.js"]')||{}).getAttribute?.('src')||'app.js').replace(/app\.js.*$/,'');
   const FACE=R+'assets/hikari-welcome.webp';
-  const purposes={consult:'新規の導入・見積相談',project:'進行中の案件について',installed:'導入済み製品のご相談',pitch:'当社への営業提案（文字受付）'};
+  const purposes={consult:'新規の導入・見積相談',project:'進行中の案件について',installed:'導入済み製品のご相談',recruit:'採用・インターン・会社見学',general:'取材・販売店・その他のお問い合わせ',pitch:'当社への営業提案（文字受付）'};
+  const textOnly=k=>['pitch','recruit','general'].includes(k);
+  function setPurpose(k){
+    purpose=k;
+    pop.querySelectorAll('.hk-purpose').forEach(el=>el.value=k);
+    pop.querySelector('.hk-resume button').hidden=textOnly(k);
+    pop.querySelector('.hk-resume small').textContent='';
+  }
   let purpose='consult';
   function inquiryMemo(body){
     return '【ヒカリ受付・ご本人選択】'+(purpose==='pitch'?'営業のご提案（弊社から貴社へのご紹介）':purposes[purpose])+'\n'+body;
@@ -505,21 +512,45 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     const pick=playbook.find(row=>row[0].test(path));
     return [...new Set([pick,playbook[8],playbook[3],playbook[5],playbook[1]].filter(Boolean))].slice(0,4);
   }
+  function deskFor(v){
+    if(/採用サイト|採用支援|採用代行|採用管理|求人広告|求人媒体|採用ページ|採用ホームページ|採用活動/.test(v))return '';
+    if(/採用|求人|就職|新卒|中途|インターン|入社|応募したい|募集職種|会社見学|会社説明会|選考/.test(v))return 'recruit';
+    if(/取材|掲載許可|広報担当|講演依頼|販売店登録|卸取引|その他の問い合わせ/.test(v))return 'general';
+    return '';
+  }
+  const desks=[['media','取材・広報・掲載'],['partner','販売店・卸取引'],['event','講演・イベント'],['admin','請求・事務手続き'],['other','その他のご質問']];
+  function desk(k,msg=''){
+    setPurpose(k);
+    st={kind:k==='recruit'?'recruit':'other',msg};
+    if(k==='recruit')return step2();
+    say('ご用件をお選びください。担当窓口におつなぎするための内容を整理します。');
+    choices(desks,(id,label)=>{
+      st.kind=id==='partner'?'partner':'other';st.topic='other';st.topicLabel=label;
+      const hint={media:'媒体名・取材テーマ・ご希望日',partner:'取扱商品・販売地域・ご希望の取引内容',event:'開催日・会場・テーマ',admin:'確認したい手続き・ご希望の時期',other:'ご質問やご希望'}[id];
+      say(hint+'を分かる範囲でお書きください。個人情報や請求書番号は不要です。');
+      free(hint,v=>{
+        st.msg=label+'\n'+v;st.memo=st.msg;
+        choices([['form','フォームに転記して確認'],['chat','連絡先を入力']],c=>c==='form'?transfer():step4(),true);
+      });
+      foot.querySelector('textarea').value=msg;
+    },true);
+  }
   function beginConsult(v){
     st={kind:'guide',msg:v};
-    if(/採用応募|求人に応募/.test(v)){st.kind='recruit';return step2()}
+    const dest=deskFor(v);if(dest)return desk(dest,v);
     if(/見積/.test(v))st.intent='quote';
     else if(/資料請求|資料がほしい/.test(v))st.intent='docs';
     if(playbook.some(r=>r[2].test(v))||guides.some(r=>r[0].test(v))||/自動化|開発|見積/.test(v))return propose();
     searchQuestion(v);
   }
   const menu=()=>{
+    if(textOnly(purpose)){setPurpose('consult');checkAvailability(false)}
     st={};
     const rows=starters(location.pathname);
     say('気になるテーマを選ぶか、下にご入力ください。個人情報・機密情報は不要です。');
-    choices([...rows.map((r,i)=>['case'+i,r[1]]),['more','見積・資料・その他'],['ask','自由に相談']],k=>{
+    choices([...rows.slice(0,3).map((r,i)=>['case'+i,r[1]]),['more','見積・資料・よくある質問'],['recruit','採用・インターン'],['general','その他のお問い合わせ']],k=>{
       if(k==='more')return allKinds();
-      if(k==='ask')return ask();
+      if(k==='recruit'||k==='general')return desk(k);
       beginConsult(rows[Number(k.slice(4))][1]);
     });
     foot.classList.add('hk-start');
@@ -559,7 +590,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     const f=foot.querySelector('form'),i=f.querySelector('textarea');if(!shortcuts.length)i.focus();
     requestAnimationFrame(()=>{log.scrollTop=log.scrollHeight});
     f.addEventListener('submit',e=>{e.preventDefault();const v=i.value.trim();if(!v){i.focus();return}say(esc(v),true);fn(v)})};
-  const step2=()=>{if(st.kind==='recruit'){say('ご応募をご検討いただき、ありがとうございます。ご希望の区分をお選びください。');choices(ROLES,(k,l)=>{st.role=k;st.topicLabel=l;step3()},true);return}
+  const step2=()=>{if(st.kind==='recruit'){setPurpose('recruit');say('応募前のご質問も採用担当が受け付けます。会社見学は「まずは話を聞いてみたい」をお選びください。<br><a href="'+R+'recruit.html" target="_blank" rel="noopener">採用情報を見る ↗</a>');choices(ROLES,(k,l)=>{st.role=k;st.topicLabel=l;step3()},true);return}
     say('ありがとうございます。どの分野についてのご用件でしょうか。');choices(TOPICS,(k,l)=>{st.topic=k;st.topicLabel=l;const go=()=>st.msg?step4():step3();if(k==='other'){say('お手数ですが、分野やご用件をひとことでご入力ください。');free('例：防犯カメラ、名刺の印刷など',v=>{st.topicLabel='その他（'+v+'）';go()})}else go()},true)};
   // ヒカリの相談メモ。本人が選んだ場合だけ同一タブのフォームへ渡す。
   const draftKey='mb.hikari.contact.v1';
@@ -567,7 +598,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     const f=document.querySelector('form[data-form="contact"]');
     if(!f||typeof d?.msg!=='string'||!d.msg)return;
     const {kind,topic,msg}=f.elements;
-    if(f.dataset&&['consult','installed','project','pitch'].includes(d.purpose))f.dataset.hikariForm='hikari-'+d.purpose;
+    if(f.dataset&&['consult','installed','project','pitch','general'].includes(d.purpose))f.dataset.hikariForm='hikari-'+d.purpose;
     for(const field of [kind,topic]){
       const value=d[field.name];
       if(!field.value&&value&&[...field.options].some(o=>o.value===value)){
@@ -689,7 +720,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     }
   }
   const step3=()=>{say(ASK[st.kind]||'どんなことでお困りですか？ 例「リコーの複合機で紙の請求書を電子化したい」。個人情報やパスワードは入力しないでください。');foot.innerHTML='<form class="hk-f1"><textarea rows="3" maxlength="2000" placeholder="入力してください"></textarea><button class="btn">次へ</button></form>';
-    const f=foot.querySelector('form'),ta=f.querySelector('textarea');ta.focus();
+    const f=foot.querySelector('form'),ta=f.querySelector('textarea');ta.value=st.msg||'';ta.focus();
     f.addEventListener('submit',e=>{e.preventDefault();const v=ta.value.trim();if(!v&&!OPT[st.kind]){ta.focus();return}st.msg=v;say(v?esc(v).replace(/\n/g,'<br>'):'（特になし）',true);if(st.kind==='guide')return propose();if(st.kind==='recruit')return step4();st.memo=v||st.topicLabel;choices([['form','フォームに転記して確認'],['chat','このまま連絡先を入力']],k=>k==='form'?transfer():step4(),true)})};
   // 連絡先: 資料=会社名・氏名・メール必須 / 返事が要る用件=会社名・氏名・電話・メール必須 / 採用=氏名・電話・メール必須
   const step4=()=>{const rc=st.kind==='recruit',docs=st.kind==='docs';
@@ -810,9 +841,18 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     for(const [key,label] of Object.entries(purposes))picker.add(new Option(label,key));
     const other=picker.cloneNode(true);
     start.before(picker);pop.querySelector('.hk-resume').after(other);
+    const desksNav=document.createElement('div');
+    desksNav.className='hk-desks';
+    for(const [key,label] of [['recruit','採用・インターン'],['general','その他のお問い合わせ']]){
+      const btn=document.createElement('button');btn.type='button';btn.textContent=label;
+      btn.onclick=()=>{if(!liveSession){textMode();desk(key)}};
+      desksNav.append(btn);
+    }
+    toggle.after(desksNav);
     picker.onchange=other.onchange=e=>{
       if(liveSession)return;
       purpose=picker.value=other.value=e.target.value;
+      if(purpose==='recruit'||purpose==='general'){textMode();desk(purpose);return}
       if(purpose==='pitch'){
         textMode();resume.hidden=true;notice.textContent='営業のご提案は文字で承ります。';
         say('ご提案の商品・サービス、対象、費用、ご希望の連絡方法をお書きください。');
@@ -839,7 +879,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
         notice.firstChild.onclick=()=>{previewPending=true};return;
       }
       start.disabled=false;
-      if(purpose==='pitch'){textMode();notice.textContent='営業のご提案は文字で承ります。';return}
+      if(textOnly(purpose)){textMode();notice.textContent=purpose==='pitch'?'営業のご提案は文字で承ります。':'';return}
       if(previewEnabled){
         const usage='本日、通常枠の確保 '+limit.reserved+'分／'+limit.day+'分。全予約 '+limit.bookings+'回（テスト含む）。専用テスト残り '+limit.previewLeft+'分。';
         if(!limit.available){textMode();notice.textContent=usage+(limit.reason==='access'?' 本日の登録端末枠が上限です。':' テスト枠を使い切りました。');return}
@@ -863,13 +903,15 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     draft.onclick=memo.onclick=()=>{
       const summary=voiceDraft(turns);if(!summary)return;
       const user=turns.filter(t=>t.user).map(t=>t.text).join(' ');
+      const dest=deskFor(user);
+      if(dest){textMode();return desk(dest,user)}
       const topic=guides[2][0].test(user)?'ict':/AI|ＡＩ|自動化|アプリ開発|生成系|DX|転記|需要予測|エーアイ/i.test(user)?'ai':guides.find(g=>g[0].test(user))?.[1]||'other';
       const kind=/見積/.test(user)?'quote':/資料請求/.test(user)?'docs':'consult';
       textMode();transfer({kind,topic,memo:summary});
     };
     start.onclick=async()=>{
       if(liveSession){textMode();checkAvailability(false);return}
-      if(purpose==='pitch'){textMode();return}
+      if(textOnly(purpose)){textMode();return}
       picker.disabled=true;
       const s=liveSession={};start.textContent='音声相談を終了';msg.textContent='マイクと接続を確認中…';
       const fallback=reason=>{
