@@ -590,7 +590,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     const wait=document.createElement('div');wait.className='hk-m hk-typing';wait.innerHTML='<img src="'+FACE+'" alt=""><p aria-label="入力中"><i></i><i></i><i></i></p>';log.appendChild(wait);log.scrollTop=log.scrollHeight;
     let j=null,busy=false;
     try{
-      const r=await fetch(AI_URL,{method:'POST',headers:{'X-Hikari':'chat','Content-Type':'application/json'},body:JSON.stringify({messages:aiLog,profile:cur.profile||{},page:location.pathname.replace(/^\/(mb-test2\/)?/,'')}),signal:AbortSignal.timeout(50000)});
+      const r=await fetch(AI_URL,{method:'POST',headers:{'X-Hikari':'chat','Content-Type':'application/json'},body:JSON.stringify({messages:aiLog,profile:cur.profile||{},page:location.pathname.replace(/^\/(mb-test2\/)?/,'')}),signal:AbortSignal.timeout(75000)});
       if(r.ok)j=await r.json();else busy=r.status===429;
     }catch(_){}
     wait.remove();

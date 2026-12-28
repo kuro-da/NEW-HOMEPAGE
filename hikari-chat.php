@@ -12,7 +12,7 @@ function reply($code,$body=[]){ http_response_code($code); echo json_encode($bod
 $private=dirname(__DIR__).'/.mb-hikari/';
 $config=is_file($private.'chat.php')?require $private.'chat.php':[];
 $dev=getenv('HIKARI_DEV')==='1'; // 手元の試験だけ（php -S）。本番では使わない
-if($dev&&!$config){ $config=['key'=>getenv('ANTHROPIC_API_KEY')?:'','day'=>1000,'ip'=>1000,'review'=>getenv('HIKARI_REVIEW')==='1','model'=>getenv('HIKARI_MODEL')?:'claude-opus-5-5','effort'=>getenv('HIKARI_EFFORT')?:'low']; $private=sys_get_temp_dir().'/mb-hikari-dev/'; @mkdir($private,0700,true); }
+if($dev&&!$config){ $config=['key'=>getenv('ANTHROPIC_API_KEY')?:'','day'=>1000,'ip'=>1000,'review'=>getenv('HIKARI_REVIEW')==='1','review_effort'=>getenv('HIKARI_REVIEW_EFFORT')?:null,'model'=>getenv('HIKARI_MODEL')?:'claude-opus-5-5','effort'=>getenv('HIKARI_EFFORT')?:'low']; $private=sys_get_temp_dir().'/mb-hikari-dev/'; @mkdir($private,0700,true); }
 $host=$_SERVER['HTTP_HOST']??'';
 $okHost=in_array($host,['www.media-b.com','media-b.com'],true)||($dev&&preg_match('/^(localhost|127\.0\.0\.1)(:\d+)?$/',$host));
 if($_SERVER['REQUEST_METHOD']!=='POST'||!$okHost||($_SERVER['HTTP_X_HIKARI']??'')!=='chat'
@@ -118,18 +118,18 @@ $schema=['type'=>'object','additionalProperties'=>false,'required'=>['reply','li
   'summary'=>['type'=>'string'],
 ]];
 // 1回聞いて JSON を返す。失敗・お断りは null
-function ask($messages){
+function ask($messages,$eff=null){
   global $model,$kb,$effort,$schema,$key,$dev;
   $payload=json_encode([
     'model'=>$model,'max_tokens'=>3000,
     'system'=>[['type'=>'text','text'=>$kb,'cache_control'=>['type'=>'ephemeral','ttl'=>'1h']]],
     'messages'=>$messages,
-    'output_config'=>['effort'=>$effort,'format'=>['type'=>'json_schema','schema'=>$schema]],
+    'output_config'=>['effort'=>$eff?:$effort,'format'=>['type'=>'json_schema','schema'=>$schema]],
     'fallbacks'=>'default',
   ],JSON_UNESCAPED_UNICODE);
   for($try=0;$try<2;$try++){ // つながらない・混雑(429/5xx/529)は1回だけやり直す
     $ch=curl_init('https://api.anthropic.com/v1/messages');
-    curl_setopt_array($ch,[CURLOPT_POST=>true,CURLOPT_RETURNTRANSFER=>true,CURLOPT_TIMEOUT=>40,CURLOPT_CONNECTTIMEOUT=>8,
+    curl_setopt_array($ch,[CURLOPT_POST=>true,CURLOPT_RETURNTRANSFER=>true,CURLOPT_TIMEOUT=>30,CURLOPT_CONNECTTIMEOUT=>8,
       CURLOPT_HTTPHEADER=>['content-type: application/json','x-api-key: '.$key,'anthropic-version: 2026-10-21','anthropic-beta: server-side-fallback-2026-07-01'],
       CURLOPT_POSTFIELDS=>$payload]);
     $raw=curl_exec($ch); $code=curl_getinfo($ch,CURLINFO_HTTP_CODE); $cerr=curl_error($ch); curl_close($ch);
@@ -164,7 +164,7 @@ if(!empty($config['review'])){
     ."- 200字前後で読みやすいか（冷たい・急ぐ相手には短く）。options はお客様の立場の言葉で、業種に合っているか\n"
     ."良い所は残し、足りない所だけ直す。"];
   $check[count($check)-1]['content']=$lastBlocks;
-  $better=ask($check);
+  $better=ask($check,$config['review_effort']??null);
   if($better)$out=$better;
 }
 
