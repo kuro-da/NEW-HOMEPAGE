@@ -12,7 +12,7 @@ function reply($code,$body=[]){ http_response_code($code); echo json_encode($bod
 $private=dirname(__DIR__).'/.mb-hikari/';
 $config=is_file($private.'chat.php')?require $private.'chat.php':[];
 $dev=getenv('HIKARI_DEV')==='1'; // 手元の試験だけ（php -S）。本番では使わない
-if($dev&&!$config){ $config=['key'=>getenv('ANTHROPIC_API_KEY')?:'','day'=>1000,'ip'=>1000]; $private=sys_get_temp_dir().'/mb-hikari-dev/'; @mkdir($private,0700,true); }
+if($dev&&!$config){ $config=['key'=>getenv('ANTHROPIC_API_KEY')?:'','day'=>1000,'ip'=>1000,'model'=>getenv('HIKARI_MODEL')?:'claude-sonnet-5-5','effort'=>getenv('HIKARI_EFFORT')?:'medium']; $private=sys_get_temp_dir().'/mb-hikari-dev/'; @mkdir($private,0700,true); }
 $host=$_SERVER['HTTP_HOST']??'';
 $okHost=in_array($host,['www.media-b.com','media-b.com'],true)||($dev&&preg_match('/^(localhost|127\.0\.0\.1)(:\d+)?$/',$host));
 if($_SERVER['REQUEST_METHOD']!=='POST'||!$okHost||($_SERVER['HTTP_X_HIKARI']??'')!=='chat'
@@ -20,7 +20,8 @@ if($_SERVER['REQUEST_METHOD']!=='POST'||!$okHost||($_SERVER['HTTP_X_HIKARI']??''
 $key=$config['key']??'';
 if(!$key||!function_exists('curl_init')||!function_exists('mb_substr')) reply(503);
 $dayCap=(int)($config['day']??300); $ipCap=(int)($config['ip']??40);
-$model=$config['model']??'claude-opus-5-5';
+$model=$config['model']??'claude-sonnet-5-5';
+$effort=in_array($config['effort']??'',['low','medium','high'],true)?$config['effort']:'medium';
 if(isset($_GET['status'])) reply(200,['ok'=>true]);
 
 // ---- 入力 ----
@@ -112,7 +113,7 @@ $body=[
   'model'=>$model,'max_tokens'=>2000,
   'system'=>[['type'=>'text','text'=>$kb,'cache_control'=>['type'=>'ephemeral','ttl'=>'1h']]],
   'messages'=>$history,
-  'output_config'=>['effort'=>'low','format'=>['type'=>'json_schema','schema'=>$schema]],
+  'output_config'=>['effort'=>$effort,'format'=>['type'=>'json_schema','schema'=>$schema]],
   'fallbacks'=>'default',
 ];
 $payload=json_encode($body,JSON_UNESCAPED_UNICODE);
