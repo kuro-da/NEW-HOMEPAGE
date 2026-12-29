@@ -535,7 +535,31 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
       foot.querySelector('textarea').value=msg;
     },true);
   }
+  // 2026-12-29 黒田さん「さわりの部分はテキスト、深い部分はAI。売り込み提案の場合はAIを使わない」:
+  //   売り込み（当社への営業提案）→ 文字の受付へ。採用・取材など → 窓口の流れ。あいさつ・よくある質問 → 決まった文ですぐ答える。それ以外（相談）→ AI
+  const PITCH=/(御社|貴社)(様)?(に|へ|向け|の(ご)?担当).{0,24}(ご?提案|ご?紹介|ご?案内|営業)|ご(提案|紹介)(させて|したく|したい|申し上げ)|営業(の|で)(ご連絡|お電話|ご案内)|(掲載|出稿|広告枠)のご(案内|提案)|業務提携の(ご)?(提案|お願い)|代理店(を)?募集|弊社(サービス|商品|製品|ソリューション)の(ご)?(紹介|提案|案内)/;
+  function pitchDesk(v){
+    st={kind:'other',topic:'other',topicLabel:'営業のご提案',msg:v};setPurpose('pitch');dl('hikari_step',{step:'pitch'});
+    say('当社へのご提案をありがとうございます。営業のご提案は文字で承り、担当部署で拝見いたします（必要な場合のみ、こちらからご連絡いたします）。<br>商品・サービスの概要、対象、費用の考え方、ご希望の連絡方法をお書きください。');
+    free('ご提案内容を入力',m=>{st.msg=m;st.memo=m;choices([['chat','ここで連絡先を入力して送る'],['form','フォームに転記して確認']],c=>c==='form'?transfer():step4(),true)});
+    foot.querySelector('textarea').value=v;
+  }
+  const GREET=/^(こんにちは|こんばんは|おはよう(ございます)?|はじめまして|ありがとう(ございます|ございました)?|よろしく(お願いします)?|テスト)[。！!\s]*$/;
+  function shallow(v){
+    if(PITCH.test(v)){pitchDesk(v);return true}
+    const dest=deskFor(v);if(dest){desk(dest,v);return true}
+    if(GREET.test(v)){say(/ありがとう/.test(v)?'こちらこそ、ありがとうございます。ほかにも気になることがあれば、いつでもお書きください。':hello()+'。メディアブレインのヒカリです。お困りのことや、気になっている機器・サービスを、そのままお書きください。');foot.innerHTML='';return true}
+    const fq=FAQ.map(([q],i)=>[near(v,q),i]).sort((x,y)=>y[0]-x[0])[0];
+    if(fq&&fq[0]>=0.6&&v.length<=40){
+      dl('hikari_step',{step:'faq_text',q:fq[1]+1});
+      say('<b class="hk-q">Q.</b>'+FAQ[fq[1]][0]+'<br>'+FAQ[fq[1]][1]);
+      choices([['deep','もっと詳しく相談する'],['top','最初に戻る']],c=>{if(c==='top')return menu();st={};AI_URL&&aiOk!==false?aiReady().then(ok=>ok?aiChat(v):searchQuestion(v)):searchQuestion(v)});
+      return true;
+    }
+    return false;
+  }
   function beginConsult(v){
+    if(!st.ai&&shallow(v))return;
     if(AI_URL&&aiOk!==false){const keep=st;return aiReady().then(ok=>{if(st!==keep)return;if(ok)return aiChat(v);beginConsult(v)})}
     st={kind:'guide',msg:v};
     const dest=deskFor(v);if(dest)return desk(dest,v);
@@ -595,6 +619,7 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     }catch(_){}
     wait.remove();
     if(cur!==st)return;
+    if(j&&(j.pitch||j.kind==='pitch')){aiLog.pop();return pitchDesk(v)} // 売り込みと分かったら AI の会話はやめて文字の受付へ
     if(!j||typeof j.reply!=='string'){
       aiLog.pop();aiOk=false;dl('hikari_step',{step:'ai_error'});
       if(busy)say('ただいま大変混み合っております。ご案内の形を切り替えて、続けてお手伝いいたします。');

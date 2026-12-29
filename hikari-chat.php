@@ -42,6 +42,8 @@ $profile=[];
 foreach(PROFILE_KEYS as $k){ $v=$in['profile'][$k]??''; $profile[$k]=is_string($v)?mb_substr(trim($v),0,200):''; }
 while($history&&$history[0]['role']!=='user')array_shift($history);
 if(!$history||end($history)['role']!=='user') reply(400);
+// 当社への売り込み（営業のご提案）には AI を使わない（画面が文字の受付に切り替える）。app.js の PITCH と同じ目印
+if(preg_match('/(御社|貴社)(様)?(に|へ|向け|の(ご)?担当).{0,24}(ご?提案|ご?紹介|ご?案内|営業)|ご(提案|紹介)(させて|したく|したい|申し上げ)|営業(の|で)(ご連絡|お電話|ご案内)|(掲載|出稿|広告枠)のご(案内|提案)|業務提携の(ご)?(提案|お願い)|代理店(を)?募集|弊社(サービス|商品|製品|ソリューション)の(ご)?(紹介|提案|案内)/u',end($history)['content'])) reply(200,['pitch'=>true]);
 
 // ---- 1日の上限（全体・同じ人） ----
 $today=gmdate('Ymd',time()+9*3600);

@@ -22,3 +22,10 @@ assert.match(app, /aiOk=false;dl\('hikari_step',\{step:'ai_error'\}\)/, 'AI が�
 assert.match(app, /if\(AI_URL&&aiOk!==false\)/, '入力した相談はまず AI へ');
 assert.match(app, /esc\(j\.reply\)/, 'AI の返事は文字として表示（HTML にしない）');
 console.log(`Hikari chat: 下敷き ${kb.length} 文字・受け口・画面 OK`);
+// さわりは文字・深い相談は AI・売り込みは AI を使わない（2026-12-29）
+const P = eval(app.match(/const PITCH=(\/.*\/);/)[1]);
+for (const s of ['御社にSEO対策のご提案をしたいのですが', '弊社サービスのご紹介をさせてください', '求人広告の掲載のご案内', '代理店募集のお知らせ']) assert.ok(P.test(s), `売り込み: ${s}`);
+for (const s of ['弊社は製造業で、電気代が高い', '複合機の提案がほしい', '営業の仕組みを作りたい', '代理店として御社の商品を扱いたい']) assert.ok(!P.test(s), `相談: ${s}`);
+assert.ok(php.includes(app.match(/const PITCH=\/(.*)\/;/)[1]), '受け口（PHP）の売り込みの目印が画面と同じ');
+assert.match(app, /if\(!st\.ai&&shallow\(v\)\)return;/, 'あいさつ・よくある質問・売り込み・窓口は AI の前に振り分ける');
+console.log('Hikari chat: 振り分け（さわり・売り込み・AI）OK');
