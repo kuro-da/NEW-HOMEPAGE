@@ -573,11 +573,23 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     st={};
     const rows=starters(location.pathname);
     say('気になるテーマを選ぶか、下にご入力ください。個人情報・機密情報は不要です。');
-    choices([...rows.slice(0,3).map((r,i)=>['case'+i,r[1]]),['more','見積・資料・よくある質問'],['recruit','求人応募・採用相談'],['general','その他のお問い合わせ']],k=>{
+    // 2026-12-29 黒田さん「選択できるものを小さくして数を増やそう・AIで何ができるか？も聞けるように・案件化できるように」:
+    //   小さなチップを多めに。押すと、その用件の文で AI に相談が始まる（AI が使えないときは選択肢の流れ）
+    const topics=[['ai','AIで何ができる？','AIで何ができるのか知りたいです。うちの会社でも使えますか？'],
+      ...rows.slice(0,1).map(r=>['case0',r[1],r[1]]),
+      ['copy','複合機・コピー','複合機・コピー機の入れ替えや、毎月の費用の見直しを相談したい'],['toner','トナー・インク','トナー・インクを安く、切らさずに買いたい'],
+      ['pc','パソコン・ネット','パソコンやネットワークの不調・入れ替えを相談したい'],['sec','セキュリティ','会社のセキュリティ対策を相談したい'],
+      ['phone','電話・受付','電話や受付の負担を減らしたい'],['web','ホームページ','ホームページから問い合わせを増やしたい'],
+      ['sales','営業・新規開拓','営業や新規開拓を強くしたい'],['energy','電気代','電気代を下げたい'],
+      ['pos','レジ・POS','レジやPOSの入れ替えを相談したい'],['place','会議室・サイネージ','会議室の電子黒板やサイネージを相談したい'],
+      ['people','人材育成・カスハラ','人材育成やカスハラ対策を相談したい'],['more','見積・資料・FAQ'],['recruit','採用・応募'],['general','取材・その他']];
+    choices(topics.map(([k,l])=>[k,l]),k=>{
       if(k==='more')return allKinds();
       if(k==='recruit'||k==='general')return desk(k);
-      beginConsult(rows[Number(k.slice(4))][1]);
+      dl('hikari_step',{step:'topic',topic:k});
+      beginConsult(topics.find(t=>t[0]===k)[2]);
     });
+    foot.querySelector('.hk-ch').classList.add('hk-chips');
     foot.classList.add('hk-start');
   };
   const allKinds=()=>{choices(KINDS,k=>{st.kind=k;dl('hikari_step',{step:'kind',kind:k});k==='guide'?step3():k==='faq'?faq():k==='ask'?ask():step2()},true)};
@@ -630,9 +642,10 @@ document.querySelectorAll('form[data-form]').forEach(f=>{
     dl('hikari_step',{step:'ai',kind:j.kind,topic:j.topic,handoff:j.handoff,turn:aiLog.length/2});
     const links=(j.links||[]).map(l=>'<a href="'+R+esc(l.path)+'" target="_blank" rel="noopener">'+esc(l.title)+' ↗</a>').join('');
     say(esc(j.reply).replace(/\n/g,'<br>')+(links?'<span class="hk-links">'+links+'</span>':''));
-    const acts=(j.options||[]).filter(o=>!/担当|人と話|電話で/.test(o)).slice(0,4).map((o,i)=>['o'+i,o]);
+    const acts=(j.options||[]).filter(o=>!/担当|人と話|電話で/.test(o)).slice(0,6).map((o,i)=>['o'+i,o]);
+    if(!aiLog.some(m=>m.role==='user'&&/AI/.test(m.text))&&acts.length<6&&!/AI/.test(acts.map(a=>a[1]).join('')))acts.push(['ai','AIで何ができる？']); // どの話題からも AI の使い道を聞けるように
     acts.push(['hand',j.handoff==='none'?'担当者に相談する':'担当者につなぐ（この内容で）']);
-    choices(acts,(k,l)=>k==='hand'?aiHandoff():aiChat(l));
+    choices(acts,(k,l)=>k==='hand'?aiHandoff():aiChat(k==='ai'?'この話に関連して、うちの会社でAIを使うと何ができますか？':l));
     const ol=foot.querySelector('.hk-ch');ol.classList.add('hk-ai');if(j.handoff!=='none')ol.classList.add('hk-hand');
     requestAnimationFrame(()=>log.lastElementChild?.scrollIntoView({block:'start'}));
   }

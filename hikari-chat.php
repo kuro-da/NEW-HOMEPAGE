@@ -181,7 +181,7 @@ foreach(array_slice((array)$out['links'],0,3) as $p){
   if(isset($paths[$p])&&!isset($links[$p]))$links[$p]=['path'=>$p,'title'=>preg_replace('/｜.*$/u','',$paths[$p])];
 }
 $opts=[];
-foreach(array_slice((array)$out['options'],0,4) as $o){ $o=trim(mb_substr((string)$o,0,24)); if($o!=='')$opts[]=$o; }
+foreach(array_slice((array)$out['options'],0,6) as $o){ $o=trim(mb_substr((string)$o,0,24)); if($o!=='')$opts[]=$o; }
 reply(200,[
   'reply'=>mb_substr(trim($out['reply']),0,1500),
   'links'=>array_values($links),

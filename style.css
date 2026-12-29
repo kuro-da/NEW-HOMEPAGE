@@ -3552,9 +3552,16 @@ nav>ul>li.pk-sw>a:not(.on):hover{background:#fdecea}
 @media (prefers-reduced-motion:reduce){.hk-typing i{animation:none}}
 .hk-links{display:flex;flex-direction:column;gap:4px;margin-top:8px;padding-top:8px;border-top:1px dashed #e4d5d2}
 .hk-links a{font-size:14px;line-height:1.45}
-.hk-pop .hk-ch.hk-ai{display:flex;flex-wrap:wrap;gap:6px}
+/* 最初のテーマ: 小さなチップを多めに（番号なし） */
+.hk-pop .hk-ch.hk-chips{display:flex;flex-wrap:wrap;gap:5px}
+.hk-pop .hk-ch.hk-chips li{flex:0 1 auto}
+.hk-pop .hk-ch.hk-chips button{width:auto;min-height:30px;padding:5px 10px;font-size:13px;line-height:1.3;border-radius:999px;color:#871525;background:#fff4f3;border:1px solid #e4bfc2}
+.hk-pop .hk-ch.hk-chips button i{display:none}
+.hk-pop .hk-ch.hk-chips li:first-child button{background:#a61022;color:#fff;border-color:#a61022}
+.hk-pop .hk-ch.hk-chips button:hover,.hk-pop .hk-ch.hk-chips button:focus-visible{background:#a61022;color:#fff}
+.hk-pop .hk-ch.hk-ai{display:flex;flex-wrap:wrap;gap:5px}
 .hk-pop .hk-ch.hk-ai li{flex:0 1 auto}
-.hk-pop .hk-ch.hk-ai button{width:auto;min-height:36px;padding:7px 12px;color:#871525;background:#fff4f3;border:1px solid #e4bfc2}
+.hk-pop .hk-ch.hk-ai button{width:auto;min-height:30px;padding:5px 10px;font-size:13px;border-radius:999px;color:#871525;background:#fff4f3;border:1px solid #e4bfc2}
 .hk-pop .hk-ch.hk-ai button:hover,.hk-pop .hk-ch.hk-ai button:focus-visible{background:#a61022;color:#fff}
 .hk-pop .hk-ch.hk-ai li:last-child{flex-basis:100%}
 .hk-pop .hk-ch.hk-ai li:last-child button{width:100%;background:#fff;color:#5a5252;border-color:#d8cfcd}
