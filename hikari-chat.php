@@ -12,7 +12,7 @@ function reply($code,$body=[]){ http_response_code($code); echo json_encode($bod
 $private=dirname(__DIR__).'/.mb-hikari/';
 $config=is_file($private.'chat.php')?require $private.'chat.php':[];
 $dev=getenv('HIKARI_DEV')==='1'; // 手元の試験だけ（php -S）。本番では使わない
-if($dev&&!$config){ $config=['key'=>getenv('ANTHROPIC_API_KEY')?:'','day'=>1000,'ip'=>1000,'review'=>getenv('HIKARI_REVIEW')==='1','review_effort'=>getenv('HIKARI_REVIEW_EFFORT')?:null,'model'=>getenv('HIKARI_MODEL')?:'claude-opus-5-5','effort'=>getenv('HIKARI_EFFORT')?:'low']; $private=sys_get_temp_dir().'/mb-hikari-dev/'; @mkdir($private,0700,true); }
+if($dev&&!$config){ $config=['key'=>getenv('ANTHROPIC_API_KEY')?:'','day'=>1000,'ip'=>1000,'review'=>getenv('HIKARI_REVIEW')==='1','fast'=>getenv('HIKARI_FAST')==='1','review_effort'=>getenv('HIKARI_REVIEW_EFFORT')?:null,'model'=>getenv('HIKARI_MODEL')?:'claude-opus-5-5','effort'=>getenv('HIKARI_EFFORT')?:'low']; $private=sys_get_temp_dir().'/mb-hikari-dev/'; @mkdir($private,0700,true); }
 $host=$_SERVER['HTTP_HOST']??'';
 $okHost=in_array($host,['www.media-b.com','media-b.com'],true)||($dev&&preg_match('/^(localhost|127\.0\.0\.1)(:\d+)?$/',$host));
 if($_SERVER['REQUEST_METHOD']!=='POST'||!$okHost||($_SERVER['HTTP_X_HIKARI']??'')!=='chat'
@@ -119,22 +119,26 @@ $schema=['type'=>'object','additionalProperties'=>false,'required'=>['reply','li
 ]];
 // 1回聞いて JSON を返す。失敗・お断りは null
 function ask($messages,$eff=null){
-  global $model,$kb,$effort,$schema,$key,$dev;
-  $payload=json_encode([
+  global $model,$kb,$effort,$schema,$key,$dev,$config;
+  // 高速モード（設定 fast=true。Opus の出力が速くなる・単価は2倍）。混んでいて断られたら普通の速さで聞き直す
+  $fast=!empty($config['fast']);
+  $base=[
     'model'=>$model,'max_tokens'=>3000,
     'system'=>[['type'=>'text','text'=>$kb,'cache_control'=>['type'=>'ephemeral','ttl'=>'1h']]],
     'messages'=>$messages,
     'output_config'=>['effort'=>$eff?:$effort,'format'=>['type'=>'json_schema','schema'=>$schema]],
     'fallbacks'=>'default',
-  ],JSON_UNESCAPED_UNICODE);
+  ];
   for($try=0;$try<2;$try++){ // つながらない・混雑(429/5xx/529)は1回だけやり直す
+    $payload=json_encode($fast?$base+['speed'=>'fast']:$base,JSON_UNESCAPED_UNICODE);
     $ch=curl_init('https://api.anthropic.com/v1/messages');
     curl_setopt_array($ch,[CURLOPT_POST=>true,CURLOPT_RETURNTRANSFER=>true,CURLOPT_TIMEOUT=>30,CURLOPT_CONNECTTIMEOUT=>8,
-      CURLOPT_HTTPHEADER=>['content-type: application/json','x-api-key: '.$key,'anthropic-version: 2026-10-21','anthropic-beta: server-side-fallback-2026-07-01'],
+      CURLOPT_HTTPHEADER=>['content-type: application/json','x-api-key: '.$key,'anthropic-version: 2026-10-21','anthropic-beta: server-side-fallback-2026-07-01'.($fast?',fast-mode-2026-02-01':'')],
       CURLOPT_POSTFIELDS=>$payload]);
     $raw=curl_exec($ch); $code=curl_getinfo($ch,CURLINFO_HTTP_CODE); $cerr=curl_error($ch); curl_close($ch);
     if($code===200||($code>=400&&$code<500&&$code!==429))break;
     if($dev)error_log("hikari-chat retry: $code $cerr");
+    if($code===429)$fast=false; // 高速モードの枠が混んでいたら普通の速さで
     usleep(800000);
   }
   $res=$raw?json_decode($raw,true):null;
